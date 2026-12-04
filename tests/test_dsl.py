@@ -46,3 +46,13 @@ def test_rejects_invalid_document(source):
 def test_arbitrary_text_has_typed_diagnostic(text):
     with pytest.raises(CompileError):
         compile_model(text)
+
+
+def test_editing_a_form_does_not_mutate_the_compiled_revision():
+    base = compile_model(SOURCE)
+    form = base.model
+    form.actions[0].effects.clear()
+    assert base.model.actions[0].effects
+    assert base.digest == compile_model(SOURCE).digest
+    with pytest.raises(TypeError):
+        base.expressions[("terminal",)] = base.expressions[("endpoint",)]

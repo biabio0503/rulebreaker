@@ -6,7 +6,9 @@ import hashlib
 import json
 import keyword
 import math
+from collections.abc import Mapping
 from dataclasses import dataclass
+from types import MappingProxyType
 from typing import Any, NoReturn
 
 from pydantic import ValidationError
@@ -47,11 +49,16 @@ def domain_size(field: Domain) -> int:
 
 @dataclass(frozen=True)
 class Compiled:
-    model: Model
+    _model: Model
     digest: str
-    expressions: dict[Path, Expr]
-    spans: dict[Path, Span]
+    expressions: Mapping[Path, Expr]
+    spans: Mapping[Path, Span]
     canonical: str
+
+    @property
+    def model(self) -> Model:
+        """Return an editable copy, isolated from the fingerprinted rule revision."""
+        return self._model.model_copy(deep=True)
 
 
 class Compiler:
@@ -221,8 +228,8 @@ class Compiler:
         return Compiled(
             m,
             hashlib.sha256(canonical.encode()).hexdigest(),
-            self.expressions,
-            self.spans,
+            MappingProxyType(self.expressions.copy()),
+            MappingProxyType(self.spans.copy()),
             canonical,
         )
 
