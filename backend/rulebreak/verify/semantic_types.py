@@ -22,6 +22,7 @@ __all__ = [
     "SemanticRequest",
     "SemanticResult",
     "SemanticWitness",
+    "StateObservation",
     "Status",
     "TraceFrame",
 ]
@@ -67,6 +68,9 @@ class ReferencePolicy(Record):
 class SemanticRequest(Record):
     independent_invariant_causes: bool = Field(default_factory=lambda: False)
     mode: Mode
+    state_observation_mode: Literal["off", "all", "focused"] = Field(
+        default_factory=lambda: "off", exclude_if=lambda mode: mode == "off"
+    )
     bounds: SemanticBounds = Field(default_factory=SemanticBounds)
     properties: list[SemanticProperty] = Field(default_factory=list, max_length=64)
     reference_policy: ReferencePolicy = Field(default_factory=ReferencePolicy)
@@ -79,7 +83,8 @@ class SemanticRequest(Record):
         if len({p.id for p in self.properties}) != len(self.properties):
             raise ValueError("Name each property uniquely.")
         if self.mode != "reference" and (
-            self.reference_policy.required
+            self.state_observation_mode != "off"
+            or self.reference_policy.required
             or self.reference_policy.allowed
             or self.alignment.model_dump(exclude_defaults=True)
         ):
@@ -140,7 +145,30 @@ class SemanticWitness(Record):
     certificate: GraphCertificate | None = None
 
 
+class StateObservation(Record):
+    actor: str
+    reference_actor: str
+    field: str
+    candidate_field: str
+    moves: list[BoardMove] = Field(max_length=512)
+    reference_moves: list[BoardMove] = Field(max_length=512)
+    candidate_before: Scalar
+    reference_before: Scalar
+    candidate_after: Scalar
+    reference_after: Scalar
+    candidate_allowed: bool | None
+    reference_allowed: bool | None
+    basis: Literal["effect", "permission", "initial"]
+    context: dict[str, Scalar] = Field(default_factory=dict)
+    read_by: list[str] = Field(default_factory=list)
+    read_moves: list[BoardMove] = Field(default_factory=list, max_length=512)
+    reference_read_moves: list[BoardMove] = Field(default_factory=list, max_length=512)
+
+
 class SemanticResult(Record):
+    state_observations: list[StateObservation] = Field(
+        default_factory=list, exclude_if=lambda observations: not observations
+    )
     mode: Mode
     status: Status
     search_extent: SearchExtent

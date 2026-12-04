@@ -41,6 +41,7 @@ from .semantic_types import (
     Status,
     TraceFrame,
 )
+from .state_observations import StateObserver
 from .witness_timing import first_violation
 
 __all__ = [
@@ -194,6 +195,8 @@ class _Machine:
             if reference
             else None
         )
+        self.steps: tuple[Step, Step] | None = None
+        self.keep_steps = request.state_observation_mode != "off"
         self.attribution: EditionAttribution | None = None
         self.like_named = not any(
             k != v
@@ -241,6 +244,8 @@ class _Machine:
             rs = self.edition.r.step(world[1], ch.reference)
             if rs.reason == "EVALUATION_ERROR":
                 raise ValueError("Reference transition evaluation failed: " + rs.detail)
+            if self.keep_steps:
+                self.steps = cs, rs
             self.coverage["permissions"] += 1
             if cs.allowed != rs.allowed:
                 diff = self.edition.difference(
@@ -501,6 +506,9 @@ def verify_semantic(
             status = ordered[0].certainty
         return SemanticResult(
             mode=request.mode,
+            state_observations=observer.outputs(lambda n: _path(parents, n))
+            if observer
+            else [],
             status=status,
             search_extent=extent,
             reason=reason,
@@ -522,6 +530,7 @@ def verify_semantic(
             else [],
         )
 
+    observer: StateObserver | None = None
     inputs_bound = False
     try:
         check_time()
@@ -619,6 +628,8 @@ def verify_semantic(
                     reference_context[key] = context
 
         save(initial, 0)
+        if machine.edition and request.state_observation_mode != "off":
+            observer = StateObserver(machine.edition, request.state_observation_mode)
         choices = machine.choices
         # Discovery order is BFS order. The world/depth arrays also serve as the queue.
         while cursor < nstates:
@@ -648,10 +659,17 @@ def verify_semantic(
                 attempts += 1
                 after, matches = machine.step(world, choice)
                 save(matches, node, choice)
+                dest = ids.get(after) if after is not None else None
+                if observer and machine.steps:
+                    observer.inspect(
+                        node,
+                        choice,
+                        *machine.steps,
+                        nstates if dest is None and after is not None else None,
+                    )
                 if after is None:
                     continue
                 legal = True
-                dest = ids.get(after)
                 if dest is None:
                     if nstates >= bounds.states:
                         raise _Cutoff("state_limit")
