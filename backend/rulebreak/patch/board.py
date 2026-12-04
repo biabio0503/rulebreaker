@@ -94,17 +94,27 @@ def _edits(engine: Engine, word: tuple[Move, ...], rule: str) -> Iterator[Edit]:
     action = engine.model.actions[index]
     writes: dict[str, str] = {}
     setters: dict[str, int] = {}
-    # Rewriting a conditional post-value as an unconditional pre-value is unsound.
+    fired = engine.replay(word).steps[-1].effects
+    branches: dict[str, str] = {}
     for j, effect in enumerate(action.effects):
         if isinstance(effect, SetEffect) and effect.set in expr.refs:
             path = ("actions", index, "effects", j)
+            setters[effect.set] = j
             cond = engine.compiled.expressions[(*path, "if")]
-            if cond.refs or not cond.evaluate({}):
-                return
+            if cond.refs:
+                predicate = _formula(cond, {})
+                if predicate is None:
+                    return
+                branches[effect.set] = (
+                    predicate if fired[j].fired else f"(not ({predicate}))"
+                )
+            if not fired[j].fired:
+                continue  # The pre-state value survives on this branch.
             value = _formula(engine.compiled.expressions[(*path, "value")], {})
             if value is None:
                 return
-            writes[effect.set], setters[effect.set] = value, j
+            writes[effect.set] = value
+    branch = " and ".join(f"({test})" for test in dict.fromkeys(branches.values()))
     formula = _formula(expr, writes)
     guard = _formula(engine.compiled.expressions[("actions", index, "guard")], {})
     if (
@@ -113,6 +123,8 @@ def _edits(engine: Engine, word: tuple[Move, ...], rule: str) -> Iterator[Edit]:
         and guard is not None
         and expr.refs <= engine.model.state.keys()
     ):
+        if branch:
+            formula = f"(not ({branch})) or ({formula})"
         yield Edit(
             ("actions", index, "guard"), action.guard, f"({guard}) and ({formula})", 1
         )
@@ -130,15 +142,22 @@ def _edits(engine: Engine, word: tuple[Move, ...], rule: str) -> Iterator[Edit]:
             continue
         prefix = ("actions", index, "effects")
         if target in setters:
+            # An existing assignment cannot be specialized by appending another
+            # writer. Its current condition must cover just the observed branch.
+            if target not in writes or branches.keys() - {target}:
+                continue
             j = setters[target]
             effect = action.effects[j]
             assert isinstance(effect, SetEffect)
             yield Edit((*prefix, j, "value"), effect.value, formula, 1)
         elif len(action.effects) < 64:
+            assignment = {"set": target, "value": formula}
+            if branch:
+                assignment["if"] = branch
             yield Edit(
                 (*prefix, len(action.effects)),
                 None,
-                {"set": target, "value": formula},
+                assignment,
                 1,
             )
 

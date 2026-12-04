@@ -58,9 +58,15 @@ def _initial(
     return state, check.observe(state, None, None)
 
 
-def _attach(witness: Witness, path: list[Choice]) -> Witness:
+def _attach(
+    check: IntentCheck | ReferenceCheck, witness: Witness, path: list[Choice]
+) -> Witness:
+    locations = witness.locations
+    if isinstance(check, IntentCheck) and witness.kind in {"invariant", "transition"}:
+        locations = check.value_locations(witness, [ch.candidate for ch in path])
     return witness.model_copy(
         update={
+            "locations": locations,
             "moves": [BoardMove.of(ch.candidate) for ch in path],
             "reference_moves": [
                 BoardMove.of(ch.reference) for ch in path if ch.reference is not None
@@ -125,7 +131,9 @@ def verify_board(
         initial, witness = _initial(check, initial)
         parents: dict[World, tuple[World, Choice] | None] = {initial: None}
         if witness:
-            return result("CONFIRMED", "replayed_initial_state", witness)
+            return result(
+                "CONFIRMED", "replayed_initial_state", _attach(check, witness, [])
+            )
         queue = deque([(initial, 0)])
         horizon = False
         stalled = False
@@ -146,7 +154,7 @@ def verify_board(
                     return result(
                         "CONFIRMED",
                         "reachable_counterexample",
-                        _attach(witness, [*_path(parents, world), choice]),
+                        _attach(check, witness, [*_path(parents, world), choice]),
                     )
                 legal |= successor is not None
                 if successor is not None and successor not in parents:
@@ -198,7 +206,7 @@ def replay_board_witness(
             if successor is not None:
                 world = successor
         return found is not None and json.dumps(
-            _attach(found, path).model_dump(), sort_keys=True
+            _attach(check, found, path).model_dump(), sort_keys=True
         ) == json.dumps(witness.model_dump(), sort_keys=True)
     except ValueError:
         return False

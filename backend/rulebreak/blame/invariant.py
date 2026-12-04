@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from rulebreak.dsl.schema import ContributionEffect, RewardEffect, SetEffect
 from rulebreak.dsl.source import Path
-from rulebreak.engine import Engine, Move
+from rulebreak.engine import Engine, Move, Step
 
 
 def invariant_sources(
@@ -18,15 +18,23 @@ def invariant_sources(
         raise ValueError("The trace does not witness this invariant.")
     actor, _, index = rule.split(".")
     equality: Path = ("invariants", int(index))
-    positions = [equality]
+    refs = engine.compiled.expressions[equality].refs
+    return (equality, *state_sources(engine, actor, refs, trace.steps))
+
+
+def state_sources(
+    engine: Engine, actor: str, refs: frozenset[str] | set[str], steps: tuple[Step, ...]
+) -> tuple[Path, ...]:
+    """Slice the queried actor's named observations at the end of an accepted prefix."""
+    positions: list[Path] = []
     fields = set(engine.model.state) | set(engine.contribution_names) | {"reward"}
 
     def slot(owner: str, field: str) -> tuple[str, str]:
         return ("shared" if field in engine.shared_names else "actor." + owner, field)
 
-    needed = {slot(actor, k) for k in engine.compiled.expressions[equality].refs}
+    needed = {slot(actor, k) for k in refs & fields}
     actions = {a.id: i for i, a in enumerate(engine.model.actions)}
-    for step in reversed(trace.steps):
+    for step in reversed(steps):
         action = engine.model.actions[actions[step.move.action]]
         base: Path = ("actions", actions[action.id])
         reads: set[str] = set()

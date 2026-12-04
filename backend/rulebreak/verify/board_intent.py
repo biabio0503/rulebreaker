@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from rulebreak.blame.invariant import state_sources
 from rulebreak.dsl.compiler import field_type
 from rulebreak.dsl.expressions import (
     BOOL,
@@ -13,15 +14,16 @@ from rulebreak.dsl.expressions import (
     TypeSpec,
     parse_expression,
 )
+from rulebreak.dsl.source import Path
 from rulebreak.engine import Engine, Move, State, Step
 
 from .board_types import (
     BoardProperty,
     Choice,
-    Kind,
     Location,
     Witness,
     World,
+    location,
     move_key,
     precise,
     rule_locations,
@@ -161,21 +163,13 @@ class IntentCheck:
         observed = {k: after[k] for k in sorted(prop.expect.refs)}
         if step is not None:
             observed["step_reason"] = step.reason
-        if kind == "invariant" and step is None:
-            responsible = []
-            for name in sorted(prop.expect.refs):
-                category: Kind = (
-                    "state"
-                    if name in self.c.model.state
-                    else "reward"
-                    if name == "reward"
-                    else "contribution"
-                )
-                responsible.extend(
-                    rule_locations(self.c, "candidate", None, category, name)
-                )
-        else:
-            responsible = rule_locations(self.c, "candidate", step, kind, None)
+        # Value provenance needs the complete accepted prefix, known only after BFS
+        # reconstructs this witness. Permission/terminal diagnostics point to a rule.
+        responsible = (
+            []
+            if kind in {"invariant", "transition"}
+            else rule_locations(self.c, "candidate", step, kind, None)
+        )
         return Witness(
             kind=kind,
             property_id=prop.source.id,
@@ -188,6 +182,55 @@ class IntentCheck:
                 *responsible,
             ],
         )
+
+    def value_locations(self, witness: Witness, moves: list[Move]) -> list[Location]:
+        """Explain a violated predicate from the states it actually read."""
+        steps = self.c.replay(moves).steps
+        actor = witness.actor
+        intent_locations = list(witness.locations)
+        paths: list[Path] = []
+        if witness.kind == "invariant":
+            prop = next(p for p in self.states if p.source.id == witness.property_id)
+            paths.extend(
+                state_sources(self.c, actor, prop.when.refs | prop.expect.refs, steps)
+            )
+        else:
+            move = steps[-1].move
+            prop = next(
+                p for p in self.edges[move.action] if p.source.id == witness.property_id
+            )
+            fields = (
+                set(self.c.model.state) | set(self.c.contribution_names) | {"reward"}
+            )
+            pre = {
+                name.removeprefix("pre_") if name not in fields else name
+                for name in prop.when.refs
+            }
+            post: set[str] = set()
+            for name in prop.expect.refs:
+                if name in fields:
+                    post.add(name)
+                elif name.startswith("pre_"):
+                    pre.add(name[4:])
+                elif name.startswith("post_"):
+                    post.add(name[5:])
+            paths.extend(state_sources(self.c, actor, post, steps))
+            paths.extend(state_sources(self.c, actor, pre, steps[:-1]))
+            index = next(
+                i for i, a in enumerate(self.c.model.actions) if a.id == move.action
+            )
+            base: Path = ("actions", index)
+            paths.append((*base, "id"))
+            used_params = (prop.when.refs | prop.expect.refs) & dict(move.params).keys()
+            paths.extend((*base, "params", key) for key in sorted(used_params))
+        if prop.source.when is not True:
+            intent_locations.append(
+                Location(side="intent", path=["properties", prop.index, "when"])
+            )
+        return intent_locations + [
+            location(self.c.compiled, "candidate", path)
+            for path in dict.fromkeys(paths)
+        ]
 
     def observe(self, world: World, cm: Step | None, rm: Step | None) -> Witness | None:
         for p in self.states:

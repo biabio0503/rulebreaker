@@ -45,6 +45,44 @@ def run(raw, **kwargs):
     return repair_board(compiled, hunt, **kwargs)
 
 
+def test_repair_conditionally_transfers_stock_and_preserves_the_optional_pass():
+    game = exchange()
+    take = game["actions"][0]
+    take["params"] = {"send": {"type": "bool", "initial": False}}
+    take["effects"][0]["if"] = "send"
+    result = run(game)
+    assert result.status == "CANDIDATES"
+    assert result.candidates
+    for candidate in result.candidates:
+        engine = Engine(compile_model(candidate.source))
+        for first in (False, True):
+            for second in (False, True):
+                trace = engine.replay(
+                    [Move("p", "take", (("send", n),)) for n in (first, second)]
+                )
+                assert all(step.allowed for step in trace.steps)
+                assert engine.snapshot(trace.final, "p")["state"] == {
+                    "left": 4 - first - second,
+                    "right": first + second,
+                }
+        assert candidate.progress_moves > 0
+
+
+def test_one_branch_fix_is_rejected_when_the_opposite_branch_breaks_conservation():
+    game = exchange()
+    take = game["actions"][0]
+    take["params"] = {
+        k: {"type": "bool", "initial": False} for k in ("debit", "credit")
+    }
+    take["effects"] = [
+        {"set": "left", "value": "left - 1", "if": "debit"},
+        {"set": "right", "value": "right + 1", "if": "credit"},
+    ]
+    result = run(game)
+    assert result.status == "NO_VERIFIED_CANDIDATE"
+    assert not result.candidates
+
+
 def test_missing_transfer_repaired_without_denial_or_erasing_the_invariant():
     model = exchange()
     result = run(model)
