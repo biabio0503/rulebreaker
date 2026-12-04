@@ -69,3 +69,8 @@ Python 3.11.18: .venv/bin/pytest -q tests/test_examples.py tests/test_toolchain.
 ## Round 3 · 결정론적 상태 전이
 - docs/evidence/round-3/engine.log: CPython 3.11.18, 엔진 테스트 25 passed, 문장 198/198 및 분기 64/64. 원자 적용 순서 120개, 독립 해석기와 418개 경로 1,672개 중간 상태 대조. T-03 및 ALG-001 VERIFIED. 핵심 누적 회귀 115 passed.
 - Round 2 추가 독립 검토 및 가변 모델 복제 격리: docs/evidence/round-2/review-regression.log, 116 passed. 세 작업과 한 필수 요구사항이 VERIFIED. FR-004 브라우저 검증은 대기.
+
+## Round 5 · 동일 기여도 탐색
+- D=8, S=50000, T=10s. 세 사례의 최고 차이 40/90/0; 각각 42/9/65 상태 방문, 비교 가능한 signature 6/1/28. 5회씩 반복한 원시 측정은 docs/evidence/round-5/perf-smoke.log. 머신에서 가장 큰 p95 0.00172s 이내. API·브라우저 지연 시간과 구분한다.
+- 19개 검색 테스트 통과. 32개 생성 사례, 비메모 전수 오라클, 최단 사전식 witness, 이전 Z3 결과, D/S/cancel 경계를 교차 확인. docs/evidence/round-5/differential.log. ALG-002/T-05 VERIFIED.
+- 최초 상태 해시, 행위자별 전체 기여 원장, 공유 상태 및 명시된 최종 context를 고정한다. 한 사람의 행동열은 행위자를 고정하고, 복수 행위자가 등장한 경로는 순서 전체가 같은 경우에 비교한다.
