@@ -18,6 +18,7 @@ import {
 import RuleForm from "./RuleForm";
 import DraftPanel from "./DraftPanel";
 import GoldenEditor from "./GoldenEditor";
+import BoardPanel from "./BoardPanel";
 
 const newPolicy: RuleModel = {
   schema_version: 1,
@@ -311,6 +312,19 @@ export default function Studio({
             )}
           </div>
         )}
+        <BoardPanel
+          source={source}
+          ready={Boolean(current)}
+          goldens={goldens}
+          onJump={jump}
+          onApply={(value) => {
+            setSource(value);
+            setFormDirty(false);
+            setValidated(null);
+            setError(null);
+            setTab("YAML");
+          }}
+        />
         <GoldenEditor
           rows={goldens}
           model={model}

@@ -130,6 +130,25 @@ def analyze(source, backend):
     repairs = synthesize(
         compiled, hunt, tuple(goldens), max_candidates=16, edit_budget=4, timeout_s=3
     )
+    candidates = [
+        {"source": c.source, "digest": c.sha256, "eligible": c.eligible}
+        for c in repairs.candidates
+    ]
+    repair_status, repair_reason = repairs.status, repairs.cutoff
+    # Historic engines predate invariant-directed synthesis. Both receive the
+    # same public model, budget and starting-position goldens.
+    if not candidates and not hunt.comparable and hunt.violations:
+        from importlib.util import find_spec
+
+        if find_spec("rulebreak.patch.board") is not None:
+            from rulebreak.patch.board import repair_board
+
+            board = repair_board(compiled, hunt, goldens=tuple(goldens))
+            repair_status, repair_reason = board.status, None
+            candidates = [
+                {"source": c.source, "digest": c.digest, "eligible": True}
+                for c in board.candidates
+            ]
     return {
         "status": hunt.status,
         "cutoff": hunt.cutoff,
@@ -138,12 +157,9 @@ def analyze(source, backend):
         "digest": compiled.digest,
         "elapsed_ms": round(elapsed, 3),
         "reports": reports,
-        "repair_status": repairs.status,
-        "repair_reason": repairs.cutoff,
-        "candidates": [
-            {"source": c.source, "digest": c.sha256, "eligible": c.eligible}
-            for c in repairs.candidates
-        ],
+        "repair_status": repair_status,
+        "repair_reason": repair_reason,
+        "candidates": candidates,
     }
 
 

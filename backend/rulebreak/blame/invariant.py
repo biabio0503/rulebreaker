@@ -1,0 +1,76 @@
+"""Backward data and control dependencies for one independently replayable witness."""
+
+from __future__ import annotations
+
+from rulebreak.dsl.schema import ContributionEffect, RewardEffect, SetEffect
+from rulebreak.dsl.source import Path
+from rulebreak.engine import Engine, Move
+
+
+def invariant_sources(
+    engine: Engine, rule: str, moves: tuple[Move, ...]
+) -> tuple[Path, ...]:
+    """Return source paths that supplied or retained values in the failing actor's view."""
+    trace = engine.replay(moves)
+    if rule not in engine.invariants(trace.final) or not all(
+        s.allowed for s in trace.steps
+    ):
+        raise ValueError("The trace does not witness this invariant.")
+    actor, _, index = rule.split(".")
+    equality: Path = ("invariants", int(index))
+    positions = [equality]
+    fields = set(engine.model.state) | set(engine.contribution_names) | {"reward"}
+
+    def slot(owner: str, field: str) -> tuple[str, str]:
+        return ("shared" if field in engine.shared_names else "actor." + owner, field)
+
+    needed = {slot(actor, k) for k in engine.compiled.expressions[equality].refs}
+    actions = {a.id: i for i, a in enumerate(engine.model.actions)}
+    for step in reversed(trace.steps):
+        action = engine.model.actions[actions[step.move.action]]
+        base: Path = ("actions", actions[action.id])
+        reads: set[str] = set()
+        assigned: set[tuple[str, str]] = set()
+        relevant = False
+        for i, (effect, event) in enumerate(
+            zip(action.effects, step.effects, strict=True)
+        ):
+            key = "value"
+            if isinstance(effect, SetEffect):
+                target = effect.set
+            elif isinstance(effect, ContributionEffect):
+                target = effect.add_contribution
+            else:
+                assert isinstance(effect, RewardEffect)
+                target, key = "reward", "add_reward"
+            current = slot(step.move.actor, target)
+            if current not in needed:
+                continue
+            relevant = True
+            path = (*base, "effects", i)
+            for tail in ("if", key) if event.fired else ("if",):
+                item = (*path, tail)
+                if item in engine.compiled.spans:
+                    positions.append(item)
+                reads.update(engine.compiled.expressions[item].refs)
+            if event.fired and isinstance(effect, SetEffect):
+                assigned.add(current)
+        if relevant:
+            guard = (*base, "guard")
+            if guard in engine.compiled.spans:
+                positions.append(guard)
+            reads.update(engine.compiled.expressions[guard].refs)
+        needed.difference_update(assigned)
+        needed.update(slot(step.move.actor, k) for k in reads & fields)
+    for _, name in sorted(needed):
+        path = (
+            ("reward", "initial")
+            if name == "reward"
+            else (
+                "contribution" if name in engine.contribution_names else "state",
+                name,
+                "initial",
+            )
+        )
+        positions.append(path)
+    return tuple(dict.fromkeys(positions))

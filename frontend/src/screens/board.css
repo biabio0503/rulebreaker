@@ -1,0 +1,58 @@
+.board-panel summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.board-panel fieldset {
+  border: 0;
+  padding: 0;
+  margin: 14px 0;
+  min-width: 0;
+}
+.board-panel label {
+  display: grid;
+  gap: 5px;
+}
+.board-panel input,
+.board-panel textarea,
+.board-panel select {
+  width: 100%;
+  min-width: 0;
+}
+.board-panel textarea {
+  font-family: monospace;
+}
+.board-controls,
+.board-property {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.board-panel button {
+  margin: 6px 5px 4px 0;
+}
+.board-finding {
+  border-top: 1px solid var(--line, #344150);
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+.board-panel pre {
+  white-space: pre-wrap;
+}
+.board-panel p {
+  line-height: 1.55;
+  margin: 8px 0;
+}
+.board-patches {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid var(--line, #344150);
+  border-radius: 8px;
+}
+.board-patches h4 {
+  margin: 0 0 10px;
+}
+.board-patches code {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}

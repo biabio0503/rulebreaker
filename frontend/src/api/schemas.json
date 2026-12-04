@@ -221,6 +221,47 @@
         ],
         "title": "ActorInt"
       },
+      "Alignment": {
+        "properties": {
+          "actions": {
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+              }
+            },
+            "type": "object",
+            "maxProperties": 32,
+            "title": "Actions"
+          },
+          "actors": {
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+              }
+            },
+            "type": "object",
+            "maxProperties": 4,
+            "title": "Actors"
+          },
+          "fields": {
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+              }
+            },
+            "type": "object",
+            "maxProperties": 96,
+            "title": "Fields"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Alignment",
+        "description": "Explicit reference-to-candidate identifier correspondence."
+      },
       "ApplyRequest": {
         "properties": {
           "parent_id": {
@@ -243,6 +284,502 @@
           "verification_id"
         ],
         "title": "ApplyRequest"
+      },
+      "BoardAnalysis": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "rules",
+              "intent",
+              "reference"
+            ],
+            "title": "Mode"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "digest": {
+            "type": "string",
+            "title": "Digest"
+          },
+          "reference_digest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Digest"
+          },
+          "bounds": {
+            "$ref": "#/components/schemas/BoardBounds"
+          },
+          "visited": {
+            "type": "integer",
+            "title": "Visited"
+          },
+          "coverage": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Coverage"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/BoardFinding"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "omitted": {
+            "type": "integer",
+            "title": "Omitted",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "status",
+          "reason",
+          "digest",
+          "bounds",
+          "visited",
+          "findings"
+        ],
+        "title": "BoardAnalysis"
+      },
+      "BoardBounds": {
+        "properties": {
+          "depth": {
+            "type": "integer",
+            "maximum": 16,
+            "minimum": 0,
+            "title": "Depth",
+            "default": 8
+          },
+          "states": {
+            "type": "integer",
+            "maximum": 200000,
+            "minimum": 1,
+            "title": "States",
+            "default": 50000
+          },
+          "seconds": {
+            "type": "number",
+            "maximum": 60,
+            "exclusiveMinimum": 0,
+            "title": "Seconds",
+            "default": 10
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "BoardBounds"
+      },
+      "BoardFinding": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "CONFIRMED",
+              "POTENTIAL"
+            ],
+            "title": "Status"
+          },
+          "rule": {
+            "type": "string",
+            "title": "Rule"
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected"
+          },
+          "actual": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual"
+          },
+          "locations": {
+            "items": {
+              "$ref": "#/components/schemas/rulebreak__verify__board_types__Location"
+            },
+            "type": "array",
+            "title": "Locations"
+          },
+          "simulation": {
+            "$ref": "#/components/schemas/Simulation"
+          },
+          "reference_trace": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Simulation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "status",
+          "rule",
+          "locations",
+          "simulation"
+        ],
+        "title": "BoardFinding"
+      },
+      "BoardInput": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 262144,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "rules",
+              "intent",
+              "reference"
+            ],
+            "title": "Mode"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 262144,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "properties": {
+            "items": {
+              "$ref": "#/components/schemas/BoardProperty"
+            },
+            "type": "array",
+            "maxItems": 64,
+            "title": "Properties"
+          },
+          "alignment": {
+            "$ref": "#/components/schemas/Alignment"
+          },
+          "bounds": {
+            "$ref": "#/components/schemas/BoardBounds"
+          },
+          "goldens": {
+            "items": {
+              "$ref": "#/components/schemas/Golden"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Goldens"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "mode"
+        ],
+        "title": "BoardInput"
+      },
+      "BoardPatchDTO": {
+        "properties": {
+          "digest": {
+            "type": "string",
+            "title": "Digest"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "rule": {
+            "type": "string",
+            "title": "Rule"
+          },
+          "edits": {
+            "items": {
+              "$ref": "#/components/schemas/EditDTO"
+            },
+            "type": "array",
+            "title": "Edits"
+          },
+          "progress_moves": {
+            "type": "integer",
+            "title": "Progress Moves"
+          },
+          "protected_steps": {
+            "type": "integer",
+            "title": "Protected Steps"
+          },
+          "visited": {
+            "type": "integer",
+            "title": "Visited"
+          },
+          "verification": {
+            "type": "string",
+            "title": "Verification"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "digest",
+          "source",
+          "rule",
+          "edits",
+          "progress_moves",
+          "protected_steps",
+          "visited",
+          "verification",
+          "reason"
+        ],
+        "title": "BoardPatchDTO"
+      },
+      "BoardProperty": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "invariant",
+              "permission",
+              "transition",
+              "terminal",
+              "response"
+            ],
+            "title": "Kind"
+          },
+          "actor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor"
+          },
+          "action": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action"
+          },
+          "params": {
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "type": "object",
+            "maxProperties": 4,
+            "title": "Params"
+          },
+          "when": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "When",
+            "default": true
+          },
+          "expect": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Expect"
+          },
+          "within": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 16,
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Within"
+          },
+          "exempt_when": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Exempt When",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "expect"
+        ],
+        "title": "BoardProperty"
+      },
+      "BoardRepairOutput": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "rules",
+              "intent",
+              "reference"
+            ],
+            "title": "Mode"
+          },
+          "bounds": {
+            "$ref": "#/components/schemas/BoardBounds"
+          },
+          "golden_total": {
+            "type": "integer",
+            "title": "Golden Total"
+          },
+          "source_digest": {
+            "type": "string",
+            "title": "Source Digest"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "attempted": {
+            "type": "integer",
+            "title": "Attempted"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/BoardPatchDTO"
+            },
+            "type": "array",
+            "title": "Candidates"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "bounds",
+          "golden_total",
+          "source_digest",
+          "status",
+          "attempted",
+          "candidates"
+        ],
+        "title": "BoardRepairOutput"
       },
       "BoolField": {
         "properties": {
@@ -921,6 +1458,25 @@
         ],
         "title": "Expected"
       },
+      "FinishInput": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 262144,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "bounds": {
+            "$ref": "#/components/schemas/BoardBounds"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source"
+        ],
+        "title": "FinishInput"
+      },
       "Golden": {
         "properties": {
           "id": {
@@ -1595,40 +2151,6 @@
           "summary"
         ],
         "title": "LinkedRun"
-      },
-      "Location": {
-        "properties": {
-          "path": {
-            "items": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "integer"
-                }
-              ]
-            },
-            "type": "array",
-            "title": "Path"
-          },
-          "line": {
-            "type": "integer",
-            "title": "Line"
-          },
-          "column": {
-            "type": "integer",
-            "title": "Column"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "path",
-          "line",
-          "column"
-        ],
-        "title": "Location"
       },
       "Model": {
         "properties": {
@@ -3434,7 +3956,7 @@
           },
           "spans": {
             "items": {
-              "$ref": "#/components/schemas/Location"
+              "$ref": "#/components/schemas/rulebreak__api__models__Location"
             },
             "type": "array",
             "title": "Spans"
@@ -3725,6 +4247,96 @@
           "actor_schedule"
         ],
         "title": "WitnessSummary"
+      },
+      "rulebreak__api__models__Location": {
+        "properties": {
+          "path": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Path"
+          },
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "column": {
+            "type": "integer",
+            "title": "Column"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "path",
+          "line",
+          "column"
+        ],
+        "title": "Location"
+      },
+      "rulebreak__verify__board_types__Location": {
+        "properties": {
+          "side": {
+            "type": "string",
+            "enum": [
+              "candidate",
+              "reference",
+              "intent"
+            ],
+            "title": "Side"
+          },
+          "path": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Path"
+          },
+          "line": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line"
+          },
+          "column": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Column"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "side",
+          "path"
+        ],
+        "title": "Location"
       }
     }
   }
