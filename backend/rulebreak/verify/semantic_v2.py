@@ -38,6 +38,7 @@ from .semantic_types import (
     SemanticRequest,
     SemanticResult,
     SemanticWitness,
+    StateObservation,
     Status,
     TraceFrame,
 )
@@ -504,11 +505,36 @@ def verify_semantic(
         ordered = [machine.attribute(found[k]) for k in keys]
         if ordered:
             status = ordered[0].certainty
+        additional: list[StateObservation] = []
+        if (
+            inputs_bound
+            and machine.edition
+            and request.state_observation_mode != "off"
+            and nstates
+        ):
+            observer: StateObserver | None = None
+            try:
+                check_time()
+                observer = StateObserver(
+                    machine.edition, request.state_observation_mode
+                )
+                for edge in observed_edges:
+                    check_time()
+                    observer.inspect(*edge)
+                check_time()
+            except _Cutoff as stop:
+                observation_limits.add(str(stop))
+            except ValueError:
+                # An unmatched branch's post-state can have an undefined finish
+                # expression. Its optional inspection cannot invalidate primary evidence.
+                observation_limits.add("evaluation_error")
+            if observer:
+                additional = observer.outputs(lambda n: _path(parents, n))
+                observation_limits.update(observer.limits)
         return SemanticResult(
             mode=request.mode,
-            state_observations=observer.outputs(lambda n: _path(parents, n))
-            if observer
-            else [],
+            state_observations=additional,
+            state_observation_limits=sorted(observation_limits),
             status=status,
             search_extent=extent,
             reason=reason,
@@ -530,7 +556,11 @@ def verify_semantic(
             else [],
         )
 
-    observer: StateObserver | None = None
+    # Buffer already executed, admitted edges. Field selection runs after all
+    # contract proofs, with only the original deadline's remaining time.
+    observed_edges: list[tuple[int, Choice, Step, Step, int | None]] = []
+    diagnostic_cells = MAX_EVIDENCE_CELLS
+    observation_limits: set[str] = set()
     inputs_bound = False
     try:
         check_time()
@@ -628,8 +658,6 @@ def verify_semantic(
                     reference_context[key] = context
 
         save(initial, 0)
-        if machine.edition and request.state_observation_mode != "off":
-            observer = StateObserver(machine.edition, request.state_observation_mode)
         choices = machine.choices
         # Discovery order is BFS order. The world/depth arrays also serve as the queue.
         while cursor < nstates:
@@ -660,13 +688,22 @@ def verify_semantic(
                 after, matches = machine.step(world, choice)
                 save(matches, node, choice)
                 dest = ids.get(after) if after is not None else None
-                if observer and machine.steps:
-                    observer.inspect(
-                        node,
-                        choice,
-                        *machine.steps,
-                        nstates if dest is None and after is not None else None,
-                    )
+                if machine.steps and "retention_limit" not in observation_limits:
+                    cs, rs = machine.steps
+                    if cs.allowed or rs.allowed:
+                        cost = (
+                            machine.snapshot_cells
+                            + 8 * (len(cs.effects) + len(rs.effects))
+                            + 8
+                        )
+                        if cost > diagnostic_cells:
+                            observation_limits.add("retention_limit")
+                        else:
+                            diagnostic_cells -= cost
+                            new_node = (
+                                nstates if dest is None and after is not None else None
+                            )
+                            observed_edges.append((node, choice, cs, rs, new_node))
                 if after is None:
                     continue
                 legal = True

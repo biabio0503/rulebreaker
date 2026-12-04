@@ -28,6 +28,7 @@ class Entry:
     node: int
     choice: Choice | None
     guard_field: bool
+    first_divergence: bool
     read_edge: tuple[int, Choice] | None = None
 
 
@@ -132,8 +133,13 @@ class StateObserver:
             if not edition.mandated("state." + r)
             and "state." + r not in edition.allowed
             and edition.c.model.state[c].scope == edition.r.model.state[r].scope
+            and edition.c.model.state[c].type == edition.r.model.state[r].type
         }
         self.shared = set(edition.r.shared_names)
+        self.ledger_names = {
+            "contribution." + c: "contribution." + r for r, c in edition.ledger.items()
+        }
+        self.limits: set[str] = set()
         self.entries: dict[Key, Entry] = {}
         self.origins: dict[int, dict[Owner, Key]] = {}
         self.seen_difference: set[int] = set()
@@ -162,16 +168,16 @@ class StateObserver:
                 for (owner, rf), source in origins.items():
                     who = e.r_actor[step.move.actor] if candidate else step.move.actor
                     if owner == who or rf in self.shared:
-                        self.mark(
-                            source,
-                            used.get(self.fields[rf] if candidate else rf, set()),
-                            node,
-                            choice,
-                        )
+                        kinds = used.get(self.fields[rf] if candidate else rf, set())
+                        if candidate:
+                            kinds = {
+                                self.ledger_names.get(kind, kind) for kind in kinds
+                            }
+                        self.mark(source, kinds, node, choice)
 
         guard: set[str] = set()
         site: str | int = "effect"
-        if cs and rs and split:
+        if self.focused and cs and rs and split:
             site, guard = self.rr.guard(rs) if cs.allowed else self.cr.guard(cs)
             if not cs.allowed:
                 guard = {r for r, c in e.fields.items() if c in guard}
@@ -204,14 +210,13 @@ class StateObserver:
                     continue
                 if moved:
                     divergent = True
-                if self.focused and (
-                    node in self.seen_difference
-                    or not moved
-                    or precise(cb[cf]) != precise(rb[rf])
-                ):
+                if self.focused and (not moved or precise(cb[cf]) != precise(rb[rf])):
                     continue
-                key = (owner, rf, action, site)
-                if key in self.entries or len(self.entries) >= SITE_LIMIT:
+                key = (owner, rf, action, site) if self.focused else (owner, rf, "", "")
+                if key in self.entries:
+                    continue
+                if len(self.entries) >= SITE_LIMIT:
+                    self.limits.add("site_limit")
                     continue
                 context = {
                     n: rb[n]
@@ -219,7 +224,10 @@ class StateObserver:
                     if n != rf
                     and "state." + n not in e.allowed
                     and ar == mover
-                    and precise(rb[n]) == precise(cb[e.fields[n]])
+                    and precise(rb[n])
+                    == precise(cb[e.fields[n]])
+                    == precise(rv[n])
+                    == precise(cv[e.fields[n]])
                 }
                 out = StateObservation(
                     actor=ac,
@@ -237,7 +245,9 @@ class StateObserver:
                     basis="permission" if split else ("effect" if cs else "initial"),
                     context=context,
                 )
-                self.entries[key] = Entry(out, node, choice, rf in guard)
+                self.entries[key] = Entry(
+                    out, node, choice, rf in guard, node not in self.seen_difference
+                )
                 following[field_owner] = key
         if new_node is not None:
             if self.focused and (divergent or node in self.seen_difference):
@@ -270,19 +280,24 @@ class StateObserver:
                 key=lambda pair: (
                     not pair[1].guard_field,
                     not bool(pair[1].output.read_by),
-                    pair[1].output.basis != "permission",
+                    not pair[1].first_divergence,
                 )
             )
-        result = []
+        result: list[StateObservation] = []
         seen: set[tuple[object, ...]] = set()
         for (owner, rf, action, site), entry in ranked:
             if self.focused:
                 signature = (
-                    (owner, rf, action, site) if entry.guard_field else (owner, rf)
+                    (owner, rf, action, site)
+                    if entry.guard_field
+                    else (owner, rf, entry.output.basis)
                 )
                 if signature in seen:
                     continue
                 seen.add(signature)
+            if len(result) == REPORT_LIMIT:
+                self.limits.add("report_limit")
+                break
             out = entry.output
             history = path(entry.node) + ([entry.choice] if entry.choice else [])
             out.moves = [BoardMove.of(c.candidate) for c in history]
@@ -297,6 +312,4 @@ class StateObserver:
                     BoardMove.of(c.reference) for c in route if c.reference
                 ]
             result.append(out)
-            if len(result) == REPORT_LIMIT:
-                break
         return result

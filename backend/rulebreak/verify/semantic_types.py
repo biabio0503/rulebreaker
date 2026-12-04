@@ -166,6 +166,9 @@ class StateObservation(Record):
 
 
 class SemanticResult(Record):
+    state_observation_limits: list[str] = Field(
+        default_factory=list, exclude_if=lambda limits: not limits
+    )
     state_observations: list[StateObservation] = Field(
         default_factory=list, exclude_if=lambda observations: not observations
     )
