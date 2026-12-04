@@ -1,0 +1,36 @@
+{
+  "baseline": "92a1eb4",
+  "prior_experiment": "8402145",
+  "candidate": "7011a8057b5fe8df7e3ca57bc6b191221310afca",
+  "decision": "focused for Studio C; API off by default for historical contracts",
+  "selection_inputs": [
+    "crosswalk-dev",
+    "v2-dev"
+  ],
+  "development_predictions": 291,
+  "development_summary_sha256": "55af4ecaf5563da19457af9e60342e617685de9a3078c503fe4ad41f6db9b5f1",
+  "development": {
+    "off": [
+      22,
+      64
+    ],
+    "all": [
+      61,
+      64
+    ],
+    "focused": [
+      62,
+      64
+    ],
+    "supplemental_reports": {
+      "all": 380,
+      "focused": 336
+    },
+    "normal_reports": {
+      "all": 129,
+      "focused": 77
+    }
+  },
+  "reason": "Most annotated cases on development, fewer automatic reports than first aligned difference per field, all observations replay and contract witnesses retained. First relevant rank does not consistently improve.",
+  "test": "Unchanged official 668 predictions and grades; public C compare both selectors, report per-case losses versus all, controls and costs. Evaluate frozen methods without tuning on public validation/final. No access to three sealed games."
+}
