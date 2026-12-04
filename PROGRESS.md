@@ -1,6 +1,6 @@
 # PROGRESS.md — 현재 상태 (2026-12-04 KST)
 ## 현재 상태
-로컬 `codex/dev`에서 10개 화면의 실제 API 흐름과 세 예제를 검증했다. 필수 요구사항 **22/24**, 필수 작업 **14/15**가 VERIFIED다. 라이선스 결정을 보류한 소유자의 지시에 따라 NFR-003, SEC-002, T-15는 BLOCKED다. 품질 교차검토 결과는 A 99.0, B 94.8, C 99.0이다. [검증 기록](EVALUATION.md) · [항목별 채점](docs/evidence/round-14/rubric-review.md)
+공개 `codex/dev` 커밋 `e141949`의 릴리스 검사, 제출 후보 ZIP 설치·실행, 브라우저 및 CI 검증을 마쳤다. **필수 요구사항 24/24, 필수 작업 15/15 VERIFIED**. 소유자가 2026 Junsuk Lee MIT 적용을 확정했다. 내부 교차평가는 A 99.0, B 99.0, C 98.5다. [라이선스 및 산출물 근거](docs/evidence/round-16/licenses.md) · [GitHub Actions](https://github.com/biabio0503/rulebreaker/actions/runs/47267080813)
 
 ## 요구사항 상태 / 추적
 코어 경로는 backend/rulebreak/, 테스트는 tests/와 frontend/tests/e2e/, round 경로는 docs/evidence/ 기준.
@@ -27,9 +27,9 @@
 | UI-001 | P1 | T-09 T-11 T-12 T-13 T-14 | VERIFIED | frontend/src/ | 22 Playwright tests, 2 desktop viewports | round-14/browser-review.md |
 | NFR-001 | P1 | T-01 T-15 | VERIFIED | README.md, uv.lock, frontend lock | clean clone setup + 3-case README smoke | round-15/clean-checkout.md |
 | NFR-002 | P1 | T-05 T-07 T-14 | VERIFIED | search/, patch/, worker/ | scripts/benchmark.py, test_jobs.py | round-14/independent-benchmark.json |
-| NFR-003 | P1 | T-14 T-15 | BLOCKED | CI, README, scripts/audit_tree.py | archive matches source; mandatory LICENSE missing | round-15/candidate-release.json |
+| NFR-003 | P1 | T-14 T-15 | VERIFIED | CI, README, scripts/audit_tree.py, scripts/check_license_artifacts.py | clean Linux CI, macOS ZIP install/run, source/wheel/sdist/web notices | round-16/source-audit.json, round-16/licenses.md |
 | SEC-001 | P0 | T-02 T-04 T-14 | VERIFIED | dsl/source.py, api/security.py, worker/ | compiler/HTTP/worker negatives, dependency audit | round-2, round-4, round-14 |
-| SEC-002 | P1 | T-10 T-14 T-15 | BLOCKED | THIRD_PARTY_NOTICES.md, docs/third-party/ | inventory + advisory audit | 프로젝트 라이선스 결정 보류 |
+| SEC-002 | P1 | T-10 T-14 T-15 | VERIFIED | LICENSE, LICENSES/, REFERENCES.md, docs/third-party/, scripts/oss_inventory.py | MIT, upstream hashes, policy negatives, local export/delete, scoped distribution gates | round-16/licenses.md, round-15/clean-checkout.md |
 | ALG-006 | P2 | T-16 | TODO | — | — | — |
 | FR-014 | P3 | T-17 | TODO | — | — | — |
 ## 작업 현황
@@ -49,7 +49,7 @@
 | T-12 | P1 | VERIFIED | frontend/src/screens/ | round-12/review.md, review-playwright.log | T-13 |
 | T-13 | P1 | VERIFIED | report/, api/reports.py, ReportScreen.tsx | round-13/report-tests.log, report.spec.ts | T-14 |
 | T-14 | P1 | VERIFIED | round-14/, round-15/ | local CI gates, benchmark, 3 cases, 22 E2E, 92.02% branch coverage | T-15 |
-| T-15 | P1 | BLOCKED | README, THIRD_PARTY_NOTICES.md, audit_tree.py | round-15/candidate-release.json | 소유자 라이선스 결정과 공개 릴리스 |
+| T-15 | P1 | VERIFIED | README, LICENSE, notices, pinned CI, source ZIP checks | round-16/, GitHub-hosted CI, extracted ZIP | 소스·배포 범위 변경 시 고지 재검토 |
 | T-16 | P2 | TODO | — | — | T-08 |
 | T-17 | P3 | TODO | — | — | T-13 |
 진행 중인 작업과 잔여 gate는 위 표에서 추적한다.
@@ -89,3 +89,7 @@ Round 1 gate: Python 3.11.18의 사례·스키마·설치 테스트 20 passed. n
 - 5235ee5의 새 Git 사본과 ZIP 추출본을 각각 설치해 기본 포트에서 세 모델을 실행했다. 두 설치본 모두 Python 230개와 Chromium 22개가 통과했다. 코어 분기 565/614. [명령과 로그](docs/evidence/round-15/clean-checkout.md)
 - 알고리즘 검토에서 발견한 잘못된 PASS를 포함한 세 결함과 화면의 격차 해소 표시를 고쳤다. 수정과 회귀 증거는 [독립 검토](docs/evidence/round-14/independent-review.md)와 [브라우저 검토](docs/evidence/round-14/browser-review.md)에 있다.
 - D-09. 검증한 커밋 자체의 ZIP에 그 ZIP의 해시를 넣으면 해시가 다시 바뀐다. 전달 ZIP의 Git 커밋·SHA-256·검증 결과를 같은 폴더의 별도 인수 기록에 둔다. 소유자 결정 후 LICENSE를 포함한 새 커밋에서 같은 감사를 다시 수행하고 공개 반영을 확인해야 한다.
+
+## 라이선스 정책 및 제출 후보 · 2026-12-04 KST
+
+소유자의 MIT 선택으로 D-08의 보류 조건이 해소됐다. 270개 잠금/빌드 의존성 위치와 21개 도구·데이터·선택 연동 기록을 대조했다. 최초 원격 CI는 두 권리자 항목이 요약표와 달라 실제로 실패했고, 수정 커밋 e141949에서 모든 필수 검사가 통과했다. 수치와 남은 조사 한계는 [Round 16](docs/evidence/round-16/licenses.md)에 있다. 공개 위치는 codex/dev이며 수업에 대한 제출 행위는 별도다. 최종 ZIP 커밋·SHA-256·실행 결과는 ZIP 옆 검증 기록으로 제공한다.

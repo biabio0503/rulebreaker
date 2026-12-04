@@ -79,7 +79,7 @@ OpenAPI 계약을 수정한 경우 `frontend`에서 `npm ci --prefix scripts/con
 
 직접 구현한 부분은 규칙 언어의 의미, 기여도 비교 탐색, 재현 축소, 후보 생성과 보존 검증이다. 외부 라이브러리의 버전, 출처, 라이선스와 사용 범위는 [의존성 고지](THIRD_PARTY_NOTICES.md)에 있다. RuleBreak가 직접 작성한 코드와 문서, 합성 예제에는 MIT License가 적용된다. 저작권자는 Junsuk Lee(2026)다. 복사·수정·배포할 때 저작권 문구와 허가 고지를 보존한다. 외부 구성 요소는 각각의 원래 조건을 따른다. [MIT 원문](LICENSE) · [구현 및 참고 출처](REFERENCES.md) · [원저작자 고지](LICENSES/)
 
-설계 기록의 공개 원격은 [biabio0503/rulebreaker](https://github.com/biabio0503/rulebreaker)이다. 로컬 개발 브랜치와 공개 저장소의 반영 여부는 별개다. 자연어 문형과 선택적 로컬 모델 설정은 [초안 작성 안내](docs/drafting.md)에 있다.
+검증한 구현은 GitHub 개발 브랜치에 있다. [biabio0503/rulebreaker · codex/dev](https://github.com/biabio0503/rulebreaker/tree/codex/dev). 자연어 문형과 선택적 로컬 모델 설정은 [초안 작성 안내](docs/drafting.md)에 있다.
 
 상태 키, 다중 행위자 비교, 1-minimal 재현, Pareto 순위와 계산 비용은 [알고리즘 설명](docs/algorithms.md)에서 확인할 수 있다.
 

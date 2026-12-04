@@ -129,3 +129,11 @@ Python 3.11.18: .venv/bin/pytest -q tests/test_examples.py tests/test_toolchain.
 | 완료 차단 | **NFR-003, SEC-002, T-15 BLOCKED**. 프로젝트 LICENSE가 없어 release 검사는 exit 1이었다. 공개 원격에 이 구현과 최신 README가 반영된 상태도 검증할 수 없다. 필수 요구사항 22/24, P0/P1 작업 14/15 VERIFIED. 프로젝트 완료 및 제출 판정은 보류한다. [실패 원본](docs/evidence/round-15/candidate-release.json) |
 
 여기 기록된 clean clone·ZIP의 제품 커밋은 `5235ee5`다. 근거 문서까지 포함한 전달 사본은 최종 커밋에서 다시 생성하며, 대상 커밋과 ZIP 해시·추출 후 실행 결과는 ZIP 옆의 검증 기록으로 식별한다. 소유자가 라이선스를 결정하고 공개 범위를 승인하면 LICENSE를 포함한 커밋에서 재검증하고 공개 저장소를 확인해야 한다.
+
+## Round 16 · MIT 승인, 원본 전수조사 및 배포 검증
+
+- 소유자의 지정에 따라 자체 저작물에 2026 Junsuk Lee MIT를 적용했다. [LICENSE](LICENSE) · [출처 분류](REFERENCES.md) · [자동 검증 절차](THIRD_PARTY_NOTICES.md)
+- 공식 Python sdist·기준 wheel 118개, npm 고유 배포본 205개의 원본 무결성과 고지를 대조했다. 270개 의존성 사용 위치와 도구·데이터·선택 연동 21개를 기록하고 소스 ZIP, Python 패키지, 브라우저 번들의 코드와 실제 동봉 고지를 각각 검사했다. 배포본에 이름이 없는 권리자와 선택하지 않은 모델의 라이선스는 별도 상태로 남겼다. [검증 결과와 한계](docs/evidence/round-16/licenses.md)
+- I16-01~04. 독립 검토 중 불완전한 wheel/sdist/정적 빌드, 별도 workflow, 잠금 wheel 변경, 새 자산에 대한 초기 검사 누락을 재현했다. 실제 배포 멤버, 원본 바이트, 전체 workflow와 자산 등록을 검사하도록 수정했다. I16-05. 최초 GitHub Actions와 ZIP의 권리자 표 불일치 실패를 유지하고 e141949에서 갱신·재검증했다. [실패와 회귀](docs/evidence/round-16/licenses.md)
+- 독립 ZIP 환경에서 README의 세 사례와 서버를 확인했다. Linux 원격 CI 및 macOS 추출본 모두 Python 251개, Chromium 22개, 코어 분기 92.02% 통과. Vitest 4개, 린트·타입·OpenAPI 동기화, 제출 ZIP 필수 파일·내용·비밀 패턴, 실제 wheel/sdist/웹 고지 검사도 통과했다. NFR-003, SEC-002, T-15 VERIFIED로 갱신했다. 필수 요구사항 24/24, P0/P1 작업 15/15. [GitHub CI](https://github.com/biabio0503/rulebreaker/actions/runs/47267080813) · [ZIP 검사](docs/evidence/round-16/source-audit.json)
+- RUBRIC 항목별 갱신. A1~A4는 이전 교차검토 근거와 동일해 **99.0/100**이다. B1은 25×24/24=25, B2=25, B3=19.5, B4=20(호스팅된 Linux CI와 별도 ZIP 회귀), B5=9.5(4+3+2.5)로 **B 99.0/100**이다. C1=30, C2=25, C3=24.5, C4=19(6+4.5+5+3.5)로 **C 98.5/100**이다. 배포 문서와 유지보수 항목의 독립 검토는 상류 원문의 명시 범위 및 배포 형태가 바뀔 때 필요한 수동 조사 비용을 감점했다. 채점은 프로젝트 팀의 교차검토이며 교수자 또는 외부 법률 인증이 아니다. [이전 항목별 근거](docs/evidence/round-14/rubric-review.md) · [새 검증 근거](docs/evidence/round-16/licenses.md)

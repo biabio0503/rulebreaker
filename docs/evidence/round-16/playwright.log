@@ -1,0 +1,37 @@
+[WebServer] INFO:     Started server process [35857]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+[WebServer] (node:35881) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 22 tests using 1 worker
+
+(node:35882) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-1280] › tests/e2e/analysis.spec.ts:4:1 › 실제 출석 시뮬레이션과 탐색, 재생, 귀속을 대조한다 (1.9s)
+  ✓   2 [desktop-1280] › tests/e2e/analysis.spec.ts:57:1 › 긴 유한 모델 탐색을 실제 작업 프로세스에서 취소한다 (503ms)
+  ✓   3 [desktop-1280] › tests/e2e/custom-project.spec.ts:4:1 › 빈 프로젝트의 매개변수와 보호 시나리오를 저장하고 이전 버전을 복제한다 (2.3s)
+  ✓   4 [desktop-1280] › tests/e2e/draft.spec.ts:4:1 › 오프라인 초안의 두 해석을 비교하고 선택한 뒤에만 저장한다 (1.2s)
+  ✓   5 [desktop-1280] › tests/e2e/fixtures.spec.ts:4:1 › 퀘스트는 재발행 격차 90점을 재현하고 봉사 사례는 비교 가능한 동일 기여에서 차이가 없다 (1.3s)
+  ✓   6 [desktop-1280] › tests/e2e/navigation.spec.ts:4:1 › 키보드로 최근 분석의 이전 버전 보고서와 실제 내보내기 수치를 확인한다 (1.4s)
+  ✓   7 [desktop-1280] › tests/e2e/report.spec.ts:8:3 › 퀘스트 보상 탐색의 실제 JSON/Markdown 보고서와 화면 지표가 일치한다 (904ms)
+  ✓   8 [desktop-1280] › tests/e2e/report.spec.ts:8:3 › 봉사 포인트 탐색의 실제 JSON/Markdown 보고서와 화면 지표가 일치한다 (1.4s)
+  ✓   9 [desktop-1280] › tests/e2e/review.spec.ts:32:1 › 그래프 원본, 실패 후보, 정상 보존 패치 적용과 원본 복원 (4.3s)
+  ✓  10 [desktop-1280] › tests/e2e/review.spec.ts:106:1 › 기준 버전이 변경된 뒤 이전 PASS 적용은 충돌로 표시한다 (2.7s)
+  ✓  11 [desktop-1280] › tests/e2e/studio.spec.ts:4:1 › 동아리 예제를 열고 폼과 YAML을 왕복한 뒤 유효한 revision만 저장한다 (1.4s)
+(node:36022) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 [desktop-1440] › tests/e2e/analysis.spec.ts:4:1 › 실제 출석 시뮬레이션과 탐색, 재생, 귀속을 대조한다 (1.6s)
+  ✓  13 [desktop-1440] › tests/e2e/analysis.spec.ts:57:1 › 긴 유한 모델 탐색을 실제 작업 프로세스에서 취소한다 (493ms)
+  ✓  14 [desktop-1440] › tests/e2e/custom-project.spec.ts:4:1 › 빈 프로젝트의 매개변수와 보호 시나리오를 저장하고 이전 버전을 복제한다 (2.4s)
+  ✓  15 [desktop-1440] › tests/e2e/draft.spec.ts:4:1 › 오프라인 초안의 두 해석을 비교하고 선택한 뒤에만 저장한다 (1.2s)
+  ✓  16 [desktop-1440] › tests/e2e/fixtures.spec.ts:4:1 › 퀘스트는 재발행 격차 90점을 재현하고 봉사 사례는 비교 가능한 동일 기여에서 차이가 없다 (1.3s)
+  ✓  17 [desktop-1440] › tests/e2e/navigation.spec.ts:4:1 › 키보드로 최근 분석의 이전 버전 보고서와 실제 내보내기 수치를 확인한다 (1.4s)
+  ✓  18 [desktop-1440] › tests/e2e/report.spec.ts:8:3 › 퀘스트 보상 탐색의 실제 JSON/Markdown 보고서와 화면 지표가 일치한다 (897ms)
+  ✓  19 [desktop-1440] › tests/e2e/report.spec.ts:8:3 › 봉사 포인트 탐색의 실제 JSON/Markdown 보고서와 화면 지표가 일치한다 (1.4s)
+  ✓  20 [desktop-1440] › tests/e2e/review.spec.ts:32:1 › 그래프 원본, 실패 후보, 정상 보존 패치 적용과 원본 복원 (4.3s)
+  ✓  21 [desktop-1440] › tests/e2e/review.spec.ts:106:1 › 기준 버전이 변경된 뒤 이전 PASS 적용은 충돌로 표시한다 (2.6s)
+  ✓  22 [desktop-1440] › tests/e2e/studio.spec.ts:4:1 › 동아리 예제를 열고 폼과 YAML을 왕복한 뒤 유효한 revision만 저장한다 (1.3s)
+
+  22 passed (39.8s)

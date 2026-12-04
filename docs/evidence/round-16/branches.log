@@ -1,0 +1,25 @@
+backend/rulebreak/blame/__init__.py: 0/0 branches
+backend/rulebreak/blame/replay.py: 38/38 branches
+backend/rulebreak/dsl/__init__.py: 0/0 branches
+backend/rulebreak/dsl/compiler.py: 75/86 branches
+backend/rulebreak/dsl/expressions.py: 92/96 branches
+backend/rulebreak/dsl/schema.py: 7/8 branches
+backend/rulebreak/dsl/source.py: 24/28 branches
+backend/rulebreak/engine/__init__.py: 0/0 branches
+backend/rulebreak/engine/transitions.py: 62/62 branches
+backend/rulebreak/engine/types.py: 2/2 branches
+backend/rulebreak/graph/__init__.py: 0/0 branches
+backend/rulebreak/graph/dependencies.py: 58/58 branches
+backend/rulebreak/patch/__init__.py: 0/0 branches
+backend/rulebreak/patch/invariants.py: 17/20 branches
+backend/rulebreak/patch/mutations.py: 45/50 branches
+backend/rulebreak/patch/scenarios.py: 4/6 branches
+backend/rulebreak/patch/synthesis.py: 46/54 branches
+backend/rulebreak/report/__init__.py: 0/0 branches
+backend/rulebreak/report/contract.py: 0/0 branches
+backend/rulebreak/report/export.py: 20/22 branches
+backend/rulebreak/search/__init__.py: 0/0 branches
+backend/rulebreak/search/hunt.py: 42/44 branches
+backend/rulebreak/verify/__init__.py: 0/0 branches
+backend/rulebreak/verify/regression.py: 33/40 branches
+Core branches: 565/614 (92.02%)
