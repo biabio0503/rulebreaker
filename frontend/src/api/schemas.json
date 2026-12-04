@@ -1,0 +1,1851 @@
+{
+  "$id": "urn:rulebreak:local:openapi",
+  "components": {
+    "schemas": {
+      "Action": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+            "title": "Id"
+          },
+          "guard": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Guard",
+            "default": true
+          },
+          "params": {
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/BoolField"
+                  },
+                  {
+                    "$ref": "#/components/schemas/IntField"
+                  },
+                  {
+                    "$ref": "#/components/schemas/EnumField"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "type",
+                  "mapping": {
+                    "bool": "#/components/schemas/BoolField",
+                    "enum": "#/components/schemas/EnumField",
+                    "int": "#/components/schemas/IntField"
+                  }
+                }
+              }
+            },
+            "type": "object",
+            "maxProperties": 4,
+            "title": "Params"
+          },
+          "actors": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+                },
+                "type": "array",
+                "maxItems": 4,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actors"
+          },
+          "effects": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SetEffect"
+                },
+                {
+                  "$ref": "#/components/schemas/RewardEffect"
+                },
+                {
+                  "$ref": "#/components/schemas/ContributionEffect"
+                }
+              ]
+            },
+            "type": "array",
+            "maxItems": 64,
+            "title": "Effects"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "effects"
+        ],
+        "title": "Action"
+      },
+      "ActorBool": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "bool"
+            ],
+            "description": "discriminator enum property added by openapi-typescript"
+          },
+          "initial": {
+            "type": "boolean",
+            "title": "Initial"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "actor",
+              "shared"
+            ],
+            "title": "Scope",
+            "default": "actor"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "initial"
+        ],
+        "title": "ActorBool"
+      },
+      "ActorEnum": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "enum"
+            ],
+            "description": "discriminator enum property added by openapi-typescript"
+          },
+          "values": {
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Values"
+          },
+          "initial": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+            "title": "Initial"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "actor",
+              "shared"
+            ],
+            "title": "Scope",
+            "default": "actor"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "values",
+          "initial"
+        ],
+        "title": "ActorEnum"
+      },
+      "ActorInt": {
+        "properties": {
+          "min": {
+            "type": "integer",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "title": "Min"
+          },
+          "max": {
+            "type": "integer",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "title": "Max"
+          },
+          "initial": {
+            "type": "integer",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "title": "Initial"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "int"
+            ],
+            "description": "discriminator enum property added by openapi-typescript"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "actor",
+              "shared"
+            ],
+            "title": "Scope",
+            "default": "actor"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "min",
+          "max",
+          "initial",
+          "type"
+        ],
+        "title": "ActorInt"
+      },
+      "BoolField": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "bool"
+            ],
+            "description": "discriminator enum property added by openapi-typescript"
+          },
+          "initial": {
+            "type": "boolean",
+            "title": "Initial"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "initial"
+        ],
+        "title": "BoolField"
+      },
+      "ContributionEffect": {
+        "properties": {
+          "if": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "If",
+            "default": true
+          },
+          "add_contribution": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+            "title": "Add Contribution"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "add_contribution",
+          "value"
+        ],
+        "title": "ContributionEffect"
+      },
+      "Create": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "example_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Example Id"
+          },
+          "clone_revision_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clone Revision Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "Create"
+      },
+      "EffectDTO": {
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "condition": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condition"
+          },
+          "fired": {
+            "type": "boolean",
+            "title": "Fired"
+          },
+          "reward_delta": {
+            "type": "integer",
+            "title": "Reward Delta"
+          },
+          "contribution_delta": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Contribution Delta"
+          },
+          "assignment": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignment"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rule_id",
+          "condition",
+          "fired",
+          "reward_delta",
+          "contribution_delta",
+          "assignment"
+        ],
+        "title": "EffectDTO"
+      },
+      "EnumField": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "enum"
+            ],
+            "description": "discriminator enum property added by openapi-typescript"
+          },
+          "values": {
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Values"
+          },
+          "initial": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+            "title": "Initial"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "values",
+          "initial"
+        ],
+        "title": "EnumField"
+      },
+      "Example": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description"
+        ],
+        "title": "Example"
+      },
+      "Expected": {
+        "properties": {
+          "allowed": {
+            "items": {
+              "type": "boolean"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Allowed"
+          },
+          "reward": {
+            "type": "integer",
+            "title": "Reward"
+          },
+          "contribution": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "maxProperties": 32,
+            "minProperties": 1,
+            "title": "Contribution"
+          },
+          "state": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "object",
+            "maxProperties": 64,
+            "title": "State"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "allowed",
+          "reward",
+          "contribution"
+        ],
+        "title": "Expected"
+      },
+      "Golden": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "actor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor"
+          },
+          "intent": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Intent"
+          },
+          "actions": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/components/schemas/GoldenStep"
+                }
+              ]
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Actions"
+          },
+          "expected": {
+            "$ref": "#/components/schemas/Expected"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "intent",
+          "actions",
+          "expected"
+        ],
+        "title": "Golden"
+      },
+      "GoldenStep": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Action"
+          },
+          "actor": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Actor"
+          },
+          "params": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "object",
+            "maxProperties": 4,
+            "title": "Params"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action",
+          "actor"
+        ],
+        "title": "GoldenStep"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HuntRequest": {
+        "properties": {
+          "revision_id": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Revision Id"
+          },
+          "bounds": {
+            "$ref": "#/components/schemas/Settings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "revision_id"
+        ],
+        "title": "HuntRequest"
+      },
+      "IntField": {
+        "properties": {
+          "min": {
+            "type": "integer",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "title": "Min"
+          },
+          "max": {
+            "type": "integer",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "title": "Max"
+          },
+          "initial": {
+            "type": "integer",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "title": "Initial"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "int"
+            ],
+            "description": "discriminator enum property added by openapi-typescript"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "min",
+          "max",
+          "initial",
+          "type"
+        ],
+        "title": "IntField"
+      },
+      "Job": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "revision_id": {
+            "type": "string",
+            "title": "Revision Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "RUNNING",
+              "COMPLETE",
+              "FAILED",
+              "CANCELLED",
+              "PARTIAL"
+            ],
+            "title": "Status"
+          },
+          "bounds": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Bounds"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "result_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Sha256"
+          },
+          "cutoff": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cutoff"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "revision_id",
+          "kind",
+          "status",
+          "bounds",
+          "seed",
+          "engine_version",
+          "created_at",
+          "started_at",
+          "finished_at",
+          "result_sha256",
+          "cutoff",
+          "result"
+        ],
+        "title": "Job"
+      },
+      "JobSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "revision_id": {
+            "type": "string",
+            "title": "Revision Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "RUNNING",
+              "COMPLETE",
+              "FAILED",
+              "CANCELLED",
+              "PARTIAL"
+            ],
+            "title": "Status"
+          },
+          "bounds": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Bounds"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "result_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Sha256"
+          },
+          "cutoff": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cutoff"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "revision_id",
+          "kind",
+          "status",
+          "bounds",
+          "seed",
+          "engine_version",
+          "created_at",
+          "started_at",
+          "finished_at",
+          "result_sha256",
+          "cutoff"
+        ],
+        "title": "JobSummary"
+      },
+      "Location": {
+        "properties": {
+          "path": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Path"
+          },
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "column": {
+            "type": "integer",
+            "title": "Column"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "path",
+          "line",
+          "column"
+        ],
+        "title": "Location"
+      },
+      "Model": {
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "const": 1,
+            "title": "Schema Version"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,79}$",
+            "title": "Id"
+          },
+          "actors": {
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+            },
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Actors"
+          },
+          "state": {
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/ActorBool"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ActorInt"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ActorEnum"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "type",
+                  "mapping": {
+                    "bool": "#/components/schemas/ActorBool",
+                    "enum": "#/components/schemas/ActorEnum",
+                    "int": "#/components/schemas/ActorInt"
+                  }
+                }
+              }
+            },
+            "type": "object",
+            "maxProperties": 64,
+            "title": "State"
+          },
+          "reward": {
+            "$ref": "#/components/schemas/Range"
+          },
+          "contribution": {
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                "$ref": "#/components/schemas/Range"
+              }
+            },
+            "type": "object",
+            "maxProperties": 32,
+            "minProperties": 1,
+            "title": "Contribution"
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Actions"
+          },
+          "normal_actions": {
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "title": "Normal Actions"
+          },
+          "normal_paths": {
+            "items": {
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "maxItems": 64,
+            "title": "Normal Paths"
+          },
+          "context": {
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+            },
+            "type": "array",
+            "maxItems": 64,
+            "title": "Context"
+          },
+          "endpoint": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Endpoint",
+            "default": true
+          },
+          "terminal": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Terminal",
+            "default": false
+          },
+          "invariants": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1024,
+                  "minLength": 1
+                },
+                {
+                  "type": "integer",
+                  "maximum": 2147483647,
+                  "minimum": -2147483648
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "type": "array",
+            "maxItems": 64,
+            "title": "Invariants"
+          },
+          "patch_allowlist": {
+            "items": {
+              "$ref": "#/components/schemas/Mutation"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Patch Allowlist"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "schema_version",
+          "id",
+          "actors",
+          "state",
+          "reward",
+          "contribution",
+          "actions",
+          "normal_actions"
+        ],
+        "title": "Model"
+      },
+      "Mutation": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+            "title": "Action"
+          },
+          "effect": {
+            "type": "integer",
+            "exclusiveMaximum": 64,
+            "minimum": 0,
+            "title": "Effect"
+          },
+          "guards": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1024,
+                  "minLength": 1
+                },
+                {
+                  "type": "integer",
+                  "maximum": 2147483647,
+                  "minimum": -2147483648
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Guards"
+          },
+          "rewards": {
+            "items": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": -2147483648
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Rewards"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action",
+          "effect"
+        ],
+        "title": "Mutation"
+      },
+      "Parent": {
+        "properties": {
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "parent_id"
+        ],
+        "title": "Parent"
+      },
+      "Project": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "head_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Head Id"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "head_id",
+          "created_at"
+        ],
+        "title": "Project"
+      },
+      "Range": {
+        "properties": {
+          "min": {
+            "type": "integer",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "title": "Min"
+          },
+          "max": {
+            "type": "integer",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "title": "Max"
+          },
+          "initial": {
+            "type": "integer",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "title": "Initial"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "min",
+          "max",
+          "initial"
+        ],
+        "title": "Range"
+      },
+      "Render": {
+        "properties": {
+          "ast": {
+            "$ref": "#/components/schemas/Model"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ast"
+        ],
+        "title": "Render"
+      },
+      "Revision": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "project_id": {
+            "type": "string",
+            "title": "Project Id"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Id"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "provenance": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Provenance"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "ast": {
+            "$ref": "#/components/schemas/Model"
+          },
+          "goldens": {
+            "items": {
+              "$ref": "#/components/schemas/Golden"
+            },
+            "type": "array",
+            "title": "Goldens"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "project_id",
+          "parent_id",
+          "sha256",
+          "created_at",
+          "provenance",
+          "source",
+          "ast",
+          "goldens"
+        ],
+        "title": "Revision"
+      },
+      "RevisionSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "project_id": {
+            "type": "string",
+            "title": "Project Id"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Id"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "provenance": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Provenance"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "project_id",
+          "parent_id",
+          "sha256",
+          "created_at",
+          "provenance"
+        ],
+        "title": "RevisionSummary"
+      },
+      "RewardEffect": {
+        "properties": {
+          "if": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "If",
+            "default": true
+          },
+          "add_reward": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Add Reward"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "add_reward"
+        ],
+        "title": "RewardEffect"
+      },
+      "Save": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Id"
+          },
+          "goldens": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Golden"
+                },
+                "type": "array",
+                "maxItems": 128
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goldens"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "parent_id"
+        ],
+        "title": "Save"
+      },
+      "SetEffect": {
+        "properties": {
+          "if": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "If",
+            "default": true
+          },
+          "set": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+            "title": "Set"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "set",
+          "value"
+        ],
+        "title": "SetEffect"
+      },
+      "Settings": {
+        "properties": {
+          "depth": {
+            "type": "integer",
+            "maximum": 16,
+            "minimum": 0,
+            "title": "Depth",
+            "default": 8
+          },
+          "max_states": {
+            "type": "integer",
+            "maximum": 200000,
+            "minimum": 1,
+            "title": "Max States",
+            "default": 50000
+          },
+          "timeout_s": {
+            "type": "number",
+            "maximum": 60,
+            "exclusiveMinimum": 0,
+            "title": "Timeout S",
+            "default": 10
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Settings"
+      },
+      "Simulation": {
+        "properties": {
+          "revision_hash": {
+            "type": "string",
+            "title": "Revision Hash"
+          },
+          "initial": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SnapshotDTO"
+            },
+            "type": "object",
+            "title": "Initial"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/StepDTO"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "final": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SnapshotDTO"
+            },
+            "type": "object",
+            "title": "Final"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "revision_hash",
+          "initial",
+          "steps",
+          "final"
+        ],
+        "title": "Simulation"
+      },
+      "SimulationRequest": {
+        "properties": {
+          "revision_id": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Revision Id"
+          },
+          "moves": {
+            "items": {
+              "$ref": "#/components/schemas/GoldenStep"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Moves"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "revision_id",
+          "moves"
+        ],
+        "title": "SimulationRequest"
+      },
+      "SnapshotDTO": {
+        "properties": {
+          "state": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "State"
+          },
+          "reward": {
+            "type": "integer",
+            "title": "Reward"
+          },
+          "contribution": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Contribution"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "state",
+          "reward",
+          "contribution"
+        ],
+        "title": "SnapshotDTO"
+      },
+      "Source": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source"
+        ],
+        "title": "Source"
+      },
+      "StepDTO": {
+        "properties": {
+          "move": {
+            "$ref": "#/components/schemas/GoldenStep"
+          },
+          "allowed": {
+            "type": "boolean",
+            "title": "Allowed"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "guard": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guard"
+          },
+          "effects": {
+            "items": {
+              "$ref": "#/components/schemas/EffectDTO"
+            },
+            "type": "array",
+            "title": "Effects"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SnapshotDTO"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SnapshotDTO"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "move",
+          "allowed",
+          "reason",
+          "detail",
+          "guard",
+          "effects",
+          "before",
+          "after"
+        ],
+        "title": "StepDTO"
+      },
+      "Validated": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "ast": {
+            "$ref": "#/components/schemas/Model"
+          },
+          "spans": {
+            "items": {
+              "$ref": "#/components/schemas/Location"
+            },
+            "type": "array",
+            "title": "Spans"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "sha256",
+          "ast",
+          "spans"
+        ],
+        "title": "Validated"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

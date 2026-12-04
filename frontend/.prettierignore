@@ -3,3 +3,6 @@ node_modules/
 dist/
 test-results/
 playwright-report/
+src/api/contracts.d.ts
+src/api/schemas.json
+scripts/contracts/package-lock.json
