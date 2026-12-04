@@ -1,32 +1,6 @@
 """Exercise the HTTP contract and persisted results of actual spawned analyses."""
 
-import time
-
-import pytest
-from fastapi.testclient import TestClient
-from rulebreak.api.main import create_app
-
-
-@pytest.fixture
-def lab(tmp_path):
-    with TestClient(
-        create_app(tmp_path / "lab.db"), base_url="http://127.0.0.1:8000"
-    ) as client:
-        project = client.post(
-            "/api/v1/projects", json={"name": "출석", "example_id": "club-attendance"}
-        ).json()
-        yield client, project
-
-
-def wait_job(client, submitted):
-    assert submitted.status_code == 202, submitted.text
-    job = submitted.json()
-    deadline = time.monotonic() + 15
-    while job["status"] in {"QUEUED", "RUNNING"}:
-        assert time.monotonic() < deadline
-        time.sleep(0.02)
-        job = client.get(f"/api/v1/runs/{job['id']}").json()
-    return job
+from job_client import wait_job
 
 
 def test_serialized_golden_and_persisted_hunt(lab):
@@ -152,4 +126,19 @@ def test_verified_patch_explicit_apply_and_restore(lab):
     ).json()
     assert (
         restored["id"] != base and restored["sha256"] == hunt["result"]["revision_hash"]
+    )
+
+
+def test_previous_engine_results_remain_readable_but_require_a_fresh_proof(lab):
+    client, project = lab
+    repository = client.app.state.store
+    old = repository.new_job("verify", project["head_id"], {"depth": 8}, 0, "0.1.0")
+    response = client.post(
+        "/api/v1/patches/old/apply",
+        json={"parent_id": project["head_id"], "verification_id": old.id},
+    )
+    assert response.status_code == 409 and response.json()["code"] == "ENGINE_CHANGED"
+    record = client.get(f"/api/v1/runs/{old.id}/report").json()
+    assert record["engine_version"] == "0.1.0" and any(
+        "이전 엔진" in line for line in record["limitations"]
     )

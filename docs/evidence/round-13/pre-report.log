@@ -1,0 +1,49 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_________ test_report_has_reproducible_numbers_without_private_source __________
+
+lab = (<starlette.testclient.TestClient object at 0x10a3cafd0>, {'id': '7c32cfa7af7446ec9ada839662ffcc94', 'name': '출석', 'head_id': 'b54406e00d2e4f8b98c7709c5552c395', 'created_at': '2026-12-04T03:26:18.356560+00:00'})
+
+    def test_report_has_reproducible_numbers_without_private_source(lab):
+        client, project = lab
+        revision = project["head_id"]
+        run = wait_job(
+            client, client.post("/api/v1/runs/hunt", json={"revision_id": revision})
+        )
+        path = f"/api/v1/runs/{run['id']}/report"
+        export = client.get(path, params={"format": "json"})
+>       assert export.status_code == 200, export.text
+E       AssertionError: {"code":"HTTP_REQUEST","message":"Check the endpoint, method and JSON body.","path":[],"details":{},"request_id":"1721e68dfdbf44368bef2209acfab2a2"}
+E       assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/test_report.py:14: AssertionError
+___________ test_partial_report_retains_cutoff_and_no_claim_of_zero ____________
+
+lab = (<starlette.testclient.TestClient object at 0x10a3cb0d0>, {'id': '3890c0e0789643109c72f2ca7003d5ab', 'name': '출석', 'head_id': '69300b58fe9549c58c908ff6c5da5d29', 'created_at': '2026-12-04T03:26:18.635885+00:00'})
+
+    def test_partial_report_retains_cutoff_and_no_claim_of_zero(lab):
+        client, project = lab
+        run = wait_job(
+            client,
+            client.post(
+                "/api/v1/runs/hunt",
+                json={"revision_id": project["head_id"], "bounds": {"max_states": 1}},
+            ),
+        )
+        report = client.get(f"/api/v1/runs/{run['id']}/report").json()
+>       assert report["status"] == "PARTIAL" and report["cutoff"] == "STATE_LIMIT"
+               ^^^^^^^^^^^^^^^^
+E       KeyError: 'status'
+
+tests/test_report.py:41: KeyError
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  <checkout>/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_report.py::test_report_has_reproducible_numbers_without_private_source
+FAILED tests/test_report.py::test_partial_report_retains_cutoff_and_no_claim_of_zero
+2 failed, 1 warning in 0.96s

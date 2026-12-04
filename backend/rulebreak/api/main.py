@@ -35,6 +35,7 @@ from rulebreak.api.models import (
     Source,
     Validated,
 )
+from rulebreak.api.reports import router as report_router
 from rulebreak.api.security import ORIGINS, Boundary, diagnostic
 from rulebreak.dsl.compiler import Compiled, CompileError, compile_model
 from rulebreak.storage.store import Store
@@ -201,6 +202,7 @@ def create_app(path: Path | None = None, *, capacity: int = 2) -> FastAPI:
     app.add_middleware(Boundary)
     app.include_router(router)
     app.include_router(analysis_router)
+    app.include_router(report_router)
     app.include_router(draft_router)
 
     @app.exception_handler(CompileError)

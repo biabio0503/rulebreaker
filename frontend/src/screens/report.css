@@ -1,0 +1,69 @@
+.report-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.report-actions a {
+  text-decoration: none;
+}
+.report-selector {
+  max-width: 38rem;
+  margin-bottom: 20px;
+}
+.report-metrics {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1px;
+  background: var(--line, #303841);
+}
+.report-metrics div {
+  padding: 16px;
+  background: var(--panel, #171c22);
+}
+.report-metrics dt,
+.report-notes {
+  font-size: 13px;
+  color: var(--muted, #afbdc9);
+}
+.report-metrics dd {
+  font-size: 20px;
+  margin: 8px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.report-scroll {
+  overflow: auto;
+  padding: 12px 18px;
+}
+.report-scroll table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+.report-scroll caption {
+  text-align: left;
+  padding: 8px 0;
+  font-weight: 650;
+}
+.report-scroll td,
+.report-scroll th {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--line, #303841);
+}
+.report-related summary {
+  padding: 14px;
+  cursor: pointer;
+  font-weight: 650;
+}
+.report-notes {
+  line-height: 1.65;
+  margin: 12px 16px;
+  padding-left: 18px;
+}
+.report-hash {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.6;
+}
