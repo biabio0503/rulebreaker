@@ -110,3 +110,22 @@ Python 3.11.18: .venv/bin/pytest -q tests/test_examples.py tests/test_toolchain.
 - I14-01 기여도가 달라진 기존 경로를 차단으로 집계했다. 동일한 signature에서 보상이 같아졌거나 대안 실행이 실제 거부된 경우만 차단 지표에 반영하도록 수정.
 - I14-02 원본에서도 실패한 불변식의 새 실패 경로를 놓쳤다. 동일한 행동열에 대해 원본·후보 상태의 곱을 유한 탐색하여 새 위반을 확인한다. 예산 초과는 후보를 frontier에 포함하지 않는다.
 - I14-03 마지막 행위자가 지급 대상과 다른 다중 행위자 사례에서 기존 엔진이 잘못된 PASS를 반환했다. 모든 수혜자의 보상을 독립적으로 수집하고 실제 행위자 순서를 고정했다. 재생·축소·귀속도 동일한 정의를 따른다. 엔진 버전을 0.1.1로 올리고 이전 결과의 재적용을 409로 차단했다. 이전 기록은 보고서에서 확인할 수 있다. 실패와 수정 후 회귀는 docs/evidence/round-14/independent*.log, beneficiary-fixes.log.
+
+### 전체 QA 및 clean checkout
+- T-12 잠재 오해를 수정했다. 이전 경로가 계속 허용돼도 보상 격차가 0이면 화면에 “격차 해소”로 표시한다. 수정 전 4건의 해소 라벨 중 0건, 수정 후 양쪽 크기에서 4건 모두 확인했다.
+- main 59a3ee9에서 분기한 codex/dev 5235ee5 체크아웃에서 실제 README 설치 및 기본 포트로 세 사례를 실행했다. 230 Python tests, 4 Vitest, 22 Playwright, 0 skipped. 코어 분기 565/614=92.02%. 별도 OpenAPI drift, lint, typecheck, build 성공. 통합 후 git status empty. docs/evidence/round-15/clean-checkout.md.
+- FR-013/UI-001/NFR-001/NFR-002/SEC-001 및 T-14 VERIFIED. 실측 범위에서 열린 Critical/High 구현 결함이 없다. Optional macOS Chromium 외 브라우저·실제 Ollama 모델 가중치·호스팅된 CI 결과는 미검증이다.
+- NFR-003, SEC-002 및 T-15는 LICENSE 미결정으로 BLOCKED. 필수 VERIFIED 22/24, 작업 14/15. 중간 후보 ZIP은 250개 Git 파일과 바이트 일치, release gate는 LICENSE 누락으로 실패했다. 결과를 통과로 기록하지 않는다.
+
+## Round 15 · 설치 재현, 패키지, 품질 판정
+
+| 확인 항목 | 관측한 근거와 판정 |
+| --- | --- |
+| 설치·실행·테스트 | 빈 Git 사본과 별도 ZIP 추출본에 잠금 파일로 설치했다. 기본 포트에서 세 사례의 범위 내 최대 보상 차이 40, 90, 0을 재현했다. 각 환경에서 Python 230개, Chromium 22개 통과, skip 0. 새 clone에서 Vitest 4개 통과. 코어 분기 92.02%. [환경 및 로그](docs/evidence/round-15/clean-checkout.md) |
+| 독립 알고리즘 및 회귀 | 별도 모델로 9,841개 행동열을 열거하고 Z3 36개 질의로 대조했다. 제품 코드에서는 무가지치기 오라클과 Pareto 비교, 신규 반례·정상 손실 거부, 부분 탐색 미확정, 동시 수정 충돌을 검증했다. [대조 기록](docs/evidence/round-1/comparison/README.md) · [독립 검토](docs/evidence/round-14/independent-review.md) |
+| 사용자 흐름과 산출물 | 두 데스크톱 해상도에서 실제 백엔드와 10개 화면을 검증했다. 동아리 수정 후 기존 반례 4쌍의 격차가 해소되고 보호 시나리오 5개가 유지됐다. JSON과 Markdown을 같은 실행에서 내보냈다. [브라우저 검토](docs/evidence/round-14/browser-review.md) · [실제 보고서](docs/evidence/round-13/club-verification.md) |
+| 의존성 및 소스 감사 | Python, 프런트엔드, 계약 생성기의 최종 잠금 파일 조사에서 알려진 취약점 0건. 중간 후보 ZIP 250개 파일은 Git 바이트와 일치했고 비밀 패턴 및 금지 경로 검사가 통과했다. [의존성 감사](docs/evidence/round-14/dependency-audit.md) · [소스 검사](docs/evidence/round-15/candidate-tree.json) |
+| 내부 품질 점수 | 아이디어·창의성 **99.0**, 완성도 **94.8**, 기술적 난이도 **99.0**. 완성도는 22/24의 구현 검증 비율과 라이선스 누락에 따른 문서·배포 항목 상한을 반영했다. 교차검토자의 참여 범위, 항목별 계산과 감점을 기록했다. [채점표](docs/evidence/round-14/rubric-review.md) |
+| 완료 차단 | **NFR-003, SEC-002, T-15 BLOCKED**. 프로젝트 LICENSE가 없어 release 검사는 exit 1이었다. 공개 원격에 이 구현과 최신 README가 반영된 상태도 검증할 수 없다. 필수 요구사항 22/24, P0/P1 작업 14/15 VERIFIED. 프로젝트 완료 및 제출 판정은 보류한다. [실패 원본](docs/evidence/round-15/candidate-release.json) |
+
+여기 기록된 clean clone·ZIP의 제품 커밋은 `5235ee5`다. 근거 문서까지 포함한 전달 사본은 최종 커밋에서 다시 생성하며, 대상 커밋과 ZIP 해시·추출 후 실행 결과는 ZIP 옆의 검증 기록으로 식별한다. 소유자가 라이선스를 결정하고 공개 범위를 승인하면 LICENSE를 포함한 커밋에서 재검증하고 공개 저장소를 확인해야 한다.

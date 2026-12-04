@@ -1,0 +1,4 @@
+README launch localhost ports 8000 and 5173: HTTP 200, frontend + proxied health OK
+club-attendance depth 8 visited 42 max_gap 40 engine 0.1.1
+quest-receipt depth 8 visited 9 max_gap 90 engine 0.1.1
+volunteer-points depth 8 visited 65 max_gap 0 engine 0.1.1

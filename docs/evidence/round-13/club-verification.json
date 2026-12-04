@@ -1,0 +1,459 @@
+{
+  "schema_version": 1,
+  "project_id": "37eda4ac9a5b498eb710bb9103501640",
+  "revision_id": "07e1e37827764a4599d0147ce15bcb62",
+  "revision_hash": "b46528aa4e8c81f83da585719b3d8c0f2166f069a22e480e85b0aa153d686b04",
+  "run_id": "e1461747658e4776a51151c9c5b7fb2b",
+  "operation": "verify",
+  "status": "COMPLETE",
+  "cutoff": null,
+  "result_hash": "8d0a14ce6a1e1c7616bfbc52cec47085cae8335037cca50f3a56f65401c5d1d6",
+  "bounds": {
+    "depth": 8,
+    "max_states": 50000,
+    "timeout_s": 10
+  },
+  "engine_version": "0.1.1",
+  "seed": 0,
+  "started_at": "2026-12-04T03:50:29.342509+00:00",
+  "finished_at": "2026-12-04T03:50:29.349675+00:00",
+  "runtime_ms": 7,
+  "summary": {
+    "visited": 31,
+    "comparable": 6,
+    "pair_count": 0,
+    "max_gap": 0,
+    "violation_count": 0,
+    "verdict": "PASS",
+    "golden_passes": 5,
+    "golden_total": 5,
+    "checked_old_pairs": 4,
+    "candidate_hash": "4c84113c511d3ab988bbf31699c64df4ebf0a7a714212c4ca29278f41d12f8fb",
+    "search_status": "COMPLETE",
+    "edit_budget": null,
+    "candidate_limit": null,
+    "candidates": [],
+    "witnesses": [],
+    "reasons": [
+      "COMPLETE_WITHIN_BOUNDS"
+    ]
+  },
+  "related": [
+    {
+      "run_id": "b8ba4fcf22894e29b8cdd3cc376d0c07",
+      "operation": "hunt",
+      "status": "COMPLETE",
+      "result_hash": "b7ff7091329adebaef53f392ee89c6362ce1e185ee28597a65383dbdb8f2699b",
+      "summary": {
+        "visited": 42,
+        "comparable": 6,
+        "pair_count": 4,
+        "max_gap": 40,
+        "violation_count": 0,
+        "verdict": null,
+        "golden_passes": null,
+        "golden_total": null,
+        "checked_old_pairs": null,
+        "candidate_hash": null,
+        "search_status": "COMPLETE",
+        "edit_budget": null,
+        "candidate_limit": null,
+        "candidates": [],
+        "witnesses": [
+          {
+            "actor": "member",
+            "normal_reward": 50,
+            "alternative_reward": 90,
+            "gap": 40,
+            "normal": [
+              {
+                "actor": "member",
+                "action": "join",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              }
+            ],
+            "alternative": [
+              {
+                "actor": "member",
+                "action": "join",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "leave",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "join",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "leave",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "join",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              }
+            ],
+            "contribution": {
+              "attended": 3
+            },
+            "actor_ledgers": {
+              "member": {
+                "attended": 3
+              }
+            },
+            "context": {
+              "member": {
+                "joined": true
+              }
+            },
+            "shared": {},
+            "actor_schedule": [
+              "member"
+            ]
+          },
+          {
+            "actor": "member",
+            "normal_reward": 40,
+            "alternative_reward": 60,
+            "gap": 20,
+            "normal": [
+              {
+                "actor": "member",
+                "action": "join",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              }
+            ],
+            "alternative": [
+              {
+                "actor": "member",
+                "action": "join",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "leave",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "join",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              }
+            ],
+            "contribution": {
+              "attended": 2
+            },
+            "actor_ledgers": {
+              "member": {
+                "attended": 2
+              }
+            },
+            "context": {
+              "member": {
+                "joined": true
+              }
+            },
+            "shared": {},
+            "actor_schedule": [
+              "member"
+            ]
+          },
+          {
+            "actor": "member",
+            "normal_reward": 60,
+            "alternative_reward": 80,
+            "gap": 20,
+            "normal": [
+              {
+                "actor": "member",
+                "action": "join",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              }
+            ],
+            "alternative": [
+              {
+                "actor": "member",
+                "action": "join",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "leave",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "join",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              }
+            ],
+            "contribution": {
+              "attended": 4
+            },
+            "actor_ledgers": {
+              "member": {
+                "attended": 4
+              }
+            },
+            "context": {
+              "member": {
+                "joined": true
+              }
+            },
+            "shared": {},
+            "actor_schedule": [
+              "member"
+            ]
+          },
+          {
+            "actor": "member",
+            "normal_reward": 70,
+            "alternative_reward": 90,
+            "gap": 20,
+            "normal": [
+              {
+                "actor": "member",
+                "action": "join",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              }
+            ],
+            "alternative": [
+              {
+                "actor": "member",
+                "action": "join",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "leave",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "join",
+                "params": {}
+              },
+              {
+                "actor": "member",
+                "action": "attend",
+                "params": {}
+              }
+            ],
+            "contribution": {
+              "attended": 5
+            },
+            "actor_ledgers": {
+              "member": {
+                "attended": 5
+              }
+            },
+            "context": {
+              "member": {
+                "joined": true
+              }
+            },
+            "shared": {},
+            "actor_schedule": [
+              "member"
+            ]
+          }
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "run_id": "e69641eb4df845e49ce43c7412510c67",
+      "operation": "patch",
+      "status": "COMPLETE",
+      "result_hash": "a303b32e5e397c36a700cef57526ac7d431b049d7c3f0b1842599c614fc98c27",
+      "summary": {
+        "visited": null,
+        "comparable": null,
+        "pair_count": null,
+        "max_gap": null,
+        "violation_count": null,
+        "verdict": null,
+        "golden_passes": null,
+        "golden_total": null,
+        "checked_old_pairs": null,
+        "candidate_hash": null,
+        "search_status": "COMPLETE",
+        "edit_budget": 4,
+        "candidate_limit": 200,
+        "candidates": [
+          {
+            "sha256": "4c84113c511d3ab988bbf31699c64df4ebf0a7a714212c4ca29278f41d12f8fb",
+            "edit_cost": 1,
+            "residual_gap": 0,
+            "failed_goldens": 0,
+            "reward_loss": 0,
+            "on_frontier": true
+          },
+          {
+            "sha256": "d87000b8147d5aff889d026898e8cfeb9d59040d32ff5aa3d2f39acb3ccf87f1",
+            "edit_cost": 1,
+            "residual_gap": 0,
+            "failed_goldens": 4,
+            "reward_loss": 80,
+            "on_frontier": false
+          },
+          {
+            "sha256": "089b86189839eba733883af19cddf388d896c450a95d8404cbf96f2d9e3f2ca6",
+            "edit_cost": 1,
+            "residual_gap": 20,
+            "failed_goldens": 4,
+            "reward_loss": 40,
+            "on_frontier": false
+          }
+        ],
+        "witnesses": [],
+        "reasons": []
+      }
+    }
+  ],
+  "limitations": [
+    "판정 범위는 저장된 규칙, 기여 원장, 정상 정책, 명시한 탐색 설정에 한정됩니다.",
+    "비교 기준이 없는 경로나 일부만 탐색한 결과에서는 전체 최대 격차를 확정할 수 없습니다."
+  ]
+}

@@ -15,15 +15,15 @@ The post-fix command was `.venv/bin/python -m pytest -q tests/test_quality_revie
 
 ## Timing and scope
 
-`.venv/bin/python scripts/benchmark.py --output docs/evidence/round-14/independent-benchmark.json` ran each fixture five times on the recorded Apple M4/16 GB machine, Python 3.11.18. Each run started with a freshly compiled model. Timed search excludes compilation. Separate timers measured candidate synthesis and verification, including the fresh bounded scan. Expected maxima and candidate edits came from the versioned fixture contract rather than the production search. The 95th percentile uses nearest rank; with five repetitions it is the maximum. Result signatures, model and contract file hashes, working source digest, OS and search bounds are in the [raw benchmark](independent-benchmark.json).
+`.venv/bin/python scripts/benchmark.py --output docs/evidence/round-14/independent-benchmark.json` ran each fixture five times on the recorded Apple M4/16 GB machine, Python 3.11.18. Each run started with a freshly compiled model. Timed search excludes compilation. Separate timers measured candidate synthesis and verification, including the fresh bounded scan. Expected maxima and candidate edits came from the versioned fixture contract rather than the production search. The final run used engine 0.1.1 on commit 5235ee5d95f8, with exact working-source digest 68bedf8406c1b8b8cfa7001085b6d03a4e809066535d2c1395236c5b651b42f1. The [pre-update run](independent-benchmark-before-engine-update.json) is retained. The 95th percentile uses nearest rank; with five repetitions it is the maximum. Result signatures, model and contract file hashes, working source digest, OS and search bounds are in the [raw benchmark](independent-benchmark.json).
 
 | Case | Max gap | Unique states | Pairs | Search p95 ms | Synthesis p95 ms | Verification p95 ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Club attendance | 40 | 42 | 4 | 0.912 | 11.052 | 1.403 |
-| Quest receipt | 90 | 9 | 1 | 0.170 | 6.664 | 0.343 |
-| Volunteer points | 0 | 65 | 0 | 1.621 | 0.169 | 1.744 |
+| Club attendance | 40 | 42 | 4 | 1.122 | 12.433 | 1.539 |
+| Quest receipt | 90 | 9 | 1 | 0.175 | 6.427 | 0.339 |
+| Volunteer points | 0 | 65 | 0 | 1.654 | 0.184 | 1.784 |
 
-All 15 hunts completed at depth 8 with one stable result hash per case. The fixed fixtures' specified edits, and the original safe fixture, received a bounded PASS. Separate state-limit and time-limit runs returned PARTIAL on all three fixtures. Cancellation targeted a genuine spawned four-actor hunt after it reached RUNNING. Its slot was released and the terminal status was CANCELLED in 2.801 ms. These measurements use small finite workloads; the configured limits continue to apply to larger models.
+All 15 hunts completed at depth 8 with one stable result hash per case. The fixed fixtures' specified edits, and the original safe fixture, received a bounded PASS. Separate state-limit and time-limit runs returned PARTIAL on all three fixtures. Cancellation targeted a genuine spawned four-actor hunt after it reached RUNNING. Its slot was released and the terminal status was CANCELLED in 3.044 ms. These measurements use small finite workloads; the configured limits continue to apply to larger models.
 
 ## Source and interface review
 

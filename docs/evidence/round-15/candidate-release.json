@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "1e4d747ccc34bfd3d31bb8afc622c20bd36a3eab2d5232fd60e7fb1db8f37826",
+  "commit": "5235ee5d95f85f096163585ba1eb09ac5c3348c4",
+  "findings": [
+    {
+      "line": null,
+      "path": "LICENSE",
+      "rule": "missing_release_file"
+    }
+  ],
+  "passed": false,
+  "release_files_checked": true,
+  "tracked_entries": 250
+}

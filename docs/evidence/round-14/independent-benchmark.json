@@ -1,6 +1,7 @@
 {
-  "git_commit": "454638279fbafb8115d943c2607bfd777ddb0273",
-  "working_source_sha256": "81b6de8c76d941ee29446af7e22847b54abab62fba0bcef6c6c32158feacc490",
+  "git_commit": "5235ee5d95f85f096163585ba1eb09ac5c3348c4",
+  "engine_version": "0.1.1",
+  "working_source_sha256": "68bedf8406c1b8b8cfa7001085b6d03a4e809066535d2c1395236c5b651b42f1",
   "environment": {
     "os": "macOS-26.7.3-arm64-arm-64bit",
     "architecture": "arm64",
@@ -24,9 +25,9 @@
       "samples": [
         {
           "repeat": 1,
-          "elapsed_ns": 955000,
-          "synthesis_ns": 11246584,
-          "verification_ns": 1413542,
+          "elapsed_ns": 1122292,
+          "synthesis_ns": 12432625,
+          "verification_ns": 1539042,
           "candidate_count": 3,
           "frontier_count": 1,
           "verified_model_sha256": "4c84113c511d3ab988bbf31699c64df4ebf0a7a714212c4ca29278f41d12f8fb",
@@ -45,9 +46,9 @@
         },
         {
           "repeat": 2,
-          "elapsed_ns": 799542,
-          "synthesis_ns": 12508250,
-          "verification_ns": 1436208,
+          "elapsed_ns": 852334,
+          "synthesis_ns": 11807750,
+          "verification_ns": 1351209,
           "candidate_count": 3,
           "frontier_count": 1,
           "verified_model_sha256": "4c84113c511d3ab988bbf31699c64df4ebf0a7a714212c4ca29278f41d12f8fb",
@@ -66,9 +67,9 @@
         },
         {
           "repeat": 3,
-          "elapsed_ns": 761458,
-          "synthesis_ns": 11043209,
-          "verification_ns": 1361125,
+          "elapsed_ns": 777125,
+          "synthesis_ns": 10686792,
+          "verification_ns": 1352792,
           "candidate_count": 3,
           "frontier_count": 1,
           "verified_model_sha256": "4c84113c511d3ab988bbf31699c64df4ebf0a7a714212c4ca29278f41d12f8fb",
@@ -87,9 +88,9 @@
         },
         {
           "repeat": 4,
-          "elapsed_ns": 797500,
-          "synthesis_ns": 10608750,
-          "verification_ns": 1359625,
+          "elapsed_ns": 807500,
+          "synthesis_ns": 10535917,
+          "verification_ns": 1355958,
           "candidate_count": 3,
           "frontier_count": 1,
           "verified_model_sha256": "4c84113c511d3ab988bbf31699c64df4ebf0a7a714212c4ca29278f41d12f8fb",
@@ -108,9 +109,9 @@
         },
         {
           "repeat": 5,
-          "elapsed_ns": 798666,
-          "synthesis_ns": 10994000,
-          "verification_ns": 1370542,
+          "elapsed_ns": 812125,
+          "synthesis_ns": 10654917,
+          "verification_ns": 1340416,
           "candidate_count": 3,
           "frontier_count": 1,
           "verified_model_sha256": "4c84113c511d3ab988bbf31699c64df4ebf0a7a714212c4ca29278f41d12f8fb",
@@ -128,9 +129,9 @@
           "result_sha256": "b7ff7091329adebaef53f392ee89c6362ce1e185ee28597a65383dbdb8f2699b"
         }
       ],
-      "nearest_rank_p95_ms": 0.955,
-      "synthesis_p95_ms": 12.50825,
-      "verification_p95_ms": 1.436208,
+      "nearest_rank_p95_ms": 1.122292,
+      "synthesis_p95_ms": 12.432625,
+      "verification_p95_ms": 1.539042,
       "state_cap_probe": "STATE_LIMIT",
       "time_cap_probe": "TIMEOUT"
     },
@@ -148,9 +149,9 @@
       "samples": [
         {
           "repeat": 1,
-          "elapsed_ns": 190750,
-          "synthesis_ns": 6450875,
-          "verification_ns": 337792,
+          "elapsed_ns": 166500,
+          "synthesis_ns": 6385250,
+          "verification_ns": 320417,
           "candidate_count": 3,
           "frontier_count": 1,
           "verified_model_sha256": "c9b6f14d4d0e39a5ab8cf1fb6683cd6a4245098eb8800fb0f65786ab089908d2",
@@ -169,9 +170,9 @@
         },
         {
           "repeat": 2,
-          "elapsed_ns": 167666,
-          "synthesis_ns": 6471666,
-          "verification_ns": 358958,
+          "elapsed_ns": 175458,
+          "synthesis_ns": 6427083,
+          "verification_ns": 333167,
           "candidate_count": 3,
           "frontier_count": 1,
           "verified_model_sha256": "c9b6f14d4d0e39a5ab8cf1fb6683cd6a4245098eb8800fb0f65786ab089908d2",
@@ -191,8 +192,8 @@
         {
           "repeat": 3,
           "elapsed_ns": 169584,
-          "synthesis_ns": 6543791,
-          "verification_ns": 333750,
+          "synthesis_ns": 6398000,
+          "verification_ns": 335083,
           "candidate_count": 3,
           "frontier_count": 1,
           "verified_model_sha256": "c9b6f14d4d0e39a5ab8cf1fb6683cd6a4245098eb8800fb0f65786ab089908d2",
@@ -211,9 +212,9 @@
         },
         {
           "repeat": 4,
-          "elapsed_ns": 165209,
-          "synthesis_ns": 6451875,
-          "verification_ns": 331208,
+          "elapsed_ns": 171000,
+          "synthesis_ns": 6412916,
+          "verification_ns": 334625,
           "candidate_count": 3,
           "frontier_count": 1,
           "verified_model_sha256": "c9b6f14d4d0e39a5ab8cf1fb6683cd6a4245098eb8800fb0f65786ab089908d2",
@@ -232,9 +233,9 @@
         },
         {
           "repeat": 5,
-          "elapsed_ns": 174375,
-          "synthesis_ns": 6359500,
-          "verification_ns": 327292,
+          "elapsed_ns": 165375,
+          "synthesis_ns": 6385583,
+          "verification_ns": 339417,
           "candidate_count": 3,
           "frontier_count": 1,
           "verified_model_sha256": "c9b6f14d4d0e39a5ab8cf1fb6683cd6a4245098eb8800fb0f65786ab089908d2",
@@ -252,9 +253,9 @@
           "result_sha256": "75b61f40450e177c23bb2ef88249f6d0ac5d71271d8fb02b3303ae17bc2004fc"
         }
       ],
-      "nearest_rank_p95_ms": 0.19075,
-      "synthesis_p95_ms": 6.543791,
-      "verification_p95_ms": 0.358958,
+      "nearest_rank_p95_ms": 0.175458,
+      "synthesis_p95_ms": 6.427083,
+      "verification_p95_ms": 0.339417,
       "state_cap_probe": "STATE_LIMIT",
       "time_cap_probe": "TIMEOUT"
     },
@@ -272,9 +273,9 @@
       "samples": [
         {
           "repeat": 1,
-          "elapsed_ns": 1606250,
-          "synthesis_ns": 178084,
-          "verification_ns": 1724834,
+          "elapsed_ns": 1653542,
+          "synthesis_ns": 183542,
+          "verification_ns": 1757250,
           "candidate_count": 0,
           "frontier_count": 0,
           "verified_model_sha256": "22f80087d3f43e5f3a0f31327603681de73ec5bebb018960b34607307f59dd4d",
@@ -293,9 +294,9 @@
         },
         {
           "repeat": 2,
-          "elapsed_ns": 1505750,
-          "synthesis_ns": 157125,
-          "verification_ns": 1734791,
+          "elapsed_ns": 1580000,
+          "synthesis_ns": 162208,
+          "verification_ns": 1784375,
           "candidate_count": 0,
           "frontier_count": 0,
           "verified_model_sha256": "22f80087d3f43e5f3a0f31327603681de73ec5bebb018960b34607307f59dd4d",
@@ -314,9 +315,9 @@
         },
         {
           "repeat": 3,
-          "elapsed_ns": 1582709,
-          "synthesis_ns": 170542,
-          "verification_ns": 1759375,
+          "elapsed_ns": 1630833,
+          "synthesis_ns": 167000,
+          "verification_ns": 1754958,
           "candidate_count": 0,
           "frontier_count": 0,
           "verified_model_sha256": "22f80087d3f43e5f3a0f31327603681de73ec5bebb018960b34607307f59dd4d",
@@ -335,9 +336,9 @@
         },
         {
           "repeat": 4,
-          "elapsed_ns": 1586959,
-          "synthesis_ns": 171292,
-          "verification_ns": 1747416,
+          "elapsed_ns": 1611292,
+          "synthesis_ns": 168542,
+          "verification_ns": 1770959,
           "candidate_count": 0,
           "frontier_count": 0,
           "verified_model_sha256": "22f80087d3f43e5f3a0f31327603681de73ec5bebb018960b34607307f59dd4d",
@@ -356,9 +357,9 @@
         },
         {
           "repeat": 5,
-          "elapsed_ns": 1604292,
-          "synthesis_ns": 159625,
-          "verification_ns": 1730542,
+          "elapsed_ns": 1580125,
+          "synthesis_ns": 160834,
+          "verification_ns": 1734875,
           "candidate_count": 0,
           "frontier_count": 0,
           "verified_model_sha256": "22f80087d3f43e5f3a0f31327603681de73ec5bebb018960b34607307f59dd4d",
@@ -376,9 +377,9 @@
           "result_sha256": "02bc6a1616baccf6b7c38b423dfd4873e313a255e3486b1ef75453b70f331ea2"
         }
       ],
-      "nearest_rank_p95_ms": 1.60625,
-      "synthesis_p95_ms": 0.178084,
-      "verification_p95_ms": 1.759375,
+      "nearest_rank_p95_ms": 1.653542,
+      "synthesis_p95_ms": 0.183542,
+      "verification_p95_ms": 1.784375,
       "state_cap_probe": "STATE_LIMIT",
       "time_cap_probe": "TIMEOUT"
     }
@@ -394,7 +395,7 @@
     "start_state": "RUNNING",
     "status": "CANCELLED",
     "cutoff": "USER_CANCELLED",
-    "elapsed_ms": 2.473042,
+    "elapsed_ms": 3.044042,
     "worker_slot_released": true,
     "result_sha256": null
   }

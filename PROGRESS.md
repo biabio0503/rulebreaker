@@ -1,6 +1,6 @@
 # PROGRESS.md — 현재 상태 (2026-12-04 KST)
 ## 현재 상태
-로컬 codex/dev의 관리 기준은 main 59a3ee9에서 시작했다. 엔진·탐색·패치·검증과 저장 API, Studio/Simulator/Hunter/Replay의 실제 브라우저 검증을 마쳤다. 현재 VERIFIED는 필수 요구사항 17/24, 필수 작업 13/15다. T-14 전체 회귀 및 T-15 준비 중. SEC-002의 프로젝트 라이선스는 소유자가 보류했다. 확인한 세부 근거는 각 행과 EVALUATION.md에 있다.
+로컬 `codex/dev`에서 10개 화면의 실제 API 흐름과 세 예제를 검증했다. 필수 요구사항 **22/24**, 필수 작업 **14/15**가 VERIFIED다. 라이선스 결정을 보류한 소유자의 지시에 따라 NFR-003, SEC-002, T-15는 BLOCKED다. 품질 교차검토 결과는 A 99.0, B 94.8, C 99.0이다. [검증 기록](EVALUATION.md) · [항목별 채점](docs/evidence/round-14/rubric-review.md)
 
 ## 요구사항 상태 / 추적
 코어 경로는 backend/rulebreak/, 테스트는 tests/와 frontend/tests/e2e/, round 경로는 docs/evidence/ 기준.
@@ -12,23 +12,23 @@
 | FR-004 | P0 | T-03 T-11 | VERIFIED | engine · round-3, round-11 | core + integration | docs/evidence/ |
 | FR-005 | P0 | T-05 T-11 | VERIFIED | search · round-5, round-11 | core + integration | docs/evidence/ |
 | FR-006 | P0 | T-06 T-11 | VERIFIED | blame · round-6, round-11 | core + integration | docs/evidence/ |
-| FR-007 | P1 | T-06 T-12 | VERIFIED | graph/, api/analysis.py | test_graph.py | round-12, round-13 |
-| FR-008 | P0 | T-07 T-12 | VERIFIED | patch/, api/analysis.py | test_patch.py, test_pareto.py | round-12, round-13 |
-| FR-009 | P0 | T-08 T-12 | VERIFIED | verify/, api/analysis.py | test_verify.py | round-12, round-13 |
-| FR-010 | P1 | T-04 T-12 | VERIFIED | storage/, api/analysis.py | test_versions.py, test_analysis_api.py | round-12, round-13 |
+| FR-007 | P1 | T-06 T-12 | VERIFIED | graph/, api/analysis.py | test_graph.py | round-12/review.md |
+| FR-008 | P0 | T-07 T-12 | VERIFIED | patch/, api/analysis.py | test_patch.py, test_pareto.py | round-12/review.md |
+| FR-009 | P0 | T-08 T-12 | VERIFIED | verify/, api/analysis.py | test_verify.py | round-12/review.md |
+| FR-010 | P1 | T-04 T-12 | VERIFIED | storage/, api/analysis.py | test_versions.py, test_analysis_api.py | round-12/review.md |
 | FR-011 | P1 | T-13 | VERIFIED | report/export.py, ReportScreen.tsx | test_report.py, report.spec.ts | round-12, round-13 |
 | FR-012 | P1 | T-10 | VERIFIED | drafts/, screens/DraftPanel.tsx | test_interpretations.py, draft.spec.ts | round-10 |
-| FR-013 | P0 | T-01 T-14 | IN_PROGRESS | examples/ | test_examples.py, test_search.py | round-1, round-5 |
+| FR-013 | P0 | T-01 T-14 | VERIFIED | examples/ | test_examples.py, fixtures.spec.ts, report.spec.ts | round-5, round-14, round-15 |
 | ALG-001 | P0 | T-02 T-03 | VERIFIED | dsl/, engine/ | test_dsl.py, test_engine*.py | round-2, round-3 |
 | ALG-002 | P0 | T-05 | VERIFIED | search/hunt.py | test_search.py, test_search_oracle.py | round-5 |
 | ALG-003 | P1 | T-06 | VERIFIED | blame/replay.py | test_blame.py | round-6 |
 | ALG-004 | P0 | T-07 | VERIFIED | patch/synthesis.py | test_pareto.py, test_patch.py | round-7 |
 | ALG-005 | P0 | T-08 | VERIFIED | verify/regression.py | test_verify.py, test_analysis_api.py | round-8 |
-| UI-001 | P1 | T-09 T-11 T-12 T-13 T-14 | IN_PROGRESS | frontend/src/ | studio.spec.ts, analysis.spec.ts | round-9, round-11 |
-| NFR-001 | P1 | T-01 T-15 | IN_PROGRESS | pyproject.toml, uv.lock, frontend/package-lock.json | clean bootstrap and installed wheel | round-1, round-4 |
-| NFR-002 | P1 | T-05 T-07 T-14 | IN_PROGRESS | search/, patch/, worker/ | test_search.py, test_jobs.py | round-4, round-5, round-7 |
-| NFR-003 | P1 | T-14 T-15 | IN_PROGRESS | .github/workflows/ci.yml, README.md | checkpoint suites and branch counts | release checkout pending |
-| SEC-001 | P0 | T-02 T-04 T-14 | IN_PROGRESS | dsl/source.py, api/security.py, worker/ | test_compiler_review.py, test_versions.py | round-2, round-4 |
+| UI-001 | P1 | T-09 T-11 T-12 T-13 T-14 | VERIFIED | frontend/src/ | 22 Playwright tests, 2 desktop viewports | round-14/browser-review.md |
+| NFR-001 | P1 | T-01 T-15 | VERIFIED | README.md, uv.lock, frontend lock | clean clone setup + 3-case README smoke | round-15/clean-checkout.md |
+| NFR-002 | P1 | T-05 T-07 T-14 | VERIFIED | search/, patch/, worker/ | scripts/benchmark.py, test_jobs.py | round-14/independent-benchmark.json |
+| NFR-003 | P1 | T-14 T-15 | BLOCKED | CI, README, scripts/audit_tree.py | archive matches source; mandatory LICENSE missing | round-15/candidate-release.json |
+| SEC-001 | P0 | T-02 T-04 T-14 | VERIFIED | dsl/source.py, api/security.py, worker/ | compiler/HTTP/worker negatives, dependency audit | round-2, round-4, round-14 |
 | SEC-002 | P1 | T-10 T-14 T-15 | BLOCKED | THIRD_PARTY_NOTICES.md, docs/third-party/ | inventory + advisory audit | 프로젝트 라이선스 결정 보류 |
 | ALG-006 | P2 | T-16 | TODO | — | — | — |
 | FR-014 | P3 | T-17 | TODO | — | — | — |
@@ -48,12 +48,14 @@
 | T-11 | P1 | VERIFIED | api/analysis.py | tests/test_analysis_api.py | T-13 |
 | T-12 | P1 | VERIFIED | frontend/src/screens/ | round-12/review.md, review-playwright.log | T-13 |
 | T-13 | P1 | VERIFIED | report/, api/reports.py, ReportScreen.tsx | round-13/report-tests.log, report.spec.ts | T-14 |
-| T-14 | P1 | IN_PROGRESS | — | — | T-10 T-13 |
-| T-15 | P1 | TODO | — | — | T-14 |
+| T-14 | P1 | VERIFIED | round-14/, round-15/ | local CI gates, benchmark, 3 cases, 22 E2E, 92.02% branch coverage | T-15 |
+| T-15 | P1 | BLOCKED | README, THIRD_PARTY_NOTICES.md, audit_tree.py | round-15/candidate-release.json | 소유자 라이선스 결정과 공개 릴리스 |
 | T-16 | P2 | TODO | — | — | T-08 |
 | T-17 | P3 | TODO | — | — | T-13 |
 진행 중인 작업과 잔여 gate는 위 표에서 추적한다.
-## 결정 / 위험 / blocker
+## 최초 설계 당시의 결정과 미확정 사항
+
+이 절은 구현 전 기록이다. 현재의 검증 상태와 차단 사유는 상단 표를 따른다.
 - D-01: 최신 RuleBreak 논의와 새 repo로 대상 선택. 원본 전체 와이어프레임/기획 전문 미확보; 요약으로 복원한 10화면 및 핵심 기능. 원본 확보 후 차이 검토.
 - D-02: Python deterministic bounded engine + FastAPI + React TS, SQLite; 대안 solver-first/hosted DB 보류. 검증 환경, package versions 미확정.
 - D-03: explicit DSL fairness/normal semantics 및 offline draft fallback. 설계 예제 수치는 oracle 예정; 실행 결과 아님.
@@ -81,3 +83,9 @@
 - 증거: docs/evidence/round-1/bootstrap.md. 제품 테스트 실행 전이며 VERIFIED 개수는 0/24, 0/15다.
 
 Round 1 gate: Python 3.11.18의 사례·스키마·설치 테스트 20 passed. npm lint/typecheck/unit(1)/build 성공. T-01 VERIFIED (1/15). FR-013/NFR-001 실제 제품 검증 대기.
+
+## 제출 후보 검증 · 2026-12-04 KST
+
+- 5235ee5의 새 Git 사본과 ZIP 추출본을 각각 설치해 기본 포트에서 세 모델을 실행했다. 두 설치본 모두 Python 230개와 Chromium 22개가 통과했다. 코어 분기 565/614. [명령과 로그](docs/evidence/round-15/clean-checkout.md)
+- 알고리즘 검토에서 발견한 잘못된 PASS를 포함한 세 결함과 화면의 격차 해소 표시를 고쳤다. 수정과 회귀 증거는 [독립 검토](docs/evidence/round-14/independent-review.md)와 [브라우저 검토](docs/evidence/round-14/browser-review.md)에 있다.
+- D-09. 검증한 커밋 자체의 ZIP에 그 ZIP의 해시를 넣으면 해시가 다시 바뀐다. 전달 ZIP의 Git 커밋·SHA-256·검증 결과를 같은 폴더의 별도 인수 기록에 둔다. 소유자 결정 후 LICENSE를 포함한 새 커밋에서 같은 감사를 다시 수행하고 공개 반영을 확인해야 한다.

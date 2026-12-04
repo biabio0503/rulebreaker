@@ -24,6 +24,7 @@ from rulebreak.engine import Engine
 from rulebreak.patch import GoldenCase, synthesize
 from rulebreak.search import Bounds, run_hunt
 from rulebreak.verify import verify
+from rulebreak.worker.manager import ENGINE_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -250,6 +251,7 @@ def main() -> int:
     ).strip()
     results = {
         "git_commit": version,
+        "engine_version": ENGINE_VERSION,
         "working_source_sha256": start_hash,
         "environment": hardware(),
         "fixtures": [
