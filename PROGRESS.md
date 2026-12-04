@@ -40,12 +40,12 @@
 | T-01 | P0 | VERIFIED | pyproject.toml, uv.lock, frontend/package-lock.json, examples/, dsl/schema.py | round-1/bootstrap-tests.log · 20 passed, npm gates exit 0 | T-02 |
 | T-02 | P0 | VERIFIED | backend/rulebreak/dsl/ | round-2/compiler.log, 87 passed, mypy/Ruff | T-03/T-04 |
 | T-03 | P0 | VERIFIED | backend/rulebreak/engine/ | round-3/engine.log, core-regression.log | T-05 |
-| T-04 | P0 | IN_PROGRESS | docs/api-v1.md | tests/test_versions.py | adapter and worker |
+| T-04 | P0 | VERIFIED | backend/rulebreak/{api,storage,worker}/ | round-4/api.md, versions-jobs.log | T-09 |
 | T-05 | P0 | VERIFIED | backend/rulebreak/search/ | round-5/differential.log, perf-smoke.log | T-06 |
 | T-06 | P1 | IN_PROGRESS | replay and graph contract | tests/test_search_oracle.py | reduction and blame |
 | T-07 | P0 | TODO | — | — | T-05 T-06 |
 | T-08 | P0 | TODO | — | — | T-07 |
-| T-09 | P1 | TODO | — | — | T-02 T-04 |
+| T-09 | P1 | IN_PROGRESS | frontend/src | frontend/tests/e2e | 실제 브라우저 |
 | T-10 | P1 | TODO | — | — | T-02 T-03 T-09 |
 | T-11 | P1 | TODO | — | — | T-04 T-05 T-06 T-09 |
 | T-12 | P1 | TODO | — | — | T-04 T-06 T-08 T-09 |

@@ -1,0 +1,177 @@
+"""Serialize analysis evidence without exposing storage paths or executable objects."""
+
+from __future__ import annotations
+
+from dataclasses import asdict
+from typing import Annotated, Any
+
+from pydantic import Field
+
+from rulebreak.api.models import DTO, GoldenStep, Identifier
+from rulebreak.dsl.expressions import Scalar
+from rulebreak.engine import Engine, Move, Trace
+from rulebreak.search import Bounds, Hunt
+from rulebreak.worker.manager import ENGINE_VERSION
+
+
+class Settings(DTO):
+    depth: int = Field(default=8, ge=0, le=16)
+    max_states: int = Field(default=50000, ge=1, le=200000)
+    timeout_s: float = Field(default=10, gt=0, le=60, allow_inf_nan=False)
+
+    def bounds(self) -> Bounds:
+        return Bounds(**self.model_dump())
+
+
+class SimulationRequest(DTO):
+    revision_id: Identifier
+    moves: list[GoldenStep] = Field(max_length=128)
+
+
+class SnapshotDTO(DTO):
+    state: dict[str, Scalar]
+    reward: int
+    contribution: dict[str, int]
+
+
+class EffectDTO(DTO):
+    rule_id: str
+    condition: bool | None
+    fired: bool
+    reward_delta: int
+    contribution_delta: dict[str, int]
+    assignment: tuple[str, Scalar] | None
+
+
+class StepDTO(DTO):
+    move: GoldenStep
+    allowed: bool
+    reason: str
+    detail: str
+    guard: bool | None
+    effects: list[EffectDTO]
+    before: SnapshotDTO | None
+    after: SnapshotDTO | None
+
+
+class Simulation(DTO):
+    revision_hash: str
+    initial: dict[str, SnapshotDTO]
+    steps: list[StepDTO]
+    final: dict[str, SnapshotDTO]
+
+
+class HuntRequest(DTO):
+    revision_id: Identifier
+    bounds: Settings = Field(default_factory=Settings)
+
+
+class PatchRequest(DTO):
+    revision_id: Identifier
+    hunt_id: Identifier
+    max_candidates: Annotated[int, Field(ge=1, le=200)] = 200
+    edit_budget: Annotated[int, Field(ge=1, le=4)] = 1
+
+
+def wire_move(move: Move) -> GoldenStep:
+    return GoldenStep(actor=move.actor, action=move.action, params=dict(move.params))
+
+
+def to_move(raw: GoldenStep) -> Move:
+    return Move(raw.actor, raw.action, tuple(raw.params.items()))
+
+
+def simulation(engine: Engine, trace: Trace) -> Simulation:
+    """Include the actor view at each attempt and all final actor ledgers."""
+    steps = []
+    for step in trace.steps:
+        actor = step.move.actor
+        steps.append(
+            StepDTO(
+                move=wire_move(step.move),
+                allowed=step.allowed,
+                reason=step.reason,
+                detail=step.detail,
+                guard=step.guard,
+                effects=[
+                    EffectDTO(
+                        rule_id=e.rule_id,
+                        condition=e.condition,
+                        fired=e.fired,
+                        reward_delta=e.reward_delta,
+                        contribution_delta=dict(e.contribution_delta),
+                        assignment=e.assignment,
+                    )
+                    for e in step.effects
+                ],
+                before=SnapshotDTO.model_validate(engine.snapshot(step.before, actor))
+                if actor in engine.actors
+                else None,
+                after=SnapshotDTO.model_validate(engine.snapshot(step.after, actor))
+                if actor in engine.actors
+                else None,
+            )
+        )
+    return Simulation(
+        revision_hash=engine.compiled.digest,
+        steps=steps,
+        initial={
+            a: SnapshotDTO.model_validate(engine.snapshot(engine.initial, a))
+            for a in engine.actors
+        },
+        final={
+            a: SnapshotDTO.model_validate(engine.snapshot(trace.final, a))
+            for a in engine.actors
+        },
+    )
+
+
+def hunt_wire(hunt: Hunt, engine: Engine) -> dict[str, Any]:
+    """Present deterministic results, including the named contribution vector."""
+    pairs = []
+    for p in hunt.pairs:
+        sig = p.signature
+        pairs.append(
+            {
+                "actor": p.actor,
+                "normal": [wire_move(m).model_dump() for m in p.normal],
+                "alternative": [wire_move(m).model_dump() for m in p.alternative],
+                "normal_reward": p.normal_reward,
+                "alternative_reward": p.alternative_reward,
+                "gap": p.gap,
+                "score": p.gap,
+                "ratio": p.ratio,
+                "signature": {
+                    "initial_revision": sig.initial_revision,
+                    "actor": sig.actor,
+                    "schedule": sig.schedule,
+                    "contribution": {
+                        actor: dict(zip(engine.contribution_names, row, strict=True))
+                        for actor, row in zip(
+                            engine.actors, sig.contributions, strict=True
+                        )
+                    },
+                    "shared": dict(zip(engine.shared_names, sig.shared, strict=True)),
+                    "context": {
+                        actor: dict(zip(engine.model.context, row, strict=True))
+                        for actor, row in zip(engine.actors, sig.context, strict=True)
+                    },
+                },
+            }
+        )
+    return {
+        "status": hunt.status,
+        "cutoff": hunt.cutoff,
+        "engine_version": ENGINE_VERSION,
+        "revision_hash": hunt.revision_hash,
+        "bounds": asdict(hunt.bounds),
+        "visited": hunt.visited,
+        "depth_reached": hunt.depth_reached,
+        "comparable": hunt.comparable,
+        "missing_baseline": hunt.missing_baseline,
+        "pairs": pairs,
+        "violations": [
+            {"rule_id": key, "moves": [wire_move(m).model_dump() for m in moves]}
+            for key, moves in hunt.violations.items()
+        ],
+    }

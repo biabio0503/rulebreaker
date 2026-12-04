@@ -1,0 +1,63 @@
+"""Exercise the HTTP contract and persisted results of actual spawned analyses."""
+
+import time
+
+import pytest
+from fastapi.testclient import TestClient
+
+from rulebreak.api.main import create_app
+
+
+@pytest.fixture
+def lab(tmp_path):
+    with TestClient(
+        create_app(tmp_path / "lab.db"), base_url="http://127.0.0.1:8000"
+    ) as client:
+        project = client.post(
+            "/api/v1/projects", json={"name": "출석", "example_id": "club-attendance"}
+        ).json()
+        yield client, project
+
+
+def wait_job(client, submitted):
+    assert submitted.status_code == 202, submitted.text
+    job = submitted.json()
+    deadline = time.monotonic() + 15
+    while job["status"] in {"QUEUED", "RUNNING"}:
+        assert time.monotonic() < deadline
+        time.sleep(0.02)
+        job = client.get(f"/api/v1/runs/{job['id']}").json()
+    return job
+
+
+def test_serialized_golden_and_persisted_hunt(lab):
+    client, project = lab
+    revision = project["head_id"]
+    sim = client.post(
+        "/api/v1/simulate",
+        json={
+            "revision_id": revision,
+            "moves": [
+                {"actor": "member", "action": a} for a in ("attend", "join", "attend")
+            ],
+        },
+    )
+    assert sim.status_code == 200, sim.text
+    result = sim.json()
+    assert [s["allowed"] for s in result["steps"]] == [False, True, True]
+    assert result["final"]["member"]["reward"] == 30
+    body = {"revision_id": revision, "bounds": {"depth": 8}}
+    job = wait_job(client, client.post("/api/v1/runs/hunt", json=body))
+    assert job["status"] == "COMPLETE"
+    assert job["result"]["pairs"][0]["gap"] == 40
+    assert job["result"]["revision_hash"] == result["revision_hash"]
+    repeated = wait_job(client, client.post("/api/v1/runs/hunt", json=body))
+    assert repeated["result_sha256"] == job["result_sha256"]
+    partial = wait_job(
+        client,
+        client.post(
+            "/api/v1/runs/hunt",
+            json={"revision_id": revision, "bounds": {"max_states": 1}},
+        ),
+    )
+    assert partial["status"] == "PARTIAL" and partial["cutoff"] == "STATE_LIMIT"

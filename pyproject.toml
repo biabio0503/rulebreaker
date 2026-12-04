@@ -29,6 +29,11 @@ dev = [
 [tool.setuptools.packages.find]
 where = ["backend"]
 
+[tool.setuptools.data-files]
+"share/rulebreak/examples/club-attendance" = ["examples/club-attendance/model.yaml", "examples/club-attendance/contract.json"]
+"share/rulebreak/examples/quest-receipt" = ["examples/quest-receipt/model.yaml", "examples/quest-receipt/contract.json"]
+"share/rulebreak/examples/volunteer-points" = ["examples/volunteer-points/model.yaml", "examples/volunteer-points/contract.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--strict-markers"

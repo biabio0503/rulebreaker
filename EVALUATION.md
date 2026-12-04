@@ -74,3 +74,7 @@ Python 3.11.18: .venv/bin/pytest -q tests/test_examples.py tests/test_toolchain.
 - D=8, S=50000, T=10s. 세 사례의 최고 차이 40/90/0; 각각 42/9/65 상태 방문, 비교 가능한 signature 6/1/28. 5회씩 반복한 원시 측정은 docs/evidence/round-5/perf-smoke.log. 머신에서 가장 큰 p95 0.00172s 이내. API·브라우저 지연 시간과 구분한다.
 - 19개 검색 테스트 통과. 32개 생성 사례, 비메모 전수 오라클, 최단 사전식 witness, 이전 Z3 결과, D/S/cancel 경계를 교차 확인. docs/evidence/round-5/differential.log. ALG-002/T-05 VERIFIED.
 - 최초 상태 해시, 행위자별 전체 기여 원장, 공유 상태 및 명시된 최종 context를 고정한다. 한 사람의 행동열은 행위자를 고정하고, 복수 행위자가 등장한 경로는 순서 전체가 같은 경우에 비교한다.
+
+## Round 4 · API 및 worker 통합 gate
+- 실제 Uvicorn loopback에서 3개 사례 생성/재조회와 AST/YAML/SHA256 일치 확인. SQLite 충돌·롤백·재시작, 취소·작업자 종료, 불완전 결과 상태 처리에 관한 8개 테스트 통과. 설치된 wheel에 담긴 사례를 새 환경에서 읽었다. docs/evidence/round-4/{api.md,versions-jobs.log}.
+- 자식 프로세스 완료 기록 직전에도 deadline을 확인하도록 수정한 후 회귀했다. T-04 및 FR-001 VERIFIED. 라이선스 결정 보류. 전체 3/24 필수 요구사항, 5/15 작업 VERIFIED.
