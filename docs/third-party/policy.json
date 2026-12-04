@@ -103,6 +103,18 @@
       "license": "MIT",
       "origin": "RuleBreak original",
       "source": "REFERENCES.md"
+    },
+    "benchmarks/reports/hunter-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium capture of the local game-rule editor",
+      "source": "benchmarks/reports/ui.md",
+      "sha256": "6f938b12d396f5c0716de4cdfa05d474c0221ecd69cb1d1a11772ff84c99d0a0"
+    },
+    "benchmarks/reports/hunter-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium capture of the local game-rule editor",
+      "source": "benchmarks/reports/ui.md",
+      "sha256": "bed341765827386cd48d0fab9618165c69aff2b9bcccdb52dabf824e92b7b9b3"
     }
   },
   "supplemental_review": {

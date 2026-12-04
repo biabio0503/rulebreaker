@@ -404,9 +404,14 @@
           "rate": 0.38333
         },
         "final": {
-          "n": 5,
-          "d": 40,
-          "rate": 0.125
+          "n": 1,
+          "d": 20,
+          "rate": 0.05
+        },
+        "first-final": {
+          "n": 4,
+          "d": 20,
+          "rate": 0.2
         },
         "validation": {
           "n": 4,
@@ -1238,7 +1243,7 @@
         }
       },
       "by_split": {
-        "final": {
+        "first-final": {
           "n": 4,
           "d": 20,
           "rate": 0.2
@@ -1765,9 +1770,14 @@
           "rate": 0.46667
         },
         "final": {
-          "n": 6,
-          "d": 40,
-          "rate": 0.15
+          "n": 1,
+          "d": 20,
+          "rate": 0.05
+        },
+        "first-final": {
+          "n": 5,
+          "d": 20,
+          "rate": 0.25
         },
         "validation": {
           "n": 4,
@@ -2599,7 +2609,7 @@
         }
       },
       "by_split": {
-        "final": {
+        "first-final": {
           "n": 5,
           "d": 20,
           "rate": 0.25

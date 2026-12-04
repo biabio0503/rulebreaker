@@ -72,7 +72,11 @@ def summaries():
     for rev in ("baseline", "current"):
         parts = {}
         for s in GROUPS:
-            parts[s] = read(RESULTS / (rev + "-" + s) / "cases.json")
+            # Preserve archived raw files while publishing their current split role.
+            parts[s] = [
+                {**r, "split": s}
+                for r in read(RESULTS / (rev + "-" + s) / "cases.json")
+            ]
             if {r["id"] for r in parts[s]} != {
                 k for k, v in answers.items() if v["split"] == s
             }:
