@@ -21,11 +21,13 @@ from rulebreak.dsl.properties import PropertyBinder, PropertyError
 from rulebreak.dsl.schema import SemanticProperty
 from rulebreak.dsl.source import Path, load_source
 from rulebreak.engine import Engine, Move
-from rulebreak.verify.board_types import BoardMove, move_key
+from rulebreak.verify.board_reference import ReferenceCheck
+from rulebreak.verify.board_types import BoardMove, move_key, precise
 from rulebreak.verify.semantic_types import (
     SemanticRequest,
     SemanticResult,
     SemanticWitness,
+    StateObservation,
 )
 
 router = APIRouter(prefix="/api/v1/semantic")
@@ -154,6 +156,140 @@ def fingerprint(witness: SemanticWitness) -> str:
 
 class SemanticReplay(DTO):
     matched: bool
+
+
+class ObservationReplayInput(SemanticInput):
+    observation: StateObservation
+    candidate_hash: str = Field(pattern="^[0-9a-f]{64}$")
+    reference_hash: str = Field(pattern="^[0-9a-f]{64}$")
+
+
+class ObservationStep(DTO):
+    before: Scalar
+    after: Scalar
+    allowed: bool | None
+
+
+class ObservationReplay(DTO):
+    matched: bool
+    candidate: list[ObservationStep]
+    reference: list[ObservationStep]
+
+
+def field_steps(
+    engine: Engine, actor: str, field: str, moves: list[Move], observed_at: int
+) -> tuple[list[ObservationStep], dict[str, Scalar]]:
+    """Replay one actor's field and return the state before the observed action."""
+    initial = engine.snapshot(engine.initial, actor)["state"][field]
+    result = [ObservationStep(before=initial, after=initial, allowed=None)]
+    trace = engine.replay(moves)
+    for step in trace.steps:
+        result.append(
+            ObservationStep(
+                before=result[-1].after,
+                after=engine.snapshot(step.after, actor)["state"][field],
+                allowed=step.allowed,
+            )
+        )
+    before = trace.steps[observed_at - 1].before if observed_at else engine.initial
+    return result, engine.snapshot(before, actor)["state"]
+
+
+@router.post("/observation-replay")
+def replay_observation(data: ObservationReplayInput) -> ObservationReplay:
+    """Replay both editions' recorded moves against the original unsaved models."""
+    with models(data) as (base, reference):
+        if reference is None:
+            raise Error(422, "REFERENCE_REQUIRED", "비교할 기준 판본을 입력하세요.")
+        if (
+            base.digest != data.candidate_hash
+            or reference.digest != data.reference_hash
+        ):
+            raise Error(
+                409, "STALE_OBSERVATION", "판본이 바뀌었습니다. 다시 분석하세요."
+            )
+        item = data.observation
+        length = len(item.moves)
+        try:
+            pair = ReferenceCheck(
+                Engine(base), Engine(reference), data.contract.alignment
+            )
+        except ValueError as exc:
+            raise Error(422, "UNALIGNED_OBSERVATION", str(exc)) from exc
+
+        def word(steps: list[BoardMove]) -> list[Move]:
+            return [
+                Move(m.actor, m.action, tuple(sorted(m.params.items()))) for m in steps
+            ]
+
+        prefix, other_prefix = word(item.moves), word(item.reference_moves)
+        moves = word(item.read_moves) if item.read_moves else prefix
+        other = (
+            word(item.reference_read_moves)
+            if item.reference_read_moves
+            else other_prefix
+        )
+        choices = {
+            (move_key(choice.candidate), move_key(choice.reference))
+            for choice in pair.choices
+            if choice.reference
+        }
+        if (
+            len(moves) > data.contract.bounds.depth
+            or pair.actors.get(item.reference_actor) != item.actor
+            or pair.fields.get(item.field) != item.candidate_field
+            or length != len(other_prefix)
+            or len(moves) != len(other)
+            or list(map(move_key, moves[:length])) != list(map(move_key, prefix))
+            or list(map(move_key, other[:length])) != list(map(move_key, other_prefix))
+            or any(
+                (move_key(cmove), move_key(rmove)) not in choices
+                for cmove, rmove in zip(moves, other, strict=True)
+            )
+        ):
+            raise Error(
+                422, "UNALIGNED_OBSERVATION", "두 판본의 관찰 수순을 확인하세요."
+            )
+        candidate_steps, current = field_steps(
+            pair.c, item.actor, item.candidate_field, moves, length
+        )
+        reference_steps, baseline = field_steps(
+            pair.r, item.reference_actor, item.field, other, length
+        )
+        c, r = candidate_steps[length], reference_steps[length]
+        matched = (
+            all(s.allowed for s in candidate_steps[1:-1])
+            and all(s.allowed for s in reference_steps[1:-1])
+            and (length == 0 or c.allowed is True or r.allowed is True)
+            and item.basis
+            == (
+                "initial"
+                if not length
+                else "permission"
+                if c.allowed != r.allowed
+                else "effect"
+            )
+            and precise(c.after) != precise(r.after)
+            and c.allowed is item.candidate_allowed
+            and r.allowed is item.reference_allowed
+            and precise(c.before) == precise(item.candidate_before)
+            and precise(r.before) == precise(item.reference_before)
+            and precise(c.after) == precise(item.candidate_after)
+            and precise(r.after) == precise(item.reference_after)
+        )
+        for name, recorded in item.context.items():
+            mapped = pair.fields.get(name, name)
+            if (
+                name not in baseline
+                or mapped not in current
+                or precise(baseline[name]) != precise(recorded)
+                or precise(current[mapped]) != precise(recorded)
+            ):
+                matched = False
+                break
+        return ObservationReplay(
+            matched=matched, candidate=candidate_steps, reference=reference_steps
+        )
 
 
 class SemanticPatch(DTO):

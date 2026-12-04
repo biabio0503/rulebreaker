@@ -24,6 +24,7 @@ import { packet } from "./packet";
 import { markdown } from "./report";
 import { RuleGraph, sourceLookup } from "./RuleGraph";
 import { SourceLinks, TracePlayer } from "./TracePlayer";
+import { StateObservations } from "./StateObservations";
 import "./explanation.css";
 
 interface Props {
@@ -232,6 +233,7 @@ export function AnalysisResults({
         </button>
       </div>
       {error != null && <ErrorBox error={error} />}
+      <StateObservations evidence={e} />
       {!!Object.keys(a.dependent_observations ?? {}).length && (
         <details>
           <summary>같은 상태 차이에서 파생된 관측</summary>

@@ -37,3 +37,21 @@ export const impactReason: Record<string, string> = {
   observable_rule_violation: "명시한 행동·상태 조건 위반",
   intent_not_confirmed: "영향도 판정에 설계 의도 확인 필요",
 };
+export const observationBasis = {
+  effect: "행동 효과",
+  permission: "행동 허용 여부",
+  initial: "초기 상태",
+};
+export const decisionText = (allowed: boolean | null | undefined) =>
+  allowed == null ? "초기 상태" : allowed ? "허용" : "거부";
+
+const stateObservationLimits: Record<string, string> = {
+  timeout: "관찰 시간 한도",
+  retention_limit: "경로 보관 한도",
+  report_limit: "보고서 항목 수 한도",
+  site_limit: "관찰 위치 수 한도",
+};
+export const observationLimitText = (limits: string[]) =>
+  "추가 상태 관찰이 " +
+  limits.map((s) => stateObservationLimits[s] ?? s).join(", ") +
+  "에 도달했습니다. 기록한 차이만 표시합니다.";

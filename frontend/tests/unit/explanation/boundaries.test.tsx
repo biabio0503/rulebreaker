@@ -26,6 +26,37 @@ import unreachable from "../../../../docs/parallel/fixtures/unreachable.json";
 function read(raw: unknown): Evidence {
   return structuredClone(raw) as Evidence;
 }
+test("shows partial state observations independently when no item was retained", () => {
+  const evidence = read(normal);
+  evidence.analysis.state_observation_limits = [
+    "timeout",
+    "retention_limit",
+    "report_limit",
+    "site_limit",
+  ];
+  evidence.analysis.state_observations = [];
+  const model: RuleModel = parse(evidence.input.source);
+  const html = renderToStaticMarkup(
+    <AnalysisResults
+      model={model}
+      evidence={evidence}
+      jump={() => {}}
+      replay={async () => false}
+    />,
+  );
+  for (const text of [
+    "추가로 관찰된 상태 차이",
+    "관찰 시간 한도",
+    "경로 보관 한도",
+    "보고서 항목 수 한도",
+    "관찰 위치 수 한도",
+  ]) {
+    expect(html).toContain(text);
+    expect(markdown(evidence, model)).toContain(text);
+  }
+  expect(html).toContain("도달 가능한 전체 범위에서 조건 충족");
+  expect(html).not.toContain("두 판본에서 관찰 수순 재생");
+});
 test.each([
   [normal, "도달 가능한 전체 범위에서 조건 충족"],
   [defect, "state.n"],

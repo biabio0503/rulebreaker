@@ -17,6 +17,7 @@ import {
   type Side,
 } from "./evidence";
 import { buildRules, traceDependencies } from "./dependencies";
+import { decisionText, observationBasis, observationLimitText } from "./labels";
 
 function code(v: unknown) {
   const text = String(v ?? unknownValue).replaceAll(/\s*\n\s*/g, " ");
@@ -216,6 +217,68 @@ export function markdown(e: Evidence, model?: RuleModel) {
     trace("candidate");
     if (a.mode === "reference") trace("reference");
   });
+  const limits = a.state_observation_limits ?? [];
+  if (a.state_observations?.length || limits.length) {
+    out.push("", "## 추가로 관찰된 상태 차이", "");
+    if (limits.length) out.push(observationLimitText(limits), "");
+    for (const item of a.state_observations ?? []) {
+      const moves = item.moves ?? [];
+      out.push(
+        "### " +
+          code(item.reference_actor + " / " + item.field) +
+          " · " +
+          moves.length +
+          "수",
+        "",
+        "- 관찰 근거 · " + observationBasis[item.basis],
+        "- 분석 규칙 · " +
+          code(item.actor + " / " + item.candidate_field) +
+          " · " +
+          decisionText(item.candidate_allowed) +
+          " · " +
+          code(value(item.candidate_before)) +
+          " → " +
+          code(value(item.candidate_after)),
+        "- 정상 기준 · " +
+          code(item.reference_actor + " / " + item.field) +
+          " · " +
+          decisionText(item.reference_allowed) +
+          " · " +
+          code(value(item.reference_before)) +
+          " → " +
+          code(value(item.reference_after)),
+      );
+      if (Object.keys(item.context ?? {}).length)
+        out.push(
+          "- 두 판본에서 같았던 행동 전 조건 · " + code(value(item.context)),
+        );
+      if (item.read_by?.length)
+        out.push(
+          "- 이 상태를 읽은 규칙 · " + item.read_by.map(code).join(", "),
+        );
+      const readMoves = item.read_moves ?? [];
+      const hasRead = readMoves.length > moves.length;
+      const path = hasRead ? readMoves : moves;
+      const other =
+        (hasRead ? item.reference_read_moves : item.reference_moves) ?? [];
+      path.forEach((move, i) => {
+        const ref = other[i];
+        out.push(
+          i +
+            1 +
+            ". 분석 규칙 " +
+            code(moveText(move)) +
+            " · 정상 기준 " +
+            code(ref && moveText(ref)) +
+            (i + 1 === moves.length
+              ? " · 상태 관찰"
+              : hasRead && i + 1 === path.length
+                ? " · 후속 판독"
+                : ""),
+        );
+      });
+    }
+  }
   out.push(
     "",
     "## 분석 한계",

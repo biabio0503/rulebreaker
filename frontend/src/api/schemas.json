@@ -2863,6 +2863,144 @@
         ],
         "title": "Mutation"
       },
+      "ObservationReplay": {
+        "properties": {
+          "matched": {
+            "type": "boolean",
+            "title": "Matched"
+          },
+          "candidate": {
+            "items": {
+              "$ref": "#/components/schemas/ObservationStep"
+            },
+            "type": "array",
+            "title": "Candidate"
+          },
+          "reference": {
+            "items": {
+              "$ref": "#/components/schemas/ObservationStep"
+            },
+            "type": "array",
+            "title": "Reference"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "matched",
+          "candidate",
+          "reference"
+        ],
+        "title": "ObservationReplay"
+      },
+      "ObservationReplayInput": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 262144,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "contract": {
+            "$ref": "#/components/schemas/SemanticRequest"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 262144,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "goldens": {
+            "items": {
+              "$ref": "#/components/schemas/Golden"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Goldens"
+          },
+          "observation": {
+            "$ref": "#/components/schemas/StateObservation"
+          },
+          "candidate_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Candidate Hash"
+          },
+          "reference_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Reference Hash"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "contract",
+          "observation",
+          "candidate_hash",
+          "reference_hash"
+        ],
+        "title": "ObservationReplayInput"
+      },
+      "ObservationStep": {
+        "properties": {
+          "before": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Before"
+          },
+          "after": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "After"
+          },
+          "allowed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allowed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "before",
+          "after",
+          "allowed"
+        ],
+        "title": "ObservationStep"
+      },
       "OldPairDTO": {
         "properties": {
           "index": {
@@ -4362,6 +4500,20 @@
       },
       "SemanticReport": {
         "properties": {
+          "state_observation_limits": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "State Observation Limits"
+          },
+          "state_observations": {
+            "items": {
+              "$ref": "#/components/schemas/StateObservation"
+            },
+            "type": "array",
+            "title": "State Observations"
+          },
           "mode": {
             "type": "string",
             "enum": [
@@ -4515,6 +4667,15 @@
               "reference"
             ],
             "title": "Mode"
+          },
+          "state_observation_mode": {
+            "type": "string",
+            "enum": [
+              "off",
+              "all",
+              "focused"
+            ],
+            "title": "State Observation Mode"
           },
           "bounds": {
             "$ref": "#/components/schemas/SemanticBounds"
@@ -5251,6 +5412,187 @@
           "source"
         ],
         "title": "Source"
+      },
+      "StateObservation": {
+        "properties": {
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "reference_actor": {
+            "type": "string",
+            "title": "Reference Actor"
+          },
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "candidate_field": {
+            "type": "string",
+            "title": "Candidate Field"
+          },
+          "moves": {
+            "items": {
+              "$ref": "#/components/schemas/BoardMove"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Moves"
+          },
+          "reference_moves": {
+            "items": {
+              "$ref": "#/components/schemas/BoardMove"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Reference Moves"
+          },
+          "candidate_before": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Candidate Before"
+          },
+          "reference_before": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Reference Before"
+          },
+          "candidate_after": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Candidate After"
+          },
+          "reference_after": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Reference After"
+          },
+          "candidate_allowed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Allowed"
+          },
+          "reference_allowed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Allowed"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "effect",
+              "permission",
+              "initial"
+            ],
+            "title": "Basis"
+          },
+          "context": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Context"
+          },
+          "read_by": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Read By"
+          },
+          "read_moves": {
+            "items": {
+              "$ref": "#/components/schemas/BoardMove"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Read Moves"
+          },
+          "reference_read_moves": {
+            "items": {
+              "$ref": "#/components/schemas/BoardMove"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Reference Read Moves"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "actor",
+          "reference_actor",
+          "field",
+          "candidate_field",
+          "moves",
+          "reference_moves",
+          "candidate_before",
+          "reference_before",
+          "candidate_after",
+          "reference_after",
+          "candidate_allowed",
+          "reference_allowed",
+          "basis"
+        ],
+        "title": "StateObservation"
       },
       "StepDTO": {
         "properties": {

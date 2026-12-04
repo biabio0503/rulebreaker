@@ -402,6 +402,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/semantic/observation-replay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Replay Observation
+         * @description Replay both editions' recorded moves against the original unsaved models.
+         */
+        post: operations["replay_observation_api_v1_semantic_observation_replay_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/semantic/replay": {
         parameters: {
             query?: never;
@@ -1318,6 +1338,39 @@ export interface components {
             /** Rewards */
             rewards?: number[];
         };
+        /** ObservationReplay */
+        ObservationReplay: {
+            /** Candidate */
+            candidate: components["schemas"]["ObservationStep"][];
+            /** Matched */
+            matched: boolean;
+            /** Reference */
+            reference: components["schemas"]["ObservationStep"][];
+        };
+        /** ObservationReplayInput */
+        ObservationReplayInput: {
+            /** Candidate Hash */
+            candidate_hash: string;
+            contract: components["schemas"]["SemanticRequest"];
+            /** Goldens */
+            goldens?: components["schemas"]["Golden"][];
+            observation: components["schemas"]["StateObservation"];
+            /** Reference */
+            reference?: string | null;
+            /** Reference Hash */
+            reference_hash: string;
+            /** Source */
+            source: string;
+        };
+        /** ObservationStep */
+        ObservationStep: {
+            /** After */
+            after: boolean | number | string;
+            /** Allowed */
+            allowed: boolean | null;
+            /** Before */
+            before: boolean | number | string;
+        };
         /** OldPairDTO */
         OldPairDTO: {
             /** Blocked */
@@ -1808,6 +1861,10 @@ export interface components {
              * @enum {string}
              */
             search_extent: "exhaustive" | "partial" | "invalid_input" | "evaluation_error";
+            /** State Observation Limits */
+            state_observation_limits?: string[];
+            /** State Observations */
+            state_observations?: components["schemas"]["StateObservation"][];
             /** States */
             states: number;
             /**
@@ -1833,6 +1890,11 @@ export interface components {
             /** Properties */
             properties?: components["schemas"]["SemanticProperty"][];
             reference_policy?: components["schemas"]["ReferencePolicy"];
+            /**
+             * State Observation Mode
+             * @enum {string}
+             */
+            state_observation_mode?: "off" | "all" | "focused";
         };
         /** SemanticWitness */
         "SemanticWitness-Input": {
@@ -2048,6 +2110,48 @@ export interface components {
         Source: {
             /** Source */
             source: string;
+        };
+        /** StateObservation */
+        StateObservation: {
+            /** Actor */
+            actor: string;
+            /**
+             * Basis
+             * @enum {string}
+             */
+            basis: "effect" | "permission" | "initial";
+            /** Candidate After */
+            candidate_after: boolean | number | string;
+            /** Candidate Allowed */
+            candidate_allowed: boolean | null;
+            /** Candidate Before */
+            candidate_before: boolean | number | string;
+            /** Candidate Field */
+            candidate_field: string;
+            /** Context */
+            context?: {
+                [key: string]: boolean | number | string;
+            };
+            /** Field */
+            field: string;
+            /** Moves */
+            moves: components["schemas"]["BoardMove"][];
+            /** Read By */
+            read_by?: string[];
+            /** Read Moves */
+            read_moves?: components["schemas"]["BoardMove"][];
+            /** Reference Actor */
+            reference_actor: string;
+            /** Reference After */
+            reference_after: boolean | number | string;
+            /** Reference Allowed */
+            reference_allowed: boolean | null;
+            /** Reference Before */
+            reference_before: boolean | number | string;
+            /** Reference Moves */
+            reference_moves: components["schemas"]["BoardMove"][];
+            /** Reference Read Moves */
+            reference_read_moves?: components["schemas"]["BoardMove"][];
         };
         /** StepDetail */
         StepDetail: {
@@ -3006,6 +3110,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["IntentFile"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    replay_observation_api_v1_semantic_observation_replay_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ObservationReplayInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ObservationReplay"];
                 };
             };
             /** @description Validation Error */

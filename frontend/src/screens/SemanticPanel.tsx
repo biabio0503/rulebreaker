@@ -43,6 +43,10 @@ export default function SemanticPanel({
     [ref, setRef] = useState(""),
     [required, setRequired] = useState(""),
     [allowed, setAllowed] = useState(""),
+    [observationMode, setObservationMode] =
+      useState<
+        NonNullable<Schemas["SemanticRequest"]["state_observation_mode"]>
+      >("focused"),
     [independent, setIndependent] = useState(false),
     [mapping, setMapping] = useState(""),
     [depth, setDepth] = useState("24"),
@@ -94,6 +98,9 @@ export default function SemanticPanel({
         ? { independent_invariant_causes: true }
         : {}),
       ...(alignment ? { alignment } : {}),
+      ...(mode === "reference"
+        ? { state_observation_mode: observationMode }
+        : {}),
       properties: mode === "intent" ? props : [],
       reference_policy:
         mode === "reference"
@@ -338,6 +345,19 @@ export default function SemanticPanel({
                 />
               </label>
             </div>
+            <label>
+              추가 상태 관찰
+              <select
+                value={observationMode}
+                onChange={(e) =>
+                  setObservationMode(e.target.value as typeof observationMode)
+                }
+              >
+                <option value="focused">관련 상태 자동 관찰</option>
+                <option value="all">전체 상태 관찰</option>
+                <option value="off">끄기</option>
+              </select>
+            </label>
           </>
         )}
         <button
