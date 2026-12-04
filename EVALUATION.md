@@ -96,3 +96,8 @@ Python 3.11.18: .venv/bin/pytest -q tests/test_examples.py tests/test_toolchain.
 - docs/evidence/round-8/regression.log 10 passed. T-08, ALG-005 VERIFIED. 증거는 immutable revision, candidate hash, hunt ID, bounds에 묶인다.
 ## Round 11 · Simulator, Hunter, Replay
 - docs/evidence/round-11/browser.md: 2개 viewport에서 실제 시나리오 4 passed, 0 skipped. 50점 수동 실행, +40 자동 발견, 원본/최소 trace 전환, source jump, PARTIAL 및 취소 확인. FR-004, FR-005, FR-006, T-11 VERIFIED.
+
+## Round 10 · 입력 초안 및 해석 차이
+- 고정 문형 5개, 영어·한국어, 모호성·미지원 문장과 옵트인/timeout/잘못된 응답 등 18개 수용 검사. 로컬 소켓 프로토콜 확인. 설치된 실제 모델 가중치에 대한 별도 사용자 추론은 실행하지 않았다.
+- 두 viewport에서 초안 미선택 상태, 같은 재가입 경로 5단계에서 60/40으로 처음 갈리는 지점, 정상 경로 일치, 수동 선택이 영구 저장을 발생시키지 않음을 확인. docs/evidence/round-10/{backend.log,browser.md}. 전체 Python 통합 검사는 당시 221 passed. 클라이언트의 refresh 가능한 실제 스키마를 사용한다.
+- FR-003, FR-012, T-10 VERIFIED. T-12, 이후 T-13~15 잔여. 로그 공유용으로 로컬 checkout 절대 경로 접두사만 <checkout>으로 치환했다. 오류 메시지와 수치·판정·테스트 내용은 보존했다.

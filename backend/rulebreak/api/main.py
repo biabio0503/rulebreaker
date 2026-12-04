@@ -16,6 +16,7 @@ from starlette.exceptions import HTTPException
 from starlette.responses import JSONResponse
 
 from rulebreak.api.analysis import router as analysis_router
+from rulebreak.api.drafts import router as draft_router
 from rulebreak.api.examples import CATALOG, load_example
 from rulebreak.api.models import (
     Create,
@@ -200,6 +201,7 @@ def create_app(path: Path | None = None, *, capacity: int = 2) -> FastAPI:
     app.add_middleware(Boundary)
     app.include_router(router)
     app.include_router(analysis_router)
+    app.include_router(draft_router)
 
     @app.exception_handler(CompileError)
     async def compiler_failure(req: Request, exc: CompileError) -> JSONResponse:

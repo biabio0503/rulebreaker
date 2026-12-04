@@ -1,7 +1,7 @@
 
 ==================================== ERRORS ====================================
 ____________________ ERROR collecting tests/test_verify.py _____________________
-ImportError while importing test module '/Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker/tests/test_verify.py'.
+ImportError while importing test module '<checkout>/tests/test_verify.py'.
 Hint: make sure your test modules/packages have valid Python names.
 Traceback:
 .python-interpreters/cpython-3.11.18-macos-aarch64-none/lib/python3.11/importlib/__init__.py:126: in import_module

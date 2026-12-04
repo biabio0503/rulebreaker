@@ -6,10 +6,10 @@
 
 | 범위 | 항목 수 | 프로젝트에서의 사용 |
 | --- | ---: | --- |
-| Python 실행 | 15 | FastAPI, Pydantic, PyYAML, Uvicorn과 전이 의존성. 모델 구조 검증, YAML 읽기, API와 서버 실행에 사용 |
-| Python 개발·검증 | 43 | pytest, Hypothesis, coverage, Ruff, mypy, pip-audit와 전이 의존성 |
+| Python 실행 | 18 | FastAPI, Pydantic, PyYAML, Uvicorn, 선택적 로컬 모델 통신에 사용하는 HTTPX과 전이 의존성. 모델 구조 검증, YAML 읽기, API와 서버 실행에 사용 |
+| Python 개발·검증 | 40 | pytest, Hypothesis, coverage, Ruff, mypy, pip-audit와 전이 의존성 |
 | 프런트엔드 실행 | 8 | React, React DOM과 AJV 등. UI 렌더링과 API 응답 스키마 검증에 사용 |
-| 프런트엔드 개발·테스트 | 171 | Vite, TypeScript, ESLint, Prettier, Vitest, Playwright와 빌드 대상별 패키지 |
+| 프런트엔드 개발·테스트 | 170 | Vite, TypeScript, ESLint, Prettier, Vitest, Playwright와 빌드 대상별 패키지 |
 | OpenAPI 도구 | 33 | 별도 잠금 파일의 openapi-typescript와 전이 의존성. 로컬 API 명세에서 타입 파일 생성 |
 
 RuleBreak가 작성한 부분은 규칙 표현식과 전이 의미, 기여도 비교, 행동열 분석, 연동 코드, 합성 예시 및 검증 시나리오다. 패키지 소스에 적용하는 외부 패치는 현재 트리에 없다. Python 배포본의 METADATA·라이선스 파일과 npm 잠금 항목을 대조했다. 각 배포본 안의 LICENSE, NOTICE, COPYING에는 하위 구성요소의 추가 고지가 들어갈 수 있다. 예를 들어 pip wheel은 여러 공급업체 고지를 포함한다. packageurl-python 0.17.6은 wheel 메타데이터와 PyPI에서 MIT를 명시하고 wheel 파일 목록에 독립 LICENSE 파일은 없다. [공식 배포 메타데이터](https://pypi.org/pypi/packageurl-python/0.17.6/json)
@@ -40,6 +40,8 @@ Python 원본·wheel 해시는 uv.lock에, npm 패키지의 integrity 값은 각
 | z3-solver 4.15.4.0, Z3 4.15.4 | 독립 출석 사례 비교에서 사용한 비교용 솔버. Microsoft MIT. 모델 수식과 비교 스크립트는 이 프로젝트에서 작성했다. [실험 근거](docs/evidence/round-1/comparison/README.md) · [해당 버전 라이선스](https://github.com/Z3Prover/z3/blob/z3-4.15.4/LICENSE.txt) |
 
 CI는 GitHub가 배포한 checkout v4, setup-python v5, setup-node v4 액션을 호출한다. 각각 GitHub와 기여자의 MIT 라이선스를 명시한다. 워크플로 파일은 이 저장소에서 작성했다. [checkout](https://raw.githubusercontent.com/actions/checkout/v4/LICENSE) · [setup-python](https://raw.githubusercontent.com/actions/setup-python/v5/LICENSE) · [setup-node](https://raw.githubusercontent.com/actions/setup-node/v4/LICENSE)
+
+선택적 로컬 모델 연결은 사용자가 별도로 운영하는 Ollama의 로컬 API를 사용한다. 저장소에 Ollama 실행 파일·모델 가중치를 포함하지 않는다. 로컬 모델을 추가할 때에는 그 모델의 배포자가 정한 사용 조건을 확인한다. [Ollama 라이선스](https://github.com/ollama/ollama/blob/main/LICENSE) · [생성 API](https://docs.ollama.com/api/generate)
 
 ## 에셋과 배포 범위
 

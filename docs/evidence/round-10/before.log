@@ -1,0 +1,125 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_supported_templates[\ucd9c\uc11d\ud560 \ub54c\ub9c8\ub2e4 7\uc810-actions0-14] _
+
+c = <starlette.testclient.TestClient object at 0x1086ee390>, text = '출석할 때마다 7점'
+actions = ['attend', 'attend'], reward = 14
+
+    @pytest.mark.parametrize(("text","actions","reward"),[
+        ("출석할 때마다 7점",["attend","attend"],14),
+        ("Award 9 points per attendance, plus 13 points for the first attendance in each membership.",["join","attend","leave","join","attend"],44),
+        ("퀘스트를 처음 완료하면 21점",["complete","complete"],21),
+        ("Award 8 points per volunteer session.",["volunteer","volunteer"],16),
+        ("처음 2회 봉사에 회당 6점",["volunteer","volunteer","volunteer"],12),
+    ])
+    def test_supported_templates(c: TestClient,text: str, actions: list[str], reward: int) -> None:
+        draft=c.post("/api/v1/draft",json={"text":text}).json()
+>       assert draft["text"] == text and draft["requires_confirmation"]
+               ^^^^^^^^^^^^^
+E       KeyError: 'text'
+
+tests/test_draft.py:29: KeyError
+_ test_supported_templates[Award 9 points per attendance, plus 13 points for the first attendance in each membership.-actions1-44] _
+
+c = <starlette.testclient.TestClient object at 0x1086eec50>
+text = 'Award 9 points per attendance, plus 13 points for the first attendance in each membership.'
+actions = ['join', 'attend', 'leave', 'join', 'attend'], reward = 44
+
+    @pytest.mark.parametrize(("text","actions","reward"),[
+        ("출석할 때마다 7점",["attend","attend"],14),
+        ("Award 9 points per attendance, plus 13 points for the first attendance in each membership.",["join","attend","leave","join","attend"],44),
+        ("퀘스트를 처음 완료하면 21점",["complete","complete"],21),
+        ("Award 8 points per volunteer session.",["volunteer","volunteer"],16),
+        ("처음 2회 봉사에 회당 6점",["volunteer","volunteer","volunteer"],12),
+    ])
+    def test_supported_templates(c: TestClient,text: str, actions: list[str], reward: int) -> None:
+        draft=c.post("/api/v1/draft",json={"text":text}).json()
+>       assert draft["text"] == text and draft["requires_confirmation"]
+               ^^^^^^^^^^^^^
+E       KeyError: 'text'
+
+tests/test_draft.py:29: KeyError
+_ test_supported_templates[\ud018\uc2a4\ud2b8\ub97c \ucc98\uc74c \uc644\ub8cc\ud558\uba74 21\uc810-actions2-21] _
+
+c = <starlette.testclient.TestClient object at 0x108692850>
+text = '퀘스트를 처음 완료하면 21점', actions = ['complete', 'complete'], reward = 21
+
+    @pytest.mark.parametrize(("text","actions","reward"),[
+        ("출석할 때마다 7점",["attend","attend"],14),
+        ("Award 9 points per attendance, plus 13 points for the first attendance in each membership.",["join","attend","leave","join","attend"],44),
+        ("퀘스트를 처음 완료하면 21점",["complete","complete"],21),
+        ("Award 8 points per volunteer session.",["volunteer","volunteer"],16),
+        ("처음 2회 봉사에 회당 6점",["volunteer","volunteer","volunteer"],12),
+    ])
+    def test_supported_templates(c: TestClient,text: str, actions: list[str], reward: int) -> None:
+        draft=c.post("/api/v1/draft",json={"text":text}).json()
+>       assert draft["text"] == text and draft["requires_confirmation"]
+               ^^^^^^^^^^^^^
+E       KeyError: 'text'
+
+tests/test_draft.py:29: KeyError
+_ test_supported_templates[Award 8 points per volunteer session.-actions3-16] __
+
+c = <starlette.testclient.TestClient object at 0x108746950>
+text = 'Award 8 points per volunteer session.'
+actions = ['volunteer', 'volunteer'], reward = 16
+
+    @pytest.mark.parametrize(("text","actions","reward"),[
+        ("출석할 때마다 7점",["attend","attend"],14),
+        ("Award 9 points per attendance, plus 13 points for the first attendance in each membership.",["join","attend","leave","join","attend"],44),
+        ("퀘스트를 처음 완료하면 21점",["complete","complete"],21),
+        ("Award 8 points per volunteer session.",["volunteer","volunteer"],16),
+        ("처음 2회 봉사에 회당 6점",["volunteer","volunteer","volunteer"],12),
+    ])
+    def test_supported_templates(c: TestClient,text: str, actions: list[str], reward: int) -> None:
+        draft=c.post("/api/v1/draft",json={"text":text}).json()
+>       assert draft["text"] == text and draft["requires_confirmation"]
+               ^^^^^^^^^^^^^
+E       KeyError: 'text'
+
+tests/test_draft.py:29: KeyError
+_ test_supported_templates[\ucc98\uc74c 2\ud68c \ubd09\uc0ac\uc5d0 \ud68c\ub2f9 6\uc810-actions4-12] _
+
+c = <starlette.testclient.TestClient object at 0x108744c10>
+text = '처음 2회 봉사에 회당 6점', actions = ['volunteer', 'volunteer', 'volunteer']
+reward = 12
+
+    @pytest.mark.parametrize(("text","actions","reward"),[
+        ("출석할 때마다 7점",["attend","attend"],14),
+        ("Award 9 points per attendance, plus 13 points for the first attendance in each membership.",["join","attend","leave","join","attend"],44),
+        ("퀘스트를 처음 완료하면 21점",["complete","complete"],21),
+        ("Award 8 points per volunteer session.",["volunteer","volunteer"],16),
+        ("처음 2회 봉사에 회당 6점",["volunteer","volunteer","volunteer"],12),
+    ])
+    def test_supported_templates(c: TestClient,text: str, actions: list[str], reward: int) -> None:
+        draft=c.post("/api/v1/draft",json={"text":text}).json()
+>       assert draft["text"] == text and draft["requires_confirmation"]
+               ^^^^^^^^^^^^^
+E       KeyError: 'text'
+
+tests/test_draft.py:29: KeyError
+______________________ test_ambiguity_and_manual_fallback ______________________
+
+c = <starlette.testclient.TestClient object at 0x108797190>
+
+    def test_ambiguity_and_manual_fallback(c: TestClient) -> None:
+        draft=c.post("/api/v1/draft",json={"text":AMBIGUOUS}).json()
+>       assert len(draft["candidates"]) == 2 and draft["questions"] and draft["requires_confirmation"]
+                   ^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'candidates'
+
+tests/test_draft.py:45: KeyError
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  <WORKTREE>/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_draft.py::test_supported_templates[\ucd9c\uc11d\ud560 \ub54c\ub9c8\ub2e4 7\uc810-actions0-14]
+FAILED tests/test_draft.py::test_supported_templates[Award 9 points per attendance, plus 13 points for the first attendance in each membership.-actions1-44]
+FAILED tests/test_draft.py::test_supported_templates[\ud018\uc2a4\ud2b8\ub97c \ucc98\uc74c \uc644\ub8cc\ud558\uba74 21\uc810-actions2-21]
+FAILED tests/test_draft.py::test_supported_templates[Award 8 points per volunteer session.-actions3-16]
+FAILED tests/test_draft.py::test_supported_templates[\ucc98\uc74c 2\ud68c \ubd09\uc0ac\uc5d0 \ud68c\ub2f9 6\uc810-actions4-12]
+FAILED tests/test_draft.py::test_ambiguity_and_manual_fallback - KeyError: 'c...
+6 failed, 1 warning in 0.30s
