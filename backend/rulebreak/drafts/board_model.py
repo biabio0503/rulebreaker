@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import operator
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -19,6 +20,21 @@ PILE = {
     "last_wins",
     "threshold_end",
     "invariant",
+}
+HOLDINGS = {
+    "holding",
+    "holding_bounds",
+    "reject_bounds",
+    "gain",
+    "spend",
+    "holding_wins",
+}
+COMPARE = {
+    ">=": operator.ge,
+    "<=": operator.le,
+    ">": operator.gt,
+    "<": operator.lt,
+    "==": operator.eq,
 }
 
 
@@ -223,9 +239,9 @@ def build_piles(board: Board, clauses: list[Clause]) -> None:
             )
         return matches[0]
 
-    for c in clauses:
-        if c.kind == "take":
-            at(c)
+    withdrawals = {
+        c.start: at(c, c.values.get("place")) for c in clauses if c.kind == "take"
+    }
     ending = single(
         clauses,
         {"last", "last_wins", "threshold_end"},
@@ -253,7 +269,7 @@ def build_piles(board: Board, clauses: list[Clause]) -> None:
     removed: dict[str, str] = {}
     for c in clauses:
         if c.kind == "take":
-            p = at(c)
+            p = withdrawals[c.start]
             counter = removed.setdefault(p.item, "removed_" + p.ident)
             board.state[counter] = integer(0, totals[p.item])
             for amount in c.amounts():
@@ -304,13 +320,15 @@ def build_piles(board: Board, clauses: list[Clause]) -> None:
         )
     for c in clauses:
         if c.kind == "guard_stock":
-            p = at(c)
-            if not any(
-                x.kind == "take" and noun(x.values["item"]) == p.item for x in clauses
-            ):
+            sources = {
+                p.ident
+                for p in withdrawals.values()
+                if p.item == noun(c.values["item"])
+            }
+            if not sources:
                 raise Review(c, "수량 제한을 적용할 가져가기 행동이 없습니다.")
             for i, a in enumerate(board.actions):
-                if a["id"].startswith("take_") and a["effects"][0]["set"] == p.ident:
+                if a["id"].startswith("take_") and a["effects"][0]["set"] in sources:
                     board.map(c, f"actions[{i}].guard")
     for item, total in totals.items():
         locations = [p for p in piles.values() if p.item == item]
@@ -320,23 +338,127 @@ def build_piles(board: Board, clauses: list[Clause]) -> None:
         board.check(locations[0].declaration, " + ".join(terms) + f" == {total}")
 
 
+def declared_resources(clauses: list[Clause], kind: str) -> dict[str, Clause]:
+    declarations: dict[str, Clause] = {}
+    for c in clauses:
+        if c.kind == kind:
+            item = noun(c.values["item"])
+            if item in declarations:
+                raise Review(c, "같은 자원에 대한 선언이 중복됩니다.")
+            declarations[item] = c
+    return declarations
+
+
+def build_holdings(board: Board, clauses: list[Clause]) -> None:
+    """Compile bounded personal inventory. Only the moving player's balance changes."""
+    initial = declared_resources(clauses, "holding")
+    bounds = declared_resources(clauses, "holding_bounds")
+    reject = single(
+        clauses,
+        {"reject_bounds"},
+        "보유 범위를 벗어나는 행동의 처리 방식을 명시하세요.",
+    )
+    assert reject
+    names: dict[str, str] = {}
+    for item, c in initial.items():
+        if item not in bounds:
+            raise Review(c, "자원의 최소·최대 보유 범위를 지정하세요.")
+        limit = bounds[item]
+        low, high = limit.count("low"), limit.count("high")
+        if not low <= c.count() <= high:
+            raise Review(limit, "보유 범위의 순서와 시작 수량을 확인하세요.")
+        ident = f"holding_{len(names) + 1}"
+        names[item] = ident
+        board.state[ident] = {**integer(c.count(), high, shared=False), "min": low}
+        board.map(c, f"state.{ident}.initial")
+        board.check(limit, f"{ident} >= {low} and {ident} <= {high}")
+    for c in clauses:
+        if "item" in c.values and noun(c.values["item"]) not in names:
+            raise Review(c, "이 자원의 참가자별 시작 수량을 먼저 지정하세요.")
+    winning = single(
+        clauses, {"holding_wins"}, "승리 조건을 하나로 지정하세요.", required=False
+    )
+    if winning:
+        item = noun(winning.values["item"])
+        if COMPARE[OPS[winning.values["op"]]](initial[item].count(), winning.count()):
+            raise Review(
+                winning, "초기부터 승리 조건을 만족하는 경우의 승자를 명시하세요."
+            )
+        board.state["winner"] = enum("none", ["none", *board.actors])
+        board.terminal = "winner != 'none'"
+        board.map(winning, "terminal")
+    for c in clauses:
+        if c.kind not in {"gain", "spend"}:
+            continue
+        item = noun(c.values["item"])
+        ident, amount = names[item], c.count()
+        if not amount:
+            raise Review(c, "증감할 수량은 양수여야 합니다.")
+        gain = c.kind == "gain"
+        after = f"{ident} {'+' if gain else '-'} {amount}"
+        limit = bounds[item]
+        guard = (
+            f"{after} <= {limit.count('high')}"
+            if gain
+            else f"{after} >= {limit.count('low')}"
+        )
+        for actor in board.actors:
+            effects = [write(ident, after)]
+            if winning and noun(winning.values["item"]) == item:
+                condition = f"{after} {OPS[winning.values['op']]} {winning.count()}"
+                effects.append(write("winner", f"'{actor}'", condition))
+                board.map(winning, f"actions[{len(board.actions)}].effects[1]")
+            board.map(reject, f"actions[{len(board.actions)}].guard")
+            board.action(
+                c,
+                f"{c.kind}_{ident.removeprefix('holding_')}_{amount}",
+                actor,
+                guard,
+                effects,
+            )
+    if not board.actions:
+        raise ValueError("참가자가 자원을 획득하거나 소비하는 행동을 지정하세요.")
+
+
 def build_position(clauses: list[Clause]) -> Board:
     player_rule = single(
-        clauses, {"players"}, "차례 순서가 두 가지로 선언됐습니다.", required=False
+        clauses,
+        {"players", "player_count"},
+        "참가자 수를 한 번만 지정하세요.",
+        required=False,
+    )
+    order = single(
+        clauses,
+        {"players", "turn_order"},
+        "차례 순서를 한 번만 지정하세요.",
+        required=False,
     )
     count = player_rule.count() if player_rule else 1
+    first = order.count("first") if order else 1
     if not 1 <= count <= 4:
         raise ValueError("차례대로 행동하는 플레이어는 1~4명을 지원합니다.")
     board = Board([f"p{i + 1}" for i in range(count)])
     if player_rule:
+        if count > 1 and not order:
+            raise Review(
+                player_rule, "여러 참가자의 차례 순서와 첫 참가자를 명시하세요."
+            )
         board.map(player_rule, "actors")
+    if order:
+        if not player_rule or not 1 <= first <= count:
+            raise Review(order, "첫 차례 번호는 선언한 참가자 범위 안이어야 합니다.")
+        board.map(order, "state.turn.initial" if count > 1 else "actors")
     if count > 1:
-        board.state["turn"] = enum(board.actors[0], board.actors)
-    kinds = {c.kind for c in clauses} - {"players"}
+        board.state["turn"] = enum(board.actors[first - 1], board.actors)
+    kinds = {c.kind for c in clauses} - {"players", "player_count", "turn_order"}
     if kinds and kinds <= TRACK:
         build_track(board, clauses)
     elif kinds and kinds <= PILE:
         build_piles(board, clauses)
+    elif kinds and kinds <= HOLDINGS:
+        if player_rule is None:
+            raise ValueError("참가자별 자원에는 참가자 수와 차례 순서를 명시하세요.")
+        build_holdings(board, clauses)
     else:
         raise ValueError(
             "트랙 이동과 자원 수량을 연결하는 조건은 지원하지 않습니다. 분석할 국면을 확인하세요."

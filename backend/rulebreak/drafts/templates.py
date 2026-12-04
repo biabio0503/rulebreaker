@@ -9,7 +9,7 @@ from typing import Any
 import yaml
 
 from rulebreak.dsl.compiler import CompileError, compile_model
-from rulebreak.engine import Move
+from rulebreak.engine import Engine, Move
 
 from .board import from_prose
 
@@ -26,8 +26,8 @@ GRAMMAR = {
         rf"(?:award|give)\s+{POINT}\s+points?\s+per\s+attendance,\s*plus\s+{BONUS}\s+points?\s+for\s+the\s+(?P<first>first)\s+attendance(?:\s+(?P<scope>in each membership|in a lifetime))?",
     ),
     "quest": (
-        rf"퀘스트를\s*처음\s*완료하면\s*{POINT}\s*점",
-        rf"(?:award|give)\s+{POINT}\s+points?\s+for\s+the\s+first\s+quest\s+completion",
+        rf"퀘스트를\s*(?P<first>처음)\s*완료하면\s*{POINT}\s*점",
+        rf"(?:award|give)\s+{POINT}\s+points?\s+for\s+the\s+(?P<first>first)\s+quest\s+completion",
     ),
     "volunteer": (
         rf"봉사\s*1회마다\s*{POINT}\s*점",
@@ -82,6 +82,13 @@ def candidate(
 ) -> Suggestion:
     source = yaml.safe_dump(model, allow_unicode=True, sort_keys=False)
     compiled = compile_model(source)
+    if not example and not example_moves:
+        engine = Engine(compiled)
+        first = next(
+            (m for m in engine.moves if engine.step(engine.initial, m).allowed), None
+        )
+        if first is not None:
+            example_moves = (first,)
     return Suggestion(
         ident,
         label,
@@ -123,12 +130,12 @@ def simple(kind: str, match: re.Match[str]) -> Draft:
     model = base(kind, ledger)
     grant: dict[str, Any] = {"add_reward": int(match["points"])}
     effects: list[dict[str, Any]] = [grant, {"add_contribution": ledger, "value": 1}]
-    guard: str | bool = True
     mapping = [mapped(match, "points", "actions[0].effects[0].add_reward")]
     example = [action] * 2
     if kind == "quest":
         model["state"]["completed"] = {"type": "bool", "initial": False}
-        guard = "not completed"
+        grant["if"] = "not completed"
+        mapping.append(mapped(match, "first", "actions[0].effects[0].if"))
         effects.append({"set": "completed", "value": True})
     elif kind == "capped":
         limit = int(match["limit"])
@@ -138,7 +145,7 @@ def simple(kind: str, match: re.Match[str]) -> Draft:
         grant["if"] = f"sessions < {limit}"
         mapping.append(mapped(match, "limit", "actions[0].effects[0].if"))
         example = [action] * min(limit + 1, 128)
-    model["actions"] = [{"id": action, "guard": guard, "effects": effects}]
+    model["actions"] = [{"id": action, "guard": True, "effects": effects}]
     model["normal_actions"] = [action]
     return Draft(
         [candidate(kind, label, model, mapping, example)],
@@ -222,6 +229,15 @@ def welcome(match: re.Match[str]) -> Draft:
     )
 
 
+def contains_reward_clause(text: str) -> bool:
+    """Recognize a supported reward clause inside an otherwise unparsed instruction."""
+    return any(
+        re.search(form, text, re.IGNORECASE)
+        for forms in GRAMMAR.values()
+        for form in forms
+    )
+
+
 def draft_text(text: str) -> Draft:
     """Match only complete supported sentences; preserve unresolved input for manual editing."""
     for kind, forms in GRAMMAR.items():
@@ -238,7 +254,7 @@ def draft_text(text: str) -> Draft:
             "보드게임 국면",
             board.model(),
             [Mapping(*m) for m in board.mappings],
-            [board.actions[0]["id"]],
+            [],
             tuple(board.example_moves),
         )
     except (ValueError, CompileError) as exc:

@@ -9,6 +9,8 @@ from dataclasses import dataclass
 WORD = r"[가-힣A-Za-z][가-힣A-Za-z0-9_-]{0,30}?"
 N = r"[0-9]{1,3}"
 SMALL_NUMBERS = {
+    "영": 0,
+    "zero": 0,
     "한": 1,
     "하나": 1,
     "두": 2,
@@ -33,15 +35,59 @@ SMALL_NUMBERS = {
     "eight": 8,
     "nine": 9,
     "ten": 10,
+    "eleven": 11,
+    "twelve": 12,
+    "thirteen": 13,
+    "fourteen": 14,
+    "fifteen": 15,
+    "sixteen": 16,
+    "seventeen": 17,
+    "eighteen": 18,
+    "nineteen": 19,
     "twenty": 20,
     "스무": 20,
 }
-NUMBER = "(?:" + N + "|" + "|".join(SMALL_NUMBERS) + ")"
+TENS_EN = dict(
+    zip(
+        ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"],
+        range(20, 100, 10),
+        strict=True,
+    )
+)
+TENS_KO = dict(
+    zip(
+        ["열", "스물", "서른", "마흔", "쉰", "예순", "일흔", "여든", "아흔"],
+        range(10, 100, 10),
+        strict=True,
+    )
+)
+
+
+def number_words(words: list[str]) -> str:
+    return "(?:" + "|".join(sorted(words, key=len, reverse=True)) + ")"
+
+
+ONES_EN = number_words(
+    [w for w, v in SMALL_NUMBERS.items() if w.isascii() and 1 <= v <= 9]
+)
+ONES_KO = number_words(
+    [w for w, v in SMALL_NUMBERS.items() if not w.isascii() and 1 <= v <= 9]
+)
+NUMBER = rf"(?:{N}|{number_words(list(TENS_EN))}(?:[ -]{ONES_EN})?|{number_words(list(TENS_KO))}(?: ?{ONES_KO})?|{number_words(list(SMALL_NUMBERS))})"
 UNIT = r"(?:개|장|알|칸)"
-AMOUNTS = rf"{N}(?:\s*{UNIT})?(?:\s*(?:또는|혹은|이나|나|에서|부터|~|~부터|,|or|to)\s*{N}(?:\s*{UNIT})?)*"
-COUNT = rf"(?P<n>{N})"
+QUANTITY = rf"{NUMBER}(?:\s*{UNIT})?"
+CHOICES = r"(?:또는|혹은|이나|나|,|or)"
+RANGE = r"(?:에서|부터|~부터|~|to)"
+AMOUNTS = (
+    rf"{QUANTITY}(?:(?:\s*{CHOICES}\s*{QUANTITY})+|\s*{RANGE}\s*{QUANTITY}(?:까지)?)?"
+)
+COUNT = rf"(?P<n>{NUMBER})"
 ITEM = rf"(?P<item>{WORD})"
 PLACE = rf"(?P<place>{WORD})"
+KO_PLAYER = r"(?:플레이어|참가자)"
+KO_TURN = r"(?:한\s*번에|자기\s*차례에|자신의\s*차례에|매\s*차례)"
+EN_TURN = r"(?:(?:on (?:your|their) turn|each turn),? )?"
+RESOURCE_UNIT = r"(?:개|장|알)"
 OPS = {
     "이상": ">=",
     "이하": "<=",
@@ -70,16 +116,25 @@ FORMS = {
         rf"place the revealed (?P<object>{WORD}) in ascending numerical order",
     ],
     "players": [
-        rf"플레이어\s*{COUNT}명(?:이|은)\s*1번부터\s*(?:차례대로|번갈아)\s*(?:행동|진행)한다",
-        rf"{COUNT} players take turns in order, starting with player 1",
+        rf"{KO_PLAYER}\s*{COUNT}\s*명(?:이|은)\s*(?P<first>{NUMBER})\s*번부터\s*(?:차례대로|번갈아|번호 순서로)\s*(?:행동|진행)한다",
+        rf"{COUNT} (?:players|participants) take turns in (?:numerical )?order,? starting with player (?P<first>{NUMBER})",
+    ],
+    "player_count": [
+        rf"{KO_PLAYER}(?:는|가)\s*{COUNT}\s*명이다",
+        rf"there (?:are|is) {COUNT} (?:players?|participants?)",
+    ],
+    "turn_order": [
+        rf"(?P<first>{NUMBER})\s*번부터 (?:번호 순서로|차례대로) 차례를 진행한다",
+        rf"starting with player (?P<first>{NUMBER}), (?:players|participants) take turns in (?:numerical )?order",
     ],
     "pile": [
         rf"(?:공용\s*|공동\s*)?{PLACE}에(?:는)?\s*{ITEM}\s*{COUNT}\s*(?:개|장|알)(?:가|이)\s*있다",
-        rf"(?:the )?{PLACE} (?:contains|starts with) {COUNT} {ITEM}",
+        rf"(?:the )?{PLACE} (?:contains|holds|starts with) {COUNT} {ITEM}",
+        rf"there (?:are|is) {COUNT} {ITEM} in (?:the )?{PLACE}",
     ],
     "take": [
-        rf"(?:한\s*번에|자기\s*차례에|매\s*차례)\s*{ITEM}(?:을|를)?\s*(?P<amounts>{AMOUNTS})(?:씩)?\s*(?:가져간다|꺼낸다|제거한다)",
-        rf"(?:on your turn, )?(?:take|remove) (?P<amounts>{AMOUNTS}) {ITEM}(?: at a time| per turn)?",
+        rf"{KO_TURN}\s*(?:{PLACE}에서\s*)?{ITEM}(?:을|를)?\s*(?P<amounts>{AMOUNTS})(?:씩)?\s*(?:가져간다|꺼낸다|제거한다)",
+        rf"{EN_TURN}(?:take|remove) (?P<amounts>{AMOUNTS}) {ITEM}(?: from (?:the )?{PLACE})?(?: at a time| per turn)?",
     ],
     "guard_stock": [
         rf"남은\s*{ITEM}보다\s*(?:많이|많은\s*수량을)\s*가져갈\s*수\s*없다",
@@ -95,7 +150,32 @@ FORMS = {
     ],
     "transfer": [
         rf"(?P<origin>{WORD})에서\s*(?P<target>{WORD})(?:으로|로)\s*{ITEM}\s*{COUNT}\s*(?:개|장|알)(?:를|을)?\s*(?:옮긴다|이동한다|이동시킨다)",
-        rf"move {COUNT} {ITEM} from (?:the )?(?P<origin>{WORD}) to (?:the )?(?P<target>{WORD})",
+        rf"(?P<origin>{WORD})의 {ITEM} {COUNT}\s*{RESOURCE_UNIT}(?:를|을) (?P<target>{WORD})(?:으로|로) (?:옮긴다|보낸다)",
+        rf"{EN_TURN}(?:move|transfer) {COUNT} {ITEM} from (?:the )?(?P<origin>{WORD}) to (?:the )?(?P<target>{WORD})",
+    ],
+    "holding": [
+        rf"각 {KO_PLAYER}(?:는|가) {ITEM} {COUNT}\s*{RESOURCE_UNIT}(?:로|으로) 시작한다",
+        rf"each (?:player|participant) (?:starts|begins) with {COUNT} {ITEM}",
+    ],
+    "holding_bounds": [
+        rf"한 {KO_PLAYER}가 보유할 수 있는 {ITEM}(?:은|는) (?P<low>{NUMBER})\s*{RESOURCE_UNIT}부터 (?P<high>{NUMBER})\s*{RESOURCE_UNIT}까지다",
+        rf"a (?:player|participant) (?:may|can) hold between (?P<low>{NUMBER}) and (?P<high>{NUMBER}) {ITEM}",
+    ],
+    "reject_bounds": [
+        r"범위를 벗어나는 행동은 (?:허용되지 않는다|할 수 없다)",
+        r"(?:a move|an action) outside these limits is (?:illegal|not allowed)",
+    ],
+    "gain": [
+        rf"{KO_TURN} {ITEM} {COUNT}\s*{RESOURCE_UNIT}(?:를|을) (?:얻는다|받는다|획득한다)",
+        rf"{EN_TURN}(?:gain|receive|collect) {COUNT} {ITEM}",
+    ],
+    "spend": [
+        rf"{KO_TURN} {ITEM} {COUNT}\s*{RESOURCE_UNIT}(?:를|을) (?:소비한다|지불한다|쓴다)",
+        rf"{EN_TURN}(?:spend|pay) {COUNT} {ITEM}",
+    ],
+    "holding_wins": [
+        rf"{ITEM}(?:를|을) {COUNT}\s*{RESOURCE_UNIT} (?P<op>이상|이하|미만|초과) 보유한 {KO_PLAYER}(?:가|는) (?:승리한다|이긴다)",
+        rf"a (?:player|participant) holding (?P<op>at least|at most|more than|less than|exactly) {COUNT} {ITEM} wins",
     ],
     "invariant": [
         rf"{PLACE}의\s*{ITEM}(?:은|는)\s*항상\s*{COUNT}\s*(?:개|장|알)\s*(?P<op>이상|이하|미만|초과)(?:여야|이어야|야)\s*한다",
@@ -150,10 +230,7 @@ class Clause:
     end: int
 
     def count(self, key: str = "n") -> int:
-        value = self.values[key]
-        return (
-            int(value) if value.isascii() and value.isdigit() else SMALL_NUMBERS[value]
-        )
+        return parse_count(self.values[key])
 
     def amounts(self) -> tuple[int, ...]:
         raw = self.values["amounts"]
@@ -161,8 +238,8 @@ class Clause:
             self.kind == "advance" and re.search(r"개|장|알", raw)
         ):
             raise Review(self, "자원 수량과 트랙 칸 수의 단위를 확인하세요.")
-        numbers = [int(n) for n in re.findall(r"[0-9]+", raw)]
-        if re.search(r"~|에서|부터|\bto\b", raw):
+        numbers = [parse_count(n) for n in re.findall(NUMBER, raw)]
+        if re.search(RANGE, raw):
             if len(numbers) != 2 or numbers[0] > numbers[1]:
                 raise Review(self, "선택 범위의 시작과 끝을 확인하세요.")
             numbers = list(range(numbers[0], numbers[1] + 1))
@@ -179,6 +256,18 @@ class Clause:
 class Review(ValueError):
     def __init__(self, clause: Clause, reason: str):
         super().__init__(f"«{clause.text}» — {reason}")
+
+
+def parse_count(value: str) -> int:
+    if value.isascii() and value.isdigit():
+        return int(value)
+    if value in SMALL_NUMBERS:
+        return SMALL_NUMBERS[value]
+    for stem, tens in (TENS_EN if value.isascii() else TENS_KO).items():
+        if value.startswith(stem):
+            suffix = value[len(stem) :].lstrip(" -")
+            return tens + (SMALL_NUMBERS[suffix] if suffix else 0)
+    raise ValueError("지원하지 않는 수량 표현입니다.")
 
 
 def read_clauses(
@@ -198,7 +287,13 @@ def read_clauses(
             match = pattern.fullmatch(normalized)
             if match:
                 clauses.append(
-                    Clause(kind, match.groupdict(), value, start, start + len(value))
+                    Clause(
+                        kind,
+                        {k: v for k, v in match.groupdict().items() if v is not None},
+                        value,
+                        start,
+                        start + len(value),
+                    )
                 )
                 break
         else:

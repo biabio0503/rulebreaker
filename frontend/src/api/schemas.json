@@ -439,6 +439,23 @@
             ],
             "title": "Actual"
           },
+          "observed": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Observed"
+          },
           "locations": {
             "items": {
               "$ref": "#/components/schemas/rulebreak__verify__board_types__Location"

@@ -393,3 +393,292 @@ def test_clamped_overshoot_has_exactly_one_legal_realization_and_lands_on_finish
         st = legal[0].after
         assert e.snapshot(st, actor)["state"]["position"] == pos
     assert e.snapshot(st, "p2")["state"]["winner"] == "p1" and e.terminal(st, "p2")
+
+
+LOFT_KO = (
+    "다락에는 갈대 여덟 개가 있다. 헛간에는 갈대 세 개가 있다. "
+    "참가자 세 명이 2번부터 번호 순서로 행동한다. "
+    "자기 차례에 다락에서 갈대를 한 개 또는 세 개 꺼낸다. "
+    "헛간의 갈대 두 개를 다락으로 옮긴다. 다락의 갈대가 한 개 이하이면 게임이 끝난다."
+)
+LOFT_EN = (
+    "There are eight reeds in the loft. The shed holds three reeds. "
+    "Three players take turns in numerical order, starting with player two. "
+    "On your turn, remove one or three reeds from the loft. "
+    "Transfer two reeds from the shed to the loft. The game ends when the loft contains at most one reed."
+)
+PERSONAL_KO = (
+    "각 참가자는 불씨 두 개로 시작한다. 한 참가자가 보유할 수 있는 불씨는 한 개부터 다섯 개까지다. "
+    "범위를 벗어나는 행동은 허용되지 않는다. 참가자 두 명이 1번부터 번호 순서로 행동한다. "
+    "자기 차례에 불씨 두 개를 얻는다. 자기 차례에 불씨 한 개를 소비한다. "
+    "불씨를 다섯 개 이상 보유한 참가자가 승리한다."
+)
+PERSONAL_EN = (
+    "Each player starts with two sparks. A player may hold between one and five sparks. "
+    "A move outside these limits is illegal. Two players take turns in order, starting with player one. "
+    "On your turn, gain two sparks. On your turn, spend one spark. A player holding at least five sparks wins."
+)
+
+
+def test_qualified_withdrawal_coexists_with_transfer_and_nonfirst_player():
+    a, b = translated(LOFT_KO), translated(LOFT_EN)
+    assert a.compiled.digest == b.compiled.digest
+    inputs = [
+        ("p1", "take_pile_1_1"),
+        ("p2", "take_pile_1_3"),
+        ("p3", "move_2_1_2"),
+        ("p1", "move_2_1_2"),
+        ("p1", "take_pile_1_3"),
+        ("p2", "take_pile_1_3"),
+        ("p3", "take_pile_1_1"),
+    ]
+    trace = a.replay([Move(actor, f"{action}_{actor}") for actor, action in inputs])
+    assert [s.allowed for s in trace.steps] == [
+        False,
+        True,
+        True,
+        False,
+        True,
+        True,
+        False,
+    ]
+    observed = [a.snapshot(s.after, "p1")["state"] for s in trace.steps]
+    assert [
+        (s["pile_1"], s["pile_2"], s["removed_pile_1"], s["turn"]) for s in observed
+    ] == [
+        (8, 3, 0, "p2"),
+        (5, 3, 3, "p3"),
+        (7, 1, 3, "p1"),
+        (7, 1, 3, "p1"),
+        (4, 1, 6, "p2"),
+        (1, 1, 9, "p3"),
+        (1, 1, 9, "p3"),
+    ]
+    assert a.terminal(trace.final, "p3")
+    assert all(not a.invariants(s.after) for s in trace.steps)
+
+
+@pytest.mark.parametrize("raw", [PERSONAL_EN, PERSONAL_KO])
+def test_finite_personal_resource_enforces_ownership_bounds_and_victory(raw):
+    engine = translated(raw)
+    sequence = [
+        ("p1", "gain_1_2"),
+        ("p2", "spend_1_1"),
+        ("p1", "gain_1_2"),
+        ("p1", "spend_1_1"),
+        ("p2", "spend_1_1"),
+        ("p2", "gain_1_2"),
+        ("p1", "gain_1_2"),
+        ("p2", "gain_1_2"),
+    ]
+    trace = engine.replay([Move(a, f"{name}_{a}") for a, name in sequence])
+    assert [s.allowed for s in trace.steps] == [
+        True,
+        True,
+        False,
+        True,
+        False,
+        True,
+        True,
+        False,
+    ]
+    assert [
+        tuple(engine.snapshot(s.after, a)["state"]["holding_1"] for a in ["p1", "p2"])
+        for s in trace.steps
+    ] == [(4, 2), (4, 1), (4, 1), (3, 1), (3, 1), (3, 3), (5, 3), (5, 3)]
+    assert engine.snapshot(trace.final, "p2")["state"]["winner"] == "p1"
+    assert all(engine.terminal(trace.final, a) for a in ["p1", "p2"])
+    assert all(not engine.invariants(s.after) for s in trace.steps)
+
+
+def test_word_ranges_are_inclusive_but_a_choice_has_no_middle_value():
+    raw = "The cistern holds six beads. Remove two to four beads from the cistern."
+    ranged = translated(raw)
+    options = translated(raw.replace("two to four", "two or four"))
+    assert {m.action for m in ranged.moves} == {"take_2", "take_3", "take_4"}
+    assert {m.action for m in options.moves} == {"take_2", "take_4"}
+    assert (
+        not ranged.replay([Move("p1", "take_4"), Move("p1", "take_3")])
+        .steps[-1]
+        .allowed
+    )
+
+
+@pytest.mark.parametrize(
+    "raw,fragment",
+    [
+        (LOFT_EN.replace("from the loft", "from the attic"), "attic"),
+        (LOFT_EN.replace("from the loft", ""), "remove"),
+        (LOFT_EN.replace("player two", "player four"), "four"),
+        (PERSONAL_EN.replace("A move outside these limits is illegal. ", ""), "범위"),
+        (PERSONAL_EN.replace("spend one spark", "spend one disc"), "disc"),
+        (PERSONAL_KO.replace("한 개부터 다섯 개", "세 개부터 다섯 개"), "세 개"),
+        (PERSONAL_KO + " 단 동점이면 공동 우승이다.", "동점"),
+    ],
+)
+def test_named_piles_resource_bounds_and_unknown_exceptions_request_review(
+    raw, fragment
+):
+    result = draft_text(raw)
+    assert not result.candidates
+    assert fragment in " ".join([result.message, *result.questions])
+
+
+def test_prediction_for_an_example_is_an_actual_legal_initial_move():
+    candidate = draft_text(LOFT_EN).candidates[0]
+    engine = Engine(compile_model(candidate.source))
+    assert len(candidate.example_moves) == 1
+    move = candidate.example_moves[0]
+    assert move.actor == "p2" and engine.step(engine.initial, move).allowed
+    dead = draft_text(
+        "The bin holds zero tiles. Remove one tile from the bin."
+    ).candidates[0]
+    assert not dead.example and not dead.example_moves
+
+
+@pytest.mark.parametrize(
+    "original,combined,split",
+    [
+        (
+            LOFT_EN,
+            "Three players take turns in numerical order, starting with player two.",
+            "There are three participants. Starting with player two, players take turns in numerical order.",
+        ),
+        (
+            LOFT_KO,
+            "참가자 세 명이 2번부터 번호 순서로 행동한다.",
+            "참가자는 세 명이다. 2번부터 번호 순서로 차례를 진행한다.",
+        ),
+    ],
+)
+def test_player_count_and_order_can_be_declared_separately(original, combined, split):
+    split_source = original.replace(combined, split)
+    a, b = translated(original), translated(split_source)
+    assert a.compiled.digest == b.compiled.digest
+    assert b.snapshot(b.initial, "p3")["state"]["turn"] == "p2"
+    mappings = draft_text(split_source).candidates[0].mapping
+    for sentence in split.rstrip(".").split(". "):
+        assert any(split_source[m.start : m.end] == sentence for m in mappings)
+    missing_order = draft_text(original.replace(combined, split.split(".")[0] + "."))
+    assert not missing_order.candidates and "차례" in missing_order.message
+
+
+@pytest.mark.parametrize(
+    "raw,amounts",
+    [
+        (
+            "다락에는 구슬 일곱 개가 있다. 자기 차례에 다락에서 구슬을 두 개부터 네 개까지 꺼낸다.",
+            [2, 3, 4],
+        ),
+        (
+            "The barn holds seven plums. Each turn, remove four or two plums from the barn.",
+            [2, 4],
+        ),
+        (
+            "There are seven beans in the jar. Take 1, 4 or 5 beans from the jar.",
+            [1, 4, 5],
+        ),
+    ],
+)
+def test_noun_amount_and_location_can_vary_independently(raw, amounts):
+    engine = translated(raw)
+    assert {m.action for m in engine.moves} == {f"take_{n}" for n in amounts}
+    for n in amounts:
+        trace = engine.replay([Move("p1", f"take_{n}")] * (7 // n + 1))
+        assert [s.allowed for s in trace.steps] == [True] * (7 // n) + [False]
+        assert engine.snapshot(trace.final, "p1")["state"]["pile_1"] == 7 % n
+
+
+def test_stock_floor_mentions_all_declared_withdrawal_origins():
+    rule = (
+        "The tray holds three beads. The jar holds two beads. "
+        "Remove two beads from the tray. Remove one bead from the jar. "
+        "You cannot take more beads than remain."
+    )
+    draft = draft_text(rule)
+    assert len(draft.candidates) == 1, draft.message
+    candidate = draft.candidates[0]
+    guards = [
+        m.field
+        for m in candidate.mapping
+        if rule[m.start : m.end].startswith("You cannot")
+    ]
+    assert guards == ["actions[0].guard", "actions[1].guard"]
+    engine = Engine(compile_model(candidate.source))
+    trace = engine.replay(
+        [Move("p1", "take_pile_1_2")] * 2 + [Move("p1", "take_pile_2_1")] * 3
+    )
+    assert [s.allowed for s in trace.steps] == [True, False, True, True, False]
+    assert not engine.invariants(trace.final)
+
+
+def test_small_personal_inventories_match_independent_successor_enumeration():
+    from collections import deque
+
+    # Vary the lower bound, gain, cost, starting player, and reachable winning balance.
+    for low, initial, cap, gain, cost, first in [
+        (0, 1, 5, 2, 1, 2),
+        (1, 3, 6, 1, 2, 1),
+        (2, 4, 7, 3, 1, 2),
+    ]:
+        prose = (
+            f"Two participants take turns in order, starting with player {first}. "
+            f"Each participant begins with {initial} shells. A participant can hold between {low} and {cap} shells. "
+            f"An action outside these limits is not allowed. Each turn, collect {gain} shells. "
+            f"Each turn, pay {cost} shells. A participant holding exactly {cap} shells wins."
+        )
+        engine = translated(prose)
+        words = {
+            Move(f"p{p}", f"{name}_1_{amount}_p{p}"): (p, change)
+            for p in (1, 2)
+            for name, amount, change in [("gain", gain, gain), ("spend", cost, -cost)]
+        }
+        assert set(engine.moves) == set(words)
+        start = (initial, initial, first, 0)
+        agenda = deque([(start, engine.initial)])
+        seen = {start}
+        while agenda:
+            expected, state = agenda.popleft()
+            left, right, turn, winner = expected
+            assert not engine.invariants(state)
+            assert all(engine.terminal(state, f"p{p}") == bool(winner) for p in [1, 2])
+            for move, (actor, change) in words.items():
+                holdings = [left, right]
+                result = holdings[actor - 1] + change
+                allowed = not winner and actor == turn and low <= result <= cap
+                step = engine.step(state, move)
+                assert step.allowed == bool(allowed)
+                if not allowed:
+                    assert step.after == state
+                    continue
+                holdings[actor - 1] = result
+                next_turn = 3 - turn
+                next_winner = actor if result == cap else 0
+                successor = (*holdings, next_turn, next_winner)
+                observed = [
+                    engine.snapshot(step.after, f"p{p}")["state"] for p in [1, 2]
+                ]
+                assert [s["holding_1"] for s in observed] == holdings
+                assert all(
+                    s["turn"] == f"p{next_turn}"
+                    and s["winner"] == (f"p{actor}" if next_winner else "none")
+                    for s in observed
+                )
+                if successor not in seen:
+                    seen.add(successor)
+                    agenda.append((successor, step.after))
+
+
+@pytest.mark.parametrize(
+    "number", ["twenty-three", "twenty three", "스물세", "스물 세"]
+)
+def test_compound_count_words_change_the_amount_on_the_first_move(number):
+    if number[0].isascii():
+        raw = f"The tin holds thirty-one bolts. Take {number} bolts from the tin."
+    else:
+        raw = f"통에는 나사 서른한 개가 있다. 자기 차례에 통에서 나사를 {number} 개 꺼낸다."
+    engine = translated(raw)
+    trace = engine.replay([Move("p1", "take_23")] * 2)
+    assert [s.allowed for s in trace.steps] == [True, False]
+    assert engine.snapshot(trace.final, "p1")["state"]["pile_1"] == 8
+    assert not engine.invariants(trace.final)

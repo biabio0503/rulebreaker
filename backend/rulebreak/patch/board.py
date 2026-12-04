@@ -119,12 +119,13 @@ def _edits(engine: Engine, word: tuple[Move, ...], rule: str) -> Iterator[Edit]:
     guard = _formula(engine.compiled.expressions[("actions", index, "guard")], {})
     if (
         writes
+        and not branches
         and formula is not None
         and guard is not None
         and expr.refs <= engine.model.state.keys()
     ):
-        if branch:
-            formula = f"(not ({branch})) or ({formula})"
+        # A conditional effect describes a player's accepted choice; an
+        # invariant alone does not authorize removing that choice.
         yield Edit(
             ("actions", index, "guard"), action.guard, f"({guard}) and ({formula})", 1
         )

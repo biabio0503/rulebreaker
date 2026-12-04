@@ -67,6 +67,13 @@ test("자연어로 시작한 국면의 기준 행동과 변경된 규칙을 재�
   await expect(
     page.getByRole("heading", { name: /기한 내 응답/ }),
   ).toBeVisible();
+  const observed = page.getByRole("table", { name: "위반 시 관측값" });
+  await expect(
+    observed.getByRole("row", { name: "경과한 수 1" }),
+  ).toBeVisible();
+  await expect(
+    observed.getByRole("row", { name: "응답 기한 1" }),
+  ).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

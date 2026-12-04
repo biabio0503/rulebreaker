@@ -36,6 +36,19 @@
   padding: 8px 0;
   overflow-wrap: anywhere;
 }
+.board-observed {
+  margin: 0 0 12px;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.board-observed caption,
+.board-observed th {
+  text-align: left;
+}
+.board-observed th,
+.board-observed td {
+  padding: 3px 14px 3px 0;
+}
 .board-panel pre {
   white-space: pre-wrap;
 }

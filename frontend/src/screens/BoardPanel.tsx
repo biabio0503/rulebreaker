@@ -47,6 +47,15 @@ type Prop = Schemas["BoardProperty"];
 type Analysis = Schemas["BoardAnalysis"];
 type Repairs = Schemas["BoardRepairOutput"];
 
+const observationLabels: Record<string, string> = {
+  age: "경과한 수",
+  within: "응답 기한",
+  reason: "판정 사유",
+  step_reason: "행동 판정",
+  candidate_reason: "입력 행동 판정",
+  reference_reason: "기준 행동 판정",
+};
+
 function ReplayFinding({
   finding,
   onJump,
@@ -66,6 +75,21 @@ function ReplayFinding({
           기대값 <code>{String(finding.expected)}</code> · 실제값{" "}
           <code>{String(finding.actual)}</code>
         </p>
+      )}
+      {Object.keys(finding.observed ?? {}).length > 0 && (
+        <table aria-label="위반 시 관측값" className="board-observed">
+          <caption>위반 시 관측값</caption>
+          <tbody>
+            {Object.entries(finding.observed ?? {}).map(([field, value]) => (
+              <tr key={field}>
+                <th scope="row">{observationLabels[field] ?? field}</th>
+                <td>
+                  <code>{String(value)}</code>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
       <div className="action-row">
         {finding.locations.map((l, i) =>

@@ -652,6 +652,10 @@ export interface components {
             kind: string;
             /** Locations */
             locations: components["schemas"]["rulebreak__verify__board_types__Location"][];
+            /** Observed */
+            observed?: {
+                [key: string]: boolean | number | string;
+            };
             reference_trace?: components["schemas"]["Simulation"] | null;
             /** Rule */
             rule: string;

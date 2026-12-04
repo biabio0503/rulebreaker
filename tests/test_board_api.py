@@ -48,6 +48,11 @@ def test_intent_reference_and_unexercised_condition(lab):
     assert (
         checked["status"] == "CONFIRMED" and checked["findings"][0]["expected"] is True
     )
+    assert checked["findings"][0]["observed"] == {
+        "pre_right": 0,
+        "post_right": 0,
+        "step_reason": "ALLOWED",
+    }
     data["properties"][0]["when"] = False
     assert (
         client.post("/api/v1/board/analyze", json=data).json()["status"]

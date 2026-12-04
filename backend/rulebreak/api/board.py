@@ -66,6 +66,7 @@ class BoardFinding(DTO):
     rule: str
     expected: Scalar | None = None
     actual: Scalar | None = None
+    observed: dict[str, Scalar] = Field(default_factory=dict)
     locations: list[Location]
     simulation: Simulation
     reference_trace: Simulation | None = None
@@ -244,6 +245,7 @@ def _analyze(data: BoardInput) -> BoardAnalysis:
                 rule=w.property_id or w.field or w.kind,
                 actual=w.actual,
                 expected=w.expected,
+                observed=w.observed,
                 locations=w.locations,
                 simulation=simulation(engine, trace),
                 reference_trace=compared,

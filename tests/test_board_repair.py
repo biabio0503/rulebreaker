@@ -47,9 +47,11 @@ def run(raw, **kwargs):
 
 def test_repair_conditionally_transfers_stock_and_preserves_the_optional_pass():
     game = exchange()
+    game["state"]["marker"] = {"type": "bool", "initial": False}
     take = game["actions"][0]
     take["params"] = {"send": {"type": "bool", "initial": False}}
     take["effects"][0]["if"] = "send"
+    take["effects"].append({"set": "marker", "value": "not marker"})
     result = run(game)
     assert result.status == "CANDIDATES"
     assert result.candidates
@@ -64,6 +66,7 @@ def test_repair_conditionally_transfers_stock_and_preserves_the_optional_pass():
                 assert engine.snapshot(trace.final, "p")["state"] == {
                     "left": 4 - first - second,
                     "right": first + second,
+                    "marker": False,
                 }
         assert candidate.progress_moves > 0
 
@@ -81,6 +84,36 @@ def test_one_branch_fix_is_rejected_when_the_opposite_branch_breaks_conservation
     result = run(game)
     assert result.status == "NO_VERIFIED_CANDIDATE"
     assert not result.candidates
+
+
+def test_conditional_patch_keeps_the_players_choice_when_another_move_can_finish():
+    game = exchange()
+    game["state"]["marker"] = {"type": "bool", "initial": False}
+    game["actions"][0].update(
+        params={"send": {"type": "bool", "initial": False}},
+        effects=[
+            {"set": "left", "value": "left - 1", "if": "send"},
+            {"set": "marker", "value": "not marker"},
+        ],
+    )
+    game["actions"].append(
+        {
+            "id": "deliver",
+            "guard": "left > 0",
+            "effects": [
+                {"set": "left", "value": "left - 1"},
+                {"set": "right", "value": "right + 1"},
+            ],
+        }
+    )
+    proposals = run(game).candidates
+    assert proposals
+    for patch in proposals:
+        engine = Engine(compile_model(patch.source))
+        for send in (False, True):
+            assert engine.step(
+                engine.initial, Move("p", "take", (("send", send),))
+            ).allowed
 
 
 def test_missing_transfer_repaired_without_denial_or_erasing_the_invariant():

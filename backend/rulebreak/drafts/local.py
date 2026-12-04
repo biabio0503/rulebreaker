@@ -15,7 +15,7 @@ import httpx
 
 from rulebreak.dsl.schema import Model
 
-from .templates import Draft, Mapping, candidate, manual
+from .templates import Draft, candidate, contains_reward_clause, draft_text, manual
 
 MAX_BODY = 256 * 1024
 TIMEOUT = 30.0
@@ -138,6 +138,17 @@ async def suggest(text: str, consent: bool) -> Draft:
     ]
     if not topics or not amounts or len(amounts) > 12:
         return manual("인식할 수 있는 활동과 지급 점수를 입력하세요.")
+    interpreted = draft_text(text)
+    if interpreted.questions:
+        return Draft(
+            [],
+            interpreted.questions,
+            "규칙의 적용 범위를 먼저 확인하세요. 내장 해석을 선택하면 후보를 비교할 수 있습니다.",
+        )
+    if not interpreted.candidates and contains_reward_clause(text):
+        # A known clause plus additional words may reverse its permission or reward.
+        # Those extra words would be absent from the feature-only provider request.
+        return interpreted
     # Only enumerated features are sent. Free text and arbitrary user words stay in the IDE.
     features = json.dumps({"topics": topics, "point_amounts": amounts})
     body = {
@@ -158,15 +169,33 @@ async def suggest(text: str, consent: bool) -> Draft:
         parsed = Model.model_validate(proposed)
         item = candidate(
             "local",
-            "로컬 모델 제안",
+            "원문 의미 미검증 · 로컬 모델 제안",
             parsed.model_dump(by_alias=True, exclude_none=True),
-            [Mapping(0, len(text), "model")],
+            [],
             [],
         )
+        if interpreted.candidates:
+            verified = next(
+                (
+                    expected
+                    for expected in interpreted.candidates
+                    if expected.sha256 == item.sha256
+                ),
+                None,
+            )
+            if verified is None:
+                return manual(
+                    "로컬 모델의 DSL과 원문으로 생성한 내장 DSL이 다릅니다. 내장 초안을 확인하세요."
+                )
+            return Draft(
+                [verified],
+                [],
+                "로컬 모델의 DSL이 내장 해석과 일치합니다. 원문 매핑을 확인하세요.",
+            )
         return Draft(
             [item],
-            ["인식한 활동과 점수가 원래 의도에 맞는지 확인하세요."],
-            "로컬 모델에 활동 분류와 점수만 전달했습니다. 전체 모델을 검토한 뒤 선택하세요.",
+            ["후보의 행동, 조건, 예외와 점수를 원문에서 직접 확인했나요?"],
+            "로컬 모델에는 활동 분류와 점수만 전달했습니다. 원문의 의미는 검증되지 않았고 연결된 DSL 필드가 없습니다.",
         )
     except (
         OSError,
