@@ -1,0 +1,44 @@
+{
+  "product_commit": "a4ac8d7f28d00566e03443802a9d51fb36c392ad",
+  "interval_KST": "2026-12-04 11:25:29 through 2026-12-05 00:24:18 inclusive",
+  "workspace": "오소소 텀프",
+  "source": "Codex structured event_msg / token_count.last_token_usage. No chat messages, title strings, or session identifiers exported. Repeated equal running totals and identical timestamp+usage events deduplicated.",
+  "project_labeled_roots_and_descendants": {
+    "sessions": {
+      "root": 12,
+      "spawned_subagent": 34
+    },
+    "calls_with_usage": 6567,
+    "overlapping_events_excluded": 0,
+    "counter_deltas_different_from_last": 0,
+    "tokens": {
+      "input_tokens": 931838805,
+      "cached_input_tokens": 921340288,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2597456,
+      "reasoning_output_tokens": 672926,
+      "total_tokens": 934436261
+    },
+    "uncached_input_plus_output": 13095973
+  },
+  "all_workspace_roots_and_descendants": {
+    "sessions": {
+      "root": 14,
+      "spawned_subagent": 38,
+      "additional_system_session": 45
+    },
+    "calls_with_usage": 7059,
+    "overlapping_events_excluded": 0,
+    "counter_deltas_different_from_last": 0,
+    "tokens": {
+      "input_tokens": 971150700,
+      "cached_input_tokens": 957441792,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2716593,
+      "reasoning_output_tokens": 703512,
+      "total_tokens": 973867293
+    },
+    "uncached_input_plus_output": 16425501
+  },
+  "limitations": "The first cohort requires a RuleBreak name match in root task metadata. The second includes every recorded session opened in this workspace and interval, and may include additional work. Input includes cache reads. Reasoning output is a subset of output. Usage is neither monetary cost nor solely newly generated tokens. No wall-clock person-hours inferred, and no sessions after the product freeze are counted."
+}

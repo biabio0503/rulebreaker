@@ -8,10 +8,8 @@ export const pages = [
   ["hunter", "Exploit Hunter", "실행 분석"],
   ["replay", "Exploit Replay", "실행 분석"],
   ["graph", "Rule Graph", "실행 분석"],
-  ["patch", "Patch Lab", "검증 및 이력"],
-  ["verify", "Verification", "검증 및 이력"],
-  ["history", "Version History", "검증 및 이력"],
-  ["report", "Report", "검증 및 이력"],
+  ["report", "Report", "분석 기록"],
+  ["history", "Version History", "분석 기록"],
 ] as const;
 export type Page = (typeof pages)[number][0];
 export type Simulation = Schemas["Simulation"];
@@ -19,15 +17,11 @@ export type Move = Schemas["GoldenStep"];
 export type AnalysisSelection = {
   hunt: Job | null;
   pairIndex: number;
-  patch: Job | null;
-  verification: Job | null;
   simulation: Simulation | null;
 };
 export const emptySelection: AnalysisSelection = {
   hunt: null,
   pairIndex: 0,
-  patch: null,
-  verification: null,
   simulation: null,
 };
 export type ScreenProps = {

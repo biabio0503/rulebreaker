@@ -1,0 +1,12 @@
+{
+  "intent": {
+    "TN": 8,
+    "TP": 8,
+    "replayed_moves": 8
+  },
+  "rules": {
+    "TN": 8,
+    "TP": 8,
+    "replayed_moves": 8
+  }
+}

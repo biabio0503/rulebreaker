@@ -13,11 +13,11 @@
   "reviewed_uses": [
     {
       "license": "MPL-2.0",
-      "scope": "Python runtime",
+      "scope": "Python dev",
       "components": [
         "certifi@2026.11.20"
       ],
-      "reason": "The installer obtains the unchanged upstream certificate bundle separately. The submitted source ZIP, RuleBreak wheel and browser distribution contain no certifi code or certificate data. A vendor wheel, combined binary, modified CA bundle or installer shipping it needs a new source-availability and notice review."
+      "reason": "The development environment obtains the unchanged upstream certificate bundle separately. The submitted source ZIP, RuleBreak wheel and browser distribution contain no certifi code or certificate data. A vendor wheel, combined binary, modified CA bundle or installer shipping it needs a new source-availability and notice review."
     },
     {
       "license": "MPL-2.0",
@@ -89,7 +89,9 @@
       "json-schema-traverse",
       "react",
       "react-dom",
-      "scheduler"
+      "react-simple-code-editor",
+      "scheduler",
+      "yaml"
     ],
     "helpers": [
       "vite",
@@ -99,6 +101,12 @@
   },
   "review_source": "https://www.mozilla.org/en-US/MPL/2.0/FAQ/",
   "additional_assets": {
+    "docs/evidence/explanation-result/checks/frontend-verified-cause-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original 1280 × 800 Chromium capture of the Studio cause explanation and YAML source location",
+      "source": "docs/optimization/EXPLANATION_RESULT.md",
+      "sha256": "b76717ee348393f5598bffbb1bc011e2aad412cfca32b8fdddf2e09d84b54865"
+    },
     "docs/evidence/round-22/noun-binding-1280.png": {
       "license": "MIT",
       "origin": "RuleBreak original Chromium capture of a voluntary tabletop discard with Korean choice names",
@@ -169,6 +177,30 @@
       "origin": "RuleBreak original Chromium capture of independent local repair review",
       "source": "benchmarks/reports/independent-repair-review.md",
       "sha256": "abbb4f3a8631e8613c0f96d7585c1faf97054b7e3c9fc6b99b57d28070dd4a98"
+    },
+    "docs/parallel/explanation/graph-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium capture of the local rule dependency graph",
+      "source": "docs/parallel/EXPLANATION_HANDOFF.md",
+      "sha256": "3fa377da9a201a981abe47c0d3f9f418365defada052566ca16a58cdbecba608"
+    },
+    "docs/parallel/explanation/replay-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium capture of the local counterexample replay",
+      "source": "docs/parallel/EXPLANATION_HANDOFF.md",
+      "sha256": "64380158204d08308f5874af3234acb0e0bf2b042cae45fd72c36f923245e847"
+    },
+    "docs/evidence/functional-audit/live-rule-graph-1280.png": {
+      "license": "MIT",
+      "origin": "Original RuleBreak Chromium capture of the local rule graph during the functional audit",
+      "source": "docs/audit/FUNCTIONAL_TEST_REPORT.md",
+      "sha256": "d2514abb68cec7a11163308f9ca131df505b936c1596a7b5e894351ee1173f72"
+    },
+    "docs/evidence/functional-audit/live-rule-graph-1440.png": {
+      "license": "MIT",
+      "origin": "Original RuleBreak Chromium capture of the local rule graph during the functional audit",
+      "source": "docs/audit/FUNCTIONAL_TEST_REPORT.md",
+      "sha256": "b6dffff11be86a4a8b498ef5b6a7d25114854da8cede47176e97d2a9088ee8d9"
     }
   },
   "supplemental_review": {

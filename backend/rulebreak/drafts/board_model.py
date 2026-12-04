@@ -16,6 +16,7 @@ PILE = {
     "take",
     "transfer",
     "guard_stock",
+    "take_reward",
     "last",
     "last_wins",
     "threshold_end",
@@ -98,6 +99,7 @@ class Board:
 
     def map(self, clause: Clause, path: str) -> None:
         self.mappings.append((clause.start, clause.end, path))
+        self.mappings.extend((a, b, path) for a, b in clause.clarification_spans)
 
     def check(self, clause: Clause, condition: str) -> None:
         self.map(clause, f"invariants[{len(self.invariants)}]")
@@ -283,6 +285,34 @@ def build_piles(board: Board, clauses: list[Clause]) -> None:
                 board.state["winner"] = enum("none", ["none", *board.actors])
                 board.map(ending, "state.winner")
         board.map(ending, "terminal")
+    # Only withdrawals consume a finite item supply. Their cumulative rewards
+    # have a derived finite upper bound even if transfers can repeat forever.
+    awarded: dict[tuple[str, int], Clause] = {}
+    declared_moves = {
+        (withdrawals[c.start].ident, n)
+        for c in clauses
+        if c.kind == "take"
+        for n in c.amounts()
+    }
+    upper = 0
+    for event in clauses:
+        if event.kind != "take_reward":
+            continue
+        origin = at(event, event.values["place"])
+        for amount in event.amounts():
+            key = origin.ident, amount
+            if key not in declared_moves:
+                raise Review(
+                    event,
+                    "보상을 지급하는 수량·출발지와 일치하는 행동을 먼저 선언하세요.",
+                )
+            if key in awarded:
+                raise Review(
+                    event, "한 행동에 여러 보상이 겹칩니다. 합산 여부를 명시하세요."
+                )
+            awarded[key] = event
+            upper += (totals[origin.item] // amount) * event.count("points")
+    board.reward_bounds = (0, upper)
     removed: dict[str, str] = {}
     for c in clauses:
         if c.kind == "take":
@@ -303,6 +333,12 @@ def build_piles(board: Board, clauses: list[Clause]) -> None:
                         effects.append(
                             write("winner", f"'{actor}'", f"{p.ident} == {amount}")
                         )
+                    if award := awarded.get((p.ident, amount)):
+                        board.map(
+                            award,
+                            f"actions[{len(board.actions)}].effects[{len(effects)}].add_reward",
+                        )
+                        effects.append({"add_reward": award.count("points")})
                     board.action(
                         c,
                         f"take_{amount}"

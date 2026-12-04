@@ -1,0 +1,87 @@
+{
+  "public": {
+    "intent_detected": {
+      "cases": 27,
+      "distinct_inputs": 27,
+      "identical_inputs_conflicting_edit_sets": 0
+    },
+    "intent_positives": {
+      "cases": 87,
+      "distinct_inputs": 87,
+      "identical_inputs_conflicting_edit_sets": 0
+    },
+    "reference_detected": {
+      "cases": 32,
+      "distinct_inputs": 32,
+      "identical_inputs_conflicting_edit_sets": 0
+    },
+    "reference_positives": {
+      "cases": 87,
+      "distinct_inputs": 87,
+      "identical_inputs_conflicting_edit_sets": 0
+    },
+    "rules_detected": {
+      "cases": 27,
+      "distinct_inputs": 27,
+      "identical_inputs_conflicting_edit_sets": 0
+    },
+    "rules_positives": {
+      "cases": 87,
+      "distinct_inputs": 87,
+      "identical_inputs_conflicting_edit_sets": 0
+    }
+  },
+  "synthetic": {
+    "candidate_reachable_left_right": [
+      [
+        false,
+        false
+      ],
+      [
+        true,
+        false
+      ]
+    ],
+    "candidate_words": [
+      "mark"
+    ],
+    "max_exact_single_set_on_two_equiprobable_histories": [
+      1,
+      2
+    ],
+    "prior_editions_reachable_left_right": [
+      [
+        [
+          false,
+          false
+        ]
+      ],
+      [
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ]
+    ],
+    "prior_to_candidate_single_edit_paths": [
+      [
+        "actions",
+        0,
+        "effects",
+        0,
+        "value"
+      ],
+      [
+        "actions",
+        0,
+        "effects",
+        1,
+        "value"
+      ]
+    ]
+  }
+}

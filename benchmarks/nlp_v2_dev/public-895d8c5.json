@@ -1,0 +1,81 @@
+{
+  "product": "895d8c58d7fe131b437c6f95d32b6327aae6ae23",
+  "scorer_baseline": "9a7eed93bb7e4161b922174605b6accd7f42be7e",
+  "official": {
+    "ko": {
+      "inputs": 10,
+      "semantic": 4
+    },
+    "en": {
+      "inputs": 10,
+      "semantic": 4
+    }
+  },
+  "free_prose": {
+    "ko": {
+      "total": 16,
+      "http_200": 16,
+      "source_produced": 0,
+      "complete_inputs": 12,
+      "complete_with_source": 0,
+      "complete_semantic_any": 0,
+      "complete_semantic_first": 0,
+      "incomplete_inputs": 4,
+      "incomplete_clarified": 0,
+      "incomplete_with_executable": 0,
+      "incomplete_withheld_model": 4,
+      "clarified_on_complete": 0,
+      "candidate_grades": {}
+    },
+    "en": {
+      "total": 16,
+      "http_200": 16,
+      "source_produced": 0,
+      "complete_inputs": 12,
+      "complete_with_source": 0,
+      "complete_semantic_any": 0,
+      "complete_semantic_first": 0,
+      "incomplete_inputs": 4,
+      "incomplete_clarified": 0,
+      "incomplete_with_executable": 0,
+      "incomplete_withheld_model": 4,
+      "clarified_on_complete": 0,
+      "candidate_grades": {}
+    }
+  },
+  "noun_audit": {
+    "cases": {
+      "ko": {
+        "inputs": 2,
+        "with_model": 2,
+        "semantic": 2,
+        "probes": 40
+      },
+      "en": {
+        "inputs": 2,
+        "with_model": 0,
+        "semantic": 0,
+        "probes": 0
+      }
+    },
+    "discards": {
+      "ko": {
+        "inputs": 4,
+        "with_model": 0,
+        "semantic": 0,
+        "probes": 0
+      },
+      "en": {
+        "inputs": 4,
+        "with_model": 2,
+        "semantic": 2,
+        "probes": 16
+      }
+    }
+  },
+  "raw_prediction_hashes": {
+    "official/drafts.json.gz": "91cbec049a7427f3a7597146c25f6180cace83eabac8bdada1885e753eac08e2",
+    "prose.json.gz": "4b14c2639cd04fa070b10b209925646ea2f0c22d92a6dc4c3925cbfb102d67d7",
+    "nouns.json.gz": "06db118c15a46111c77799de2124e6a8d5db92ac48e368802e8242232112d717"
+  }
+}

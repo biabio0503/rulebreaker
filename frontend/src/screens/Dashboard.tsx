@@ -24,6 +24,7 @@ type Props = {
   open: (id: string) => void;
 };
 const art: Record<string, [IconName, string, string]> = {
+  "connect-four-endgame": ["box", "cyan", "보드게임 · 차례"],
   "club-attendance": ["club", "cyan", "출석 · 보너스"],
   "quest-receipt": ["quest", "violet", "게임 · 보상"],
   "volunteer-points": ["volunteer", "amber", "봉사 · 기여"],
@@ -33,11 +34,12 @@ export default function Dashboard({
   examples,
   selected,
   revision,
-  runs,
+  runs: records,
   busy,
   create,
   open,
 }: Props) {
+  const runs = records.filter((run) => run.kind === "hunt");
   const [newName, setName] = useState(""),
     [creating, setCreating] = useState(false);
   return (
@@ -46,7 +48,7 @@ export default function Dashboard({
         <Intro
           eyebrow="WORKSPACE / OVERVIEW"
           title="워크스페이스"
-          description="규칙을 열고, 같은 기여에서 보상이 어떻게 달라지는지 확인하세요."
+          description="규칙을 작성하고 행동을 실행해 반례와 원인 규칙을 확인하세요."
           actions={
             <button className="primary" onClick={() => setCreating((v) => !v)}>
               <Icon name="plus" size={16} />새 프로젝트
@@ -141,7 +143,7 @@ export default function Dashboard({
                   <strong>{p.name}</strong>
                   <small>{formatDate(p.created_at)}</small>
                 </span>
-                <Badge>{p.head_id ? "저장됨" : "초안 없음"}</Badge>
+                <Badge>{p.head_id ? "저장됨" : "버전 없음"}</Badge>
                 <Icon name="chevron" size={13} />
               </button>
             ))
@@ -157,15 +159,7 @@ export default function Dashboard({
                 <div className="scenario" key={run.id}>
                   <Icon name="history" size={16} />
                   <div className="grow">
-                    <strong>
-                      {(
-                        {
-                          hunt: "동일 기여 탐색",
-                          patch: "패치 탐색",
-                          verify: "패치 검증",
-                        } as Record<string, string>
-                      )[run.kind] || run.kind}
-                    </strong>
+                    <strong>동일 기여 탐색</strong>
                     <small>
                       {formatDate(run.created_at)} ·{" "}
                       {run.revision_id === selected.head_id
@@ -210,7 +204,7 @@ export default function Dashboard({
               />
             )}
             {revision && (
-              <Metric name="보호 시나리오" value={revision.goldens.length} />
+              <Metric name="실행 시나리오" value={revision.goldens.length} />
             )}
           </>
         ) : (
@@ -231,15 +225,22 @@ export default function Dashboard({
           <li>
             <Icon name="hunter" />
             <div>
-              <strong>경로 비교</strong>
+              <strong>실행 및 탐색</strong>
               <small>동일 기여에서 보상 격차 탐색</small>
             </div>
           </li>
           <li>
-            <Icon name="verify" />
+            <Icon name="replay" />
             <div>
-              <strong>수정 검증</strong>
-              <small>정상 보존과 새 반례 확인</small>
+              <strong>반례 재생</strong>
+              <small>행동 순서와 원인 규칙 확인</small>
+            </div>
+          </li>
+          <li>
+            <Icon name="report" />
+            <div>
+              <strong>분석 보고서</strong>
+              <small>실행 결과와 탐색 범위 내보내기</small>
             </div>
           </li>
         </ol>

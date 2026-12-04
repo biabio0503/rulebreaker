@@ -1,0 +1,373 @@
+{
+  "format": "rulebreak.analysis-result.v1",
+  "producer_commit": "4552b146fd944e83d0410af99a95cc484f9b0795",
+  "input": {
+    "source": "schema_version: 1\nid: token-table\nactors:\n- north\n- south\nstate:\n  n:\n    type: int\n    min: 0\n    max: 2\n    initial: 0\n    scope: shared\nreward:\n  min: 0\n  max: 0\n  initial: 0\ncontribution:\n  plays:\n    min: 0\n    max: 0\n    initial: 0\nnormal_actions: []\nactions:\n- id: mark\n  guard: n == 0\n  effects:\n  - set: n\n    value: 1\n",
+    "contract": {
+      "mode": "intent",
+      "properties": [
+        {
+          "id": "goal",
+          "kind": "deadlock",
+          "source": "Table designer's progress requirement"
+        }
+      ],
+      "bounds": {
+        "depth": 8,
+        "states": 32,
+        "transitions": 256,
+        "seconds": 5
+      }
+    }
+  },
+  "candidate": {
+    "model_id": "token-table",
+    "source_sha256": "8ebd49a1e5c95c5f7daf53a51c9a82094f8a390f797ab7ad9a89503f7d121bd8",
+    "initial": {
+      "north": {
+        "state": {
+          "n": 0
+        },
+        "reward": 0,
+        "contribution": {
+          "plays": 0
+        },
+        "terminal": false
+      },
+      "south": {
+        "state": {
+          "n": 0
+        },
+        "reward": 0,
+        "contribution": {
+          "plays": 0
+        },
+        "terminal": false
+      }
+    }
+  },
+  "reference": null,
+  "analysis": {
+    "mode": "intent",
+    "status": "CONFIRMED",
+    "search_extent": "exhaustive",
+    "reason": "reachable_state_space_exhausted",
+    "bounds": {
+      "depth": 8,
+      "states": 32,
+      "seconds": 5.0,
+      "transitions": 256
+    },
+    "candidate_hash": "73dd9d6deb3e95e3adc074e3700568359854c49d185712e82d7e3a1003492237",
+    "reference_hash": null,
+    "states": 2,
+    "transitions": 4,
+    "coverage": {
+      "goal": 2
+    },
+    "witness": {
+      "condition": {
+        "id": "goal",
+        "kind": "deadlock",
+        "basis": "intent",
+        "source": "Table designer's progress requirement",
+        "expect": true,
+        "when": true,
+        "actor": null,
+        "action": null,
+        "params": {},
+        "within": null,
+        "exempt_when": false,
+        "fields": [],
+        "weights": {},
+        "balance": 0,
+        "limit": null,
+        "reset_action": null
+      },
+      "certainty": "CONFIRMED",
+      "kind": "deadlock",
+      "property_id": "goal",
+      "basis": "intent",
+      "source": "Table designer's progress requirement",
+      "actor": "north",
+      "moves": [
+        {
+          "actor": "north",
+          "action": "mark",
+          "params": {}
+        }
+      ],
+      "reference_moves": [],
+      "expected": "legal successor or terminal",
+      "actual": "no legal successor",
+      "observed": {
+        "tested_choices": 2
+      },
+      "locations": [
+        {
+          "side": "intent",
+          "path": [
+            "properties",
+            0
+          ],
+          "line": null,
+          "column": null
+        },
+        {
+          "side": "candidate",
+          "path": [],
+          "line": 1,
+          "column": 1
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            0,
+            "guard"
+          ],
+          "line": 25,
+          "column": 10
+        }
+      ],
+      "causes": [],
+      "trace": [
+        {
+          "allowed": true,
+          "reason": "ALLOWED",
+          "before": {
+            "north": {
+              "state": {
+                "n": 0
+              },
+              "reward": 0,
+              "contribution": {
+                "plays": 0
+              },
+              "terminal": false
+            },
+            "south": {
+              "state": {
+                "n": 0
+              },
+              "reward": 0,
+              "contribution": {
+                "plays": 0
+              },
+              "terminal": false
+            }
+          },
+          "after": {
+            "north": {
+              "state": {
+                "n": 1
+              },
+              "reward": 0,
+              "contribution": {
+                "plays": 0
+              },
+              "terminal": false
+            },
+            "south": {
+              "state": {
+                "n": 1
+              },
+              "reward": 0,
+              "contribution": {
+                "plays": 0
+              },
+              "terminal": false
+            }
+          }
+        }
+      ],
+      "reference_trace": [],
+      "initial": {
+        "north": {
+          "state": {
+            "n": 0
+          },
+          "reward": 0,
+          "contribution": {
+            "plays": 0
+          },
+          "terminal": false
+        },
+        "south": {
+          "state": {
+            "n": 0
+          },
+          "reward": 0,
+          "contribution": {
+            "plays": 0
+          },
+          "terminal": false
+        }
+      },
+      "reference_initial": {},
+      "loop_start": null,
+      "certificate": null
+    },
+    "dependent_observations": {},
+    "findings": [
+      {
+        "condition": {
+          "id": "goal",
+          "kind": "deadlock",
+          "basis": "intent",
+          "source": "Table designer's progress requirement",
+          "expect": true,
+          "when": true,
+          "actor": null,
+          "action": null,
+          "params": {},
+          "within": null,
+          "exempt_when": false,
+          "fields": [],
+          "weights": {},
+          "balance": 0,
+          "limit": null,
+          "reset_action": null
+        },
+        "certainty": "CONFIRMED",
+        "kind": "deadlock",
+        "property_id": "goal",
+        "basis": "intent",
+        "source": "Table designer's progress requirement",
+        "actor": "north",
+        "moves": [
+          {
+            "actor": "north",
+            "action": "mark",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": "legal successor or terminal",
+        "actual": "no legal successor",
+        "observed": {
+          "tested_choices": 2
+        },
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [],
+            "line": 1,
+            "column": 1
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              0,
+              "guard"
+            ],
+            "line": 25,
+            "column": 10
+          }
+        ],
+        "causes": [],
+        "trace": [
+          {
+            "allowed": true,
+            "reason": "ALLOWED",
+            "before": {
+              "north": {
+                "state": {
+                  "n": 0
+                },
+                "reward": 0,
+                "contribution": {
+                  "plays": 0
+                },
+                "terminal": false
+              },
+              "south": {
+                "state": {
+                  "n": 0
+                },
+                "reward": 0,
+                "contribution": {
+                  "plays": 0
+                },
+                "terminal": false
+              }
+            },
+            "after": {
+              "north": {
+                "state": {
+                  "n": 1
+                },
+                "reward": 0,
+                "contribution": {
+                  "plays": 0
+                },
+                "terminal": false
+              },
+              "south": {
+                "state": {
+                  "n": 1
+                },
+                "reward": 0,
+                "contribution": {
+                  "plays": 0
+                },
+                "terminal": false
+              }
+            }
+          }
+        ],
+        "reference_trace": [],
+        "initial": {
+          "north": {
+            "state": {
+              "n": 0
+            },
+            "reward": 0,
+            "contribution": {
+              "plays": 0
+            },
+            "terminal": false
+          },
+          "south": {
+            "state": {
+              "n": 0
+            },
+            "reward": 0,
+            "contribution": {
+              "plays": 0
+            },
+            "terminal": false
+          }
+        },
+        "reference_initial": {},
+        "loop_start": null,
+        "certificate": null
+      }
+    ],
+    "impacts": [
+      {
+        "severity": "high",
+        "reason": "game_result_or_progress"
+      }
+    ],
+    "evidence_hashes": [
+      "7f76948f38090295966a665fa1447fbdaf1ae8a0f4f0fab4deb97d8521a5a49f"
+    ]
+  },
+  "finding_details": [
+    {
+      "finding_id": "F-1",
+      "evidence_sha256": "7f76948f38090295966a665fa1447fbdaf1ae8a0f4f0fab4deb97d8521a5a49f"
+    }
+  ]
+}

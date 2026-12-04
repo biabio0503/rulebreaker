@@ -1,0 +1,428 @@
+{
+  "after": {
+    "all_v2": {
+      "attempts_sum": 636434,
+      "cases": 396,
+      "cost_attempts": {
+        "all_targets": {
+          "max": 31824,
+          "mean": 473.6511627906977,
+          "median": 39.0,
+          "n": 86,
+          "p95": 506
+        },
+        "first_confirmed": {
+          "max": 1116,
+          "mean": 132.9262295081967,
+          "median": 46.0,
+          "n": 122,
+          "p95": 524
+        },
+        "first_target": {
+          "max": 31824,
+          "mean": 468.11494252873564,
+          "median": 36,
+          "n": 87,
+          "p95": 506
+        }
+      },
+      "duplicate_fraction": 0.4414809308833335,
+      "duplicates": 40388,
+      "elapsed_ms": {
+        "max": 481.445,
+        "mean": 112.07389898989899,
+        "median": 102.61699999999999,
+        "n": 396,
+        "p95": 158.519
+      },
+      "exact_causes": 44,
+      "legal": 91483,
+      "max_depth": 24,
+      "max_rss_mib": 42.875,
+      "positives": 261,
+      "reasons": {
+        "all_properties_have_counterexamples": 1,
+        "depth_limit": 44,
+        "reachable_state_space_exhausted": 281,
+        "unexercised_property": 9,
+        "unmatched_edition_branch": 61
+      },
+      "states_max": 3863,
+      "states_sum": 51491,
+      "target_hits": 86
+    },
+    "intent": {
+      "attempts_sum": 214476,
+      "cases": 132,
+      "cost_attempts": {
+        "all_targets": {
+          "max": 524,
+          "mean": 89.18518518518519,
+          "median": 10,
+          "n": 27,
+          "p95": 324
+        },
+        "first_confirmed": {
+          "max": 524,
+          "mean": 93.15625,
+          "median": 10.5,
+          "n": 32,
+          "p95": 363
+        },
+        "first_target": {
+          "max": 524,
+          "mean": 89,
+          "median": 10,
+          "n": 27,
+          "p95": 324
+        }
+      },
+      "duplicate_fraction": 0.44386347597356773,
+      "duplicates": 13837,
+      "elapsed_ms": {
+        "max": 346.466,
+        "mean": 106.64489393939394,
+        "median": 100.569,
+        "n": 132,
+        "p95": 134.537
+      },
+      "exact_causes": 10,
+      "legal": 31174,
+      "max_depth": 24,
+      "max_rss_mib": 41.875,
+      "positives": 87,
+      "reasons": {
+        "all_properties_have_counterexamples": 1,
+        "depth_limit": 15,
+        "reachable_state_space_exhausted": 107,
+        "unexercised_property": 9
+      },
+      "states_max": 3863,
+      "states_sum": 17469,
+      "target_hits": 27
+    },
+    "reference": {
+      "attempts_sum": 191507,
+      "cases": 132,
+      "cost_attempts": {
+        "all_targets": {
+          "max": 31824,
+          "mean": 1080.09375,
+          "median": 51.0,
+          "n": 32,
+          "p95": 359
+        },
+        "first_confirmed": {
+          "max": 1116,
+          "mean": 161.18965517241378,
+          "median": 56.5,
+          "n": 58,
+          "p95": 840
+        },
+        "first_target": {
+          "max": 31824,
+          "mean": 1079.9375,
+          "median": 51.0,
+          "n": 32,
+          "p95": 359
+        }
+      },
+      "duplicate_fraction": 0.4286032441260532,
+      "duplicates": 11547,
+      "elapsed_ms": {
+        "max": 429.647,
+        "mean": 119.77606060606061,
+        "median": 109.6805,
+        "n": 132,
+        "p95": 160.211
+      },
+      "exact_causes": 32,
+      "legal": 26941,
+      "max_depth": 24,
+      "max_rss_mib": 42.859375,
+      "positives": 87,
+      "reasons": {
+        "depth_limit": 14,
+        "reachable_state_space_exhausted": 57,
+        "unmatched_edition_branch": 61
+      },
+      "states_max": 2594,
+      "states_sum": 15526,
+      "target_hits": 32
+    },
+    "rules": {
+      "attempts_sum": 230451,
+      "cases": 132,
+      "cost_attempts": {
+        "all_targets": {
+          "max": 524,
+          "mean": 139.37037037037038,
+          "median": 48,
+          "n": 27,
+          "p95": 524
+        },
+        "first_confirmed": {
+          "max": 524,
+          "mean": 121.46875,
+          "median": 45.0,
+          "n": 32,
+          "p95": 524
+        },
+        "first_target": {
+          "max": 524,
+          "mean": 134.46428571428572,
+          "median": 46.0,
+          "n": 28,
+          "p95": 524
+        }
+      },
+      "duplicate_fraction": 0.44965236154399424,
+      "duplicates": 15004,
+      "elapsed_ms": {
+        "max": 481.445,
+        "mean": 109.80074242424243,
+        "median": 100.282,
+        "n": 132,
+        "p95": 153.246
+      },
+      "exact_causes": 2,
+      "legal": 33368,
+      "max_depth": 24,
+      "max_rss_mib": 42.875,
+      "positives": 87,
+      "reasons": {
+        "depth_limit": 15,
+        "reachable_state_space_exhausted": 117
+      },
+      "states_max": 3863,
+      "states_sum": 18496,
+      "target_hits": 27
+    },
+    "v1": {
+      "cases": 120,
+      "elapsed_ms": {
+        "max": 57.105,
+        "mean": 14.490133333333333,
+        "median": 12.663499999999999,
+        "n": 120,
+        "p95": 25.303
+      },
+      "max_rss_mib": 39.21875,
+      "states_sum": 6936,
+      "target_hits": 33
+    }
+  },
+  "before": {
+    "all_v2": {
+      "attempts_sum": 636434,
+      "cases": 396,
+      "cost_attempts": {
+        "all_targets": {
+          "max": 31824,
+          "mean": 473.6511627906977,
+          "median": 39.0,
+          "n": 86,
+          "p95": 506
+        },
+        "first_confirmed": {
+          "max": 1116,
+          "mean": 132.9262295081967,
+          "median": 46.0,
+          "n": 122,
+          "p95": 524
+        },
+        "first_target": {
+          "max": 31824,
+          "mean": 468.11494252873564,
+          "median": 36,
+          "n": 87,
+          "p95": 506
+        }
+      },
+      "duplicate_fraction": 0.4414809308833335,
+      "duplicates": 40388,
+      "elapsed_ms": {
+        "max": 615.701,
+        "mean": 116.29885101010102,
+        "median": 103.9425,
+        "n": 396,
+        "p95": 179.514
+      },
+      "exact_causes": 44,
+      "legal": 91483,
+      "max_depth": 24,
+      "max_rss_mib": 43.765625,
+      "positives": 261,
+      "reasons": {
+        "all_properties_have_counterexamples": 1,
+        "depth_limit": 44,
+        "reachable_state_space_exhausted": 281,
+        "unexercised_property": 9,
+        "unmatched_edition_branch": 61
+      },
+      "states_max": 3863,
+      "states_sum": 51491,
+      "target_hits": 86
+    },
+    "intent": {
+      "attempts_sum": 214476,
+      "cases": 132,
+      "cost_attempts": {
+        "all_targets": {
+          "max": 524,
+          "mean": 89.18518518518519,
+          "median": 10,
+          "n": 27,
+          "p95": 324
+        },
+        "first_confirmed": {
+          "max": 524,
+          "mean": 93.15625,
+          "median": 10.5,
+          "n": 32,
+          "p95": 363
+        },
+        "first_target": {
+          "max": 524,
+          "mean": 89,
+          "median": 10,
+          "n": 27,
+          "p95": 324
+        }
+      },
+      "duplicate_fraction": 0.44386347597356773,
+      "duplicates": 13837,
+      "elapsed_ms": {
+        "max": 432.595,
+        "mean": 109.72908333333334,
+        "median": 101.03399999999999,
+        "n": 132,
+        "p95": 158.126
+      },
+      "exact_causes": 10,
+      "legal": 31174,
+      "max_depth": 24,
+      "max_rss_mib": 42.40625,
+      "positives": 87,
+      "reasons": {
+        "all_properties_have_counterexamples": 1,
+        "depth_limit": 15,
+        "reachable_state_space_exhausted": 107,
+        "unexercised_property": 9
+      },
+      "states_max": 3863,
+      "states_sum": 17469,
+      "target_hits": 27
+    },
+    "reference": {
+      "attempts_sum": 191507,
+      "cases": 132,
+      "cost_attempts": {
+        "all_targets": {
+          "max": 31824,
+          "mean": 1080.09375,
+          "median": 51.0,
+          "n": 32,
+          "p95": 359
+        },
+        "first_confirmed": {
+          "max": 1116,
+          "mean": 161.18965517241378,
+          "median": 56.5,
+          "n": 58,
+          "p95": 840
+        },
+        "first_target": {
+          "max": 31824,
+          "mean": 1079.9375,
+          "median": 51.0,
+          "n": 32,
+          "p95": 359
+        }
+      },
+      "duplicate_fraction": 0.4286032441260532,
+      "duplicates": 11547,
+      "elapsed_ms": {
+        "max": 530.319,
+        "mean": 124.79033333333334,
+        "median": 111.917,
+        "n": 132,
+        "p95": 183.08
+      },
+      "exact_causes": 32,
+      "legal": 26941,
+      "max_depth": 24,
+      "max_rss_mib": 43.765625,
+      "positives": 87,
+      "reasons": {
+        "depth_limit": 14,
+        "reachable_state_space_exhausted": 57,
+        "unmatched_edition_branch": 61
+      },
+      "states_max": 2594,
+      "states_sum": 15526,
+      "target_hits": 32
+    },
+    "rules": {
+      "attempts_sum": 230451,
+      "cases": 132,
+      "cost_attempts": {
+        "all_targets": {
+          "max": 524,
+          "mean": 139.37037037037038,
+          "median": 48,
+          "n": 27,
+          "p95": 524
+        },
+        "first_confirmed": {
+          "max": 524,
+          "mean": 121.46875,
+          "median": 45.0,
+          "n": 32,
+          "p95": 524
+        },
+        "first_target": {
+          "max": 524,
+          "mean": 134.46428571428572,
+          "median": 46.0,
+          "n": 28,
+          "p95": 524
+        }
+      },
+      "duplicate_fraction": 0.44965236154399424,
+      "duplicates": 15004,
+      "elapsed_ms": {
+        "max": 615.701,
+        "mean": 114.37713636363637,
+        "median": 101.7295,
+        "n": 132,
+        "p95": 169.789
+      },
+      "exact_causes": 2,
+      "legal": 33368,
+      "max_depth": 24,
+      "max_rss_mib": 43.34375,
+      "positives": 87,
+      "reasons": {
+        "depth_limit": 15,
+        "reachable_state_space_exhausted": 117
+      },
+      "states_max": 3863,
+      "states_sum": 18496,
+      "target_hits": 27
+    },
+    "v1": {
+      "cases": 120,
+      "elapsed_ms": {
+        "max": 40.089,
+        "mean": 13.697208333333334,
+        "median": 11.746,
+        "n": 120,
+        "p95": 27.908
+      },
+      "max_rss_mib": 40.625,
+      "states_sum": 6936,
+      "target_hits": 33
+    }
+  }
+}

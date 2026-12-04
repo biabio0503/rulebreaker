@@ -2,15 +2,23 @@ import { test, expect } from "@playwright/test";
 
 test("버림 원인과 대상을 이름으로 고르고 원래 enum 값으로 저장·실행한다", async ({
   page,
-  request,
 }) => {
-  const draft = await request.post("/api/v1/draft", {
-    data: {
-      text: "When the EmberSeal requires you to discard the IvyBell, you are eliminated from the round.",
-    },
-  });
-  expect(draft.ok()).toBe(true);
-  const { source } = (await draft.json()).candidates[0];
+  const source = `schema_version: 1
+id: named-card-event
+actors: [p1]
+state: {eliminated: {type: bool, initial: false}}
+reward: {min: 0, max: 1, initial: 0}
+contribution: {plays: {min: 0, max: 1, initial: 0}}
+actions:
+  - id: discard
+    params:
+      cause: {type: enum, values: [specified, other], initial: specified, labels: {specified: EmberSeal}}
+      card: {type: enum, values: [specified, other], initial: specified, labels: {specified: IvyBell}}
+      forced: {type: bool, initial: false}
+    effects:
+      - {set: eliminated, value: "forced and cause == 'specified' and card == 'specified'"}
+normal_actions: [discard]
+`;
 
   await page.goto("/");
   await page.getByRole("button", { name: "새 프로젝트" }).click();
@@ -29,7 +37,7 @@ test("버림 원인과 대상을 이름으로 고르고 원래 enum 값으로 �
   await page.getByRole("button", { name: "폼 반영", exact: true }).click();
 
   await page.getByRole("button", { name: "시나리오 추가" }).click();
-  await page.getByLabel("보호 의도").fill("다른 원인의 버림을 구분한다.");
+  await page.getByLabel("시나리오 목적").fill("다른 원인의 버림을 구분한다.");
   await page.getByRole("button", { name: "단계 추가" }).click();
   const cause = page.getByLabel("1단계 cause", { exact: true });
   const card = page.getByLabel("1단계 card", { exact: true });

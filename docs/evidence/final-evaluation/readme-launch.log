@@ -1,0 +1,1 @@
+{"commands": [[".venv/bin/uvicorn", "rulebreak.api.main:app", "--host", "127.0.0.1", "--port", "8000"], ["npm", "run", "dev", "--prefix", "frontend"]], "backend_health": {"status": "ok"}, "frontend_title": "RuleBreak", "frontend_proxy_health": {"status": "ok"}, "db_created": true}

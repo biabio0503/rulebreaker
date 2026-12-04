@@ -1,0 +1,153 @@
+{
+  "commit": "a4ac8d7f28d00566e03443802a9d51fb36c392ad",
+  "environment": {
+    "python": "3.11.18",
+    "node": "24.22.0",
+    "npm": "11.19.1",
+    "uv": "0.13.12",
+    "host": "macOS arm64"
+  },
+  "install": {
+    "source": "git archive ZIP into empty directory",
+    "uv": "sync --locked --offline --extra dev",
+    "npm": "ci --offline --no-audit --no-fund --prefix frontend",
+    "cache": "prepopulated",
+    "download": false,
+    "bootstrap": "existing uv and interpreter"
+  },
+  "readme_smoke": {
+    "5173/": 200,
+    "5173/api/v1/health": 200,
+    "8000/api/v1/health": 200
+  },
+  "clean_api": {
+    "reopened_revision": true,
+    "replayed_receipt": true,
+    "local_socket_events": 14,
+    "external_attempts": []
+  },
+  "local_links": {
+    "README.md": {
+      "local_destinations": 21,
+      "missing": []
+    },
+    "docs/rule-modeling.md": {
+      "local_destinations": 0,
+      "missing": []
+    },
+    "docs/algorithms.md": {
+      "local_destinations": 5,
+      "missing": []
+    },
+    "examples/README.md": {
+      "local_destinations": 1,
+      "missing": []
+    },
+    "docs/audit/KNOWN_LIMITATIONS.md": {
+      "local_destinations": 8,
+      "missing": []
+    },
+    "REFERENCES.md": {
+      "local_destinations": 30,
+      "missing": []
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "local_destinations": 12,
+      "missing": []
+    }
+  },
+  "inventory": "Verified 272 dependency records and reviewed upstream notice hashes.",
+  "python_upstream": "Verified 59 releases, 118 archive hashes, 131 original files.",
+  "npm_upstream": [
+    "213 locked locations, 207 verified archives, 210 text files",
+    "330 source references verified, including 7 external original text URLs"
+  ],
+  "artifact_checks": [
+    "Reviewed tooling entries: 21; immutable GitHub Actions: 3.",
+    "Browser: project MIT, 9 bundled package notices, and 2 build-helper notice sets verified.",
+    "Wheel and sdist: MIT metadata and all declared license files match the originals."
+  ],
+  "dist": {
+    "rulebreak-0.1.0-py3-none-any.whl": "09cc6803bcedd1b3ea52b3b81c4b72082e4feca6d42a035fa256d9391e857cc3",
+    "rulebreak-0.1.0.tar.gz": "0181bd7cdb46c05513833fd140cd849c807955e36304e82de6758ca1e7d9f4b4"
+  },
+  "product_archive_audit": {
+    "archive_sha256": "f55fc2e2bc9f46d2371cef6b37c7d6f7020a76352848abe100e6fac0a6670ca3",
+    "commit": "a4ac8d7f28d00566e03443802a9d51fb36c392ad",
+    "findings": [
+      {
+        "line": 16,
+        "path": "docs/evidence/explanation-result/checks/frontend-chromium.log",
+        "rule": "local_home_path"
+      },
+      {
+        "line": 17,
+        "path": "docs/evidence/explanation-result/checks/frontend-explanation.log",
+        "rule": "local_home_path"
+      },
+      {
+        "line": 17,
+        "path": "docs/evidence/explanation-result/checks/frontend-onset.log",
+        "rule": "local_home_path"
+      },
+      {
+        "line": 15,
+        "path": "docs/evidence/explanation-result/checks/python.log",
+        "rule": "local_home_path"
+      },
+      {
+        "line": 2,
+        "path": "docs/evidence/explanation-trial/checks/public-collect.log",
+        "rule": "local_home_path"
+      },
+      {
+        "line": 5,
+        "path": "docs/evidence/recall-result/checks/mechanics.log",
+        "rule": "local_home_path"
+      },
+      {
+        "line": 17,
+        "path": "docs/evidence/recall-result/checks/offline-chromium-final.log",
+        "rule": "local_home_path"
+      },
+      {
+        "line": 17,
+        "path": "docs/evidence/recall-result/checks/offline-chromium.log",
+        "rule": "local_home_path"
+      },
+      {
+        "line": 1,
+        "path": "docs/evidence/recall-result/checks/public-collect.log",
+        "rule": "local_home_path"
+      },
+      {
+        "line": 15,
+        "path": "docs/evidence/recall-result/checks/python.log",
+        "rule": "local_home_path"
+      },
+      {
+        "line": 1,
+        "path": "docs/evidence/recall-trial/before-domain-check/dev-collect.log",
+        "rule": "local_home_path"
+      },
+      {
+        "line": null,
+        "path": "docs/evidence/explanation-result/checks/frontend-verified-cause-1280.png",
+        "rule": "unreviewed_asset"
+      }
+    ],
+    "passed": false,
+    "release_files_checked": true,
+    "tracked_entries": 1874
+  },
+  "historical_limitations": [
+    "First network bootstrap not repeated.",
+    "Only committed-blob signatures, sensitive paths and decompressed evidence log signatures inspected.",
+    "Fresh network advisory database and remote CI not part of this source/license review.",
+    "Past --revision comparisons require history with those commits."
+  ],
+  "warnings": [
+    "npm fsevents install-script approval warning",
+    "Vite main minified 714.42 kB chunk > 500 kB warning"
+  ]
+}

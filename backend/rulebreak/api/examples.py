@@ -8,6 +8,11 @@ from rulebreak.api.models import Error, Example, Golden
 
 CATALOG = (
     Example(
+        id="connect-four-endgame",
+        name="커넥트 포 · 마지막 네 칸",
+        description="상대 차례에 둘 수 있는 수를 찾아 재생하고, 정상 수를 보존한 수정을 검증합니다.",
+    ),
+    Example(
         id="club-attendance",
         name="동아리 출석",
         description="출석 보너스의 가입 기간과 평생 범위를 비교합니다.",

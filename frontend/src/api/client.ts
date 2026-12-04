@@ -51,6 +51,13 @@ async function many<K extends keyof Schemas>(
 
 const id = encodeURIComponent;
 export const api = {
+  analysisResult: (body: Schemas["SemanticInput"], signal?: AbortSignal) =>
+    one(
+      "AnalysisPacket",
+      "/semantic/result?include_violation_step=true&explanation_version=2",
+      body,
+      signal,
+    ),
   examples: (signal?: AbortSignal) => many("Example", "/examples", signal),
   projects: (signal?: AbortSignal) => many("Project", "/projects", signal),
   project: (key: string, signal?: AbortSignal) =>

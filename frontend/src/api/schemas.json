@@ -9,6 +9,36 @@
             "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
             "title": "Id"
           },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "target_bindings": {
+            "anyOf": [
+              {
+                "patternProperties": {
+                  "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+                  }
+                },
+                "type": "object",
+                "maxProperties": 16
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Bindings"
+          },
           "guard": {
             "anyOf": [
               {
@@ -233,6 +263,67 @@
         ],
         "title": "ActorInt"
       },
+      "ActorView": {
+        "properties": {
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "win",
+                  "loss",
+                  "draw"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "state": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "State"
+          },
+          "reward": {
+            "type": "integer",
+            "title": "Reward"
+          },
+          "contribution": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Contribution"
+          },
+          "terminal": {
+            "type": "boolean",
+            "title": "Terminal"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "state",
+          "reward",
+          "contribution",
+          "terminal"
+        ],
+        "title": "ActorView"
+      },
       "Alignment": {
         "properties": {
           "actions": {
@@ -274,28 +365,84 @@
         "title": "Alignment",
         "description": "Explicit reference-to-candidate identifier correspondence."
       },
-      "ApplyRequest": {
+      "AnalysisPacket": {
         "properties": {
-          "parent_id": {
+          "format": {
             "type": "string",
-            "maxLength": 120,
-            "minLength": 1,
-            "title": "Parent Id"
+            "const": "rulebreak.analysis-result.v1",
+            "title": "Format",
+            "default": "rulebreak.analysis-result.v1"
           },
-          "verification_id": {
-            "type": "string",
-            "maxLength": 120,
-            "minLength": 1,
-            "title": "Verification Id"
+          "input": {
+            "$ref": "#/components/schemas/SemanticInput"
+          },
+          "candidate": {
+            "$ref": "#/components/schemas/AnalysisSubject"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalysisSubject"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "analysis": {
+            "$ref": "#/components/schemas/SemanticReport"
+          },
+          "finding_details": {
+            "items": {
+              "$ref": "#/components/schemas/FindingDetail"
+            },
+            "type": "array",
+            "title": "Finding Details"
           }
         },
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "parent_id",
-          "verification_id"
+          "input",
+          "candidate",
+          "reference",
+          "analysis",
+          "finding_details"
         ],
-        "title": "ApplyRequest"
+        "title": "AnalysisPacket"
+      },
+      "AnalysisSubject": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "source_sha256": {
+            "type": "string",
+            "title": "Source Sha256"
+          },
+          "initial": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/ActorView"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Initial"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model_id",
+          "source_sha256"
+        ],
+        "title": "AnalysisSubject"
       },
       "BoardAnalysis": {
         "properties": {
@@ -561,62 +708,46 @@
         ],
         "title": "BoardInput"
       },
-      "BoardPatchDTO": {
+      "BoardMove": {
         "properties": {
-          "digest": {
+          "actor": {
             "type": "string",
-            "title": "Digest"
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+            "title": "Actor"
           },
-          "source": {
+          "action": {
             "type": "string",
-            "title": "Source"
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+            "title": "Action"
           },
-          "rule": {
-            "type": "string",
-            "title": "Rule"
-          },
-          "edits": {
-            "items": {
-              "$ref": "#/components/schemas/EditDTO"
+          "params": {
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
             },
-            "type": "array",
-            "title": "Edits"
-          },
-          "progress_moves": {
-            "type": "integer",
-            "title": "Progress Moves"
-          },
-          "protected_steps": {
-            "type": "integer",
-            "title": "Protected Steps"
-          },
-          "visited": {
-            "type": "integer",
-            "title": "Visited"
-          },
-          "verification": {
-            "type": "string",
-            "title": "Verification"
-          },
-          "reason": {
-            "type": "string",
-            "title": "Reason"
+            "type": "object",
+            "maxProperties": 4,
+            "title": "Params"
           }
         },
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "digest",
-          "source",
-          "rule",
-          "edits",
-          "progress_moves",
-          "protected_steps",
-          "visited",
-          "verification",
-          "reason"
+          "actor",
+          "action"
         ],
-        "title": "BoardPatchDTO"
+        "title": "BoardMove"
       },
       "BoardProperty": {
         "properties": {
@@ -758,57 +889,6 @@
           "expect"
         ],
         "title": "BoardProperty"
-      },
-      "BoardRepairOutput": {
-        "properties": {
-          "mode": {
-            "type": "string",
-            "enum": [
-              "rules",
-              "intent",
-              "reference"
-            ],
-            "title": "Mode"
-          },
-          "bounds": {
-            "$ref": "#/components/schemas/BoardBounds"
-          },
-          "golden_total": {
-            "type": "integer",
-            "title": "Golden Total"
-          },
-          "source_digest": {
-            "type": "string",
-            "title": "Source Digest"
-          },
-          "status": {
-            "type": "string",
-            "title": "Status"
-          },
-          "attempted": {
-            "type": "integer",
-            "title": "Attempted"
-          },
-          "candidates": {
-            "items": {
-              "$ref": "#/components/schemas/BoardPatchDTO"
-            },
-            "type": "array",
-            "title": "Candidates"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "mode",
-          "bounds",
-          "golden_total",
-          "source_digest",
-          "status",
-          "attempted",
-          "candidates"
-        ],
-        "title": "BoardRepairOutput"
       },
       "BoolField": {
         "properties": {
@@ -953,87 +1033,6 @@
           "comparable"
         ],
         "title": "CandidateDTO"
-      },
-      "CompareRequest": {
-        "properties": {
-          "left": {
-            "type": "string",
-            "title": "Left"
-          },
-          "right": {
-            "type": "string",
-            "title": "Right"
-          },
-          "moves": {
-            "items": {
-              "$ref": "#/components/schemas/GoldenStep"
-            },
-            "type": "array",
-            "maxItems": 128,
-            "title": "Moves"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "left",
-          "right",
-          "moves"
-        ],
-        "title": "CompareRequest"
-      },
-      "Comparison": {
-        "properties": {
-          "comparable": {
-            "type": "boolean",
-            "title": "Comparable"
-          },
-          "reason": {
-            "type": "string",
-            "title": "Reason"
-          },
-          "first_divergence": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "First Divergence"
-          },
-          "left": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Simulation"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "right": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Simulation"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "comparable",
-          "reason",
-          "first_divergence",
-          "left",
-          "right"
-        ],
-        "title": "Comparison"
       },
       "ContributionEffect": {
         "properties": {
@@ -1189,81 +1188,6 @@
           "delta"
         ],
         "title": "Credit"
-      },
-      "DraftCandidate": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "Id"
-          },
-          "label": {
-            "type": "string",
-            "title": "Label"
-          },
-          "source": {
-            "type": "string",
-            "title": "Source"
-          },
-          "sha256": {
-            "type": "string",
-            "title": "Sha256"
-          },
-          "mapping": {
-            "items": {
-              "$ref": "#/components/schemas/Origin"
-            },
-            "type": "array",
-            "title": "Mapping"
-          },
-          "example_actions": {
-            "items": {
-              "$ref": "#/components/schemas/GoldenStep"
-            },
-            "type": "array",
-            "title": "Example Actions"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "id",
-          "label",
-          "source",
-          "sha256",
-          "mapping",
-          "example_actions"
-        ],
-        "title": "DraftCandidate"
-      },
-      "DraftRequest": {
-        "properties": {
-          "text": {
-            "type": "string",
-            "maxLength": 4000,
-            "minLength": 1,
-            "title": "Text"
-          },
-          "provider": {
-            "type": "string",
-            "enum": [
-              "template",
-              "ollama"
-            ],
-            "title": "Provider",
-            "default": "template"
-          },
-          "allow_local_model": {
-            "type": "boolean",
-            "title": "Allow Local Model",
-            "default": false
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "text"
-        ],
-        "title": "DraftRequest"
       },
       "EditDTO": {
         "properties": {
@@ -1424,6 +1348,51 @@
         ],
         "title": "EnumField"
       },
+      "EvidenceReceipt": {
+        "properties": {
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256"
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Kind"
+          },
+          "property_id": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Property Id"
+          },
+          "actor": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Actor"
+          },
+          "moves": {
+            "items": {
+              "$ref": "#/components/schemas/BoardMove"
+            },
+            "type": "array",
+            "maxItems": 256,
+            "title": "Moves"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sha256",
+          "kind",
+          "property_id",
+          "actor",
+          "moves"
+        ],
+        "title": "EvidenceReceipt"
+      },
       "Example": {
         "properties": {
           "id": {
@@ -1448,8 +1417,65 @@
         ],
         "title": "Example"
       },
+      "Execution": {
+        "properties": {
+          "guard": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guard"
+          },
+          "effects": {
+            "items": {
+              "$ref": "#/components/schemas/EffectDTO"
+            },
+            "type": "array",
+            "title": "Effects"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "guard",
+          "effects"
+        ],
+        "title": "Execution"
+      },
       "Expected": {
         "properties": {
+          "terminal": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Terminal"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "win",
+                  "loss",
+                  "draw",
+                  "undecided"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
           "allowed": {
             "items": {
               "type": "boolean"
@@ -1499,6 +1525,180 @@
         ],
         "title": "Expected"
       },
+      "ExprNode": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "name",
+              "literal",
+              "not",
+              "neg",
+              "and",
+              "or",
+              "add",
+              "sub",
+              "eq",
+              "ne",
+              "lt",
+              "le",
+              "gt",
+              "ge"
+            ],
+            "title": "Op"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "bool",
+              "int",
+              "enum"
+            ],
+            "title": "Type"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "children": {
+            "items": {
+              "$ref": "#/components/schemas/ExprNode"
+            },
+            "type": "array",
+            "title": "Children"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "op",
+          "type",
+          "children"
+        ],
+        "title": "ExprNode"
+      },
+      "ExpressionDomain": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "bool",
+              "int",
+              "enum"
+            ],
+            "title": "Type"
+          },
+          "values": {
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Values"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "ExpressionDomain"
+      },
+      "FindingDetail": {
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "title": "Finding Id"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "title": "Evidence Sha256"
+          },
+          "violation_step": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Violation Step"
+          },
+          "candidate_steps": {
+            "items": {
+              "$ref": "#/components/schemas/StepDetail"
+            },
+            "type": "array",
+            "title": "Candidate Steps"
+          },
+          "reference_steps": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/StepDetail"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Steps"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "finding_id",
+          "evidence_sha256",
+          "candidate_steps"
+        ],
+        "title": "FindingDetail"
+      },
+      "FindingImpact": {
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "unrated",
+              "medium",
+              "high"
+            ],
+            "title": "Severity"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "intent_not_confirmed",
+              "game_result_or_progress",
+              "observable_rule_violation"
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "severity",
+          "reason"
+        ],
+        "title": "FindingImpact"
+      },
       "FinishInput": {
         "properties": {
           "source": {
@@ -1517,6 +1717,73 @@
           "source"
         ],
         "title": "FinishInput"
+      },
+      "Game": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "roles": {
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              }
+            },
+            "type": "object",
+            "maxProperties": 4,
+            "title": "Roles"
+          },
+          "components": {
+            "items": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Components"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Game"
       },
       "Golden": {
         "properties": {
@@ -1650,6 +1917,30 @@
           "actor"
         ],
         "title": "GoldenStep"
+      },
+      "GraphCertificate": {
+        "properties": {
+          "members": {
+            "type": "integer",
+            "title": "Members"
+          },
+          "edges": {
+            "type": "integer",
+            "title": "Edges"
+          },
+          "digest": {
+            "type": "string",
+            "title": "Digest"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "members",
+          "edges",
+          "digest"
+        ],
+        "title": "GraphCertificate"
       },
       "GraphDTO": {
         "properties": {
@@ -1928,6 +2219,48 @@
         ],
         "title": "IntField"
       },
+      "IntentFile": {
+        "properties": {
+          "properties": {
+            "items": {
+              "$ref": "#/components/schemas/SemanticProperty"
+            },
+            "type": "array",
+            "maxItems": 64,
+            "minItems": 1,
+            "title": "Properties"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "properties"
+        ],
+        "title": "IntentFile"
+      },
+      "IntentFileInput": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 262144,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "intent_source": {
+            "type": "string",
+            "maxLength": 262144,
+            "minLength": 1,
+            "title": "Intent Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "intent_source"
+        ],
+        "title": "IntentFileInput"
+      },
       "Job": {
         "properties": {
           "id": {
@@ -2193,6 +2526,62 @@
         ],
         "title": "LinkedRun"
       },
+      "Location-Input": {
+        "properties": {
+          "side": {
+            "type": "string",
+            "enum": [
+              "candidate",
+              "reference",
+              "intent"
+            ],
+            "title": "Side"
+          },
+          "path": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Path"
+          },
+          "line": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line"
+          },
+          "column": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Column"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "side",
+          "path"
+        ],
+        "title": "Location"
+      },
       "Model": {
         "properties": {
           "schema_version": {
@@ -2214,6 +2603,34 @@
             "maxItems": 4,
             "minItems": 1,
             "title": "Actors"
+          },
+          "game": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Game"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "setup": {
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                "$ref": "#/components/schemas/PlayerSetup"
+              }
+            },
+            "type": "object",
+            "maxProperties": 4,
+            "title": "Setup"
+          },
+          "outcomes": {
+            "items": {
+              "$ref": "#/components/schemas/Outcome"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "title": "Outcomes"
           },
           "state": {
             "patternProperties": {
@@ -2356,6 +2773,14 @@
             "maxItems": 64,
             "title": "Invariants"
           },
+          "obligations": {
+            "items": {
+              "$ref": "#/components/schemas/SemanticProperty"
+            },
+            "type": "array",
+            "maxItems": 64,
+            "title": "Obligations"
+          },
           "patch_allowlist": {
             "items": {
               "$ref": "#/components/schemas/Mutation"
@@ -2474,29 +2899,49 @@
         ],
         "title": "OldPairDTO"
       },
-      "Origin": {
+      "Outcome": {
         "properties": {
-          "start": {
-            "type": "integer",
-            "title": "Start"
-          },
-          "end": {
-            "type": "integer",
-            "title": "End"
-          },
-          "field": {
+          "id": {
             "type": "string",
-            "title": "Field"
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+            "title": "Id"
+          },
+          "when": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "When"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "win",
+              "loss",
+              "draw"
+            ],
+            "title": "Result"
           }
         },
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "start",
-          "end",
-          "field"
+          "id",
+          "when",
+          "result"
         ],
-        "title": "Origin"
+        "title": "Outcome"
       },
       "PairDTO": {
         "properties": {
@@ -2580,6 +3025,47 @@
         ],
         "title": "Parent"
       },
+      "ParseExpression": {
+        "properties": {
+          "expression": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Expression"
+          },
+          "symbols": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ExpressionDomain"
+            },
+            "type": "object",
+            "maxProperties": 320,
+            "title": "Symbols"
+          },
+          "expected": {
+            "$ref": "#/components/schemas/ExpressionDomain"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expression",
+          "symbols",
+          "expected"
+        ],
+        "title": "ParseExpression"
+      },
       "PatchEvidence": {
         "properties": {
           "status": {
@@ -2654,42 +3140,57 @@
         ],
         "title": "PatchEvidence"
       },
-      "PatchRequest": {
+      "PlayerSetup": {
         "properties": {
-          "revision_id": {
-            "type": "string",
-            "maxLength": 120,
-            "minLength": 1,
-            "title": "Revision Id"
+          "state": {
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "type": "object",
+            "maxProperties": 64,
+            "title": "State"
           },
-          "hunt_id": {
-            "type": "string",
-            "maxLength": 120,
-            "minLength": 1,
-            "title": "Hunt Id"
+          "reward": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reward"
           },
-          "max_candidates": {
-            "type": "integer",
-            "maximum": 200,
-            "minimum": 1,
-            "title": "Max Candidates",
-            "default": 200
-          },
-          "edit_budget": {
-            "type": "integer",
-            "maximum": 32,
-            "minimum": 1,
-            "title": "Edit Budget",
-            "default": 4
+          "contribution": {
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              }
+            },
+            "type": "object",
+            "maxProperties": 32,
+            "title": "Contribution"
           }
         },
         "additionalProperties": false,
         "type": "object",
-        "required": [
-          "revision_id",
-          "hunt_id"
-        ],
-        "title": "PatchRequest"
+        "title": "PlayerSetup"
       },
       "ProgressDTO": {
         "properties": {
@@ -2896,6 +3397,33 @@
         ],
         "title": "RecordedMove"
       },
+      "ReferencePolicy": {
+        "properties": {
+          "required": {
+            "items": {
+              "type": "string",
+              "maxLength": 96,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Required"
+          },
+          "allowed": {
+            "items": {
+              "type": "string",
+              "maxLength": 96,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Allowed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ReferencePolicy"
+      },
       "RejectedDTO": {
         "properties": {
           "edits": {
@@ -3029,6 +3557,85 @@
           "revision_hash"
         ],
         "title": "ReplayDTO"
+      },
+      "ReplayInput": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 262144,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "contract": {
+            "$ref": "#/components/schemas/SemanticRequest"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 262144,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "goldens": {
+            "items": {
+              "$ref": "#/components/schemas/Golden"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Goldens"
+          },
+          "candidate_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Candidate Hash"
+          },
+          "reference_hash": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Hash"
+          },
+          "witness": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SemanticWitness-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "receipt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "contract",
+          "candidate_hash"
+        ],
+        "title": "ReplayInput"
       },
       "Revision": {
         "properties": {
@@ -3385,6 +3992,979 @@
         ],
         "title": "Save"
       },
+      "SemanticBounds": {
+        "properties": {
+          "depth": {
+            "type": "integer",
+            "maximum": 256,
+            "minimum": 0,
+            "title": "Depth",
+            "default": 32
+          },
+          "states": {
+            "type": "integer",
+            "maximum": 200000,
+            "minimum": 1,
+            "title": "States",
+            "default": 12000
+          },
+          "seconds": {
+            "type": "number",
+            "maximum": 60,
+            "exclusiveMinimum": 0,
+            "title": "Seconds",
+            "default": 5
+          },
+          "transitions": {
+            "type": "integer",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Transitions",
+            "default": 100000
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SemanticBounds"
+      },
+      "SemanticInput": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 262144,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "contract": {
+            "$ref": "#/components/schemas/SemanticRequest"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 262144,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "goldens": {
+            "items": {
+              "$ref": "#/components/schemas/Golden"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Goldens"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "contract"
+        ],
+        "title": "SemanticInput"
+      },
+      "SemanticProperty": {
+        "properties": {
+          "rotation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TurnRotation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "criterion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ownership",
+                  "precondition",
+                  "required_action",
+                  "action_order",
+                  "turn_transition",
+                  "victory",
+                  "reward",
+                  "interaction"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Criterion"
+          },
+          "prerequisite_actions": {
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "title": "Prerequisite Actions"
+          },
+          "fulfill_action": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fulfill Action"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "invariant",
+              "permission",
+              "transition",
+              "terminal",
+              "response",
+              "resource_conservation",
+              "resource_growth",
+              "action_limit",
+              "deadlock",
+              "closed_cycle",
+              "reachability"
+            ],
+            "title": "Kind"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "intent",
+              "inferred"
+            ],
+            "title": "Basis",
+            "default": "intent"
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Source",
+            "default": "User-supplied property"
+          },
+          "expect": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Expect",
+            "default": true
+          },
+          "when": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "When",
+            "default": true
+          },
+          "actor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor"
+          },
+          "action": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action"
+          },
+          "params": {
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "type": "object",
+            "maxProperties": 4,
+            "title": "Params"
+          },
+          "within": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 256,
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Within"
+          },
+          "exempt_when": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Exempt When",
+            "default": false
+          },
+          "fields": {
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+            },
+            "type": "array",
+            "maxItems": 64,
+            "title": "Fields"
+          },
+          "weights": {
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                "type": "integer"
+              }
+            },
+            "type": "object",
+            "maxProperties": 64,
+            "title": "Weights"
+          },
+          "balance": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1
+              },
+              {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": -2147483648
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Balance",
+            "default": 0
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 256,
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          },
+          "reset_action": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reset Action"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "kind"
+        ],
+        "title": "SemanticProperty"
+      },
+      "SemanticReplay": {
+        "properties": {
+          "matched": {
+            "type": "boolean",
+            "title": "Matched"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "matched"
+        ],
+        "title": "SemanticReplay"
+      },
+      "SemanticReport": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "rules",
+              "intent",
+              "reference"
+            ],
+            "title": "Mode"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "CONFIRMED",
+              "POTENTIAL_RISK",
+              "NEEDS_INTENT",
+              "INCONCLUSIVE",
+              "BOUNDED_NO_FINDING",
+              "PROVEN"
+            ],
+            "title": "Status"
+          },
+          "search_extent": {
+            "type": "string",
+            "enum": [
+              "exhaustive",
+              "partial",
+              "invalid_input",
+              "evaluation_error"
+            ],
+            "title": "Search Extent"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "bounds": {
+            "$ref": "#/components/schemas/SemanticBounds"
+          },
+          "candidate_hash": {
+            "type": "string",
+            "title": "Candidate Hash"
+          },
+          "reference_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Hash"
+          },
+          "states": {
+            "type": "integer",
+            "title": "States"
+          },
+          "transitions": {
+            "type": "integer",
+            "title": "Transitions"
+          },
+          "coverage": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Coverage"
+          },
+          "witness": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SemanticWitness-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dependent_observations": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Dependent Observations"
+          },
+          "reference_context": {
+            "items": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Reference Context"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/SemanticWitness-Output"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "impacts": {
+            "items": {
+              "$ref": "#/components/schemas/FindingImpact"
+            },
+            "type": "array",
+            "title": "Impacts"
+          },
+          "evidence_hashes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Hashes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "status",
+          "search_extent",
+          "reason",
+          "bounds",
+          "candidate_hash",
+          "reference_hash",
+          "states",
+          "transitions",
+          "coverage",
+          "witness",
+          "impacts",
+          "evidence_hashes"
+        ],
+        "title": "SemanticReport"
+      },
+      "SemanticRequest": {
+        "properties": {
+          "independent_invariant_causes": {
+            "type": "boolean",
+            "title": "Independent Invariant Causes"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "rules",
+              "intent",
+              "reference"
+            ],
+            "title": "Mode"
+          },
+          "bounds": {
+            "$ref": "#/components/schemas/SemanticBounds"
+          },
+          "properties": {
+            "items": {
+              "$ref": "#/components/schemas/SemanticProperty"
+            },
+            "type": "array",
+            "maxItems": 64,
+            "title": "Properties"
+          },
+          "reference_policy": {
+            "$ref": "#/components/schemas/ReferencePolicy"
+          },
+          "alignment": {
+            "$ref": "#/components/schemas/Alignment"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "title": "SemanticRequest"
+      },
+      "SemanticWitness-Input": {
+        "properties": {
+          "condition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SemanticProperty"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "CONFIRMED",
+              "POTENTIAL_RISK",
+              "NEEDS_INTENT"
+            ],
+            "title": "Certainty",
+            "default": "CONFIRMED"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "property_id": {
+            "type": "string",
+            "title": "Property Id"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "intent",
+              "structural",
+              "inferred",
+              "reference"
+            ],
+            "title": "Basis"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "moves": {
+            "items": {
+              "$ref": "#/components/schemas/BoardMove"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Moves"
+          },
+          "reference_moves": {
+            "items": {
+              "$ref": "#/components/schemas/BoardMove"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Reference Moves"
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Expected"
+          },
+          "actual": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Actual"
+          },
+          "observed": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Observed"
+          },
+          "locations": {
+            "items": {
+              "$ref": "#/components/schemas/Location-Input"
+            },
+            "type": "array",
+            "title": "Locations"
+          },
+          "causes": {
+            "items": {
+              "$ref": "#/components/schemas/Location-Input"
+            },
+            "type": "array",
+            "title": "Causes"
+          },
+          "counterfactual_causes": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/Location-Input"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Counterfactual Causes"
+          },
+          "first_violation_step": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 512,
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Violation Step"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/TraceFrame"
+            },
+            "type": "array",
+            "title": "Trace"
+          },
+          "reference_trace": {
+            "items": {
+              "$ref": "#/components/schemas/TraceFrame"
+            },
+            "type": "array",
+            "title": "Reference Trace"
+          },
+          "initial": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ActorView"
+            },
+            "type": "object",
+            "title": "Initial"
+          },
+          "reference_initial": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ActorView"
+            },
+            "type": "object",
+            "title": "Reference Initial"
+          },
+          "loop_start": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loop Start"
+          },
+          "certificate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GraphCertificate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "property_id",
+          "basis",
+          "source",
+          "actor",
+          "expected",
+          "actual",
+          "locations"
+        ],
+        "title": "SemanticWitness"
+      },
+      "SemanticWitness-Output": {
+        "properties": {
+          "condition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SemanticProperty"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "CONFIRMED",
+              "POTENTIAL_RISK",
+              "NEEDS_INTENT"
+            ],
+            "title": "Certainty",
+            "default": "CONFIRMED"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "property_id": {
+            "type": "string",
+            "title": "Property Id"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "intent",
+              "structural",
+              "inferred",
+              "reference"
+            ],
+            "title": "Basis"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "moves": {
+            "items": {
+              "$ref": "#/components/schemas/BoardMove"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Moves"
+          },
+          "reference_moves": {
+            "items": {
+              "$ref": "#/components/schemas/BoardMove"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Reference Moves"
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Expected"
+          },
+          "actual": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Actual"
+          },
+          "observed": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Observed"
+          },
+          "locations": {
+            "items": {
+              "$ref": "#/components/schemas/rulebreak__verify__board_types__Location"
+            },
+            "type": "array",
+            "title": "Locations"
+          },
+          "causes": {
+            "items": {
+              "$ref": "#/components/schemas/rulebreak__verify__board_types__Location"
+            },
+            "type": "array",
+            "title": "Causes"
+          },
+          "counterfactual_causes": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/rulebreak__verify__board_types__Location"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Counterfactual Causes"
+          },
+          "first_violation_step": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 512,
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Violation Step"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/TraceFrame"
+            },
+            "type": "array",
+            "title": "Trace"
+          },
+          "reference_trace": {
+            "items": {
+              "$ref": "#/components/schemas/TraceFrame"
+            },
+            "type": "array",
+            "title": "Reference Trace"
+          },
+          "initial": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ActorView"
+            },
+            "type": "object",
+            "title": "Initial"
+          },
+          "reference_initial": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ActorView"
+            },
+            "type": "object",
+            "title": "Reference Initial"
+          },
+          "loop_start": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loop Start"
+          },
+          "certificate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GraphCertificate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "property_id",
+          "basis",
+          "source",
+          "actor",
+          "expected",
+          "actual",
+          "locations"
+        ],
+        "title": "SemanticWitness"
+      },
       "SetEffect": {
         "properties": {
           "if": {
@@ -3569,6 +5149,18 @@
             },
             "type": "object",
             "title": "Final"
+          },
+          "outcomes": {
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "win",
+                "loss",
+                "draw"
+              ]
+            },
+            "type": "object",
+            "title": "Outcomes"
           }
         },
         "additionalProperties": false,
@@ -3730,69 +5322,51 @@
         ],
         "title": "StepDTO"
       },
-      "Suggestions": {
+      "StepDetail": {
         "properties": {
-          "text": {
-            "type": "string",
-            "title": "Text"
+          "execution": {
+            "$ref": "#/components/schemas/Execution"
           },
-          "candidates": {
-            "items": {
-              "$ref": "#/components/schemas/DraftCandidate"
-            },
-            "type": "array",
-            "title": "Candidates"
-          },
-          "questions": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Questions"
-          },
-          "clarification_clauses": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Clarification Clauses"
-          },
-          "mappings": {
-            "items": {
-              "$ref": "#/components/schemas/Origin"
-            },
-            "type": "array",
-            "title": "Mappings"
-          },
-          "provider": {
-            "type": "string",
-            "enum": [
-              "template",
-              "ollama"
+          "targets": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Target"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
             ],
-            "title": "Provider"
+            "title": "Targets"
           },
-          "requires_confirmation": {
-            "type": "boolean",
-            "title": "Requires Confirmation"
+          "changed_state_variables": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Changed State Variables"
           },
-          "message": {
-            "type": "string",
-            "title": "Message"
+          "locations": {
+            "items": {
+              "$ref": "#/components/schemas/rulebreak__verify__board_types__Location"
+            },
+            "type": "array",
+            "title": "Locations"
           }
         },
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "text",
-          "candidates",
-          "questions",
-          "mappings",
-          "provider",
-          "requires_confirmation",
-          "message"
+          "execution",
+          "changed_state_variables",
+          "locations"
         ],
-        "title": "Suggestions"
+        "title": "StepDetail"
       },
       "Summary": {
         "properties": {
@@ -3972,6 +5546,75 @@
         "type": "object",
         "title": "Summary"
       },
+      "Target": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "parameter": {
+            "type": "string",
+            "title": "Parameter"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "role",
+          "parameter",
+          "value"
+        ],
+        "title": "Target"
+      },
+      "TraceFrame": {
+        "properties": {
+          "allowed": {
+            "type": "boolean",
+            "title": "Allowed"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "before": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ActorView"
+            },
+            "type": "object",
+            "title": "Before"
+          },
+          "after": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ActorView"
+            },
+            "type": "object",
+            "title": "After"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "allowed",
+          "reason",
+          "before",
+          "after"
+        ],
+        "title": "TraceFrame"
+      },
       "TracePair": {
         "properties": {
           "normal": {
@@ -3988,6 +5631,32 @@
           "alternative"
         ],
         "title": "TracePair"
+      },
+      "TurnRotation": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+            "title": "Field"
+          },
+          "order": {
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+            },
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 2,
+            "title": "Order"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "field",
+          "order"
+        ],
+        "title": "TurnRotation"
       },
       "Validated": {
         "properties": {
@@ -4132,36 +5801,6 @@
           "bounds"
         ],
         "title": "VerificationEvidence"
-      },
-      "VerifyRequest": {
-        "properties": {
-          "revision_id": {
-            "type": "string",
-            "maxLength": 120,
-            "minLength": 1,
-            "title": "Revision Id"
-          },
-          "patch_run_id": {
-            "type": "string",
-            "maxLength": 120,
-            "minLength": 1,
-            "title": "Patch Run Id"
-          },
-          "candidate_hash": {
-            "type": "string",
-            "maxLength": 120,
-            "minLength": 1,
-            "title": "Candidate Hash"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "revision_id",
-          "patch_run_id",
-          "candidate_hash"
-        ],
-        "title": "VerifyRequest"
       },
       "ViolationDTO": {
         "properties": {

@@ -1,0 +1,21 @@
+{
+  "backend_sha256": "9ee4db5b8b2fe1e662383a9f0167cb3c7ed5ca0a96369c7d5857ccb3e779e3f5",
+  "counts": {
+    "duty_detected": 8,
+    "duty_negative": 4,
+    "duty_observed_occurrence": 8,
+    "duty_positive": 8,
+    "duty_quiet": 4,
+    "gate_candidates_match_union": 11,
+    "gate_detected": 11,
+    "gate_exact_minimal_alternatives": 11,
+    "gate_joint_required": 2,
+    "gate_multiple_alternatives": 4,
+    "gate_negative": 13,
+    "gate_observed_occurrence": 11,
+    "gate_positive": 11,
+    "gate_quiet": 13
+  },
+  "input_sha256": "23fd8f173672279f4a6ae0acd7e21f8cc8ccf6f174f708a747c631be6640cb8c",
+  "scope": "24 supplied start/copy/decision words and 12 repeated action words"
+}

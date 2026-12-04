@@ -1,0 +1,92 @@
+schema_version: 1
+id: nim-two
+actors:
+- A
+- B
+outcomes:
+- id: last_move_wins
+  when: (stones == 0) and (active_player == last_actor)
+  result: win
+state:
+  stones:
+    min: 0
+    max: 2
+    initial: 2
+    type: int
+    scope: shared
+  turn:
+    type: bool
+    initial: false
+    scope: shared
+  last_actor:
+    type: enum
+    values:
+    - A
+    - B
+    initial: A
+    scope: shared
+reward:
+  min: 0
+  max: 100
+  initial: 0
+contribution:
+  work:
+    min: 0
+    max: 10
+    initial: 0
+actions:
+- id: A_take_1
+  guard: (turn == false) and (stones >= 1)
+  actors:
+  - A
+  effects:
+  - set: stones
+    value: stones - 1
+  - set: turn
+    value: true
+  - set: last_actor
+    value: '"A"'
+- id: A_take_2
+  guard: (turn == false) and (stones >= 2)
+  actors:
+  - A
+  effects:
+  - set: stones
+    value: stones - 2
+  - set: turn
+    value: true
+  - set: last_actor
+    value: '"A"'
+- id: B_take_1
+  guard: (turn == true) and (stones >= 1)
+  actors:
+  - B
+  effects:
+  - set: stones
+    value: stones - 1
+  - set: turn
+    value: false
+  - set: last_actor
+    value: '"B"'
+- id: B_take_2
+  guard: (turn == true) and (stones >= 2)
+  actors:
+  - B
+  effects:
+  - set: stones
+    value: stones - 2
+  - set: turn
+    value: false
+  - set: last_actor
+    value: '"B"'
+normal_actions:
+- A_take_1
+- A_take_2
+- B_take_1
+- B_take_2
+terminal: stones == 0
+obligations:
+- id: can_finish
+  kind: reachability
+  source: 돌이 모두 사라지는 정상 종료에 도달할 수 있다.
+  expect: stones == 0

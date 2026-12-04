@@ -1,0 +1,402 @@
+{
+  "all": {
+    "rules": {
+      "cases": 30,
+      "positives": 20,
+      "negatives": 10,
+      "all_recall": {
+        "n": 3,
+        "d": 20,
+        "rate": 0.15
+      },
+      "eligible_recall": {
+        "n": 3,
+        "d": 3,
+        "rate": 1.0
+      },
+      "unadjudicated": 1,
+      "precision": {
+        "n": 3,
+        "d": 5,
+        "rate": 0.6
+      },
+      "f1": 0.24,
+      "normal_fpr": {
+        "n": 0,
+        "d": 10,
+        "rate": 0.0
+      },
+      "cause": {
+        "n": 1,
+        "d": 20,
+        "rate": 0.05
+      },
+      "replay": {
+        "n": 9,
+        "d": 9,
+        "rate": 1.0
+      },
+      "finding_precision": {
+        "n": 3,
+        "d": 9,
+        "rate": 0.3333333333333333
+      },
+      "repair": null,
+      "proposed": 0,
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "repair_decisions": {
+        "null": 30
+      },
+      "statuses": {
+        "PROVEN": 26,
+        "CONFIRMED": 4
+      },
+      "stop_reasons": {
+        "reachable_state_space_exhausted": 30
+      },
+      "uncertain_fraction": {
+        "n": 0,
+        "d": 30,
+        "rate": 0.0
+      }
+    },
+    "intent": {
+      "cases": 30,
+      "positives": 20,
+      "negatives": 10,
+      "all_recall": {
+        "n": 4,
+        "d": 20,
+        "rate": 0.2
+      },
+      "eligible_recall": {
+        "n": 2,
+        "d": 3,
+        "rate": 0.6666666666666666
+      },
+      "unadjudicated": 1,
+      "precision": {
+        "n": 4,
+        "d": 6,
+        "rate": 0.6666666666666666
+      },
+      "f1": 0.3076923076923077,
+      "normal_fpr": {
+        "n": 0,
+        "d": 10,
+        "rate": 0.0
+      },
+      "cause": {
+        "n": 1,
+        "d": 20,
+        "rate": 0.05
+      },
+      "replay": {
+        "n": 7,
+        "d": 7,
+        "rate": 1.0
+      },
+      "finding_precision": {
+        "n": 4,
+        "d": 7,
+        "rate": 0.5714285714285714
+      },
+      "repair": null,
+      "proposed": 0,
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "repair_decisions": {
+        "null": 30
+      },
+      "statuses": {
+        "PROVEN": 24,
+        "CONFIRMED": 6
+      },
+      "stop_reasons": {
+        "reachable_state_space_exhausted": 29,
+        "all_properties_have_counterexamples": 1
+      },
+      "uncertain_fraction": {
+        "n": 0,
+        "d": 30,
+        "rate": 0.0
+      }
+    },
+    "reference": {
+      "cases": 30,
+      "positives": 20,
+      "negatives": 10,
+      "all_recall": {
+        "n": 7,
+        "d": 20,
+        "rate": 0.35
+      },
+      "eligible_recall": {
+        "n": 0,
+        "d": 3,
+        "rate": 0.0
+      },
+      "unadjudicated": 1,
+      "precision": {
+        "n": 7,
+        "d": 16,
+        "rate": 0.4375
+      },
+      "f1": 0.3888888888888889,
+      "normal_fpr": {
+        "n": 0,
+        "d": 10,
+        "rate": 0.0
+      },
+      "cause": {
+        "n": 7,
+        "d": 20,
+        "rate": 0.35
+      },
+      "replay": {
+        "n": 30,
+        "d": 30,
+        "rate": 1.0
+      },
+      "finding_precision": {
+        "n": 12,
+        "d": 30,
+        "rate": 0.4
+      },
+      "repair": null,
+      "proposed": 0,
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "repair_decisions": {
+        "null": 30
+      },
+      "statuses": {
+        "CONFIRMED": 13,
+        "NEEDS_INTENT": 12,
+        "PROVEN": 5
+      },
+      "stop_reasons": {
+        "unmatched_edition_branch": 17,
+        "reachable_state_space_exhausted": 13
+      },
+      "uncertain_fraction": {
+        "n": 12,
+        "d": 30,
+        "rate": 0.4
+      }
+    }
+  },
+  "validation": {
+    "rules": {
+      "cases": 30,
+      "positives": 20,
+      "negatives": 10,
+      "all_recall": {
+        "n": 3,
+        "d": 20,
+        "rate": 0.15
+      },
+      "eligible_recall": {
+        "n": 3,
+        "d": 3,
+        "rate": 1.0
+      },
+      "unadjudicated": 1,
+      "precision": {
+        "n": 3,
+        "d": 5,
+        "rate": 0.6
+      },
+      "f1": 0.24,
+      "normal_fpr": {
+        "n": 0,
+        "d": 10,
+        "rate": 0.0
+      },
+      "cause": {
+        "n": 1,
+        "d": 20,
+        "rate": 0.05
+      },
+      "replay": {
+        "n": 9,
+        "d": 9,
+        "rate": 1.0
+      },
+      "finding_precision": {
+        "n": 3,
+        "d": 9,
+        "rate": 0.3333333333333333
+      },
+      "repair": null,
+      "proposed": 0,
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "repair_decisions": {
+        "null": 30
+      },
+      "statuses": {
+        "PROVEN": 26,
+        "CONFIRMED": 4
+      },
+      "stop_reasons": {
+        "reachable_state_space_exhausted": 30
+      },
+      "uncertain_fraction": {
+        "n": 0,
+        "d": 30,
+        "rate": 0.0
+      }
+    },
+    "intent": {
+      "cases": 30,
+      "positives": 20,
+      "negatives": 10,
+      "all_recall": {
+        "n": 4,
+        "d": 20,
+        "rate": 0.2
+      },
+      "eligible_recall": {
+        "n": 2,
+        "d": 3,
+        "rate": 0.6666666666666666
+      },
+      "unadjudicated": 1,
+      "precision": {
+        "n": 4,
+        "d": 6,
+        "rate": 0.6666666666666666
+      },
+      "f1": 0.3076923076923077,
+      "normal_fpr": {
+        "n": 0,
+        "d": 10,
+        "rate": 0.0
+      },
+      "cause": {
+        "n": 1,
+        "d": 20,
+        "rate": 0.05
+      },
+      "replay": {
+        "n": 7,
+        "d": 7,
+        "rate": 1.0
+      },
+      "finding_precision": {
+        "n": 4,
+        "d": 7,
+        "rate": 0.5714285714285714
+      },
+      "repair": null,
+      "proposed": 0,
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "repair_decisions": {
+        "null": 30
+      },
+      "statuses": {
+        "PROVEN": 24,
+        "CONFIRMED": 6
+      },
+      "stop_reasons": {
+        "reachable_state_space_exhausted": 29,
+        "all_properties_have_counterexamples": 1
+      },
+      "uncertain_fraction": {
+        "n": 0,
+        "d": 30,
+        "rate": 0.0
+      }
+    },
+    "reference": {
+      "cases": 30,
+      "positives": 20,
+      "negatives": 10,
+      "all_recall": {
+        "n": 7,
+        "d": 20,
+        "rate": 0.35
+      },
+      "eligible_recall": {
+        "n": 0,
+        "d": 3,
+        "rate": 0.0
+      },
+      "unadjudicated": 1,
+      "precision": {
+        "n": 7,
+        "d": 16,
+        "rate": 0.4375
+      },
+      "f1": 0.3888888888888889,
+      "normal_fpr": {
+        "n": 0,
+        "d": 10,
+        "rate": 0.0
+      },
+      "cause": {
+        "n": 7,
+        "d": 20,
+        "rate": 0.35
+      },
+      "replay": {
+        "n": 30,
+        "d": 30,
+        "rate": 1.0
+      },
+      "finding_precision": {
+        "n": 12,
+        "d": 30,
+        "rate": 0.4
+      },
+      "repair": null,
+      "proposed": 0,
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "repair_decisions": {
+        "null": 30
+      },
+      "statuses": {
+        "CONFIRMED": 13,
+        "NEEDS_INTENT": 12,
+        "PROVEN": 5
+      },
+      "stop_reasons": {
+        "unmatched_edition_branch": 17,
+        "reachable_state_space_exhausted": 13
+      },
+      "uncertain_fraction": {
+        "n": 12,
+        "d": 30,
+        "rate": 0.4
+      }
+    }
+  }
+}

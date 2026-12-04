@@ -1,0 +1,21 @@
+{
+  "product_commit": "a4ac8d7f28d00566e03443802a9d51fb36c392ad",
+  "tracked_clean": true,
+  "kernel": "macOS-26.7.3-arm64-arm-64bit",
+  "python": "3.11.18",
+  "node": "v24.22.0",
+  "npm": "11.19.1",
+  "architecture": "arm64",
+  "browser": "Playwright-managed Chromium",
+  "offline_environment_whitelist": [
+    "HOME",
+    "PATH",
+    "TMPDIR",
+    "LANG"
+  ],
+  "offline_install": {
+    "uv": "sync --locked --extra dev --offline (--python points to preinstalled Python 3.11)",
+    "npm": "ci --offline --no-audit --no-fund --prefix frontend",
+    "inputs": "warm dependency caches and preinstalled Chromium from host; new venv and node_modules in detached clean checkout"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "python": "3.11.18",
+  "platform": "darwin",
+  "independent_processes_per_method": 3,
+  "results": {
+    "unmerged": {
+      "status": "PROVEN",
+      "visited": 5461,
+      "attempts": 21844,
+      "wall_ms_median": 96.197,
+      "process_peak_mib_max": 38.828
+    },
+    "exact": {
+      "status": "PROVEN",
+      "visited": 7,
+      "attempts": 28,
+      "wall_ms_median": 0.468,
+      "process_peak_mib_max": 37.0
+    },
+    "forced": {
+      "status": "COMPLETE",
+      "visited": 2,
+      "closed_components": 0,
+      "wall_ms_median": 0.142,
+      "process_peak_mib_max": 36.859
+    },
+    "scc": {
+      "status": "CONFIRMED",
+      "visited": 2,
+      "attempts": 8,
+      "closed_components": 1,
+      "wall_ms_median": 0.393,
+      "process_peak_mib_max": 36.922
+    },
+    "budget": {
+      "status": "INCONCLUSIVE",
+      "visited": 12000,
+      "attempts": 78572,
+      "stop_reason": "state_limit",
+      "wall_ms_median": 1028.234,
+      "process_peak_mib_max": 45.938
+    }
+  }
+}

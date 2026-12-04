@@ -1,0 +1,896 @@
+{
+  "006ce0cdf3fa50c0": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "040ce4ffe55cf331": {
+    "certificates": [
+      {
+        "assertion": "invariants.4",
+        "moves": [
+          "blue_wager",
+          "take_stock",
+          "value_routes",
+          "weight_routes",
+          "record_match"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "042782a3e239067f": {
+    "certificates": [
+      {
+        "assertion": "invariants.1",
+        "moves": [
+          "reveal_56_58_57"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "06a80cf2db25c461": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "0703bae80699cd2f": {
+    "certificates": [
+      {
+        "assertion": "invariants.5",
+        "moves": [
+          "reserve_face",
+          "next_turn",
+          "pay_joker",
+          "final_response",
+          "rival_purchase"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "07f12bb445ea4fea": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "080e3a5a56903ed4": {
+    "status": "normal"
+  },
+  "091c9d7044648ffc": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "0a46c05b97e79d29": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "0ace209294ad5098": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "0b21be0aba425c90": {
+    "certificates": [
+      {
+        "assertion": "invariants.0",
+        "moves": [
+          "sell_kentucky"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "0e455d5898622a77": {
+    "status": "normal"
+  },
+  "0f03340319ed11b5": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "1064cdac29c02398": {
+    "certificates": [
+      {
+        "assertion": "invariants.7",
+        "moves": [
+          "build_kentucky",
+          "build_indiana",
+          "build_illinois",
+          "upgrade_illinois",
+          "downgrade_illinois"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "11de3fbf65ce3402": {
+    "certificates": [
+      {
+        "assertion": "invariants.0",
+        "moves": [
+          "take_pair"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "1237a5772339db7f": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "1382dca51872c728": {
+    "certificates": [
+      {
+        "assertion": "invariants.5",
+        "moves": [
+          {
+            "action": "draw_baron",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "baron",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "score",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "favor",
+            "actor": "table",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "15d4808723a6185a": {
+    "certificates": [
+      {
+        "assertion": "invariants.3",
+        "moves": [
+          "build_kentucky",
+          "build_indiana",
+          "upgrade_kentucky"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "16570323aa34e836": {
+    "certificates": [
+      {
+        "assertion": "invariants.2",
+        "moves": [
+          "reserve_deck",
+          "next_turn",
+          "reserve_deck",
+          "next_turn",
+          "reserve_deck",
+          "next_turn",
+          "reserve_deck"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "18c0b5e9a9a55e1f": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "1b45a66801a9b0e4": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "1b8dd41025048a2d": {
+    "certificates": [
+      {
+        "assertion": "invariants.2",
+        "moves": [
+          "blue_two",
+          "blue_skip"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "1c89ae59fd3afdab": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "1d396a27223edda8": {
+    "status": "normal"
+  },
+  "1fccc69f99156f61": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "207a1eb1caff68c2": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "21cd5c152734f555": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "2368bfc65a4bd217": {
+    "status": "normal"
+  },
+  "24ccb9f9d86e9cb2": {
+    "status": "normal"
+  },
+  "2705704b1598d0d5": {
+    "certificates": [
+      {
+        "assertion": "invariants.0",
+        "moves": [
+          "sell_illinois"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "2aa993bb16f2f179": {
+    "certificates": [
+      {
+        "assertion": "invariants.0",
+        "moves": [
+          "draw_baron",
+          "baron"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "2b30ffdf7ebf324c": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "2c89d741bbb9145b": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "2e9f3aedc146289c": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "2fad814e0a774723": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "325f296b7d002644": {
+    "status": "normal"
+  },
+  "334812b894d81d78": {
+    "status": "normal"
+  },
+  "344a9068146f1b03": {
+    "status": "normal"
+  },
+  "371fc61ac7ca7d2c": {
+    "certificates": [
+      {
+        "assertion": "invariants.0",
+        "moves": [
+          "red_a6",
+          "gold_e6"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "38329682944805f6": {
+    "reason": "No certificate; state/depth budget or history-sensitive predicate",
+    "status": "unadjudicated"
+  },
+  "3875ec54790a1894": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "39ea9ff4ecbcc408": {
+    "status": "normal"
+  },
+  "3ad32441ef042f2f": {
+    "status": "normal"
+  },
+  "3cf3155ede93dc19": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "3e5d5b8afb2a4afa": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "4073a44eec840f13": {
+    "status": "normal"
+  },
+  "40dd34a10b3c9276": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "42cbb87a5e4c3f5c": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "4490aed28c42361a": {
+    "certificates": [
+      {
+        "assertion": "invariants.1",
+        "moves": [
+          "reserve_face",
+          "next_turn",
+          "pay_joker"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "47475653fd8ff307": {
+    "status": "normal"
+  },
+  "504969ed287b4e81": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "51c5e72a0833620e": {
+    "status": "normal"
+  },
+  "53ca67234bde7670": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "56f280ff1a4959a5": {
+    "certificates": [
+      {
+        "assertion": "invariants.4",
+        "moves": [
+          "white_pass_0",
+          "black_a1_1",
+          "white_pass_2",
+          "black_h8_5",
+          "white_pass_9",
+          "black_g8_12"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "588a03eb89cf043d": {
+    "status": "normal"
+  },
+  "5e1b3c400ef8d779": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "5e66bb61699f8482": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "5ead7ac3b679c3d6": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "5fe347a203b477ac": {
+    "certificates": [
+      {
+        "assertion": "invariants.0",
+        "moves": [
+          "seven",
+          "discard",
+          "to_forest",
+          "take_card",
+          "exchange"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "60e54fdd73630b11": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "62a556c5b81611d9": {
+    "status": "normal"
+  },
+  "6319c69801c009bc": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "63f964d8a3cf2d7d": {
+    "status": "normal"
+  },
+  "64af8eb405b14baa": {
+    "status": "normal"
+  },
+  "6600867d00e27643": {
+    "status": "normal"
+  },
+  "6683b03de69e7e01": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "68c90ec4b045f1fb": {
+    "certificates": [
+      {
+        "assertion": "invariants.0",
+        "moves": [
+          "forest_roll"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "71e4d6175a6ebd1a": {
+    "certificates": [
+      {
+        "assertion": "invariants.0",
+        "moves": [
+          "build_kentucky",
+          "build_indiana",
+          "build_illinois",
+          "upgrade_illinois"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "724159404ce41b45": {
+    "status": "normal"
+  },
+  "72e6620578b794ff": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "74b560621414bbb6": {
+    "status": "normal"
+  },
+  "74f61e26defd722f": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "7d1c4e9f6fca62b2": {
+    "status": "normal"
+  },
+  "7db95abb9d5d1b29": {
+    "status": "normal"
+  },
+  "7f4fc1521b34098e": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "7ff6f9e6a6814836": {
+    "certificates": [
+      {
+        "assertion": "invariants.4",
+        "moves": [
+          "wild_blue",
+          "challenge"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "801d861ecbc952dd": {
+    "reason": "No certificate; state/depth budget or history-sensitive predicate",
+    "status": "unadjudicated"
+  },
+  "8197f37c2d85ede0": {
+    "certificates": [
+      {
+        "assertion": "invariants.2",
+        "moves": [
+          "build_kentucky",
+          "sell_indiana"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "81b4b6a7a5550cfc": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "825117616c69428d": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "83088631f1698c87": {
+    "status": "normal"
+  },
+  "86119abae8a98494": {
+    "status": "normal"
+  },
+  "86995c4a8561ced1": {
+    "certificates": [
+      {
+        "assertion": "invariants.4",
+        "moves": [
+          "reserve_face",
+          "next_turn",
+          "pay_joker"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "8791b6b2522234c3": {
+    "status": "normal"
+  },
+  "88291f5646f1330d": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "894789a8128835f9": {
+    "status": "normal"
+  },
+  "8d9d3ef88f10a2ce": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "8f36c02d1cf94f34": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "9166396d55c7f72a": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "9459a44b55fc44a0": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "9572217ba23efd2a": {
+    "status": "normal"
+  },
+  "95d74fa154e15b2f": {
+    "status": "normal"
+  },
+  "96fb25fde1843f1c": {
+    "status": "normal"
+  },
+  "97f9eb94933352d1": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "9a4257d9367b5541": {
+    "certificates": [
+      {
+        "assertion": "invariants.2",
+        "moves": [
+          "white_pass_0",
+          "black_g8_1",
+          "white_h8_3"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "9b970238068e2e5f": {
+    "status": "normal"
+  },
+  "9bcff0b78c971282": {
+    "status": "normal"
+  },
+  "9d6049d273bfc415": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "9f08300af1f2290a": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "a4c7c1163ac960fa": {
+    "status": "normal"
+  },
+  "a65212a22ae71bf5": {
+    "status": "normal"
+  },
+  "a6b2940ce7daa7f5": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "a6cbced799277ad8": {
+    "status": "normal"
+  },
+  "af0c1fee15d7be61": {
+    "certificates": [
+      {
+        "assertion": "invariants.1",
+        "moves": [
+          "draw_royal",
+          "prince_self",
+          "score",
+          "favor"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "b0dd7d6921d77b11": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "b190348d35676255": {
+    "status": "normal"
+  },
+  "b388345a74071483": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "b59db95d43aed5e9": {
+    "status": "normal"
+  },
+  "b6fa46ef1cffed34": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "b8d1f05919eeaeb8": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "b9ae092df363aab7": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "be3e79fc5201f12c": {
+    "status": "normal"
+  },
+  "c08df1853f1a206a": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "c170783bbe0be925": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "c5128d9bac1319c5": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "c52af57ade6f93de": {
+    "status": "normal"
+  },
+  "c6a50da2b418942f": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "c8880de2cf55a9f7": {
+    "status": "normal"
+  },
+  "c89277239ead148c": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "ca8470d1a89ac668": {
+    "status": "normal"
+  },
+  "ceabb3a69f292854": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "chess_choice": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "chess_edition_conflict": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "chess_interaction": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "chess_notation": {
+    "status": "normal"
+  },
+  "chess_orthodox": {
+    "status": "normal"
+  },
+  "chess_promotion_piece": {
+    "certificates": [
+      {
+        "assertion": "invariants.0",
+        "moves": [
+          {
+            "action": "bishop",
+            "actor": "table",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "chess_training_edition": {
+    "status": "normal"
+  },
+  "d29072403c228ceb": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "d36a65289f71edcd": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "d3f6a6ddffda7915": {
+    "status": "normal"
+  },
+  "d4132271bee4ddcb": {
+    "reason": "No certificate; state/depth budget or history-sensitive predicate",
+    "status": "unadjudicated"
+  },
+  "d42fdca93759c2a8": {
+    "status": "normal"
+  },
+  "d5e5045c3eb143e9": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "d77fa08988a16a1d": {
+    "status": "normal"
+  },
+  "d80a6099ff0bae8c": {
+    "certificates": [
+      {
+        "assertion": "invariants.0",
+        "moves": [
+          "white_pass_0",
+          "black_a1_1"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "dadf453144420810": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "db95caaa6d4e8f15": {
+    "status": "normal"
+  },
+  "db98998cc3034785": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "dd505c32047f2f6f": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "df684a07c6470074": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "draughts_choice": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "draughts_crown": {
+    "certificates": [
+      {
+        "assertion": "invariants.0",
+        "moves": [
+          {
+            "action": "right",
+            "actor": "table",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "draughts_crown_handoff": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "draughts_notation": {
+    "status": "normal"
+  },
+  "draughts_standard": {
+    "status": "normal"
+  },
+  "e036cad57701d46b": {
+    "certificates": [
+      {
+        "assertion": "invariants.6",
+        "moves": [
+          "build_kentucky",
+          "build_indiana",
+          "build_illinois",
+          "upgrade_illinois",
+          "downgrade_illinois"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "e498be8530326dbc": {
+    "certificates": [
+      {
+        "assertion": "invariants.1",
+        "moves": [
+          "seven",
+          "discard",
+          "to_forest",
+          "take_card"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "e4dd117df741bb99": {
+    "status": "normal"
+  },
+  "e544fdd6c9aed881": {
+    "status": "normal"
+  },
+  "e5ece690feeba5e4": {
+    "certificates": [
+      {
+        "assertion": "invariants.2",
+        "moves": [
+          "seven",
+          "discard",
+          "to_forest",
+          "take_card",
+          "lay_road",
+          "exchange",
+          "lay_road"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "e7d84946e7114370": {
+    "certificates": [
+      {
+        "assertion": "invariants.3",
+        "moves": [
+          "green_eight",
+          "take_stock",
+          "value_routes",
+          "weight_routes",
+          "record_match"
+        ]
+      }
+    ],
+    "status": "eligible"
+  },
+  "e7e4da9c2e95b9eb": {
+    "status": "normal"
+  },
+  "e8f729d6ddbb66e1": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "f19edc260656221a": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "f1eb376b406ea198": {
+    "status": "normal"
+  },
+  "f4900cb1117a6b4e": {
+    "status": "normal"
+  },
+  "f53979de16238c14": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "f8120dc5036101bb": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  },
+  "f89e9bfc2ef034a4": {
+    "reason": "No declared predicate constrains all labeled observations",
+    "status": "external_intent"
+  },
+  "fc5e6a3af44c4243": {
+    "status": "normal"
+  },
+  "ff879a0cca534187": {
+    "reason": "Oracle closure found no matching declared invariant",
+    "status": "external_intent"
+  }
+}

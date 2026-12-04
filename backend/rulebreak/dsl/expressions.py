@@ -145,8 +145,9 @@ def _syntax(source: str) -> ast.expr:
 
 
 class _Compiler:
-    def __init__(self, symbols: Mapping[str, TypeSpec]):
+    def __init__(self, symbols: Mapping[str, TypeSpec], actors: tuple[str, ...]):
         self.symbols = symbols
+        self.actors = actors
 
     def build(self, node: ast.expr, expected: TypeSpec | None = None) -> Expr:
         result = self._node(node, expected)
@@ -194,6 +195,12 @@ class _Compiler:
         if isinstance(node, ast.Name):
             if node.id in {"true", "false"}:
                 return Expr("literal", BOOL, node.id == "true")
+            if (
+                node.id == "active_player"
+                and node.id not in self.symbols
+                and self.actors
+            ):
+                return Expr("name", TypeSpec("enum", self.actors), node.id)
             if node.id not in self.symbols:
                 raise ValueError(f"unknown variable '{node.id}'")
             return Expr("name", self.symbols[node.id], node.id)
@@ -236,11 +243,15 @@ class _Compiler:
 
 
 def parse_expression(
-    value: Scalar, symbols: Mapping[str, TypeSpec], expected: TypeSpec
+    value: Scalar,
+    symbols: Mapping[str, TypeSpec],
+    expected: TypeSpec,
+    *,
+    actors: tuple[str, ...] = (),
 ) -> Expr:
     """Type-check scalar input against declared names and a required result domain."""
     if type(value) is bool or type(value) is int:
         return Expr("literal", expected, _check(value, expected))
     if type(value) is not str:
         raise ValueError("expected an expression string, boolean or integer")
-    return _Compiler(symbols).build(_syntax(value), expected)
+    return _Compiler(symbols, actors).build(_syntax(value), expected)

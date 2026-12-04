@@ -40,46 +40,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/board/repair": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Repair
-         * @description Find and verify an invariant-preserving state edit before presenting it.
-         */
-        post: operations["repair_api_v1_board_repair_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/draft": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Draft
-         * @description Return suggestions without writing a project or committing a revision.
-         */
-        post: operations["draft_api_v1_draft_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/examples": {
         parameters: {
             query?: never;
@@ -97,6 +57,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/expressions/parse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Parse */
+        post: operations["parse_api_v1_expressions_parse_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -108,43 +85,6 @@ export interface paths {
         get: operations["health_api_v1_health_get"];
         put?: never;
         post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/interpretations/compare": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Compare
-         * @description Replay identical actor/action/parameter sequences in two independently compiled models.
-         */
-        post: operations["compare_api_v1_interpretations_compare_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/patches/{fingerprint}/apply": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Apply */
-        post: operations["apply_api_v1_patches__fingerprint__apply_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -425,7 +365,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/runs/patch": {
+    "/api/v1/semantic/analyze": {
         parameters: {
             query?: never;
             header?: never;
@@ -434,15 +374,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Patch */
-        post: operations["patch_api_v1_runs_patch_post"];
+        /** Analyze */
+        post: operations["analyze_api_v1_semantic_analyze_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/runs/verify": {
+    "/api/v1/semantic/intent-file": {
         parameters: {
             query?: never;
             header?: never;
@@ -451,8 +391,48 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Verify Request */
-        post: operations["verify_request_api_v1_runs_verify_post"];
+        /**
+         * Read Intent File
+         * @description Validate standalone user intent without merging it into the executable rules.
+         */
+        post: operations["read_intent_file_api_v1_semantic_intent_file_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/semantic/replay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Replay */
+        post: operations["replay_api_v1_semantic_replay_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/semantic/result": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Analysis Packet
+         * @description Analyze the exact supplied source and return both sides of each raw witness.
+         */
+        post: operations["analysis_packet_api_v1_semantic_result_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -501,6 +481,8 @@ export interface components {
         Action: {
             /** Actors */
             actors?: string[] | null;
+            /** Description */
+            description?: string | null;
             /** Effects */
             effects: (components["schemas"]["SetEffect"] | components["schemas"]["RewardEffect"] | components["schemas"]["ContributionEffect"])[];
             /**
@@ -514,6 +496,10 @@ export interface components {
             params?: {
                 [key: string]: components["schemas"]["BoolField"] | components["schemas"]["IntField"] | components["schemas"]["EnumField"];
             };
+            /** Target Bindings */
+            target_bindings?: {
+                [key: string]: string;
+            } | null;
         };
         /** ActorBool */
         ActorBool: {
@@ -573,6 +559,23 @@ export interface components {
              */
             type: "int";
         };
+        /** ActorView */
+        ActorView: {
+            /** Contribution */
+            contribution: {
+                [key: string]: number;
+            };
+            /** Outcome */
+            outcome?: ("win" | "loss" | "draw") | null;
+            /** Reward */
+            reward: number;
+            /** State */
+            state: {
+                [key: string]: boolean | number | string;
+            };
+            /** Terminal */
+            terminal: boolean;
+        };
         /**
          * Alignment
          * @description Explicit reference-to-candidate identifier correspondence.
@@ -591,12 +594,31 @@ export interface components {
                 [key: string]: string;
             };
         };
-        /** ApplyRequest */
-        ApplyRequest: {
-            /** Parent Id */
-            parent_id: string;
-            /** Verification Id */
-            verification_id: string;
+        /** AnalysisPacket */
+        AnalysisPacket: {
+            analysis: components["schemas"]["SemanticReport"];
+            candidate: components["schemas"]["AnalysisSubject"];
+            /** Finding Details */
+            finding_details: components["schemas"]["FindingDetail"][];
+            /**
+             * Format
+             * @default rulebreak.analysis-result.v1
+             * @constant
+             */
+            format: "rulebreak.analysis-result.v1";
+            input: components["schemas"]["SemanticInput"];
+            reference: components["schemas"]["AnalysisSubject"] | null;
+        };
+        /** AnalysisSubject */
+        AnalysisSubject: {
+            /** Initial */
+            initial?: {
+                [key: string]: components["schemas"]["ActorView"];
+            } | null;
+            /** Model Id */
+            model_id: string;
+            /** Source Sha256 */
+            source_sha256: string;
         };
         /** BoardAnalysis */
         BoardAnalysis: {
@@ -688,26 +710,16 @@ export interface components {
             /** Source */
             source: string;
         };
-        /** BoardPatchDTO */
-        BoardPatchDTO: {
-            /** Digest */
-            digest: string;
-            /** Edits */
-            edits: components["schemas"]["EditDTO"][];
-            /** Progress Moves */
-            progress_moves: number;
-            /** Protected Steps */
-            protected_steps: number;
-            /** Reason */
-            reason: string;
-            /** Rule */
-            rule: string;
-            /** Source */
-            source: string;
-            /** Verification */
-            verification: string;
-            /** Visited */
-            visited: number;
+        /** BoardMove */
+        BoardMove: {
+            /** Action */
+            action: string;
+            /** Actor */
+            actor: string;
+            /** Params */
+            params?: {
+                [key: string]: boolean | number | string;
+            };
         };
         /** BoardProperty */
         BoardProperty: {
@@ -740,25 +752,6 @@ export interface components {
             when: string | number | boolean;
             /** Within */
             within?: number | null;
-        };
-        /** BoardRepairOutput */
-        BoardRepairOutput: {
-            /** Attempted */
-            attempted: number;
-            bounds: components["schemas"]["BoardBounds"];
-            /** Candidates */
-            candidates: components["schemas"]["BoardPatchDTO"][];
-            /** Golden Total */
-            golden_total: number;
-            /**
-             * Mode
-             * @enum {string}
-             */
-            mode: "rules" | "intent" | "reference";
-            /** Source Digest */
-            source_digest: string;
-            /** Status */
-            status: string;
         };
         /** BoolField */
         BoolField: {
@@ -805,26 +798,6 @@ export interface components {
             /** Violations */
             violations: string[];
         };
-        /** CompareRequest */
-        CompareRequest: {
-            /** Left */
-            left: string;
-            /** Moves */
-            moves: components["schemas"]["GoldenStep"][];
-            /** Right */
-            right: string;
-        };
-        /** Comparison */
-        Comparison: {
-            /** Comparable */
-            comparable: boolean;
-            /** First Divergence */
-            first_divergence: number | null;
-            left: components["schemas"]["Simulation"] | null;
-            /** Reason */
-            reason: string;
-            right: components["schemas"]["Simulation"] | null;
-        };
         /** ContributionEffect */
         ContributionEffect: {
             /** Add Contribution */
@@ -862,37 +835,6 @@ export interface components {
             path: (string | number)[];
             /** Rule Id */
             rule_id: string;
-        };
-        /** DraftCandidate */
-        DraftCandidate: {
-            /** Example Actions */
-            example_actions: components["schemas"]["GoldenStep"][];
-            /** Id */
-            id: string;
-            /** Label */
-            label: string;
-            /** Mapping */
-            mapping: components["schemas"]["Origin"][];
-            /** Sha256 */
-            sha256: string;
-            /** Source */
-            source: string;
-        };
-        /** DraftRequest */
-        DraftRequest: {
-            /**
-             * Allow Local Model
-             * @default false
-             */
-            allow_local_model: boolean;
-            /**
-             * Provider
-             * @default template
-             * @enum {string}
-             */
-            provider: "template" | "ollama";
-            /** Text */
-            text: string;
         };
         /** EditDTO */
         EditDTO: {
@@ -941,6 +883,19 @@ export interface components {
             /** Values */
             values: string[];
         };
+        /** EvidenceReceipt */
+        EvidenceReceipt: {
+            /** Actor */
+            actor: string;
+            /** Kind */
+            kind: string;
+            /** Moves */
+            moves: components["schemas"]["BoardMove"][];
+            /** Property Id */
+            property_id: string;
+            /** Sha256 */
+            sha256: string;
+        };
         /** Example */
         Example: {
             /** Description */
@@ -950,6 +905,13 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** Execution */
+        Execution: {
+            /** Effects */
+            effects: components["schemas"]["EffectDTO"][];
+            /** Guard */
+            guard: boolean | null;
+        };
         /** Expected */
         Expected: {
             /** Allowed */
@@ -958,18 +920,90 @@ export interface components {
             contribution: {
                 [key: string]: number;
             };
+            /** Outcome */
+            outcome?: ("win" | "loss" | "draw" | "undecided") | null;
             /** Reward */
             reward: number;
             /** State */
             state?: {
                 [key: string]: number | boolean | string;
             };
+            /** Terminal */
+            terminal?: boolean | null;
+        };
+        /** ExpressionDomain */
+        ExpressionDomain: {
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "bool" | "int" | "enum";
+            /** Values */
+            values?: string[];
+        };
+        /** ExprNode */
+        ExprNode: {
+            /** Children */
+            children: components["schemas"]["ExprNode"][];
+            /**
+             * Op
+             * @enum {string}
+             */
+            op: "name" | "literal" | "not" | "neg" | "and" | "or" | "add" | "sub" | "eq" | "ne" | "lt" | "le" | "gt" | "ge";
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "bool" | "int" | "enum";
+            /** Value */
+            value?: boolean | number | string | null;
+        };
+        /** FindingDetail */
+        FindingDetail: {
+            /** Candidate Steps */
+            candidate_steps: components["schemas"]["StepDetail"][];
+            /** Evidence Sha256 */
+            evidence_sha256: string;
+            /** Finding Id */
+            finding_id: string;
+            /** Reference Steps */
+            reference_steps?: components["schemas"]["StepDetail"][] | null;
+            /** Violation Step */
+            violation_step?: number | null;
+        };
+        /** FindingImpact */
+        FindingImpact: {
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "intent_not_confirmed" | "game_result_or_progress" | "observable_rule_violation";
+            /**
+             * Severity
+             * @enum {string}
+             */
+            severity: "unrated" | "medium" | "high";
         };
         /** FinishInput */
         FinishInput: {
             bounds?: components["schemas"]["BoardBounds"];
             /** Source */
             source: string;
+        };
+        /** Game */
+        Game: {
+            /** Components */
+            components?: string[];
+            /** Description */
+            description?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Roles */
+            roles?: {
+                [key: string]: string;
+            };
+            /** Version */
+            version?: string | null;
         };
         /** Golden */
         Golden: {
@@ -1010,6 +1044,15 @@ export interface components {
             params?: {
                 [key: string]: number | boolean | string;
             };
+        };
+        /** GraphCertificate */
+        GraphCertificate: {
+            /** Digest */
+            digest: string;
+            /** Edges */
+            edges: number;
+            /** Members */
+            members: number;
         };
         /** GraphDTO */
         GraphDTO: {
@@ -1086,6 +1129,18 @@ export interface components {
             bounds?: components["schemas"]["Settings"];
             /** Revision Id */
             revision_id: string;
+        };
+        /** IntentFile */
+        IntentFile: {
+            /** Properties */
+            properties: components["schemas"]["SemanticProperty"][];
+        };
+        /** IntentFileInput */
+        IntentFileInput: {
+            /** Intent Source */
+            intent_source: string;
+            /** Source */
+            source: string;
         };
         /** IntField */
         IntField: {
@@ -1181,6 +1236,20 @@ export interface components {
             status: string;
             summary: components["schemas"]["Summary"];
         };
+        /** Location */
+        "Location-Input": {
+            /** Column */
+            column?: number | null;
+            /** Line */
+            line?: number | null;
+            /** Path */
+            path: (string | number)[];
+            /**
+             * Side
+             * @enum {string}
+             */
+            side: "candidate" | "reference" | "intent";
+        };
         /** Model */
         Model: {
             /** Actions */
@@ -1198,6 +1267,7 @@ export interface components {
              * @default true
              */
             endpoint: string | number | boolean;
+            game?: components["schemas"]["Game"] | null;
             /** Id */
             id: string;
             /** Invariants */
@@ -1206,6 +1276,10 @@ export interface components {
             normal_actions: string[];
             /** Normal Paths */
             normal_paths?: string[][];
+            /** Obligations */
+            obligations?: components["schemas"]["SemanticProperty"][];
+            /** Outcomes */
+            outcomes?: components["schemas"]["Outcome"][];
             /** Patch Allowlist */
             patch_allowlist?: components["schemas"]["Mutation"][];
             reward: components["schemas"]["Range"];
@@ -1214,6 +1288,10 @@ export interface components {
              * @constant
              */
             schema_version: 1;
+            /** Setup */
+            setup?: {
+                [key: string]: components["schemas"]["PlayerSetup"];
+            };
             /** State */
             state: {
                 [key: string]: components["schemas"]["ActorBool"] | components["schemas"]["ActorInt"] | components["schemas"]["ActorEnum"];
@@ -1251,14 +1329,17 @@ export interface components {
             /** Reason */
             reason: string;
         };
-        /** Origin */
-        Origin: {
-            /** End */
-            end: number;
-            /** Field */
-            field: string;
-            /** Start */
-            start: number;
+        /** Outcome */
+        Outcome: {
+            /** Id */
+            id: string;
+            /**
+             * Result
+             * @enum {string}
+             */
+            result: "win" | "loss" | "draw";
+            /** When */
+            when: string | number | boolean;
         };
         /** PairDTO */
         PairDTO: {
@@ -1285,6 +1366,16 @@ export interface components {
             /** Parent Id */
             parent_id: string | null;
         };
+        /** ParseExpression */
+        ParseExpression: {
+            expected: components["schemas"]["ExpressionDomain"];
+            /** Expression */
+            expression: string | number | boolean;
+            /** Symbols */
+            symbols: {
+                [key: string]: components["schemas"]["ExpressionDomain"];
+            };
+        };
         /** PatchEvidence */
         PatchEvidence: {
             bounds: components["schemas"]["Settings"];
@@ -1307,22 +1398,18 @@ export interface components {
             /** Status */
             status: string;
         };
-        /** PatchRequest */
-        PatchRequest: {
-            /**
-             * Edit Budget
-             * @default 4
-             */
-            edit_budget: number;
-            /** Hunt Id */
-            hunt_id: string;
-            /**
-             * Max Candidates
-             * @default 200
-             */
-            max_candidates: number;
-            /** Revision Id */
-            revision_id: string;
+        /** PlayerSetup */
+        PlayerSetup: {
+            /** Contribution */
+            contribution?: {
+                [key: string]: number;
+            };
+            /** Reward */
+            reward?: number | null;
+            /** State */
+            state?: {
+                [key: string]: boolean | number | string;
+            };
         };
         /** ProgressDTO */
         ProgressDTO: {
@@ -1387,6 +1474,13 @@ export interface components {
                 [key: string]: number | boolean | string;
             };
         };
+        /** ReferencePolicy */
+        ReferencePolicy: {
+            /** Allowed */
+            allowed?: string[];
+            /** Required */
+            required?: string[];
+        };
         /** RejectedDTO */
         RejectedDTO: {
             /** Edits */
@@ -1429,6 +1523,22 @@ export interface components {
             revision_hash: string;
             /** Status */
             status: string;
+        };
+        /** ReplayInput */
+        ReplayInput: {
+            /** Candidate Hash */
+            candidate_hash: string;
+            contract: components["schemas"]["SemanticRequest"];
+            /** Goldens */
+            goldens?: components["schemas"]["Golden"][];
+            receipt?: components["schemas"]["EvidenceReceipt"] | null;
+            /** Reference */
+            reference?: string | null;
+            /** Reference Hash */
+            reference_hash?: string | null;
+            /** Source */
+            source: string;
+            witness?: components["schemas"]["SemanticWitness-Input"] | null;
         };
         /** Revision */
         Revision: {
@@ -1555,6 +1665,291 @@ export interface components {
             /** Source */
             source: string;
         };
+        /** SemanticBounds */
+        SemanticBounds: {
+            /**
+             * Depth
+             * @default 32
+             */
+            depth: number;
+            /**
+             * Seconds
+             * @default 5
+             */
+            seconds: number;
+            /**
+             * States
+             * @default 12000
+             */
+            states: number;
+            /**
+             * Transitions
+             * @default 100000
+             */
+            transitions: number;
+        };
+        /** SemanticInput */
+        SemanticInput: {
+            contract: components["schemas"]["SemanticRequest"];
+            /** Goldens */
+            goldens?: components["schemas"]["Golden"][];
+            /** Reference */
+            reference?: string | null;
+            /** Source */
+            source: string;
+        };
+        /** SemanticProperty */
+        SemanticProperty: {
+            /** Action */
+            action?: string | null;
+            /** Actor */
+            actor?: string | null;
+            /**
+             * Balance
+             * @default 0
+             */
+            balance: string | number | boolean;
+            /**
+             * Basis
+             * @default intent
+             * @enum {string}
+             */
+            basis: "intent" | "inferred";
+            /** Criterion */
+            criterion?: ("ownership" | "precondition" | "required_action" | "action_order" | "turn_transition" | "victory" | "reward" | "interaction") | null;
+            /**
+             * Exempt When
+             * @default false
+             */
+            exempt_when: string | number | boolean;
+            /**
+             * Expect
+             * @default true
+             */
+            expect: string | number | boolean;
+            /** Fields */
+            fields?: string[];
+            /** Fulfill Action */
+            fulfill_action?: string | null;
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "invariant" | "permission" | "transition" | "terminal" | "response" | "resource_conservation" | "resource_growth" | "action_limit" | "deadlock" | "closed_cycle" | "reachability";
+            /** Limit */
+            limit?: number | null;
+            /** Params */
+            params?: {
+                [key: string]: boolean | number | string;
+            };
+            /** Prerequisite Actions */
+            prerequisite_actions?: string[];
+            /** Reset Action */
+            reset_action?: string | null;
+            rotation?: components["schemas"]["TurnRotation"] | null;
+            /**
+             * Source
+             * @default User-supplied property
+             */
+            source: string;
+            /** Weights */
+            weights?: {
+                [key: string]: number;
+            };
+            /**
+             * When
+             * @default true
+             */
+            when: string | number | boolean;
+            /** Within */
+            within?: number | null;
+        };
+        /** SemanticReplay */
+        SemanticReplay: {
+            /** Matched */
+            matched: boolean;
+        };
+        /** SemanticReport */
+        SemanticReport: {
+            bounds: components["schemas"]["SemanticBounds"];
+            /** Candidate Hash */
+            candidate_hash: string;
+            /** Coverage */
+            coverage: {
+                [key: string]: number;
+            };
+            /** Dependent Observations */
+            dependent_observations?: {
+                [key: string]: string[];
+            };
+            /** Evidence Hashes */
+            evidence_hashes: string[];
+            /** Findings */
+            findings?: components["schemas"]["SemanticWitness-Output"][];
+            /** Impacts */
+            impacts: components["schemas"]["FindingImpact"][];
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "rules" | "intent" | "reference";
+            /** Reason */
+            reason: string;
+            /** Reference Context */
+            reference_context?: {
+                [key: string]: number;
+            }[];
+            /** Reference Hash */
+            reference_hash: string | null;
+            /**
+             * Search Extent
+             * @enum {string}
+             */
+            search_extent: "exhaustive" | "partial" | "invalid_input" | "evaluation_error";
+            /** States */
+            states: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "CONFIRMED" | "POTENTIAL_RISK" | "NEEDS_INTENT" | "INCONCLUSIVE" | "BOUNDED_NO_FINDING" | "PROVEN";
+            /** Transitions */
+            transitions: number;
+            witness: components["schemas"]["SemanticWitness-Output"] | null;
+        };
+        /** SemanticRequest */
+        SemanticRequest: {
+            alignment?: components["schemas"]["Alignment"];
+            bounds?: components["schemas"]["SemanticBounds"];
+            /** Independent Invariant Causes */
+            independent_invariant_causes?: boolean;
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "rules" | "intent" | "reference";
+            /** Properties */
+            properties?: components["schemas"]["SemanticProperty"][];
+            reference_policy?: components["schemas"]["ReferencePolicy"];
+        };
+        /** SemanticWitness */
+        "SemanticWitness-Input": {
+            /** Actor */
+            actor: string;
+            /** Actual */
+            actual: boolean | number | string;
+            /**
+             * Basis
+             * @enum {string}
+             */
+            basis: "explicit" | "intent" | "structural" | "inferred" | "reference";
+            /** Causes */
+            causes?: components["schemas"]["Location-Input"][];
+            /**
+             * Certainty
+             * @default CONFIRMED
+             * @enum {string}
+             */
+            certainty: "CONFIRMED" | "POTENTIAL_RISK" | "NEEDS_INTENT";
+            certificate?: components["schemas"]["GraphCertificate"] | null;
+            condition?: components["schemas"]["SemanticProperty"] | null;
+            /** Counterfactual Causes */
+            counterfactual_causes?: components["schemas"]["Location-Input"][][];
+            /** Expected */
+            expected: boolean | number | string;
+            /** First Violation Step */
+            first_violation_step?: number | null;
+            /** Initial */
+            initial?: {
+                [key: string]: components["schemas"]["ActorView"];
+            };
+            /** Kind */
+            kind: string;
+            /** Locations */
+            locations: components["schemas"]["Location-Input"][];
+            /** Loop Start */
+            loop_start?: number | null;
+            /** Moves */
+            moves?: components["schemas"]["BoardMove"][];
+            /** Observed */
+            observed?: {
+                [key: string]: boolean | number | string;
+            };
+            /** Property Id */
+            property_id: string;
+            /** Reference Initial */
+            reference_initial?: {
+                [key: string]: components["schemas"]["ActorView"];
+            };
+            /** Reference Moves */
+            reference_moves?: components["schemas"]["BoardMove"][];
+            /** Reference Trace */
+            reference_trace?: components["schemas"]["TraceFrame"][];
+            /** Source */
+            source: string;
+            /** Trace */
+            trace?: components["schemas"]["TraceFrame"][];
+        };
+        /** SemanticWitness */
+        "SemanticWitness-Output": {
+            /** Actor */
+            actor: string;
+            /** Actual */
+            actual: boolean | number | string;
+            /**
+             * Basis
+             * @enum {string}
+             */
+            basis: "explicit" | "intent" | "structural" | "inferred" | "reference";
+            /** Causes */
+            causes?: components["schemas"]["rulebreak__verify__board_types__Location"][];
+            /**
+             * Certainty
+             * @default CONFIRMED
+             * @enum {string}
+             */
+            certainty: "CONFIRMED" | "POTENTIAL_RISK" | "NEEDS_INTENT";
+            certificate?: components["schemas"]["GraphCertificate"] | null;
+            condition?: components["schemas"]["SemanticProperty"] | null;
+            /** Counterfactual Causes */
+            counterfactual_causes?: components["schemas"]["rulebreak__verify__board_types__Location"][][];
+            /** Expected */
+            expected: boolean | number | string;
+            /** First Violation Step */
+            first_violation_step?: number | null;
+            /** Initial */
+            initial?: {
+                [key: string]: components["schemas"]["ActorView"];
+            };
+            /** Kind */
+            kind: string;
+            /** Locations */
+            locations: components["schemas"]["rulebreak__verify__board_types__Location"][];
+            /** Loop Start */
+            loop_start?: number | null;
+            /** Moves */
+            moves?: components["schemas"]["BoardMove"][];
+            /** Observed */
+            observed?: {
+                [key: string]: boolean | number | string;
+            };
+            /** Property Id */
+            property_id: string;
+            /** Reference Initial */
+            reference_initial?: {
+                [key: string]: components["schemas"]["ActorView"];
+            };
+            /** Reference Moves */
+            reference_moves?: components["schemas"]["BoardMove"][];
+            /** Reference Trace */
+            reference_trace?: components["schemas"]["TraceFrame"][];
+            /** Source */
+            source: string;
+            /** Trace */
+            trace?: components["schemas"]["TraceFrame"][];
+        };
         /** SetEffect */
         SetEffect: {
             /**
@@ -1620,6 +2015,10 @@ export interface components {
             initial: {
                 [key: string]: components["schemas"]["SnapshotDTO"];
             };
+            /** Outcomes */
+            outcomes?: {
+                [key: string]: "win" | "loss" | "draw";
+            };
             /** Revision Hash */
             revision_hash: string;
             /** Steps */
@@ -1650,6 +2049,18 @@ export interface components {
             /** Source */
             source: string;
         };
+        /** StepDetail */
+        StepDetail: {
+            /** Changed State Variables */
+            changed_state_variables: {
+                [key: string]: string[];
+            };
+            execution: components["schemas"]["Execution"];
+            /** Locations */
+            locations: components["schemas"]["rulebreak__verify__board_types__Location"][];
+            /** Targets */
+            targets?: components["schemas"]["Target"][] | null;
+        };
         /** StepDTO */
         StepDTO: {
             after: components["schemas"]["SnapshotDTO"] | null;
@@ -1665,28 +2076,6 @@ export interface components {
             move: components["schemas"]["GoldenStep"];
             /** Reason */
             reason: string;
-        };
-        /** Suggestions */
-        Suggestions: {
-            /** Candidates */
-            candidates: components["schemas"]["DraftCandidate"][];
-            /** Clarification Clauses */
-            clarification_clauses?: string[];
-            /** Mappings */
-            mappings: components["schemas"]["Origin"][];
-            /** Message */
-            message: string;
-            /**
-             * Provider
-             * @enum {string}
-             */
-            provider: "template" | "ollama";
-            /** Questions */
-            questions: string[];
-            /** Requires Confirmation */
-            requires_confirmation: boolean;
-            /** Text */
-            text: string;
         };
         /** Summary */
         Summary: {
@@ -1725,10 +2114,41 @@ export interface components {
             /** Witnesses */
             witnesses?: components["schemas"]["WitnessSummary"][];
         };
+        /** Target */
+        Target: {
+            /** Parameter */
+            parameter: string;
+            /** Role */
+            role: string;
+            /** Value */
+            value: boolean | number | string;
+        };
+        /** TraceFrame */
+        TraceFrame: {
+            /** After */
+            after: {
+                [key: string]: components["schemas"]["ActorView"];
+            };
+            /** Allowed */
+            allowed: boolean;
+            /** Before */
+            before: {
+                [key: string]: components["schemas"]["ActorView"];
+            };
+            /** Reason */
+            reason: string;
+        };
         /** TracePair */
         TracePair: {
             alternative: components["schemas"]["Simulation"];
             normal: components["schemas"]["Simulation"];
+        };
+        /** TurnRotation */
+        TurnRotation: {
+            /** Field */
+            field: string;
+            /** Order */
+            order: string[];
         };
         /** Validated */
         Validated: {
@@ -1773,15 +2193,6 @@ export interface components {
             revision_hash: string;
             /** Verdict */
             verdict: string;
-        };
-        /** VerifyRequest */
-        VerifyRequest: {
-            /** Candidate Hash */
-            candidate_hash: string;
-            /** Patch Run Id */
-            patch_run_id: string;
-            /** Revision Id */
-            revision_id: string;
         };
         /** ViolationDTO */
         ViolationDTO: {
@@ -1902,72 +2313,6 @@ export interface operations {
             };
         };
     };
-    repair_api_v1_board_repair_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["BoardInput"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["BoardRepairOutput"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    draft_api_v1_draft_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DraftRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Suggestions"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
     examples_api_v1_examples_get: {
         parameters: {
             query?: never;
@@ -1984,6 +2329,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Example"][];
+                };
+            };
+        };
+    };
+    parse_api_v1_expressions_parse_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ParseExpression"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExprNode"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -2006,74 +2384,6 @@ export interface operations {
                     "application/json": {
                         [key: string]: string;
                     };
-                };
-            };
-        };
-    };
-    compare_api_v1_interpretations_compare_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CompareRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Comparison"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    apply_api_v1_patches__fingerprint__apply_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                fingerprint: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ApplyRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Revision"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -2643,7 +2953,7 @@ export interface operations {
             };
         };
     };
-    patch_api_v1_runs_patch_post: {
+    analyze_api_v1_semantic_analyze_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -2652,17 +2962,17 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["PatchRequest"];
+                "application/json": components["schemas"]["SemanticInput"];
             };
         };
         responses: {
             /** @description Successful Response */
-            202: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Job"];
+                    "application/json": components["schemas"]["SemanticReport"];
                 };
             };
             /** @description Validation Error */
@@ -2676,7 +2986,7 @@ export interface operations {
             };
         };
     };
-    verify_request_api_v1_runs_verify_post: {
+    read_intent_file_api_v1_semantic_intent_file_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -2685,17 +2995,86 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["VerifyRequest"];
+                "application/json": components["schemas"]["IntentFileInput"];
             };
         };
         responses: {
             /** @description Successful Response */
-            202: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Job"];
+                    "application/json": components["schemas"]["IntentFile"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    replay_api_v1_semantic_replay_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReplayInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SemanticReplay"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    analysis_packet_api_v1_semantic_result_post: {
+        parameters: {
+            query?: {
+                explanation_version?: number;
+                include_violation_step?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SemanticInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalysisPacket"];
                 };
             };
             /** @description Validation Error */

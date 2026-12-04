@@ -1,0 +1,49 @@
+{
+  "accepted_reference_trace_observations": {
+    "rules": {
+      "accepted": 2,
+      "missing_same_feature": 0,
+      "registered": 10,
+      "before_matches": 9,
+      "after_matches": 9,
+      "formerly_matching_lost": 0,
+      "previously_failed_record_still_fails": 1,
+      "expected_legal_but_denied": 0,
+      "expected_denied_but_legal": 0,
+      "terminal_differs": 0,
+      "state_differs": 1,
+      "reward_differs": 0,
+      "contribution_differs": 0
+    },
+    "reference": {
+      "accepted": 16,
+      "missing_same_feature": 4,
+      "registered": 80,
+      "before_matches": 65,
+      "after_matches": 80,
+      "formerly_matching_lost": 0
+    },
+    "intent": {
+      "accepted": 2,
+      "missing_same_feature": 0,
+      "registered": 10,
+      "before_matches": 8,
+      "after_matches": 10,
+      "formerly_matching_lost": 0
+    }
+  },
+  "opposite_truth_input_collisions": {
+    "legacy": {
+      "opposite_truth_same_input": 0,
+      "incompatible_complete_normal_models": 0,
+      "common_protected_word_differs": 0,
+      "either_protected_word_differs": 0
+    },
+    "new": {
+      "opposite_truth_same_input": 1,
+      "incompatible_complete_normal_models": 1,
+      "common_protected_word_differs": 0,
+      "either_protected_word_differs": 0
+    }
+  }
+}

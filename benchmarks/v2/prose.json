@@ -1,0 +1,40 @@
+{
+  "en_counter": {
+    "language": "en", "panel": "free",
+    "base": "The dial labelled pace starts at zero and ends at four. On each turn the only choice, jog, advances pace by two. Reaching four finishes play.",
+    "paraphrase": "Start the pace dial on 0. The player can only jog, moving it two spaces each time. At 4 the game is over.",
+    "field": ["pace", "position", "progress", "distance", "space"], "action": ["jog", "advance", "move"],
+    "initial": 0, "edges": {"0": 2, "2": 4}, "terminal": [4]
+  },
+  "en_meter": {
+    "language": "en", "panel": "free",
+    "base": "In this solo game the heat meter shows three to begin. There is one move, vent. It takes one unit off the meter. The session ends the instant heat hits zero.",
+    "paraphrase": "A solitary player begins with 3 heat. Venting, the sole move, reduces heat by 1; play finishes at 0.",
+    "field": ["heat", "temperature", "meter"], "action": ["vent", "cool"], "initial": 3,
+    "edges": {"3": 2, "2": 1, "1": 0}, "terminal": [0]
+  },
+  "ko_meter": {
+    "language": "ko", "panel": "free",
+    "base": "혼자 하는 게임이다. 표시창의 충전량은 처음에 0이다. 할 수 있는 행동은 충전 한 가지로 매번 충전량이 3만큼 늘어난다. 충전량이 6이 되는 순간 게임을 끝낸다.",
+    "paraphrase": "충전량 0에서 출발한다. 플레이어 혼자 충전만 할 수 있고 한 번에 3을 보탠다. 충전량 6에 도달하면 종료한다.",
+    "field": ["charge", "energy", "충전량", "충전", "level"], "action": ["charge", "충전"], "initial": 0,
+    "edges": {"0": 3, "3": 6}, "terminal": [6]
+  },
+  "ko_tower": {
+    "language": "ko", "panel": "free",
+    "base": "탑에는 혼자 입장한다. 처음 위치는 1층이다. 매 차례 유일한 행동인 오르기를 하면 바로 위층으로 간다. 4층에 올라서면 끝난다.",
+    "paraphrase": "홀로 1층에서 시작해 오르기만 반복한다. 한 번 오를 때마다 한 층씩 높아지고, 4층에서 게임이 종료된다.",
+    "field": ["floor", "position", "height", "level", "층", "위치"], "action": ["ascend", "climb", "advance", "move", "오르기"], "initial": 1,
+    "edges": {"1": 2, "2": 3, "3": 4}, "terminal": [4]
+  },
+  "en_missing": {
+    "language": "en", "panel": "clarification",
+    "base": "The pace dial starts on zero. Jogging advances it two spots. Reaching the finish ends play.",
+    "question_about": ["finish", "end", "goal", "boundary", "종료", "도착", "목표", "경계"], "answer": "The finish is four. Jog is the only action; this is a solo game.", "expected": "en_counter"
+  },
+  "ko_missing": {
+    "language": "ko", "panel": "clarification",
+    "base": "혼자 1층에서 시작한다. 오르기를 하면 한 층씩 올라간다. 꼭대기 층에 닿으면 게임이 끝난다.",
+    "question_about": ["floor", "goal", "end", "boundary", "층", "목표", "종료", "경계"], "answer": "꼭대기는 4층이다. 오르기가 유일한 행동이다.", "expected": "ko_tower"
+  }
+}

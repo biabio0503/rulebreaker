@@ -1,0 +1,742 @@
+[
+  {
+    "family": "history",
+    "players": 1,
+    "renamed": false,
+    "reversed": false,
+    "exempt": false,
+    "depth": 1,
+    "words": 5,
+    "worlds": 3,
+    "physical_states": 1,
+    "false_merge_lost": [],
+    "hits": {},
+    "reason": "depth_limit",
+    "wire_sha256": "0388beb06afc6ba037c25d4341faaa0ef0157043e10336462b3d30e1e89e5880"
+  },
+  {
+    "family": "history",
+    "players": 1,
+    "renamed": false,
+    "reversed": false,
+    "exempt": false,
+    "depth": 2,
+    "words": 21,
+    "worlds": 7,
+    "physical_states": 1,
+    "false_merge_lost": [
+      "quota"
+    ],
+    "hits": {
+      "quota": 2
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "d71370808e39360473d2c995bce23a119d266bd2dc3a3eed850ba96b9f86f754"
+  },
+  {
+    "family": "history",
+    "players": 1,
+    "renamed": false,
+    "reversed": false,
+    "exempt": false,
+    "depth": 3,
+    "words": 85,
+    "worlds": 13,
+    "physical_states": 1,
+    "false_merge_lost": [
+      "combo",
+      "quota",
+      "timely"
+    ],
+    "hits": {
+      "quota": 2,
+      "timely": 3,
+      "combo": 3
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "ff2f803d21ccf15ea886a8033881f1e3183e62e64a82e33704e6f0296b2988bb"
+  },
+  {
+    "family": "history",
+    "players": 1,
+    "renamed": false,
+    "reversed": false,
+    "exempt": false,
+    "depth": 4,
+    "words": 341,
+    "worlds": 15,
+    "physical_states": 1,
+    "false_merge_lost": [
+      "combo",
+      "quota",
+      "timely"
+    ],
+    "hits": {
+      "quota": 2,
+      "timely": 3,
+      "combo": 3
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "28225a2c4c74b9da698bf95b0b68d0e2caccd309e497fcea47ecba3a25339888"
+  },
+  {
+    "family": "history",
+    "players": 2,
+    "renamed": true,
+    "reversed": true,
+    "exempt": false,
+    "depth": 1,
+    "words": 9,
+    "worlds": 5,
+    "physical_states": 1,
+    "false_merge_lost": [],
+    "hits": {},
+    "reason": "depth_limit",
+    "wire_sha256": "1dbde03d088b77f73e9a68b1305a558defdc618322ffedfd8460a6f47bd966f0"
+  },
+  {
+    "family": "history",
+    "players": 2,
+    "renamed": true,
+    "reversed": true,
+    "exempt": false,
+    "depth": 2,
+    "words": 73,
+    "worlds": 20,
+    "physical_states": 1,
+    "false_merge_lost": [
+      "quota"
+    ],
+    "hits": {
+      "quota": 2
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "c4c74a6ad2d6eb778e545035c16fab8c158227237a50691f82a2a22af47ac2aa"
+  },
+  {
+    "family": "history",
+    "players": 2,
+    "renamed": true,
+    "reversed": true,
+    "exempt": false,
+    "depth": 3,
+    "words": 585,
+    "worlds": 66,
+    "physical_states": 1,
+    "false_merge_lost": [
+      "combo",
+      "quota",
+      "timely"
+    ],
+    "hits": {
+      "quota": 2,
+      "timely": 3,
+      "combo": 3
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "bbedaa70225c7603558811856ccdb41de02991d584c4d8a9fd612b183616d18a"
+  },
+  {
+    "family": "history",
+    "players": 2,
+    "renamed": true,
+    "reversed": true,
+    "exempt": false,
+    "depth": 4,
+    "words": 4681,
+    "worlds": 127,
+    "physical_states": 1,
+    "false_merge_lost": [
+      "combo",
+      "quota",
+      "timely"
+    ],
+    "hits": {
+      "quota": 2,
+      "timely": 3,
+      "combo": 3
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "b55d9a77275221e28caca4ed3ffb5391ca5ba05342566f67f389df36377a06e8"
+  },
+  {
+    "family": "history",
+    "players": 3,
+    "renamed": true,
+    "reversed": false,
+    "exempt": false,
+    "depth": 1,
+    "words": 13,
+    "worlds": 7,
+    "physical_states": 1,
+    "false_merge_lost": [],
+    "hits": {},
+    "reason": "depth_limit",
+    "wire_sha256": "a04209a66b4f44b2fbbb721579f3340d721260e022c94a1e273ed4050ee075ac"
+  },
+  {
+    "family": "history",
+    "players": 3,
+    "renamed": true,
+    "reversed": false,
+    "exempt": false,
+    "depth": 2,
+    "words": 157,
+    "worlds": 40,
+    "physical_states": 1,
+    "false_merge_lost": [
+      "quota"
+    ],
+    "hits": {
+      "quota": 2
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "d30571f9b780dbaf3438bb542313239b9623403986603435a323f7aeb377615d"
+  },
+  {
+    "family": "history",
+    "players": 3,
+    "renamed": true,
+    "reversed": false,
+    "exempt": false,
+    "depth": 3,
+    "words": 1885,
+    "worlds": 194,
+    "physical_states": 1,
+    "false_merge_lost": [
+      "combo",
+      "quota",
+      "timely"
+    ],
+    "hits": {
+      "quota": 2,
+      "timely": 3,
+      "combo": 3
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "f2417ebc95e0952767d09d3e9a6de5ea9be7e0463e6ab42e54a58c7f4c7cb711"
+  },
+  {
+    "family": "history",
+    "players": 3,
+    "renamed": true,
+    "reversed": false,
+    "exempt": false,
+    "depth": 4,
+    "words": 22621,
+    "worlds": 539,
+    "physical_states": 1,
+    "false_merge_lost": [
+      "combo",
+      "quota",
+      "timely"
+    ],
+    "hits": {
+      "quota": 2,
+      "timely": 3,
+      "combo": 3
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "5e5018f481c317a95951a9d5128561caa6529d565ed882d0dd2d96255a4005d6"
+  },
+  {
+    "family": "history",
+    "players": 2,
+    "renamed": false,
+    "reversed": true,
+    "exempt": true,
+    "depth": 1,
+    "words": 9,
+    "worlds": 5,
+    "physical_states": 1,
+    "false_merge_lost": [],
+    "hits": {},
+    "reason": "depth_limit",
+    "wire_sha256": "93854730c84edc3cfdea44c0d697ac79683a8eadfa9d7c2cf826e6f24c3236f4"
+  },
+  {
+    "family": "history",
+    "players": 2,
+    "renamed": false,
+    "reversed": true,
+    "exempt": true,
+    "depth": 2,
+    "words": 73,
+    "worlds": 15,
+    "physical_states": 1,
+    "false_merge_lost": [
+      "quota"
+    ],
+    "hits": {
+      "quota": 2
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "a353352165fe05aae5b3ed150381fcb0daa414a3daaefcc6b5ce89b2d378f8b6"
+  },
+  {
+    "family": "history",
+    "players": 2,
+    "renamed": false,
+    "reversed": true,
+    "exempt": true,
+    "depth": 3,
+    "words": 585,
+    "worlds": 31,
+    "physical_states": 1,
+    "false_merge_lost": [
+      "combo",
+      "quota"
+    ],
+    "hits": {
+      "quota": 2,
+      "combo": 3
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "d144dbb18f0ffe9e6960357b632b4dbc01846a44bb5cab22b42e66bf61b4ebb6"
+  },
+  {
+    "family": "history",
+    "players": 2,
+    "renamed": false,
+    "reversed": true,
+    "exempt": true,
+    "depth": 4,
+    "words": 4681,
+    "worlds": 48,
+    "physical_states": 1,
+    "false_merge_lost": [
+      "combo",
+      "quota"
+    ],
+    "hits": {
+      "quota": 2,
+      "combo": 3
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "3a4edd5a8054fbb06491cb5a1a9af4434d71e2a93b43ee7e3e73346ed81f583a"
+  },
+  {
+    "family": "editions",
+    "players": 1,
+    "limit": 3,
+    "initial": 0,
+    "allowed": false,
+    "carrier": "contribution",
+    "reversed": false,
+    "depth": 2,
+    "words": 3,
+    "worlds": 3,
+    "attempts": 4,
+    "denied": 2,
+    "candidate_states": 1,
+    "false_merge_lost": [],
+    "reason": "depth_limit",
+    "hits": {},
+    "wire_sha256": "ce03a19f3c810013569ec178375a30e580097183e2d3c244948de8dd5308c1ef"
+  },
+  {
+    "family": "editions",
+    "players": 1,
+    "limit": 3,
+    "initial": 0,
+    "allowed": false,
+    "carrier": "contribution",
+    "reversed": false,
+    "depth": 3,
+    "words": 4,
+    "worlds": 4,
+    "attempts": 6,
+    "denied": 3,
+    "candidate_states": 1,
+    "false_merge_lost": [],
+    "reason": "depth_limit",
+    "hits": {},
+    "wire_sha256": "4c2dea48fa0a4b7b51156fe0ea60c010e3db219dc8494b1b7c7af7af584f19ad"
+  },
+  {
+    "family": "editions",
+    "players": 1,
+    "limit": 3,
+    "initial": 0,
+    "allowed": false,
+    "carrier": "contribution",
+    "reversed": false,
+    "depth": 4,
+    "words": 5,
+    "worlds": 4,
+    "attempts": 8,
+    "denied": 4,
+    "candidate_states": 1,
+    "false_merge_lost": [
+      "elm"
+    ],
+    "reason": "unmatched_edition_branch",
+    "hits": {
+      "elm": 4
+    },
+    "wire_sha256": "0f9fd437d111f5b09695a86eb168d5f480ef1a6b608982213f334e3fd35e32ba"
+  },
+  {
+    "family": "editions",
+    "players": 1,
+    "limit": 3,
+    "initial": 0,
+    "allowed": false,
+    "carrier": "contribution",
+    "reversed": false,
+    "depth": 5,
+    "words": 6,
+    "worlds": 4,
+    "attempts": 10,
+    "denied": 5,
+    "candidate_states": 1,
+    "false_merge_lost": [
+      "elm"
+    ],
+    "reason": "unmatched_edition_branch",
+    "hits": {
+      "elm": 4
+    },
+    "wire_sha256": "f386894a9987592380d72fb2ff8dc89704d356b530655ba2e24f3c57d532d210"
+  },
+  {
+    "family": "editions",
+    "players": 2,
+    "limit": 3,
+    "initial": 1,
+    "allowed": false,
+    "carrier": "contribution",
+    "reversed": true,
+    "depth": 2,
+    "words": 7,
+    "worlds": 6,
+    "attempts": 12,
+    "denied": 6,
+    "candidate_states": 1,
+    "false_merge_lost": [],
+    "reason": "depth_limit",
+    "hits": {},
+    "wire_sha256": "4247529ab49bf52dbdfba2cf56ed8abb71fed7f491af1419842a1c5541f03ac7"
+  },
+  {
+    "family": "editions",
+    "players": 2,
+    "limit": 3,
+    "initial": 1,
+    "allowed": false,
+    "carrier": "contribution",
+    "reversed": true,
+    "depth": 3,
+    "words": 15,
+    "worlds": 8,
+    "attempts": 28,
+    "denied": 14,
+    "candidate_states": 1,
+    "false_merge_lost": [
+      "ash",
+      "elm"
+    ],
+    "reason": "depth_limit",
+    "hits": {
+      "ash": 3,
+      "elm": 3
+    },
+    "wire_sha256": "02a65b3b98fa0aada3ad75211f05d9fb4c6b9eadba484cffe71cb8f2bece79f5"
+  },
+  {
+    "family": "editions",
+    "players": 2,
+    "limit": 3,
+    "initial": 1,
+    "allowed": false,
+    "carrier": "contribution",
+    "reversed": true,
+    "depth": 4,
+    "words": 31,
+    "worlds": 9,
+    "attempts": 60,
+    "denied": 30,
+    "candidate_states": 1,
+    "false_merge_lost": [
+      "ash",
+      "elm"
+    ],
+    "reason": "depth_limit",
+    "hits": {
+      "ash": 3,
+      "elm": 3
+    },
+    "wire_sha256": "d887a4187075ad1a3e64312c5b4bd9d3e327bf1de3a7e32ab80b05a97719733c"
+  },
+  {
+    "family": "editions",
+    "players": 2,
+    "limit": 3,
+    "initial": 1,
+    "allowed": false,
+    "carrier": "contribution",
+    "reversed": true,
+    "depth": 5,
+    "words": 63,
+    "worlds": 9,
+    "attempts": 124,
+    "denied": 62,
+    "candidate_states": 1,
+    "false_merge_lost": [
+      "ash",
+      "elm"
+    ],
+    "reason": "unmatched_edition_branch",
+    "hits": {
+      "ash": 3,
+      "elm": 3
+    },
+    "wire_sha256": "e621a95472d87128ee4221787ef4e484a280d1f8a227f84715ea70a923fe216b"
+  },
+  {
+    "family": "editions",
+    "players": 2,
+    "limit": 2,
+    "initial": 0,
+    "allowed": false,
+    "carrier": "reward",
+    "reversed": false,
+    "depth": 2,
+    "words": 7,
+    "worlds": 6,
+    "attempts": 12,
+    "denied": 6,
+    "candidate_states": 1,
+    "false_merge_lost": [],
+    "reason": "depth_limit",
+    "hits": {},
+    "wire_sha256": "77ea747f8483ce19f7698f34cefa522b62c0313f97a8d3b1ba8956028e56e766"
+  },
+  {
+    "family": "editions",
+    "players": 2,
+    "limit": 2,
+    "initial": 0,
+    "allowed": false,
+    "carrier": "reward",
+    "reversed": false,
+    "depth": 3,
+    "words": 15,
+    "worlds": 8,
+    "attempts": 28,
+    "denied": 14,
+    "candidate_states": 1,
+    "false_merge_lost": [
+      "ash",
+      "elm"
+    ],
+    "reason": "depth_limit",
+    "hits": {
+      "ash": 3,
+      "elm": 3
+    },
+    "wire_sha256": "ed3232b5a78a5063fd7d4a7fbb85262b1edc01e6caa50f806ceded59a3024667"
+  },
+  {
+    "family": "editions",
+    "players": 2,
+    "limit": 2,
+    "initial": 0,
+    "allowed": false,
+    "carrier": "reward",
+    "reversed": false,
+    "depth": 4,
+    "words": 31,
+    "worlds": 9,
+    "attempts": 60,
+    "denied": 30,
+    "candidate_states": 1,
+    "false_merge_lost": [
+      "ash",
+      "elm"
+    ],
+    "reason": "depth_limit",
+    "hits": {
+      "ash": 3,
+      "elm": 3
+    },
+    "wire_sha256": "6cd986d9863ad918a4b22023acbffb515caa64e4adf0b6377a164f29ed072000"
+  },
+  {
+    "family": "editions",
+    "players": 2,
+    "limit": 2,
+    "initial": 0,
+    "allowed": false,
+    "carrier": "reward",
+    "reversed": false,
+    "depth": 5,
+    "words": 63,
+    "worlds": 9,
+    "attempts": 124,
+    "denied": 62,
+    "candidate_states": 1,
+    "false_merge_lost": [
+      "ash",
+      "elm"
+    ],
+    "reason": "unmatched_edition_branch",
+    "hits": {
+      "ash": 3,
+      "elm": 3
+    },
+    "wire_sha256": "52682335a6a1eaf1719e0d1994c6a236a9ac02b352b3bf85a74f6b570c44d8a6"
+  },
+  {
+    "family": "editions",
+    "players": 1,
+    "limit": 3,
+    "initial": 1,
+    "allowed": true,
+    "carrier": "reward",
+    "reversed": true,
+    "depth": 2,
+    "words": 3,
+    "worlds": 3,
+    "attempts": 4,
+    "denied": 2,
+    "candidate_states": 1,
+    "false_merge_lost": [],
+    "reason": "depth_limit",
+    "hits": {},
+    "wire_sha256": "a761809d89ec85404d0f864246b8d4a5d64d3e86cc53cce75a394aa8d67754aa"
+  },
+  {
+    "family": "editions",
+    "players": 1,
+    "limit": 3,
+    "initial": 1,
+    "allowed": true,
+    "carrier": "reward",
+    "reversed": true,
+    "depth": 3,
+    "words": 4,
+    "worlds": 3,
+    "attempts": 6,
+    "denied": 3,
+    "candidate_states": 1,
+    "false_merge_lost": [],
+    "reason": "unmatched_edition_branch",
+    "hits": {},
+    "wire_sha256": "2e712302f59cd200396065dd4e81cb9eb5121225ba259a105c61818e79e24c8f"
+  },
+  {
+    "family": "editions",
+    "players": 1,
+    "limit": 3,
+    "initial": 1,
+    "allowed": true,
+    "carrier": "reward",
+    "reversed": true,
+    "depth": 4,
+    "words": 5,
+    "worlds": 3,
+    "attempts": 8,
+    "denied": 4,
+    "candidate_states": 1,
+    "false_merge_lost": [],
+    "reason": "unmatched_edition_branch",
+    "hits": {},
+    "wire_sha256": "b2bf35d576421de35111714c5a440b0b63835be5a66a0a425ca57551914e3361"
+  },
+  {
+    "family": "editions",
+    "players": 1,
+    "limit": 3,
+    "initial": 1,
+    "allowed": true,
+    "carrier": "reward",
+    "reversed": true,
+    "depth": 5,
+    "words": 6,
+    "worlds": 3,
+    "attempts": 10,
+    "denied": 5,
+    "candidate_states": 1,
+    "false_merge_lost": [],
+    "reason": "unmatched_edition_branch",
+    "hits": {},
+    "wire_sha256": "8eb5f975e3f2fec15d638565b1464f71a73dad6b656d6f369919e45590c294c0"
+  },
+  {
+    "family": "editions",
+    "players": 3,
+    "limit": 3,
+    "initial": 3,
+    "allowed": false,
+    "carrier": "contribution",
+    "reversed": true,
+    "depth": 2,
+    "words": 43,
+    "worlds": 1,
+    "attempts": 42,
+    "denied": 0,
+    "candidate_states": 1,
+    "false_merge_lost": [],
+    "reason": "reachable_state_space_exhausted",
+    "hits": {},
+    "wire_sha256": "af13ed9928c83a1612c285f7fb6f0a84fa29a2d898a564f59729817178c97e08"
+  },
+  {
+    "family": "editions",
+    "players": 3,
+    "limit": 3,
+    "initial": 3,
+    "allowed": false,
+    "carrier": "contribution",
+    "reversed": true,
+    "depth": 3,
+    "words": 259,
+    "worlds": 1,
+    "attempts": 258,
+    "denied": 0,
+    "candidate_states": 1,
+    "false_merge_lost": [],
+    "reason": "reachable_state_space_exhausted",
+    "hits": {},
+    "wire_sha256": "76d14970b87f5127992363074f22ef8aef2d9efb4a969ded7c9a762c3e810b7c"
+  },
+  {
+    "family": "editions",
+    "players": 3,
+    "limit": 3,
+    "initial": 3,
+    "allowed": false,
+    "carrier": "contribution",
+    "reversed": true,
+    "depth": 4,
+    "words": 1555,
+    "worlds": 1,
+    "attempts": 1554,
+    "denied": 0,
+    "candidate_states": 1,
+    "false_merge_lost": [],
+    "reason": "reachable_state_space_exhausted",
+    "hits": {},
+    "wire_sha256": "9b8fd19480c36fab083f9e91297b761cdde7476c7e0626da9005e0da625bfd1a"
+  },
+  {
+    "family": "editions",
+    "players": 3,
+    "limit": 3,
+    "initial": 3,
+    "allowed": false,
+    "carrier": "contribution",
+    "reversed": true,
+    "depth": 5,
+    "words": 9331,
+    "worlds": 1,
+    "attempts": 9330,
+    "denied": 0,
+    "candidate_states": 1,
+    "false_merge_lost": [],
+    "reason": "reachable_state_space_exhausted",
+    "hits": {},
+    "wire_sha256": "44bf3ab7033c4032322cbba65791cced31f697faf0cc991428ae8dad6cbdfc81"
+  }
+]

@@ -1,0 +1,415 @@
+"""Compile evidence independently from executable actions and evaluate atomic observations."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import cast
+
+from rulebreak.dsl.expressions import Expr, Scalar
+from rulebreak.dsl.properties import PropertyBinder, PropertyError
+from rulebreak.dsl.source import Path
+from rulebreak.engine import Engine, Move, State, Step
+
+from .board_types import Choice, Location, location, move_key, precise
+from .semantic_types import Basis, SemanticProperty, SemanticRequest, SemanticWitness
+
+
+@dataclass(frozen=True)
+class Bound:
+    spec: SemanticProperty
+    path: Path
+    players: tuple[str, ...]
+    when: Expr
+    expect: Expr
+    exempt: Expr
+    balance: Expr
+    basis: Basis
+    offset: int
+
+
+def env(engine: Engine, state: State, actor: str) -> dict[str, Scalar]:
+    snapshot = engine.snapshot(state, actor)
+    values = {
+        **snapshot["state"],
+        **snapshot["contribution"],
+        "reward": snapshot["reward"],
+    }
+    if "active_player" not in values:
+        values["active_player"] = actor
+    if engine.model.outcomes and "game_result" not in values:
+        values["game_result"] = engine.outcome(state, actor) or "undecided"
+    return values
+
+
+def prefix(values: dict[str, Scalar], name: str) -> dict[str, Scalar]:
+    return {name + k: v for k, v in values.items()}
+
+
+def total(engine: Engine, state: State, prop: SemanticProperty) -> int:
+    units = 0
+    for i, actor in enumerate(engine.actors):
+        values = env(engine, state, actor)
+        for field in prop.fields:
+            if i == 0 or field not in engine.shared_names:
+                units += cast(int, values[field]) * prop.weights.get(field, 1)
+    return units
+
+
+def with_fields(
+    facts: dict[str, Scalar], values: dict[str, Scalar], names: frozenset[str]
+) -> dict[str, Scalar]:
+    """Keep monitor facts and equally named DSL bindings distinguishable in evidence."""
+    return facts | {
+        f"field.{name}" if name in facts else name: values[name] for name in names
+    }
+
+
+def fact(
+    bound: Bound,
+    actor: str,
+    expected: Scalar,
+    actual: Scalar,
+    observed: dict[str, Scalar],
+) -> SemanticWitness:
+    spec = bound.spec
+    return SemanticWitness(
+        kind=spec.criterion or spec.kind,
+        property_id=spec.id,
+        basis=bound.basis,
+        source=spec.source,
+        actor=actor,
+        expected=expected,
+        actual=actual,
+        observed=observed,
+        locations=[],
+    )
+
+
+class Checks:
+    """One monitor slot per history-sensitive obligation and selected player."""
+
+    def __init__(self, c: Engine, request: SemanticRequest):
+        self.c = c
+        specs = list(request.properties)
+        paths: list[Path] = [("properties", i) for i in range(len(specs))]
+        if request.mode != "reference":
+            for i, prop in enumerate(c.model.obligations):
+                specs.append(prop)
+                paths.append(("obligations", i))
+        ids = {prop.id for prop in specs}
+
+        def available_id(key: str) -> str:
+            stem = key
+            suffix = 1
+            while key in ids:
+                key = f"{stem}_{suffix}"
+                suffix += 1
+            ids.add(key)
+            return key
+
+        if request.mode == "rules":
+            for i, condition in enumerate(c.model.invariants):
+                paths.append(("invariants", i))
+                specs.append(
+                    SemanticProperty(
+                        id=available_id(f"invariant_{i}"),
+                        kind="invariant",
+                        expect=condition,
+                        source=f"invariants[{i}]",
+                    )
+                )
+            if c.model.terminal is not False or c.model.outcomes:
+                for kind in ("deadlock", "closed_cycle"):
+                    if any(p.kind == kind for p in specs):
+                        continue
+                    paths.append(())
+                    specs.append(
+                        SemanticProperty.model_validate(
+                            {
+                                "id": available_id(kind),
+                                "kind": kind,
+                                "basis": "inferred",
+                                "source": "Check whether every position must permit progress to a finish.",
+                            }
+                        )
+                    )
+        binder = PropertyBinder(c.model)
+        self.checks: list[Bound] = []
+        self.graph: list[Bound] = []
+        self.coverage: dict[str, int] = {}
+        self.targets: set[tuple[str, str]] = set()
+        slots: list[int] = []
+        choices = {move_key(m): Choice(m) for m in c.moves}
+        for i, spec in enumerate(specs):
+            if spec.id in self.coverage:
+                raise ValueError(
+                    f"Choose distinct property IDs across the model and request: {spec.id}"
+                )
+            players = (str(spec.actor),) if spec.actor else c.actors
+            try:
+                bound_expr = binder.bind(spec)
+            except PropertyError as exc:
+                point = ".".join(map(str, (*paths[i], *exc.field)))
+                raise ValueError(f"{point} ({spec.id}): {exc}") from exc
+            if spec.kind == "permission" and spec.action is not None:
+                templates = {m.params for m in c.moves if m.action == spec.action}
+                if spec.action not in binder.actions:
+                    templates.add(tuple(sorted(spec.params.items())))
+                for actor in players:
+                    for args in templates:
+                        move = Move(actor, spec.action, args)
+                        choices.setdefault(move_key(move), Choice(move))
+            basis: Basis = (
+                "explicit"
+                if paths[i]
+                and paths[i][0] in {"obligations", "invariants"}
+                and spec.basis != "inferred"
+                else spec.basis
+            )
+            offset = len(slots)
+            if spec.kind in {"response", "action_limit"} or spec.prerequisite_actions:
+                slots.extend([-1 if spec.kind == "response" else 0] * len(players))
+            bound = Bound(
+                spec,
+                paths[i],
+                players,
+                bound_expr.when,
+                bound_expr.expect,
+                bound_expr.exempt,
+                bound_expr.balance,
+                basis,
+                offset,
+            )
+            self.checks.append(bound)
+            if spec.kind in {"reachability", "deadlock", "closed_cycle"}:
+                self.graph.append(bound)
+            self.coverage[spec.id] = 0
+        self.response_slots = tuple(
+            b.offset + i
+            for b in self.checks
+            if b.spec.kind == "response"
+            for i in range(len(b.players))
+        )
+        self.initial_slots = tuple(slots)
+        self.choices = tuple(choices[k] for k in sorted(choices))
+
+    def state(
+        self, state: State, slots: list[int], move: Move | None
+    ) -> list[SemanticWitness]:
+        out = []
+        views: dict[str, dict[str, Scalar]] = {}
+        for b in self.checks:
+            p = b.spec
+            if p.kind not in {"invariant", "terminal", "response", "reachability"}:
+                continue
+            for i, actor in enumerate(b.players):
+                if actor not in views:
+                    views[actor] = env(self.c, state, actor)
+                view = views[actor]
+                if p.criterion == "victory" and "game_result" not in view:
+                    view = view | {"game_result": "undecided"}
+                applied = bool(b.when.evaluate(view))
+                trigger = applied
+                if p.kind == "response":
+                    if b.exempt.evaluate(view):
+                        slots[b.offset + i] = -1
+                        continue
+                    trigger = applied and (
+                        p.action is None
+                        or (
+                            move is not None
+                            and move.actor == actor
+                            and self.matches(p, move)
+                        )
+                    )
+                if trigger:
+                    self.coverage[p.id] += 1
+                if p.kind == "response":
+                    age = slots[b.offset + i]
+                    if age < 0 and not trigger:
+                        continue
+                    limit = cast(int, p.within)
+                    age = min(age + 1, limit)
+                    fulfilled = p.fulfill_action is None or (
+                        slots[b.offset + i] >= 0
+                        and move is not None
+                        and move.actor == actor
+                        and move.action == p.fulfill_action
+                    )
+                    if fulfilled and b.expect.evaluate(view):
+                        # One move may complete an earlier duty and open a new one.
+                        if not (p.fulfill_action and trigger):
+                            slots[b.offset + i] = -1
+                            continue
+                        age = 0
+                    slots[b.offset + i] = age
+                    terminal = self.c.terminal(state, actor)
+                    if age >= limit or terminal:
+                        facts: dict[str, Scalar] = {
+                            "age": age,
+                            "within": limit,
+                            "reason": "terminal" if terminal else "deadline",
+                        }
+                        if p.fulfill_action is not None:
+                            facts["required_action"] = p.fulfill_action
+                            facts["matched_response_move"] = fulfilled and age > 0
+                        obs = with_fields(facts, view, b.expect.refs | b.when.refs)
+                        out.append(fact(b, actor, True, False, obs))
+                elif applied:
+                    expect = bool(b.expect.evaluate(view))
+                    if p.kind == "reachability":
+                        if expect:
+                            self.targets.add((p.id, actor))
+                    else:
+                        expected = expect if p.kind == "terminal" else True
+                        actual = (
+                            self.c.terminal(state, actor)
+                            if p.kind == "terminal"
+                            else expect
+                        )
+                        if actual != expected:
+                            out.append(
+                                fact(
+                                    b,
+                                    actor,
+                                    expected,
+                                    actual,
+                                    {k: view[k] for k in b.expect.refs | b.when.refs},
+                                )
+                            )
+        return out
+
+    @staticmethod
+    def matches(p: SemanticProperty, move: Move) -> bool:
+        if p.action is not None and move.action != p.action:
+            return False
+        if not p.params:
+            return True
+        args = dict(move.params)
+        return all(
+            k in args and precise(v) == precise(args[k]) for k, v in p.params.items()
+        )
+
+    def edge(self, step: Step, slots: list[int]) -> list[SemanticWitness]:
+        out = []
+        m = step.move
+        decisions: dict[bool, Bound] = {}
+        for b in self.checks:
+            p = b.spec
+            if (
+                p.kind
+                not in {
+                    "permission",
+                    "transition",
+                    "resource_growth",
+                    "resource_conservation",
+                    "action_limit",
+                }
+                or m.actor not in b.players
+            ):
+                continue
+            if p.kind == "action_limit" and step.allowed and p.reset_action == m.action:
+                slots[b.offset + b.players.index(m.actor)] = 0
+            ready = True
+            if p.prerequisite_actions and step.allowed:
+                pos = b.offset + b.players.index(m.actor)
+                matched = slots[pos]
+                ready = matched == len(p.prerequisite_actions)
+                if m.action == p.reset_action:
+                    slots[pos] = 0
+                elif not ready and m.action == p.prerequisite_actions[matched]:
+                    slots[pos] += 1
+            if not self.matches(p, m) or (not step.allowed and p.kind != "permission"):
+                continue
+            old = env(self.c, step.before, m.actor)
+            before = old
+            if p.action is not None:
+                before = old | prefix(old, "pre_")
+                # An absent action has no declared parameter bindings. Its arguments
+                # still select the attempted move, including the denial in its trace.
+                if step.reason != "UNKNOWN_ACTION":
+                    before.update(m.params)
+            if (p.criterion == "interaction" and not ready) or not b.when.evaluate(
+                before
+            ):
+                continue
+            self.coverage[p.id] += 1
+            observed: dict[str, Scalar] = {"step_reason": step.reason}
+            expected: Scalar
+            actual: Scalar
+            if p.kind == "permission":
+                expected = bool(b.expect.evaluate(before))
+                if p.criterion in {"ownership", "precondition"} and expected:
+                    # Meeting a necessary condition does not require admission.
+                    continue
+                current = decisions.get(expected)
+                if current is None or (
+                    current.basis == "inferred" and b.basis != "inferred"
+                ):
+                    decisions[expected] = b
+                actual = step.allowed
+                observed = with_fields(observed, before, b.expect.refs | b.when.refs)
+            elif p.kind == "transition":
+                new = env(self.c, step.after, m.actor)
+                after = before | new | prefix(new, "post_") | dict(m.params)
+                expected = True
+                actual = ready and bool(b.expect.evaluate(after))
+                if p.rotation:
+                    field, order = p.rotation.field, p.rotation.order
+                    previous_seat = cast(str, old[field])
+                    successor = order[(order.index(previous_seat) + 1) % len(order)]
+                    observed.update(
+                        previous_turn=previous_seat,
+                        expected_turn=successor,
+                        next_turn=new[field],
+                    )
+                    if new[field] != successor:
+                        expected, actual = successor, new[field]
+                if p.prerequisite_actions:
+                    observed["prerequisites_met"] = ready
+                observed = with_fields(observed, after, b.expect.refs)
+            elif p.kind == "action_limit":
+                pos = b.offset + b.players.index(m.actor)
+                expected = cast(int, p.limit)
+                actual = min(slots[pos] + 1, expected + 1)
+                slots[pos] = actual
+                if actual <= expected:
+                    continue
+            else:
+                previous = total(self.c, step.before, p)
+                expected = previous + cast(int, b.balance.evaluate(before))
+                actual = total(self.c, step.after, p)
+                observed["total_before"] = previous
+                if p.kind == "resource_growth" and actual <= expected:
+                    continue
+            if precise(expected) != precise(actual):
+                out.append(fact(b, m.actor, expected, actual, observed))
+        if len(decisions) == 2:
+            must, forbid = decisions[True], decisions[False]
+            inferred = "inferred" in {must.basis, forbid.basis}
+            sites = [
+                Location(side="intent", path=list(duty.path))
+                if duty.path[0] == "properties"
+                else location(self.c.compiled, "candidate", duty.path)
+                for duty in (must, forbid)
+            ]
+            out.append(
+                SemanticWitness(
+                    kind="contradiction",
+                    property_id=f"conflict.{must.spec.id}.{forbid.spec.id}",
+                    basis="inferred" if inferred else "structural",
+                    certainty="POTENTIAL_RISK" if inferred else "CONFIRMED",
+                    source=f"{must.spec.source} / {forbid.spec.source}",
+                    actor=m.actor,
+                    expected="one consistent permission",
+                    actual="both required and prohibited",
+                    observed={
+                        "requires_legal": must.spec.id,
+                        "requires_denied": forbid.spec.id,
+                        "allowed": step.allowed,
+                    },
+                    causes=sites,
+                    locations=sites,
+                )
+            )
+        return out

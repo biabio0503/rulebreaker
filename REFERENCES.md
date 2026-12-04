@@ -55,3 +55,7 @@ CSS 및 HTML을 빌드하고 애플리케이션 JavaScript를 묶을 때 외부 
 상태쌍 전수 비교, 상태와 시간 의무의 곱 탐색, 종료 가능성의 역방향 도달 검사, 등식·선행조건에서의 수정 후보 구성 및 정상 전이 비교는 RuleBreak에서 직접 구현했다. 유한 모델의 불변조건과 진행 조건을 구별하고 탐색 한계가 무엇을 뜻하는지 검토하는 데 Leslie Lamport의 모델 검사 설명을 참고했다. 외부 구현을 복사하거나 새 실행 의존성을 추가한 부분은 없다. [Specifying Systems](https://lamport.azurewebsites.net/tla/book.html)
 
 `docs/evidence/round-18/board-repair-*.png` 및 `benchmarks/reports/independent-repair-*.png`는 직접 작성한 규칙으로 로컬 RuleBreak를 실행한 Chromium 캡처다. 세 분할의 익명 산출물 및 보조 검증 오라클도 자체 생성했다. 공식 게임의 모델링 근거는 기존 출처 표를 사용한다. [이미지별 경로와 해시](docs/third-party/policy.json) · [게임 판본](benchmarks/SOURCES.md) · [독립 검토](benchmarks/reports/independent-repair-review.md)
+
+Rule Studio는 yaml 2.9.0의 Lexer·CST로 구문을 강조하고 Document API로 폼 편집을 원문에 반영한다. react-simple-code-editor 0.14.1은 키 입력·들여쓰기·텍스트 실행 취소를 처리한다. 두 패키지를 수정 없이 로컬 브라우저 번들에 포함한다. RuleBreak가 작성한 동기화 코드와 PyYAML 컴파일러가 자료형·참조·실행 의미를 검증한다. [yaml API](https://eemeli.org/yaml/) · [yaml 배포 원본](https://registry.npmjs.org/yaml/-/yaml-2.9.0.tgz) · [편집기 소스](https://github.com/react-simple-code-editor/react-simple-code-editor) · [편집기 배포 원본](https://registry.npmjs.org/react-simple-code-editor/-/react-simple-code-editor-0.14.1.tgz)
+
+커넥트 포 교육 예제는 Hasbro Classic Connect 4의 교대 착수와 네 방향 연결 승리 조건을 반영한다. 38수 준비 경로, 남은 국면의 실행 모델, 결함과 보호 시나리오, 독립 격자 검사는 프로젝트에서 작성했다. 제조사의 자료는 참고 링크로 제공한다. [원판 Game 1 규칙](https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf)

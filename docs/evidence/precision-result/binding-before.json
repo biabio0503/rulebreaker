@@ -1,0 +1,16 @@
+{
+  "intent": {
+    "FN": 4,
+    "FP": 4,
+    "TN": 4,
+    "TP": 4,
+    "replayed_moves": 8
+  },
+  "rules": {
+    "FN": 4,
+    "FP": 4,
+    "TN": 4,
+    "TP": 4,
+    "replayed_moves": 8
+  }
+}

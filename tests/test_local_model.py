@@ -9,7 +9,7 @@ import httpx
 import pytest
 import yaml
 from fastapi.testclient import TestClient
-from rulebreak.api.main import create_app
+from rulebreak.api.main import create_legacy_app
 from rulebreak.drafts import local
 
 URL = "http://127.0.0.1:8000"
@@ -34,7 +34,7 @@ def test_no_contact_without_safe_local_consent(
         pytest.fail("unexpected provider connection")
 
     monkeypatch.setattr(local, "client_for", forbidden)
-    with TestClient(create_app(tmp_path / "db"), base_url=URL) as c:
+    with TestClient(create_legacy_app(tmp_path / "db"), base_url=URL) as c:
         for data, base, model in [
             ({"text": TEXT}, "http://127.0.0.1:11434", "local"),
             ({"text": TEXT, "provider": "ollama"}, "http://127.0.0.1:11434", "local"),
@@ -108,7 +108,7 @@ def test_local_input_minimization_and_bad_replies(
     )
     monkeypatch.setenv("RULEBREAK_OLLAMA_MODEL", "example:latest")
     monkeypatch.setenv("OLLAMA_BASE_URL", "http://localhost:11434")
-    with TestClient(create_app(tmp_path / "db"), base_url=URL) as c:
+    with TestClient(create_legacy_app(tmp_path / "db"), base_url=URL) as c:
         result = c.post(
             "/api/v1/draft",
             json={"text": TEXT, "provider": "ollama", "allow_local_model": True},
@@ -139,7 +139,7 @@ def test_timeout_or_missing_service(
     async def absent(request: httpx.Request) -> httpx.Response:
         raise httpx.ConnectError("unavailable")
 
-    with TestClient(create_app(tmp_path / "db"), base_url=URL) as c:
+    with TestClient(create_legacy_app(tmp_path / "db"), base_url=URL) as c:
         for handler in (stalled, absent):
             monkeypatch.setattr(
                 local,
@@ -188,7 +188,7 @@ def test_remote_alias_never_receives_generation_request(
         ),
     )
     monkeypatch.setenv("RULEBREAK_OLLAMA_MODEL", "ordinary-name")
-    with TestClient(create_app(tmp_path / "db"), base_url=URL) as c:
+    with TestClient(create_legacy_app(tmp_path / "db"), base_url=URL) as c:
         result = c.post(
             "/api/v1/draft",
             json={"text": TEXT, "provider": "ollama", "allow_local_model": True},

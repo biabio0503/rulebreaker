@@ -17,6 +17,18 @@ SUBJECT = f"(?P<subject>{WORD})"
 OBJECT = f"(?P<object>{WORD})"
 EN_OP = "(?P<op>at least|at most|exactly|more than|less than)"
 KO_OP = "(?P<op>이상|이하|초과|미만)"
+# Named event participants are arguments, not keywords. Quotes delimit arbitrary
+# compound names; capitalized names retain their original spelling and source span.
+NAMED = (
+    rf'(?:"[^".,;]{{1,64}}"|(?-i:[A-Z][a-zA-Z-]*(?: [A-Z][a-zA-Z-]*){{1,3}})|{WORD})'
+)
+CAUSE = rf"(?P<subject>{NAMED})"
+DISCARDED = rf"(?P<object>{NAMED})"
+ARTICLE = r"(?:(?:the|a|an) )?"
+DIRECTIVE = rf"{CAUSE}의 (?:지시|명령|효과)로"
+KO_OBJECT = rf"{DISCARDED}(?:를|을)"
+DISCARD = r"(?:discard|throw away)"
+MANDATORY = r"(?:are forced to|are required to|must)"
 CONDITIONS = {
     "count": [
         rf"(?:a|an|the) {SUBJECT} (?:with|contains|has) {EN_OP} {COUNT} {OBJECT}",
@@ -29,6 +41,11 @@ CONDITIONS = {
     "discard": [
         rf"(?:the|a) {SUBJECT} (?:forces|requires) you to discard (?:the|a|an) {OBJECT}",
         rf"{SUBJECT}의 (?:효과|지시)로 {OBJECT}(?:을|를) (?:버리|폐기하)",
+        rf"{ARTICLE}{CAUSE} (?:requires you to|forces you to|makes you) {DISCARD} {ARTICLE}{DISCARDED}",
+        rf"you (?:are forced|required) to {DISCARD} {ARTICLE}{DISCARDED} by {ARTICLE}{CAUSE}",
+        rf"you {MANDATORY} {DISCARD} {ARTICLE}{DISCARDED} (?:under orders from|at the direction of|because of) {ARTICLE}{CAUSE}",
+        rf"(?:당신이 )?(?:{DIRECTIVE} {KO_OBJECT}) (?:버려야|폐기해야)",
+        rf"(?:당신이 )?(?:{KO_OBJECT} {DIRECTIVE}) (?:버려야|폐기해야)",
     ],
 }
 EFFECTS = {
@@ -37,7 +54,8 @@ EFFECTS = {
         r"(?:한 번 더 차례를 갖는다|추가 차례를 얻는다)",
     ],
     "eliminate": [
-        r"(?:you are|is) eliminated from the round",
+        r"(?:you are|is) eliminated from (?:the|this|that) round",
+        r"(?:you are|you're) out of (?:the|this|that) round",
         r"(?:그|이번) 라운드에서 탈락한다",
     ],
     "points": [
@@ -58,8 +76,10 @@ def atoms(text: str, table: dict[str, list[str]]) -> tuple[str, re.Match[str]] |
 def parse_conditional(sentence: str, start: int) -> Clause | None:
     """Match both sides in full. An unknown condition or effect disqualifies the rule."""
     divisions = [
-        r"(?:if|when) (?P<c>[^,]+), (?P<e>.+)",
-        r"(?P<e>.+) (?:when|if) (?P<c>.+)",
+        r"(?:if|when|whenever|every time) (?P<c>[^,]+), (?P<e>.+)",
+        r"(?P<e>.+) (?:when|if|whenever|every time) (?P<c>.+)",
+        r"(?P<c>.+?) (?:할 때|하는 경우)(?:에는|에|라면)?[,]? (?P<e>.+)",
+        r"(?P<e>.+?), (?P<c>.+?) (?:하는 경우|할 때)",
         r"(?P<c>.+?)면,? (?P<e>.+)",
         r"(?P<c>(?:a|an|the) .+?) (?P<e>(?:earns|gains|is eliminated) .+)",
     ]
@@ -85,6 +105,11 @@ def parse_conditional(sentence: str, start: int) -> Clause | None:
                     chars = list(re.finditer(r"\S|\s+", sentence))
                     for name in ("subject", "object"):
                         lo, hi = condition[1].span(name)
+                        if condition[1][name].startswith('"') and condition[1][
+                            name
+                        ].endswith('"'):
+                            lo += 1
+                            hi -= 1
                         left = chars[match.start("c") + lo].start()
                         right = chars[match.start("c") + hi - 1].end()
                         values[name] = sentence[left:right]

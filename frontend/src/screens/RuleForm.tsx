@@ -1,5 +1,14 @@
-import { useState } from "react";
+import type { ItemPath } from "../formYaml";
+import { useEffect, useRef, useState } from "react";
 import type { RuleModel, Schemas } from "../api/client";
+
+import RuleExpression, { expressionSymbols } from "./RuleExpression";
+import { initialProperty, PropertyEditor } from "./PropertyEditor";
+import { GameSetup, PlayerSetup, Outcomes } from "./GameSetup";
+import TurnRules from "./TurnRules";
+import AdvancedRules from "./AdvancedRules";
+import { ActionLimit, PlayerTarget, TargetBindings } from "./ActionRules";
+import { sameDomain } from "./FormulaTerms";
 
 type Field = RuleModel["state"][string];
 type Effect = Schemas["Action"]["effects"][number];
@@ -36,10 +45,17 @@ function Words({
   onChange: (v: string[]) => void;
 }) {
   const [text, setText] = useState(values.join(", "));
+  // Keep separators during typing and reflect undo, re-import or another editor's edit.
+  const displayed = text
+    .split(",")
+    .map((v) => v.trim())
+    .filter(Boolean);
+  const consistent = JSON.stringify(displayed) === JSON.stringify(values);
+  if (!consistent) setText(values.join(", "));
   return (
     <Line
       label={label}
-      value={text}
+      value={consistent ? text : values.join(", ")}
       onChange={(s) => {
         setText(s);
         onChange(
@@ -159,48 +175,129 @@ function NameAdd({
     </div>
   );
 }
+function copyId(name: string, existing: string[]) {
+  const stem = name.slice(0, 55) + "_copy";
+  let candidate = stem;
+  for (let n = 2; existing.includes(candidate); n++) candidate = stem + n;
+  return candidate;
+}
 function newField(type: Field["type"], scope: Field["scope"] = "actor"): Field {
   if (type === "bool") return { type, scope, initial: false };
   if (type === "int") return { type, scope, initial: 0, min: 0, max: 100 };
   return { type, scope, initial: "idle", values: ["idle", "ready"] };
 }
-function nextEffect(kind: string, names: string[], ledger: string[]): Effect {
-  if (kind === "set")
-    return { if: true, set: names[0] || "state", value: true };
+function effectValue(ef: Effect) {
+  return "add_reward" in ef ? ef.add_reward : ef.value;
+}
+function effectDomain(ef: Effect, model: RuleModel) {
+  return ("set" in ef && model.state[ef.set]) || { type: "int" as const };
+}
+function nextEffect(
+  kind: string,
+  model: RuleModel,
+  previous?: Effect,
+  target?: string,
+): Effect {
+  const condition = previous?.if ?? true;
+  const key = target ?? Object.keys(model.state)[0] ?? "";
+  const domain = model.state[key];
+  const resultDomain =
+    kind === "set" && domain ? domain : { type: "int" as const };
+  const value =
+    previous && sameDomain(effectDomain(previous, model), resultDomain)
+      ? effectValue(previous)
+      : kind === "set" && domain
+        ? domain.type === "enum"
+          ? JSON.stringify(domain.initial)
+          : domain.initial
+        : 0;
+  if (kind === "set") return { if: condition, set: key, value };
   if (kind === "add_contribution")
     return {
-      if: true,
-      add_contribution: ledger[0] || "contribution",
-      value: 1,
+      if: condition,
+      add_contribution: Object.keys(model.contribution)[0]!,
+      value,
     };
-  return { if: true, add_reward: 0 };
+  return { if: condition, add_reward: value };
 }
 export default function RuleForm({
   model,
   onChange,
+  focusPath,
 }: {
   model: RuleModel;
-  onChange: (v: RuleModel) => void;
+  focusPath?: (string | number)[] | null;
+  onChange: (v: RuleModel, removed?: ItemPath) => void;
 }) {
-  const [tab, setTab] = useState("기본");
-  const [active, setActive] = useState(0);
-  const edit = (fn: (m: RuleModel) => void) => {
+  const tabs: Record<string, string> = {
+    state: "상태·기여",
+    contribution: "상태·기여",
+    setup: "초기 배치",
+    actions: "행동·효과",
+    terminal: "제약",
+    normal_actions: "제약",
+    context: "제약",
+    endpoint: "제약",
+    invariants: "제약",
+    outcomes: "승패·종료",
+    obligations: "검증 조건",
+    normal_paths: "고급",
+  };
+  const [tab, setTab] = useState(tabs[String(focusPath?.[0])] ?? "기본");
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!focusPath || !root.current) return;
+    for (let n = focusPath.length; n > 0; n--) {
+      const exact = JSON.stringify(focusPath.slice(0, n));
+      const group = Array.from(
+        root.current.querySelectorAll<HTMLElement>("[data-model-path]"),
+      ).find((el) => el.dataset.modelPath === exact);
+      if (!group) continue;
+      const input = group.querySelector<HTMLElement>(
+        "input,select,textarea,button",
+      );
+      input?.focus({ preventScroll: true });
+      group.scrollIntoView({ block: "nearest" });
+      break;
+    }
+  }, [focusPath]);
+  const [fieldType, setFieldType] = useState<Field["type"] | "owner">("bool");
+  const [owner, setOwner] = useState("");
+  const [fieldScope, setFieldScope] = useState<Field["scope"]>("actor");
+  const [active, setActive] = useState(
+    focusPath?.[0] === "actions" && typeof focusPath[1] === "number"
+      ? focusPath[1]
+      : 0,
+  );
+  const edit = (fn: (m: RuleModel) => void, removed?: ItemPath) => {
     const draft = structuredClone(model);
     fn(draft);
-    onChange(draft);
+    onChange(draft, removed);
   };
   const action = model.actions[active],
     names = Object.keys(model.state),
     ledger = Object.keys(model.contribution);
-  const actionEdit = (fn: (a: Schemas["Action"]) => void) =>
+  const symbols = expressionSymbols(model);
+  const actionSymbols = expressionSymbols(model, action?.params);
+  const actionEdit = (fn: (a: Schemas["Action"]) => void, removed?: ItemPath) =>
     edit((m) => {
       const entry = m.actions[active];
       if (entry) fn(entry);
-    });
+    }, removed);
   return (
-    <div className="rule-form">
+    <div className="rule-form" ref={root}>
       <div className="form-tabs">
-        {["기본", "상태·기여", "행동·효과", "제약"].map((t) => (
+        {[
+          "기본",
+          "상태·기여",
+          "초기 배치",
+          "턴·라운드",
+          "행동·효과",
+          "제약",
+          "승패·종료",
+          "검증 조건",
+          "고급",
+        ].map((t) => (
           <button
             className={t === tab ? "chosen" : ""}
             key={t}
@@ -230,6 +327,7 @@ export default function RuleForm({
               })
             }
           />
+          <GameSetup model={model} onChange={onChange} />
           <h3>보상 범위</h3>
           <Domain
             name="보상"
@@ -242,11 +340,17 @@ export default function RuleForm({
           />
         </>
       )}
+      {tab === "턴·라운드" && <TurnRules model={model} onChange={onChange} />}
+      {tab === "초기 배치" && <PlayerSetup model={model} onChange={onChange} />}
+      {tab === "승패·종료" && <Outcomes model={model} onChange={onChange} />}
       {tab === "상태·기여" && (
         <>
           <h3>상태 변수</h3>
           {Object.entries(model.state).map(([key, v]) => (
-            <fieldset key={key}>
+            <fieldset
+              data-model-path={JSON.stringify(["state", key])}
+              key={key}
+            >
               <legend>{key}</legend>
               <div className="form-row">
                 <label className="field">
@@ -321,6 +425,16 @@ export default function RuleForm({
                 />
               )}
               <button
+                onClick={() =>
+                  edit((m) => {
+                    m.state[copyId(key, Object.keys(m.state))] =
+                      structuredClone(v);
+                  })
+                }
+              >
+                {key} 복제
+              </button>
+              <button
                 className="text-btn"
                 onClick={() =>
                   edit((m) => {
@@ -332,18 +446,75 @@ export default function RuleForm({
               </button>
             </fieldset>
           ))}
+          <div className="form-row">
+            <label>
+              새 상태 타입
+              <select
+                value={fieldType}
+                onChange={(e) =>
+                  setFieldType(e.target.value as typeof fieldType)
+                }
+              >
+                <option value="bool">bool</option>
+                <option value="int">int</option>
+                <option value="enum">enum</option>
+                <option value="owner">객체 소유자</option>
+              </select>
+            </label>
+            <label>
+              새 상태 적용 범위
+              <select
+                disabled={fieldType === "owner"}
+                value={fieldType === "owner" ? "shared" : fieldScope}
+                onChange={(e) =>
+                  setFieldScope(e.target.value as Field["scope"])
+                }
+              >
+                <option value="actor">참여자별</option>
+                <option value="shared">전체 공유</option>
+              </select>
+            </label>
+          </div>
+          {fieldType === "owner" && (
+            <label>
+              초기 소유자
+              <select
+                value={
+                  model.actors.includes(owner) ? owner : (model.actors[0] ?? "")
+                }
+                onChange={(e) => setOwner(e.target.value)}
+              >
+                {model.actors.map((a) => (
+                  <option key={a}>{a}</option>
+                ))}
+              </select>
+            </label>
+          )}
           <NameAdd
             title="상태"
             exists={(s) => Object.hasOwn(model.state, s)}
             add={(s) =>
               edit((m) => {
-                m.state[s] = newField("bool");
+                m.state[s] =
+                  fieldType === "owner"
+                    ? {
+                        type: "enum",
+                        scope: "shared",
+                        values: [...m.actors],
+                        initial: m.actors.includes(owner)
+                          ? owner
+                          : (m.actors[0] ?? ""),
+                      }
+                    : newField(fieldType, fieldScope);
               })
             }
           />
           <h3>기여 원장</h3>
           {Object.entries(model.contribution).map(([key, val]) => (
-            <fieldset key={key}>
+            <fieldset
+              data-model-path={JSON.stringify(["contribution", key])}
+              key={key}
+            >
               <legend>{key}</legend>
               <Domain
                 name={key}
@@ -393,7 +564,10 @@ export default function RuleForm({
             </select>
           </label>
           {action && (
-            <div key={active}>
+            <div
+              key={active}
+              data-model-path={JSON.stringify(["actions", active])}
+            >
               <div className="form-row">
                 <Line
                   label="행동 ID"
@@ -404,7 +578,8 @@ export default function RuleForm({
                     })
                   }
                 />
-                <Line
+                <RuleExpression
+                  symbols={actionSymbols}
                   label="실행 조건 (guard)"
                   value={action.guard}
                   onChange={(s) =>
@@ -414,6 +589,15 @@ export default function RuleForm({
                   }
                 />
               </div>
+              <Line
+                label="행동 설명"
+                value={action.description ?? ""}
+                onChange={(description) =>
+                  actionEdit((a) => {
+                    a.description = description || null;
+                  })
+                }
+              />
               <Words
                 label="허용 참여자 (비우면 전체)"
                 values={action.actors || []}
@@ -423,6 +607,16 @@ export default function RuleForm({
                   })
                 }
               />
+              <TargetBindings
+                action={action}
+                update={(bindings) =>
+                  actionEdit((a) => {
+                    if (bindings === undefined) delete a.target_bindings;
+                    else a.target_bindings = bindings;
+                  })
+                }
+              />
+              <PlayerTarget model={model} index={active} onChange={onChange} />
               <h3>행동 매개변수</h3>
               {Object.entries(action.params || {}).map(([key, field]) => {
                 const update = (
@@ -435,7 +629,15 @@ export default function RuleForm({
                     a.params = { ...a.params, [key]: domain };
                   });
                 return (
-                  <fieldset key={key}>
+                  <fieldset
+                    data-model-path={JSON.stringify([
+                      "actions",
+                      active,
+                      "params",
+                      key,
+                    ])}
+                    key={key}
+                  >
                     <legend>{key}</legend>
                     <label className="field">
                       {key} 타입
@@ -485,6 +687,12 @@ export default function RuleForm({
                       onClick={() =>
                         actionEdit((a) => {
                           if (a.params) delete a.params[key];
+                          if (a.target_bindings)
+                            a.target_bindings = Object.fromEntries(
+                              Object.entries(a.target_bindings).filter(
+                                ([, param]) => param !== key,
+                              ),
+                            );
                         })
                       }
                     >
@@ -505,6 +713,7 @@ export default function RuleForm({
                   })
                 }
               />
+              <ActionLimit model={model} index={active} onChange={onChange} />
               <h3>효과</h3>
               {action.effects.map((ef, j) => {
                 const kind =
@@ -518,41 +727,74 @@ export default function RuleForm({
                     a.effects[j] = val;
                   });
                 return (
-                  <fieldset key={j}>
+                  <fieldset
+                    data-model-path={JSON.stringify([
+                      "actions",
+                      active,
+                      "effects",
+                      j,
+                    ])}
+                    key={j}
+                  >
                     <legend>효과 {j + 1}</legend>
                     <label className="field">
                       효과 종류
                       <select
                         value={kind}
                         onChange={(e) =>
-                          update(nextEffect(e.target.value, names, ledger))
+                          update(nextEffect(e.target.value, model, ef))
                         }
                       >
-                        <option value="set">상태 설정</option>
+                        <option value="set" disabled={!names.length}>
+                          상태 설정
+                        </option>
                         <option value="add_reward">보상 가산</option>
                         <option value="add_contribution">기여 기록</option>
                       </select>
                     </label>
-                    <Line
+                    <RuleExpression
+                      symbols={actionSymbols}
                       label="적용 조건 (if)"
                       value={ef.if}
                       onChange={(s) => update({ ...ef, if: s })}
                     />
                     {"set" in ef && (
-                      <Line
-                        label="설정할 상태"
-                        value={ef.set}
-                        onChange={(s) => update({ ...ef, set: s })}
-                      />
+                      <label className="field">
+                        설정할 상태
+                        <select
+                          value={ef.set}
+                          onChange={(e) =>
+                            update(nextEffect("set", model, ef, e.target.value))
+                          }
+                        >
+                          {names.map((k) => (
+                            <option key={k}>{k}</option>
+                          ))}
+                        </select>
+                      </label>
                     )}
                     {"add_contribution" in ef && (
-                      <Line
-                        label="기여 항목"
-                        value={ef.add_contribution}
-                        onChange={(s) => update({ ...ef, add_contribution: s })}
-                      />
+                      <label className="field">
+                        기여 항목
+                        <select
+                          value={ef.add_contribution}
+                          onChange={(e) =>
+                            update({ ...ef, add_contribution: e.target.value })
+                          }
+                        >
+                          {ledger.map((k) => (
+                            <option key={k}>{k}</option>
+                          ))}
+                        </select>
+                      </label>
                     )}
-                    <Line
+                    <RuleExpression
+                      symbols={actionSymbols}
+                      domain={
+                        "set" in ef
+                          ? (model.state[ef.set] ?? { type: "int" })
+                          : { type: "int" }
+                      }
                       label={"효과 " + (j + 1) + " 값"}
                       value={"add_reward" in ef ? ef.add_reward : ef.value}
                       onChange={(s) =>
@@ -566,9 +808,12 @@ export default function RuleForm({
                     <button
                       className="text-btn"
                       onClick={() =>
-                        actionEdit((a) => {
-                          a.effects.splice(j, 1);
-                        })
+                        actionEdit(
+                          (a) => {
+                            a.effects.splice(j, 1);
+                          },
+                          ["actions", active, "effects", j],
+                        )
                       }
                     >
                       효과 제거
@@ -580,7 +825,7 @@ export default function RuleForm({
                 <button
                   onClick={() =>
                     actionEdit((a) => {
-                      a.effects.push(nextEffect("add_reward", names, ledger));
+                      a.effects.push(nextEffect("add_reward", model));
                     })
                   }
                 >
@@ -588,13 +833,32 @@ export default function RuleForm({
                 </button>
                 <button
                   onClick={() => {
-                    edit((m) => {
-                      m.actions.splice(active, 1);
-                    });
+                    edit(
+                      (m) => {
+                        m.actions.splice(active, 1);
+                      },
+                      ["actions", active],
+                    );
                     setActive(0);
                   }}
                 >
                   행동 제거
+                </button>
+                <button
+                  onClick={() => {
+                    edit((m) => {
+                      m.actions.push({
+                        ...structuredClone(action),
+                        id: copyId(
+                          action.id,
+                          m.actions.map((a) => a.id),
+                        ),
+                      });
+                    });
+                    setActive(model.actions.length);
+                  }}
+                >
+                  행동 복제
                 </button>
               </div>
             </div>
@@ -611,6 +875,66 @@ export default function RuleForm({
           />
         </>
       )}
+      {tab === "검증 조건" && (
+        <>
+          <p>
+            게임 규칙이 지켜야 할 조건을 정의하세요. 규칙 검증 V2에서 이 조건을
+            위반하는 행동 순서를 찾습니다.
+          </p>
+          {(model.obligations ?? []).map((p, i) => (
+            <fieldset
+              data-model-path={JSON.stringify(["obligations", i])}
+              key={i}
+            >
+              <legend>{p.id}</legend>
+              <Line
+                label="검증 조건 ID"
+                value={p.id}
+                onChange={(id) =>
+                  edit((m) => {
+                    m.obligations![i] = { ...p, id };
+                  })
+                }
+              />
+              <PropertyEditor
+                p={p}
+                model={model}
+                update={(v) =>
+                  edit((m) => {
+                    m.obligations![i] = v;
+                  })
+                }
+              />
+              <button
+                onClick={() =>
+                  edit(
+                    (m) => {
+                      m.obligations!.splice(i, 1);
+                    },
+                    ["obligations", i],
+                  )
+                }
+              >
+                검증 조건 제거
+              </button>
+            </fieldset>
+          ))}
+          <button
+            disabled={(model.obligations?.length ?? 0) >= 64}
+            onClick={() =>
+              edit((m) => {
+                const list = m.obligations ?? [];
+                let index = 1;
+                while (list.some((p) => p.id === "rule_" + index)) index++;
+                m.obligations = [...list, initialProperty("rule_" + index)];
+              })
+            }
+          >
+            검증 조건 추가
+          </button>
+        </>
+      )}
+      {tab === "고급" && <AdvancedRules model={model} onChange={onChange} />}
       {tab === "제약" && (
         <>
           <Words
@@ -631,7 +955,8 @@ export default function RuleForm({
               })
             }
           />
-          <Line
+          <RuleExpression
+            symbols={symbols}
             label="비교 종점"
             value={model.endpoint}
             onChange={(s) =>
@@ -640,7 +965,8 @@ export default function RuleForm({
               })
             }
           />
-          <Line
+          <RuleExpression
+            symbols={symbols}
             label="행동 종료 조건"
             value={model.terminal}
             onChange={(s) =>
@@ -649,18 +975,46 @@ export default function RuleForm({
               })
             }
           />
-          <label className="field">
-            불변식 (한 줄에 하나)
-            <textarea
-              rows={4}
-              defaultValue={(model.invariants || []).join("\n")}
-              onChange={(e) =>
-                edit((m) => {
-                  m.invariants = e.target.value.split("\n").filter(Boolean);
-                })
-              }
-            />
-          </label>
+          <h3>상태 불변식</h3>
+          {model.invariants?.map((value, i) => (
+            <fieldset
+              data-model-path={JSON.stringify(["invariants", i])}
+              key={i}
+            >
+              <legend>불변식 {i + 1}</legend>
+              <RuleExpression
+                label={"항상 성립할 식 " + (i + 1)}
+                value={value}
+                symbols={symbols}
+                onChange={(next) =>
+                  edit((m) => {
+                    m.invariants![i] = next;
+                  })
+                }
+              />
+              <button
+                onClick={() =>
+                  edit(
+                    (m) => {
+                      m.invariants!.splice(i, 1);
+                    },
+                    ["invariants", i],
+                  )
+                }
+              >
+                불변식 제거
+              </button>
+            </fieldset>
+          ))}
+          <button
+            onClick={() =>
+              edit((m) => {
+                m.invariants = [...(m.invariants ?? []), true];
+              })
+            }
+          >
+            불변식 추가
+          </button>
         </>
       )}
     </div>

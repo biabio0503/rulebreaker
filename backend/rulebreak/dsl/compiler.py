@@ -6,7 +6,7 @@ import hashlib
 import json
 import keyword
 import math
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, NoReturn
@@ -14,9 +14,9 @@ from typing import Any, NoReturn
 from pydantic import ValidationError
 
 from .expressions import BOOL, INT, Expr, TypeSpec, parse_expression
+from .properties import PropertyBinder, PropertyError, field_type
 from .schema import (
     Action,
-    BoolField,
     ContributionEffect,
     Domain,
     EnumField,
@@ -24,19 +24,11 @@ from .schema import (
     Model,
     RewardEffect,
     SetEffect,
-    StateField,
+    in_domain,
 )
 from .source import CompileError, Path, Span, load_source
 
 __all__ = ["CompileError", "Compiled", "compile_model"]
-
-
-def field_type(field: Domain | StateField) -> TypeSpec:
-    if isinstance(field, BoolField):
-        return BOOL
-    if isinstance(field, IntField):
-        return INT
-    return TypeSpec("enum", tuple(sorted(field.values)))
 
 
 def domain_size(field: Domain) -> int:
@@ -64,6 +56,7 @@ class Compiled:
 class Compiler:
     def __init__(self, model: Model, spans: dict[Path, Span]) -> None:
         self.model, self.spans = model, spans
+        self.actors = tuple(sorted(model.actors))
         self.symbols = {name: field_type(field) for name, field in model.state.items()}
         self.expressions: dict[Path, Expr] = {}
         # Enum display names survive on the editable model. The canonical tree
@@ -71,14 +64,36 @@ class Compiler:
         self.tree = model.model_dump(
             by_alias=True,
             exclude={
+                "game": True,
                 "state": {"__all__": {"labels"}},
-                "actions": {"__all__": {"params": {"__all__": {"labels"}}}},
+                "actions": {
+                    "__all__": {
+                        "description": True,
+                        "target_bindings": True,
+                        "params": {"__all__": {"labels"}},
+                    }
+                },
             },
         )
         self.action_indices = {action.id: i for i, action in enumerate(model.actions)}
 
     def error(self, path: Path, message: str) -> NoReturn:
         raise CompileError("INVALID_RULE", message, path, self.spans.get(path, (1, 1)))
+
+    def references(
+        self,
+        values: list[str],
+        choices: Collection[str],
+        path: Path,
+        message: str,
+        *,
+        unique: bool = True,
+    ) -> None:
+        seen: set[str] = set()
+        for i, value in enumerate(values):
+            if value not in choices or (unique and value in seen):
+                self.error((*path, i), message)
+            seen.add(value)
 
     def expression(
         self, path: Path, expected: TypeSpec, symbols: dict[str, TypeSpec]
@@ -87,7 +102,9 @@ class Compiler:
         for key in path[:-1]:
             container = container[key]
         try:
-            expr = parse_expression(container[path[-1]], symbols, expected)
+            expr = parse_expression(
+                container[path[-1]], symbols, expected, actors=self.actors
+            )
         except ValueError as exc:
             self.error(path, str(exc))
         self.expressions[path] = expr
@@ -96,11 +113,19 @@ class Compiler:
 
     def action(self, index: int, action: Action) -> None:
         path: Path = ("actions", index)
-        if action.actors and (
-            set(action.actors) - set(self.model.actors)
-            or len(set(action.actors)) != len(action.actors)
-        ):
-            self.error(path + ("actors",), "Choose unique declared actors.")
+        for role, parameter in (action.target_bindings or {}).items():
+            if parameter not in action.params:
+                self.error(
+                    (*path, "target_bindings", role),
+                    "Bind each target role to a declared parameter.",
+                )
+        if action.actors:
+            self.references(
+                action.actors,
+                self.actors,
+                (*path, "actors"),
+                "Choose unique declared actors.",
+            )
         if set(action.params) & self.symbols.keys():
             self.error(
                 path + ("params",),
@@ -155,6 +180,42 @@ class Compiler:
                     "Choose an identifier distinct from a reserved expression word.",
                 )
 
+    def validate_setup(self) -> None:
+        m = self.model
+        for actor in m.game.roles if m.game else ():
+            if actor not in m.actors:
+                self.error(
+                    ("game", "roles", actor), "Select a declared actor for this role."
+                )
+        for actor, setup in m.setup.items():
+            path: Path = ("setup", actor)
+            if actor not in m.actors:
+                self.error(path, "Choose a declared actor for this starting position.")
+            for name, value in setup.state.items():
+                field = m.state.get(name)
+                if field is None or field.scope != "actor":
+                    self.error(
+                        (*path, "state", name),
+                        "Choose a declared actor-scoped state field.",
+                    )
+                if not in_domain(value, field):
+                    self.error(
+                        (*path, "state", name),
+                        "Choose a starting value in the field's domain.",
+                    )
+            for name, amount in setup.contribution.items():
+                bounds = m.contribution.get(name)
+                if bounds is None or not bounds.min <= amount <= bounds.max:
+                    self.error(
+                        (*path, "contribution", name),
+                        "Choose a declared contribution and a starting amount within its bounds.",
+                    )
+            if (
+                setup.reward is not None
+                and not m.reward.min <= setup.reward <= m.reward.max
+            ):
+                self.error((*path, "reward"), "Start inside the declared reward range.")
+
     def run(self) -> Compiled:
         m = self.model
         self.validate_names(m.state, ("state",))
@@ -171,6 +232,13 @@ class Compiler:
                 )
         self.symbols.update(dict.fromkeys(m.contribution, INT))
         self.symbols["reward"] = INT
+        self.validate_setup()
+        outcomes = set()
+        for i, outcome in enumerate(m.outcomes):
+            if outcome.id in outcomes:
+                self.error(("outcomes", i, "id"), "Choose a unique outcome ID.")
+            outcomes.add(outcome.id)
+            self.expression(("outcomes", i, "when"), BOOL, self.symbols)
         names = set(self.action_indices)
         for i, name in enumerate(m.actors):
             if name in m.actors[:i]:
@@ -180,20 +248,25 @@ class Compiler:
             if action.id in seen:
                 self.error(("actions", i, "id"), "Choose a unique action ID.")
             seen.add(action.id)
-        if set(m.normal_actions) - names or len(set(m.normal_actions)) != len(
-            m.normal_actions
-        ):
-            self.error(
-                ("normal_actions",),
-                "Choose unique declared actions for the normal policy.",
-            )
+        self.references(
+            m.normal_actions,
+            names,
+            ("normal_actions",),
+            "Choose unique declared actions for the normal policy.",
+        )
         for i, steps in enumerate(m.normal_paths):
-            if len(steps) > 16 or set(steps) - names:
-                self.error(("normal_paths", i), "Choose up to 16 declared actions.")
-        if set(m.context) - set(m.state) or len(set(m.context)) != len(m.context):
-            self.error(
-                ("context",), "Choose unique state fields for the comparison context."
+            path = ("normal_paths", i)
+            if len(steps) > 16:
+                self.error((*path, 16), "Choose up to 16 declared actions.")
+            self.references(
+                steps, names, path, "Choose a declared action.", unique=False
             )
+        self.references(
+            m.context,
+            m.state,
+            ("context",),
+            "Choose unique state fields for the comparison context.",
+        )
         choices = sum(
             len(a.actors or m.actors)
             * math.prod(domain_size(p) for p in a.params.values())
@@ -239,6 +312,19 @@ class Compiler:
             }
             for j in range(len(edit.guards)):
                 self.expression(("patch_allowlist", i, "guards", j), BOOL, symbols)
+        if m.obligations:
+            binder = PropertyBinder(m)
+            seen_properties: set[str] = set()
+            for i, prop in enumerate(m.obligations):
+                if prop.id in seen_properties:
+                    self.error(
+                        ("obligations", i, "id"), "Choose a unique obligation ID."
+                    )
+                seen_properties.add(prop.id)
+                try:
+                    binder.bind(prop)
+                except PropertyError as exc:
+                    self.error(("obligations", i, *exc.field), str(exc))
         canonical = json.dumps(
             self.tree, ensure_ascii=False, sort_keys=True, separators=(",", ":")
         )

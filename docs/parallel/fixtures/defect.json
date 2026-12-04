@@ -1,0 +1,722 @@
+{
+  "format": "rulebreak.analysis-result.v1",
+  "producer_commit": "4552b146fd944e83d0410af99a95cc484f9b0795",
+  "input": {
+    "source": "schema_version: 1\nid: token-table\nactors:\n- north\n- south\nstate:\n  n:\n    type: int\n    min: 0\n    max: 2\n    initial: 0\n    scope: shared\nreward:\n  min: 0\n  max: 0\n  initial: 0\ncontribution:\n  plays:\n    min: 0\n    max: 0\n    initial: 0\nnormal_actions: []\nactions:\n- id: give\n  description: The to parameter identifies the recipient.\n  params:\n    to:\n      type: enum\n      values:\n      - north\n      - south\n      initial: south\n  guard: to != active_player\n  effects:\n  - set: n\n    value: 2\n    if: n == 0\n",
+    "contract": {
+      "mode": "reference",
+      "reference_policy": {
+        "required": [
+          "state.n"
+        ]
+      },
+      "bounds": {
+        "depth": 8,
+        "states": 32,
+        "transitions": 256,
+        "seconds": 5
+      }
+    },
+    "reference": "schema_version: 1\nid: token-table\nactors:\n- north\n- south\nstate:\n  n:\n    type: int\n    min: 0\n    max: 2\n    initial: 0\n    scope: shared\nreward:\n  min: 0\n  max: 0\n  initial: 0\ncontribution:\n  plays:\n    min: 0\n    max: 0\n    initial: 0\nnormal_actions: []\nactions:\n- id: give\n  description: The to parameter identifies the recipient.\n  params:\n    to:\n      type: enum\n      values:\n      - north\n      - south\n      initial: south\n  guard: to != active_player\n  effects:\n  - set: n\n    value: 1\n    if: n == 0\n"
+  },
+  "candidate": {
+    "model_id": "token-table",
+    "source_sha256": "cfb73bc3290d4c81c37ac587523e78e56c3a166655ebebed5381650415c8f640",
+    "initial": {
+      "north": {
+        "state": {
+          "n": 0
+        },
+        "reward": 0,
+        "contribution": {
+          "plays": 0
+        },
+        "terminal": false
+      },
+      "south": {
+        "state": {
+          "n": 0
+        },
+        "reward": 0,
+        "contribution": {
+          "plays": 0
+        },
+        "terminal": false
+      }
+    }
+  },
+  "reference": {
+    "model_id": "token-table",
+    "source_sha256": "b166bc47ddfdeae3051a468e237085f1a2aeb54c79122ae7b61ed93e32ba5707",
+    "initial": {
+      "north": {
+        "state": {
+          "n": 0
+        },
+        "reward": 0,
+        "contribution": {
+          "plays": 0
+        },
+        "terminal": false
+      },
+      "south": {
+        "state": {
+          "n": 0
+        },
+        "reward": 0,
+        "contribution": {
+          "plays": 0
+        },
+        "terminal": false
+      }
+    }
+  },
+  "analysis": {
+    "mode": "reference",
+    "status": "CONFIRMED",
+    "search_extent": "exhaustive",
+    "reason": "reachable_state_space_exhausted",
+    "bounds": {
+      "depth": 8,
+      "states": 32,
+      "seconds": 5.0,
+      "transitions": 256
+    },
+    "candidate_hash": "64c59ad39f90d07f2b7248c1cf4b7d5e0b4dbdef07ed32c0e344f6055882e71b",
+    "reference_hash": "9f3c4c4055cf286b57c02f333f7ddfac74ad36d819e21f7d80e088f4c574946d",
+    "states": 2,
+    "transitions": 8,
+    "coverage": {
+      "states": 5,
+      "permissions": 8
+    },
+    "witness": {
+      "condition": null,
+      "certainty": "CONFIRMED",
+      "kind": "state",
+      "property_id": "state.n",
+      "basis": "reference",
+      "source": "required edition observable",
+      "actor": "north",
+      "moves": [
+        {
+          "actor": "north",
+          "action": "give",
+          "params": {
+            "to": "south"
+          }
+        }
+      ],
+      "reference_moves": [
+        {
+          "actor": "north",
+          "action": "give",
+          "params": {
+            "to": "south"
+          }
+        }
+      ],
+      "expected": 1,
+      "actual": 2,
+      "observed": {
+        "edition_requirement": true,
+        "candidate_reason": "ALLOWED",
+        "reference_reason": "ALLOWED"
+      },
+      "locations": [
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          "line": 36,
+          "column": 12
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            0,
+            "if"
+          ],
+          "line": 37,
+          "column": 9
+        },
+        {
+          "side": "reference",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          "line": 36,
+          "column": 12
+        },
+        {
+          "side": "reference",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            0,
+            "if"
+          ],
+          "line": 37,
+          "column": 9
+        }
+      ],
+      "causes": [
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          "line": 36,
+          "column": 12
+        }
+      ],
+      "trace": [
+        {
+          "allowed": true,
+          "reason": "ALLOWED",
+          "before": {
+            "north": {
+              "state": {
+                "n": 0
+              },
+              "reward": 0,
+              "contribution": {
+                "plays": 0
+              },
+              "terminal": false
+            },
+            "south": {
+              "state": {
+                "n": 0
+              },
+              "reward": 0,
+              "contribution": {
+                "plays": 0
+              },
+              "terminal": false
+            }
+          },
+          "after": {
+            "north": {
+              "state": {
+                "n": 2
+              },
+              "reward": 0,
+              "contribution": {
+                "plays": 0
+              },
+              "terminal": false
+            },
+            "south": {
+              "state": {
+                "n": 2
+              },
+              "reward": 0,
+              "contribution": {
+                "plays": 0
+              },
+              "terminal": false
+            }
+          }
+        }
+      ],
+      "reference_trace": [
+        {
+          "allowed": true,
+          "reason": "ALLOWED",
+          "before": {
+            "north": {
+              "state": {
+                "n": 0
+              },
+              "reward": 0,
+              "contribution": {
+                "plays": 0
+              },
+              "terminal": false
+            },
+            "south": {
+              "state": {
+                "n": 0
+              },
+              "reward": 0,
+              "contribution": {
+                "plays": 0
+              },
+              "terminal": false
+            }
+          },
+          "after": {
+            "north": {
+              "state": {
+                "n": 1
+              },
+              "reward": 0,
+              "contribution": {
+                "plays": 0
+              },
+              "terminal": false
+            },
+            "south": {
+              "state": {
+                "n": 1
+              },
+              "reward": 0,
+              "contribution": {
+                "plays": 0
+              },
+              "terminal": false
+            }
+          }
+        }
+      ],
+      "initial": {
+        "north": {
+          "state": {
+            "n": 0
+          },
+          "reward": 0,
+          "contribution": {
+            "plays": 0
+          },
+          "terminal": false
+        },
+        "south": {
+          "state": {
+            "n": 0
+          },
+          "reward": 0,
+          "contribution": {
+            "plays": 0
+          },
+          "terminal": false
+        }
+      },
+      "reference_initial": {
+        "north": {
+          "state": {
+            "n": 0
+          },
+          "reward": 0,
+          "contribution": {
+            "plays": 0
+          },
+          "terminal": false
+        },
+        "south": {
+          "state": {
+            "n": 0
+          },
+          "reward": 0,
+          "contribution": {
+            "plays": 0
+          },
+          "terminal": false
+        }
+      },
+      "loop_start": null,
+      "certificate": null
+    },
+    "dependent_observations": {},
+    "findings": [
+      {
+        "condition": null,
+        "certainty": "CONFIRMED",
+        "kind": "state",
+        "property_id": "state.n",
+        "basis": "reference",
+        "source": "required edition observable",
+        "actor": "north",
+        "moves": [
+          {
+            "actor": "north",
+            "action": "give",
+            "params": {
+              "to": "south"
+            }
+          }
+        ],
+        "reference_moves": [
+          {
+            "actor": "north",
+            "action": "give",
+            "params": {
+              "to": "south"
+            }
+          }
+        ],
+        "expected": 1,
+        "actual": 2,
+        "observed": {
+          "edition_requirement": true,
+          "candidate_reason": "ALLOWED",
+          "reference_reason": "ALLOWED"
+        },
+        "locations": [
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              0,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 36,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              0,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": 37,
+            "column": 9
+          },
+          {
+            "side": "reference",
+            "path": [
+              "actions",
+              0,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 36,
+            "column": 12
+          },
+          {
+            "side": "reference",
+            "path": [
+              "actions",
+              0,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": 37,
+            "column": 9
+          }
+        ],
+        "causes": [
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              0,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 36,
+            "column": 12
+          }
+        ],
+        "trace": [
+          {
+            "allowed": true,
+            "reason": "ALLOWED",
+            "before": {
+              "north": {
+                "state": {
+                  "n": 0
+                },
+                "reward": 0,
+                "contribution": {
+                  "plays": 0
+                },
+                "terminal": false
+              },
+              "south": {
+                "state": {
+                  "n": 0
+                },
+                "reward": 0,
+                "contribution": {
+                  "plays": 0
+                },
+                "terminal": false
+              }
+            },
+            "after": {
+              "north": {
+                "state": {
+                  "n": 2
+                },
+                "reward": 0,
+                "contribution": {
+                  "plays": 0
+                },
+                "terminal": false
+              },
+              "south": {
+                "state": {
+                  "n": 2
+                },
+                "reward": 0,
+                "contribution": {
+                  "plays": 0
+                },
+                "terminal": false
+              }
+            }
+          }
+        ],
+        "reference_trace": [
+          {
+            "allowed": true,
+            "reason": "ALLOWED",
+            "before": {
+              "north": {
+                "state": {
+                  "n": 0
+                },
+                "reward": 0,
+                "contribution": {
+                  "plays": 0
+                },
+                "terminal": false
+              },
+              "south": {
+                "state": {
+                  "n": 0
+                },
+                "reward": 0,
+                "contribution": {
+                  "plays": 0
+                },
+                "terminal": false
+              }
+            },
+            "after": {
+              "north": {
+                "state": {
+                  "n": 1
+                },
+                "reward": 0,
+                "contribution": {
+                  "plays": 0
+                },
+                "terminal": false
+              },
+              "south": {
+                "state": {
+                  "n": 1
+                },
+                "reward": 0,
+                "contribution": {
+                  "plays": 0
+                },
+                "terminal": false
+              }
+            }
+          }
+        ],
+        "initial": {
+          "north": {
+            "state": {
+              "n": 0
+            },
+            "reward": 0,
+            "contribution": {
+              "plays": 0
+            },
+            "terminal": false
+          },
+          "south": {
+            "state": {
+              "n": 0
+            },
+            "reward": 0,
+            "contribution": {
+              "plays": 0
+            },
+            "terminal": false
+          }
+        },
+        "reference_initial": {
+          "north": {
+            "state": {
+              "n": 0
+            },
+            "reward": 0,
+            "contribution": {
+              "plays": 0
+            },
+            "terminal": false
+          },
+          "south": {
+            "state": {
+              "n": 0
+            },
+            "reward": 0,
+            "contribution": {
+              "plays": 0
+            },
+            "terminal": false
+          }
+        },
+        "loop_start": null,
+        "certificate": null
+      }
+    ],
+    "impacts": [
+      {
+        "severity": "medium",
+        "reason": "observable_rule_violation"
+      }
+    ],
+    "evidence_hashes": [
+      "21d56936a994937b613fe576d4fceaea8ac6174f6fdfaaa579c7d28309e68277"
+    ]
+  },
+  "finding_details": [
+    {
+      "finding_id": "F-1",
+      "evidence_sha256": "21d56936a994937b613fe576d4fceaea8ac6174f6fdfaaa579c7d28309e68277",
+      "candidate_steps": [
+        {
+          "targets": [
+            {
+              "role": "recipient",
+              "parameter": "to",
+              "value": "south"
+            }
+          ],
+          "changed_state_variables": {
+            "north": [
+              "n"
+            ],
+            "south": [
+              "n"
+            ]
+          },
+          "execution": {
+            "guard": true,
+            "effects": [
+              {
+                "rule_id": "give.effects.0",
+                "condition": true,
+                "fired": true,
+                "reward_delta": 0,
+                "contribution_delta": {},
+                "assignment": [
+                  "n",
+                  2
+                ]
+              }
+            ]
+          },
+          "locations": [
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              "line": 36,
+              "column": 12
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                0,
+                "effects",
+                0,
+                "if"
+              ],
+              "line": 37,
+              "column": 9
+            }
+          ]
+        }
+      ],
+      "reference_steps": [
+        {
+          "targets": [
+            {
+              "role": "recipient",
+              "parameter": "to",
+              "value": "south"
+            }
+          ],
+          "changed_state_variables": {
+            "north": [
+              "n"
+            ],
+            "south": [
+              "n"
+            ]
+          },
+          "execution": {
+            "guard": true,
+            "effects": [
+              {
+                "rule_id": "give.effects.0",
+                "condition": true,
+                "fired": true,
+                "reward_delta": 0,
+                "contribution_delta": {},
+                "assignment": [
+                  "n",
+                  1
+                ]
+              }
+            ]
+          },
+          "locations": [
+            {
+              "side": "reference",
+              "path": [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              "line": 36,
+              "column": 12
+            },
+            {
+              "side": "reference",
+              "path": [
+                "actions",
+                0,
+                "effects",
+                0,
+                "if"
+              ],
+              "line": 37,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

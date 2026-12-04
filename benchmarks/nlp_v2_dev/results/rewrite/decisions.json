@@ -1,0 +1,162 @@
+{
+  "historical/alternation": {
+    "reason": "controlled_parse_failed",
+    "seconds": 3.256
+  },
+  "historical/bonus": {
+    "reason": "controlled_parse_failed",
+    "seconds": 1.841
+  },
+  "historical/chips": {
+    "reason": "controlled_parse_failed",
+    "seconds": 1.987
+  },
+  "historical/dice": {
+    "reason": "controlled_parse_failed",
+    "seconds": 1.846
+  },
+  "historical/exchange": {
+    "reason": "controlled_parse_failed",
+    "seconds": 1.799
+  },
+  "historical/gate": {
+    "reason": "controlled_parse_failed",
+    "seconds": 2.209
+  },
+  "historical/reserve": {
+    "reason": "amount_evidence",
+    "seconds": 2.299
+  },
+  "historical/reward": {
+    "reason": "controlled_parse_failed",
+    "seconds": 1.491
+  },
+  "new/02f852ffc7e866": {
+    "reason": "controlled_parse_failed",
+    "seconds": 1.807
+  },
+  "new/060d132c4d4b22": {
+    "reason": "amount_evidence",
+    "seconds": 2.19
+  },
+  "new/0fe9e6000d9d14": {
+    "reason": "controlled_parse_failed",
+    "seconds": 1.831
+  },
+  "new/1029b47b68d703": {
+    "reason": "controlled_parse_failed",
+    "seconds": 3.228
+  },
+  "new/121f8d89a6e2dc": {
+    "reason": "source_coverage",
+    "seconds": 2.179
+  },
+  "new/13bd951469f1d8": {
+    "reason": "controlled_parse_failed",
+    "seconds": 2.475
+  },
+  "new/181a13dd3bd88b": {
+    "reason": "source_coverage",
+    "seconds": 1.559
+  },
+  "new/241e3e07f266c6": {
+    "reason": "controlled_parse_failed",
+    "seconds": 2.73
+  },
+  "new/259d936507b146": {
+    "reason": "controlled_parse_failed",
+    "seconds": 2.071
+  },
+  "new/386bb70f9acb9e": {
+    "reason": "source_coverage",
+    "seconds": 2.155
+  },
+  "new/397cab689bcb02": {
+    "reason": "source_coverage",
+    "seconds": 1.991
+  },
+  "new/3d4c50a5359b50": {
+    "reason": "controlled_parse_failed",
+    "seconds": 1.698
+  },
+  "new/41381ad148dd98": {
+    "reason": "controlled_parse_failed",
+    "seconds": 2.212
+  },
+  "new/4357cb73a054ea": {
+    "reason": "controlled_parse_failed",
+    "seconds": 1.518
+  },
+  "new/4cba3dd6f9e3f8": {
+    "reason": "source_coverage",
+    "seconds": 1.47
+  },
+  "new/736e6f381a3cdc": {
+    "reason": "controlled_parse_failed",
+    "seconds": 1.715
+  },
+  "new/8b3ed9753a1c09": {
+    "reason": "controlled_parse_failed",
+    "seconds": 2.03
+  },
+  "new/910417c29d5d12": {
+    "reason": "controlled_parse_failed",
+    "seconds": 1.783
+  },
+  "new/979ffe5620e47d": {
+    "reason": "amount_evidence",
+    "seconds": 1.815
+  },
+  "new/b5df687a974aad": {
+    "reason": "controlled_parse_failed",
+    "seconds": 1.652
+  },
+  "new/c6f2991f0467b7": {
+    "reason": "amount_evidence",
+    "seconds": 1.994
+  },
+  "new/c826fc810b351c": {
+    "reason": "source_coverage",
+    "seconds": 2.009
+  },
+  "new/c99330c1fdcaeb": {
+    "reason": "source_coverage",
+    "seconds": 2.759
+  },
+  "new/d332ddbf075c9a": {
+    "reason": "source_coverage",
+    "seconds": 3.707
+  },
+  "new/e130bb906d37e8": {
+    "reason": "amount_evidence",
+    "seconds": 3.302
+  },
+  "new/e68b73004136ce": {
+    "reason": "controlled_parse_failed",
+    "seconds": 2.999
+  },
+  "new/e8c38bd90da277": {
+    "reason": "amount_evidence",
+    "seconds": 3.083
+  },
+  "new/ece6d6e1ff5208": {
+    "reason": "controlled_parse_failed",
+    "seconds": 2.194
+  },
+  "new/ef5bee38bd179e": {
+    "reason": "controlled_parse_failed",
+    "seconds": 2.313
+  },
+  "new/fb7526b0e77bef": {
+    "reason": "amount_evidence",
+    "seconds": 2.04
+  },
+  "new/fc21c5fe86eaac": {
+    "reason": "controlled_parse_failed",
+    "seconds": 1.826
+  },
+  "new/fdcc9e2baef8a1": {
+    "reason": "controlled_parse_failed",
+    "seconds": 3.072
+  }
+}

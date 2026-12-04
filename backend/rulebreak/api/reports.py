@@ -34,7 +34,7 @@ def report(
     record = assemble(rev.project_id, rev.sha256, job.model_dump(), related)
     if job.engine_version != ENGINE_VERSION:
         record.limitations.append(
-            "이 기록은 이전 엔진에서 생성했습니다. 현재 버전으로 다시 검증해야 패치를 적용할 수 있습니다."
+            "이 기록은 이전 엔진에서 생성했습니다. 기록된 엔진 버전과 탐색 범위에서 결과를 해석하세요."
         )
     headers = {
         "Content-Disposition": f'attachment; filename="rulebreak-{job.id}.{format}"'

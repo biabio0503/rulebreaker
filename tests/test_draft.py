@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
-from rulebreak.api.main import create_app
+from rulebreak.api.main import create_legacy_app
 from rulebreak.dsl.compiler import compile_model
 from rulebreak.engine import Engine, Move
 
@@ -14,7 +14,7 @@ AMBIGUOUS = "출석할 때마다 10점, 첫 출석에 보너스 20점"
 @pytest.fixture()
 def c(tmp_path: Path):
     with TestClient(
-        create_app(tmp_path / "data.sqlite3"), base_url="http://127.0.0.1:8000"
+        create_legacy_app(tmp_path / "data.sqlite3"), base_url="http://127.0.0.1:8000"
     ) as client:
         yield client
 

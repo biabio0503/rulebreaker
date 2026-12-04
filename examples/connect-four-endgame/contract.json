@@ -1,0 +1,24 @@
+{
+  "goldens": [
+    {
+      "id": "red-winning-drop",
+      "actor": "red",
+      "intent": "빨강이 4열을 채워 대각선을 완성하면 금색의 다음 수는 거부된다.",
+      "actions": [
+        {"actor": "red", "action": "drop_red", "params": {"column": "c4"}},
+        {"actor": "gold", "action": "drop_gold", "params": {"column": "c1"}}
+      ],
+      "expected": {"terminal": true, "outcome": "win", "allowed": [true, false], "reward": 0, "contribution": {"moves": 0}, "state": {"turn": "gold", "top_1": "empty", "top_4": "red", "top_6": "empty", "top_7": "empty"}}
+    },
+    {
+      "id": "gold-second-move",
+      "actor": "gold",
+      "intent": "빨강이 1열을 선택한 뒤 금색은 비어 있는 4열에 정상적으로 둘 수 있다.",
+      "actions": [
+        {"actor": "red", "action": "drop_red", "params": {"column": "c1"}},
+        {"actor": "gold", "action": "drop_gold", "params": {"column": "c4"}}
+      ],
+      "expected": {"terminal": false, "outcome": "undecided", "allowed": [true, true], "reward": 0, "contribution": {"moves": 0}, "state": {"turn": "red", "top_1": "red", "top_4": "gold", "top_6": "empty", "top_7": "empty"}}
+    }
+  ]
+}

@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 from fastapi.testclient import TestClient
-from rulebreak.api.main import create_app
+from rulebreak.api.main import create_legacy_app
 from rulebreak.drafts.templates import draft_text
 from rulebreak.dsl.compiler import CompileError, compile_model
 from rulebreak.engine import Engine, Move
@@ -68,7 +68,9 @@ def test_public_event_binds_roles_to_their_exact_original_spans(sentence, cause,
 
 
 def test_edit_save_and_readback_keep_labels_and_legacy_digest(tmp_path: Path):
-    with TestClient(create_app(tmp_path / "db"), base_url="http://127.0.0.1:8000") as c:
+    with TestClient(
+        create_legacy_app(tmp_path / "db"), base_url="http://127.0.0.1:8000"
+    ) as c:
         (candidate,) = c.post("/api/v1/draft", json={"text": FIRST}).json()[
             "candidates"
         ]

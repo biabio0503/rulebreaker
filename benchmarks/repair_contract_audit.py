@@ -7,7 +7,7 @@ import yaml
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from oracle import Reference
-from rulebreak.api.board import router
+from rulebreak.api import board
 
 
 def request(client, path, data):
@@ -135,7 +135,10 @@ def depth_case(client):
 
 if __name__ == "__main__":
     api = FastAPI()
-    api.include_router(router)
+    api.include_router(board.router)
+    # Earlier product snapshots served repair on the board router itself.
+    if hasattr(board, "legacy_router"):
+        api.include_router(board.legacy_router)
     with TestClient(api) as client:
         modes, boundary = bank_case(client)
         print(

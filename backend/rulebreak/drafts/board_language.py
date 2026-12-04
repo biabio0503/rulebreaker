@@ -230,6 +230,8 @@ class Clause:
     end: int
     noun_spans: dict[str, tuple[int, int]] = field(default_factory=dict)
 
+    clarification_spans: tuple[tuple[int, int], ...] = ()
+
     def count(self, key: str = "n") -> int:
         return parse_count(self.values[key])
 
@@ -288,7 +290,6 @@ def read_clauses(
     if len(text) > 4000:
         raise ValueError("규칙 문서는 4,000자 이하로 입력하세요.")
     clauses = []
-    errors = []
     for part in re.finditer(r"[^.。;\n]+", text):
         value = part.group().strip()
         if not value:
@@ -310,12 +311,9 @@ def read_clauses(
                 break
         else:
             rule = conditional(value, start)
-            if rule is None:
-                errors.append(f"«{value}»")
-            else:
-                clauses.append(rule)
-    if errors:
-        raise ValueError("지원하지 않는 규칙 문장이 있습니다. " + " / ".join(errors))
+            clauses.append(
+                rule or Clause("unparsed", {}, value, start, start + len(value))
+            )
     if not clauses:
         raise ValueError("초기 상태와 허용되는 행동을 문장으로 입력하세요.")
     return clauses

@@ -1,8 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { api, type Job } from "../api/client";
-import { isRunning } from "../api/hunt";
-import { Badge, ErrorBox, Inspector, Intro } from "../components/UI";
-import type { ScreenProps } from "../workspace";
+import { ErrorBox, Inspector, Intro } from "../components/UI";
 
 export function useResource<T>(
   key: string | null,
@@ -65,54 +62,6 @@ export function useAction() {
   };
 }
 
-export function useReviewJob(
-  props: ScreenProps,
-  field: "patch" | "verification",
-) {
-  const { revision, runs, selection, setSelection } = props;
-  const kind = field === "patch" ? "patch" : "verify";
-  const jobs = runs.filter(
-    (r) => r.revision_id === revision.id && r.kind === kind,
-  );
-  const selected =
-    selection[field]?.revision_id === revision.id ? selection[field] : null;
-  const id = selected?.id ?? jobs[0]?.id;
-  const [error, setError] = useState<unknown>(null);
-  const [retry, setRetry] = useState(0);
-  const refresh = useRef(props.refreshRuns);
-  refresh.current = props.refreshRuns;
-  useEffect(() => {
-    setError(null);
-    if (!id || (selected && !isRunning(selected))) return;
-    const ctl = new AbortController();
-    let timer: number;
-    const poll = async () => {
-      try {
-        const job = await api.job(id, ctl.signal);
-        if (ctl.signal.aborted) return;
-        setSelection((v) => ({ ...v, [field]: job }));
-        if (isRunning(job)) timer = window.setTimeout(poll, 350);
-        else await refresh.current();
-      } catch (e) {
-        if (!ctl.signal.aborted) setError(e);
-      }
-    };
-    void poll();
-    return () => {
-      ctl.abort();
-      window.clearTimeout(timer);
-    };
-  }, [field, id, selected?.status, setSelection, retry]);
-  const save = (job: Job) => setSelection((v) => ({ ...v, [field]: job }));
-  return {
-    job: selected,
-    jobs,
-    save,
-    error,
-    retry: () => setRetry((n) => n + 1),
-  };
-}
-
 export function Shell({
   title,
   description,
@@ -148,21 +97,6 @@ export function Problem({
       <ErrorBox error={error} />
       {retry && <button onClick={retry}>다시 불러오기</button>}
     </div>
-  );
-}
-export function Status({ value }: { value: string }) {
-  return (
-    <Badge
-      tone={
-        ["PASS", "COMPLETE"].includes(value)
-          ? "good"
-          : ["FAIL", "FAILED"].includes(value)
-            ? "bad"
-            : "warn"
-      }
-    >
-      {value}
-    </Badge>
   );
 }
 export function Sources({

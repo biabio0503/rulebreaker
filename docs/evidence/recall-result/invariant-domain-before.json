@@ -1,0 +1,334 @@
+{
+  "backend_sha256": "8d43aed24b4a818d501d79bfe1718779d87a6faa73d4c09fac95213a9c0ec323",
+  "modes": {
+    "rules": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "confirmed_witnesses": 8,
+      "normal_cases": 4,
+      "normal_alarms": 0,
+      "any_violation_expected": 8,
+      "any_violation_recovered": 8
+    },
+    "intent": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "confirmed_witnesses": 8,
+      "normal_cases": 4,
+      "normal_alarms": 0,
+      "any_violation_expected": 8,
+      "any_violation_recovered": 8
+    }
+  },
+  "rows": [
+    {
+      "mode": "rules",
+      "scenario": "normal",
+      "lower_literal": 1,
+      "depth": 1,
+      "any_violation_expected": false,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": []
+    },
+    {
+      "mode": "rules",
+      "scenario": "normal",
+      "lower_literal": 1,
+      "depth": 2,
+      "any_violation_expected": false,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": []
+    },
+    {
+      "mode": "rules",
+      "scenario": "normal",
+      "lower_literal": 3,
+      "depth": 1,
+      "any_violation_expected": false,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": []
+    },
+    {
+      "mode": "rules",
+      "scenario": "normal",
+      "lower_literal": 3,
+      "depth": 2,
+      "any_violation_expected": false,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": []
+    },
+    {
+      "mode": "rules",
+      "scenario": "mismatch_only",
+      "lower_literal": 1,
+      "depth": 1,
+      "any_violation_expected": true,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": [
+        [
+          "dispatch"
+        ]
+      ]
+    },
+    {
+      "mode": "rules",
+      "scenario": "mismatch_only",
+      "lower_literal": 1,
+      "depth": 2,
+      "any_violation_expected": true,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": [
+        [
+          "dispatch"
+        ]
+      ]
+    },
+    {
+      "mode": "rules",
+      "scenario": "mismatch_only",
+      "lower_literal": 3,
+      "depth": 1,
+      "any_violation_expected": true,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": [
+        [
+          "dispatch"
+        ]
+      ]
+    },
+    {
+      "mode": "rules",
+      "scenario": "mismatch_only",
+      "lower_literal": 3,
+      "depth": 2,
+      "any_violation_expected": true,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": [
+        [
+          "dispatch"
+        ]
+      ]
+    },
+    {
+      "mode": "rules",
+      "scenario": "compound",
+      "lower_literal": 1,
+      "depth": 1,
+      "any_violation_expected": true,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": [
+        [
+          "dispatch"
+        ]
+      ]
+    },
+    {
+      "mode": "rules",
+      "scenario": "compound",
+      "lower_literal": 1,
+      "depth": 2,
+      "any_violation_expected": true,
+      "out_of_domain_expected": true,
+      "out_of_domain_recovered": false,
+      "submitted": [
+        [
+          "dispatch"
+        ]
+      ]
+    },
+    {
+      "mode": "rules",
+      "scenario": "compound",
+      "lower_literal": 3,
+      "depth": 1,
+      "any_violation_expected": true,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": [
+        [
+          "dispatch"
+        ]
+      ]
+    },
+    {
+      "mode": "rules",
+      "scenario": "compound",
+      "lower_literal": 3,
+      "depth": 2,
+      "any_violation_expected": true,
+      "out_of_domain_expected": true,
+      "out_of_domain_recovered": false,
+      "submitted": [
+        [
+          "dispatch"
+        ]
+      ]
+    },
+    {
+      "mode": "intent",
+      "scenario": "normal",
+      "lower_literal": 1,
+      "depth": 1,
+      "any_violation_expected": false,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": []
+    },
+    {
+      "mode": "intent",
+      "scenario": "normal",
+      "lower_literal": 1,
+      "depth": 2,
+      "any_violation_expected": false,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": []
+    },
+    {
+      "mode": "intent",
+      "scenario": "normal",
+      "lower_literal": 3,
+      "depth": 1,
+      "any_violation_expected": false,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": []
+    },
+    {
+      "mode": "intent",
+      "scenario": "normal",
+      "lower_literal": 3,
+      "depth": 2,
+      "any_violation_expected": false,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": []
+    },
+    {
+      "mode": "intent",
+      "scenario": "mismatch_only",
+      "lower_literal": 1,
+      "depth": 1,
+      "any_violation_expected": true,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": [
+        [
+          "dispatch"
+        ]
+      ]
+    },
+    {
+      "mode": "intent",
+      "scenario": "mismatch_only",
+      "lower_literal": 1,
+      "depth": 2,
+      "any_violation_expected": true,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": [
+        [
+          "dispatch"
+        ]
+      ]
+    },
+    {
+      "mode": "intent",
+      "scenario": "mismatch_only",
+      "lower_literal": 3,
+      "depth": 1,
+      "any_violation_expected": true,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": [
+        [
+          "dispatch"
+        ]
+      ]
+    },
+    {
+      "mode": "intent",
+      "scenario": "mismatch_only",
+      "lower_literal": 3,
+      "depth": 2,
+      "any_violation_expected": true,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": [
+        [
+          "dispatch"
+        ]
+      ]
+    },
+    {
+      "mode": "intent",
+      "scenario": "compound",
+      "lower_literal": 1,
+      "depth": 1,
+      "any_violation_expected": true,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": [
+        [
+          "dispatch"
+        ]
+      ]
+    },
+    {
+      "mode": "intent",
+      "scenario": "compound",
+      "lower_literal": 1,
+      "depth": 2,
+      "any_violation_expected": true,
+      "out_of_domain_expected": true,
+      "out_of_domain_recovered": false,
+      "submitted": [
+        [
+          "dispatch"
+        ]
+      ]
+    },
+    {
+      "mode": "intent",
+      "scenario": "compound",
+      "lower_literal": 3,
+      "depth": 1,
+      "any_violation_expected": true,
+      "out_of_domain_expected": false,
+      "out_of_domain_recovered": false,
+      "submitted": [
+        [
+          "dispatch"
+        ]
+      ]
+    },
+    {
+      "mode": "intent",
+      "scenario": "compound",
+      "lower_literal": 3,
+      "depth": 2,
+      "any_violation_expected": true,
+      "out_of_domain_expected": true,
+      "out_of_domain_recovered": false,
+      "submitted": [
+        [
+          "dispatch"
+        ]
+      ]
+    }
+  ],
+  "elapsed_seconds": 0.165
+}

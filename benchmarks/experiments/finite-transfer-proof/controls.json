@@ -1,0 +1,118 @@
+[
+  {
+    "product": "d33cf6503c84ddad9e8c150fa2485d295596e3d1",
+    "controls": {
+      "shared": {
+        "status": "CANDIDATES",
+        "protected_steps": 4,
+        "original_steps": null,
+        "contract_steps": null
+      },
+      "actor-local": {
+        "status": "CANDIDATES",
+        "protected_steps": 12,
+        "original_steps": null,
+        "contract_steps": null
+      },
+      "receipt": {
+        "status": "CANDIDATES",
+        "protected_steps": 8,
+        "original_steps": null,
+        "contract_steps": null
+      },
+      "unmarked": {
+        "status": "CANDIDATES",
+        "protected_steps": 4,
+        "original_steps": null,
+        "contract_steps": null
+      }
+    }
+  },
+  {
+    "product": "ed42483d4a55bbadd94514487870497171680885",
+    "controls": {
+      "shared": {
+        "status": "NEEDS_PROTECTION_EVIDENCE",
+        "protected_steps": 4,
+        "original_steps": 0,
+        "contract_steps": null
+      },
+      "actor-local": {
+        "status": "NEEDS_PROTECTION_EVIDENCE",
+        "protected_steps": 12,
+        "original_steps": 0,
+        "contract_steps": null
+      },
+      "receipt": {
+        "status": "NEEDS_PROTECTION_EVIDENCE",
+        "protected_steps": 8,
+        "original_steps": 0,
+        "contract_steps": null
+      },
+      "unmarked": {
+        "status": "NEEDS_PROTECTION_EVIDENCE",
+        "protected_steps": 4,
+        "original_steps": 0,
+        "contract_steps": null
+      }
+    }
+  },
+  {
+    "product": "2d3041095afb755accbd9d2987e393c183cbcf66",
+    "controls": {
+      "shared": {
+        "status": "NEEDS_PROTECTION_EVIDENCE",
+        "protected_steps": 4,
+        "original_steps": 0,
+        "contract_steps": 0
+      },
+      "actor-local": {
+        "status": "NEEDS_PROTECTION_EVIDENCE",
+        "protected_steps": 12,
+        "original_steps": 0,
+        "contract_steps": 0
+      },
+      "receipt": {
+        "status": "NEEDS_PROTECTION_EVIDENCE",
+        "protected_steps": 8,
+        "original_steps": 0,
+        "contract_steps": 0
+      },
+      "unmarked": {
+        "status": "NEEDS_PROTECTION_EVIDENCE",
+        "protected_steps": 4,
+        "original_steps": 0,
+        "contract_steps": 0
+      }
+    }
+  },
+  {
+    "product": "360a6717d1e75c5e14a99c60ded63092579df4c6",
+    "controls": {
+      "shared": {
+        "status": "CANDIDATES",
+        "protected_steps": 4,
+        "original_steps": 0,
+        "contract_steps": 4
+      },
+      "actor-local": {
+        "status": "CANDIDATES",
+        "protected_steps": 12,
+        "original_steps": 0,
+        "contract_steps": 12
+      },
+      "receipt": {
+        "status": "NEEDS_PROTECTION_EVIDENCE",
+        "protected_steps": 8,
+        "original_steps": 0,
+        "contract_steps": 0
+      },
+      "unmarked": {
+        "status": "NEEDS_PROTECTION_EVIDENCE",
+        "protected_steps": 4,
+        "original_steps": 0,
+        "contract_steps": 0
+      }
+    }
+  }
+]

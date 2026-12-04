@@ -18,10 +18,25 @@ def test_golden_traces(folder):
     contract = json.loads(folder.with_name("contract.json").read_text())
     engine = Engine(compile_model(folder.read_text()))
     for golden in contract["goldens"]:
-        trace = engine.replay(
-            [Move(contract["actor"], name) for name in golden["actions"]]
-        )
-        final = engine.snapshot(trace.final, contract["actor"])
+        actor = golden.get("actor") or contract["actor"]
+        moves = [
+            Move(actor, action)
+            if isinstance(action, str)
+            else Move(
+                action["actor"],
+                action["action"],
+                tuple(action.get("params", {}).items()),
+            )
+            for action in golden["actions"]
+        ]
+        trace = engine.replay(moves)
+        final = engine.snapshot(trace.final, actor)
+        if "outcome" in golden["expected"]:
+            assert (engine.outcome(trace.final, actor) or "undecided") == golden[
+                "expected"
+            ]["outcome"]
+        if "terminal" in golden["expected"]:
+            assert engine.terminal(trace.final, actor) == golden["expected"]["terminal"]
         assert [s.allowed for s in trace.steps] == golden["expected"]["allowed"]
         for key in ("state", "contribution", "reward"):
             assert final[key] == golden["expected"][key]
@@ -229,3 +244,28 @@ def test_effect_attribution_from_snapshot():
     assert engine.initial == trace.steps[0].before and hash(trace.final) == hash(
         engine.replay(s.move for s in trace.steps).final
     )
+
+
+def test_search_siblings_reuse_only_state_and_actor_inputs():
+    compiled = compile_model(yaml.safe_dump(two_actor_source()))
+    cached = Engine(compiled, reuse_step_inputs=True)
+    source = cached.initial
+    ordinary = Engine(compiled)
+    # Visit sibling choices on one source, including a failed commit. Then
+    # revisit an earlier source and switch actors on an actor-terminal world.
+    one = cached.step(source, work("ada", 1)).after
+    two = cached.step(source, work("ada", 2)).after
+    for state, move, reason in (
+        (one, work("ada", 2), "OUT_OF_RANGE"),
+        (one, work("ada", 1, "red"), "ALLOWED"),
+        (source, work("ada", 0), "GUARD_FALSE"),
+        (source, work("ada", 2), "ALLOWED"),
+        (two, work("ada", 3), "PARAMETER"),
+        (two, work("ada", 1), "TERMINAL"),
+        (two, work("zoe", 1), "ALLOWED"),
+        (two, Move("zoe", "absent"), "UNKNOWN_ACTION"),
+    ):
+        actual = cached.step(state, move)
+        assert actual.reason == reason
+        assert actual == ordinary.step(state, move)
+    assert source == ordinary.initial

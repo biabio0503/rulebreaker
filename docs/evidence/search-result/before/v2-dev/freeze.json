@@ -1,0 +1,14 @@
+{
+  "panel": "new",
+  "split": "dev",
+  "requested_revision": "66ea8a61083191aacbeb9c1b45a149464db919d8",
+  "repair_requested": false,
+  "count": 21,
+  "contract_sha256": "ccecfb13153523d7a2683a8ef3810aeee892aa1ff39eb60e8278da8c747240d3",
+  "backend_sha256": "9ee4db5b8b2fe1e662383a9f0167cb3c7ed5ca0a96369c7d5857ccb3e779e3f5",
+  "input_sha256": "a026802cdb391506b20aa11400ac8f9006e609455e776151489e34748971ec0d",
+  "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+  "raw_sha256": "043188630d76a8506c7c20df96fa4ad1f99753119e6b9d8b1f89dbc9f8889a53",
+  "workers": 1,
+  "worker_sha256": "095ef235b67f952981b1c84b4a8337fe2821178c5a164b8a6aa5737b91ed9557"
+}

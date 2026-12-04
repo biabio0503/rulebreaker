@@ -1,7 +1,9 @@
 """Run bounded analyses for local synthetic reward policies."""
 
+from __future__ import annotations
+
 from dataclasses import asdict
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from fastapi import APIRouter, Request
 
@@ -27,13 +29,15 @@ from rulebreak.blame.replay import BlameEntry, replay_pair
 from rulebreak.dsl.compiler import compile_model
 from rulebreak.engine import Engine
 from rulebreak.graph.dependencies import build_graph
-from rulebreak.patch import GoldenCase, synthesize
 from rulebreak.search import Hunt, Pair, Witness, run_hunt, signature
 from rulebreak.storage.store import Store
-from rulebreak.verify import verify
 from rulebreak.worker.manager import ENGINE_VERSION, JobOutcome, Manager
 
+if TYPE_CHECKING:
+    from rulebreak.patch.scenarios import GoldenCase
+
 router = APIRouter(prefix="/api/v1")
+legacy_router = APIRouter(prefix="/api/v1")
 
 
 def store(request: Request) -> Store:
@@ -218,6 +222,8 @@ def saved_hunt(engine: Engine, data: dict[str, Any]) -> Hunt:
 
 
 def cases_for(revision: Revision) -> tuple[GoldenCase, ...]:
+    from rulebreak.patch.scenarios import GoldenCase
+
     return tuple(
         GoldenCase.from_data(g.model_dump(), revision.ast.actors[0])
         for g in revision.goldens
@@ -225,6 +231,8 @@ def cases_for(revision: Revision) -> tuple[GoldenCase, ...]:
 
 
 def patch_work(revision: Revision, payload: dict[str, Any]) -> JobOutcome:
+    from rulebreak.patch import synthesize
+
     engine = revision_engine(revision)
     prior = saved_hunt(engine, payload["baseline"])
     result = synthesize(
@@ -246,7 +254,7 @@ def patch_work(revision: Revision, payload: dict[str, Any]) -> JobOutcome:
     )
 
 
-@router.post("/runs/patch", status_code=202)
+@legacy_router.post("/runs/patch", status_code=202)
 def patch(body: PatchRequest, request: Request) -> Job:
     parent = checked_job(request, body.hunt_id, "hunt", body.revision_id)
     payload = body.model_dump() | {"baseline": parent.result}
@@ -272,6 +280,8 @@ def stored_candidate(job: Job, fingerprint: str) -> dict[str, Any]:
 
 
 def verify_work(revision: Revision, payload: dict[str, Any]) -> JobOutcome:
+    from rulebreak.verify import verify
+
     engine = revision_engine(revision)
     candidate = compile_model(payload["source"])
     if candidate.digest != payload["candidate_hash"]:
@@ -295,7 +305,7 @@ def verify_work(revision: Revision, payload: dict[str, Any]) -> JobOutcome:
     return JobOutcome(data)
 
 
-@router.post("/runs/verify", status_code=202)
+@legacy_router.post("/runs/verify", status_code=202)
 def verify_request(body: VerifyRequest, request: Request) -> Job:
     patch_job = checked_job(request, body.patch_run_id, "patch", body.revision_id)
     candidate = stored_candidate(patch_job, body.candidate_hash)
@@ -323,7 +333,7 @@ def verification_evidence(ident: str, request: Request) -> VerificationEvidence:
     )
 
 
-@router.post("/patches/{fingerprint}/apply", status_code=201)
+@legacy_router.post("/patches/{fingerprint}/apply", status_code=201)
 def apply(fingerprint: str, body: ApplyRequest, request: Request) -> Revision:
     verification = checked_job(request, body.verification_id, "verify", body.parent_id)
     evidence = VerificationEvidence.model_validate(verification.result)

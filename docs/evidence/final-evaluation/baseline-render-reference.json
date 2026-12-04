@@ -1,0 +1,34 @@
+{
+  "packets": 132,
+  "findings": 389,
+  "counts": {
+    "same_observation_in_screen_and_markdown": {
+      "passed": 389,
+      "checked": 389
+    },
+    "first_prefix_in_player": {
+      "passed": 389,
+      "checked": 389
+    },
+    "endpoint_values_or_deadlock": {
+      "passed": 389,
+      "checked": 389
+    },
+    "endpoint_attached_to_correct_prefix": {
+      "passed": 389,
+      "checked": 389
+    },
+    "confirmed_endpoint_attached_to_correct_prefix": {
+      "passed": 157,
+      "checked": 157
+    },
+    "confirmed_occurrence_complete": {
+      "passed": 157,
+      "checked": 157
+    },
+    "unverified_paths_labeled_candidates": {
+      "passed": 0,
+      "checked": 389
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "backend_sha256": "9ee4db5b8b2fe1e662383a9f0167cb3c7ed5ca0a96369c7d5857ccb3e779e3f5",
+  "frontend_sha256": "6a1f2b605f50b16cbe3f01053ba49d9044795060d989f00e7224068f232617c5",
+  "frontend_scope": "src, tests, scripts excluding the packet evaluator, package and Playwright/Vite configs",
+  "during_run": "2026-12-04T14:39:54.497389+00:00",
+  "after_run": "2026-12-04T14:42:32.149924+00:00"
+}

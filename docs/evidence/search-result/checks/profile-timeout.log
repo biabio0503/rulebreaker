@@ -1,0 +1,45 @@
+         5071363 function calls (4082633 primitive calls) in 2.757 seconds
+
+   Ordered by: cumulative time
+   List reduced from 197 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.108    0.108    3.000    3.000 semantic_v2.py:437(verify_semantic)
+    46105    0.067    0.000    2.804    0.000 semantic_v2.py:231(step)
+     7861    0.166    0.000    1.383    0.000 semantic_checks.py:196(state)
+    46106    0.025    0.000    1.262    0.000 transitions.py:260(step)
+    46106    0.262    0.000    1.237    0.000 transitions.py:272(_step)
+1011060/274621    0.666    0.000    1.235    0.000 expressions.py:66(evaluate)
+   134552    0.053    0.000    0.679    0.000 {built-in method builtins.any}
+80221/72205    0.034    0.000    0.655    0.000 {built-in method builtins.all}
+   208319    0.043    0.000    0.626    0.000 expressions.py:78(<genexpr>)
+236970/214613    0.052    0.000    0.613    0.000 expressions.py:76(<genexpr>)
+   387092    0.187    0.000    0.357    0.000 expressions.py:33(_check)
+   126405    0.273    0.000    0.289    0.000 transitions.py:93(snapshot)
+     7859    0.098    0.000    0.248    0.000 transitions.py:186(_effects)
+    78596    0.052    0.000    0.227    0.000 semantic_checks.py:30(env)
+91270/15211    0.074    0.000    0.119    0.000 expressions.py:59(refs)
+197739/53239    0.043    0.000    0.105    0.000 expressions.py:64(<genexpr>)
+    46106    0.088    0.000    0.091    0.000 semantic_checks.py:286(edge)
+     7859    0.057    0.000    0.085    0.000 transitions.py:226(_commit)
+     7600    0.013    0.000    0.063    0.000 semantic_checks.py:67(fact)
+     7630    0.005    0.000    0.051    0.000 main.py:270(__init__)
+   738670    0.048    0.000    0.048    0.000 typing.py:2287(cast)
+     7632    0.045    0.000    0.045    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+   279904    0.041    0.000    0.041    0.000 expressions.py:27(_integer)
+    46106    0.021    0.000    0.028    0.000 semantic_v2.py:562(save)
+    47806    0.024    0.000    0.024    0.000 transitions.py:112(_env)
+    22793    0.015    0.000    0.022    0.000 schema.py:366(in_domain)
+    49655    0.015    0.000    0.021    0.000 semantic_v2.py:459(check_time)
+    38247    0.020    0.000    0.020    0.000 transitions.py:40(__init__)
+    24051    0.013    0.000    0.019    0.000 transitions.py:138(winning_rule)
+   150451    0.019    0.000    0.019    0.000 {method 'update' of 'dict' objects}
+
+
+Traceback (most recent call last):
+  File "docs/evidence/search-result/measure.py", line 257, in <module>
+    main()
+  File "docs/evidence/search-result/measure.py", line 246, in main
+    assert row["packet_sha256"] == expected[key], key
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0b21be0aba425c90/rules

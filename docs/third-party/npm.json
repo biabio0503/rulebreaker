@@ -4907,6 +4907,28 @@
     ],
     "review_notes": "Named or licensed source headers retained as original byte slices; evidence locates each slice in the published member."
   },
+  "react-simple-code-editor@0.14.1": {
+    "license": "MIT",
+    "repository": "https://github.com/react-simple-code-editor/react-simple-code-editor",
+    "integrity": "sha512-BR5DtNRy+AswWJECyA17qhUDvrrCZ6zXOCfkQY5zSmb96BVUbpVAv03WpcjcwtCwiLbIANx3gebHOcXYn1EHow==",
+    "holders": [],
+    "texts": [
+      "LICENSES/npm/0a465979cb731c76-LICENSE.md"
+    ],
+    "text_sha256": {
+      "LICENSES/npm/0a465979cb731c76-LICENSE.md": "0a465979cb731c76536fec9e5dd67d3761bad24393d835a8ffd5ac495bc09530"
+    },
+    "text_sources": {
+      "LICENSES/npm/0a465979cb731c76-LICENSE.md": [
+        "https://registry.npmjs.org/react-simple-code-editor/-/react-simple-code-editor-0.14.1.tgz!/package/LICENSE.md"
+      ]
+    },
+    "evidence": [
+      "https://registry.npmjs.org/react-simple-code-editor/-/react-simple-code-editor-0.14.1.tgz",
+      "https://registry.npmjs.org/react-simple-code-editor/-/react-simple-code-editor-0.14.1.tgz!/package/LICENSE.md"
+    ],
+    "review_notes": "The verified upstream MIT notice gives years 2018–2019 without naming a holder. The published library is used unmodified for local YAML editing."
+  },
   "react@19.3.1": {
     "license": "MIT",
     "repository": "https://github.com/react/react",
@@ -6034,5 +6056,29 @@
       "https://registry.npmjs.org/yocto-queue/-/yocto-queue-0.1.0.tgz!/package/license"
     ],
     "review_notes": "Original published license and any notice files were read from the integrity-verified package."
+  },
+  "yaml@2.9.0": {
+    "license": "ISC",
+    "repository": "https://github.com/eemeli/yaml",
+    "integrity": "sha512-2AvhNX3mb8zd6Zy7INTtSpl1F15HW6Wnqj0srWlkKLcpYl/gMIMJiyuGq2KeI2YFxUPjdlB+3Lc10seMLtL4cA==",
+    "holders": [
+      "Eemeli Aro <eemeli@gmail.com>"
+    ],
+    "texts": [
+      "LICENSES/npm/5bba27375d93e911-LICENSE.txt"
+    ],
+    "text_sha256": {
+      "LICENSES/npm/5bba27375d93e911-LICENSE.txt": "5bba27375d93e9119f76c1015f7672cf9ad5f70952296e0842fb2243d6376869"
+    },
+    "text_sources": {
+      "LICENSES/npm/5bba27375d93e911-LICENSE.txt": [
+        "https://registry.npmjs.org/yaml/-/yaml-2.9.0.tgz!/package/LICENSE"
+      ]
+    },
+    "evidence": [
+      "https://registry.npmjs.org/yaml/-/yaml-2.9.0.tgz",
+      "https://registry.npmjs.org/yaml/-/yaml-2.9.0.tgz!/package/LICENSE"
+    ],
+    "review_notes": "Original ISC notice and manifest checked against the locked npm archive. Unmodified Lexer and CST token classification are bundled for YAML editor highlighting. No runtime dependencies."
   }
 }

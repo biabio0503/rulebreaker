@@ -21,11 +21,16 @@ export class ApiError extends Error {
   }
 }
 
+const localBackendHelp =
+  "RuleBreak 로컬 백엔드 연결을 확인하세요. 서버를 실행한 뒤 같은 작업을 다시 시도할 수 있습니다.";
+
 export function readProblem(status: number, value: unknown): ApiError {
   let body: Record<string, unknown>;
   try {
     body = record(value);
   } catch {
+    if ([500, 502, 503, 504].includes(status))
+      return new ApiError(status, "HTTP_ERROR", localBackendHelp);
     return new ApiError(
       status,
       "HTTP_ERROR",
@@ -59,13 +64,19 @@ export async function request(
   body?: unknown,
   signal?: AbortSignal,
 ): Promise<unknown> {
-  const response = await fetch("/api/v1" + path, {
-    method: body === undefined ? "GET" : "POST",
-    headers:
-      body === undefined ? undefined : { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-    signal,
-  });
+  let response: Response;
+  try {
+    response = await fetch("/api/v1" + path, {
+      method: body === undefined ? "GET" : "POST",
+      headers:
+        body === undefined ? undefined : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal,
+    });
+  } catch (error) {
+    if (signal?.aborted || !(error instanceof TypeError)) throw error;
+    throw new ApiError(0, "BACKEND_UNAVAILABLE", localBackendHelp);
+  }
   const raw: unknown = await response.json().catch(() => null);
   if (!response.ok) throw readProblem(response.status, raw);
   return raw;

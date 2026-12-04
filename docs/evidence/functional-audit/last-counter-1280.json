@@ -1,0 +1,43 @@
+{
+  "format": "rulebreak.semantic-report.v1",
+  "editor_base_revision_id": "0a8cbfe48fed435eb8671b668477fb6a",
+  "source": "schema_version: 1\nid: last-counter\nactors:\n  - A\n  - B\nstate: { stones: { type: int, scope: shared, initial: 1, min: 0, max: 1 } }\nreward:\n  min: 0\n  max: 100\n  initial: 0\ncontribution:\n  work:\n    min: 0\n    max: 10\n    initial: 0\nactions:\n  - id: take\n    guard: \"stones == 1\"\n    effects: [ { if: true, set: stones, value: \"stones - 1\" } ]\n    actors:\n      - A\nnormal_actions:\n  - take\nendpoint: true\nterminal: \"stones == 0\"\nobligations:\n  - id: last_removed\n    kind: transition\n    basis: intent\n    source: \"마지막 돌을 가져가면 더미가 비어야 한다.\"\n    when: true\n    expect: \"post_stones == 0\"\n    balance: 0\n    exempt_when: false\n    action: take\n    params: {}\n",
+  "reference": null,
+  "contract": {
+    "mode": "rules",
+    "bounds": {
+      "depth": 24,
+      "states": 12000,
+      "transitions": 100000,
+      "seconds": 3
+    },
+    "properties": [],
+    "reference_policy": {}
+  },
+  "analysis": {
+    "mode": "rules",
+    "status": "PROVEN",
+    "search_extent": "exhaustive",
+    "reason": "reachable_state_space_exhausted",
+    "bounds": {
+      "depth": 24,
+      "states": 12000,
+      "seconds": 3,
+      "transitions": 100000
+    },
+    "candidate_hash": "203dae0a54523e8784c10d83cfa401df8df78d684a5713e8b3107c0a2e07c04d",
+    "reference_hash": null,
+    "states": 2,
+    "transitions": 2,
+    "coverage": {
+      "last_removed": 1,
+      "deadlock": 2,
+      "closed_cycle": 2
+    },
+    "witness": null,
+    "dependent_observations": {},
+    "findings": [],
+    "impacts": [],
+    "evidence_hashes": []
+  }
+}

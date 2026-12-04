@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 from rulebreak.dsl.expressions import Expr, Scalar
+from rulebreak.dsl.invariant_domains import alternative_domains, still_possible
 from rulebreak.engine import Engine, Move, State
 
 from .progress import ForcedEdge, ProgressFinding, forced_cycle
@@ -110,6 +111,7 @@ class Hunt:
     violations: dict[str, tuple[Move, ...]]
     baselines: dict[Signature, Witness] = field(repr=False)
     progress_findings: tuple[ProgressFinding, ...] = ()
+    shortest_violations: dict[str, tuple[Move, ...]] = field(default_factory=dict)
 
 
 @dataclass(frozen=True, slots=True)
@@ -152,7 +154,20 @@ class Exploration:
         self.normal: dict[Signature, Witness] = {}
         self.other: dict[Signature, Witness] = {}
         self.violations: dict[str, tuple[Move, ...]] = {}
-        self.check_progress = _may_be_true(engine.compiled.expressions[("terminal",)])
+        self.specific_violations: dict[str, tuple[Move, ...]] = {}
+        self.domains = {
+            f"{actor}.invariants.{i}": domains
+            for i in range(len(engine.model.invariants))
+            if (
+                domains := alternative_domains(
+                    engine.compiled.expressions[("invariants", i)]
+                )
+            )
+            for actor in engine.actors
+        }
+        self.check_progress = bool(engine.model.outcomes) or _may_be_true(
+            engine.compiled.expressions[("terminal",)]
+        )
         self.forced: dict[State, ForcedEdge] = {}
         self.progress: dict[str, ProgressFinding] = {}
         self.depth = 0
@@ -160,8 +175,19 @@ class Exploration:
 
     def observe(self, node: Node) -> None:
         self.depth = max(self.depth, len(node.moves))
-        for rule in self.engine.invariants(node.state):
-            self.violations.setdefault(rule, node.moves)
+        for rule, observed in self.engine.invariant_failures(node.state):
+            domains = self.domains.get(rule)
+            if rule not in self.violations:
+                self.violations[rule] = node.moves
+                if domains:
+                    self.domains[rule] = still_possible(
+                        domains, observed, self.engine.model
+                    )
+            elif domains and any(
+                observed[k] not in values for k, values in domains.items()
+            ):
+                self.specific_violations[rule] = node.moves
+                del self.domains[rule]
         if not self.compare_rewards:
             return
         normal = node.normal_only or node.policy_prefix in self.paths
@@ -283,9 +309,10 @@ class Exploration:
             len(comparable),
             len(self.other.keys() - self.normal.keys()),
             tuple(pairs),
-            self.violations,
+            self.violations | self.specific_violations,
             self.normal,
             tuple(self.progress.values()),
+            self.violations,
         )
 
 

@@ -3,13 +3,13 @@
 from pathlib import Path
 
 from fastapi.testclient import TestClient
-from rulebreak.api.main import create_app
+from rulebreak.api.main import create_legacy_app
 
 
 def test_incomparable_inputs_and_rejected_action(tmp_path: Path) -> None:
     api = "/api/v1"
     with TestClient(
-        create_app(tmp_path / "db.sqlite3"), base_url="http://127.0.0.1:8000"
+        create_legacy_app(tmp_path / "db.sqlite3"), base_url="http://127.0.0.1:8000"
     ) as c:
         text = "출석할 때마다 10점, 첫 출석에 보너스 20점"
         a, b = c.post(api + "/draft", json={"text": text}).json()["candidates"]

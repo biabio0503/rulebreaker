@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import os
+import sqlite3
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import cast
+from typing import Any, cast
 
 import yaml
 from fastapi import APIRouter, FastAPI, Request
@@ -17,8 +18,9 @@ from starlette.responses import JSONResponse
 
 from rulebreak.api.analysis import router as analysis_router
 from rulebreak.api.board import router as board_router
-from rulebreak.api.drafts import router as draft_router
+from rulebreak.api.detection_result import router as detection_router
 from rulebreak.api.examples import CATALOG, load_example
+from rulebreak.api.expressions import router as expression_router
 from rulebreak.api.models import (
     Create,
     Error,
@@ -38,6 +40,7 @@ from rulebreak.api.models import (
 )
 from rulebreak.api.reports import router as report_router
 from rulebreak.api.security import ORIGINS, Boundary, diagnostic
+from rulebreak.api.semantic import router as semantic_router
 from rulebreak.dsl.compiler import Compiled, CompileError, compile_model
 from rulebreak.storage.store import Store
 from rulebreak.worker.manager import Manager
@@ -80,14 +83,44 @@ def validate(data: Source) -> Validated:
     return validated(data.source, compile_model(data.source))
 
 
-@router.post("/render-model")
-def render(data: Render) -> Validated:
-    source = yaml.safe_dump(
-        data.ast.model_dump(by_alias=True, exclude_defaults=True, exclude_none=True),
+class RuleDumper(yaml.SafeDumper):
+    """Keep Unicode line separators inside DSL text when reloading YAML."""
+
+
+def _text_scalar(dumper: RuleDumper, value: str) -> yaml.nodes.ScalarNode:
+    style = '"' if any(ch in value for ch in "\x85\u2028\u2029") else None
+    return dumper.represent_scalar("tag:yaml.org,2002:str", value, style=style)
+
+
+RuleDumper.add_representer(str, _text_scalar)
+
+
+def render_yaml(tree: dict[str, Any]) -> Validated:
+    source = yaml.dump(
+        tree,
+        Dumper=RuleDumper,
         sort_keys=False,
         allow_unicode=True,
     )
     return validated(source, compile_model(source))
+
+
+@router.post("/render-model")
+def render(data: Render) -> Validated:
+    tree = data.ast.model_dump(by_alias=True, exclude_defaults=True, exclude_none=True)
+    for entry, prop in zip(
+        tree.get("obligations", []), data.ast.obligations, strict=True
+    ):
+        if "expect" in prop.model_fields_set:
+            entry["expect"] = prop.expect
+    compact = render_yaml(tree)
+    # Default elision uses Python equality (1 == True). Compare the actual wire
+    # types before returning compact YAML, or validate the explicitly supplied values.
+    if compact.ast.model_dump_json() != data.ast.model_dump_json():
+        return render_yaml(
+            data.ast.model_dump(by_alias=True, exclude_unset=True, exclude_none=True)
+        )
+    return compact
 
 
 @router.get("/projects")
@@ -202,10 +235,12 @@ def create_app(path: Path | None = None, *, capacity: int = 2) -> FastAPI:
     )
     app.add_middleware(Boundary)
     app.include_router(router)
+    app.include_router(expression_router)
     app.include_router(analysis_router)
     app.include_router(report_router)
-    app.include_router(draft_router)
     app.include_router(board_router)
+    app.include_router(semantic_router)
+    app.include_router(detection_router)
 
     @app.exception_handler(CompileError)
     async def compiler_failure(req: Request, exc: CompileError) -> JSONResponse:
@@ -221,6 +256,39 @@ def create_app(path: Path | None = None, *, capacity: int = 2) -> FastAPI:
     @app.exception_handler(Error)
     async def adapter_failure(req: Request, exc: Error) -> JSONResponse:
         return diagnostic(exc.status, exc.code, exc.message, req.state.request_id)
+
+    @app.exception_handler(sqlite3.OperationalError)
+    async def storage_failure(
+        req: Request, exc: sqlite3.OperationalError
+    ) -> JSONResponse:
+        # Extended SQLite codes retain the primary result in the low byte.
+        code = getattr(exc, "sqlite_errorcode", 0) & 255
+        errors = {
+            sqlite3.SQLITE_BUSY: (
+                "STORAGE_BUSY",
+                "다른 작업이 저장소를 사용하고 있습니다. 잠시 후 다시 시도하세요.",
+            ),
+            sqlite3.SQLITE_LOCKED: (
+                "STORAGE_BUSY",
+                "다른 작업이 저장소를 사용하고 있습니다. 잠시 후 다시 시도하세요.",
+            ),
+            sqlite3.SQLITE_FULL: (
+                "STORAGE_FULL",
+                "로컬 저장 공간을 확보한 뒤 다시 저장하세요.",
+            ),
+            sqlite3.SQLITE_READONLY: (
+                "STORAGE_READONLY",
+                "RuleBreak 데이터 폴더의 쓰기 권한을 확인한 뒤 다시 저장하세요.",
+            ),
+        }
+        name, advice = errors.get(
+            code,
+            (
+                "STORAGE_UNAVAILABLE",
+                "로컬 저장소를 사용할 수 없습니다. 데이터 폴더의 접근 권한과 디스크 상태를 확인하세요.",
+            ),
+        )
+        return diagnostic(503, name, advice, req.state.request_id)
 
     @app.exception_handler(RequestValidationError)
     async def validation_failure(
@@ -254,6 +322,19 @@ def create_app(path: Path | None = None, *, capacity: int = 2) -> FastAPI:
         )
 
     return app
+
+
+def create_legacy_app(path: Path | None = None, *, capacity: int = 2) -> FastAPI:
+    """Reproduce historical draft and patch HTTP evaluations with the development extra."""
+    from rulebreak.api.analysis import legacy_router as patch_jobs
+    from rulebreak.api.board import legacy_router as board_repair
+    from rulebreak.api.drafts import router as drafts
+    from rulebreak.api.semantic import legacy_router as semantic_repair
+
+    historical = create_app(path, capacity=capacity)
+    for archived in (drafts, patch_jobs, board_repair, semantic_repair):
+        historical.include_router(archived)
+    return historical
 
 
 app = create_app()

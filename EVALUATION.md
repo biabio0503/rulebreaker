@@ -230,3 +230,147 @@ macOS에서 이 커밋의 소스 ZIP을 별도 디렉터리에 풀어 새 가상
 [규칙 단독 탐지](benchmarks/results/board-round22/primary/summary.json) · [규칙 단독 수정](benchmarks/results/board-round22/primary/strict-summary.json) · [기준 비교](benchmarks/results/board-round22/reference/summary.json) · [기준 수정](benchmarks/results/board-round22/reference-repair/summary.json) · [시간 의도](benchmarks/results/board-round22/intent-temporal.json) · [원문 채점](benchmarks/results/board-round22/original-language/summary.json) · [독립 명사 감사](benchmarks/results/board-round22/noun-audit/README.md)
 
 독립 심사자는 735,445개 경로를 합치지 않고 열거해 규칙 단독 재현율 상한을 세 번째로 확인했다. 추가 경고를 보내는 대안은 주평가 탐지에서 1건을 더 찾았고, 정확한 경고 비율이 6.41%p 떨어져 제품 반영을 기각했다. 같은 익명 규칙에 서로 다른 설계 의도가 대응할 수 있다는 별도 합성 실험도 재현했다. 기존 데이터·채점기를 유지하는 조건에서 90%를 달성할 수 없다. 추가 입력이나 경고 의미를 사용하는 다른 평가는 범위·분모를 별도 계약으로 정의해야 한다. [상한과 재실행 절차](benchmarks/reports/historical-ceiling.md) · [대안 실험](benchmarks/experiments/board-progress-alternatives/README.md) · [다음 작업 및 재개 조건](GOAL.md)
+
+## V2 첫 독립 측정 · 2026-12-04
+
+V1 재실행은 결함 33/100, 사례 정밀도 33/38, 경고 정밀도 38/52, F1 47.83%, 정상 오탐 0/50, 반례 재생 52/52, 엄격 수정 11/100이었다. 기준 비교에서는 양성 100건과 합법 변형 28건에서 차이가 관측됐다. 기준 제공 엄격 수정 92/100, 정상 보호 경로 460/460. 기준 커밋 Python 회귀는 380 passed. 재현 명령은 [반복 기록](ITERATIONS.md)에 있다.
+
+| 모드 | V2에서 기존 결함 재현 | 기존 결함 수정 | 새 개발 재현 | 새 검증 재현 |
+|---|---:|---:|---:|---:|
+| A 규칙 단독 | 25/100 | 별도 집계 | 1/4 | 1/3 |
+| B 설계 의도 | 21/100 | 5/100 | 4/4 | 3/3 |
+| C 정상 기준 | 23/100 | 15/100 | 3/4 | 3/3 |
+
+첫 V2 실행의 기존 정상 오탐은 각 모드 0/50이며 제출한 반례의 독립 재생은 각각 44/44, 30/30, 71/71이다. 기존 A 판별 가능성이 사전 인증된 부분은 25/28, 나머지 중 3건은 인증 판정 미해결이다. 새 표본에서 B 원인 식별은 개발 2/4·검증 1/3, B 수정도 2/4·1/3이다. C는 개발·검증마다 사례 정밀도 3/4이고 수정은 4/4·3/3이다. 새 독립 자유 문장은 한국어·영어 각각 자동 0/2, 확인 후 0/1이다. 독립 평가 담당자가 제품 입력과 판정을 분리했으며, 이 최초 채점기에 대한 추가 교차 검토가 남아 있다. [V2 실행·집계](benchmarks/v2/results)
+
+## 구조화 입력 재개 및 첫 통합 측정 · 2026-12-04
+
+복원 작업 트리에서 Python 490개, Vitest 4개가 통과했다. 이전에는 각각 380개와 4개였다. 후속 커밋과 기존 미커밋 작업에 시험이 추가됐다. 복원 트리의 OpenAPI 생성물이 실제 API와 달랐고 Chromium 첫 실행은 38개 중 26개 통과로 끝났다. 이 실행은 개발 중인 작업 사본에서 이루어져 고정 제품의 브라우저 합격 기록으로 쓰지 않는다.
+
+기준 `ed42483`의 독립 V1 재실행은 단독 재현 33/100, 정밀도 38/52 및 33/38, 정상 오탐 0/50, 독립 재생 52/52, 엄격 수정 11/100, 전체 후보 보호 98/115였다. 공개 신규 V2 7개 결함에서 A는 전체 2/7·사전 판별 가능 2/2, B는 탐지 7/7·원인 6/7·수정 0/7, C는 탐지·수정 7/7이었다. `bb58f63`의 별도 채점에서 B 개발 수정 4/4, B 검증 수정 0/3이다. 기존 150건의 V2 교차평가는 별도 보고하며, 같은 계약에 남은 A 판별 가능성 3건이 미결이다. [고정 계약 및 결과](benchmarks/v2)
+
+공통 모델 변경 후 통합 시점에 Python 511개가 통과했다. 기존 제품에서 비대칭 배치·승패 시험 11개, 검증 조건 오류 위치 시험 6개가 먼저 실패했다. `60de71f`에서 해당 모델과 의미 검증 묶음 32개가 통과했다.
+
+## V2 구조화 평가 02 · 공개 분할 및 중간 배포 검사
+
+- `17eebab` 새 평가의 A 재현은 전체 개발 1/4·검증 1/3, 사전 판별 가능 각 1/1, 확정 정밀도 각 1/1, 정상 오탐 개발 0/3·검증 0/2다. 엄격 수정은 0/7이다. B와 C는 각 모드에서 결함의 엄격 수정·정상 보존 4/4 및 3/3을 기록했다. 독립 평가자는 기존 150건에서 A 정밀도 25/36, 엄격 수정 0/100, 제품 승인 후보 보존 1/2를 확인했다. 두 게임의 제한된 국면이며 최종 게임은 채점하지 않았다.
+- `da1bf98` 독립 Chromium은 등록한 빈 프로젝트 작성, 잘못된 입력, 실제 실행, 왕복을 두 크기에서 18/18 통과했다. [고정 분모와 항목별 근거](benchmarks/v2/authoring/RESULTS.md) · [고정 제품의 원본 로그](benchmarks/v2/authoring/results/chromium-da1bf98.log)
+- `0f6789e` macOS 임시 소스 트리에 Python과 npm을 잠금 파일 및 캐시에서 오프라인 설치했다. Python 538개 통과, 건너뜀 0개, 핵심 분기 86.75%, Vitest 5개 통과. Ruff·mypy·OpenAPI·ESLint·Prettier·TS·빌드 통과. Chromium의 62개 중 60개 통과, 같은 시나리오가 1280·1440 화면에서 45초 한도에 도달했다. 원본 결과는 `/tmp/rulebreak-0f6789e-KlKcoh/` 아래 각 단계의 로그와 실패 trace에 있다.
+- Python 원본 59개 릴리스의 118개 아카이브 해시와 131개 파일, npm 원본 참조 329개, 브라우저의 8개 패키지와 2개 빌드 헬퍼 고지, wheel·sdist 안의 고지를 확인했다. 초기 소스 검사는 등록하지 않은 원본 스크린샷 네 장과 검사 형식에 없는 ZIP 접두사를 보고했다. 원본 경로를 등록하고 CI와 같은 `git archive --format=zip`으로 재실행했다. `893857d` 바이트 대조 지적 0건, ZIP SHA-256 `4434c61b986b8ea8831d0c2d2aa1b0489d9da6f5e0c2a27db2d88dcf8ec561bf`. 최종 릴리스 판정은 보류 상태다.
+
+## 2026-12-04 · 분석 중심 오프라인 제품으로 범위 전환
+
+소유자가 프로젝트·보드게임 예제, 폼/YAML·규칙서, DSL 검증·시뮬레이션, 세 분석 모드, 원인·의존성 그래프와 반례 재생, 판본·보고서를 현행 제품으로 지정했다. 자연어·초안·LLM·Ollama·자동 수정 생성·순위화·패치·수정 보존·Patch Lab은 제외한다. 이 항목은 범위 변경 이력이다. 제품 통합 시험을 수행한 기록은 해당 판본·명령·결과와 함께 별도로 추가한다.
+
+기존 V1/V2 결과, 잘못된 가설과 수정 내역, 봉인 및 BLOCKED 증명은 각각 원래 데이터와 계약에 귀속한다. 360a671에서 신규 공개 A는 판별 가능 2/2, 전체 2/7, 정상 오탐 0/5였다. B·C는 각각 공개 개발 4/4, 검증 3/3을 재현했다. 이 결과와 기존 150건의 별도 분모를 후속 성능 연구의 기준으로 보존한다. 새 제품 범위 선정으로 점수를 바꾸거나 최종 게임 통과를 선언하지 않는다. [기존 공개 결과](benchmarks/v2/results/structured-integrated-7e1d7d3/README.md) · [최근 독립 재측정](benchmarks/v2/results/structured-replication-360a671/README.md) · [현행 목표](GOAL_V2.md)
+
+<a id="product-scope-20261204"></a>
+
+## 제품 범위 전환 검증 · 2026-12-04
+
+기준은 `fe17647` 이후의 제품 범위 변경 작업 트리다. 기본 API에서 일곱 과거 초안·패치 POST를 분리하고 과거 평가 팩터리에서 보존했다. SQLite의 기존 판본·작업·JSON/Markdown 보고서를 재개한 검사와 세 분석 모드, 입력·파일 왕복·수동 편집 후 재분석, 기존 `patch_allowlist` 보존을 실행했다.
+
+- `.venv/bin/pytest -q --ignore=tests/test_semantic_independent_causes.py`는 588개 통과, 건너뜀 0개, 기존 외부 라이브러리 폐기 경고 1개. 미추적 독립 원인 실험 1개는 전환 전 미완성 테스트이며 그 옵션을 새로 구현하지 않아 제외했다. [원본](docs/evidence/scope-transition/pytest.log.gz)
+- `npm test --prefix frontend -- --run`은 5개 통과. `npm run e2e --prefix frontend`는 1280·1440 Chromium 전체 66개 통과, 건너뜀 0개. 실제 커넥트 포 반례 재생과 직접 수정 후 재검사, YAML/폼 왕복, 보고서, 판본 복원, 옛 데이터 보존을 포함한다. [단위 원본](docs/evidence/scope-transition/vitest.log.gz) · [브라우저 원본](docs/evidence/scope-transition/chromium.log.gz)
+- TypeScript, ESLint, Prettier, OpenAPI 재생성 대조, mypy, Ruff, 오프라인 잠금 파일과 의존성 목록 검사가 통과했다. Ruff에는 동일한 기존 미추적 실험 파일 제외를 적용했다. Python 원본 59개 릴리스의 118개 해시와 131개 고지, npm 원본 206개 아카이브를 대조했다.
+- `uv sync --locked --offline --no-dev`로 생성한 별도 macOS 설치에서 제품 앱의 보건·분석 스키마가 열리고 `httpx`와 자연어 초안 경로가 없음을 확인했다. 역사 재현용 `create_legacy_app()`에는 기존 API가 남아 있다. 이번 전환은 탐지 성능 개선으로 계산하지 않는다.
+
+<a id="authoring-20261204"></a>
+## 구조화 작성·YAML·공통 모델 기능 검증 · 2026-12-04
+
+기준은 `codex/dev`의 `0d4dc36`이다. 같은 작업 트리의 Python 3.11과 Node 24, 로컬 FastAPI·SQLite 및 Chromium을 사용했다. 검증 대상을 빈 폼에서 작성한 님 한 더미의 마지막 두 돌, 체스 승격 국면, 공개 예제 및 입력 경계로 한정했다. 역사적 성능 벤치마크와 봉인된 게임은 별도 단계에 속한다.
+
+| 검증 | 실행 및 결과 |
+|---|---|
+| 백엔드 전체 제품 회귀 | `.venv/bin/pytest -q --ignore=tests/test_semantic_independent_causes.py --cov=rulebreak --cov-branch --cov-report=json:coverage.json` → 603 통과, 0 실패, 0 건너뜀. 잘못된 타입·참조 위치, 컴파일·저장·시뮬레이션·의도 위반 재생 포함. Starlette 테스트 클라이언트의 기존 사용 중단 경고 1건. 핵심 분기 2,161/2,458(87.92%)로 85% 기준 통과. [분기별 결과](docs/evidence/authoring-completion/core-coverage.log.gz) [원본](docs/evidence/authoring-completion/pytest.log.gz) |
+| 기존 미추적 파일 | `.venv/bin/pytest -q tests/test_semantic_independent_causes.py` → 1 실패. `verify_semantic`에 `independent_invariant_causes`가 구현되지 않았다. SHA-256 `bfbbb955a35b05e82b5e7f862f9962257f6eb0106cd0c8a3fc3165692879f577`. [원본](docs/evidence/authoring-completion/untracked-test.log.gz) |
+| 프런트엔드 단위 회귀 | frontend에서 `npm test -- --run` → 11 통과, 0 실패. 중복 효과를 삭제한 행의 주석, 명시적 기본값, YAML 구분 문자, 규칙서 기한·횟수·설계 근거를 검사했다. [원본](docs/evidence/authoring-completion/vitest.log.gz) |
+| 파일·타입 왕복 | `.venv/bin/python scripts/check_form_roundtrip.py` → 기본 제공 4개 예제 × ID 수정·구조 수정 2종, 8/8에서 실행 해시와 전체 타입 모델이 일치했다. 브라우저의 TypeScript 함수가 생성한 YAML을 Python 컴파일러로 읽고 원래 입력 모델 전체와 대조했다. JSON 스칼라 타입, 구성 요소와 설명·표시 이름까지 비교했으며, 별도로 실행 해시도 확인했다. [해시](docs/evidence/authoring-completion/roundtrip.json) |
+| 전체 브라우저 회귀 | frontend에서 `npm run e2e` → 1280×800 및 1440×900에서 각각 39개, 총 78 통과, 0 실패, 0 건너뜀. 파일 가져오기 후 이전 문서로 실행 취소가 넘어가지 않는지, 이모지 뒤 정확한 오류값이 선택되는지, 폼에서 만든 실제 게임의 전이·화면 승패·왕복·반례를 확인했다. [원본](docs/evidence/authoring-completion/chromium.log.gz) |
+| 프로덕션 번들 | frontend에서 `npm run build` 후 `RULEBREAK_API_PORT=8018 npm run preview -- --port 5173`, 임시 SQLite를 사용하는 별도 로컬 API와 연결했다. Playwright의 local-editor, authoring-input, structured-nim을 이 주소에서 실행해 4/4 통과했다. 님 시나리오는 외부 호스트 요청을 차단하고 그 수가 0인지 검사했다. [브라우저 결과](docs/evidence/authoring-completion/production-preview.log.gz) · [빌드](docs/evidence/authoring-completion/build.log.gz) |
+| 정적 검사·배포 고지 | Ruff 검사·포맷(기존 미추적 파일 제외), mypy backend, frontend의 api:check·typecheck·lint·format:check 통과. OSS 목록 272건 일치. npm 잠금 위치 213개, 원본 아카이브 207개와 고지 파일 210개 확인. 브라우저 배포물의 모듈 고지 9개와 빌드 헬퍼 고지 2세트 확인. Python 원본 59개 릴리스·118개 해시·131개 고지 대조 통과. 오프라인으로 빌드한 wheel과 sdist 모두 MIT 메타데이터와 선언된 고지가 일치했다. [npm 원본 대조](docs/evidence/authoring-completion/npm-licenses.log.gz) |
+
+폼 수정 전 재현한 조건 소실, 기존 복합 식을 열 때의 초기화, 소유자·횟수·면제 및 정수 경계 실패를 보존했다. 수정 후 관련 브라우저 회귀 20개가 통과했다. 첫 전체 실행에서는 플레이어 대상과 일반 매개변수의 입력 라벨이 겹쳐 custom-project가 두 화면 크기에서 실패했다. 입력 라벨을 수정한 뒤 전체 78개를 다시 실행했다. [최초 폼 실패](docs/evidence/authoring-completion/forms-red.log.gz) · [추가 실패](docs/evidence/authoring-completion/forms-extended-red.log.gz) · [정수 경계](docs/evidence/authoring-completion/forms-numeric-red.log.gz) · [폼 회귀](docs/evidence/authoring-completion/forms-integrated.log.gz) · [라벨 수정 전 전체 실행](docs/evidence/authoring-completion/chromium-before-label-fix.log.gz)
+
+독립 코드 검토로 오류 열의 UTF-16 오차, 같은 효과의 주석 식별, 문서 간 실행 취소 문제를 재현하고 수정했다. 현재 소스의 원격 CI 및 Linux 브라우저는 이번 검증에 포함되지 않았다.
+
+독립 재검산에서 실행 해시가 게임 메타데이터를 제외한다는 점을 확인하고, 원래 입력의 전체 모델 비교를 추가했다. 이 과정에서 PyYAML 직렬화가 구성 요소 안의 U+0085를 공백으로 바꾸는 사례를 재현했다. 해당 문자열의 표기 방식을 수정한 뒤 양쪽 입력 경로와 8개 왕복 결과를 다시 확인했다. [수정 전 API 실패](docs/evidence/authoring-completion/unicode-render-before.log.gz)
+
+<a id="parallel-preparation"></a>
+## 3·4단계 병렬 개발 기준점 · 2026-12-04
+
+2단계 제품 `c22e5a2`와 당시 미추적 테스트를 포함해 먼저 전체 회귀를 실행했다. 이후 사용자 파일만 `4552b14`에 커밋했다. 공통 기준 `parallel-base-v1`은 이 이력에 계약 문서·스키마·샘플·계약 검사를 추가한 준비본이다. macOS, Python 3.11.18, Node 24.22.0, npm 11.19.1 및 저장소 잠금 환경에서 검증했다. 테스트 로그는 로컬 절대 경로를 치환해 보관했다. [실행 로그](docs/evidence/parallel-preparation/checks.log.gz)
+
+| 검사 | 관측 결과 |
+|---|---|
+| 기존 작업 전체 pytest | 603 통과·1 실패·건너뜀 0. 사용자 테스트의 `independent_invariant_causes` 미지원 TypeError 재현. 저장된 파일의 SHA-256은 직전 평가 기록과 일치한다. |
+| 준비본 전체 pytest, 핵심 분기 | 610 통과·같은 1 실패·건너뜀 0, exit 1. 핵심 분기 2161/2458 (87.92%), 분기 기준 통과. 의존성의 기존 사용 중단 경고 1건. |
+| 공통 계약 | Python 7/7, Vitest 6/6. 5개 결과를 실제 analyze로 다시 생성하고 원본과 대조했다. 반례 4개에 대해 완전 witness·영수증의 재생, 순환·도달 불가능 인증서 변조 거부, 양쪽 판본의 수별 Simulator 이벤트와 부분 탐색 판정을 확인했다. |
+| 전체 프런트·작성 | Vitest 17/17. Chromium 1280×800, 1440×900에서 총 78/78. 4개 예제 8개 폼 왕복 통과. Vite 프로덕션 빌드 성공, 기존 청크 크기 안내 출력. |
+| 정적 검사 | OpenAPI 생성물 대조, TypeScript, ESLint, Prettier, mypy, Ruff lint 통과. Ruff 전체 포맷은 보존한 테스트 파일 1개에서 exit 1. 의존성 목록·고지 272건 일치. |
+
+테스트와 Ruff에서 제외 경로를 추가하지 않았다. 현재 기준의 전체 품질 게이트에는 위 두 실패가 남는다. 범위는 병렬 개발 준비이며 새 탐지·설명 기능, 원격 CI·릴리스 및 봉인 성능 평가는 수행하지 않았다. [통합 재현 명령](docs/parallel/INTEGRATION.md)
+
+<a id="stage5-integration"></a>
+
+## 5단계 · 실제 탐지 결과와 설명·재생 통합 · 2026-12-04
+
+고정 제품 `f3e88cf7096bc3bf4ef8edeaada648dcb6e2f4db`. 탐지 우선 병합 후 엔진·계약 82+7개를 확인하고 설명 브랜치를 병합했다. 초기 소비자는 이전 analyze 응답만 읽고 위반 단계를 내보내지 않았다. result 응답·증거 해시에 연결하고, 상태 변화 없는 선행 행동과 역할·효과를 실제 재생기와 보고서에서 검증했다. 폼, YAML, 독립 의도와 판본 이름 정렬 경로를 함께 점검했다.
+
+- 기본 전체 브라우저 중간 회귀 136/136. 미선언 행동의 권한 작성·재생 사례까지 포함한 고정 트리의 오프라인 최종 회귀 138/138. 작은 규칙 20종 각각의 새 응답, 보관된 구형 영수증, 변조 거부, 조건이 없는 판본의 미확정, 0수·유한·그래프 반례 및 취소·한도 상태를 각 검사의 범위에 맞게 대조했다.
+- Python 685/685, 핵심 분기 2,253/2,566, Vitest 35/35, 작성 왕복 8/8, 정적 검사·빌드와 배포물 고지 통과. 캐시 기반 신규 설치와 설치된 wheel의 SQLite 재개·재생 통과. 기존 실패였던 독립 원인 회귀와 Ruff 포맷도 통과했다.
+- 공개 V2 개발 분할 21건에서 규칙 단독·설계 의도·정상 기준의 재현율은 각각 1/4·4/4·4/4, 정밀도는 1/1·4/4·4/4였다. 원인 식별은 0/4·4/4·4/4, 채점 대상 주장 재생은 1/1·7/7·7/7이었다. 정상 오탐은 모드별 0/3이고 설계 의도의 미확정 1건을 분모에 유지했다. 별도의 20종 기능 입력에서 결과 API·영수증 재생 중앙값은 2.756·2.548 ms였다.
+
+새로운 게임의 일반화는 미측정이다. 수치에 맞추어 알고리즘이나 평가 기준을 변경하지 않았다. [전체 검증 기록·실패 수정·재현 명령·원시 자료](docs/evidence/stage5-integration/README.md)
+
+<a id="functional-audit-baseline"></a>
+
+## 최적화 전 기능 감사 · 2026-12-04
+
+`c11a04d`에서 시작해 `ce93dcc`의 엔진 및 `93f8205`의 브라우저를 검증했고, `35d8005`에서 기존 예제 벤치마크 명령을 복구했다. [기능 감사](docs/audit/FUNCTIONAL_TEST_REPORT.md)
+
+| 검사 | 관측 |
+|---|---|
+| 회귀 및 실행 범위 | Python 808/808, 핵심 분기 2,271/2,586 (87.82%), Vitest 36/36, Chromium 142/142, UI–YAML 왕복 8/8. 별도 V2 채점 회귀 3/3. |
+| 독립 결함 검사 | 20종 × 5조건. 증인 42/42, 프레임 98/98, 목표 위반 42/42, 설명의 구조화된 관측 100/100. 목표 경고의 직접 원인 교집합 30/40. |
+| 보드게임 및 설치 | UNO·로스트 시티 공식 국면과 공개 보드·체스·체커·님 대조. 새 캐시 기반 설치 후 실제 SQLite를 재개해 반례 재생. 외부 연결 시도 0개. |
+| 공개 최적화 전 측정 | 132사례에 516회 예측. V2 결과 패킷 동등 396/396회. 증인 476/476, 전후 프레임 2,260/2,260. 확정 설명 일치 235/235, 지정 결함 경고 104/235. |
+| V2 신규 공개 패널 | 체스·체커 7개 결함 중 재현 A 2/7, B 7/7, C 7/7. 검증 분할의 교차 패널에서는 A 3/20, B 4/20, C 7/20. |
+| 역사 비교군 | 폐기 후보 전용 테스트는 현재 기본 엔진에서 1통과·2예상 실패. 보존한 실험 후보에 재적용하면 3/3 통과. |
+
+과거 V1 결함 100개에 대한 상한은 37개다. 위 결과는 공개 개발·검증 표본에서 측정했다. 독립 미사용 게임 일반화는 미측정이다. [수치·공개 원시 예측·재현 명령](benchmarks/reports/pre-optimization-baseline.md) · [미탐·오경고·개선 계획](docs/audit/OPTIMIZATION_BACKLOG.md)
+
+## 공개 실패 분석 및 독립 재검산 · 2026-12-04
+
+기준 `7933f67`, 브랜치 `codex/dev`, 측정 대상 backend 트리 `63c8ba0ccbd0ee603ff74c030407211148f51388`. 공개 개발·검증 여섯 캡처로 V1 120회와 V2 396회를 검사했다. V2 235/235 확정 경고가 제공된 의무를 위반했다. 고정 표적 점수는 104/235다. 불일치 131건 중 81건은 제출한 종점에서 표적이 거짓이었고, 50건은 후보에서만 참이었다. 후자의 34건은 표적과 출력 사이의 직접 의미 연결을 보였고 16건은 직접 연결을 확정할 근거가 부족했다. [독립 판정과 근거](docs/optimization/FAILURE_ANALYSIS.md) · [분할별 점수·시간·RSS](docs/optimization/BASELINE.md)
+
+- V1 미탐 48건에서 깊이 8까지 합법 경로 215,366개를 무병합 열거했다. V2 미탐을 낸 후보 85개에서 14,855상태와 185,321개 선택을 독립 대조했다. 대체 경로가 수락된 미탐은 3개 평가 행, 고유 입력 2개였다. [미탐 대장](docs/optimization/evidence/misses.jsonl)
+- 재현 명령 `.venv/bin/python -B docs/optimization/evidence/verify.py` 종료 코드 0. 예측 516, V2 설명 일치 235, 표적 적중 경고 104, 증인 실행 476, 프레임 일치 2,260. 재검산 코드의 Ruff 검사·포맷과 보고서 6개의 상대 링크 확인 통과. [재검산 코드](docs/optimization/evidence/verify.py)
+- 이 단계의 변경은 진단 문서·평가 측 증거·재검산 도구다. 제품 성능 개선량과 미사용 게임 일반화는 미측정이다. [정밀도](docs/optimization/PRECISION_BACKLOG.md) · [재현율](docs/optimization/RECALL_BACKLOG.md) · [설명](docs/optimization/EXPLANATION_BACKLOG.md) · [탐색](docs/optimization/SEARCH_BACKLOG.md)
+
+## 정밀도 개선과 공개 재측정 · 2026-12-04
+
+시작 커밋 `491e931`. 독립 바인딩 실험에서 A·B 각각 4TP·4FP·4FN·4TN이 8TP·0FP·0FN·8TN으로 개선됐다. 판본의 권한·종료에서 증인을 경로 방문 순서에 의존해 접는 시안과 호환되지 않는 필수 상태를 부분 복원해 접는 시안을 기각했다. 공개 개발·검증 V1 120회, V2 396회를 다시 수집·채점했다. V2 확정 의무 위반 235/235, 표적 적중 경고 104/235, 모드별 정상 오탐 0/45. 476개 증인 전체가 기존 제출과 같았고 독립 재생됐다. C 입력 교환 115건과 시작 접두부 136개를 독립 확인했다. Python 826/826, Vitest 37/37, 최종 오프라인 Chromium 142/142. [모드별 정밀도·재현율·실행 시간과 한계](docs/optimization/PRECISION_RESULT.md) · [원시 결과와 지문](docs/evidence/precision-result/) · [보완 전 시안](docs/evidence/precision-projection-trial/)
+
+
+## 복합 불변식과 판본별 복귀 경로 · 2026-12-04
+
+시작 `3b795e1`, 최종 제품 소스 SHA-256 `b25c390bda7402db16d7970d177beac51d2f6d310d4af8693d894a4ae92edc48`. 두 미탐을 축소한 첫 회귀 2건이 기존 구현에서 실패했다. 첫 개발 캡처에서 교차 A·C가 각각 한 사례를 회수했고 C의 보조 권한 증거가 4개 늘었다. 주체·허용 방향별 복귀 증거 선택 후 C 추가는 2개가 됐다. 편집기의 최초 위반 단계와 선언 도메인에 따른 조기 종료를 별도 실패 회귀로 확인해 수정했다. [개발 반복 원본](docs/evidence/recall-trial/) · [도입 전후 검사](docs/evidence/recall-result/checks/)
+
+동결된 공개 예측 516개를 별도 실행기로 재채점했다. V2 사전 인증은 26/27 → 27/27, 전체 양성은 A 26→27/87, B 27/87, C 31→32/87이다. 추가된 세 증인 중 두 개가 등록 표적을 재현했다. 확정 의무 위반 238/238, 전후 프레임 2,341/2,341, 정상 오탐 모드별 0/45. 검증 분할 전체 23개 양성에서는 전후 A 4, B 7, C 10개가 적중했다. V1 공개는 32→33/80이다. Python 832/832, 고정 채점기 3/3, Vitest 37/37, 폼 왕복 8/8, 최종 제품 오프라인 Chromium 142/142(3.8분), 새 오프라인 설치·재시작·반례 재생을 확인했다. [전체 결과와 남은 한계](docs/optimization/RECALL_RESULT.md) · [검토자 독립 검산](docs/evidence/recall-result/independent-review.json)
+
+## 원인 규칙·발생 조건·행동열 재검증 · 2026-12-04
+
+시작 `aabf566`. 최초 실패 테스트 7건, 선행 상태·동반 변화 보완 3건, 조건부 효과·권한·가중치 보완 3건을 재현해 수정했다. 전체 회귀에서 발견된 v1 증거 호환 문제를 고친 뒤 이전 공개 영수증 479개가 모두 재생됐다. 공개 예측 516회를 새로 수집했다. V2 완전 탐지 86개 사례×모드 중 엄격 원인 적중은 32 → 44, 전체 양성×모드는 44/261이다. 고유 결함 중 한 모드 이상 원인 적중은 25/87 → 36/87이다. C의 동일 수순 치환은 348/348집합이 독립 실행에서 종점을 복원했다. A/B의 원인 추정에는 42개 정확 집합 실패가 남았다. [전후 측정·제약·공개 사례](docs/optimization/EXPLANATION_RESULT.md)
+
+확정 238건에서 화면·보고서의 발생 조건 종합 일치는 186 → 238, 표적 종점 156건, 고정 필드 연결까지 적중한 경고 106건이다. 모든 479개 증인과 2,341개 프레임이 독립 재생됐다. 단일 행동 삭제 889개가 모두 실패했고, 복수 삭제를 허용하면 보조 증인 한 개가 20수에서 9수로 줄었다. 제품 보상쌍 5/5의 최소화도 독립 검증했다. Python 846/846, Vitest 44/44, 오프라인 Chromium 144/144. [사례·수별 판정](docs/evidence/explanation-result/public-after.jsonl.gz) · [회귀·실행 로그](docs/evidence/explanation-result/checks/)
+
+## 동일 예산의 정확 상태 탐색 · 2026-12-05
+
+시작 `66ea8a6`. V2 공개 132사례×세 모드에서 전후 51,491상태·636,434전이, 중복 40,388/91,483, 깊이 최대 24, 시간 초과와 상태 한도 도달 각 0/396이었다. 처음에는 상태의 불변 행을 공유했고, 이어서 주체별 스냅숏·종료 판정 재사용과 BFS 큐 중복 제거를 적용했다. 두 번째 시안에서 측정된 V1 평균 증가를 조사해 단발 스냅숏 복사와 빈 매개변수 검사를 줄인 최종본으로 공개 516건을 다시 수집했다. V2 평균 116.30 → 111.64ms, 중앙값 103.94 → 102.23ms, P95 179.51 → 157.96ms, 최대 RSS 43.77 → 42.91MiB다. [단계별 근거·결함 발견 비용](docs/optimization/SEARCH_RESULT.md) · [측정 집계](docs/evidence/search-result/metrics.json)
+
+독립 폐쇄·무병합 유한 경로와 전체 패킷을 대조했다. 후보 물리 상태만으로 합치면 누락되는 관측 40건을 유지했다. 등록 표적 A/B/C 27/87·27/87·32/87, 엄격 원인 44/86, 확정 발생 조건 238/238, V1 표적 33/80이 일치했다. 추가 창고 게임에서 11개 규칙 변형×양성·정상·승인 예외×세 모드 99건이 모두 통과했다. Python 847/847, 채점기 3/3, 핵심 분기 87.97%, Vitest 44/44, Chromium 144/144다. [원인·설명 검산](docs/evidence/search-result/checks/explanations.json) · [일반화 검사](docs/evidence/search-result/checks/generalization-after.json) · [회귀 로그](docs/evidence/search-result/checks/)
+
+## 2026-12-05 최종 통합 평가
+
+동결 제품 a4ac8d7의 전체 공개 V2에서 확정 반례와 화면·Markdown 설명은 각각 300/300이었다. 등록 양성 재현은 A/B/C에서 28/107, 28/107, 38/107이었다. 신규 3게임은 개발·검증 게이트 미달로 미측정이다. 기존 기능 20개, 실제 재생, 외부 IP 연결을 차단한 프로세스에서의 브라우저 회귀, 잠금 의존성 설치와 고지를 검사했다. [모드별 기준 대비 변화량과 분할](docs/optimization/FINAL_PUBLIC_RESULTS.md) · [평가와 제출 절차](docs/optimization/FINAL_EVALUATION.md)

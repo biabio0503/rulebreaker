@@ -1,0 +1,14 @@
+{
+  "template_product": "b2d8dc48e61932e999cb306304a1a8d99b462eef",
+  "input_sha256": "2268039192efc390824b267d52093564d17b94f172273e9af43571b901c47e4d",
+  "prototype_sha256": "007d5740888459e7f6ebfb4597bbc1ccf7b49baff6c42ef7eecc551ec0dff149",
+  "validator_sha256": "998843fe6d5ee3dee46d7fb3d0912cb9516e9d613b570062e447b1586075e4ae",
+  "binary_sha256": "ede722e9aac2cbe4ca34546bd442e852d26d77acef66242a406606c9376ccf18",
+  "predictions_sha256": "6752a5846c7c27a08559003316014f7bc6720443954c07f53c618355d65e939b",
+  "macOS": "26.7.3",
+  "counts": {
+    "model_question": 31,
+    "provider_unavailable": 9
+  },
+  "seconds": 172.04633483104408
+}

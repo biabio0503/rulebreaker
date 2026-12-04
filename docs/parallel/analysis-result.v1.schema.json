@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rulebreak:parallel:analysis-result:v1",
+  "title": "RuleBreak analysis result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "input",
+    "candidate",
+    "reference",
+    "analysis",
+    "finding_details"
+  ],
+  "properties": {
+    "format": {
+      "const": "rulebreak.analysis-result.v1"
+    },
+    "input": {
+      "$ref": "urn:rulebreak:local:openapi#/components/schemas/SemanticInput"
+    },
+    "candidate": {
+      "$ref": "#/$defs/subject"
+    },
+    "reference": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/subject"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "analysis": {
+      "$ref": "urn:rulebreak:local:openapi#/components/schemas/SemanticReport",
+      "required": ["findings"],
+      "properties": {
+        "candidate_hash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "evidence_hashes": {
+          "items": {
+            "$ref": "#/$defs/sha256"
+          }
+        }
+      }
+    },
+    "finding_details": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/findingDetail"
+      }
+    },
+    "producer_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    }
+  },
+  "if": {
+    "properties": {
+      "analysis": {
+        "properties": {
+          "mode": {
+            "const": "reference"
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "reference": {
+        "$ref": "#/$defs/subject"
+      },
+      "analysis": {
+        "properties": {
+          "reference_hash": {
+            "$ref": "#/$defs/sha256"
+          }
+        }
+      },
+      "input": {
+        "required": ["reference"],
+        "properties": {
+          "reference": {
+            "type": "string"
+          },
+          "contract": {
+            "properties": {
+              "mode": {
+                "const": "reference"
+              },
+              "properties": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "reference": {
+        "type": "null"
+      },
+      "analysis": {
+        "properties": {
+          "reference_hash": {
+            "type": "null"
+          }
+        }
+      },
+      "input": {
+        "properties": {
+          "reference": {
+            "type": "null"
+          }
+        }
+      },
+      "finding_details": {
+        "items": {
+          "not": {
+            "required": ["reference_steps"]
+          }
+        }
+      }
+    },
+    "if": {
+      "properties": {
+        "analysis": {
+          "properties": {
+            "mode": {
+              "const": "rules"
+            }
+          }
+        }
+      }
+    },
+    "then": {
+      "properties": {
+        "input": {
+          "properties": {
+            "contract": {
+              "properties": {
+                "mode": {
+                  "const": "rules"
+                },
+                "properties": {
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "else": {
+      "properties": {
+        "input": {
+          "properties": {
+            "contract": {
+              "properties": {
+                "mode": {
+                  "const": "intent"
+                },
+                "properties": {
+                  "minItems": 1
+                }
+              },
+              "required": ["properties"]
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "identifier": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "source_sha256"],
+      "properties": {
+        "model_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "source_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "revision_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "initial": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "urn:rulebreak:local:openapi#/components/schemas/ActorView"
+          }
+        }
+      }
+    },
+    "findingDetail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["finding_id", "evidence_sha256"],
+      "properties": {
+        "finding_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "evidence_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "violation_step": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "Initial position 0 or a one-based attempt number. Null for a closed component or whole-graph proof."
+        },
+        "candidate_steps": {
+          "$ref": "#/$defs/stepList"
+        },
+        "reference_steps": {
+          "$ref": "#/$defs/stepList"
+        }
+      }
+    },
+    "stepList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["role", "value"],
+              "properties": {
+                "role": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "parameter": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "value": {
+                  "type": ["boolean", "integer", "string"]
+                }
+              }
+            }
+          },
+          "changed_state_variables": {
+            "description": "Changed state fields per actor view. Values are in the corresponding before/after frames.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/identifier"
+              },
+              "uniqueItems": true
+            }
+          },
+          "execution": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["guard", "effects"],
+            "properties": {
+              "guard": {
+                "type": ["boolean", "null"]
+              },
+              "effects": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:rulebreak:local:openapi#/components/schemas/EffectDTO"
+                }
+              }
+            }
+          },
+          "locations": {
+            "$ref": "urn:rulebreak:local:openapi#/components/schemas/SemanticWitness-Output/properties/locations"
+          }
+        }
+      }
+    }
+  }
+}

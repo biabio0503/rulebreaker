@@ -1,0 +1,518 @@
+{
+  "authority": [
+    "BENCHMARK_V2.md:15",
+    "BENCHMARK_V2.md:41",
+    "BENCHMARK_V2.md:46-50",
+    "GOAL_V2.md:15",
+    "RUBRIC.md:13"
+  ],
+  "scope": "Applicable detection and witness-replay thresholds. Exact rational comparison, development and validation panels separate. Screen accuracy and normal-FPR reported separately where no cutoff is registered. No language/repair credit.",
+  "panels": {
+    "crosswalk-dev": {
+      "rules": {
+        "eligible_recall": {
+          "numerator": 22,
+          "denominator": 22,
+          "min_or_max_pct": [
+            "min",
+            90
+          ],
+          "status": "UNVERIFIED"
+        },
+        "precision": {
+          "numerator": 22,
+          "denominator": 27,
+          "min_or_max_pct": [
+            "min",
+            95
+          ],
+          "status": "FAIL"
+        },
+        "normal_fpr": {
+          "numerator": 0,
+          "denominator": 30,
+          "min_or_max_pct": [
+            "max",
+            2
+          ],
+          "status": "PASS"
+        },
+        "replay": {
+          "numerator": 30,
+          "denominator": 30,
+          "min_or_max_pct": [
+            "min",
+            100
+          ],
+          "status": "PASS"
+        },
+        "positives_without_oracle_determination": 2
+      },
+      "intent": {
+        "all_recall": {
+          "numerator": 16,
+          "denominator": 60,
+          "min_or_max_pct": [
+            "min",
+            90
+          ],
+          "status": "FAIL"
+        },
+        "precision": {
+          "numerator": 16,
+          "denominator": 19,
+          "min_or_max_pct": [
+            "min",
+            95
+          ],
+          "status": "FAIL"
+        },
+        "f1": {
+          "numerator": 32,
+          "denominator": 79,
+          "min_or_max_pct": [
+            "min",
+            92
+          ],
+          "status": "FAIL"
+        },
+        "cause": {
+          "numerator": 2,
+          "denominator": 60,
+          "min_or_max_pct": [
+            "min",
+            80
+          ],
+          "status": "FAIL"
+        },
+        "normal_fpr": {
+          "numerator": 0,
+          "denominator": 30,
+          "min_or_max_pct": [
+            "max",
+            2
+          ],
+          "status": "PASS"
+        },
+        "replay": {
+          "numerator": 20,
+          "denominator": 20,
+          "min_or_max_pct": [
+            "min",
+            100
+          ],
+          "status": "PASS"
+        }
+      },
+      "reference": {
+        "all_recall": {
+          "numerator": 18,
+          "denominator": 60,
+          "min_or_max_pct": [
+            "min",
+            95
+          ],
+          "status": "FAIL"
+        },
+        "precision": {
+          "numerator": 18,
+          "denominator": 47,
+          "min_or_max_pct": [
+            "min",
+            95
+          ],
+          "status": "FAIL"
+        },
+        "replay": {
+          "numerator": 118,
+          "denominator": 118,
+          "min_or_max_pct": [
+            "min",
+            100
+          ],
+          "status": "PASS"
+        }
+      }
+    },
+    "v2-dev": {
+      "rules": {
+        "eligible_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "min_or_max_pct": [
+            "min",
+            90
+          ],
+          "status": "PASS"
+        },
+        "precision": {
+          "numerator": 1,
+          "denominator": 1,
+          "min_or_max_pct": [
+            "min",
+            95
+          ],
+          "status": "PASS"
+        },
+        "normal_fpr": {
+          "numerator": 0,
+          "denominator": 3,
+          "min_or_max_pct": [
+            "max",
+            2
+          ],
+          "status": "PASS"
+        },
+        "replay": {
+          "numerator": 1,
+          "denominator": 1,
+          "min_or_max_pct": [
+            "min",
+            100
+          ],
+          "status": "PASS"
+        },
+        "positives_without_oracle_determination": 0
+      },
+      "intent": {
+        "all_recall": {
+          "numerator": 4,
+          "denominator": 4,
+          "min_or_max_pct": [
+            "min",
+            90
+          ],
+          "status": "PASS"
+        },
+        "precision": {
+          "numerator": 4,
+          "denominator": 4,
+          "min_or_max_pct": [
+            "min",
+            95
+          ],
+          "status": "PASS"
+        },
+        "f1": {
+          "numerator": 1,
+          "denominator": 1,
+          "min_or_max_pct": [
+            "min",
+            92
+          ],
+          "status": "PASS"
+        },
+        "cause": {
+          "numerator": 4,
+          "denominator": 4,
+          "min_or_max_pct": [
+            "min",
+            80
+          ],
+          "status": "PASS"
+        },
+        "normal_fpr": {
+          "numerator": 0,
+          "denominator": 3,
+          "min_or_max_pct": [
+            "max",
+            2
+          ],
+          "status": "PASS"
+        },
+        "replay": {
+          "numerator": 7,
+          "denominator": 7,
+          "min_or_max_pct": [
+            "min",
+            100
+          ],
+          "status": "PASS"
+        }
+      },
+      "reference": {
+        "all_recall": {
+          "numerator": 4,
+          "denominator": 4,
+          "min_or_max_pct": [
+            "min",
+            95
+          ],
+          "status": "PASS"
+        },
+        "precision": {
+          "numerator": 4,
+          "denominator": 4,
+          "min_or_max_pct": [
+            "min",
+            95
+          ],
+          "status": "PASS"
+        },
+        "replay": {
+          "numerator": 7,
+          "denominator": 7,
+          "min_or_max_pct": [
+            "min",
+            100
+          ],
+          "status": "PASS"
+        }
+      }
+    },
+    "crosswalk-validation": {
+      "rules": {
+        "eligible_recall": {
+          "numerator": 3,
+          "denominator": 3,
+          "min_or_max_pct": [
+            "min",
+            90
+          ],
+          "status": "UNVERIFIED"
+        },
+        "precision": {
+          "numerator": 3,
+          "denominator": 5,
+          "min_or_max_pct": [
+            "min",
+            95
+          ],
+          "status": "FAIL"
+        },
+        "normal_fpr": {
+          "numerator": 0,
+          "denominator": 10,
+          "min_or_max_pct": [
+            "max",
+            2
+          ],
+          "status": "PASS"
+        },
+        "replay": {
+          "numerator": 9,
+          "denominator": 9,
+          "min_or_max_pct": [
+            "min",
+            100
+          ],
+          "status": "PASS"
+        },
+        "positives_without_oracle_determination": 1
+      },
+      "intent": {
+        "all_recall": {
+          "numerator": 4,
+          "denominator": 20,
+          "min_or_max_pct": [
+            "min",
+            90
+          ],
+          "status": "FAIL"
+        },
+        "precision": {
+          "numerator": 4,
+          "denominator": 6,
+          "min_or_max_pct": [
+            "min",
+            95
+          ],
+          "status": "FAIL"
+        },
+        "f1": {
+          "numerator": 4,
+          "denominator": 13,
+          "min_or_max_pct": [
+            "min",
+            92
+          ],
+          "status": "FAIL"
+        },
+        "cause": {
+          "numerator": 1,
+          "denominator": 20,
+          "min_or_max_pct": [
+            "min",
+            80
+          ],
+          "status": "FAIL"
+        },
+        "normal_fpr": {
+          "numerator": 0,
+          "denominator": 10,
+          "min_or_max_pct": [
+            "max",
+            2
+          ],
+          "status": "PASS"
+        },
+        "replay": {
+          "numerator": 7,
+          "denominator": 7,
+          "min_or_max_pct": [
+            "min",
+            100
+          ],
+          "status": "PASS"
+        }
+      },
+      "reference": {
+        "all_recall": {
+          "numerator": 7,
+          "denominator": 20,
+          "min_or_max_pct": [
+            "min",
+            95
+          ],
+          "status": "FAIL"
+        },
+        "precision": {
+          "numerator": 7,
+          "denominator": 16,
+          "min_or_max_pct": [
+            "min",
+            95
+          ],
+          "status": "FAIL"
+        },
+        "replay": {
+          "numerator": 30,
+          "denominator": 30,
+          "min_or_max_pct": [
+            "min",
+            100
+          ],
+          "status": "PASS"
+        }
+      }
+    },
+    "v2-validation": {
+      "rules": {
+        "eligible_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "min_or_max_pct": [
+            "min",
+            90
+          ],
+          "status": "PASS"
+        },
+        "precision": {
+          "numerator": 1,
+          "denominator": 1,
+          "min_or_max_pct": [
+            "min",
+            95
+          ],
+          "status": "PASS"
+        },
+        "normal_fpr": {
+          "numerator": 0,
+          "denominator": 2,
+          "min_or_max_pct": [
+            "max",
+            2
+          ],
+          "status": "PASS"
+        },
+        "replay": {
+          "numerator": 2,
+          "denominator": 2,
+          "min_or_max_pct": [
+            "min",
+            100
+          ],
+          "status": "PASS"
+        },
+        "positives_without_oracle_determination": 0
+      },
+      "intent": {
+        "all_recall": {
+          "numerator": 3,
+          "denominator": 3,
+          "min_or_max_pct": [
+            "min",
+            90
+          ],
+          "status": "PASS"
+        },
+        "precision": {
+          "numerator": 3,
+          "denominator": 3,
+          "min_or_max_pct": [
+            "min",
+            95
+          ],
+          "status": "PASS"
+        },
+        "f1": {
+          "numerator": 1,
+          "denominator": 1,
+          "min_or_max_pct": [
+            "min",
+            92
+          ],
+          "status": "PASS"
+        },
+        "cause": {
+          "numerator": 3,
+          "denominator": 3,
+          "min_or_max_pct": [
+            "min",
+            80
+          ],
+          "status": "PASS"
+        },
+        "normal_fpr": {
+          "numerator": 0,
+          "denominator": 2,
+          "min_or_max_pct": [
+            "max",
+            2
+          ],
+          "status": "PASS"
+        },
+        "replay": {
+          "numerator": 3,
+          "denominator": 3,
+          "min_or_max_pct": [
+            "min",
+            100
+          ],
+          "status": "PASS"
+        }
+      },
+      "reference": {
+        "all_recall": {
+          "numerator": 3,
+          "denominator": 3,
+          "min_or_max_pct": [
+            "min",
+            95
+          ],
+          "status": "PASS"
+        },
+        "precision": {
+          "numerator": 3,
+          "denominator": 3,
+          "min_or_max_pct": [
+            "min",
+            95
+          ],
+          "status": "PASS"
+        },
+        "replay": {
+          "numerator": 4,
+          "denominator": 4,
+          "min_or_max_pct": [
+            "min",
+            100
+          ],
+          "status": "PASS"
+        }
+      }
+    }
+  },
+  "decision": "KEEP SEALED",
+  "generalization": "NOT MEASURED"
+}

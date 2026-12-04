@@ -1,0 +1,13 @@
+{
+  "features_passed": 20,
+  "python_passed": 847,
+  "chromium_passed": 144,
+  "chromium_scenarios": 72,
+  "form_roundtrips": 8,
+  "studio_packets": 396,
+  "rendered_findings": 479,
+  "confirmed_occurrence_complete": {
+    "passed": 238,
+    "checked": 238
+  }
+}

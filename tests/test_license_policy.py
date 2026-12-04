@@ -41,10 +41,11 @@ def test_new_unreviewed_terms_are_blocked(expression):
 def test_existing_mpl_review_is_bound_to_version_and_scope():
     policy = inventory.read_json(inventory.DOCS / "policy.json")
     assert inventory.policy_decision(
-        policy, "certifi@2026.11.20", "MPL-2.0", "Python runtime"
+        policy, "certifi@2026.11.20", "MPL-2.0", "Python dev"
     )
     for key, scope in [
-        ("certifi@2027.1", "Python runtime"),
+        ("certifi@2027.1", "Python dev"),
+        ("certifi@2026.11.20", "Python runtime"),
         ("certifi@2026.11.20", "Frontend runtime"),
     ]:
         with pytest.raises(ValueError, match="restricted"):

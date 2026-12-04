@@ -27,6 +27,7 @@ from rulebreak.verify import verify
 from rulebreak.worker.manager import ENGINE_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
+REWARD_FIXTURES = ("club-attendance", "quest-receipt", "volunteer-points")
 
 
 def digest(data: bytes) -> str:
@@ -254,9 +255,7 @@ def main() -> int:
         "engine_version": ENGINE_VERSION,
         "working_source_sha256": start_hash,
         "environment": hardware(),
-        "fixtures": [
-            run_fixture(p) for p in sorted((ROOT / "examples").iterdir()) if p.is_dir()
-        ],
+        "fixtures": [run_fixture(ROOT / "examples" / name) for name in REWARD_FIXTURES],
         "cancellation": cancel_worker(),
     }
     if start_hash != source_digest():

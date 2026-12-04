@@ -54,8 +54,10 @@ def test_original_removal_prose_has_exact_legal_moves_and_terminal():
         "The piece starts on space zero. Space three is the finish. Advance two spaces per turn. The game ends when a piece reaches the finish.",
     ],
 )
-def test_user_can_resolve_missing_overshoot_policy_in_either_language(lab, source):
-    client, _ = lab
+def test_user_can_resolve_missing_overshoot_policy_in_either_language(
+    legacy_lab, source
+):
+    client, _ = legacy_lab
 
     def request(text):
         return client.post("/api/v1/draft", json={"text": text}).json()
@@ -408,11 +410,11 @@ def test_reversed_and_mixed_scope_requires_clarification():
 
 def test_board_api_preserves_source_and_grounded_parameter_examples(tmp_path):
     from fastapi.testclient import TestClient
-    from rulebreak.api.main import create_app
+    from rulebreak.api.main import create_legacy_app
 
     raw = "If a tray contains exactly 3 pieces, add 5 bonus points before applying the multiplier."
     with TestClient(
-        create_app(tmp_path / "rules.db"), base_url="http://127.0.0.1:8000"
+        create_legacy_app(tmp_path / "rules.db"), base_url="http://127.0.0.1:8000"
     ) as client:
         response = client.post("/api/v1/draft", json={"text": raw})
         assert response.status_code == 200

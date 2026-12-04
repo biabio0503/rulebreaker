@@ -6,9 +6,9 @@
 
 | 범위 | 항목 수 | 프로젝트에서의 사용 |
 | --- | ---: | --- |
-| Python 실행 | 18 | FastAPI, Pydantic, PyYAML, Uvicorn, 선택적 로컬 모델 통신에 사용하는 HTTPX과 전이 의존성. 모델 구조 검증, YAML 읽기, API와 서버 실행에 사용 |
+| Python 실행 | 15 | FastAPI, Pydantic, PyYAML, Uvicorn과 전이 의존성. 모델 구조 검증, YAML 읽기, API와 서버 실행에 사용 |
 | Python 빌드 | 1 | setuptools 83.0.0. 별도 빌드 환경에서 wheel과 sdist 생성 |
-| Python 개발·검증 | 40 | pytest, Hypothesis, coverage, Ruff, mypy, pip-audit와 전이 의존성 |
+| Python 개발·검증 | 43 | pytest, Hypothesis, coverage, Ruff, mypy, pip-audit와 전이 의존성 |
 | 프런트엔드 실행 | 8 | React, React DOM과 AJV 등. UI 렌더링과 API 응답 스키마 검증에 사용 |
 | 프런트엔드 개발·테스트 | 170 | Vite, TypeScript, ESLint, Prettier, Vitest, Playwright와 빌드 대상별 패키지 |
 | OpenAPI 도구 | 33 | 별도 잠금 파일의 openapi-typescript와 전이 의존성. 로컬 API 명세에서 타입 파일 생성 |
@@ -65,7 +65,7 @@ Python 배포 확인에는 비어 있는 출력 폴더를 사용한다. 위의 �
 
 CI는 GitHub Actions checkout v4.4.0, setup-python v5.6.0, setup-node v4.4.0을 각각 전체 커밋 SHA로 고정한다. 각각 GitHub와 기여자의 MIT 라이선스를 명시한다. 워크플로 파일은 이 저장소에서 작성했다. [checkout](https://raw.githubusercontent.com/actions/checkout/v4/LICENSE) · [setup-python](https://raw.githubusercontent.com/actions/setup-python/v5/LICENSE) · [setup-node](https://raw.githubusercontent.com/actions/setup-node/v4/LICENSE)
 
-선택적 로컬 모델 연결은 사용자가 별도로 운영하는 Ollama의 로컬 API를 사용한다. 저장소에 Ollama 실행 파일·모델 가중치를 포함하지 않는다. 로컬 모델을 추가할 때에는 그 모델의 배포자가 정한 사용 조건을 확인한다. [Ollama 라이선스](https://github.com/ollama/ollama/blob/main/LICENSE) · [생성 API](https://docs.ollama.com/api/generate)
+과거 재현용 로컬 모델 어댑터는 별도로 운영하는 Ollama의 로컬 API를 사용했다. 저장소에 Ollama 실행 파일·모델 가중치를 포함하지 않는다. 로컬 모델을 추가할 때에는 그 모델의 배포자가 정한 사용 조건을 확인한다. [Ollama 라이선스](https://github.com/ollama/ollama/blob/main/LICENSE) · [생성 API](https://docs.ollama.com/api/generate)
 
 ## 에셋과 배포 범위
 
@@ -77,8 +77,12 @@ CI는 GitHub Actions checkout v4.4.0, setup-python v5.6.0, setup-node v4.4.0을 
 | --- | --- |
 | Git 소스 ZIP | 프로젝트 MIT, 출처 문서, 잠금 파일, 원본 라이선스·고지와 해시. OpenAPI로 생성한 타입·오류 스키마와 그 출처도 포함한다. 의존성 프로그램·플랫폼 바이너리·사용자 DB·모델 가중치는 동봉하지 않는다. |
 | Python wheel·sdist | 패키지 메타데이터의 MIT와 LICENSE, THIRD_PARTY_NOTICES.md, REFERENCES.md를 확인한다. Python 라이브러리는 환경 구성 시 설치한다. wheel 내부 모듈이 프로젝트 원본과 일치하는지도 검사한다. |
-| 브라우저 정적 빌드 | RuleBreak MIT, Vite의 THIRD_PARTY_LICENSES.md, 실제 포함된 7개 모듈의 원본 고지, Vite·Rolldown 생성 코드의 고지, Ajv를 통해 포함된 JSON Schema 2020-12의 상류 원문을 동봉한다. 파일별 출처와 변경점은 REFERENCES.md에 있다. |
+| 브라우저 정적 빌드 | RuleBreak MIT, Vite의 THIRD_PARTY_LICENSES.md, 실제 포함된 9개 모듈의 원본 고지, Vite·Rolldown 생성 코드의 고지, Ajv를 통해 포함된 JSON Schema 2020-12의 상류 원문을 동봉한다. 파일별 출처와 변경점은 REFERENCES.md에 있다. |
 
 예를 들어 React DOM의 원본 파일에 남아 있는 MurmurHash 저작권 고지와 TypeScript 도구의 WHATWG/Unicode 등 별도 조건은 각 배포판의 주 라이선스와 함께 확인했다. setuptools에 포함된 LGPL 구성 요소, pip의 CA 번들, charset-normalizer의 상류 테스트 데이터처럼 별도 조건이 있는 파일은 해당 검토 기록을 참조한다. 배포 범위를 넓히거나 새로운 모델을 동봉할 때에는 이 범위의 검토를 그대로 적용할 수 없다.
 
 Python 설치본이나 정적 배포물만 가지고 있다면 공개 개발 브랜치에서도 전체 목록을 확인할 수 있다. 정확한 커밋은 함께 제공한 검증 기록에 있다. [공개 출처 목록](https://github.com/biabio0503/rulebreaker/tree/codex/dev/docs/third-party) · [공개 원문 고지](https://github.com/biabio0503/rulebreaker/tree/codex/dev/LICENSES)
+
+Rule Studio는 yaml 2.9.0으로 문법 강조와 원문 트리 편집을 수행한다. Eemeli Aro의 ISC 고지를 브라우저 배포물에 포함한다. [공식 소스](https://github.com/eemeli/yaml)
+
+브라우저에서 동작하는 react-simple-code-editor 0.14.1의 원본 MIT 고지에는 2018–2019년이 기재되어 있으며 명의자 표기는 비어 있다. 배포본과 같은 원문을 소스와 브라우저 번들에 포함한다. [라이선스 원문](LICENSES/npm/0a465979cb731c76-LICENSE.md) · [공식 소스](https://github.com/react-simple-code-editor/react-simple-code-editor)

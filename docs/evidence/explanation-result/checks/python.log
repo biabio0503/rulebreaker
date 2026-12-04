@@ -1,0 +1,110 @@
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 25%]
+........................................................................ [ 34%]
+........................................................................ [ 42%]
+........................................................................ [ 51%]
+........................................................................ [ 59%]
+........................................................................ [ 68%]
+........................................................................ [ 76%]
+........................................................................ [ 85%]
+........................................................................ [ 93%]
+......................................................                   [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  <repo>/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.18-final-0 _______________
+
+Name                                               Stmts   Miss Branch BrPart  Cover
+------------------------------------------------------------------------------------
+backend/rulebreak/__init__.py                          0      0      0      0   100%
+backend/rulebreak/api/__init__.py                      0      0      0      0   100%
+backend/rulebreak/api/analysis.py                    138     29     22      3    76%
+backend/rulebreak/api/board.py                       154     17     30      6    85%
+backend/rulebreak/api/detection_result.py             99      0     16      1    99%
+backend/rulebreak/api/drafts.py                       93      2     16      2    96%
+backend/rulebreak/api/examples.py                     14      1      4      1    89%
+backend/rulebreak/api/expressions.py                  41      1      2      1    95%
+backend/rulebreak/api/main.py                        157      1     12      1    99%
+backend/rulebreak/api/models.py                      103      1      6      1    98%
+backend/rulebreak/api/reports.py                      27      0     10      1    97%
+backend/rulebreak/api/security.py                     60      4     20      4    90%
+backend/rulebreak/api/semantic.py                    169      9     22      4    93%
+backend/rulebreak/api/wire.py                        214      5      4      0    97%
+backend/rulebreak/blame/__init__.py                    2      0      0      0   100%
+backend/rulebreak/blame/invariant.py                  59      2     26      2    95%
+backend/rulebreak/blame/replay.py                    102      0     38      0   100%
+backend/rulebreak/drafts/__init__.py                   0      0      0      0   100%
+backend/rulebreak/drafts/board.py                     17      1      6      1    91%
+backend/rulebreak/drafts/board_conditions.py         139      1     48      1    99%
+backend/rulebreak/drafts/board_counter.py            144      7     82      9    93%
+backend/rulebreak/drafts/board_fragments.py           49      1     12      1    97%
+backend/rulebreak/drafts/board_grounding.py          169     12     88     12    91%
+backend/rulebreak/drafts/board_language.py            90      5     28      5    92%
+backend/rulebreak/drafts/board_model.py              290     23    156     26    89%
+backend/rulebreak/drafts/local.py                    117     11     42      8    88%
+backend/rulebreak/drafts/structured_board.py         198     23     76     21    82%
+backend/rulebreak/drafts/templates.py                110      1     22      1    98%
+backend/rulebreak/dsl/__init__.py                      0      0      0      0   100%
+backend/rulebreak/dsl/compiler.py                    208     13    116     12    92%
+backend/rulebreak/dsl/expressions.py                 175      3     98      4    97%
+backend/rulebreak/dsl/invariant_domains.py            36      6     22      2    79%
+backend/rulebreak/dsl/properties.py                   89      7     48      7    90%
+backend/rulebreak/dsl/schema.py                      194      6     60      6    95%
+backend/rulebreak/dsl/source.py                       91      4     28      2    95%
+backend/rulebreak/engine/__init__.py                   3      0      0      0   100%
+backend/rulebreak/engine/transitions.py              177      1     74      1    99%
+backend/rulebreak/engine/types.py                     48      0      2      0   100%
+backend/rulebreak/graph/__init__.py                    2      0      0      0   100%
+backend/rulebreak/graph/dependencies.py              184      2     82      4    98%
+backend/rulebreak/patch/__init__.py                    4      0      0      0   100%
+backend/rulebreak/patch/board.py                     230     34    128     30    82%
+backend/rulebreak/patch/compared.py                  188     25    102     21    83%
+backend/rulebreak/patch/intent.py                     53     16     32      8    67%
+backend/rulebreak/patch/invariants.py                 39      5     20      3    86%
+backend/rulebreak/patch/mutations.py                 115      4     50      5    95%
+backend/rulebreak/patch/scenarios.py                  56      5     14      2    90%
+backend/rulebreak/patch/semantic_alignment.py        117      8     62      9    91%
+backend/rulebreak/patch/semantic_contract.py         115      9     70      6    91%
+backend/rulebreak/patch/semantic_edits.py            310     50    190     32    80%
+backend/rulebreak/patch/semantic_invariants.py       105     19     60     14    78%
+backend/rulebreak/patch/semantic_outcomes.py          40      5     22      6    82%
+backend/rulebreak/patch/semantic_outputs.py           41      2     20      0    97%
+backend/rulebreak/patch/semantic_preservation.py     197      6     94      6    96%
+backend/rulebreak/patch/semantic_setup.py             88      7     48      6    90%
+backend/rulebreak/patch/semantic_setup_play.py        81      8     40      6    88%
+backend/rulebreak/patch/semantic_v2.py               197     18     86      9    90%
+backend/rulebreak/patch/synthesis.py                 145     11     54      8    90%
+backend/rulebreak/report/__init__.py                   0      0      0      0   100%
+backend/rulebreak/report/contract.py                  76      0      0      0   100%
+backend/rulebreak/report/export.py                    61      4     24      3    92%
+backend/rulebreak/search/__init__.py                   2      0      0      0   100%
+backend/rulebreak/search/hunt.py                     201      3     70      2    98%
+backend/rulebreak/search/progress.py                  40      2     14      4    89%
+backend/rulebreak/storage/__init__.py                  0      0      0      0   100%
+backend/rulebreak/storage/store.py                   121      1     22      1    99%
+backend/rulebreak/verify/__init__.py                   2      0      0      0   100%
+backend/rulebreak/verify/board.py                    119      9     58      7    91%
+backend/rulebreak/verify/board_intent.py             197      3     86      6    97%
+backend/rulebreak/verify/board_reference.py           89      4     48      6    93%
+backend/rulebreak/verify/board_types.py              127      8     38      7    91%
+backend/rulebreak/verify/edition_attribution.py      116      6     68      7    93%
+backend/rulebreak/verify/finish.py                    83      8     34      4    90%
+backend/rulebreak/verify/regression.py                90     10     42      8    86%
+backend/rulebreak/verify/semantic_causes.py          248     26    150     16    88%
+backend/rulebreak/verify/semantic_checks.py          237      4    120      6    97%
+backend/rulebreak/verify/semantic_graph.py            92      0     44      0   100%
+backend/rulebreak/verify/semantic_reference.py       206     10     98      8    94%
+backend/rulebreak/verify/semantic_types.py            93      0      8      0   100%
+backend/rulebreak/verify/semantic_v2.py              516     24    260     14    95%
+backend/rulebreak/verify/witness_timing.py            42      2     22      2    94%
+backend/rulebreak/worker/__init__.py                   0      0      0      0   100%
+backend/rulebreak/worker/manager.py                  112     23     28      5    76%
+------------------------------------------------------------------------------------
+TOTAL                                               8953    578   3644    427    92%
+Coverage JSON written to file /tmp/rulebreak-explanation-coverage.json
+846 passed, 1 warning in 71.93s (0:01:11)

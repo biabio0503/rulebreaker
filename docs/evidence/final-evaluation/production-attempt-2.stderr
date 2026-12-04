@@ -1,0 +1,46 @@
+{
+  "responses": [
+    [
+      200,
+      "/"
+    ],
+    [
+      200,
+      "/assets/index-IP9H5VBk.css"
+    ],
+    [
+      200,
+      "/assets/index-CGxBPfWe.js"
+    ],
+    [
+      200,
+      "/api/v1/examples"
+    ],
+    [
+      200,
+      "/api/v1/projects"
+    ],
+    [
+      403,
+      "/api/v1/projects"
+    ]
+  ],
+  "browserEvents": [
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  ],
+  "body": "작업 영역으로 이동\nR\n/\nRuleBreak\n프로젝트 선택\n워크스페이스\nDashboard\n규칙 설계\nRule Studio\n실행 분석\nSimulator\nExploit Hunter\nExploit Replay\nRule Graph\n분석 기록\nReport\nVersion History\n로컬 워크스페이스\n워크스페이스\n/\nDashboard\nAPI 연결됨\nUse the local RuleBreak frontend.\n다시 시도\nWORKSPACE / OVERVIEW\n워크스페이스\n\n규칙을 작성하고 행동을 실행해 반례와 원인 규칙을 확인하세요.\n\n새 프로젝트\n예제로 시작\n4\n보드게임 · 차례\n커넥트 포 · 마지막 네 칸\n\n상대 차례에 둘 수 있는 수를 찾아 재생하고, 정상 수를 보존한 수정을 검증합니다.\n\n예제 열기\n출석 · 보너스\n동아리 출석\n\n출석 보너스의 가입 기간과 평생 범위를 비교합니다.\n\n예제 열기\n게임 · 보상\n퀘스트 보상\n\n영수증 재발급이 퀘스트 보상에 미치는 영향을 추적합니다.\n\n예제 열기\n봉사 · 기여\n봉사 포인트\n\n봉사 기여도와 보상이 일치하는 정상 규칙을 확인합니다.\n\n예제 열기\n내 프로젝트\n0개\n아직 저장된 프로젝트가 없습니다\n\n위 예제를 열거나 새 프로젝트를 만드세요.\n\nInspector\n선택한 프로젝트\n\n프로젝트를 열면 규칙 버전과 최근 실행 상태를 확인할 수 있습니다.\n\n규칙 검증 흐름\n규칙 작성\n폼 또는 YAML로 모델 정의\n실행 및 탐색\n동일 기여에서 보상 격차 탐색\n반례 재생\n행동 순서와 원인 규칙 확인\n분석 보고서\n실행 결과와 탐색 범위 내보내기"
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for getByText('규칙 검증 V2', { exact: true })
+
+    at <workspace>/RuleBreak-final-evidence/checks/production-smoke.mjs:56:49 {
+  log: [ "  - waiting for getByText('규칙 검증 V2', { exact: true })" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.0

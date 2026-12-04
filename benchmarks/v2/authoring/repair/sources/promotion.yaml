@@ -1,0 +1,70 @@
+schema_version: 1
+id: promotion
+actors:
+- white
+- black
+game:
+  description: 백 킹 c3, 흑 킹 h6, 백 폰 a7. 백이 빈 a8로 전진해 승격하는 한 수만 다룬다.
+state:
+  piece:
+    type: enum
+    values:
+    - pawn
+    - queen
+    - rook
+    - bishop
+    - knight
+    initial: pawn
+    scope: shared
+reward:
+  min: 0
+  max: 100
+  initial: 0
+contribution:
+  work:
+    min: 0
+    max: 10
+    initial: 0
+actions:
+- id: queen
+  guard: piece == "pawn"
+  actors:
+  - white
+  effects:
+  - set: piece
+    value: '"queen"'
+- id: rook
+  guard: piece == "pawn"
+  actors:
+  - white
+  effects:
+  - set: piece
+    value: '"rook"'
+- id: bishop
+  guard: piece == "pawn"
+  actors:
+  - white
+  effects:
+  - set: piece
+    value: '"bishop"'
+- id: knight
+  guard: piece == "pawn"
+  actors:
+  - white
+  effects:
+  - set: piece
+    value: '"knight"'
+normal_actions:
+- queen
+- rook
+- bishop
+- knight
+terminal: piece != "pawn"
+obligations:
+- id: rule_1
+  kind: permission
+  source: 표준 규칙에서 백은 나이트로 승격할 수 있다.
+  expect: piece == "pawn"
+  when: piece == "pawn"
+  actor: white
+  action: knight

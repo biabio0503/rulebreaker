@@ -43,8 +43,8 @@ def test_partial_report_retains_cutoff_and_no_claim_of_zero(lab):
     assert report["limitations"]
 
 
-def test_verification_report_connects_before_candidates_and_after(lab):
-    client, project = lab
+def test_verification_report_connects_before_candidates_and_after(legacy_lab):
+    client, project = legacy_lab
     base = project["head_id"]
 
     def run(kind, body):

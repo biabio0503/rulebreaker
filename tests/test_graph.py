@@ -50,6 +50,9 @@ def test_exact_small_graph_with_parameter_and_source():
         ("state:open_book", "read.effects.2", "read"),
         ("read.effects.2", "state:open_book", "write"),
         ("reward", "invariants.0", "read"),
+        # Additive updates also depend on the balance carried into the move.
+        ("reward", "read.effects.0", "read"),
+        ("contribution:pages", "read.effects.1", "read"),
     }
     nodes = {n["id"]: n for n in graph["nodes"]}
     effect = nodes["read.effects.0"]
@@ -96,3 +99,39 @@ def test_duplicate_read_edges_and_bounds_validation():
     for size in (0, -1, True, 1.5, 4097):
         with pytest.raises(ValueError):
             build_graph(compiled, max_nodes=size)
+
+
+def test_saved_graph_links_outcomes_obligations_and_order_to_their_inputs(lab):
+    client, _ = lab
+    model = yaml.safe_load((EXAMPLES / "connect-four-endgame/model.yaml").read_text())
+    model["obligations"].append(
+        {
+            "id": "sequence",
+            "kind": "transition",
+            "criterion": "interaction",
+            "prerequisite_actions": ["drop_gold"],
+            "action": "drop_red",
+            "params": {"column": "c1"},
+            "expect": "pre_turn != post_turn",
+        }
+    )
+    source = yaml.safe_dump(model, sort_keys=False)
+    project = client.post("/api/v1/projects", json={"name": "graph", "source": source})
+    project.raise_for_status()
+    graph = client.get(f"/api/v1/revisions/{project.json()['head_id']}/graph").json()
+    assert not graph["truncated"]
+    edges = {(e["source"], e["target"], e["kind"]) for e in graph["edges"]}
+    assert {
+        ("state:turn", "obligations.2", "read"),
+        ("param:drop_red:column", "obligations.2", "read"),
+        ("action:drop_gold", "obligations.2", "trigger"),
+        ("action:drop_red", "obligations.2", "trigger"),
+        ("state:top_4", "outcomes.0", "read"),
+        ("outcomes.0", "view:outcome", "read"),
+        ("actor:active_player", "obligations.0", "read"),
+    } <= edges
+    for node in graph["nodes"]:
+        assert node["line"] > 0
+        part = model
+        for key in node["path"]:
+            part = part[key]

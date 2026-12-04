@@ -1,0 +1,12 @@
+{
+  "chromium": "156.0.8078.4",
+  "frontend": "vite preview (dist)",
+  "origins": [
+    "http://127.0.0.1:4173"
+  ],
+  "external": [],
+  "page_errors": [],
+  "status": "CONFIRMED",
+  "findings": 1,
+  "source_matches": true
+}

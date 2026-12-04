@@ -1,0 +1,86 @@
+[
+  {
+    "game": "catan",
+    "renamed_and_reversed": false,
+    "words": 26,
+    "states": 24,
+    "attempts": 198,
+    "denied": 173,
+    "required": 6,
+    "first": {
+      "probe": 1
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "c86e73221b3a12b79164e5bd5ea710568081abcd5b03e757e7930115dbb7d005"
+  },
+  {
+    "game": "catan",
+    "renamed_and_reversed": true,
+    "words": 26,
+    "states": 24,
+    "attempts": 198,
+    "denied": 173,
+    "required": 6,
+    "first": {
+      "probe": 1
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "f864be763fbd6e1014b9247da7b5f36047510b2531df566411799765fa891c60"
+  },
+  {
+    "game": "monopoly",
+    "renamed_and_reversed": false,
+    "words": 1598,
+    "states": 81,
+    "attempts": 5798,
+    "denied": 4201,
+    "required": 12,
+    "first": {
+      "probe": 1
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "693adbcea3a1ac13a2be2500fa2a846d6dabbc7a205b87459c1c51ef6b4af517"
+  },
+  {
+    "game": "monopoly",
+    "renamed_and_reversed": true,
+    "words": 1598,
+    "states": 81,
+    "attempts": 5798,
+    "denied": 4201,
+    "required": 12,
+    "first": {
+      "probe": 1
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "2f51932671cbf12ec72de315d7985f3f9fcce1df2cba87f8e15d165d4f6e118f"
+  },
+  {
+    "game": "splendor",
+    "renamed_and_reversed": false,
+    "words": 54,
+    "states": 34,
+    "attempts": 216,
+    "denied": 163,
+    "required": 9,
+    "first": {
+      "probe": 1
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "6b963b4e56152f7524c28cbe90a40e5b2febd7a4fa40a85668981ba5def19c19"
+  },
+  {
+    "game": "splendor",
+    "renamed_and_reversed": true,
+    "words": 54,
+    "states": 34,
+    "attempts": 216,
+    "denied": 163,
+    "required": 9,
+    "first": {
+      "probe": 1
+    },
+    "reason": "depth_limit",
+    "wire_sha256": "52142d431f08f51626f0d3b3083c26046719c34acb0d46330224b76d47a54afc"
+  }
+]

@@ -5,7 +5,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from rulebreak.blame.invariant import state_sources
-from rulebreak.dsl.compiler import field_type
 from rulebreak.dsl.expressions import (
     BOOL,
     INT,
@@ -14,6 +13,7 @@ from rulebreak.dsl.expressions import (
     TypeSpec,
     parse_expression,
 )
+from rulebreak.dsl.properties import field_type
 from rulebreak.dsl.source import Path
 from rulebreak.engine import Engine, Move, State, Step
 

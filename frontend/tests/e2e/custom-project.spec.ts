@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { captureEvidence } from "./evidence";
 
-test("빈 프로젝트의 매개변수와 보호 시나리오를 저장하고 이전 버전을 복제한다", async ({
+test("빈 프로젝트의 매개변수와 실행 시나리오를 저장하고 이전 버전을 복제한다", async ({
   page,
   request,
 }, info) => {
@@ -42,12 +42,14 @@ test("빈 프로젝트의 매개변수와 보호 시나리오를 저장하고 �
   await page.getByRole("button", { name: "폼 반영", exact: true }).click();
   await page.getByRole("button", { name: "시나리오 추가" }).click();
   await page.getByLabel("시나리오 ID", { exact: true }).fill("visit");
-  await page.getByLabel("보호 의도").fill("활동 1회의 점수와 기여를 보존한다.");
+  await page
+    .getByLabel("시나리오 목적")
+    .fill("활동 1회의 점수와 기여를 보존한다.");
   await page.getByRole("button", { name: "단계 추가" }).click();
   await page.getByLabel("1단계 minutes").fill("5");
   await page.getByLabel("기대 보상", { exact: true }).fill("3");
   await page.getByLabel("visits 기대 기여").fill("1");
-  await page.getByLabel("has_work 보호").check();
+  await page.getByLabel("has_work 결과 확인").check();
   await page.getByLabel("has_work 기대 상태").selectOption("true");
   await captureEvidence(page, info, 14, "custom-golden");
   await page.getByRole("button", { name: "버전 저장", exact: true }).click();
@@ -71,7 +73,7 @@ test("빈 프로젝트의 매개변수와 보호 시나리오를 저장하고 �
     actions: [{ action: "work", actor: "member", params: { minutes: 5 } }],
   });
   await page.getByRole("button", { name: "Simulator", exact: true }).click();
-  await page.getByLabel("보호 시나리오 불러오기").selectOption("visit");
+  await page.getByLabel("실행 시나리오 불러오기").selectOption("visit");
   await page.getByRole("button", { name: "전체 실행", exact: true }).click();
   await expect(
     page.getByLabel("컨텍스트 검사기").getByText("3점", { exact: true }),
@@ -94,7 +96,7 @@ test("빈 프로젝트의 매개변수와 보호 시나리오를 저장하고 �
   await expect(page.getByRole("button", { name: "visit 편집" })).toBeVisible();
   await page.getByRole("button", { name: "visit 편집" }).click();
   await page
-    .getByLabel("보호 의도")
+    .getByLabel("시나리오 목적")
     .fill("두 번째 버전에서 기대 결과를 기록한다.");
   await page.getByRole("button", { name: "버전 저장", exact: true }).click();
   await expect

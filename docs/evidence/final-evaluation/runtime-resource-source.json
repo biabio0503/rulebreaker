@@ -1,0 +1,21 @@
+{
+  "first_party_entrypoints_scanned": 60,
+  "pattern": "https?://|wss?://|url\\(\\s*[\\'\\\" ]*//|\\b(?:src|href)\\s*=\\s*[\\'\\\" ]*//|\\b(?:fetch|WebSocket|EventSource|importScripts|sendBeacon)\\s*\\(",
+  "hits": [
+    {
+      "path": "frontend/vite.config.ts",
+      "line": 14,
+      "text": "\"/api\": `http://127.0.0.1:${process.env.RULEBREAK_API_PORT || 8000}`,"
+    },
+    {
+      "path": "frontend/src/api/transport.ts",
+      "line": 69,
+      "text": "response = await fetch(\"/api/v1\" + path, {"
+    },
+    {
+      "path": "frontend/src/brand.svg",
+      "line": 1,
+      "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\">"
+    }
+  ]
+}

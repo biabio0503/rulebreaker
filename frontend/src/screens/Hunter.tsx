@@ -18,6 +18,7 @@ import type { ScreenProps } from "../workspace";
 
 export default function Hunter({
   revision,
+  project,
   selection,
   setSelection,
   runs,
@@ -43,7 +44,7 @@ export default function Hunter({
     setSelection((s) =>
       s.hunt?.id === next.id
         ? { ...s, hunt: next }
-        : { ...s, hunt: next, pairIndex: 0, patch: null, verification: null },
+        : { ...s, hunt: next, pairIndex: 0 },
     );
   useEffect(() => {
     if (!active || !job) return;
@@ -90,6 +91,16 @@ export default function Hunter({
         <Intro
           eyebrow="ANALYSIS / BOUNDED SEARCH"
           title="Exploit Hunter"
+          actions={
+            job?.result && (
+              <a
+                className="btn"
+                href={`#/${project.id}/report?run=${encodeURIComponent(job.id)}`}
+              >
+                이 실행의 보고서
+              </a>
+            )
+          }
           description="같은 기여와 최종 조건을 가진 두 경로의 최고 보상을 비교합니다."
         />
         <Panel title="탐색 범위">

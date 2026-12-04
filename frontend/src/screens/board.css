@@ -56,16 +56,3 @@
   line-height: 1.55;
   margin: 8px 0;
 }
-.board-patches {
-  margin: 16px 0;
-  padding: 16px;
-  border: 1px solid var(--line, #344150);
-  border-radius: 8px;
-}
-.board-patches h4 {
-  margin: 0 0 10px;
-}
-.board-patches code {
-  overflow-wrap: anywhere;
-  font-weight: 600;
-}

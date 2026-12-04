@@ -808,6 +808,10 @@
         "docs/evidence/round-14/custom-golden-1440.png",
         "docs/evidence/round-14/volunteer-1280.png",
         "docs/evidence/round-14/volunteer-1440.png",
+        "docs/evidence/round-23/nim-replay-1280.png",
+        "docs/evidence/round-23/nim-replay-1440.png",
+        "docs/evidence/round-23/nim-rulebook-1280.png",
+        "docs/evidence/round-23/nim-rulebook-1440.png",
         "docs/evidence/round-9/dashboard-1280.png",
         "docs/evidence/round-9/dashboard-1440.png",
         "docs/evidence/round-9/invalid-1280.png",
@@ -875,7 +879,7 @@
     {
       "path": "frontend/dist/assets/*.js",
       "type": "locally produced bundle, excluded from source archive",
-      "source": "RuleBreak UI, React, React DOM, scheduler, AJV, fast-deep-equal, fast-uri and json-schema-traverse, AJV meta-schemas, Vite modulePreload and Rolldown runtime helpers.",
+      "source": "RuleBreak UI, React, React DOM, scheduler, yaml, AJV, fast-deep-equal, fast-uri and json-schema-traverse, AJV meta-schemas, Vite modulePreload and Rolldown runtime helpers.",
       "license_handling": "Carry full dist notices with a standalone web distribution. Upstream source and third-party rights are retained."
     },
     {

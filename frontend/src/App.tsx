@@ -54,6 +54,17 @@ export default function App() {
       ? loadedRevision
       : null;
   const loaded = useRef(project?.id);
+  const studioSave = useRef<{
+    revisionId: string;
+    projectId: string;
+    key: string;
+  } | null>(null);
+  const studioKey =
+    studioSave.current &&
+    studioSave.current.revisionId === revision?.id &&
+    studioSave.current.projectId === project?.id
+      ? studioSave.current.key
+      : project?.id + ":" + (revision?.id || "new");
   const savedRevision = useRef<Revision | null>(null);
   const currentHash = useRef(location.hash);
   const content = useRef<HTMLDivElement>(null);
@@ -325,12 +336,27 @@ export default function App() {
           </main>
         ) : page === "studio" && project ? (
           <Studio
-            key={project.id + ":" + (revision?.id || "new")}
+            key={studioKey}
             project={project}
             revision={revision}
-            onSave={saved}
+            onSave={(next) => {
+              // A save acknowledged by this editor keeps its in-progress analysis inputs.
+              // A restored revision, clone or another project still opens its own editor.
+              if (
+                next.project_id === project.id &&
+                next.parent_id === (revision?.id ?? null)
+              ) {
+                studioSave.current = {
+                  revisionId: next.id,
+                  projectId: next.project_id,
+                  key: studioKey,
+                };
+              }
+              saved(next);
+            }}
             onDirty={setDirty}
             sourceLine={sourceLine}
+            onSimulate={() => navigate("simulator")}
           />
         ) : screen && page === "simulator" ? (
           <Simulator {...screen} />
@@ -340,7 +366,7 @@ export default function App() {
           <Replay {...screen} />
         ) : screen && page === "report" ? (
           <ReportScreen key={screen.project.id} {...screen} />
-        ) : screen && ["graph", "patch", "verify", "history"].includes(page) ? (
+        ) : screen && ["graph", "history"].includes(page) ? (
           <ReviewScreens
             key={screen.project.id + screen.revision.id + page}
             {...screen}

@@ -1,0 +1,341 @@
+{
+  "revision": "360a6717d1e75c5e14a99c60ded63092579df4c6",
+  "input_sha256": "90629de630c5b23c51475cd514b5c09e1d53e1af5a20ec521148f88b0b4a3d70",
+  "compared_with": "5e3ee52",
+  "aggregate": {
+    "all": {
+      "all": 59,
+      "positives": 42,
+      "compiled": 59,
+      "duty_breaches": 6,
+      "reproduced": 6,
+      "reported": 6,
+      "replayed_and_attributed": 6,
+      "offered": 2,
+      "accepted": 2,
+      "equivalent": 1,
+      "strict": 1,
+      "normal_checked": 6,
+      "normal_preserved": 6,
+      "accepted_all_normals_preserved": 2,
+      "accepted_with_checked_normals": 2,
+      "statuses": {
+        "PROVEN": 49,
+        "POTENTIAL_RISK": 3,
+        "CONFIRMED": 6,
+        "INCONCLUSIVE": 1
+      },
+      "repair_statuses": {
+        "NO_WITNESS": 49,
+        "POTENTIAL_RISK": 3,
+        "NO_VERIFIED_CANDIDATE": 4,
+        "CANDIDATES": 2,
+        "INCONCLUSIVE": 1
+      },
+      "compiler_results": {
+        "compiled": 59
+      }
+    },
+    "common_compiler_support": {
+      "all": 11,
+      "positives": 9,
+      "compiled": 11,
+      "duty_breaches": 2,
+      "reproduced": 2,
+      "reported": 2,
+      "replayed_and_attributed": 2,
+      "offered": 0,
+      "accepted": 0,
+      "equivalent": 0,
+      "strict": 0,
+      "normal_checked": 0,
+      "normal_preserved": 0,
+      "accepted_all_normals_preserved": 0,
+      "accepted_with_checked_normals": 0,
+      "statuses": {
+        "CONFIRMED": 2,
+        "PROVEN": 6,
+        "INCONCLUSIVE": 1,
+        "POTENTIAL_RISK": 2
+      },
+      "repair_statuses": {
+        "NO_VERIFIED_CANDIDATE": 2,
+        "NO_WITNESS": 6,
+        "INCONCLUSIVE": 1,
+        "POTENTIAL_RISK": 2
+      },
+      "compiler_results": {
+        "compiled": 11
+      }
+    },
+    "game": {
+      "nim": {
+        "all": 29,
+        "positives": 19,
+        "compiled": 29,
+        "duty_breaches": 1,
+        "reproduced": 1,
+        "reported": 1,
+        "replayed_and_attributed": 1,
+        "offered": 0,
+        "accepted": 0,
+        "equivalent": 0,
+        "strict": 0,
+        "normal_checked": 0,
+        "normal_preserved": 0,
+        "accepted_all_normals_preserved": 0,
+        "accepted_with_checked_normals": 0,
+        "statuses": {
+          "PROVEN": 27,
+          "POTENTIAL_RISK": 1,
+          "CONFIRMED": 1
+        },
+        "repair_statuses": {
+          "NO_WITNESS": 27,
+          "POTENTIAL_RISK": 1,
+          "NO_VERIFIED_CANDIDATE": 1
+        },
+        "compiler_results": {
+          "compiled": 29
+        }
+      },
+      "promotion": {
+        "all": 19,
+        "positives": 14,
+        "compiled": 19,
+        "duty_breaches": 3,
+        "reproduced": 3,
+        "reported": 3,
+        "replayed_and_attributed": 3,
+        "offered": 2,
+        "accepted": 2,
+        "equivalent": 1,
+        "strict": 1,
+        "normal_checked": 6,
+        "normal_preserved": 6,
+        "accepted_all_normals_preserved": 2,
+        "accepted_with_checked_normals": 2,
+        "statuses": {
+          "PROVEN": 16,
+          "CONFIRMED": 3
+        },
+        "repair_statuses": {
+          "NO_WITNESS": 16,
+          "CANDIDATES": 2,
+          "NO_VERIFIED_CANDIDATE": 1
+        },
+        "compiler_results": {
+          "compiled": 19
+        }
+      },
+      "purchase": {
+        "all": 11,
+        "positives": 9,
+        "compiled": 11,
+        "duty_breaches": 2,
+        "reproduced": 2,
+        "reported": 2,
+        "replayed_and_attributed": 2,
+        "offered": 0,
+        "accepted": 0,
+        "equivalent": 0,
+        "strict": 0,
+        "normal_checked": 0,
+        "normal_preserved": 0,
+        "accepted_all_normals_preserved": 0,
+        "accepted_with_checked_normals": 0,
+        "statuses": {
+          "PROVEN": 6,
+          "POTENTIAL_RISK": 2,
+          "CONFIRMED": 2,
+          "INCONCLUSIVE": 1
+        },
+        "repair_statuses": {
+          "NO_WITNESS": 6,
+          "POTENTIAL_RISK": 2,
+          "NO_VERIFIED_CANDIDATE": 2,
+          "INCONCLUSIVE": 1
+        },
+        "compiler_results": {
+          "compiled": 11
+        }
+      }
+    },
+    "feature": {
+      "actors": {
+        "all": 10,
+        "positives": 8,
+        "compiled": 10,
+        "duty_breaches": 1,
+        "reproduced": 1,
+        "reported": 1,
+        "replayed_and_attributed": 1,
+        "offered": 1,
+        "accepted": 1,
+        "equivalent": 0,
+        "strict": 0,
+        "normal_checked": 3,
+        "normal_preserved": 3,
+        "accepted_all_normals_preserved": 1,
+        "accepted_with_checked_normals": 1,
+        "statuses": {
+          "PROVEN": 8,
+          "CONFIRMED": 1,
+          "POTENTIAL_RISK": 1
+        },
+        "repair_statuses": {
+          "NO_WITNESS": 8,
+          "CANDIDATES": 1,
+          "POTENTIAL_RISK": 1
+        },
+        "compiler_results": {
+          "compiled": 10
+        }
+      },
+      "assignment": {
+        "all": 20,
+        "positives": 15,
+        "compiled": 20,
+        "duty_breaches": 2,
+        "reproduced": 2,
+        "reported": 2,
+        "replayed_and_attributed": 2,
+        "offered": 0,
+        "accepted": 0,
+        "equivalent": 0,
+        "strict": 0,
+        "normal_checked": 0,
+        "normal_preserved": 0,
+        "accepted_all_normals_preserved": 0,
+        "accepted_with_checked_normals": 0,
+        "statuses": {
+          "PROVEN": 18,
+          "CONFIRMED": 2
+        },
+        "repair_statuses": {
+          "NO_WITNESS": 18,
+          "NO_VERIFIED_CANDIDATE": 2
+        },
+        "compiler_results": {
+          "compiled": 20
+        }
+      },
+      "control": {
+        "all": 3,
+        "positives": 0,
+        "compiled": 3,
+        "duty_breaches": 0,
+        "reproduced": 0,
+        "reported": 0,
+        "replayed_and_attributed": 0,
+        "offered": 0,
+        "accepted": 0,
+        "equivalent": 0,
+        "strict": 0,
+        "normal_checked": 0,
+        "normal_preserved": 0,
+        "accepted_all_normals_preserved": 0,
+        "accepted_with_checked_normals": 0,
+        "statuses": {
+          "PROVEN": 3
+        },
+        "repair_statuses": {
+          "NO_WITNESS": 3
+        },
+        "compiler_results": {
+          "compiled": 3
+        }
+      },
+      "guard": {
+        "all": 18,
+        "positives": 12,
+        "compiled": 18,
+        "duty_breaches": 1,
+        "reproduced": 1,
+        "reported": 1,
+        "replayed_and_attributed": 1,
+        "offered": 1,
+        "accepted": 1,
+        "equivalent": 1,
+        "strict": 1,
+        "normal_checked": 3,
+        "normal_preserved": 3,
+        "accepted_all_normals_preserved": 1,
+        "accepted_with_checked_normals": 1,
+        "statuses": {
+          "PROVEN": 15,
+          "POTENTIAL_RISK": 2,
+          "CONFIRMED": 1
+        },
+        "repair_statuses": {
+          "NO_WITNESS": 15,
+          "POTENTIAL_RISK": 2,
+          "CANDIDATES": 1
+        },
+        "compiler_results": {
+          "compiled": 18
+        }
+      },
+      "outcome": {
+        "all": 2,
+        "positives": 2,
+        "compiled": 2,
+        "duty_breaches": 0,
+        "reproduced": 0,
+        "reported": 0,
+        "replayed_and_attributed": 0,
+        "offered": 0,
+        "accepted": 0,
+        "equivalent": 0,
+        "strict": 0,
+        "normal_checked": 0,
+        "normal_preserved": 0,
+        "accepted_all_normals_preserved": 0,
+        "accepted_with_checked_normals": 0,
+        "statuses": {
+          "PROVEN": 2
+        },
+        "repair_statuses": {
+          "NO_WITNESS": 2
+        },
+        "compiler_results": {
+          "compiled": 2
+        }
+      },
+      "terminal": {
+        "all": 6,
+        "positives": 5,
+        "compiled": 6,
+        "duty_breaches": 2,
+        "reproduced": 2,
+        "reported": 2,
+        "replayed_and_attributed": 2,
+        "offered": 0,
+        "accepted": 0,
+        "equivalent": 0,
+        "strict": 0,
+        "normal_checked": 0,
+        "normal_preserved": 0,
+        "accepted_all_normals_preserved": 0,
+        "accepted_with_checked_normals": 0,
+        "statuses": {
+          "PROVEN": 3,
+          "CONFIRMED": 2,
+          "INCONCLUSIVE": 1
+        },
+        "repair_statuses": {
+          "NO_WITNESS": 3,
+          "NO_VERIFIED_CANDIDATE": 2,
+          "INCONCLUSIVE": 1
+        },
+        "compiler_results": {
+          "compiled": 6
+        }
+      }
+    }
+  },
+  "changes": {
+    "all": {},
+    "common_compiler_support": {}
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "crosswalk-dev": {
+    "intent": {
+      "added": 0,
+      "cases_with_unmatched": 3,
+      "detected_also_unmatched": 0,
+      "duplicate_confirmations": 0,
+      "lost": 0,
+      "predictions": 90,
+      "witnesses": 20
+    },
+    "reference": {
+      "added": 0,
+      "cases_with_unmatched": 29,
+      "context_with_unmatched_target": 85,
+      "detected_also_unmatched": 8,
+      "duplicate_confirmations": 0,
+      "lost": 0,
+      "predictions": 90,
+      "verified_contexts": 96,
+      "verified_input_onsets": 114,
+      "witnesses": 311
+    },
+    "rules": {
+      "added": 0,
+      "cases_with_unmatched": 5,
+      "detected_also_unmatched": 1,
+      "duplicate_confirmations": 0,
+      "lost": 0,
+      "predictions": 90,
+      "witnesses": 36
+    }
+  },
+  "crosswalk-validation": {
+    "intent": {
+      "added": 0,
+      "cases_with_unmatched": 2,
+      "detected_also_unmatched": 0,
+      "duplicate_confirmations": 0,
+      "lost": 0,
+      "predictions": 30,
+      "witnesses": 7
+    },
+    "reference": {
+      "added": 0,
+      "cases_with_unmatched": 9,
+      "context_with_unmatched_target": 17,
+      "detected_also_unmatched": 3,
+      "duplicate_confirmations": 0,
+      "lost": 0,
+      "predictions": 30,
+      "verified_contexts": 19,
+      "verified_input_onsets": 22,
+      "witnesses": 67
+    },
+    "rules": {
+      "added": 0,
+      "cases_with_unmatched": 2,
+      "detected_also_unmatched": 1,
+      "duplicate_confirmations": 0,
+      "lost": 0,
+      "predictions": 30,
+      "witnesses": 9
+    }
+  },
+  "v2-dev": {
+    "intent": {
+      "added": 0,
+      "cases_with_unmatched": 0,
+      "detected_also_unmatched": 0,
+      "duplicate_confirmations": 0,
+      "lost": 0,
+      "predictions": 7,
+      "witnesses": 7
+    },
+    "reference": {
+      "added": 0,
+      "cases_with_unmatched": 0,
+      "detected_also_unmatched": 0,
+      "duplicate_confirmations": 0,
+      "lost": 0,
+      "predictions": 7,
+      "witnesses": 7
+    },
+    "rules": {
+      "added": 0,
+      "cases_with_unmatched": 0,
+      "detected_also_unmatched": 0,
+      "duplicate_confirmations": 0,
+      "lost": 0,
+      "predictions": 7,
+      "witnesses": 2
+    }
+  },
+  "v2-validation": {
+    "intent": {
+      "added": 0,
+      "cases_with_unmatched": 0,
+      "detected_also_unmatched": 0,
+      "duplicate_confirmations": 0,
+      "lost": 0,
+      "predictions": 5,
+      "witnesses": 3
+    },
+    "reference": {
+      "added": 0,
+      "cases_with_unmatched": 0,
+      "detected_also_unmatched": 0,
+      "duplicate_confirmations": 0,
+      "lost": 0,
+      "predictions": 5,
+      "witnesses": 4
+    },
+    "rules": {
+      "added": 0,
+      "cases_with_unmatched": 0,
+      "detected_also_unmatched": 0,
+      "duplicate_confirmations": 0,
+      "lost": 0,
+      "predictions": 5,
+      "witnesses": 3
+    }
+  }
+}

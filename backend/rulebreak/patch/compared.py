@@ -74,13 +74,48 @@ def _reference_edits(tree: dict[str, Any], other: dict[str, Any]) -> Iterator[Ed
                     ("actions", i, key), action.get(key), by_name[action["id"]].get(key)
                 )
     yield from _delta(("terminal",), tree["terminal"], other["terminal"])
-    for key, field in tree["state"].items():
-        if key in other["state"]:
-            yield from _delta(
-                ("state", key, "initial"),
-                field["initial"],
-                other["state"][key]["initial"],
-            )
+    if "outcomes" in tree or "outcomes" in other:
+        yield from _delta(
+            ("outcomes",), tree.get("outcomes"), other.get("outcomes", [])
+        )
+    yield from _setup_edits(tree, other)
+    for group in ("state", "contribution"):
+        for key, field in tree[group].items():
+            if key in other[group]:
+                yield from _delta(
+                    (group, key, "initial"),
+                    field["initial"],
+                    other[group][key]["initial"],
+                )
+    yield from _delta(
+        ("reward", "initial"), tree["reward"]["initial"], other["reward"]["initial"]
+    )
+
+
+def _setup_edits(tree: dict[str, Any], other: dict[str, Any]) -> Iterator[Edit]:
+    """Compare individual seat overrides, including a return to a declared default."""
+    original, reference = tree.get("setup", {}), other.get("setup", {})
+    if not original:
+        if reference:
+            yield Edit(("setup",), tree.get("setup"), reference, 1)
+        return
+    for actor in sorted(original.keys() | reference.keys()):
+        if actor not in original:
+            yield Edit(("setup", actor), None, reference[actor], 1)
+            continue
+        old, new = original[actor], reference.get(actor, {})
+        for group in ("state", "contribution"):
+            prior, desired = old.get(group, {}), new.get(group, {})
+            for name in sorted(prior.keys() | desired.keys()):
+                expected = desired.get(name, other[group][name]["initial"])
+                existing = prior.get(name, tree[group][name]["initial"])
+                if type(existing) is not type(expected) or existing != expected:
+                    yield Edit(
+                        ("setup", actor, group, name), prior.get(name), expected, 1
+                    )
+        expected = new.get("reward", other["reward"]["initial"])
+        if old.get("reward", tree["reward"]["initial"]) != expected:
+            yield Edit(("setup", actor, "reward"), old.get("reward"), expected, 1)
 
 
 def _playable(engine: Engine, bounds: Bounds, deadline: float) -> int:
@@ -90,7 +125,11 @@ def _playable(engine: Engine, bounds: Bounds, deadline: float) -> int:
     progress = 0
     finish = False
     terminal = engine.compiled.expressions[("terminal",)]
-    required = bool(terminal.refs) or bool(terminal.evaluate({}))
+    required = (
+        bool(engine.model.outcomes)
+        or bool(terminal.refs)
+        or bool(terminal.evaluate({}))
+    )
     while queue:
         state, depth = queue.popleft()
         finish |= all(engine.terminal(state, a) for a in engine.actors)

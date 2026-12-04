@@ -34,6 +34,10 @@ class GoldenStep(DTO):
 
 
 class Expected(DTO):
+    terminal: bool | None = Field(default=None, exclude_if=lambda value: value is None)
+    outcome: Literal["win", "loss", "draw", "undecided"] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     allowed: list[bool] = Field(max_length=128)
     reward: int
     contribution: dict[str, int] = Field(min_length=1, max_length=32)

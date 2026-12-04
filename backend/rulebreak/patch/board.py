@@ -175,7 +175,9 @@ def _check_play(
     seen = {fixed.initial}
     progress = protected = 0
     terminal = fixed.compiled.expressions[("terminal",)]
-    needs_finish = bool(terminal.refs) or bool(terminal.evaluate({}))
+    needs_finish = (
+        bool(fixed.model.outcomes) or bool(terminal.refs) or bool(terminal.evaluate({}))
+    )
     finished = False
     guarded_played = False
     while queue:

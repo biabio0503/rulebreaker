@@ -16,18 +16,6 @@ test("오델로 후반 규칙을 입력하고 강제 패스 뒤의 돌 개수 �
   await page.getByRole("button", { name: "새 프로젝트" }).click();
   await page.getByLabel("프로젝트 이름").fill("오델로 후반 규칙 검토");
   await page.getByRole("button", { name: "만들기", exact: true }).click();
-  await page.getByRole("button", { name: "자연어 초안", exact: true }).click();
-  await page
-    .getByLabel("규칙 문장")
-    .fill(
-      "In Othello, pass when you have no legal placement and your opponent can still play.",
-    );
-  await page.getByRole("button", { name: "초안 생성" }).click();
-  await expect(
-    page.getByText(/지원 문형|지원하는|지원하지|지원되지|자유 문장/).first(),
-  ).toBeVisible();
-  await expect(page.getByRole("radio")).toHaveCount(0);
-  await page.getByRole("button", { name: "수동 편집으로 돌아가기" }).click();
   await page.getByRole("button", { name: "YAML", exact: true }).click();
   const editor = page.getByLabel("YAML 소스");
   await editor.fill("state: [");

@@ -1,0 +1,254 @@
+{
+  "format": "rulebreak.analysis-result.v1",
+  "producer_commit": "4552b146fd944e83d0410af99a95cc484f9b0795",
+  "input": {
+    "source": "schema_version: 1\nid: token-table\nactors:\n- north\n- south\nstate:\n  n:\n    type: int\n    min: 0\n    max: 2\n    initial: 0\n    scope: shared\nreward:\n  min: 0\n  max: 0\n  initial: 0\ncontribution:\n  plays:\n    min: 0\n    max: 0\n    initial: 0\nnormal_actions: []\nactions:\n- id: mark\n  guard: n == 0\n  effects:\n  - set: n\n    value: 1\n",
+    "contract": {
+      "mode": "intent",
+      "properties": [
+        {
+          "id": "goal",
+          "kind": "reachability",
+          "source": "Table designer's progress requirement",
+          "expect": "n == 2"
+        }
+      ],
+      "bounds": {
+        "depth": 8,
+        "states": 32,
+        "transitions": 256,
+        "seconds": 5
+      }
+    }
+  },
+  "candidate": {
+    "model_id": "token-table",
+    "source_sha256": "8ebd49a1e5c95c5f7daf53a51c9a82094f8a390f797ab7ad9a89503f7d121bd8",
+    "initial": {
+      "north": {
+        "state": {
+          "n": 0
+        },
+        "reward": 0,
+        "contribution": {
+          "plays": 0
+        },
+        "terminal": false
+      },
+      "south": {
+        "state": {
+          "n": 0
+        },
+        "reward": 0,
+        "contribution": {
+          "plays": 0
+        },
+        "terminal": false
+      }
+    }
+  },
+  "reference": null,
+  "analysis": {
+    "mode": "intent",
+    "status": "CONFIRMED",
+    "search_extent": "exhaustive",
+    "reason": "reachable_state_space_exhausted",
+    "bounds": {
+      "depth": 8,
+      "states": 32,
+      "seconds": 5.0,
+      "transitions": 256
+    },
+    "candidate_hash": "73dd9d6deb3e95e3adc074e3700568359854c49d185712e82d7e3a1003492237",
+    "reference_hash": null,
+    "states": 2,
+    "transitions": 4,
+    "coverage": {
+      "goal": 6
+    },
+    "witness": {
+      "condition": {
+        "id": "goal",
+        "kind": "reachability",
+        "basis": "intent",
+        "source": "Table designer's progress requirement",
+        "expect": "n == 2",
+        "when": true,
+        "actor": null,
+        "action": null,
+        "params": {},
+        "within": null,
+        "exempt_when": false,
+        "fields": [],
+        "weights": {},
+        "balance": 0,
+        "limit": null,
+        "reset_action": null
+      },
+      "certainty": "CONFIRMED",
+      "kind": "reachability",
+      "property_id": "goal",
+      "basis": "intent",
+      "source": "Table designer's progress requirement",
+      "actor": "north",
+      "moves": [],
+      "reference_moves": [],
+      "expected": true,
+      "actual": false,
+      "observed": {
+        "target": "n == 2",
+        "reachable_states": 2
+      },
+      "locations": [
+        {
+          "side": "intent",
+          "path": [
+            "properties",
+            0
+          ],
+          "line": null,
+          "column": null
+        },
+        {
+          "side": "candidate",
+          "path": [],
+          "line": 1,
+          "column": 1
+        }
+      ],
+      "causes": [],
+      "trace": [],
+      "reference_trace": [],
+      "initial": {
+        "north": {
+          "state": {
+            "n": 0
+          },
+          "reward": 0,
+          "contribution": {
+            "plays": 0
+          },
+          "terminal": false
+        },
+        "south": {
+          "state": {
+            "n": 0
+          },
+          "reward": 0,
+          "contribution": {
+            "plays": 0
+          },
+          "terminal": false
+        }
+      },
+      "reference_initial": {},
+      "loop_start": null,
+      "certificate": {
+        "members": 2,
+        "edges": 2,
+        "digest": "d69124ac1f27f060b220fdbf1a055dd2c53f10dddd1face8da9e27981610f608"
+      }
+    },
+    "dependent_observations": {},
+    "findings": [
+      {
+        "condition": {
+          "id": "goal",
+          "kind": "reachability",
+          "basis": "intent",
+          "source": "Table designer's progress requirement",
+          "expect": "n == 2",
+          "when": true,
+          "actor": null,
+          "action": null,
+          "params": {},
+          "within": null,
+          "exempt_when": false,
+          "fields": [],
+          "weights": {},
+          "balance": 0,
+          "limit": null,
+          "reset_action": null
+        },
+        "certainty": "CONFIRMED",
+        "kind": "reachability",
+        "property_id": "goal",
+        "basis": "intent",
+        "source": "Table designer's progress requirement",
+        "actor": "north",
+        "moves": [],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "observed": {
+          "target": "n == 2",
+          "reachable_states": 2
+        },
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [],
+            "line": 1,
+            "column": 1
+          }
+        ],
+        "causes": [],
+        "trace": [],
+        "reference_trace": [],
+        "initial": {
+          "north": {
+            "state": {
+              "n": 0
+            },
+            "reward": 0,
+            "contribution": {
+              "plays": 0
+            },
+            "terminal": false
+          },
+          "south": {
+            "state": {
+              "n": 0
+            },
+            "reward": 0,
+            "contribution": {
+              "plays": 0
+            },
+            "terminal": false
+          }
+        },
+        "reference_initial": {},
+        "loop_start": null,
+        "certificate": {
+          "members": 2,
+          "edges": 2,
+          "digest": "d69124ac1f27f060b220fdbf1a055dd2c53f10dddd1face8da9e27981610f608"
+        }
+      }
+    ],
+    "impacts": [
+      {
+        "severity": "high",
+        "reason": "game_result_or_progress"
+      }
+    ],
+    "evidence_hashes": [
+      "a4df841649466c88aa06c6dd972b1270671998588fafd86d3905606848219c1e"
+    ]
+  },
+  "finding_details": [
+    {
+      "finding_id": "F-1",
+      "evidence_sha256": "a4df841649466c88aa06c6dd972b1270671998588fafd86d3905606848219c1e"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "crosswalk-final": {
+    "all_trace_prefix_checks": 219,
+    "all_trace_prefix_matches": 219,
+    "confirmed_prefix_checks": 62,
+    "first_prefix_matches": 62,
+    "requests": 90,
+    "semantic_result_matches": 90
+  }
+}

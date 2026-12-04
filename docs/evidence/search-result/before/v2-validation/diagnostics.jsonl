@@ -1,0 +1,15 @@
+{"duplicates":0,"finding_attempts":[2],"id":"draughts_crown/rules","legal":2,"max_depth":1,"packet_sha256":"4e70da622d5b2e31c3cf5a91b7043dfd4426141639fe1929abfff6f9ce973d75"}
+{"duplicates":0,"finding_attempts":[2],"id":"draughts_crown/intent","legal":2,"max_depth":1,"packet_sha256":"af4df69894900e368d30b238185eff25d89ebcf00367247a163f51176fffd69b"}
+{"duplicates":0,"finding_attempts":[2],"id":"draughts_crown/reference","legal":2,"max_depth":1,"packet_sha256":"36c07352ac68cc33aeb41a393af9e298460f639c4d7da8ff681bcf70fb4b5c34"}
+{"duplicates":0,"finding_attempts":[],"id":"draughts_choice/rules","legal":1,"max_depth":1,"packet_sha256":"51bf7b112077edf56927ef25b5899f0997ea480adc1737e496e0ce5fe5619949"}
+{"duplicates":0,"finding_attempts":[1],"id":"draughts_choice/intent","legal":1,"max_depth":1,"packet_sha256":"407e13acfca5317946828a734556dd85c11def4dcd1620ab827ef590dcbd62c0"}
+{"duplicates":0,"finding_attempts":[1],"id":"draughts_choice/reference","legal":1,"max_depth":1,"packet_sha256":"29f3c14268b262467d239a95f3a2692bfa747d902e7d579216a0767446fd1644"}
+{"duplicates":0,"finding_attempts":[2,6],"id":"draughts_crown_handoff/rules","legal":2,"max_depth":1,"packet_sha256":"7cf014f600e4ed12d94f195effab549e7593b02cd74dc3af10d0adc44fbbe3e8"}
+{"duplicates":0,"finding_attempts":[2],"id":"draughts_crown_handoff/intent","legal":2,"max_depth":1,"packet_sha256":"def012c0f5242a20b56a906ff066724667691f7335165d62e4a4e0e04acc2c6f"}
+{"duplicates":0,"finding_attempts":[2,2],"id":"draughts_crown_handoff/reference","legal":2,"max_depth":1,"packet_sha256":"ac5218d16293e2a3f12c4f4bac771525ac0ae97ac6e1921d75b1ab65e406207c"}
+{"duplicates":0,"finding_attempts":[],"id":"draughts_standard/rules","legal":2,"max_depth":1,"packet_sha256":"d8465fcf2e43b31d8c4fd93ce936afdc6825d8fd930cd61bdb4b6521c26caa0c"}
+{"duplicates":0,"finding_attempts":[],"id":"draughts_standard/intent","legal":2,"max_depth":1,"packet_sha256":"4473bcc9eaab97e9abb2f263d94a1fd032d0530a32c9014ac710b5f2e53f766f"}
+{"duplicates":0,"finding_attempts":[],"id":"draughts_standard/reference","legal":2,"max_depth":1,"packet_sha256":"c3d9ae8dfc8f0ea42c45b22a0226e24ca7df72d5319dac038220ce7ebe15bc93"}
+{"duplicates":0,"finding_attempts":[],"id":"draughts_notation/rules","legal":2,"max_depth":1,"packet_sha256":"8c9de9a9cd3384cadc177240e7b4bbf8f69a63891b7b672a46bfedd8f0b634ad"}
+{"duplicates":0,"finding_attempts":[],"id":"draughts_notation/intent","legal":2,"max_depth":1,"packet_sha256":"60b38c15bd4db45df666da37f791811bc2ccb377e72beb255cf38b8e8e3d94b0"}
+{"duplicates":0,"finding_attempts":[],"id":"draughts_notation/reference","legal":2,"max_depth":1,"packet_sha256":"f26758c47a3d9ae7359029a0295576a0a612ad83026cfd17a6359ad40657c883"}

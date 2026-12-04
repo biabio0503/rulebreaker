@@ -23,7 +23,12 @@ def invariant_sources(
 
 
 def state_sources(
-    engine: Engine, actor: str, refs: frozenset[str] | set[str], steps: tuple[Step, ...]
+    engine: Engine,
+    actor: str,
+    refs: frozenset[str] | set[str],
+    steps: tuple[Step, ...],
+    *,
+    legacy: bool = False,
 ) -> tuple[Path, ...]:
     """Slice the queried actor's named observations at the end of an accepted prefix."""
     positions: list[Path] = []
@@ -35,6 +40,8 @@ def state_sources(
     needed = {slot(actor, k) for k in refs & fields}
     actions = {a.id: i for i, a in enumerate(engine.model.actions)}
     for step in reversed(steps):
+        if not step.allowed and not legacy:
+            continue
         action = engine.model.actions[actions[step.move.action]]
         base: Path = ("actions", actions[action.id])
         reads: set[str] = set()
@@ -69,16 +76,9 @@ def state_sources(
                 positions.append(guard)
             reads.update(engine.compiled.expressions[guard].refs)
         needed.difference_update(assigned)
-        needed.update(slot(step.move.actor, k) for k in reads & fields)
-    for _, name in sorted(needed):
-        path = (
-            ("reward", "initial")
-            if name == "reward"
-            else (
-                "contribution" if name in engine.contribution_names else "state",
-                name,
-                "initial",
-            )
-        )
-        positions.append(path)
+        params = set() if legacy else set(action.params)
+        needed.update(slot(step.move.actor, k) for k in (reads - params) & fields)
+        positions.extend((*base, "params", k) for k in sorted(reads & params))
+    for owner, name in sorted(needed):
+        positions.append(engine.initial_path(owner.removeprefix("actor."), name))
     return tuple(dict.fromkeys(positions))

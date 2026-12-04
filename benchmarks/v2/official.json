@@ -1,0 +1,27 @@
+{
+  "en_agreement": {
+    "language": "en",
+    "sha256": "0d9d5e7bfb48c301c5c95172d41a8b8c431c8690f331b299cb271161d25a1f55",
+    "source": "https://handbook.fide.com/chapter/e012023",
+    "article": "5.2.3, first sentence",
+    "scope": "The finite projection separately varies whether each player has moved and agrees. All 16 valuations must report draw/terminal iff all four are true. No external rules for offering/recording a draw are graded.",
+    "dimensions": [
+      "white_moved",
+      "black_moved",
+      "white_agreed",
+      "black_agreed"
+    ]
+  },
+  "ko_pass": {
+    "language": "ko",
+    "sha256": "5488734618829df14717e27296f290545f1285f3ab929f252113387d7af2e611",
+    "source": "https://www.baduk.or.kr/story/gameRule.asp",
+    "article": "Clause on game completion, consecutive passes by the two players, first sentence before parenthetical.",
+    "scope": "A live two-seat fragment with ordinary legal play and passing. Test every reachable prefix through four turns. The second consecutive pass is terminal; a play breaks the streak. Test an attempted repeated pass from the same player.",
+    "alphabet": [
+      "play",
+      "pass"
+    ],
+    "depth": 4
+  }
+}

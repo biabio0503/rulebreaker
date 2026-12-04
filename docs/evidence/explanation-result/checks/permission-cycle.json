@@ -1,0 +1,413 @@
+{
+  "backend_sha256": "9ee4db5b8b2fe1e662383a9f0167cb3c7ed5ca0a96369c7d5857ccb3e779e3f5",
+  "elapsed_seconds": 0.1602,
+  "counts": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "tn": 28,
+    "confirmed_traces": 20
+  },
+  "rows": [
+    {
+      "reverse": false,
+      "ledger": false,
+      "required": false,
+      "depth": 1,
+      "actor": "west",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": []
+    },
+    {
+      "reverse": false,
+      "ledger": false,
+      "required": false,
+      "depth": 1,
+      "actor": "east",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": []
+    },
+    {
+      "reverse": false,
+      "ledger": false,
+      "required": false,
+      "depth": 2,
+      "actor": "west",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": []
+    },
+    {
+      "reverse": false,
+      "ledger": false,
+      "required": false,
+      "depth": 2,
+      "actor": "east",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": []
+    },
+    {
+      "reverse": false,
+      "ledger": false,
+      "required": true,
+      "depth": 1,
+      "actor": "west",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": [
+        [
+          "toggle"
+        ]
+      ]
+    },
+    {
+      "reverse": false,
+      "ledger": false,
+      "required": true,
+      "depth": 1,
+      "actor": "east",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": [
+        [
+          "toggle"
+        ]
+      ]
+    },
+    {
+      "reverse": false,
+      "ledger": false,
+      "required": true,
+      "depth": 2,
+      "actor": "west",
+      "expected_return": true,
+      "submitted_return": true,
+      "confirmed_paths": [
+        [
+          "toggle"
+        ],
+        [
+          "advance",
+          "toggle"
+        ]
+      ]
+    },
+    {
+      "reverse": false,
+      "ledger": false,
+      "required": true,
+      "depth": 2,
+      "actor": "east",
+      "expected_return": true,
+      "submitted_return": true,
+      "confirmed_paths": [
+        [
+          "toggle"
+        ],
+        [
+          "advance",
+          "toggle"
+        ]
+      ]
+    },
+    {
+      "reverse": false,
+      "ledger": true,
+      "required": false,
+      "depth": 1,
+      "actor": "west",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": []
+    },
+    {
+      "reverse": false,
+      "ledger": true,
+      "required": false,
+      "depth": 1,
+      "actor": "east",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": []
+    },
+    {
+      "reverse": false,
+      "ledger": true,
+      "required": false,
+      "depth": 2,
+      "actor": "west",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": []
+    },
+    {
+      "reverse": false,
+      "ledger": true,
+      "required": false,
+      "depth": 2,
+      "actor": "east",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": []
+    },
+    {
+      "reverse": false,
+      "ledger": true,
+      "required": true,
+      "depth": 1,
+      "actor": "west",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": [
+        [
+          "toggle"
+        ]
+      ]
+    },
+    {
+      "reverse": false,
+      "ledger": true,
+      "required": true,
+      "depth": 1,
+      "actor": "east",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": [
+        [
+          "toggle"
+        ]
+      ]
+    },
+    {
+      "reverse": false,
+      "ledger": true,
+      "required": true,
+      "depth": 2,
+      "actor": "west",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": [
+        [
+          "toggle"
+        ]
+      ]
+    },
+    {
+      "reverse": false,
+      "ledger": true,
+      "required": true,
+      "depth": 2,
+      "actor": "east",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": [
+        [
+          "toggle"
+        ]
+      ]
+    },
+    {
+      "reverse": true,
+      "ledger": false,
+      "required": false,
+      "depth": 1,
+      "actor": "west",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": []
+    },
+    {
+      "reverse": true,
+      "ledger": false,
+      "required": false,
+      "depth": 1,
+      "actor": "east",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": []
+    },
+    {
+      "reverse": true,
+      "ledger": false,
+      "required": false,
+      "depth": 2,
+      "actor": "west",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": []
+    },
+    {
+      "reverse": true,
+      "ledger": false,
+      "required": false,
+      "depth": 2,
+      "actor": "east",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": []
+    },
+    {
+      "reverse": true,
+      "ledger": false,
+      "required": true,
+      "depth": 1,
+      "actor": "west",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": [
+        [
+          "toggle"
+        ]
+      ]
+    },
+    {
+      "reverse": true,
+      "ledger": false,
+      "required": true,
+      "depth": 1,
+      "actor": "east",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": [
+        [
+          "toggle"
+        ]
+      ]
+    },
+    {
+      "reverse": true,
+      "ledger": false,
+      "required": true,
+      "depth": 2,
+      "actor": "west",
+      "expected_return": true,
+      "submitted_return": true,
+      "confirmed_paths": [
+        [
+          "toggle"
+        ],
+        [
+          "advance",
+          "toggle"
+        ]
+      ]
+    },
+    {
+      "reverse": true,
+      "ledger": false,
+      "required": true,
+      "depth": 2,
+      "actor": "east",
+      "expected_return": true,
+      "submitted_return": true,
+      "confirmed_paths": [
+        [
+          "toggle"
+        ],
+        [
+          "advance",
+          "toggle"
+        ]
+      ]
+    },
+    {
+      "reverse": true,
+      "ledger": true,
+      "required": false,
+      "depth": 1,
+      "actor": "west",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": []
+    },
+    {
+      "reverse": true,
+      "ledger": true,
+      "required": false,
+      "depth": 1,
+      "actor": "east",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": []
+    },
+    {
+      "reverse": true,
+      "ledger": true,
+      "required": false,
+      "depth": 2,
+      "actor": "west",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": []
+    },
+    {
+      "reverse": true,
+      "ledger": true,
+      "required": false,
+      "depth": 2,
+      "actor": "east",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": []
+    },
+    {
+      "reverse": true,
+      "ledger": true,
+      "required": true,
+      "depth": 1,
+      "actor": "west",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": [
+        [
+          "toggle"
+        ]
+      ]
+    },
+    {
+      "reverse": true,
+      "ledger": true,
+      "required": true,
+      "depth": 1,
+      "actor": "east",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": [
+        [
+          "toggle"
+        ]
+      ]
+    },
+    {
+      "reverse": true,
+      "ledger": true,
+      "required": true,
+      "depth": 2,
+      "actor": "west",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": [
+        [
+          "toggle"
+        ]
+      ]
+    },
+    {
+      "reverse": true,
+      "ledger": true,
+      "required": true,
+      "depth": 2,
+      "actor": "east",
+      "expected_return": false,
+      "submitted_return": false,
+      "confirmed_paths": [
+        [
+          "toggle"
+        ]
+      ]
+    }
+  ]
+}

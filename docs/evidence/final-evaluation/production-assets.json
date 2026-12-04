@@ -1,0 +1,21 @@
+{
+  "entrypoint_assets": [
+    "/assets/brand-Di2lc6Tz.svg",
+    "/assets/index-CGxBPfWe.js",
+    "/assets/index-IP9H5VBk.css"
+  ],
+  "all_entrypoint_files_present": true,
+  "css_references": [],
+  "bundled_js_url_string_hosts": {
+    "react.dev": 2,
+    "www.w3.org": 18,
+    "raw.githubusercontent.com": 2,
+    "json-schema.org": 32
+  },
+  "source_context": {
+    "www.w3.org": "DOM namespaces",
+    "json-schema.org": "bundled JSON Schema vocabulary and meta-schema IDs",
+    "raw.githubusercontent.com": "AJV $data meta-schema ID/reference",
+    "react.dev": "React diagnostic links"
+  }
+}

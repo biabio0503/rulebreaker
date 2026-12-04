@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { readProblem, record } from "../../src/api/transport";
 
 test("project conflicts and compiler diagnostics keep corrective evidence", () => {
@@ -36,4 +36,23 @@ test("generated project response validator rejects incompatible wire types", asy
   };
   expect(decode("Project", row)).toEqual(row);
   expect(() => decode("Project", { ...row, head_id: 42 })).toThrow("계약");
+});
+
+test("offline requests identify the local backend and preserve cancellation", async () => {
+  const { request } = await import("../../src/api/transport");
+  const failure = new TypeError("Failed to fetch");
+  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(failure));
+  try {
+    await expect(request("/projects")).rejects.toMatchObject({
+      code: "BACKEND_UNAVAILABLE",
+    });
+    expect(readProblem(502, null).message).toContain("백엔드");
+    const stopped = new AbortController();
+    stopped.abort();
+    await expect(request("/projects", undefined, stopped.signal)).rejects.toBe(
+      failure,
+    );
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

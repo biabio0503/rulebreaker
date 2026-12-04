@@ -1,0 +1,157 @@
+schema_version: 1
+id: connect-four-endgame
+game:
+  name: 커넥트 포 · 마지막 네 칸
+  version: 교육용 변형 1
+  description: '클래식 커넥트 포에서 38수 후의 공개 예시 국면이다. 금색의 차례 검사 하나를 의도적으로 빠뜨렸다. 전체 미사용 칸은
+    1·4·6·7열의 맨 위 칸이다. 시작 배치(위에서 아래, R 빨강, G 금색, . 빈칸): .RG.G.. / RGGRRGG / RRRGRRR
+    / GGRGRGR / RGRGGRG / GGGRRGR'
+  roles:
+    red: 빨강
+    gold: 금색
+  components:
+  - 7열 × 6행 격자
+  - 빨간 원반
+  - 금색 원반
+actors:
+- red
+- gold
+state:
+  turn:
+    scope: shared
+    type: enum
+    values:
+    - red
+    - gold
+    initial: red
+  top_1:
+    scope: shared
+    type: enum
+    values:
+    - empty
+    - red
+    - gold
+    initial: empty
+  top_4:
+    scope: shared
+    type: enum
+    values:
+    - empty
+    - red
+    - gold
+    initial: empty
+  top_6:
+    scope: shared
+    type: enum
+    values:
+    - empty
+    - red
+    - gold
+    initial: empty
+  top_7:
+    scope: shared
+    type: enum
+    values:
+    - empty
+    - red
+    - gold
+    initial: empty
+reward:
+  min: 0
+  max: 0
+  initial: 0
+contribution:
+  moves:
+    min: 0
+    max: 0
+    initial: 0
+actions:
+- id: drop_red
+  actors:
+  - red
+  description: red 원반을 선택한 열의 맨 위 빈칸에 놓고 차례를 넘긴다.
+  params:
+    column:
+      type: enum
+      values:
+      - c1
+      - c4
+      - c6
+      - c7
+      initial: c1
+  guard: turn == 'red' and ((column == 'c1' and top_1 == 'empty') or (column == 'c4'
+    and top_4 == 'empty') or (column == 'c6' and top_6 == 'empty') or (column == 'c7'
+    and top_7 == 'empty'))
+  effects:
+  - set: top_1
+    if: column == 'c1'
+    value: '''red'''
+  - set: top_4
+    if: column == 'c4'
+    value: '''red'''
+  - set: top_6
+    if: column == 'c6'
+    value: '''red'''
+  - set: top_7
+    if: column == 'c7'
+    value: '''red'''
+  - set: turn
+    value: '''gold'''
+- id: drop_gold
+  actors:
+  - gold
+  description: gold 원반을 선택한 열의 맨 위 빈칸에 놓고 차례를 넘긴다.
+  params:
+    column:
+      type: enum
+      values:
+      - c1
+      - c4
+      - c6
+      - c7
+      initial: c1
+  guard: (column == 'c1' and top_1 == 'empty') or (column == 'c4' and top_4 == 'empty')
+    or (column == 'c6' and top_6 == 'empty') or (column == 'c7' and top_7 == 'empty')
+  effects:
+  - set: top_1
+    if: column == 'c1'
+    value: '''gold'''
+  - set: top_4
+    if: column == 'c4'
+    value: '''gold'''
+  - set: top_6
+    if: column == 'c6'
+    value: '''gold'''
+  - set: top_7
+    if: column == 'c7'
+    value: '''gold'''
+  - set: turn
+    value: '''red'''
+normal_actions:
+- drop_red
+- drop_gold
+outcomes:
+- id: red_four
+  result: win
+  when: active_player == 'red' and ((top_4 == 'red'))
+- id: gold_four
+  result: win
+  when: active_player == 'gold' and ((top_4 == 'gold' and top_6 == 'gold'))
+- id: full
+  result: draw
+  when: top_1 != 'empty' and top_4 != 'empty' and top_6 != 'empty' and top_7 != 'empty'
+obligations:
+- id: turn_red
+  kind: permission
+  action: drop_red
+  actor: red
+  source: 참여자는 자기 차례에만 원반을 놓을 수 있다.
+  when: turn != active_player
+  expect: false
+- id: turn_gold
+  kind: permission
+  action: drop_gold
+  actor: gold
+  source: 참여자는 자기 차례에만 원반을 놓을 수 있다.
+  when: turn != active_player
+  expect: false

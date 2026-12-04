@@ -1,0 +1,637 @@
+{
+  "club-attendance": {
+    "pairs": [
+      {
+        "actor": "member",
+        "deletions": 10,
+        "normal_max": 50,
+        "one_minimal": true,
+        "original": [
+          [
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            }
+          ],
+          [
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "leave",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "leave",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            }
+          ]
+        ],
+        "reduced": [
+          [
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            }
+          ],
+          [
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "leave",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            }
+          ]
+        ],
+        "status": "COMPLETE",
+        "verified_one_minimal": true
+      },
+      {
+        "actor": "member",
+        "deletions": 8,
+        "normal_max": 40,
+        "one_minimal": true,
+        "original": [
+          [
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            }
+          ],
+          [
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "leave",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            }
+          ]
+        ],
+        "reduced": [
+          [
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            }
+          ],
+          [
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "leave",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            }
+          ]
+        ],
+        "status": "COMPLETE",
+        "verified_one_minimal": true
+      },
+      {
+        "actor": "member",
+        "deletions": 12,
+        "normal_max": 60,
+        "one_minimal": true,
+        "original": [
+          [
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            }
+          ],
+          [
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "leave",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            }
+          ]
+        ],
+        "reduced": [
+          [
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            }
+          ],
+          [
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "leave",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            }
+          ]
+        ],
+        "status": "COMPLETE",
+        "verified_one_minimal": true
+      },
+      {
+        "actor": "member",
+        "deletions": 14,
+        "normal_max": 70,
+        "one_minimal": true,
+        "original": [
+          [
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            }
+          ],
+          [
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "leave",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            }
+          ]
+        ],
+        "reduced": [
+          [
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            }
+          ],
+          [
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "leave",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "join",
+              "actor": "member",
+              "params": {}
+            },
+            {
+              "action": "attend",
+              "actor": "member",
+              "params": {}
+            }
+          ]
+        ],
+        "status": "COMPLETE",
+        "verified_one_minimal": true
+      }
+    ],
+    "source_sha256": "0b7163f7cc1b8f9f7e4945ba0b075e244ac94c3ba4f91a96c96dce83736de503"
+  },
+  "quest-receipt": {
+    "pairs": [
+      {
+        "actor": "player",
+        "deletions": 5,
+        "normal_max": 15,
+        "one_minimal": true,
+        "original": [
+          [
+            {
+              "action": "complete",
+              "actor": "player",
+              "params": {}
+            },
+            {
+              "action": "claim",
+              "actor": "player",
+              "params": {}
+            }
+          ],
+          [
+            {
+              "action": "complete",
+              "actor": "player",
+              "params": {}
+            },
+            {
+              "action": "claim",
+              "actor": "player",
+              "params": {}
+            },
+            {
+              "action": "reissue_receipt",
+              "actor": "player",
+              "params": {}
+            },
+            {
+              "action": "reissue_receipt",
+              "actor": "player",
+              "params": {}
+            },
+            {
+              "action": "reissue_receipt",
+              "actor": "player",
+              "params": {}
+            },
+            {
+              "action": "reissue_receipt",
+              "actor": "player",
+              "params": {}
+            },
+            {
+              "action": "reissue_receipt",
+              "actor": "player",
+              "params": {}
+            },
+            {
+              "action": "reissue_receipt",
+              "actor": "player",
+              "params": {}
+            }
+          ]
+        ],
+        "reduced": [
+          [
+            {
+              "action": "complete",
+              "actor": "player",
+              "params": {}
+            },
+            {
+              "action": "claim",
+              "actor": "player",
+              "params": {}
+            }
+          ],
+          [
+            {
+              "action": "complete",
+              "actor": "player",
+              "params": {}
+            },
+            {
+              "action": "claim",
+              "actor": "player",
+              "params": {}
+            },
+            {
+              "action": "reissue_receipt",
+              "actor": "player",
+              "params": {}
+            }
+          ]
+        ],
+        "status": "COMPLETE",
+        "verified_one_minimal": true
+      }
+    ],
+    "source_sha256": "6b4e63593a0daf1fe0d7decaf9e428bce87d182aebf5d7955afb4fb324305804"
+  }
+}

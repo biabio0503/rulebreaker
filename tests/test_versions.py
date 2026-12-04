@@ -25,6 +25,7 @@ def test_examples_and_persistent_clone(tmp_path: Path) -> None:
         assert c.get(f"{API}/health").json()["status"] == "ok"
         cases = c.get(f"{API}/examples").json()
         assert {s["id"] for s in cases} == {
+            "connect-four-endgame",
             "club-attendance",
             "quest-receipt",
             "volunteer-points",
@@ -177,3 +178,26 @@ def test_form_render_and_first_save(client: TestClient) -> None:
     assert (
         c.get(f"{API}/projects/{blank['id']}").json()["head_id"] == first.json()["id"]
     )
+
+
+def test_readonly_storage_is_actionable_and_existing_project_survives(
+    client, monkeypatch
+):
+    import sqlite3
+
+    c = client
+    project = c.post(f"{API}/projects", json={"name": "existing"}).json()
+    connect = sqlite3.connect
+
+    def readonly(*args, **kwargs):
+        db = connect(*args, **kwargs)
+        db.execute("PRAGMA query_only=ON")
+        return db
+
+    with monkeypatch.context() as patch:
+        patch.setattr(sqlite3, "connect", readonly)
+        failed = c.post(f"{API}/projects", json={"name": "new"})
+        assert failed.status_code == 503
+        assert failed.json()["code"] == "STORAGE_READONLY"
+        assert "권한" in failed.json()["message"]
+    assert [row["id"] for row in c.get(f"{API}/projects").json()] == [project["id"]]

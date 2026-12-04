@@ -1,0 +1,81 @@
+{
+  "product_revision": "da1bf981289d3f39243d794fae57a1c143a1adf8",
+  "contract_revision": "87b158a93bb9b48f656ed50c2a0a69853377e3c5",
+  "engine": "Chromium",
+  "viewport_widths": [
+    1280,
+    1440
+  ],
+  "browser_checks": {
+    "passed": 18,
+    "run": 18
+  },
+  "tasks": {
+    "valid_yaml": [
+      3,
+      3
+    ],
+    "execution_matches_task_oracle": [
+      3,
+      3
+    ],
+    "ui_yaml_ui": [
+      3,
+      3
+    ],
+    "file_export_import": [
+      3,
+      3
+    ],
+    "from_blank": [
+      3,
+      3
+    ],
+    "repair_export_restore": [
+      1,
+      1
+    ]
+  },
+  "required_error_classes_detected": [
+    5,
+    5
+  ],
+  "loss_challenges_passed": [
+    1,
+    1
+  ],
+  "normalized_comments_may_change": true,
+  "schema_1": {
+    "core": [
+      20,
+      20
+    ],
+    "all": [
+      33,
+      33
+    ]
+  },
+  "new_fields": {
+    "core": [
+      6,
+      6
+    ]
+  },
+  "total": {
+    "core": [
+      26,
+      26
+    ],
+    "all": [
+      39,
+      39
+    ]
+  },
+  "required_game_primitives": {
+    "directly_supported": 2,
+    "finite_encoding": 1,
+    "unsupported": 3,
+    "total": 6
+  },
+  "sealed_final_opened": false
+}

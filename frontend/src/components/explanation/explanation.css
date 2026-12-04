@@ -1,0 +1,53 @@
+.ex-results {
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.ex-results .ex-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.ex-results h4 {
+  font-size: 1.05rem;
+  margin: 1rem 0 0.55rem;
+}
+.ex-results h5 {
+  font-size: 0.92rem;
+  margin: 1rem 0 0.4rem;
+}
+.ex-results details {
+  margin: 0.65rem 0;
+}
+.ex-results .ex-trace,
+.ex-results .ex-rule-graph {
+  border-left: 2px solid var(--line);
+  padding: 0 0 0.25rem 1rem;
+  margin-top: 1rem;
+}
+.ex-results .ex-changed {
+  color: var(--accent);
+  background: var(--surface);
+}
+.ex-results .ex-locations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+.ex-results .ex-trace pre,
+.ex-results .ex-rule-graph pre {
+  max-height: 20rem;
+  overflow: auto;
+  padding: 0.6rem;
+  background: var(--deep);
+}
+.ex-results .ex-trace select,
+.ex-results .ex-rule-graph select {
+  max-width: 100%;
+}
+.ex-results .ex-trace table {
+  display: block;
+  overflow: auto;
+}

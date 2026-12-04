@@ -1,0 +1,14 @@
+{
+  "attempts": 1358,
+  "reasons": {
+    "ACTOR_RESTRICTED": 97,
+    "ALLOWED": 199,
+    "GUARD_FALSE": 181,
+    "OUT_OF_RANGE": 205,
+    "PARAMETER": 194,
+    "TERMINAL": 288,
+    "UNKNOWN_ACTION": 97,
+    "UNKNOWN_ACTOR": 97
+  },
+  "detailed_steps_sha256": "43db6d98e4d95d4679b92df6a5f7085b8065a79740c4ddc4895afdd07a070e3a"
+}

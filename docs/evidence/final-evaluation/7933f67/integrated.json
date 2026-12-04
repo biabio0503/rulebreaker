@@ -1,0 +1,4404 @@
+{
+  "crosswalk-dev": {
+    "A": {
+      "by_category": {
+        "A": [
+          0,
+          5
+        ],
+        "B": [
+          6,
+          9
+        ],
+        "C": [
+          2,
+          4
+        ],
+        "D": [
+          3,
+          9
+        ],
+        "E": [
+          1,
+          7
+        ],
+        "F": [
+          0,
+          7
+        ],
+        "G": [
+          9,
+          19
+        ]
+      },
+      "by_game": {
+        "catan": [
+          3,
+          10
+        ],
+        "connect-four": [
+          1,
+          10
+        ],
+        "monopoly": [
+          7,
+          10
+        ],
+        "othello": [
+          3,
+          10
+        ],
+        "splendor": [
+          5,
+          10
+        ],
+        "uno": [
+          2,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          3,
+          9
+        ],
+        "2": [
+          4,
+          13
+        ],
+        "3": [
+          4,
+          16
+        ],
+        "4": [
+          7,
+          16
+        ],
+        "5": [
+          3,
+          6
+        ]
+      },
+      "case_precision": [
+        21,
+        26
+      ],
+      "cause": [
+        0,
+        60
+      ],
+      "confirmed_replay": [
+        29,
+        29
+      ],
+      "eligible": [
+        21,
+        22
+      ],
+      "exact_cause_among_hits": [
+        0,
+        21
+      ],
+      "f1": 0.4883720930232558,
+      "inconclusive": [
+        0,
+        90
+      ],
+      "max_rss_mib": 42.21875,
+      "median_ms": 105.472,
+      "normal_fpr": [
+        0,
+        30
+      ],
+      "p95_ms": 245.822,
+      "recall": [
+        21,
+        60
+      ],
+      "rows": 90,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 8,
+        "CONFIRMED": 25,
+        "POTENTIAL_RISK": 5,
+        "PROVEN": 52
+      },
+      "structured_explanation": [
+        29,
+        29
+      ],
+      "timed_rows": 90,
+      "unadjudicated": 2,
+      "uncertain": [
+        13,
+        90
+      ],
+      "unsupported": [
+        0,
+        90
+      ],
+      "valid_warning": [
+        29,
+        29
+      ],
+      "warning_precision": [
+        24,
+        29
+      ]
+    },
+    "B": {
+      "by_category": {
+        "A": [
+          0,
+          5
+        ],
+        "B": [
+          8,
+          9
+        ],
+        "C": [
+          2,
+          4
+        ],
+        "D": [
+          1,
+          9
+        ],
+        "E": [
+          1,
+          7
+        ],
+        "F": [
+          0,
+          7
+        ],
+        "G": [
+          4,
+          19
+        ]
+      },
+      "by_game": {
+        "catan": [
+          3,
+          10
+        ],
+        "connect-four": [
+          1,
+          10
+        ],
+        "monopoly": [
+          5,
+          10
+        ],
+        "othello": [
+          3,
+          10
+        ],
+        "splendor": [
+          3,
+          10
+        ],
+        "uno": [
+          1,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          5,
+          9
+        ],
+        "2": [
+          3,
+          13
+        ],
+        "3": [
+          3,
+          16
+        ],
+        "4": [
+          3,
+          16
+        ],
+        "5": [
+          2,
+          6
+        ]
+      },
+      "case_precision": [
+        16,
+        19
+      ],
+      "cause": [
+        2,
+        60
+      ],
+      "confirmed_replay": [
+        20,
+        20
+      ],
+      "eligible": [
+        14,
+        22
+      ],
+      "exact_cause_among_hits": [
+        2,
+        16
+      ],
+      "f1": 0.4050632911392405,
+      "inconclusive": [
+        5,
+        90
+      ],
+      "max_rss_mib": 41.515625,
+      "median_ms": 105.8845,
+      "normal_fpr": [
+        0,
+        30
+      ],
+      "p95_ms": 242.327,
+      "recall": [
+        16,
+        60
+      ],
+      "rows": 90,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 10,
+        "CONFIRMED": 19,
+        "INCONCLUSIVE": 5,
+        "PROVEN": 56
+      },
+      "structured_explanation": [
+        20,
+        20
+      ],
+      "timed_rows": 90,
+      "unadjudicated": 2,
+      "uncertain": [
+        15,
+        90
+      ],
+      "unsupported": [
+        0,
+        90
+      ],
+      "valid_warning": [
+        20,
+        20
+      ],
+      "warning_precision": [
+        17,
+        20
+      ]
+    },
+    "C": {
+      "by_category": {
+        "A": [
+          3,
+          5
+        ],
+        "B": [
+          0,
+          9
+        ],
+        "C": [
+          1,
+          4
+        ],
+        "D": [
+          3,
+          9
+        ],
+        "E": [
+          0,
+          7
+        ],
+        "F": [
+          4,
+          7
+        ],
+        "G": [
+          6,
+          19
+        ]
+      },
+      "by_game": {
+        "catan": [
+          2,
+          10
+        ],
+        "connect-four": [
+          5,
+          10
+        ],
+        "monopoly": [
+          1,
+          10
+        ],
+        "othello": [
+          4,
+          10
+        ],
+        "splendor": [
+          3,
+          10
+        ],
+        "uno": [
+          2,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          3,
+          9
+        ],
+        "2": [
+          2,
+          13
+        ],
+        "3": [
+          5,
+          16
+        ],
+        "4": [
+          5,
+          16
+        ],
+        "5": [
+          2,
+          6
+        ]
+      },
+      "case_precision": [
+        17,
+        46
+      ],
+      "cause": [
+        9,
+        60
+      ],
+      "confirmed_replay": [
+        116,
+        116
+      ],
+      "eligible": [
+        1,
+        22
+      ],
+      "exact_cause_among_hits": [
+        9,
+        17
+      ],
+      "f1": 0.32075471698113206,
+      "inconclusive": [
+        0,
+        90
+      ],
+      "max_rss_mib": 41.9375,
+      "median_ms": 114.5425,
+      "normal_fpr": [
+        0,
+        30
+      ],
+      "p95_ms": 245.593,
+      "recall": [
+        17,
+        60
+      ],
+      "rows": 90,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 2,
+        "CONFIRMED": 38,
+        "NEEDS_INTENT": 39,
+        "PROVEN": 11
+      },
+      "structured_explanation": [
+        116,
+        116
+      ],
+      "timed_rows": 90,
+      "unadjudicated": 2,
+      "uncertain": [
+        41,
+        90
+      ],
+      "unsupported": [
+        0,
+        90
+      ],
+      "valid_warning": [
+        116,
+        116
+      ],
+      "warning_precision": [
+        20,
+        116
+      ]
+    }
+  },
+  "crosswalk-final": {
+    "A": {
+      "by_category": {
+        "B": [
+          0,
+          1
+        ],
+        "C": [
+          0,
+          1
+        ],
+        "D": [
+          0,
+          4
+        ],
+        "E": [
+          1,
+          3
+        ],
+        "F": [
+          0,
+          3
+        ],
+        "G": [
+          0,
+          8
+        ]
+      },
+      "by_game": {
+        "lost-cities": [
+          0,
+          10
+        ],
+        "six-nimmt": [
+          1,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          0,
+          1
+        ],
+        "2": [
+          1,
+          3
+        ],
+        "3": [
+          0,
+          5
+        ],
+        "4": [
+          0,
+          8
+        ],
+        "5": [
+          0,
+          3
+        ]
+      },
+      "case_precision": [
+        1,
+        5
+      ],
+      "cause": [
+        0,
+        20
+      ],
+      "confirmed_replay": [
+        6,
+        6
+      ],
+      "eligible": [
+        1,
+        3
+      ],
+      "exact_cause_among_hits": [
+        0,
+        1
+      ],
+      "f1": 0.08,
+      "inconclusive": [
+        0,
+        30
+      ],
+      "max_rss_mib": 41.390625,
+      "median_ms": 257.5805,
+      "normal_fpr": [
+        0,
+        10
+      ],
+      "p95_ms": 440.982,
+      "recall": [
+        1,
+        20
+      ],
+      "rows": 30,
+      "statuses": {
+        "CONFIRMED": 4,
+        "PROVEN": 26
+      },
+      "structured_explanation": [
+        6,
+        6
+      ],
+      "timed_rows": 30,
+      "unadjudicated": 0,
+      "uncertain": [
+        0,
+        30
+      ],
+      "unsupported": [
+        0,
+        30
+      ],
+      "valid_warning": [
+        6,
+        6
+      ],
+      "warning_precision": [
+        1,
+        6
+      ]
+    },
+    "B": {
+      "by_category": {
+        "B": [
+          0,
+          1
+        ],
+        "C": [
+          0,
+          1
+        ],
+        "D": [
+          0,
+          4
+        ],
+        "E": [
+          1,
+          3
+        ],
+        "F": [
+          0,
+          3
+        ],
+        "G": [
+          0,
+          8
+        ]
+      },
+      "by_game": {
+        "lost-cities": [
+          0,
+          10
+        ],
+        "six-nimmt": [
+          1,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          0,
+          1
+        ],
+        "2": [
+          1,
+          3
+        ],
+        "3": [
+          0,
+          5
+        ],
+        "4": [
+          0,
+          8
+        ],
+        "5": [
+          0,
+          3
+        ]
+      },
+      "case_precision": [
+        1,
+        3
+      ],
+      "cause": [
+        0,
+        20
+      ],
+      "confirmed_replay": [
+        3,
+        3
+      ],
+      "eligible": [
+        1,
+        3
+      ],
+      "exact_cause_among_hits": [
+        0,
+        1
+      ],
+      "f1": 0.08695652173913043,
+      "inconclusive": [
+        0,
+        30
+      ],
+      "max_rss_mib": 41.234375,
+      "median_ms": 242.2425,
+      "normal_fpr": [
+        0,
+        10
+      ],
+      "p95_ms": 431.363,
+      "recall": [
+        1,
+        20
+      ],
+      "rows": 30,
+      "statuses": {
+        "CONFIRMED": 3,
+        "PROVEN": 27
+      },
+      "structured_explanation": [
+        3,
+        3
+      ],
+      "timed_rows": 30,
+      "unadjudicated": 0,
+      "uncertain": [
+        0,
+        30
+      ],
+      "unsupported": [
+        0,
+        30
+      ],
+      "valid_warning": [
+        3,
+        3
+      ],
+      "warning_precision": [
+        1,
+        3
+      ]
+    },
+    "C": {
+      "by_category": {
+        "B": [
+          0,
+          1
+        ],
+        "C": [
+          0,
+          1
+        ],
+        "D": [
+          3,
+          4
+        ],
+        "E": [
+          0,
+          3
+        ],
+        "F": [
+          1,
+          3
+        ],
+        "G": [
+          2,
+          8
+        ]
+      },
+      "by_game": {
+        "lost-cities": [
+          1,
+          10
+        ],
+        "six-nimmt": [
+          5,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          0,
+          1
+        ],
+        "2": [
+          1,
+          3
+        ],
+        "3": [
+          3,
+          5
+        ],
+        "4": [
+          1,
+          8
+        ],
+        "5": [
+          1,
+          3
+        ]
+      },
+      "case_precision": [
+        6,
+        16
+      ],
+      "cause": [
+        1,
+        20
+      ],
+      "confirmed_replay": [
+        53,
+        53
+      ],
+      "eligible": [
+        0,
+        3
+      ],
+      "exact_cause_among_hits": [
+        1,
+        6
+      ],
+      "f1": 0.3333333333333333,
+      "inconclusive": [
+        0,
+        30
+      ],
+      "max_rss_mib": 43.828125,
+      "median_ms": 309.578,
+      "normal_fpr": [
+        0,
+        10
+      ],
+      "p95_ms": 585.657,
+      "recall": [
+        6,
+        20
+      ],
+      "rows": 30,
+      "statuses": {
+        "CONFIRMED": 10,
+        "NEEDS_INTENT": 16,
+        "PROVEN": 4
+      },
+      "structured_explanation": [
+        53,
+        53
+      ],
+      "timed_rows": 30,
+      "unadjudicated": 0,
+      "uncertain": [
+        16,
+        30
+      ],
+      "unsupported": [
+        0,
+        30
+      ],
+      "valid_warning": [
+        53,
+        53
+      ],
+      "warning_precision": [
+        8,
+        53
+      ]
+    }
+  },
+  "crosswalk-validation": {
+    "A": {
+      "by_category": {
+        "A": [
+          0,
+          1
+        ],
+        "B": [
+          0,
+          1
+        ],
+        "C": [
+          1,
+          3
+        ],
+        "D": [
+          0,
+          5
+        ],
+        "E": [
+          0,
+          1
+        ],
+        "F": [
+          1,
+          1
+        ],
+        "G": [
+          1,
+          8
+        ]
+      },
+      "by_game": {
+        "coup": [
+          0,
+          10
+        ],
+        "love-letter": [
+          3,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          0,
+          2
+        ],
+        "2": [
+          0,
+          2
+        ],
+        "3": [
+          2,
+          5
+        ],
+        "4": [
+          0,
+          8
+        ],
+        "5": [
+          1,
+          3
+        ]
+      },
+      "case_precision": [
+        3,
+        5
+      ],
+      "cause": [
+        1,
+        20
+      ],
+      "confirmed_replay": [
+        9,
+        9
+      ],
+      "eligible": [
+        3,
+        3
+      ],
+      "exact_cause_among_hits": [
+        1,
+        3
+      ],
+      "f1": 0.24,
+      "inconclusive": [
+        0,
+        30
+      ],
+      "max_rss_mib": 39.59375,
+      "median_ms": 109.8125,
+      "normal_fpr": [
+        0,
+        10
+      ],
+      "p95_ms": 175.026,
+      "recall": [
+        3,
+        20
+      ],
+      "rows": 30,
+      "statuses": {
+        "CONFIRMED": 4,
+        "PROVEN": 26
+      },
+      "structured_explanation": [
+        9,
+        9
+      ],
+      "timed_rows": 30,
+      "unadjudicated": 1,
+      "uncertain": [
+        0,
+        30
+      ],
+      "unsupported": [
+        0,
+        30
+      ],
+      "valid_warning": [
+        9,
+        9
+      ],
+      "warning_precision": [
+        3,
+        9
+      ]
+    },
+    "B": {
+      "by_category": {
+        "A": [
+          0,
+          1
+        ],
+        "B": [
+          1,
+          1
+        ],
+        "C": [
+          2,
+          3
+        ],
+        "D": [
+          0,
+          5
+        ],
+        "E": [
+          0,
+          1
+        ],
+        "F": [
+          0,
+          1
+        ],
+        "G": [
+          1,
+          8
+        ]
+      },
+      "by_game": {
+        "coup": [
+          2,
+          10
+        ],
+        "love-letter": [
+          2,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          1,
+          2
+        ],
+        "2": [
+          0,
+          2
+        ],
+        "3": [
+          2,
+          5
+        ],
+        "4": [
+          0,
+          8
+        ],
+        "5": [
+          1,
+          3
+        ]
+      },
+      "case_precision": [
+        4,
+        6
+      ],
+      "cause": [
+        1,
+        20
+      ],
+      "confirmed_replay": [
+        7,
+        7
+      ],
+      "eligible": [
+        2,
+        3
+      ],
+      "exact_cause_among_hits": [
+        1,
+        4
+      ],
+      "f1": 0.3076923076923077,
+      "inconclusive": [
+        0,
+        30
+      ],
+      "max_rss_mib": 39.203125,
+      "median_ms": 110.3365,
+      "normal_fpr": [
+        0,
+        10
+      ],
+      "p95_ms": 155.086,
+      "recall": [
+        4,
+        20
+      ],
+      "rows": 30,
+      "statuses": {
+        "CONFIRMED": 6,
+        "PROVEN": 24
+      },
+      "structured_explanation": [
+        7,
+        7
+      ],
+      "timed_rows": 30,
+      "unadjudicated": 1,
+      "uncertain": [
+        0,
+        30
+      ],
+      "unsupported": [
+        0,
+        30
+      ],
+      "valid_warning": [
+        7,
+        7
+      ],
+      "warning_precision": [
+        4,
+        7
+      ]
+    },
+    "C": {
+      "by_category": {
+        "A": [
+          1,
+          1
+        ],
+        "B": [
+          0,
+          1
+        ],
+        "C": [
+          1,
+          3
+        ],
+        "D": [
+          3,
+          5
+        ],
+        "E": [
+          1,
+          1
+        ],
+        "F": [
+          0,
+          1
+        ],
+        "G": [
+          1,
+          8
+        ]
+      },
+      "by_game": {
+        "coup": [
+          4,
+          10
+        ],
+        "love-letter": [
+          3,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          1,
+          2
+        ],
+        "2": [
+          1,
+          2
+        ],
+        "3": [
+          2,
+          5
+        ],
+        "4": [
+          3,
+          8
+        ],
+        "5": [
+          0,
+          3
+        ]
+      },
+      "case_precision": [
+        7,
+        16
+      ],
+      "cause": [
+        5,
+        20
+      ],
+      "confirmed_replay": [
+        30,
+        30
+      ],
+      "eligible": [
+        0,
+        3
+      ],
+      "exact_cause_among_hits": [
+        5,
+        7
+      ],
+      "f1": 0.3888888888888889,
+      "inconclusive": [
+        0,
+        30
+      ],
+      "max_rss_mib": 39.53125,
+      "median_ms": 121.0365,
+      "normal_fpr": [
+        0,
+        10
+      ],
+      "p95_ms": 175.87,
+      "recall": [
+        7,
+        20
+      ],
+      "rows": 30,
+      "statuses": {
+        "CONFIRMED": 13,
+        "NEEDS_INTENT": 12,
+        "PROVEN": 5
+      },
+      "structured_explanation": [
+        30,
+        30
+      ],
+      "timed_rows": 30,
+      "unadjudicated": 1,
+      "uncertain": [
+        12,
+        30
+      ],
+      "unsupported": [
+        0,
+        30
+      ],
+      "valid_warning": [
+        30,
+        30
+      ],
+      "warning_precision": [
+        12,
+        30
+      ]
+    }
+  },
+  "development-validation": {
+    "A": {
+      "by_category": {
+        "A": [
+          0,
+          6
+        ],
+        "B": [
+          6,
+          10
+        ],
+        "C": [
+          3,
+          7
+        ],
+        "D": [
+          3,
+          14
+        ],
+        "E": [
+          1,
+          8
+        ],
+        "F": [
+          1,
+          8
+        ],
+        "G": [
+          10,
+          27
+        ],
+        "unrated": [
+          2,
+          7
+        ]
+      },
+      "by_game": {
+        "catan": [
+          3,
+          10
+        ],
+        "chess": [
+          1,
+          4
+        ],
+        "connect-four": [
+          1,
+          10
+        ],
+        "coup": [
+          0,
+          10
+        ],
+        "draughts": [
+          1,
+          3
+        ],
+        "love-letter": [
+          3,
+          10
+        ],
+        "monopoly": [
+          7,
+          10
+        ],
+        "othello": [
+          3,
+          10
+        ],
+        "splendor": [
+          5,
+          10
+        ],
+        "uno": [
+          2,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          3,
+          11
+        ],
+        "2": [
+          4,
+          15
+        ],
+        "3": [
+          6,
+          21
+        ],
+        "4": [
+          7,
+          24
+        ],
+        "5": [
+          4,
+          9
+        ],
+        "unrated": [
+          2,
+          7
+        ]
+      },
+      "case_precision": [
+        26,
+        33
+      ],
+      "cause": [
+        1,
+        87
+      ],
+      "confirmed_replay": [
+        41,
+        41
+      ],
+      "eligible": [
+        26,
+        27
+      ],
+      "exact_cause_among_hits": [
+        1,
+        26
+      ],
+      "f1": 0.43333333333333335,
+      "inconclusive": [
+        0,
+        132
+      ],
+      "max_rss_mib": 42.21875,
+      "median_ms": 108.081,
+      "normal_fpr": [
+        0,
+        45
+      ],
+      "p95_ms": 238.636,
+      "recall": [
+        26,
+        87
+      ],
+      "rows": 132,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 8,
+        "CONFIRMED": 32,
+        "POTENTIAL_RISK": 6,
+        "PROVEN": 86
+      },
+      "structured_explanation": [
+        41,
+        41
+      ],
+      "timed_rows": 132,
+      "unadjudicated": 3,
+      "uncertain": [
+        14,
+        132
+      ],
+      "unsupported": [
+        0,
+        132
+      ],
+      "valid_warning": [
+        41,
+        41
+      ],
+      "warning_precision": [
+        30,
+        41
+      ]
+    },
+    "B": {
+      "by_category": {
+        "A": [
+          0,
+          6
+        ],
+        "B": [
+          9,
+          10
+        ],
+        "C": [
+          4,
+          7
+        ],
+        "D": [
+          1,
+          14
+        ],
+        "E": [
+          1,
+          8
+        ],
+        "F": [
+          0,
+          8
+        ],
+        "G": [
+          5,
+          27
+        ],
+        "unrated": [
+          7,
+          7
+        ]
+      },
+      "by_game": {
+        "catan": [
+          3,
+          10
+        ],
+        "chess": [
+          4,
+          4
+        ],
+        "connect-four": [
+          1,
+          10
+        ],
+        "coup": [
+          2,
+          10
+        ],
+        "draughts": [
+          3,
+          3
+        ],
+        "love-letter": [
+          2,
+          10
+        ],
+        "monopoly": [
+          5,
+          10
+        ],
+        "othello": [
+          3,
+          10
+        ],
+        "splendor": [
+          3,
+          10
+        ],
+        "uno": [
+          1,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          6,
+          11
+        ],
+        "2": [
+          3,
+          15
+        ],
+        "3": [
+          5,
+          21
+        ],
+        "4": [
+          3,
+          24
+        ],
+        "5": [
+          3,
+          9
+        ],
+        "unrated": [
+          7,
+          7
+        ]
+      },
+      "case_precision": [
+        27,
+        32
+      ],
+      "cause": [
+        10,
+        87
+      ],
+      "confirmed_replay": [
+        37,
+        37
+      ],
+      "eligible": [
+        18,
+        27
+      ],
+      "exact_cause_among_hits": [
+        10,
+        27
+      ],
+      "f1": 0.453781512605042,
+      "inconclusive": [
+        6,
+        132
+      ],
+      "max_rss_mib": 41.515625,
+      "median_ms": 107.1095,
+      "normal_fpr": [
+        0,
+        45
+      ],
+      "p95_ms": 221.648,
+      "recall": [
+        27,
+        87
+      ],
+      "rows": 132,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 10,
+        "CONFIRMED": 32,
+        "INCONCLUSIVE": 6,
+        "PROVEN": 84
+      },
+      "structured_explanation": [
+        37,
+        37
+      ],
+      "timed_rows": 132,
+      "unadjudicated": 3,
+      "uncertain": [
+        16,
+        132
+      ],
+      "unsupported": [
+        0,
+        132
+      ],
+      "valid_warning": [
+        37,
+        37
+      ],
+      "warning_precision": [
+        31,
+        37
+      ]
+    },
+    "C": {
+      "by_category": {
+        "A": [
+          4,
+          6
+        ],
+        "B": [
+          0,
+          10
+        ],
+        "C": [
+          2,
+          7
+        ],
+        "D": [
+          6,
+          14
+        ],
+        "E": [
+          1,
+          8
+        ],
+        "F": [
+          4,
+          8
+        ],
+        "G": [
+          7,
+          27
+        ],
+        "unrated": [
+          7,
+          7
+        ]
+      },
+      "by_game": {
+        "catan": [
+          2,
+          10
+        ],
+        "chess": [
+          4,
+          4
+        ],
+        "connect-four": [
+          5,
+          10
+        ],
+        "coup": [
+          4,
+          10
+        ],
+        "draughts": [
+          3,
+          3
+        ],
+        "love-letter": [
+          3,
+          10
+        ],
+        "monopoly": [
+          1,
+          10
+        ],
+        "othello": [
+          4,
+          10
+        ],
+        "splendor": [
+          3,
+          10
+        ],
+        "uno": [
+          2,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          4,
+          11
+        ],
+        "2": [
+          3,
+          15
+        ],
+        "3": [
+          7,
+          21
+        ],
+        "4": [
+          8,
+          24
+        ],
+        "5": [
+          2,
+          9
+        ],
+        "unrated": [
+          7,
+          7
+        ]
+      },
+      "case_precision": [
+        31,
+        69
+      ],
+      "cause": [
+        21,
+        87
+      ],
+      "confirmed_replay": [
+        157,
+        157
+      ],
+      "eligible": [
+        3,
+        27
+      ],
+      "exact_cause_among_hits": [
+        21,
+        31
+      ],
+      "f1": 0.3974358974358974,
+      "inconclusive": [
+        0,
+        132
+      ],
+      "max_rss_mib": 41.9375,
+      "median_ms": 115.772,
+      "normal_fpr": [
+        0,
+        45
+      ],
+      "p95_ms": 236.854,
+      "recall": [
+        31,
+        87
+      ],
+      "rows": 132,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 2,
+        "CONFIRMED": 58,
+        "NEEDS_INTENT": 51,
+        "PROVEN": 21
+      },
+      "structured_explanation": [
+        157,
+        157
+      ],
+      "timed_rows": 132,
+      "unadjudicated": 3,
+      "uncertain": [
+        53,
+        132
+      ],
+      "unsupported": [
+        0,
+        132
+      ],
+      "valid_warning": [
+        157,
+        157
+      ],
+      "warning_precision": [
+        43,
+        157
+      ]
+    },
+    "V1": {
+      "by_category": {
+        "A": [
+          3,
+          6
+        ],
+        "B": [
+          6,
+          10
+        ],
+        "C": [
+          3,
+          7
+        ],
+        "D": [
+          3,
+          14
+        ],
+        "E": [
+          4,
+          8
+        ],
+        "F": [
+          2,
+          8
+        ],
+        "G": [
+          11,
+          27
+        ]
+      },
+      "by_game": {
+        "catan": [
+          5,
+          10
+        ],
+        "connect-four": [
+          2,
+          10
+        ],
+        "coup": [
+          0,
+          10
+        ],
+        "love-letter": [
+          4,
+          10
+        ],
+        "monopoly": [
+          7,
+          10
+        ],
+        "othello": [
+          6,
+          10
+        ],
+        "splendor": [
+          5,
+          10
+        ],
+        "uno": [
+          3,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          4,
+          11
+        ],
+        "2": [
+          6,
+          15
+        ],
+        "3": [
+          7,
+          21
+        ],
+        "4": [
+          11,
+          24
+        ],
+        "5": [
+          4,
+          9
+        ]
+      },
+      "case_precision": [
+        32,
+        34
+      ],
+      "cause": [
+        2,
+        80
+      ],
+      "confirmed_replay": [
+        45,
+        45
+      ],
+      "exact_cause_among_hits": [
+        2,
+        32
+      ],
+      "f1": 0.5614035087719298,
+      "inconclusive": [
+        0,
+        120
+      ],
+      "max_rss_mib": 40.359375,
+      "median_ms": 10.137,
+      "normal_fpr": [
+        0,
+        40
+      ],
+      "p95_ms": 19.482,
+      "recall": [
+        32,
+        80
+      ],
+      "rows": 120,
+      "statuses": {
+        "COMPLETE": 120
+      },
+      "structured_explanation": null,
+      "timed_rows": 120,
+      "uncertain": [
+        0,
+        120
+      ],
+      "unsupported": [
+        0,
+        120
+      ],
+      "valid_warning": [
+        45,
+        45
+      ],
+      "warning_precision": [
+        37,
+        45
+      ]
+    }
+  },
+  "legacy-150": {
+    "A": {
+      "by_category": {
+        "A": [
+          0,
+          6
+        ],
+        "B": [
+          6,
+          11
+        ],
+        "C": [
+          3,
+          8
+        ],
+        "D": [
+          3,
+          18
+        ],
+        "E": [
+          2,
+          11
+        ],
+        "F": [
+          1,
+          11
+        ],
+        "G": [
+          10,
+          35
+        ]
+      },
+      "by_game": {
+        "catan": [
+          3,
+          10
+        ],
+        "connect-four": [
+          1,
+          10
+        ],
+        "coup": [
+          0,
+          10
+        ],
+        "lost-cities": [
+          0,
+          10
+        ],
+        "love-letter": [
+          3,
+          10
+        ],
+        "monopoly": [
+          7,
+          10
+        ],
+        "othello": [
+          3,
+          10
+        ],
+        "six-nimmt": [
+          1,
+          10
+        ],
+        "splendor": [
+          5,
+          10
+        ],
+        "uno": [
+          2,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          3,
+          12
+        ],
+        "2": [
+          5,
+          18
+        ],
+        "3": [
+          6,
+          26
+        ],
+        "4": [
+          7,
+          32
+        ],
+        "5": [
+          4,
+          12
+        ]
+      },
+      "case_precision": [
+        25,
+        36
+      ],
+      "cause": [
+        1,
+        100
+      ],
+      "confirmed_replay": [
+        44,
+        44
+      ],
+      "eligible": [
+        25,
+        28
+      ],
+      "exact_cause_among_hits": [
+        1,
+        25
+      ],
+      "f1": 0.36764705882352944,
+      "inconclusive": [
+        0,
+        150
+      ],
+      "max_rss_mib": 42.21875,
+      "median_ms": 121.699,
+      "normal_fpr": [
+        0,
+        50
+      ],
+      "p95_ms": 326.926,
+      "recall": [
+        25,
+        100
+      ],
+      "rows": 150,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 8,
+        "CONFIRMED": 33,
+        "POTENTIAL_RISK": 5,
+        "PROVEN": 104
+      },
+      "structured_explanation": [
+        44,
+        44
+      ],
+      "timed_rows": 150,
+      "unadjudicated": 3,
+      "uncertain": [
+        13,
+        150
+      ],
+      "unsupported": [
+        0,
+        150
+      ],
+      "valid_warning": [
+        44,
+        44
+      ],
+      "warning_precision": [
+        28,
+        44
+      ]
+    },
+    "B": {
+      "by_category": {
+        "A": [
+          0,
+          6
+        ],
+        "B": [
+          9,
+          11
+        ],
+        "C": [
+          4,
+          8
+        ],
+        "D": [
+          1,
+          18
+        ],
+        "E": [
+          2,
+          11
+        ],
+        "F": [
+          0,
+          11
+        ],
+        "G": [
+          5,
+          35
+        ]
+      },
+      "by_game": {
+        "catan": [
+          3,
+          10
+        ],
+        "connect-four": [
+          1,
+          10
+        ],
+        "coup": [
+          2,
+          10
+        ],
+        "lost-cities": [
+          0,
+          10
+        ],
+        "love-letter": [
+          2,
+          10
+        ],
+        "monopoly": [
+          5,
+          10
+        ],
+        "othello": [
+          3,
+          10
+        ],
+        "six-nimmt": [
+          1,
+          10
+        ],
+        "splendor": [
+          3,
+          10
+        ],
+        "uno": [
+          1,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          6,
+          12
+        ],
+        "2": [
+          4,
+          18
+        ],
+        "3": [
+          5,
+          26
+        ],
+        "4": [
+          3,
+          32
+        ],
+        "5": [
+          3,
+          12
+        ]
+      },
+      "case_precision": [
+        21,
+        28
+      ],
+      "cause": [
+        3,
+        100
+      ],
+      "confirmed_replay": [
+        30,
+        30
+      ],
+      "eligible": [
+        17,
+        28
+      ],
+      "exact_cause_among_hits": [
+        3,
+        21
+      ],
+      "f1": 0.328125,
+      "inconclusive": [
+        5,
+        150
+      ],
+      "max_rss_mib": 41.515625,
+      "median_ms": 120.98599999999999,
+      "normal_fpr": [
+        0,
+        50
+      ],
+      "p95_ms": 335.67,
+      "recall": [
+        21,
+        100
+      ],
+      "rows": 150,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 10,
+        "CONFIRMED": 28,
+        "INCONCLUSIVE": 5,
+        "PROVEN": 107
+      },
+      "structured_explanation": [
+        30,
+        30
+      ],
+      "timed_rows": 150,
+      "unadjudicated": 3,
+      "uncertain": [
+        15,
+        150
+      ],
+      "unsupported": [
+        0,
+        150
+      ],
+      "valid_warning": [
+        30,
+        30
+      ],
+      "warning_precision": [
+        22,
+        30
+      ]
+    },
+    "C": {
+      "by_category": {
+        "A": [
+          4,
+          6
+        ],
+        "B": [
+          0,
+          11
+        ],
+        "C": [
+          2,
+          8
+        ],
+        "D": [
+          9,
+          18
+        ],
+        "E": [
+          1,
+          11
+        ],
+        "F": [
+          5,
+          11
+        ],
+        "G": [
+          9,
+          35
+        ]
+      },
+      "by_game": {
+        "catan": [
+          2,
+          10
+        ],
+        "connect-four": [
+          5,
+          10
+        ],
+        "coup": [
+          4,
+          10
+        ],
+        "lost-cities": [
+          1,
+          10
+        ],
+        "love-letter": [
+          3,
+          10
+        ],
+        "monopoly": [
+          1,
+          10
+        ],
+        "othello": [
+          4,
+          10
+        ],
+        "six-nimmt": [
+          5,
+          10
+        ],
+        "splendor": [
+          3,
+          10
+        ],
+        "uno": [
+          2,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          4,
+          12
+        ],
+        "2": [
+          4,
+          18
+        ],
+        "3": [
+          10,
+          26
+        ],
+        "4": [
+          9,
+          32
+        ],
+        "5": [
+          3,
+          12
+        ]
+      },
+      "case_precision": [
+        30,
+        78
+      ],
+      "cause": [
+        15,
+        100
+      ],
+      "confirmed_replay": [
+        199,
+        199
+      ],
+      "eligible": [
+        1,
+        28
+      ],
+      "exact_cause_among_hits": [
+        15,
+        30
+      ],
+      "f1": 0.33707865168539325,
+      "inconclusive": [
+        0,
+        150
+      ],
+      "max_rss_mib": 43.828125,
+      "median_ms": 130.6225,
+      "normal_fpr": [
+        0,
+        50
+      ],
+      "p95_ms": 475.778,
+      "recall": [
+        30,
+        100
+      ],
+      "rows": 150,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 2,
+        "CONFIRMED": 61,
+        "NEEDS_INTENT": 67,
+        "PROVEN": 20
+      },
+      "structured_explanation": [
+        199,
+        199
+      ],
+      "timed_rows": 150,
+      "unadjudicated": 3,
+      "uncertain": [
+        69,
+        150
+      ],
+      "unsupported": [
+        0,
+        150
+      ],
+      "valid_warning": [
+        199,
+        199
+      ],
+      "warning_precision": [
+        40,
+        199
+      ]
+    },
+    "V1": {
+      "by_category": {
+        "A": [
+          3,
+          6
+        ],
+        "B": [
+          6,
+          11
+        ],
+        "C": [
+          3,
+          8
+        ],
+        "D": [
+          3,
+          18
+        ],
+        "E": [
+          5,
+          11
+        ],
+        "F": [
+          2,
+          11
+        ],
+        "G": [
+          11,
+          35
+        ]
+      },
+      "by_game": {
+        "catan": [
+          5,
+          10
+        ],
+        "connect-four": [
+          2,
+          10
+        ],
+        "coup": [
+          0,
+          10
+        ],
+        "lost-cities": [
+          0,
+          10
+        ],
+        "love-letter": [
+          4,
+          10
+        ],
+        "monopoly": [
+          7,
+          10
+        ],
+        "othello": [
+          6,
+          10
+        ],
+        "six-nimmt": [
+          1,
+          10
+        ],
+        "splendor": [
+          5,
+          10
+        ],
+        "uno": [
+          3,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          4,
+          12
+        ],
+        "2": [
+          7,
+          18
+        ],
+        "3": [
+          7,
+          26
+        ],
+        "4": [
+          11,
+          32
+        ],
+        "5": [
+          4,
+          12
+        ]
+      },
+      "case_precision": [
+        33,
+        38
+      ],
+      "cause": [
+        2,
+        100
+      ],
+      "confirmed_replay": [
+        52,
+        52
+      ],
+      "exact_cause_among_hits": [
+        2,
+        33
+      ],
+      "f1": 0.4782608695652174,
+      "inconclusive": [
+        0,
+        150
+      ],
+      "max_rss_mib": 43.46875,
+      "median_ms": 10.536000000000001,
+      "normal_fpr": [
+        0,
+        50
+      ],
+      "p95_ms": 152.892,
+      "recall": [
+        33,
+        100
+      ],
+      "rows": 150,
+      "statuses": {
+        "COMPLETE": 150
+      },
+      "structured_explanation": null,
+      "timed_rows": 150,
+      "uncertain": [
+        0,
+        150
+      ],
+      "unsupported": [
+        0,
+        150
+      ],
+      "valid_warning": [
+        52,
+        52
+      ],
+      "warning_precision": [
+        38,
+        52
+      ]
+    }
+  },
+  "primary-public": {
+    "A": {
+      "by_category": {
+        "A": [
+          0,
+          6
+        ],
+        "B": [
+          6,
+          11
+        ],
+        "C": [
+          3,
+          8
+        ],
+        "D": [
+          3,
+          18
+        ],
+        "E": [
+          2,
+          11
+        ],
+        "F": [
+          1,
+          11
+        ],
+        "G": [
+          10,
+          35
+        ],
+        "unrated": [
+          2,
+          7
+        ]
+      },
+      "by_game": {
+        "catan": [
+          3,
+          10
+        ],
+        "chess": [
+          1,
+          4
+        ],
+        "connect-four": [
+          1,
+          10
+        ],
+        "coup": [
+          0,
+          10
+        ],
+        "draughts": [
+          1,
+          3
+        ],
+        "lost-cities": [
+          0,
+          10
+        ],
+        "love-letter": [
+          3,
+          10
+        ],
+        "monopoly": [
+          7,
+          10
+        ],
+        "othello": [
+          3,
+          10
+        ],
+        "six-nimmt": [
+          1,
+          10
+        ],
+        "splendor": [
+          5,
+          10
+        ],
+        "uno": [
+          2,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          3,
+          12
+        ],
+        "2": [
+          5,
+          18
+        ],
+        "3": [
+          6,
+          26
+        ],
+        "4": [
+          7,
+          32
+        ],
+        "5": [
+          4,
+          12
+        ],
+        "unrated": [
+          2,
+          7
+        ]
+      },
+      "case_precision": [
+        27,
+        38
+      ],
+      "cause": [
+        1,
+        107
+      ],
+      "confirmed_replay": [
+        47,
+        47
+      ],
+      "eligible": [
+        27,
+        30
+      ],
+      "exact_cause_among_hits": [
+        1,
+        27
+      ],
+      "f1": 0.3724137931034483,
+      "inconclusive": [
+        0,
+        162
+      ],
+      "max_rss_mib": 42.21875,
+      "median_ms": 114.2045,
+      "normal_fpr": [
+        0,
+        55
+      ],
+      "p95_ms": 319.001,
+      "recall": [
+        27,
+        107
+      ],
+      "rows": 162,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 8,
+        "CONFIRMED": 36,
+        "POTENTIAL_RISK": 6,
+        "PROVEN": 112
+      },
+      "structured_explanation": [
+        47,
+        47
+      ],
+      "timed_rows": 162,
+      "unadjudicated": 3,
+      "uncertain": [
+        14,
+        162
+      ],
+      "unsupported": [
+        0,
+        162
+      ],
+      "valid_warning": [
+        47,
+        47
+      ],
+      "warning_precision": [
+        31,
+        47
+      ]
+    },
+    "B": {
+      "by_category": {
+        "A": [
+          0,
+          6
+        ],
+        "B": [
+          9,
+          11
+        ],
+        "C": [
+          4,
+          8
+        ],
+        "D": [
+          1,
+          18
+        ],
+        "E": [
+          2,
+          11
+        ],
+        "F": [
+          0,
+          11
+        ],
+        "G": [
+          5,
+          35
+        ],
+        "unrated": [
+          7,
+          7
+        ]
+      },
+      "by_game": {
+        "catan": [
+          3,
+          10
+        ],
+        "chess": [
+          4,
+          4
+        ],
+        "connect-four": [
+          1,
+          10
+        ],
+        "coup": [
+          2,
+          10
+        ],
+        "draughts": [
+          3,
+          3
+        ],
+        "lost-cities": [
+          0,
+          10
+        ],
+        "love-letter": [
+          2,
+          10
+        ],
+        "monopoly": [
+          5,
+          10
+        ],
+        "othello": [
+          3,
+          10
+        ],
+        "six-nimmt": [
+          1,
+          10
+        ],
+        "splendor": [
+          3,
+          10
+        ],
+        "uno": [
+          1,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          6,
+          12
+        ],
+        "2": [
+          4,
+          18
+        ],
+        "3": [
+          5,
+          26
+        ],
+        "4": [
+          3,
+          32
+        ],
+        "5": [
+          3,
+          12
+        ],
+        "unrated": [
+          7,
+          7
+        ]
+      },
+      "case_precision": [
+        28,
+        35
+      ],
+      "cause": [
+        10,
+        107
+      ],
+      "confirmed_replay": [
+        40,
+        40
+      ],
+      "eligible": [
+        19,
+        30
+      ],
+      "exact_cause_among_hits": [
+        10,
+        28
+      ],
+      "f1": 0.39436619718309857,
+      "inconclusive": [
+        6,
+        162
+      ],
+      "max_rss_mib": 41.515625,
+      "median_ms": 111.6465,
+      "normal_fpr": [
+        0,
+        55
+      ],
+      "p95_ms": 310.615,
+      "recall": [
+        28,
+        107
+      ],
+      "rows": 162,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 10,
+        "CONFIRMED": 35,
+        "INCONCLUSIVE": 6,
+        "PROVEN": 111
+      },
+      "structured_explanation": [
+        40,
+        40
+      ],
+      "timed_rows": 162,
+      "unadjudicated": 3,
+      "uncertain": [
+        16,
+        162
+      ],
+      "unsupported": [
+        0,
+        162
+      ],
+      "valid_warning": [
+        40,
+        40
+      ],
+      "warning_precision": [
+        32,
+        40
+      ]
+    },
+    "C": {
+      "by_category": {
+        "A": [
+          4,
+          6
+        ],
+        "B": [
+          0,
+          11
+        ],
+        "C": [
+          2,
+          8
+        ],
+        "D": [
+          9,
+          18
+        ],
+        "E": [
+          1,
+          11
+        ],
+        "F": [
+          5,
+          11
+        ],
+        "G": [
+          9,
+          35
+        ],
+        "unrated": [
+          7,
+          7
+        ]
+      },
+      "by_game": {
+        "catan": [
+          2,
+          10
+        ],
+        "chess": [
+          4,
+          4
+        ],
+        "connect-four": [
+          5,
+          10
+        ],
+        "coup": [
+          4,
+          10
+        ],
+        "draughts": [
+          3,
+          3
+        ],
+        "lost-cities": [
+          1,
+          10
+        ],
+        "love-letter": [
+          3,
+          10
+        ],
+        "monopoly": [
+          1,
+          10
+        ],
+        "othello": [
+          4,
+          10
+        ],
+        "six-nimmt": [
+          5,
+          10
+        ],
+        "splendor": [
+          3,
+          10
+        ],
+        "uno": [
+          2,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          4,
+          12
+        ],
+        "2": [
+          4,
+          18
+        ],
+        "3": [
+          10,
+          26
+        ],
+        "4": [
+          9,
+          32
+        ],
+        "5": [
+          3,
+          12
+        ],
+        "unrated": [
+          7,
+          7
+        ]
+      },
+      "case_precision": [
+        37,
+        85
+      ],
+      "cause": [
+        22,
+        107
+      ],
+      "confirmed_replay": [
+        210,
+        210
+      ],
+      "eligible": [
+        3,
+        30
+      ],
+      "exact_cause_among_hits": [
+        22,
+        37
+      ],
+      "f1": 0.3854166666666667,
+      "inconclusive": [
+        0,
+        162
+      ],
+      "max_rss_mib": 43.828125,
+      "median_ms": 121.551,
+      "normal_fpr": [
+        0,
+        55
+      ],
+      "p95_ms": 467.149,
+      "recall": [
+        37,
+        107
+      ],
+      "rows": 162,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 2,
+        "CONFIRMED": 68,
+        "NEEDS_INTENT": 67,
+        "PROVEN": 25
+      },
+      "structured_explanation": [
+        210,
+        210
+      ],
+      "timed_rows": 162,
+      "unadjudicated": 3,
+      "uncertain": [
+        69,
+        162
+      ],
+      "unsupported": [
+        0,
+        162
+      ],
+      "valid_warning": [
+        210,
+        210
+      ],
+      "warning_precision": [
+        51,
+        210
+      ]
+    },
+    "V1": {
+      "by_category": {
+        "A": [
+          3,
+          6
+        ],
+        "B": [
+          6,
+          11
+        ],
+        "C": [
+          3,
+          8
+        ],
+        "D": [
+          3,
+          18
+        ],
+        "E": [
+          5,
+          11
+        ],
+        "F": [
+          2,
+          11
+        ],
+        "G": [
+          11,
+          35
+        ]
+      },
+      "by_game": {
+        "catan": [
+          5,
+          10
+        ],
+        "connect-four": [
+          2,
+          10
+        ],
+        "coup": [
+          0,
+          10
+        ],
+        "lost-cities": [
+          0,
+          10
+        ],
+        "love-letter": [
+          4,
+          10
+        ],
+        "monopoly": [
+          7,
+          10
+        ],
+        "othello": [
+          6,
+          10
+        ],
+        "six-nimmt": [
+          1,
+          10
+        ],
+        "splendor": [
+          5,
+          10
+        ],
+        "uno": [
+          3,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          4,
+          12
+        ],
+        "2": [
+          7,
+          18
+        ],
+        "3": [
+          7,
+          26
+        ],
+        "4": [
+          11,
+          32
+        ],
+        "5": [
+          4,
+          12
+        ]
+      },
+      "case_precision": [
+        33,
+        38
+      ],
+      "cause": [
+        2,
+        100
+      ],
+      "confirmed_replay": [
+        52,
+        52
+      ],
+      "exact_cause_among_hits": [
+        2,
+        33
+      ],
+      "f1": 0.4782608695652174,
+      "inconclusive": [
+        0,
+        150
+      ],
+      "max_rss_mib": 43.46875,
+      "median_ms": 10.536000000000001,
+      "normal_fpr": [
+        0,
+        50
+      ],
+      "p95_ms": 152.892,
+      "recall": [
+        33,
+        100
+      ],
+      "rows": 150,
+      "statuses": {
+        "COMPLETE": 150
+      },
+      "structured_explanation": null,
+      "timed_rows": 150,
+      "uncertain": [
+        0,
+        150
+      ],
+      "unsupported": [
+        0,
+        150
+      ],
+      "valid_warning": [
+        52,
+        52
+      ],
+      "warning_precision": [
+        38,
+        52
+      ]
+    }
+  },
+  "v1-archive-validation": {
+    "V1": {
+      "by_category": {
+        "B": [
+          0,
+          1
+        ],
+        "F": [
+          0,
+          1
+        ]
+      },
+      "by_game": {
+        "coup": [
+          0,
+          2
+        ]
+      },
+      "by_level": {
+        "2": [
+          0,
+          1
+        ],
+        "3": [
+          0,
+          1
+        ]
+      },
+      "case_precision": [
+        0,
+        0
+      ],
+      "cause": [
+        0,
+        2
+      ],
+      "confirmed_replay": [
+        0,
+        0
+      ],
+      "exact_cause_among_hits": [
+        0,
+        0
+      ],
+      "f1": 0.0,
+      "inconclusive": [
+        0,
+        2
+      ],
+      "max_rss_mib": 38.6875,
+      "median_ms": 18.183,
+      "normal_fpr": [
+        0,
+        0
+      ],
+      "p95_ms": 19.414,
+      "recall": [
+        0,
+        2
+      ],
+      "rows": 2,
+      "statuses": {
+        "COMPLETE": 2
+      },
+      "structured_explanation": null,
+      "timed_rows": 2,
+      "uncertain": [
+        0,
+        2
+      ],
+      "unsupported": [
+        0,
+        2
+      ],
+      "valid_warning": [
+        0,
+        0
+      ],
+      "warning_precision": [
+        0,
+        0
+      ]
+    }
+  },
+  "v1-dev": {
+    "V1": {
+      "by_category": {
+        "A": [
+          2,
+          5
+        ],
+        "B": [
+          6,
+          9
+        ],
+        "C": [
+          2,
+          4
+        ],
+        "D": [
+          3,
+          9
+        ],
+        "E": [
+          4,
+          7
+        ],
+        "F": [
+          1,
+          7
+        ],
+        "G": [
+          10,
+          19
+        ]
+      },
+      "by_game": {
+        "catan": [
+          5,
+          10
+        ],
+        "connect-four": [
+          2,
+          10
+        ],
+        "monopoly": [
+          7,
+          10
+        ],
+        "othello": [
+          6,
+          10
+        ],
+        "splendor": [
+          5,
+          10
+        ],
+        "uno": [
+          3,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          4,
+          9
+        ],
+        "2": [
+          6,
+          13
+        ],
+        "3": [
+          5,
+          16
+        ],
+        "4": [
+          10,
+          16
+        ],
+        "5": [
+          3,
+          6
+        ]
+      },
+      "case_precision": [
+        28,
+        30
+      ],
+      "cause": [
+        2,
+        60
+      ],
+      "confirmed_replay": [
+        36,
+        36
+      ],
+      "exact_cause_among_hits": [
+        2,
+        28
+      ],
+      "f1": 0.6222222222222222,
+      "inconclusive": [
+        0,
+        90
+      ],
+      "max_rss_mib": 40.359375,
+      "median_ms": 8.325,
+      "normal_fpr": [
+        0,
+        30
+      ],
+      "p95_ms": 19.701,
+      "recall": [
+        28,
+        60
+      ],
+      "rows": 90,
+      "statuses": {
+        "COMPLETE": 90
+      },
+      "structured_explanation": null,
+      "timed_rows": 90,
+      "uncertain": [
+        0,
+        90
+      ],
+      "unsupported": [
+        0,
+        90
+      ],
+      "valid_warning": [
+        36,
+        36
+      ],
+      "warning_precision": [
+        32,
+        36
+      ]
+    }
+  },
+  "v1-final": {
+    "V1": {
+      "by_category": {
+        "B": [
+          0,
+          1
+        ],
+        "C": [
+          0,
+          1
+        ],
+        "D": [
+          0,
+          4
+        ],
+        "E": [
+          1,
+          3
+        ],
+        "F": [
+          0,
+          3
+        ],
+        "G": [
+          0,
+          8
+        ]
+      },
+      "by_game": {
+        "lost-cities": [
+          0,
+          10
+        ],
+        "six-nimmt": [
+          1,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          0,
+          1
+        ],
+        "2": [
+          1,
+          3
+        ],
+        "3": [
+          0,
+          5
+        ],
+        "4": [
+          0,
+          8
+        ],
+        "5": [
+          0,
+          3
+        ]
+      },
+      "case_precision": [
+        1,
+        4
+      ],
+      "cause": [
+        0,
+        20
+      ],
+      "confirmed_replay": [
+        7,
+        7
+      ],
+      "exact_cause_among_hits": [
+        0,
+        1
+      ],
+      "f1": 0.08333333333333333,
+      "inconclusive": [
+        0,
+        30
+      ],
+      "max_rss_mib": 43.46875,
+      "median_ms": 50.274,
+      "normal_fpr": [
+        0,
+        10
+      ],
+      "p95_ms": 216.588,
+      "recall": [
+        1,
+        20
+      ],
+      "rows": 30,
+      "statuses": {
+        "COMPLETE": 30
+      },
+      "structured_explanation": null,
+      "timed_rows": 30,
+      "uncertain": [
+        0,
+        30
+      ],
+      "unsupported": [
+        0,
+        30
+      ],
+      "valid_warning": [
+        7,
+        7
+      ],
+      "warning_precision": [
+        1,
+        7
+      ]
+    }
+  },
+  "v1-first-final": {
+    "V1": {
+      "by_category": {
+        "A": [
+          0,
+          2
+        ],
+        "B": [
+          2,
+          3
+        ],
+        "C": [
+          0,
+          2
+        ],
+        "D": [
+          0,
+          2
+        ],
+        "E": [
+          2,
+          2
+        ],
+        "F": [
+          1,
+          3
+        ],
+        "G": [
+          0,
+          6
+        ]
+      },
+      "by_game": {
+        "mancala": [
+          3,
+          10
+        ],
+        "yahtzee": [
+          2,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          1,
+          3
+        ],
+        "2": [
+          1,
+          2
+        ],
+        "3": [
+          2,
+          6
+        ],
+        "4": [
+          1,
+          5
+        ],
+        "5": [
+          0,
+          4
+        ]
+      },
+      "case_precision": [
+        5,
+        6
+      ],
+      "cause": [
+        1,
+        20
+      ],
+      "confirmed_replay": [
+        7,
+        7
+      ],
+      "exact_cause_among_hits": [
+        1,
+        5
+      ],
+      "f1": 0.38461538461538464,
+      "inconclusive": [
+        0,
+        30
+      ],
+      "max_rss_mib": 40.171875,
+      "median_ms": 43.016000000000005,
+      "normal_fpr": [
+        0,
+        10
+      ],
+      "p95_ms": 67.607,
+      "recall": [
+        5,
+        20
+      ],
+      "rows": 30,
+      "statuses": {
+        "COMPLETE": 30
+      },
+      "structured_explanation": null,
+      "timed_rows": 30,
+      "uncertain": [
+        0,
+        30
+      ],
+      "unsupported": [
+        0,
+        30
+      ],
+      "valid_warning": [
+        7,
+        7
+      ],
+      "warning_precision": [
+        5,
+        7
+      ]
+    }
+  },
+  "v1-including-archives": {
+    "V1": {
+      "by_category": {
+        "A": [
+          3,
+          8
+        ],
+        "B": [
+          8,
+          15
+        ],
+        "C": [
+          3,
+          10
+        ],
+        "D": [
+          3,
+          20
+        ],
+        "E": [
+          7,
+          13
+        ],
+        "F": [
+          3,
+          15
+        ],
+        "G": [
+          11,
+          41
+        ]
+      },
+      "by_game": {
+        "catan": [
+          5,
+          10
+        ],
+        "connect-four": [
+          2,
+          10
+        ],
+        "coup": [
+          0,
+          12
+        ],
+        "lost-cities": [
+          0,
+          10
+        ],
+        "love-letter": [
+          4,
+          10
+        ],
+        "mancala": [
+          3,
+          10
+        ],
+        "monopoly": [
+          7,
+          10
+        ],
+        "othello": [
+          6,
+          10
+        ],
+        "six-nimmt": [
+          1,
+          10
+        ],
+        "splendor": [
+          5,
+          10
+        ],
+        "uno": [
+          3,
+          10
+        ],
+        "yahtzee": [
+          2,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          5,
+          15
+        ],
+        "2": [
+          8,
+          21
+        ],
+        "3": [
+          9,
+          33
+        ],
+        "4": [
+          12,
+          37
+        ],
+        "5": [
+          4,
+          16
+        ]
+      },
+      "case_precision": [
+        38,
+        44
+      ],
+      "cause": [
+        3,
+        122
+      ],
+      "confirmed_replay": [
+        59,
+        59
+      ],
+      "exact_cause_among_hits": [
+        3,
+        38
+      ],
+      "f1": 0.4578313253012048,
+      "inconclusive": [
+        0,
+        182
+      ],
+      "max_rss_mib": 43.46875,
+      "median_ms": 12.7655,
+      "normal_fpr": [
+        0,
+        60
+      ],
+      "p95_ms": 124.213,
+      "recall": [
+        38,
+        122
+      ],
+      "rows": 182,
+      "statuses": {
+        "COMPLETE": 182
+      },
+      "structured_explanation": null,
+      "timed_rows": 182,
+      "uncertain": [
+        0,
+        182
+      ],
+      "unsupported": [
+        0,
+        182
+      ],
+      "valid_warning": [
+        59,
+        59
+      ],
+      "warning_precision": [
+        43,
+        59
+      ]
+    }
+  },
+  "v1-validation": {
+    "V1": {
+      "by_category": {
+        "A": [
+          1,
+          1
+        ],
+        "B": [
+          0,
+          1
+        ],
+        "C": [
+          1,
+          3
+        ],
+        "D": [
+          0,
+          5
+        ],
+        "E": [
+          0,
+          1
+        ],
+        "F": [
+          1,
+          1
+        ],
+        "G": [
+          1,
+          8
+        ]
+      },
+      "by_game": {
+        "coup": [
+          0,
+          10
+        ],
+        "love-letter": [
+          4,
+          10
+        ]
+      },
+      "by_level": {
+        "1": [
+          0,
+          2
+        ],
+        "2": [
+          0,
+          2
+        ],
+        "3": [
+          2,
+          5
+        ],
+        "4": [
+          1,
+          8
+        ],
+        "5": [
+          1,
+          3
+        ]
+      },
+      "case_precision": [
+        4,
+        4
+      ],
+      "cause": [
+        0,
+        20
+      ],
+      "confirmed_replay": [
+        9,
+        9
+      ],
+      "exact_cause_among_hits": [
+        0,
+        4
+      ],
+      "f1": 0.3333333333333333,
+      "inconclusive": [
+        0,
+        30
+      ],
+      "max_rss_mib": 39.578125,
+      "median_ms": 10.371,
+      "normal_fpr": [
+        0,
+        10
+      ],
+      "p95_ms": 11.456,
+      "recall": [
+        4,
+        20
+      ],
+      "rows": 30,
+      "statuses": {
+        "COMPLETE": 30
+      },
+      "structured_explanation": null,
+      "timed_rows": 30,
+      "uncertain": [
+        0,
+        30
+      ],
+      "unsupported": [
+        0,
+        30
+      ],
+      "valid_warning": [
+        9,
+        9
+      ],
+      "warning_precision": [
+        5,
+        9
+      ]
+    }
+  },
+  "v2-dev": {
+    "A": {
+      "by_category": {
+        "unrated": [
+          1,
+          4
+        ]
+      },
+      "by_game": {
+        "chess": [
+          1,
+          4
+        ]
+      },
+      "by_level": {
+        "unrated": [
+          1,
+          4
+        ]
+      },
+      "case_precision": [
+        1,
+        1
+      ],
+      "cause": [
+        0,
+        4
+      ],
+      "confirmed_replay": [
+        1,
+        1
+      ],
+      "eligible": [
+        1,
+        1
+      ],
+      "exact_cause_among_hits": [
+        0,
+        1
+      ],
+      "f1": 0.4,
+      "inconclusive": [
+        0,
+        7
+      ],
+      "max_rss_mib": 38.6875,
+      "median_ms": 100.252,
+      "normal_fpr": [
+        0,
+        3
+      ],
+      "p95_ms": 116.527,
+      "recall": [
+        1,
+        4
+      ],
+      "rows": 7,
+      "statuses": {
+        "CONFIRMED": 1,
+        "POTENTIAL_RISK": 1,
+        "PROVEN": 5
+      },
+      "structured_explanation": [
+        1,
+        1
+      ],
+      "timed_rows": 7,
+      "unadjudicated": 0,
+      "uncertain": [
+        1,
+        7
+      ],
+      "unsupported": [
+        0,
+        7
+      ],
+      "valid_warning": [
+        1,
+        1
+      ],
+      "warning_precision": [
+        1,
+        1
+      ]
+    },
+    "B": {
+      "by_category": {
+        "unrated": [
+          4,
+          4
+        ]
+      },
+      "by_game": {
+        "chess": [
+          4,
+          4
+        ]
+      },
+      "by_level": {
+        "unrated": [
+          4,
+          4
+        ]
+      },
+      "case_precision": [
+        4,
+        4
+      ],
+      "cause": [
+        4,
+        4
+      ],
+      "confirmed_replay": [
+        7,
+        7
+      ],
+      "eligible": [
+        1,
+        1
+      ],
+      "exact_cause_among_hits": [
+        4,
+        4
+      ],
+      "f1": 1.0,
+      "inconclusive": [
+        1,
+        7
+      ],
+      "max_rss_mib": 38.71875,
+      "median_ms": 101.696,
+      "normal_fpr": [
+        0,
+        3
+      ],
+      "p95_ms": 110.078,
+      "recall": [
+        4,
+        4
+      ],
+      "rows": 7,
+      "statuses": {
+        "CONFIRMED": 4,
+        "INCONCLUSIVE": 1,
+        "PROVEN": 2
+      },
+      "structured_explanation": [
+        7,
+        7
+      ],
+      "timed_rows": 7,
+      "unadjudicated": 0,
+      "uncertain": [
+        1,
+        7
+      ],
+      "unsupported": [
+        0,
+        7
+      ],
+      "valid_warning": [
+        7,
+        7
+      ],
+      "warning_precision": [
+        7,
+        7
+      ]
+    },
+    "C": {
+      "by_category": {
+        "unrated": [
+          4,
+          4
+        ]
+      },
+      "by_game": {
+        "chess": [
+          4,
+          4
+        ]
+      },
+      "by_level": {
+        "unrated": [
+          4,
+          4
+        ]
+      },
+      "case_precision": [
+        4,
+        4
+      ],
+      "cause": [
+        4,
+        4
+      ],
+      "confirmed_replay": [
+        7,
+        7
+      ],
+      "eligible": [
+        1,
+        1
+      ],
+      "exact_cause_among_hits": [
+        4,
+        4
+      ],
+      "f1": 1.0,
+      "inconclusive": [
+        0,
+        7
+      ],
+      "max_rss_mib": 38.875,
+      "median_ms": 103.088,
+      "normal_fpr": [
+        0,
+        3
+      ],
+      "p95_ms": 114.287,
+      "recall": [
+        4,
+        4
+      ],
+      "rows": 7,
+      "statuses": {
+        "CONFIRMED": 4,
+        "PROVEN": 3
+      },
+      "structured_explanation": [
+        7,
+        7
+      ],
+      "timed_rows": 7,
+      "unadjudicated": 0,
+      "uncertain": [
+        0,
+        7
+      ],
+      "unsupported": [
+        0,
+        7
+      ],
+      "valid_warning": [
+        7,
+        7
+      ],
+      "warning_precision": [
+        7,
+        7
+      ]
+    }
+  },
+  "v2-validation": {
+    "A": {
+      "by_category": {
+        "unrated": [
+          1,
+          3
+        ]
+      },
+      "by_game": {
+        "draughts": [
+          1,
+          3
+        ]
+      },
+      "by_level": {
+        "unrated": [
+          1,
+          3
+        ]
+      },
+      "case_precision": [
+        1,
+        1
+      ],
+      "cause": [
+        0,
+        3
+      ],
+      "confirmed_replay": [
+        2,
+        2
+      ],
+      "eligible": [
+        1,
+        1
+      ],
+      "exact_cause_among_hits": [
+        0,
+        1
+      ],
+      "f1": 0.5,
+      "inconclusive": [
+        0,
+        5
+      ],
+      "max_rss_mib": 38.625,
+      "median_ms": 104.675,
+      "normal_fpr": [
+        0,
+        2
+      ],
+      "p95_ms": 112.576,
+      "recall": [
+        1,
+        3
+      ],
+      "rows": 5,
+      "statuses": {
+        "CONFIRMED": 2,
+        "PROVEN": 3
+      },
+      "structured_explanation": [
+        2,
+        2
+      ],
+      "timed_rows": 5,
+      "unadjudicated": 0,
+      "uncertain": [
+        0,
+        5
+      ],
+      "unsupported": [
+        0,
+        5
+      ],
+      "valid_warning": [
+        2,
+        2
+      ],
+      "warning_precision": [
+        2,
+        2
+      ]
+    },
+    "B": {
+      "by_category": {
+        "unrated": [
+          3,
+          3
+        ]
+      },
+      "by_game": {
+        "draughts": [
+          3,
+          3
+        ]
+      },
+      "by_level": {
+        "unrated": [
+          3,
+          3
+        ]
+      },
+      "case_precision": [
+        3,
+        3
+      ],
+      "cause": [
+        3,
+        3
+      ],
+      "confirmed_replay": [
+        3,
+        3
+      ],
+      "eligible": [
+        1,
+        1
+      ],
+      "exact_cause_among_hits": [
+        3,
+        3
+      ],
+      "f1": 1.0,
+      "inconclusive": [
+        0,
+        5
+      ],
+      "max_rss_mib": 38.671875,
+      "median_ms": 104.199,
+      "normal_fpr": [
+        0,
+        2
+      ],
+      "p95_ms": 111.411,
+      "recall": [
+        3,
+        3
+      ],
+      "rows": 5,
+      "statuses": {
+        "CONFIRMED": 3,
+        "PROVEN": 2
+      },
+      "structured_explanation": [
+        3,
+        3
+      ],
+      "timed_rows": 5,
+      "unadjudicated": 0,
+      "uncertain": [
+        0,
+        5
+      ],
+      "unsupported": [
+        0,
+        5
+      ],
+      "valid_warning": [
+        3,
+        3
+      ],
+      "warning_precision": [
+        3,
+        3
+      ]
+    },
+    "C": {
+      "by_category": {
+        "unrated": [
+          3,
+          3
+        ]
+      },
+      "by_game": {
+        "draughts": [
+          3,
+          3
+        ]
+      },
+      "by_level": {
+        "unrated": [
+          3,
+          3
+        ]
+      },
+      "case_precision": [
+        3,
+        3
+      ],
+      "cause": [
+        3,
+        3
+      ],
+      "confirmed_replay": [
+        4,
+        4
+      ],
+      "eligible": [
+        1,
+        1
+      ],
+      "exact_cause_among_hits": [
+        3,
+        3
+      ],
+      "f1": 1.0,
+      "inconclusive": [
+        0,
+        5
+      ],
+      "max_rss_mib": 38.734375,
+      "median_ms": 105.491,
+      "normal_fpr": [
+        0,
+        2
+      ],
+      "p95_ms": 111.547,
+      "recall": [
+        3,
+        3
+      ],
+      "rows": 5,
+      "statuses": {
+        "CONFIRMED": 3,
+        "PROVEN": 2
+      },
+      "structured_explanation": [
+        4,
+        4
+      ],
+      "timed_rows": 5,
+      "unadjudicated": 0,
+      "uncertain": [
+        0,
+        5
+      ],
+      "unsupported": [
+        0,
+        5
+      ],
+      "valid_warning": [
+        4,
+        4
+      ],
+      "warning_precision": [
+        4,
+        4
+      ]
+    }
+  }
+}

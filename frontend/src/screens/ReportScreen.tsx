@@ -15,8 +15,8 @@ import "./report.css";
 
 const operation: Record<string, string> = {
   hunt: "보상 차이 탐색",
-  patch: "수정 후보 비교",
-  verify: "회귀 검증",
+  patch: "과거 수정 탐색 기록",
+  verify: "과거 검증 기록",
 };
 
 function SummaryView({ data }: { data: Schemas["Summary"] }) {
@@ -29,17 +29,6 @@ function SummaryView({ data }: { data: Schemas["Summary"] }) {
       data.max_gap == null ? undefined : String(data.max_gap) + "점",
     ],
     ["불변식 위반", data.violation_count],
-    [
-      "보존한 시나리오",
-      data.golden_total == null
-        ? undefined
-        : data.golden_passes + " / " + data.golden_total,
-    ],
-    ["재검사한 기존 반례", data.checked_old_pairs],
-    ["검증 판정", data.verdict],
-    ["탐색 상태", data.search_status],
-    ["편집 예산", data.edit_budget],
-    ["후보 수 한도", data.candidate_limit],
   ] as const;
   return (
     <>
@@ -84,35 +73,6 @@ function SummaryView({ data }: { data: Schemas["Summary"] }) {
           </table>
         </div>
       )}
-      {!!data.candidates?.length && (
-        <div className="report-scroll">
-          <table>
-            <caption>수정 후보별 결과</caption>
-            <thead>
-              <tr>
-                <th>후보 SHA</th>
-                <th>편집 비용</th>
-                <th>잔여 격차</th>
-                <th>정상 실패</th>
-                <th>보상 손실</th>
-                <th>Pareto</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.candidates.map((c) => (
-                <tr key={c.sha256}>
-                  <td>{c.sha256.slice(0, 10)}</td>
-                  <td>{c.edit_cost}</td>
-                  <td>{c.residual_gap ?? "미확인"}</td>
-                  <td>{c.failed_goldens}</td>
-                  <td>{c.reward_loss}</td>
-                  <td>{c.on_frontier ? "포함" : "제외"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
       {!!data.reasons?.length && (
         <p className="inset">{data.reasons.join(" · ")}</p>
       )}
@@ -132,7 +92,9 @@ export default function ReportScreen({
   const [record, setRecord] = useState<Schemas["RunReport"] | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [attempt, setAttempt] = useState(0);
-  const id = runs.some((r) => r.id === choice) ? choice : runs[0]?.id;
+  const searches = runs.filter((run) => run.kind === "hunt");
+  const archive = runs.filter((run) => run.kind !== "hunt");
+  const id = runs.some((r) => r.id === choice) ? choice : searches[0]?.id;
   useEffect(() => {
     const controller = new AbortController();
     setError(null);
@@ -176,11 +138,17 @@ export default function ReportScreen({
             )
           }
         />
-        {runs.length > 0 && (
+        {searches.length > 0 && (
           <label className="field report-selector">
             보고서 실행 선택
-            <select value={id} onChange={(e) => setChoice(e.target.value)}>
-              {runs.map((r) => (
+            <select
+              value={searches.some((r) => r.id === id) ? id : ""}
+              onChange={(e) => setChoice(e.target.value)}
+            >
+              <option disabled value="">
+                탐색 실행 선택
+              </option>
+              {searches.map((r) => (
                 <option key={r.id} value={r.id}>
                   {operation[r.kind] ?? r.kind} · {r.status} ·{" "}
                   {formatDate(r.created_at)} · {r.id.slice(0, 8)}
@@ -188,6 +156,17 @@ export default function ReportScreen({
               ))}
             </select>
           </label>
+        )}
+        {archive.length > 0 && (
+          <details className="panel report-related">
+            <summary>이전 제품 버전에서 저장한 기록 {archive.length}개</summary>
+            {archive.map((run) => (
+              <button key={run.id} onClick={() => setChoice(run.id)}>
+                {operation[run.kind] ?? run.kind} · {formatDate(run.created_at)}{" "}
+                · {run.id.slice(0, 8)}
+              </button>
+            ))}
+          </details>
         )}
         {error != null && (
           <>
@@ -199,7 +178,13 @@ export default function ReportScreen({
         )}
         {!id ? (
           <Panel title="분석 보고서">
-            <Empty title="저장된 실행이 없습니다">
+            <Empty
+              title={
+                archive.length
+                  ? "현재 제품에서 실행한 탐색이 없습니다"
+                  : "저장된 실행이 없습니다"
+              }
+            >
               <button className="btn" onClick={() => navigate("hunter")}>
                 탐색 열기
               </button>
@@ -221,7 +206,16 @@ export default function ReportScreen({
               {data.cutoff && (
                 <p className="inset">중단 사유 · {data.cutoff}</p>
               )}
-              <SummaryView data={data.summary} />
+              {data.operation === "hunt" ? (
+                <SummaryView data={data.summary} />
+              ) : (
+                <details className="report-related">
+                  <summary>저장 당시 분석 결과</summary>
+                  <pre className="report-scroll">
+                    {JSON.stringify(data.summary, null, 2)}
+                  </pre>
+                </details>
+              )}
               {!data.result_hash && (
                 <p className="inset">
                   확정된 분석 결과를 기다리는 중이거나 실행이 종료되었습니다.
@@ -229,14 +223,16 @@ export default function ReportScreen({
                 </p>
               )}
             </Panel>
-            {data.related.map((r) => (
-              <details className="panel report-related" key={r.run_id}>
-                <summary>
-                  연결된 {operation[r.operation] ?? r.operation} · {r.status}
-                </summary>
-                <SummaryView data={r.summary} />
-              </details>
-            ))}
+            {data.related
+              .filter((r) => r.operation === "hunt")
+              .map((r) => (
+                <details className="panel report-related" key={r.run_id}>
+                  <summary>
+                    연결된 {operation[r.operation] ?? r.operation} · {r.status}
+                  </summary>
+                  <SummaryView data={r.summary} />
+                </details>
+              ))}
             <Panel title="해석 범위">
               <ul className="report-notes">
                 {data.limitations.map((s) => (

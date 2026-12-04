@@ -66,6 +66,9 @@ class Draft:
     questions: list[str]
     message: str
     clarification_clauses: tuple[str, ...] = ()
+    decision: str = ""
+    model: str | None = None
+    semantic_checks: int = 0
 
 
 def manual(message: str) -> Draft:

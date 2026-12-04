@@ -19,6 +19,9 @@ class GoldenCase:
     contribution: tuple[tuple[str, int], ...]
     state: tuple[tuple[str, Scalar], ...]
 
+    terminal: bool | None = None
+    outcome: str | None = None
+
     @classmethod
     def from_data(cls, data: dict[str, Any], default_actor: str) -> GoldenCase:
         """Bind string action IDs to an explicit actor and copy expectation values."""
@@ -40,6 +43,8 @@ class GoldenCase:
             expected["reward"],
             tuple(sorted(expected["contribution"].items())),
             tuple(sorted(expected.get("state", {}).items())),
+            expected.get("terminal"),
+            expected.get("outcome"),
         )
 
 
@@ -64,6 +69,10 @@ def evaluate_goldens(
             "contribution": dict(case.contribution),
             "state": dict(case.state),
         }
+        if case.terminal is not None:
+            expected["terminal"] = case.terminal
+        if case.outcome is not None:
+            expected["outcome"] = case.outcome
         if case.actor not in engine.actors:
             results.append(
                 GoldenResult(
@@ -83,11 +92,26 @@ def evaluate_goldens(
             "contribution": snapshot["contribution"],
             "state": {key: snapshot["state"].get(key) for key, _ in case.state},
         }
+        try:
+            if case.terminal is not None:
+                actual["terminal"] = engine.terminal(trace.final, case.actor)
+            if case.outcome is not None:
+                actual["outcome"] = (
+                    engine.outcome(trace.final, case.actor) or "undecided"
+                )
+        except ValueError as exc:
+            actual["error"] = str(exc)
         match = actual == expected and all(
             type(actual["state"][k]) is type(v) for k, v in case.state
         )
         known = all(
-            s.reason not in {"UNKNOWN_ACTION", "UNKNOWN_ACTOR", "STALE_REVISION"}
+            s.reason
+            not in {
+                "UNKNOWN_ACTION",
+                "UNKNOWN_ACTOR",
+                "STALE_REVISION",
+                "EVALUATION_ERROR",
+            }
             for s in trace.steps
         )
         results.append(

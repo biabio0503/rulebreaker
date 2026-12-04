@@ -1,0 +1,16 @@
+{
+  "architecture": "rewrite",
+  "template_product": "ee577844903393aec6220f2b55ea14723300d4cf",
+  "input_sha256": "3a68ff60eab952af4ecacff66bf459ae7c09872bf106d4885d4b6767f0ea4e51",
+  "prototype_sha256": "893cfa206da026bd3984cad4bb6a8db621e35939f30800a17d2b1482a5479d0e",
+  "validator_sha256": "7c38202cbc8d243cf9fd81cb727b69b09540a9f777faa577882052ef6a321c02",
+  "binary_sha256": "3cdf6c9f885f35ed39319e2ebe8865ac2a1513c0b94c0530d6a5c63044b5613c",
+  "predictions_sha256": "3a68ff60eab952af4ecacff66bf459ae7c09872bf106d4885d4b6767f0ea4e51",
+  "macOS": "26.7.3",
+  "counts": {
+    "controlled_parse_failed": 25,
+    "amount_evidence": 7,
+    "source_coverage": 8
+  },
+  "seconds": 88.13642600103049
+}

@@ -6,7 +6,8 @@ from collections.abc import Iterable
 from typing import TypedDict
 
 from rulebreak.dsl.compiler import Compiled
-from rulebreak.dsl.schema import ContributionEffect, RewardEffect
+from rulebreak.dsl.properties import PropertyBinder
+from rulebreak.dsl.schema import ContributionEffect, Model, RewardEffect
 from rulebreak.dsl.source import Path
 from rulebreak.engine import Trace
 
@@ -123,8 +124,58 @@ class _Builder:
             self.nodes[source]["highlighted"] = self.nodes[target]["highlighted"] = True
 
     def reads(self, scope: dict[str, str], target: str, path: Path) -> None:
-        for ref in sorted(self.compiled.expressions[path].refs):
-            self.edge(scope[ref], target, "read", target)
+        self.read_names(scope, target, self.compiled.expressions[path].refs)
+
+    def read_names(
+        self, scope: dict[str, str], target: str, names: Iterable[str]
+    ) -> None:
+        # Undeclared required moves and the default undecided result have no YAML node.
+        for ref in sorted(set(names) & scope.keys()):
+            source = scope[ref]
+            if source == "actor:active_player" and source not in self.nodes:
+                self.node(source, "active_player", "actor", ("actors",))
+            self.edge(source, target, "read", target)
+
+
+def _obligations(graph: _Builder, model: Model, variables: dict[str, str]) -> None:
+    binder = PropertyBinder(model)
+    for i, duty in enumerate(model.obligations):
+        target = f"obligations.{i}"
+        graph.node(target, duty.id, "constraint", ("obligations", i))
+        for name in (
+            duty.action,
+            duty.reset_action,
+            duty.fulfill_action,
+            *duty.prerequisite_actions,
+        ):
+            if name in binder.actions:
+                graph.edge(f"action:{name}", target, "trigger", target)
+
+        action = binder.actions.get(duty.action or "")
+        scope = variables.copy()
+        if duty.action:
+            scope.update(
+                {
+                    prefix + name: value
+                    for name, value in variables.items()
+                    for prefix in ("pre_", "post_")
+                }
+            )
+        if action:
+            scope.update({name: f"param:{action.id}:{name}" for name in action.params})
+        bound = binder.bind(duty)
+        reads = set(duty.fields)
+        if duty.rotation:
+            reads.add(duty.rotation.field)
+        reads.update(bound.exempt.refs)
+        scoped_reads = set(duty.params) if action else set()
+        if duty.kind == "response":
+            reads.update(bound.when.refs | bound.expect.refs)
+        else:
+            scoped_reads.update(bound.when.refs | bound.expect.refs)
+        scoped_reads.update(bound.balance.refs)
+        graph.read_names(variables, target, reads)
+        graph.read_names(scope, target, scoped_reads)
 
 
 def build_graph(
@@ -157,7 +208,7 @@ def build_graph(
             active.update(event.rule_id for event in step.effects if event.fired)
     graph = _Builder(compiled, active, max_nodes, max_edges)
     model = compiled.model
-    variables = {"reward": "reward"}
+    variables = {"reward": "reward", "active_player": "actor:active_player"}
     graph.node("reward", "reward", "reward", ("reward",))
     for kind, names in (
         ("state", sorted(model.state)),
@@ -194,6 +245,8 @@ def build_graph(
             graph.reads(scope, rule, (*effect_path, "if"))
             graph.reads(scope, rule, (*effect_path, field))
             graph.edge(rule, scope[name], "write", rule)
+            if isinstance(effect, (RewardEffect, ContributionEffect)):
+                graph.edge(scope[name], rule, "read", rule)
     constraints: list[tuple[str, Path]] = [
         (f"invariants.{i}", ("invariants", i)) for i in range(len(model.invariants))
     ]
@@ -205,6 +258,16 @@ def build_graph(
     for key, path in constraints:
         graph.node(key, key, "constraint", path)
         graph.reads(variables, key, path)
+    for i, outcome in enumerate(model.outcomes):
+        key = f"outcomes.{i}"
+        graph.node(key, outcome.id, "constraint", ("outcomes", i))
+        graph.reads(variables, key, ("outcomes", i, "when"))
+    if model.outcomes and "game_result" not in variables:
+        variables["game_result"] = "view:outcome"
+        graph.node("view:outcome", "승패", "constraint", ("outcomes",))
+        for i in range(len(model.outcomes)):
+            graph.edge(f"outcomes.{i}", "view:outcome", "read", "view:outcome")
+    _obligations(graph, model, variables)
     nodes, edges = list(graph.nodes.values()), list(graph.edges.values())
     return Graph(
         nodes=nodes,

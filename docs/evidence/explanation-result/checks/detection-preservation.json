@@ -1,0 +1,166 @@
+{
+  "crosswalk-dev": {
+    "intent": {
+      "cause_location_lists_changed": 4,
+      "claims_matching_targets": 17,
+      "confirmed": 20,
+      "exact_cause_gained": 0,
+      "exact_cause_lost": 0,
+      "graded_claims": 20,
+      "predictions": 90,
+      "related_location_lists_changed": 3,
+      "target_cases_detected": 16,
+      "witnesses": 20
+    },
+    "reference": {
+      "cause_location_lists_changed": 172,
+      "claims_matching_targets": 21,
+      "confirmed": 118,
+      "exact_cause_gained": 9,
+      "exact_cause_lost": 0,
+      "graded_claims": 118,
+      "predictions": 90,
+      "related_location_lists_changed": 209,
+      "target_cases_detected": 18,
+      "witnesses": 313
+    },
+    "rules": {
+      "cause_location_lists_changed": 8,
+      "claims_matching_targets": 25,
+      "confirmed": 30,
+      "exact_cause_gained": 1,
+      "exact_cause_lost": 0,
+      "graded_claims": 30,
+      "predictions": 90,
+      "related_location_lists_changed": 1,
+      "target_cases_detected": 22,
+      "witnesses": 37
+    }
+  },
+  "crosswalk-validation": {
+    "intent": {
+      "cause_location_lists_changed": 1,
+      "claims_matching_targets": 4,
+      "confirmed": 7,
+      "exact_cause_gained": 0,
+      "exact_cause_lost": 0,
+      "graded_claims": 7,
+      "predictions": 30,
+      "related_location_lists_changed": 6,
+      "target_cases_detected": 4,
+      "witnesses": 7
+    },
+    "reference": {
+      "cause_location_lists_changed": 39,
+      "claims_matching_targets": 12,
+      "confirmed": 30,
+      "exact_cause_gained": 2,
+      "exact_cause_lost": 0,
+      "graded_claims": 30,
+      "predictions": 30,
+      "related_location_lists_changed": 53,
+      "target_cases_detected": 7,
+      "witnesses": 67
+    },
+    "rules": {
+      "cause_location_lists_changed": 2,
+      "claims_matching_targets": 3,
+      "confirmed": 9,
+      "exact_cause_gained": 0,
+      "exact_cause_lost": 0,
+      "graded_claims": 9,
+      "predictions": 30,
+      "related_location_lists_changed": 2,
+      "target_cases_detected": 3,
+      "witnesses": 9
+    }
+  },
+  "v1-dev": {
+    "claims_matching_targets": 33,
+    "predictions": 90,
+    "target_cases_detected": 29,
+    "witnesses": 36
+  },
+  "v1-validation": {
+    "claims_matching_targets": 5,
+    "predictions": 30,
+    "target_cases_detected": 4,
+    "witnesses": 9
+  },
+  "v2-dev": {
+    "intent": {
+      "cause_location_lists_changed": 0,
+      "claims_matching_targets": 7,
+      "confirmed": 7,
+      "exact_cause_gained": 0,
+      "exact_cause_lost": 0,
+      "graded_claims": 7,
+      "predictions": 7,
+      "related_location_lists_changed": 3,
+      "target_cases_detected": 4,
+      "witnesses": 7
+    },
+    "reference": {
+      "cause_location_lists_changed": 0,
+      "claims_matching_targets": 7,
+      "confirmed": 7,
+      "exact_cause_gained": 0,
+      "exact_cause_lost": 0,
+      "graded_claims": 7,
+      "predictions": 7,
+      "related_location_lists_changed": 3,
+      "target_cases_detected": 4,
+      "witnesses": 7
+    },
+    "rules": {
+      "cause_location_lists_changed": 0,
+      "claims_matching_targets": 1,
+      "confirmed": 1,
+      "exact_cause_gained": 0,
+      "exact_cause_lost": 0,
+      "graded_claims": 1,
+      "predictions": 7,
+      "related_location_lists_changed": 0,
+      "target_cases_detected": 1,
+      "witnesses": 2
+    }
+  },
+  "v2-validation": {
+    "intent": {
+      "cause_location_lists_changed": 0,
+      "claims_matching_targets": 3,
+      "confirmed": 3,
+      "exact_cause_gained": 0,
+      "exact_cause_lost": 0,
+      "graded_claims": 3,
+      "predictions": 5,
+      "related_location_lists_changed": 2,
+      "target_cases_detected": 3,
+      "witnesses": 3
+    },
+    "reference": {
+      "cause_location_lists_changed": 0,
+      "claims_matching_targets": 4,
+      "confirmed": 4,
+      "exact_cause_gained": 0,
+      "exact_cause_lost": 0,
+      "graded_claims": 4,
+      "predictions": 5,
+      "related_location_lists_changed": 3,
+      "target_cases_detected": 3,
+      "witnesses": 4
+    },
+    "rules": {
+      "cause_location_lists_changed": 0,
+      "claims_matching_targets": 2,
+      "confirmed": 2,
+      "exact_cause_gained": 0,
+      "exact_cause_lost": 0,
+      "graded_claims": 2,
+      "predictions": 5,
+      "related_location_lists_changed": 0,
+      "target_cases_detected": 1,
+      "witnesses": 3
+    }
+  }
+}

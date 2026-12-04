@@ -37,9 +37,9 @@ def event():
 
 @pytest.mark.parametrize("changed", [{"named": "Linen"}, {}])
 def test_shared_action_id_cannot_certify_a_different_or_unknown_named_choice(
-    lab, changed
+    legacy_lab, changed
 ):
-    client, _ = lab
+    client, _ = legacy_lab
     reference = event()
     candidate = copy.deepcopy(reference)
     candidate["actions"][0]["params"]["token"]["labels"] = changed

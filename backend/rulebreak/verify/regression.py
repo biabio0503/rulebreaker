@@ -1,13 +1,17 @@
 """Verify fixed expectations, recorded counterexamples, and all reachable scoped states."""
 
+from __future__ import annotations
+
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from rulebreak.dsl.compiler import Compiled
 from rulebreak.engine import Engine
-from rulebreak.patch.scenarios import GoldenCase, GoldenResult, evaluate_goldens
 from rulebreak.search import Bounds, Hunt, Pair, run_hunt, signature
+
+if TYPE_CHECKING:
+    from rulebreak.patch.scenarios import GoldenCase, GoldenResult
 
 
 @dataclass(frozen=True)
@@ -84,6 +88,8 @@ def verify(
     cancelled: Callable[[], bool] | None = None,
 ) -> Verification:
     """A PASS applies only to this candidate, fixed examples and these exact bounds."""
+    from rulebreak.patch.scenarios import evaluate_goldens
+
     bounds = baseline.bounds
 
     def insufficient(reason: str) -> Verification:

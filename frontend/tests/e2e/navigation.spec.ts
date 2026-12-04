@@ -15,7 +15,7 @@ test("키보드로 최근 분석의 이전 버전 보고서와 실제 내보내�
   await expect(page.locator("#workspace-content")).toBeFocused();
   await example.click();
   const nav = page.getByRole("navigation", { name: "주 탐색" });
-  await expect(nav.getByRole("button", { disabled: false })).toHaveCount(10);
+  await expect(nav.getByRole("button", { disabled: false })).toHaveCount(8);
   const hunter = nav.getByRole("button", {
     name: "Exploit Hunter",
     exact: true,

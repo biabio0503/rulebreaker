@@ -89,17 +89,18 @@ def _inspect(node: Node, path: Path, spans: dict[Path, Span]) -> None:
     if isinstance(node, MappingNode):
         keys: set[str] = set()
         for key, child in node.value:
+            key_span = (key.start_mark.line + 1, key.start_mark.column + 1)
             if not isinstance(key, ScalarNode) or key.tag != "tag:yaml.org,2002:str":
                 raise CompileError(
-                    "YAML_KEY", "Map keys must be literal strings.", path, span
+                    "YAML_KEY", "Map keys must be literal strings.", path, key_span
                 )
-            _valid_unicode(key.value, path, span)
+            _valid_unicode(key.value, path, key_span)
             if key.value in keys:
                 raise CompileError(
                     "DUPLICATE_KEY",
                     "Remove the duplicate key.",
                     path + (key.value,),
-                    (key.start_mark.line + 1, key.start_mark.column + 1),
+                    key_span,
                 )
             keys.add(key.value)
             _inspect(child, path + (key.value,), spans)

@@ -23,7 +23,7 @@ def _names(
 ) -> dict[str, str]:
     if explicit.keys() - ref or set(explicit.values()) - cand:
         raise ValueError("An explicit alignment names an unknown identifier.")
-    mapped = {n: explicit.get(n, n) for n in ref}
+    mapped = {n: explicit.get(n, n) for n in sorted(ref)}
     if len(set(mapped.values())) != len(mapped):
         raise ValueError("Identifier alignment must be one-to-one.")
     if exact and set(mapped.values()) != cand:
@@ -63,6 +63,14 @@ def check_choice_labels(
     for action in reference.actions:
         other = candidate_actions.get((actions or {}).get(action.id, action.id))
         if other is not None:
+            if (
+                action.target_bindings is not None
+                and other.target_bindings is not None
+                and action.target_bindings != other.target_bindings
+            ):
+                raise ValueError(
+                    f"{action.id}: target roles have different parameter bindings."
+                )
             for name, domain in action.params.items():
                 if name in other.params:
                     check(f"{action.id}.{name}", domain, other.params[name])
@@ -144,6 +152,16 @@ class ReferenceCheck:
                     ),
                 ]
             )
+            if self.c.model.outcomes or self.r.model.outcomes:
+                values.append(
+                    (
+                        "outcome",
+                        None,
+                        None,
+                        self.r.outcome(rstate, ar) or "undecided",
+                        self.c.outcome(cstate, ac) or "undecided",
+                    )
+                )
             for kind, rfield, cfield, expect, actual in values:
                 if precise(expect) != precise(actual):
                     return Witness(
@@ -152,8 +170,10 @@ class ReferenceCheck:
                         actor=ac,
                         expected=expect,
                         actual=actual,
-                        locations=rule_locations(self.c, "candidate", cm, kind, cfield)
-                        + rule_locations(self.r, "reference", rm, kind, rfield),
+                        locations=rule_locations(
+                            self.c, "candidate", cm, kind, cfield, ac
+                        )
+                        + rule_locations(self.r, "reference", rm, kind, rfield, ar),
                     )
         return None
 

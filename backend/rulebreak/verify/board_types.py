@@ -98,6 +98,7 @@ Kind = Literal[
     "reward",
     "contribution",
     "terminal",
+    "outcome",
     "invariant",
     "response",
     "transition",
@@ -167,11 +168,28 @@ def rule_locations(
     step: Step | None,
     kind: Kind,
     field: str | None,
+    actor: str | None = None,
 ) -> list[Location]:
     """Point to the input guard/effect/field responsible for this observation."""
+    if kind in {"terminal", "outcome"} or (step and step.reason == "TERMINAL"):
+        state = step.after if step else engine.initial
+        match = engine.winning_rule(state)
+        if match:
+            return [
+                location(engine.compiled, side, ("outcomes", match[0], key))
+                for key in ("when", "result")
+            ]
+        if kind == "outcome":
+            return [location(engine.compiled, side, ("outcomes",))]
     if kind == "terminal":
         return [location(engine.compiled, side, ("terminal",))]
     if step is None:
+        if actor and (field or kind == "reward"):
+            return [
+                location(
+                    engine.compiled, side, engine.initial_path(actor, field or "reward")
+                )
+            ]
         path: Path = (
             ("reward", "initial")
             if kind == "reward"

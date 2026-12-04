@@ -5,13 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "rulebreak"
 version = "0.1.0"
-description = "Bounded simulation and repair of modeled reward rules"
+description = "Offline rule debugging IDE for board games and modeled rules"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "REFERENCES.md"]
 requires-python = ">=3.11,<3.15"
 dependencies = [
     "fastapi>=0.119,<1",
-    "httpx>=0.28,<1",
     "pydantic>=2.12,<3",
     "PyYAML>=6.0.3,<7",
     "uvicorn>=0.38,<1",
@@ -19,6 +18,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+    "httpx>=0.28,<1",
     "hypothesis>=6.140,<7",
     "mypy>=1.18,<3",
     "pip-audit>=2.9,<3",
@@ -32,6 +32,7 @@ dev = [
 where = ["backend"]
 
 [tool.setuptools.data-files]
+"share/rulebreak/examples/connect-four-endgame" = ["examples/connect-four-endgame/model.yaml", "examples/connect-four-endgame/contract.json"]
 "share/rulebreak/examples/club-attendance" = ["examples/club-attendance/model.yaml", "examples/club-attendance/contract.json"]
 "share/rulebreak/examples/quest-receipt" = ["examples/quest-receipt/model.yaml", "examples/quest-receipt/contract.json"]
 "share/rulebreak/examples/volunteer-points" = ["examples/volunteer-points/model.yaml", "examples/volunteer-points/contract.json"]

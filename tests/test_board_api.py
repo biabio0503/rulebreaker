@@ -4,8 +4,8 @@ import yaml
 from test_board_repair import exchange
 
 
-def test_rules_only_and_reviewed_repair_round_trip(lab):
-    client, _ = lab
+def test_rules_only_and_reviewed_repair_round_trip(legacy_lab):
+    client, _ = legacy_lab
     data = {"source": yaml.safe_dump(exchange()), "mode": "rules"}
     result = client.post("/api/v1/board/analyze", json=data)
     assert result.status_code == 200
@@ -26,8 +26,8 @@ def test_rules_only_and_reviewed_repair_round_trip(lab):
     )
 
 
-def test_intent_reference_and_unexercised_condition(lab):
-    client, _ = lab
+def test_intent_reference_and_unexercised_condition(legacy_lab):
+    client, _ = legacy_lab
     data = {
         "source": yaml.safe_dump(exchange()),
         "mode": "intent",
@@ -78,8 +78,8 @@ def test_intent_reference_and_unexercised_condition(lab):
     assert after["status"] == "PROVEN"
 
 
-def test_partial_repair_exposes_bound_and_deeper_remaining_failure(lab):
-    client, _ = lab
+def test_partial_repair_exposes_bound_and_deeper_remaining_failure(legacy_lab):
+    client, _ = legacy_lab
     model = exchange()
     model["invariants"] = []
     model["terminal"] = False

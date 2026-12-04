@@ -1,0 +1,4185 @@
+{
+  "after_backend_source_sha256": "b25c390bda7402db16d7970d177beac51d2f6d310d4af8693d894a4ae92edc48",
+  "after_independent_replay": {
+    "intent": {
+      "all_frames_match": 37,
+      "confirmed_explanations": 37,
+      "executed": 37,
+      "explained": 37,
+      "frame_matches": 95,
+      "frames": 95,
+      "initial_matches": 37,
+      "initials": 37,
+      "matching_coordinates": 526,
+      "regraded_rows": 132,
+      "source_coordinates": 526,
+      "witnesses": 37
+    },
+    "reference": {
+      "all_frames_match": 391,
+      "confirmed_explanations": 159,
+      "executed": 391,
+      "explained": 159,
+      "frame_matches": 2074,
+      "frames": 2074,
+      "initial_matches": 782,
+      "initials": 782,
+      "matching_coordinates": 1231,
+      "paths_without_yaml_node": 112,
+      "rechecked_reference_context": 117,
+      "regraded_rows": 132,
+      "source_coordinates": 1231,
+      "witnesses": 391
+    },
+    "rules": {
+      "all_frames_match": 51,
+      "confirmed_explanations": 42,
+      "executed": 51,
+      "explained": 42,
+      "frame_matches": 172,
+      "frames": 172,
+      "graph_claims": 9,
+      "independent_graph_matches": 9,
+      "initial_matches": 51,
+      "initials": 51,
+      "matching_coordinates": 894,
+      "regraded_rows": 132,
+      "source_coordinates": 894,
+      "witnesses": 51
+    },
+    "v1": {
+      "executed": 45,
+      "frames": 163,
+      "initials": 45,
+      "regraded_claims": 45
+    }
+  },
+  "fixed_contract_b_c_remaining": "Intent: 20 disjoint fields, 34 no joint breach on product-state closure, 5 candidate closures without a breach, 1 unique common field with invariant value. Reference: 51 disjoint fields, 4 joint closures without qualifying difference. No alternative history or larger depth changes these checks under the frozen inputs and attribution.",
+  "group_notes": {
+    "case_precision": "V2 complete detections / (complete detections + cases emitting >=1 unmatched confirmation). V1 uses detections / alert cases.",
+    "eligible": "The eligibility certificate is for mode A. B/C display the same preassigned subset for cross-checks; evaluate B/C on all positives.",
+    "family": "Preregistered V1 A\u2013G crosswalk, positive cases only; seven positives in new public positions have no preregistered family. The unrated stratum contains these positives.",
+    "reference_context": "Before/after values are compared for every retained serialized witness; swaps are independently replayed using the prior precision gate."
+  },
+  "limit_audit": {
+    "checks_by_mode_by_split": {
+      "dev": {
+        "intent": {
+          "no_intersecting_obligation": 17,
+          "no_match_in_closure": 22,
+          "no_violated_obligation_in_candidate_closure": 5
+        },
+        "reference": {
+          "no_intersecting_obligation": 40,
+          "no_match_in_closure": 2
+        },
+        "rules": {
+          "external_intent": 38,
+          "identical_input_opposite_label": 1,
+          "no_violated_obligation_in_candidate_closure": 2
+        },
+        "v1": {
+          "historical_family_gap": 29,
+          "target_requires_denial": 2
+        }
+      },
+      "validation": {
+        "intent": {
+          "no_intersecting_obligation": 3,
+          "no_match_in_closure": 12,
+          "shared_field_cannot_differ": 1
+        },
+        "reference": {
+          "no_intersecting_obligation": 11,
+          "no_match_in_closure": 2
+        },
+        "rules": {
+          "external_intent": 18,
+          "shared_field_cannot_differ": 1
+        },
+        "v1": {
+          "historical_family_gap": 16
+        }
+      }
+    },
+    "elapsed_seconds": 86.98
+  },
+  "method": "Regraded frozen public rows with the independent Reference engine. Compared complete case credit, matched target indices, exact cause credit, full serialized witnesses and prior edition decision contexts. Verified every current witness, frame, graph certificate and supplied obligation against the reference engine. Before and after use identical split, corpus, contract, eligibility and worker fingerprints. For V1 a comparable historical witness can be replaced.",
+  "metrics": {
+    "family/A": {
+      "after": {
+        "intent": {
+          "alert_cases": 2,
+          "case_precision": [
+            0,
+            2
+          ],
+          "cases": 6,
+          "cause": 0,
+          "claims": 3,
+          "detected": 0,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.0,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            0,
+            6
+          ],
+          "positive": 6,
+          "replayed_claims": 3,
+          "target_claims": 0,
+          "with_unmatched": 2
+        },
+        "reference": {
+          "alert_cases": 6,
+          "case_precision": [
+            5,
+            11
+          ],
+          "cases": 6,
+          "cause": 1,
+          "claims": 36,
+          "detected": 5,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.588235,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            5,
+            6
+          ],
+          "positive": 6,
+          "replayed_claims": 36,
+          "target_claims": 10,
+          "with_unmatched": 6
+        },
+        "rules": {
+          "alert_cases": 1,
+          "case_precision": [
+            0,
+            1
+          ],
+          "cases": 6,
+          "cause": 0,
+          "claims": 5,
+          "detected": 0,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.0,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            0,
+            6
+          ],
+          "positive": 6,
+          "replayed_claims": 5,
+          "target_claims": 0,
+          "with_unmatched": 1
+        },
+        "v1": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 6,
+          "cause": 2,
+          "claims": 7,
+          "detected": 3,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.666667,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            6
+          ],
+          "positive": 6,
+          "replayed_claims": 7,
+          "target_claims": 3,
+          "with_unmatched": 1
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 2,
+          "case_precision": [
+            0,
+            2
+          ],
+          "cases": 6,
+          "cause": 0,
+          "claims": 3,
+          "detected": 0,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.0,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            0,
+            6
+          ],
+          "positive": 6,
+          "replayed_claims": 3,
+          "target_claims": 0,
+          "with_unmatched": 2
+        },
+        "reference": {
+          "alert_cases": 6,
+          "case_precision": [
+            4,
+            10
+          ],
+          "cases": 6,
+          "cause": 1,
+          "claims": 35,
+          "detected": 4,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.5,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            6
+          ],
+          "positive": 6,
+          "replayed_claims": 35,
+          "target_claims": 9,
+          "with_unmatched": 6
+        },
+        "rules": {
+          "alert_cases": 1,
+          "case_precision": [
+            0,
+            1
+          ],
+          "cases": 6,
+          "cause": 0,
+          "claims": 5,
+          "detected": 0,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.0,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            0,
+            6
+          ],
+          "positive": 6,
+          "replayed_claims": 5,
+          "target_claims": 0,
+          "with_unmatched": 1
+        },
+        "v1": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 6,
+          "cause": 2,
+          "claims": 7,
+          "detected": 3,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.666667,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            6
+          ],
+          "positive": 6,
+          "replayed_claims": 7,
+          "target_claims": 3,
+          "with_unmatched": 1
+        }
+      }
+    },
+    "family/B": {
+      "after": {
+        "intent": {
+          "alert_cases": 9,
+          "case_precision": [
+            9,
+            9
+          ],
+          "cases": 10,
+          "cause": 2,
+          "claims": 9,
+          "detected": 9,
+          "detected_eligible": 6,
+          "eligible": 6,
+          "f1": 0.947368,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            9,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 9,
+          "target_claims": 9,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 4,
+          "case_precision": [
+            0,
+            4
+          ],
+          "cases": 10,
+          "cause": 0,
+          "claims": 19,
+          "detected": 0,
+          "detected_eligible": 0,
+          "eligible": 6,
+          "f1": 0.0,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            0,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 19,
+          "target_claims": 0,
+          "with_unmatched": 4
+        },
+        "rules": {
+          "alert_cases": 6,
+          "case_precision": [
+            6,
+            6
+          ],
+          "cases": 10,
+          "cause": 0,
+          "claims": 6,
+          "detected": 6,
+          "detected_eligible": 6,
+          "eligible": 6,
+          "f1": 0.75,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            6,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 6,
+          "target_claims": 6,
+          "with_unmatched": 0
+        },
+        "v1": {
+          "alert_cases": 6,
+          "case_precision": [
+            6,
+            6
+          ],
+          "cases": 10,
+          "cause": 0,
+          "claims": 6,
+          "detected": 6,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.75,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            6,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 6,
+          "target_claims": 6,
+          "with_unmatched": 0
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 9,
+          "case_precision": [
+            9,
+            9
+          ],
+          "cases": 10,
+          "cause": 2,
+          "claims": 9,
+          "detected": 9,
+          "detected_eligible": 6,
+          "eligible": 6,
+          "f1": 0.947368,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            9,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 9,
+          "target_claims": 9,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 4,
+          "case_precision": [
+            0,
+            4
+          ],
+          "cases": 10,
+          "cause": 0,
+          "claims": 18,
+          "detected": 0,
+          "detected_eligible": 0,
+          "eligible": 6,
+          "f1": 0.0,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            0,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 18,
+          "target_claims": 0,
+          "with_unmatched": 4
+        },
+        "rules": {
+          "alert_cases": 6,
+          "case_precision": [
+            6,
+            6
+          ],
+          "cases": 10,
+          "cause": 0,
+          "claims": 6,
+          "detected": 6,
+          "detected_eligible": 6,
+          "eligible": 6,
+          "f1": 0.75,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            6,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 6,
+          "target_claims": 6,
+          "with_unmatched": 0
+        },
+        "v1": {
+          "alert_cases": 6,
+          "case_precision": [
+            6,
+            6
+          ],
+          "cases": 10,
+          "cause": 0,
+          "claims": 6,
+          "detected": 6,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.75,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            6,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 6,
+          "target_claims": 6,
+          "with_unmatched": 0
+        }
+      }
+    },
+    "family/C": {
+      "after": {
+        "intent": {
+          "alert_cases": 4,
+          "case_precision": [
+            4,
+            4
+          ],
+          "cases": 7,
+          "cause": 1,
+          "claims": 4,
+          "detected": 4,
+          "detected_eligible": 3,
+          "eligible": 3,
+          "f1": 0.727273,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            7
+          ],
+          "positive": 7,
+          "replayed_claims": 4,
+          "target_claims": 4,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 3,
+          "case_precision": [
+            2,
+            5
+          ],
+          "cases": 7,
+          "cause": 0,
+          "claims": 10,
+          "detected": 2,
+          "detected_eligible": 0,
+          "eligible": 3,
+          "f1": 0.333333,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            7
+          ],
+          "positive": 7,
+          "replayed_claims": 10,
+          "target_claims": 2,
+          "with_unmatched": 3
+        },
+        "rules": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 7,
+          "cause": 0,
+          "claims": 3,
+          "detected": 3,
+          "detected_eligible": 3,
+          "eligible": 3,
+          "f1": 0.6,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            7
+          ],
+          "positive": 7,
+          "replayed_claims": 3,
+          "target_claims": 3,
+          "with_unmatched": 0
+        },
+        "v1": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 7,
+          "cause": 0,
+          "claims": 3,
+          "detected": 3,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.6,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            7
+          ],
+          "positive": 7,
+          "replayed_claims": 3,
+          "target_claims": 3,
+          "with_unmatched": 0
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 4,
+          "case_precision": [
+            4,
+            4
+          ],
+          "cases": 7,
+          "cause": 1,
+          "claims": 4,
+          "detected": 4,
+          "detected_eligible": 3,
+          "eligible": 3,
+          "f1": 0.727273,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            7
+          ],
+          "positive": 7,
+          "replayed_claims": 4,
+          "target_claims": 4,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 3,
+          "case_precision": [
+            2,
+            5
+          ],
+          "cases": 7,
+          "cause": 0,
+          "claims": 10,
+          "detected": 2,
+          "detected_eligible": 0,
+          "eligible": 3,
+          "f1": 0.333333,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            7
+          ],
+          "positive": 7,
+          "replayed_claims": 10,
+          "target_claims": 2,
+          "with_unmatched": 3
+        },
+        "rules": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 7,
+          "cause": 0,
+          "claims": 3,
+          "detected": 3,
+          "detected_eligible": 3,
+          "eligible": 3,
+          "f1": 0.6,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            7
+          ],
+          "positive": 7,
+          "replayed_claims": 3,
+          "target_claims": 3,
+          "with_unmatched": 0
+        },
+        "v1": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 7,
+          "cause": 0,
+          "claims": 3,
+          "detected": 3,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.6,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            7
+          ],
+          "positive": 7,
+          "replayed_claims": 3,
+          "target_claims": 3,
+          "with_unmatched": 0
+        }
+      }
+    },
+    "family/D": {
+      "after": {
+        "intent": {
+          "alert_cases": 1,
+          "case_precision": [
+            1,
+            1
+          ],
+          "cases": 14,
+          "cause": 0,
+          "claims": 1,
+          "detected": 1,
+          "detected_eligible": 1,
+          "eligible": 3,
+          "f1": 0.133333,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            14
+          ],
+          "positive": 14,
+          "replayed_claims": 1,
+          "target_claims": 1,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 11,
+          "case_precision": [
+            6,
+            11
+          ],
+          "cases": 14,
+          "cause": 6,
+          "claims": 15,
+          "detected": 6,
+          "detected_eligible": 0,
+          "eligible": 3,
+          "f1": 0.48,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            6,
+            14
+          ],
+          "positive": 14,
+          "replayed_claims": 15,
+          "target_claims": 6,
+          "with_unmatched": 5
+        },
+        "rules": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            4
+          ],
+          "cases": 14,
+          "cause": 0,
+          "claims": 4,
+          "detected": 3,
+          "detected_eligible": 3,
+          "eligible": 3,
+          "f1": 0.333333,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            14
+          ],
+          "positive": 14,
+          "replayed_claims": 4,
+          "target_claims": 3,
+          "with_unmatched": 1
+        },
+        "v1": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 14,
+          "cause": 0,
+          "claims": 4,
+          "detected": 3,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.352941,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            14
+          ],
+          "positive": 14,
+          "replayed_claims": 4,
+          "target_claims": 3,
+          "with_unmatched": 1
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 1,
+          "case_precision": [
+            1,
+            1
+          ],
+          "cases": 14,
+          "cause": 0,
+          "claims": 1,
+          "detected": 1,
+          "detected_eligible": 1,
+          "eligible": 3,
+          "f1": 0.133333,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            14
+          ],
+          "positive": 14,
+          "replayed_claims": 1,
+          "target_claims": 1,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 11,
+          "case_precision": [
+            6,
+            11
+          ],
+          "cases": 14,
+          "cause": 6,
+          "claims": 15,
+          "detected": 6,
+          "detected_eligible": 0,
+          "eligible": 3,
+          "f1": 0.48,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            6,
+            14
+          ],
+          "positive": 14,
+          "replayed_claims": 15,
+          "target_claims": 6,
+          "with_unmatched": 5
+        },
+        "rules": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            4
+          ],
+          "cases": 14,
+          "cause": 0,
+          "claims": 4,
+          "detected": 3,
+          "detected_eligible": 3,
+          "eligible": 3,
+          "f1": 0.333333,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            14
+          ],
+          "positive": 14,
+          "replayed_claims": 4,
+          "target_claims": 3,
+          "with_unmatched": 1
+        },
+        "v1": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 14,
+          "cause": 0,
+          "claims": 4,
+          "detected": 3,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.352941,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            14
+          ],
+          "positive": 14,
+          "replayed_claims": 4,
+          "target_claims": 3,
+          "with_unmatched": 1
+        }
+      }
+    },
+    "family/E": {
+      "after": {
+        "intent": {
+          "alert_cases": 2,
+          "case_precision": [
+            1,
+            2
+          ],
+          "cases": 8,
+          "cause": 0,
+          "claims": 2,
+          "detected": 1,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 0.2,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            8
+          ],
+          "positive": 8,
+          "replayed_claims": 2,
+          "target_claims": 1,
+          "with_unmatched": 1
+        },
+        "reference": {
+          "alert_cases": 7,
+          "case_precision": [
+            1,
+            7
+          ],
+          "cases": 8,
+          "cause": 1,
+          "claims": 18,
+          "detected": 1,
+          "detected_eligible": 0,
+          "eligible": 1,
+          "f1": 0.133333,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            8
+          ],
+          "positive": 8,
+          "replayed_claims": 18,
+          "target_claims": 1,
+          "with_unmatched": 6
+        },
+        "rules": {
+          "alert_cases": 3,
+          "case_precision": [
+            1,
+            3
+          ],
+          "cases": 8,
+          "cause": 0,
+          "claims": 3,
+          "detected": 1,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 0.181818,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            8
+          ],
+          "positive": 8,
+          "replayed_claims": 3,
+          "target_claims": 1,
+          "with_unmatched": 2
+        },
+        "v1": {
+          "alert_cases": 5,
+          "case_precision": [
+            4,
+            5
+          ],
+          "cases": 8,
+          "cause": 0,
+          "claims": 7,
+          "detected": 4,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.615385,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            8
+          ],
+          "positive": 8,
+          "replayed_claims": 7,
+          "target_claims": 5,
+          "with_unmatched": 1
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 2,
+          "case_precision": [
+            1,
+            2
+          ],
+          "cases": 8,
+          "cause": 0,
+          "claims": 2,
+          "detected": 1,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 0.2,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            8
+          ],
+          "positive": 8,
+          "replayed_claims": 2,
+          "target_claims": 1,
+          "with_unmatched": 1
+        },
+        "reference": {
+          "alert_cases": 7,
+          "case_precision": [
+            1,
+            7
+          ],
+          "cases": 8,
+          "cause": 1,
+          "claims": 18,
+          "detected": 1,
+          "detected_eligible": 0,
+          "eligible": 1,
+          "f1": 0.133333,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            8
+          ],
+          "positive": 8,
+          "replayed_claims": 18,
+          "target_claims": 1,
+          "with_unmatched": 6
+        },
+        "rules": {
+          "alert_cases": 3,
+          "case_precision": [
+            1,
+            3
+          ],
+          "cases": 8,
+          "cause": 0,
+          "claims": 3,
+          "detected": 1,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 0.181818,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            8
+          ],
+          "positive": 8,
+          "replayed_claims": 3,
+          "target_claims": 1,
+          "with_unmatched": 2
+        },
+        "v1": {
+          "alert_cases": 5,
+          "case_precision": [
+            4,
+            5
+          ],
+          "cases": 8,
+          "cause": 0,
+          "claims": 7,
+          "detected": 4,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.615385,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            8
+          ],
+          "positive": 8,
+          "replayed_claims": 7,
+          "target_claims": 5,
+          "with_unmatched": 1
+        }
+      }
+    },
+    "family/F": {
+      "after": {
+        "intent": {
+          "alert_cases": 0,
+          "case_precision": [
+            0,
+            0
+          ],
+          "cases": 8,
+          "cause": 0,
+          "claims": 0,
+          "detected": 0,
+          "detected_eligible": 0,
+          "eligible": 1,
+          "f1": 0.0,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            0,
+            8
+          ],
+          "positive": 8,
+          "replayed_claims": 0,
+          "target_claims": 0,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 4,
+          "case_precision": [
+            4,
+            5
+          ],
+          "cases": 8,
+          "cause": 4,
+          "claims": 8,
+          "detected": 4,
+          "detected_eligible": 0,
+          "eligible": 1,
+          "f1": 0.615385,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            8
+          ],
+          "positive": 8,
+          "replayed_claims": 8,
+          "target_claims": 4,
+          "with_unmatched": 1
+        },
+        "rules": {
+          "alert_cases": 1,
+          "case_precision": [
+            1,
+            2
+          ],
+          "cases": 8,
+          "cause": 1,
+          "claims": 2,
+          "detected": 1,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 0.2,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            8
+          ],
+          "positive": 8,
+          "replayed_claims": 2,
+          "target_claims": 1,
+          "with_unmatched": 1
+        },
+        "v1": {
+          "alert_cases": 2,
+          "case_precision": [
+            2,
+            2
+          ],
+          "cases": 8,
+          "cause": 0,
+          "claims": 3,
+          "detected": 2,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.4,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            8
+          ],
+          "positive": 8,
+          "replayed_claims": 3,
+          "target_claims": 3,
+          "with_unmatched": 0
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 0,
+          "case_precision": [
+            0,
+            0
+          ],
+          "cases": 8,
+          "cause": 0,
+          "claims": 0,
+          "detected": 0,
+          "detected_eligible": 0,
+          "eligible": 1,
+          "f1": 0.0,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            0,
+            8
+          ],
+          "positive": 8,
+          "replayed_claims": 0,
+          "target_claims": 0,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 4,
+          "case_precision": [
+            4,
+            5
+          ],
+          "cases": 8,
+          "cause": 4,
+          "claims": 8,
+          "detected": 4,
+          "detected_eligible": 0,
+          "eligible": 1,
+          "f1": 0.615385,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            8
+          ],
+          "positive": 8,
+          "replayed_claims": 8,
+          "target_claims": 4,
+          "with_unmatched": 1
+        },
+        "rules": {
+          "alert_cases": 1,
+          "case_precision": [
+            1,
+            2
+          ],
+          "cases": 8,
+          "cause": 1,
+          "claims": 2,
+          "detected": 1,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 0.2,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            8
+          ],
+          "positive": 8,
+          "replayed_claims": 2,
+          "target_claims": 1,
+          "with_unmatched": 1
+        },
+        "v1": {
+          "alert_cases": 2,
+          "case_precision": [
+            2,
+            2
+          ],
+          "cases": 8,
+          "cause": 0,
+          "claims": 3,
+          "detected": 2,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.4,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            8
+          ],
+          "positive": 8,
+          "replayed_claims": 3,
+          "target_claims": 3,
+          "with_unmatched": 0
+        }
+      }
+    },
+    "family/G": {
+      "after": {
+        "intent": {
+          "alert_cases": 7,
+          "case_precision": [
+            5,
+            7
+          ],
+          "cases": 27,
+          "cause": 0,
+          "claims": 8,
+          "detected": 5,
+          "detected_eligible": 5,
+          "eligible": 11,
+          "f1": 0.294118,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            5,
+            27
+          ],
+          "positive": 27,
+          "replayed_claims": 8,
+          "target_claims": 6,
+          "with_unmatched": 2
+        },
+        "reference": {
+          "alert_cases": 16,
+          "case_precision": [
+            7,
+            20
+          ],
+          "cases": 27,
+          "cause": 2,
+          "claims": 42,
+          "detected": 7,
+          "detected_eligible": 1,
+          "eligible": 11,
+          "f1": 0.297872,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            7,
+            27
+          ],
+          "positive": 27,
+          "replayed_claims": 42,
+          "target_claims": 10,
+          "with_unmatched": 13
+        },
+        "rules": {
+          "alert_cases": 12,
+          "case_precision": [
+            11,
+            13
+          ],
+          "cases": 27,
+          "cause": 0,
+          "claims": 16,
+          "detected": 11,
+          "detected_eligible": 11,
+          "eligible": 11,
+          "f1": 0.55,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            11,
+            27
+          ],
+          "positive": 27,
+          "replayed_claims": 16,
+          "target_claims": 14,
+          "with_unmatched": 2
+        },
+        "v1": {
+          "alert_cases": 12,
+          "case_precision": [
+            12,
+            12
+          ],
+          "cases": 27,
+          "cause": 0,
+          "claims": 15,
+          "detected": 12,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.615385,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            12,
+            27
+          ],
+          "positive": 27,
+          "replayed_claims": 15,
+          "target_claims": 15,
+          "with_unmatched": 0
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 7,
+          "case_precision": [
+            5,
+            7
+          ],
+          "cases": 27,
+          "cause": 0,
+          "claims": 8,
+          "detected": 5,
+          "detected_eligible": 5,
+          "eligible": 11,
+          "f1": 0.294118,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            5,
+            27
+          ],
+          "positive": 27,
+          "replayed_claims": 8,
+          "target_claims": 6,
+          "with_unmatched": 2
+        },
+        "reference": {
+          "alert_cases": 16,
+          "case_precision": [
+            7,
+            20
+          ],
+          "cases": 27,
+          "cause": 2,
+          "claims": 42,
+          "detected": 7,
+          "detected_eligible": 1,
+          "eligible": 11,
+          "f1": 0.297872,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            7,
+            27
+          ],
+          "positive": 27,
+          "replayed_claims": 42,
+          "target_claims": 10,
+          "with_unmatched": 13
+        },
+        "rules": {
+          "alert_cases": 12,
+          "case_precision": [
+            10,
+            12
+          ],
+          "cases": 27,
+          "cause": 0,
+          "claims": 15,
+          "detected": 10,
+          "detected_eligible": 10,
+          "eligible": 11,
+          "f1": 0.512821,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            10,
+            27
+          ],
+          "positive": 27,
+          "replayed_claims": 15,
+          "target_claims": 13,
+          "with_unmatched": 2
+        },
+        "v1": {
+          "alert_cases": 12,
+          "case_precision": [
+            11,
+            12
+          ],
+          "cases": 27,
+          "cause": 0,
+          "claims": 15,
+          "detected": 11,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.564103,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            11,
+            27
+          ],
+          "positive": 27,
+          "replayed_claims": 15,
+          "target_claims": 14,
+          "with_unmatched": 1
+        }
+      }
+    },
+    "family/unrated": {
+      "after": {
+        "intent": {
+          "alert_cases": 7,
+          "case_precision": [
+            7,
+            7
+          ],
+          "cases": 7,
+          "cause": 7,
+          "claims": 10,
+          "detected": 7,
+          "detected_eligible": 2,
+          "eligible": 2,
+          "f1": 1.0,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            7,
+            7
+          ],
+          "positive": 7,
+          "replayed_claims": 10,
+          "target_claims": 10,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 7,
+          "case_precision": [
+            7,
+            7
+          ],
+          "cases": 7,
+          "cause": 7,
+          "claims": 11,
+          "detected": 7,
+          "detected_eligible": 2,
+          "eligible": 2,
+          "f1": 1.0,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            7,
+            7
+          ],
+          "positive": 7,
+          "replayed_claims": 11,
+          "target_claims": 11,
+          "with_unmatched": 0
+        },
+        "rules": {
+          "alert_cases": 3,
+          "case_precision": [
+            2,
+            2
+          ],
+          "cases": 7,
+          "cause": 0,
+          "claims": 3,
+          "detected": 2,
+          "detected_eligible": 2,
+          "eligible": 2,
+          "f1": 0.444444,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            7
+          ],
+          "positive": 7,
+          "replayed_claims": 3,
+          "target_claims": 3,
+          "with_unmatched": 0
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 7,
+          "case_precision": [
+            7,
+            7
+          ],
+          "cases": 7,
+          "cause": 7,
+          "claims": 10,
+          "detected": 7,
+          "detected_eligible": 2,
+          "eligible": 2,
+          "f1": 1.0,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            7,
+            7
+          ],
+          "positive": 7,
+          "replayed_claims": 10,
+          "target_claims": 10,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 7,
+          "case_precision": [
+            7,
+            7
+          ],
+          "cases": 7,
+          "cause": 7,
+          "claims": 11,
+          "detected": 7,
+          "detected_eligible": 2,
+          "eligible": 2,
+          "f1": 1.0,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            7,
+            7
+          ],
+          "positive": 7,
+          "replayed_claims": 11,
+          "target_claims": 11,
+          "with_unmatched": 0
+        },
+        "rules": {
+          "alert_cases": 3,
+          "case_precision": [
+            2,
+            2
+          ],
+          "cases": 7,
+          "cause": 0,
+          "claims": 3,
+          "detected": 2,
+          "detected_eligible": 2,
+          "eligible": 2,
+          "f1": 0.444444,
+          "negative": 0,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            7
+          ],
+          "positive": 7,
+          "replayed_claims": 3,
+          "target_claims": 3,
+          "with_unmatched": 0
+        }
+      }
+    },
+    "game/catan": {
+      "after": {
+        "intent": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 4,
+          "detected": 3,
+          "detected_eligible": 3,
+          "eligible": 4,
+          "f1": 0.461538,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 4,
+          "target_claims": 4,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 6,
+          "case_precision": [
+            2,
+            6
+          ],
+          "cases": 15,
+          "cause": 1,
+          "claims": 12,
+          "detected": 2,
+          "detected_eligible": 1,
+          "eligible": 4,
+          "f1": 0.25,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 12,
+          "target_claims": 2,
+          "with_unmatched": 4
+        },
+        "rules": {
+          "alert_cases": 4,
+          "case_precision": [
+            4,
+            5
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 5,
+          "detected": 4,
+          "detected_eligible": 4,
+          "eligible": 4,
+          "f1": 0.533333,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 5,
+          "target_claims": 4,
+          "with_unmatched": 1
+        },
+        "v1": {
+          "alert_cases": 6,
+          "case_precision": [
+            6,
+            6
+          ],
+          "cases": 15,
+          "cause": 1,
+          "claims": 6,
+          "detected": 6,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.75,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            6,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 6,
+          "target_claims": 6,
+          "with_unmatched": 0
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 4,
+          "detected": 3,
+          "detected_eligible": 3,
+          "eligible": 4,
+          "f1": 0.461538,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 4,
+          "target_claims": 4,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 6,
+          "case_precision": [
+            2,
+            6
+          ],
+          "cases": 15,
+          "cause": 1,
+          "claims": 12,
+          "detected": 2,
+          "detected_eligible": 1,
+          "eligible": 4,
+          "f1": 0.25,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 12,
+          "target_claims": 2,
+          "with_unmatched": 4
+        },
+        "rules": {
+          "alert_cases": 4,
+          "case_precision": [
+            3,
+            4
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 4,
+          "detected": 3,
+          "detected_eligible": 3,
+          "eligible": 4,
+          "f1": 0.428571,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 4,
+          "target_claims": 3,
+          "with_unmatched": 1
+        },
+        "v1": {
+          "alert_cases": 6,
+          "case_precision": [
+            5,
+            6
+          ],
+          "cases": 15,
+          "cause": 1,
+          "claims": 6,
+          "detected": 5,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.625,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            5,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 6,
+          "target_claims": 5,
+          "with_unmatched": 1
+        }
+      }
+    },
+    "game/chess": {
+      "after": {
+        "intent": {
+          "alert_cases": 4,
+          "case_precision": [
+            4,
+            4
+          ],
+          "cases": 7,
+          "cause": 4,
+          "claims": 7,
+          "detected": 4,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 1.0,
+          "negative": 3,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            4
+          ],
+          "positive": 4,
+          "replayed_claims": 7,
+          "target_claims": 7,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 4,
+          "case_precision": [
+            4,
+            4
+          ],
+          "cases": 7,
+          "cause": 4,
+          "claims": 7,
+          "detected": 4,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 1.0,
+          "negative": 3,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            4
+          ],
+          "positive": 4,
+          "replayed_claims": 7,
+          "target_claims": 7,
+          "with_unmatched": 0
+        },
+        "rules": {
+          "alert_cases": 1,
+          "case_precision": [
+            1,
+            1
+          ],
+          "cases": 7,
+          "cause": 0,
+          "claims": 1,
+          "detected": 1,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 0.4,
+          "negative": 3,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            4
+          ],
+          "positive": 4,
+          "replayed_claims": 1,
+          "target_claims": 1,
+          "with_unmatched": 0
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 4,
+          "case_precision": [
+            4,
+            4
+          ],
+          "cases": 7,
+          "cause": 4,
+          "claims": 7,
+          "detected": 4,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 1.0,
+          "negative": 3,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            4
+          ],
+          "positive": 4,
+          "replayed_claims": 7,
+          "target_claims": 7,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 4,
+          "case_precision": [
+            4,
+            4
+          ],
+          "cases": 7,
+          "cause": 4,
+          "claims": 7,
+          "detected": 4,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 1.0,
+          "negative": 3,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            4
+          ],
+          "positive": 4,
+          "replayed_claims": 7,
+          "target_claims": 7,
+          "with_unmatched": 0
+        },
+        "rules": {
+          "alert_cases": 1,
+          "case_precision": [
+            1,
+            1
+          ],
+          "cases": 7,
+          "cause": 0,
+          "claims": 1,
+          "detected": 1,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 0.4,
+          "negative": 3,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            4
+          ],
+          "positive": 4,
+          "replayed_claims": 1,
+          "target_claims": 1,
+          "with_unmatched": 0
+        }
+      }
+    },
+    "game/connect-four": {
+      "after": {
+        "intent": {
+          "alert_cases": 2,
+          "case_precision": [
+            1,
+            2
+          ],
+          "cases": 15,
+          "cause": 1,
+          "claims": 2,
+          "detected": 1,
+          "detected_eligible": 0,
+          "eligible": 1,
+          "f1": 0.166667,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 2,
+          "target_claims": 1,
+          "with_unmatched": 1
+        },
+        "reference": {
+          "alert_cases": 9,
+          "case_precision": [
+            5,
+            12
+          ],
+          "cases": 15,
+          "cause": 3,
+          "claims": 42,
+          "detected": 5,
+          "detected_eligible": 0,
+          "eligible": 1,
+          "f1": 0.454545,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            5,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 42,
+          "target_claims": 8,
+          "with_unmatched": 7
+        },
+        "rules": {
+          "alert_cases": 2,
+          "case_precision": [
+            1,
+            2
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 2,
+          "detected": 1,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 0.166667,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 2,
+          "target_claims": 1,
+          "with_unmatched": 1
+        },
+        "v1": {
+          "alert_cases": 2,
+          "case_precision": [
+            2,
+            2
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 3,
+          "detected": 2,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.333333,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 3,
+          "target_claims": 3,
+          "with_unmatched": 0
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 2,
+          "case_precision": [
+            1,
+            2
+          ],
+          "cases": 15,
+          "cause": 1,
+          "claims": 2,
+          "detected": 1,
+          "detected_eligible": 0,
+          "eligible": 1,
+          "f1": 0.166667,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 2,
+          "target_claims": 1,
+          "with_unmatched": 1
+        },
+        "reference": {
+          "alert_cases": 9,
+          "case_precision": [
+            5,
+            12
+          ],
+          "cases": 15,
+          "cause": 3,
+          "claims": 42,
+          "detected": 5,
+          "detected_eligible": 0,
+          "eligible": 1,
+          "f1": 0.454545,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            5,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 42,
+          "target_claims": 8,
+          "with_unmatched": 7
+        },
+        "rules": {
+          "alert_cases": 2,
+          "case_precision": [
+            1,
+            2
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 2,
+          "detected": 1,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 0.166667,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 2,
+          "target_claims": 1,
+          "with_unmatched": 1
+        },
+        "v1": {
+          "alert_cases": 2,
+          "case_precision": [
+            2,
+            2
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 3,
+          "detected": 2,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.333333,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 3,
+          "target_claims": 3,
+          "with_unmatched": 0
+        }
+      }
+    },
+    "game/coup": {
+      "after": {
+        "intent": {
+          "alert_cases": 3,
+          "case_precision": [
+            2,
+            3
+          ],
+          "cases": 15,
+          "cause": 1,
+          "claims": 3,
+          "detected": 2,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.307692,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 3,
+          "target_claims": 2,
+          "with_unmatched": 1
+        },
+        "reference": {
+          "alert_cases": 10,
+          "case_precision": [
+            4,
+            12
+          ],
+          "cases": 15,
+          "cause": 2,
+          "claims": 21,
+          "detected": 4,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.363636,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 21,
+          "target_claims": 4,
+          "with_unmatched": 8
+        },
+        "rules": {
+          "alert_cases": 0,
+          "case_precision": [
+            0,
+            0
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 0,
+          "detected": 0,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.0,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            0,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 0,
+          "target_claims": 0,
+          "with_unmatched": 0
+        },
+        "v1": {
+          "alert_cases": 0,
+          "case_precision": [
+            0,
+            0
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 0,
+          "detected": 0,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.0,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            0,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 0,
+          "target_claims": 0,
+          "with_unmatched": 0
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 3,
+          "case_precision": [
+            2,
+            3
+          ],
+          "cases": 15,
+          "cause": 1,
+          "claims": 3,
+          "detected": 2,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.307692,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 3,
+          "target_claims": 2,
+          "with_unmatched": 1
+        },
+        "reference": {
+          "alert_cases": 10,
+          "case_precision": [
+            4,
+            12
+          ],
+          "cases": 15,
+          "cause": 2,
+          "claims": 21,
+          "detected": 4,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.363636,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 21,
+          "target_claims": 4,
+          "with_unmatched": 8
+        },
+        "rules": {
+          "alert_cases": 0,
+          "case_precision": [
+            0,
+            0
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 0,
+          "detected": 0,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.0,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            0,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 0,
+          "target_claims": 0,
+          "with_unmatched": 0
+        },
+        "v1": {
+          "alert_cases": 0,
+          "case_precision": [
+            0,
+            0
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 0,
+          "detected": 0,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.0,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            0,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 0,
+          "target_claims": 0,
+          "with_unmatched": 0
+        }
+      }
+    },
+    "game/draughts": {
+      "after": {
+        "intent": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 5,
+          "cause": 3,
+          "claims": 3,
+          "detected": 3,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 1.0,
+          "negative": 2,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            3
+          ],
+          "positive": 3,
+          "replayed_claims": 3,
+          "target_claims": 3,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 5,
+          "cause": 3,
+          "claims": 4,
+          "detected": 3,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 1.0,
+          "negative": 2,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            3
+          ],
+          "positive": 3,
+          "replayed_claims": 4,
+          "target_claims": 4,
+          "with_unmatched": 0
+        },
+        "rules": {
+          "alert_cases": 2,
+          "case_precision": [
+            1,
+            1
+          ],
+          "cases": 5,
+          "cause": 0,
+          "claims": 2,
+          "detected": 1,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 0.5,
+          "negative": 2,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            3
+          ],
+          "positive": 3,
+          "replayed_claims": 2,
+          "target_claims": 2,
+          "with_unmatched": 0
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 5,
+          "cause": 3,
+          "claims": 3,
+          "detected": 3,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 1.0,
+          "negative": 2,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            3
+          ],
+          "positive": 3,
+          "replayed_claims": 3,
+          "target_claims": 3,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 5,
+          "cause": 3,
+          "claims": 4,
+          "detected": 3,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 1.0,
+          "negative": 2,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            3
+          ],
+          "positive": 3,
+          "replayed_claims": 4,
+          "target_claims": 4,
+          "with_unmatched": 0
+        },
+        "rules": {
+          "alert_cases": 2,
+          "case_precision": [
+            1,
+            1
+          ],
+          "cases": 5,
+          "cause": 0,
+          "claims": 2,
+          "detected": 1,
+          "detected_eligible": 1,
+          "eligible": 1,
+          "f1": 0.5,
+          "negative": 2,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            3
+          ],
+          "positive": 3,
+          "replayed_claims": 2,
+          "target_claims": 2,
+          "with_unmatched": 0
+        }
+      }
+    },
+    "game/love-letter": {
+      "after": {
+        "intent": {
+          "alert_cases": 3,
+          "case_precision": [
+            2,
+            3
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 4,
+          "detected": 2,
+          "detected_eligible": 2,
+          "eligible": 3,
+          "f1": 0.307692,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 4,
+          "target_claims": 2,
+          "with_unmatched": 1
+        },
+        "reference": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            4
+          ],
+          "cases": 15,
+          "cause": 3,
+          "claims": 9,
+          "detected": 3,
+          "detected_eligible": 0,
+          "eligible": 3,
+          "f1": 0.428571,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 9,
+          "target_claims": 8,
+          "with_unmatched": 1
+        },
+        "rules": {
+          "alert_cases": 4,
+          "case_precision": [
+            3,
+            5
+          ],
+          "cases": 15,
+          "cause": 1,
+          "claims": 9,
+          "detected": 3,
+          "detected_eligible": 3,
+          "eligible": 3,
+          "f1": 0.4,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 9,
+          "target_claims": 3,
+          "with_unmatched": 2
+        },
+        "v1": {
+          "alert_cases": 4,
+          "case_precision": [
+            4,
+            4
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 9,
+          "detected": 4,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.571429,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 9,
+          "target_claims": 5,
+          "with_unmatched": 1
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 3,
+          "case_precision": [
+            2,
+            3
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 4,
+          "detected": 2,
+          "detected_eligible": 2,
+          "eligible": 3,
+          "f1": 0.307692,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 4,
+          "target_claims": 2,
+          "with_unmatched": 1
+        },
+        "reference": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            4
+          ],
+          "cases": 15,
+          "cause": 3,
+          "claims": 9,
+          "detected": 3,
+          "detected_eligible": 0,
+          "eligible": 3,
+          "f1": 0.428571,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 9,
+          "target_claims": 8,
+          "with_unmatched": 1
+        },
+        "rules": {
+          "alert_cases": 4,
+          "case_precision": [
+            3,
+            5
+          ],
+          "cases": 15,
+          "cause": 1,
+          "claims": 9,
+          "detected": 3,
+          "detected_eligible": 3,
+          "eligible": 3,
+          "f1": 0.4,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 9,
+          "target_claims": 3,
+          "with_unmatched": 2
+        },
+        "v1": {
+          "alert_cases": 4,
+          "case_precision": [
+            4,
+            4
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 9,
+          "detected": 4,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.571429,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 9,
+          "target_claims": 5,
+          "with_unmatched": 1
+        }
+      }
+    },
+    "game/monopoly": {
+      "after": {
+        "intent": {
+          "alert_cases": 5,
+          "case_precision": [
+            5,
+            5
+          ],
+          "cases": 15,
+          "cause": 1,
+          "claims": 5,
+          "detected": 5,
+          "detected_eligible": 4,
+          "eligible": 7,
+          "f1": 0.666667,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            5,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 5,
+          "target_claims": 5,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 10,
+          "case_precision": [
+            2,
+            11
+          ],
+          "cases": 15,
+          "cause": 1,
+          "claims": 40,
+          "detected": 2,
+          "detected_eligible": 0,
+          "eligible": 7,
+          "f1": 0.190476,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 40,
+          "target_claims": 2,
+          "with_unmatched": 9
+        },
+        "rules": {
+          "alert_cases": 7,
+          "case_precision": [
+            7,
+            8
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 10,
+          "detected": 7,
+          "detected_eligible": 7,
+          "eligible": 7,
+          "f1": 0.777778,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            7,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 10,
+          "target_claims": 9,
+          "with_unmatched": 1
+        },
+        "v1": {
+          "alert_cases": 7,
+          "case_precision": [
+            7,
+            7
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 10,
+          "detected": 7,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.823529,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            7,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 10,
+          "target_claims": 9,
+          "with_unmatched": 1
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 5,
+          "case_precision": [
+            5,
+            5
+          ],
+          "cases": 15,
+          "cause": 1,
+          "claims": 5,
+          "detected": 5,
+          "detected_eligible": 4,
+          "eligible": 7,
+          "f1": 0.666667,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            5,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 5,
+          "target_claims": 5,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 10,
+          "case_precision": [
+            1,
+            10
+          ],
+          "cases": 15,
+          "cause": 1,
+          "claims": 38,
+          "detected": 1,
+          "detected_eligible": 0,
+          "eligible": 7,
+          "f1": 0.1,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 38,
+          "target_claims": 1,
+          "with_unmatched": 9
+        },
+        "rules": {
+          "alert_cases": 7,
+          "case_precision": [
+            7,
+            8
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 10,
+          "detected": 7,
+          "detected_eligible": 7,
+          "eligible": 7,
+          "f1": 0.777778,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            7,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 10,
+          "target_claims": 9,
+          "with_unmatched": 1
+        },
+        "v1": {
+          "alert_cases": 7,
+          "case_precision": [
+            7,
+            7
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 10,
+          "detected": 7,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.823529,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            7,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 10,
+          "target_claims": 9,
+          "with_unmatched": 1
+        }
+      }
+    },
+    "game/othello": {
+      "after": {
+        "intent": {
+          "alert_cases": 5,
+          "case_precision": [
+            3,
+            5
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 5,
+          "detected": 3,
+          "detected_eligible": 3,
+          "eligible": 3,
+          "f1": 0.4,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 5,
+          "target_claims": 3,
+          "with_unmatched": 2
+        },
+        "reference": {
+          "alert_cases": 5,
+          "case_precision": [
+            4,
+            7
+          ],
+          "cases": 15,
+          "cause": 2,
+          "claims": 11,
+          "detected": 4,
+          "detected_eligible": 0,
+          "eligible": 3,
+          "f1": 0.470588,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 11,
+          "target_claims": 4,
+          "with_unmatched": 3
+        },
+        "rules": {
+          "alert_cases": 5,
+          "case_precision": [
+            3,
+            5
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 5,
+          "detected": 3,
+          "detected_eligible": 3,
+          "eligible": 3,
+          "f1": 0.4,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 5,
+          "target_claims": 3,
+          "with_unmatched": 2
+        },
+        "v1": {
+          "alert_cases": 7,
+          "case_precision": [
+            6,
+            7
+          ],
+          "cases": 15,
+          "cause": 1,
+          "claims": 8,
+          "detected": 6,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.705882,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            6,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 8,
+          "target_claims": 6,
+          "with_unmatched": 1
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 5,
+          "case_precision": [
+            3,
+            5
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 5,
+          "detected": 3,
+          "detected_eligible": 3,
+          "eligible": 3,
+          "f1": 0.4,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 5,
+          "target_claims": 3,
+          "with_unmatched": 2
+        },
+        "reference": {
+          "alert_cases": 5,
+          "case_precision": [
+            4,
+            7
+          ],
+          "cases": 15,
+          "cause": 2,
+          "claims": 11,
+          "detected": 4,
+          "detected_eligible": 0,
+          "eligible": 3,
+          "f1": 0.470588,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 11,
+          "target_claims": 4,
+          "with_unmatched": 3
+        },
+        "rules": {
+          "alert_cases": 5,
+          "case_precision": [
+            3,
+            5
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 5,
+          "detected": 3,
+          "detected_eligible": 3,
+          "eligible": 3,
+          "f1": 0.4,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 5,
+          "target_claims": 3,
+          "with_unmatched": 2
+        },
+        "v1": {
+          "alert_cases": 7,
+          "case_precision": [
+            6,
+            7
+          ],
+          "cases": 15,
+          "cause": 1,
+          "claims": 8,
+          "detected": 6,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.705882,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            6,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 8,
+          "target_claims": 6,
+          "with_unmatched": 1
+        }
+      }
+    },
+    "game/splendor": {
+      "after": {
+        "intent": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 3,
+          "detected": 3,
+          "detected_eligible": 3,
+          "eligible": 5,
+          "f1": 0.461538,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 3,
+          "target_claims": 3,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 4,
+          "case_precision": [
+            3,
+            5
+          ],
+          "cases": 15,
+          "cause": 2,
+          "claims": 5,
+          "detected": 3,
+          "detected_eligible": 0,
+          "eligible": 5,
+          "f1": 0.4,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 5,
+          "target_claims": 3,
+          "with_unmatched": 2
+        },
+        "rules": {
+          "alert_cases": 5,
+          "case_precision": [
+            5,
+            5
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 6,
+          "detected": 5,
+          "detected_eligible": 5,
+          "eligible": 5,
+          "f1": 0.666667,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            5,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 6,
+          "target_claims": 6,
+          "with_unmatched": 0
+        },
+        "v1": {
+          "alert_cases": 5,
+          "case_precision": [
+            5,
+            5
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 6,
+          "detected": 5,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.666667,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            5,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 6,
+          "target_claims": 6,
+          "with_unmatched": 0
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 3,
+          "detected": 3,
+          "detected_eligible": 3,
+          "eligible": 5,
+          "f1": 0.461538,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 3,
+          "target_claims": 3,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 4,
+          "case_precision": [
+            3,
+            5
+          ],
+          "cases": 15,
+          "cause": 2,
+          "claims": 5,
+          "detected": 3,
+          "detected_eligible": 0,
+          "eligible": 5,
+          "f1": 0.4,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 5,
+          "target_claims": 3,
+          "with_unmatched": 2
+        },
+        "rules": {
+          "alert_cases": 5,
+          "case_precision": [
+            5,
+            5
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 6,
+          "detected": 5,
+          "detected_eligible": 5,
+          "eligible": 5,
+          "f1": 0.666667,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            5,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 6,
+          "target_claims": 6,
+          "with_unmatched": 0
+        },
+        "v1": {
+          "alert_cases": 5,
+          "case_precision": [
+            5,
+            5
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 6,
+          "detected": 5,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.666667,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            5,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 6,
+          "target_claims": 6,
+          "with_unmatched": 0
+        }
+      }
+    },
+    "game/uno": {
+      "after": {
+        "intent": {
+          "alert_cases": 1,
+          "case_precision": [
+            1,
+            1
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 1,
+          "detected": 1,
+          "detected_eligible": 1,
+          "eligible": 2,
+          "f1": 0.181818,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 1,
+          "target_claims": 1,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 4,
+          "case_precision": [
+            2,
+            6
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 8,
+          "detected": 2,
+          "detected_eligible": 0,
+          "eligible": 2,
+          "f1": 0.25,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 8,
+          "target_claims": 2,
+          "with_unmatched": 4
+        },
+        "rules": {
+          "alert_cases": 2,
+          "case_precision": [
+            2,
+            2
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 2,
+          "detected": 2,
+          "detected_eligible": 2,
+          "eligible": 2,
+          "f1": 0.333333,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 2,
+          "target_claims": 2,
+          "with_unmatched": 0
+        },
+        "v1": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 3,
+          "detected": 3,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.461538,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 3,
+          "target_claims": 3,
+          "with_unmatched": 0
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 1,
+          "case_precision": [
+            1,
+            1
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 1,
+          "detected": 1,
+          "detected_eligible": 1,
+          "eligible": 2,
+          "f1": 0.181818,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            1,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 1,
+          "target_claims": 1,
+          "with_unmatched": 0
+        },
+        "reference": {
+          "alert_cases": 4,
+          "case_precision": [
+            2,
+            6
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 8,
+          "detected": 2,
+          "detected_eligible": 0,
+          "eligible": 2,
+          "f1": 0.25,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 8,
+          "target_claims": 2,
+          "with_unmatched": 4
+        },
+        "rules": {
+          "alert_cases": 2,
+          "case_precision": [
+            2,
+            2
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 2,
+          "detected": 2,
+          "detected_eligible": 2,
+          "eligible": 2,
+          "f1": 0.333333,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            2,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 2,
+          "target_claims": 2,
+          "with_unmatched": 0
+        },
+        "v1": {
+          "alert_cases": 3,
+          "case_precision": [
+            3,
+            3
+          ],
+          "cases": 15,
+          "cause": 0,
+          "claims": 3,
+          "detected": 3,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.461538,
+          "negative": 5,
+          "normal_alerts": 0,
+          "overall_recall": [
+            3,
+            10
+          ],
+          "positive": 10,
+          "replayed_claims": 3,
+          "target_claims": 3,
+          "with_unmatched": 0
+        }
+      }
+    },
+    "split/dev": {
+      "after": {
+        "intent": {
+          "alert_cases": 23,
+          "case_precision": [
+            20,
+            23
+          ],
+          "cases": 97,
+          "cause": 6,
+          "claims": 27,
+          "detected": 20,
+          "detected_eligible": 15,
+          "eligible": 23,
+          "f1": 0.45977,
+          "negative": 33,
+          "normal_alerts": 0,
+          "overall_recall": [
+            20,
+            64
+          ],
+          "positive": 64,
+          "replayed_claims": 27,
+          "target_claims": 24,
+          "with_unmatched": 3
+        },
+        "reference": {
+          "alert_cases": 42,
+          "case_precision": [
+            22,
+            51
+          ],
+          "cases": 97,
+          "cause": 13,
+          "claims": 125,
+          "detected": 22,
+          "detected_eligible": 2,
+          "eligible": 23,
+          "f1": 0.382609,
+          "negative": 33,
+          "normal_alerts": 0,
+          "overall_recall": [
+            22,
+            64
+          ],
+          "positive": 64,
+          "replayed_claims": 125,
+          "target_claims": 28,
+          "with_unmatched": 29
+        },
+        "rules": {
+          "alert_cases": 26,
+          "case_precision": [
+            23,
+            28
+          ],
+          "cases": 97,
+          "cause": 0,
+          "claims": 31,
+          "detected": 23,
+          "detected_eligible": 23,
+          "eligible": 23,
+          "f1": 0.5,
+          "negative": 33,
+          "normal_alerts": 0,
+          "overall_recall": [
+            23,
+            64
+          ],
+          "positive": 64,
+          "replayed_claims": 31,
+          "target_claims": 26,
+          "with_unmatched": 5
+        },
+        "v1": {
+          "alert_cases": 30,
+          "case_precision": [
+            29,
+            30
+          ],
+          "cases": 90,
+          "cause": 2,
+          "claims": 36,
+          "detected": 29,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.644444,
+          "negative": 30,
+          "normal_alerts": 0,
+          "overall_recall": [
+            29,
+            60
+          ],
+          "positive": 60,
+          "replayed_claims": 36,
+          "target_claims": 33,
+          "with_unmatched": 2
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 23,
+          "case_precision": [
+            20,
+            23
+          ],
+          "cases": 97,
+          "cause": 6,
+          "claims": 27,
+          "detected": 20,
+          "detected_eligible": 15,
+          "eligible": 23,
+          "f1": 0.45977,
+          "negative": 33,
+          "normal_alerts": 0,
+          "overall_recall": [
+            20,
+            64
+          ],
+          "positive": 64,
+          "replayed_claims": 27,
+          "target_claims": 24,
+          "with_unmatched": 3
+        },
+        "reference": {
+          "alert_cases": 42,
+          "case_precision": [
+            21,
+            50
+          ],
+          "cases": 97,
+          "cause": 13,
+          "claims": 123,
+          "detected": 21,
+          "detected_eligible": 2,
+          "eligible": 23,
+          "f1": 0.368421,
+          "negative": 33,
+          "normal_alerts": 0,
+          "overall_recall": [
+            21,
+            64
+          ],
+          "positive": 64,
+          "replayed_claims": 123,
+          "target_claims": 27,
+          "with_unmatched": 29
+        },
+        "rules": {
+          "alert_cases": 26,
+          "case_precision": [
+            22,
+            27
+          ],
+          "cases": 97,
+          "cause": 0,
+          "claims": 30,
+          "detected": 22,
+          "detected_eligible": 22,
+          "eligible": 23,
+          "f1": 0.483516,
+          "negative": 33,
+          "normal_alerts": 0,
+          "overall_recall": [
+            22,
+            64
+          ],
+          "positive": 64,
+          "replayed_claims": 30,
+          "target_claims": 25,
+          "with_unmatched": 5
+        },
+        "v1": {
+          "alert_cases": 30,
+          "case_precision": [
+            28,
+            30
+          ],
+          "cases": 90,
+          "cause": 2,
+          "claims": 36,
+          "detected": 28,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.622222,
+          "negative": 30,
+          "normal_alerts": 0,
+          "overall_recall": [
+            28,
+            60
+          ],
+          "positive": 60,
+          "replayed_claims": 36,
+          "target_claims": 32,
+          "with_unmatched": 3
+        }
+      }
+    },
+    "split/validation": {
+      "after": {
+        "intent": {
+          "alert_cases": 9,
+          "case_precision": [
+            7,
+            9
+          ],
+          "cases": 35,
+          "cause": 4,
+          "claims": 10,
+          "detected": 7,
+          "detected_eligible": 3,
+          "eligible": 4,
+          "f1": 0.4375,
+          "negative": 12,
+          "normal_alerts": 0,
+          "overall_recall": [
+            7,
+            23
+          ],
+          "positive": 23,
+          "replayed_claims": 10,
+          "target_claims": 7,
+          "with_unmatched": 2
+        },
+        "reference": {
+          "alert_cases": 16,
+          "case_precision": [
+            10,
+            19
+          ],
+          "cases": 35,
+          "cause": 8,
+          "claims": 34,
+          "detected": 10,
+          "detected_eligible": 1,
+          "eligible": 4,
+          "f1": 0.47619,
+          "negative": 12,
+          "normal_alerts": 0,
+          "overall_recall": [
+            10,
+            23
+          ],
+          "positive": 23,
+          "replayed_claims": 34,
+          "target_claims": 16,
+          "with_unmatched": 9
+        },
+        "rules": {
+          "alert_cases": 6,
+          "case_precision": [
+            4,
+            6
+          ],
+          "cases": 35,
+          "cause": 1,
+          "claims": 11,
+          "detected": 4,
+          "detected_eligible": 4,
+          "eligible": 4,
+          "f1": 0.275862,
+          "negative": 12,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            23
+          ],
+          "positive": 23,
+          "replayed_claims": 11,
+          "target_claims": 5,
+          "with_unmatched": 2
+        },
+        "v1": {
+          "alert_cases": 4,
+          "case_precision": [
+            4,
+            4
+          ],
+          "cases": 30,
+          "cause": 0,
+          "claims": 9,
+          "detected": 4,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.333333,
+          "negative": 10,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            20
+          ],
+          "positive": 20,
+          "replayed_claims": 9,
+          "target_claims": 5,
+          "with_unmatched": 1
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 9,
+          "case_precision": [
+            7,
+            9
+          ],
+          "cases": 35,
+          "cause": 4,
+          "claims": 10,
+          "detected": 7,
+          "detected_eligible": 3,
+          "eligible": 4,
+          "f1": 0.4375,
+          "negative": 12,
+          "normal_alerts": 0,
+          "overall_recall": [
+            7,
+            23
+          ],
+          "positive": 23,
+          "replayed_claims": 10,
+          "target_claims": 7,
+          "with_unmatched": 2
+        },
+        "reference": {
+          "alert_cases": 16,
+          "case_precision": [
+            10,
+            19
+          ],
+          "cases": 35,
+          "cause": 8,
+          "claims": 34,
+          "detected": 10,
+          "detected_eligible": 1,
+          "eligible": 4,
+          "f1": 0.47619,
+          "negative": 12,
+          "normal_alerts": 0,
+          "overall_recall": [
+            10,
+            23
+          ],
+          "positive": 23,
+          "replayed_claims": 34,
+          "target_claims": 16,
+          "with_unmatched": 9
+        },
+        "rules": {
+          "alert_cases": 6,
+          "case_precision": [
+            4,
+            6
+          ],
+          "cases": 35,
+          "cause": 1,
+          "claims": 11,
+          "detected": 4,
+          "detected_eligible": 4,
+          "eligible": 4,
+          "f1": 0.275862,
+          "negative": 12,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            23
+          ],
+          "positive": 23,
+          "replayed_claims": 11,
+          "target_claims": 5,
+          "with_unmatched": 2
+        },
+        "v1": {
+          "alert_cases": 4,
+          "case_precision": [
+            4,
+            4
+          ],
+          "cases": 30,
+          "cause": 0,
+          "claims": 9,
+          "detected": 4,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.333333,
+          "negative": 10,
+          "normal_alerts": 0,
+          "overall_recall": [
+            4,
+            20
+          ],
+          "positive": 20,
+          "replayed_claims": 9,
+          "target_claims": 5,
+          "with_unmatched": 1
+        }
+      }
+    },
+    "total": {
+      "after": {
+        "intent": {
+          "alert_cases": 32,
+          "case_precision": [
+            27,
+            32
+          ],
+          "cases": 132,
+          "cause": 10,
+          "claims": 37,
+          "detected": 27,
+          "detected_eligible": 18,
+          "eligible": 27,
+          "f1": 0.453782,
+          "negative": 45,
+          "normal_alerts": 0,
+          "overall_recall": [
+            27,
+            87
+          ],
+          "positive": 87,
+          "replayed_claims": 37,
+          "target_claims": 31,
+          "with_unmatched": 5
+        },
+        "reference": {
+          "alert_cases": 58,
+          "case_precision": [
+            32,
+            70
+          ],
+          "cases": 132,
+          "cause": 21,
+          "claims": 159,
+          "detected": 32,
+          "detected_eligible": 3,
+          "eligible": 27,
+          "f1": 0.407643,
+          "negative": 45,
+          "normal_alerts": 0,
+          "overall_recall": [
+            32,
+            87
+          ],
+          "positive": 87,
+          "replayed_claims": 159,
+          "target_claims": 44,
+          "with_unmatched": 38
+        },
+        "rules": {
+          "alert_cases": 32,
+          "case_precision": [
+            27,
+            34
+          ],
+          "cases": 132,
+          "cause": 1,
+          "claims": 42,
+          "detected": 27,
+          "detected_eligible": 27,
+          "eligible": 27,
+          "f1": 0.446281,
+          "negative": 45,
+          "normal_alerts": 0,
+          "overall_recall": [
+            27,
+            87
+          ],
+          "positive": 87,
+          "replayed_claims": 42,
+          "target_claims": 31,
+          "with_unmatched": 7
+        },
+        "v1": {
+          "alert_cases": 34,
+          "case_precision": [
+            33,
+            34
+          ],
+          "cases": 120,
+          "cause": 2,
+          "claims": 45,
+          "detected": 33,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.578947,
+          "negative": 40,
+          "normal_alerts": 0,
+          "overall_recall": [
+            33,
+            80
+          ],
+          "positive": 80,
+          "replayed_claims": 45,
+          "target_claims": 38,
+          "with_unmatched": 3
+        }
+      },
+      "before": {
+        "intent": {
+          "alert_cases": 32,
+          "case_precision": [
+            27,
+            32
+          ],
+          "cases": 132,
+          "cause": 10,
+          "claims": 37,
+          "detected": 27,
+          "detected_eligible": 18,
+          "eligible": 27,
+          "f1": 0.453782,
+          "negative": 45,
+          "normal_alerts": 0,
+          "overall_recall": [
+            27,
+            87
+          ],
+          "positive": 87,
+          "replayed_claims": 37,
+          "target_claims": 31,
+          "with_unmatched": 5
+        },
+        "reference": {
+          "alert_cases": 58,
+          "case_precision": [
+            31,
+            69
+          ],
+          "cases": 132,
+          "cause": 21,
+          "claims": 157,
+          "detected": 31,
+          "detected_eligible": 3,
+          "eligible": 27,
+          "f1": 0.397436,
+          "negative": 45,
+          "normal_alerts": 0,
+          "overall_recall": [
+            31,
+            87
+          ],
+          "positive": 87,
+          "replayed_claims": 157,
+          "target_claims": 43,
+          "with_unmatched": 38
+        },
+        "rules": {
+          "alert_cases": 32,
+          "case_precision": [
+            26,
+            33
+          ],
+          "cases": 132,
+          "cause": 1,
+          "claims": 41,
+          "detected": 26,
+          "detected_eligible": 26,
+          "eligible": 27,
+          "f1": 0.433333,
+          "negative": 45,
+          "normal_alerts": 0,
+          "overall_recall": [
+            26,
+            87
+          ],
+          "positive": 87,
+          "replayed_claims": 41,
+          "target_claims": 30,
+          "with_unmatched": 7
+        },
+        "v1": {
+          "alert_cases": 34,
+          "case_precision": [
+            32,
+            34
+          ],
+          "cases": 120,
+          "cause": 2,
+          "claims": 45,
+          "detected": 32,
+          "detected_eligible": 0,
+          "eligible": 0,
+          "f1": 0.561404,
+          "negative": 40,
+          "normal_alerts": 0,
+          "overall_recall": [
+            32,
+            80
+          ],
+          "positive": 80,
+          "replayed_claims": 45,
+          "target_claims": 37,
+          "with_unmatched": 4
+        }
+      }
+    }
+  },
+  "raw_sha256": {
+    "crosswalk-dev": {
+      "after": "f9a08334e331326682e883960c2249811918db43654ab6bf8234ca67937a3a8b",
+      "before": "5df1b500d68bdad088e4f866915483da48371f180bde5ecf44da49b48e6cd7de",
+      "input": "8bea10eae669247490a4b89e7511f4b27e24c31d8e6bb0a6e35c6b4463166617"
+    },
+    "crosswalk-validation": {
+      "after": "e5643aeb0615dc0ce086d01890df2dbab3e309eb95c608ad9577d781a3fed321",
+      "before": "8fa07979c5168842fedb83007cc410bae975eb09a8413e3ff9756e7b35265b5c",
+      "input": "457034421ca606e38d363373c4c11d330c7c922f8dc041195984308b4d4db1b3"
+    },
+    "v2-dev": {
+      "after": "a4577665631e089fbbbbfcd67269f6d714de9e78fbd09647e044eb14012b516f",
+      "before": "98a7d30f5380da8247318c096a04a4a5aeba4fa0b454b56dee91db30abcebd92",
+      "input": "a026802cdb391506b20aa11400ac8f9006e609455e776151489e34748971ec0d"
+    },
+    "v2-validation": {
+      "after": "cf643e562b4aebf994977334165905bd07da7004bc7b48ceec855f70ba54f5d0",
+      "before": "9f2c847062644cbe201c9e7c77893a33ca217cef245258bf3c868956c805965c",
+      "input": "95d299526c1189c0c38cb14e77a1a20f3e00ce4363e0561a0be481f04ecea983"
+    }
+  },
+  "regrade_elapsed_seconds": 28.755,
+  "retention": {
+    "intent": {
+      "complete_gained": 0,
+      "complete_lost": 0,
+      "exact_cause_lost": 0,
+      "target_labels_gained": 0,
+      "target_labels_lost": 0,
+      "witnesses_added": 0,
+      "witnesses_lost": 0
+    },
+    "reference": {
+      "complete_gained": 1,
+      "complete_lost": 0,
+      "exact_cause_lost": 0,
+      "target_labels_gained": 1,
+      "target_labels_lost": 0,
+      "witnesses_added": 2,
+      "witnesses_lost": 0
+    },
+    "rules": {
+      "complete_gained": 1,
+      "complete_lost": 0,
+      "exact_cause_lost": 0,
+      "target_labels_gained": 1,
+      "target_labels_lost": 0,
+      "witnesses_added": 1,
+      "witnesses_lost": 0
+    },
+    "v1": {
+      "complete_gained": 1,
+      "complete_lost": 0,
+      "exact_cause_lost": 0,
+      "witnesses_added": 1,
+      "witnesses_lost": 1
+    }
+  },
+  "scope": "Frozen public development and validation; no held-out games",
+  "start_backend": "3b795e1"
+}

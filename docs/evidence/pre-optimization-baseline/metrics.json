@@ -1,0 +1,2275 @@
+{
+  "crosswalk-dev": {
+    "intent": {
+      "all_recall": {
+        "d": 60,
+        "n": 16,
+        "rate": 0.26666666666666666
+      },
+      "audit": {
+        "all_frames_match": 20,
+        "confirmed_explanations": 20,
+        "executed": 20,
+        "explained": 20,
+        "frame_matches": 61,
+        "frames": 61,
+        "initial_matches": 20,
+        "initials": 20,
+        "matching_coordinates": 342,
+        "source_coordinates": 342,
+        "witnesses": 20
+      },
+      "by_category": {
+        "A": {
+          "d": 5,
+          "n": 0,
+          "rate": 0.0
+        },
+        "B": {
+          "d": 9,
+          "n": 8,
+          "rate": 0.8888888888888888
+        },
+        "C": {
+          "d": 4,
+          "n": 2,
+          "rate": 0.5
+        },
+        "D": {
+          "d": 9,
+          "n": 1,
+          "rate": 0.1111111111111111
+        },
+        "E": {
+          "d": 7,
+          "n": 1,
+          "rate": 0.14285714285714285
+        },
+        "F": {
+          "d": 7,
+          "n": 0,
+          "rate": 0.0
+        },
+        "G": {
+          "d": 19,
+          "n": 4,
+          "rate": 0.21052631578947367
+        }
+      },
+      "by_game": {
+        "catan": {
+          "d": 10,
+          "n": 3,
+          "rate": 0.3
+        },
+        "connect-four": {
+          "d": 10,
+          "n": 1,
+          "rate": 0.1
+        },
+        "monopoly": {
+          "d": 10,
+          "n": 5,
+          "rate": 0.5
+        },
+        "othello": {
+          "d": 10,
+          "n": 3,
+          "rate": 0.3
+        },
+        "splendor": {
+          "d": 10,
+          "n": 3,
+          "rate": 0.3
+        },
+        "uno": {
+          "d": 10,
+          "n": 1,
+          "rate": 0.1
+        }
+      },
+      "by_level": {
+        "1": {
+          "d": 9,
+          "n": 5,
+          "rate": 0.5555555555555556
+        },
+        "2": {
+          "d": 13,
+          "n": 3,
+          "rate": 0.23076923076923078
+        },
+        "3": {
+          "d": 16,
+          "n": 3,
+          "rate": 0.1875
+        },
+        "4": {
+          "d": 16,
+          "n": 3,
+          "rate": 0.1875
+        },
+        "5": {
+          "d": 6,
+          "n": 2,
+          "rate": 0.3333333333333333
+        }
+      },
+      "cases": 90,
+      "cause": {
+        "d": 60,
+        "n": 2,
+        "rate": 0.03333333333333333
+      },
+      "eligible_recall": {
+        "d": 22,
+        "n": 14,
+        "rate": 0.6363636363636364
+      },
+      "f1": 0.4050632911392405,
+      "finding_precision": {
+        "d": 20,
+        "n": 17,
+        "rate": 0.85
+      },
+      "inconclusive_only": {
+        "d": 90,
+        "n": 5,
+        "rate": 0.05555555555555555
+      },
+      "negatives": 30,
+      "normal_fpr": {
+        "d": 30,
+        "n": 0,
+        "rate": 0.0
+      },
+      "positives": 60,
+      "precision": {
+        "d": 19,
+        "n": 16,
+        "rate": 0.8421052631578947
+      },
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "proposed": 0,
+      "repair": null,
+      "repair_decisions": {
+        "null": 90
+      },
+      "replay": {
+        "d": 20,
+        "n": 20,
+        "rate": 1.0
+      },
+      "runtime": {
+        "max_ms": 1251.032,
+        "max_rss_bytes": 43974656,
+        "measured": 90,
+        "median_ms": 207.558,
+        "p95_ms": 417.129,
+        "states_max": 3863,
+        "states_sum": 15576
+      },
+      "statuses": {
+        "BOUNDED_NO_FINDING": 10,
+        "CONFIRMED": 19,
+        "INCONCLUSIVE": 5,
+        "PROVEN": 56
+      },
+      "stop_reasons": {
+        "depth_limit": 15,
+        "reachable_state_space_exhausted": 70,
+        "unexercised_property": 5
+      },
+      "timeout": {
+        "d": 90,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unadjudicated": 2,
+      "uncertain_fraction": {
+        "d": 90,
+        "n": 15,
+        "rate": 0.16666666666666666
+      },
+      "unsupported": {
+        "d": 90,
+        "n": 0,
+        "rate": 0.0
+      }
+    },
+    "reference": {
+      "all_recall": {
+        "d": 60,
+        "n": 17,
+        "rate": 0.2833333333333333
+      },
+      "audit": {
+        "all_frames_match": 311,
+        "confirmed_explanations": 116,
+        "executed": 311,
+        "explained": 116,
+        "frame_matches": 1508,
+        "frames": 1508,
+        "initial_matches": 622,
+        "initials": 622,
+        "matching_coordinates": 964,
+        "paths_without_yaml_node": 81,
+        "source_coordinates": 964,
+        "witnesses": 311
+      },
+      "by_category": {
+        "A": {
+          "d": 5,
+          "n": 3,
+          "rate": 0.6
+        },
+        "B": {
+          "d": 9,
+          "n": 0,
+          "rate": 0.0
+        },
+        "C": {
+          "d": 4,
+          "n": 1,
+          "rate": 0.25
+        },
+        "D": {
+          "d": 9,
+          "n": 3,
+          "rate": 0.3333333333333333
+        },
+        "E": {
+          "d": 7,
+          "n": 0,
+          "rate": 0.0
+        },
+        "F": {
+          "d": 7,
+          "n": 4,
+          "rate": 0.5714285714285714
+        },
+        "G": {
+          "d": 19,
+          "n": 6,
+          "rate": 0.3157894736842105
+        }
+      },
+      "by_game": {
+        "catan": {
+          "d": 10,
+          "n": 2,
+          "rate": 0.2
+        },
+        "connect-four": {
+          "d": 10,
+          "n": 5,
+          "rate": 0.5
+        },
+        "monopoly": {
+          "d": 10,
+          "n": 1,
+          "rate": 0.1
+        },
+        "othello": {
+          "d": 10,
+          "n": 4,
+          "rate": 0.4
+        },
+        "splendor": {
+          "d": 10,
+          "n": 3,
+          "rate": 0.3
+        },
+        "uno": {
+          "d": 10,
+          "n": 2,
+          "rate": 0.2
+        }
+      },
+      "by_level": {
+        "1": {
+          "d": 9,
+          "n": 3,
+          "rate": 0.3333333333333333
+        },
+        "2": {
+          "d": 13,
+          "n": 2,
+          "rate": 0.15384615384615385
+        },
+        "3": {
+          "d": 16,
+          "n": 5,
+          "rate": 0.3125
+        },
+        "4": {
+          "d": 16,
+          "n": 5,
+          "rate": 0.3125
+        },
+        "5": {
+          "d": 6,
+          "n": 2,
+          "rate": 0.3333333333333333
+        }
+      },
+      "cases": 90,
+      "cause": {
+        "d": 60,
+        "n": 9,
+        "rate": 0.15
+      },
+      "eligible_recall": {
+        "d": 22,
+        "n": 1,
+        "rate": 0.045454545454545456
+      },
+      "f1": 0.32075471698113206,
+      "finding_precision": {
+        "d": 116,
+        "n": 20,
+        "rate": 0.1724137931034483
+      },
+      "inconclusive_only": {
+        "d": 90,
+        "n": 0,
+        "rate": 0.0
+      },
+      "negatives": 30,
+      "normal_fpr": {
+        "d": 30,
+        "n": 0,
+        "rate": 0.0
+      },
+      "positives": 60,
+      "precision": {
+        "d": 46,
+        "n": 17,
+        "rate": 0.3695652173913043
+      },
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "proposed": 0,
+      "repair": null,
+      "repair_decisions": {
+        "null": 90
+      },
+      "replay": {
+        "d": 116,
+        "n": 116,
+        "rate": 1.0
+      },
+      "runtime": {
+        "max_ms": 1976.157,
+        "max_rss_bytes": 44630016,
+        "measured": 90,
+        "median_ms": 229.5005,
+        "p95_ms": 524.48,
+        "states_max": 2594,
+        "states_sum": 13862
+      },
+      "statuses": {
+        "BOUNDED_NO_FINDING": 2,
+        "CONFIRMED": 38,
+        "NEEDS_INTENT": 39,
+        "PROVEN": 11
+      },
+      "stop_reasons": {
+        "depth_limit": 14,
+        "reachable_state_space_exhausted": 35,
+        "unmatched_edition_branch": 41
+      },
+      "timeout": {
+        "d": 90,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unadjudicated": 2,
+      "uncertain_fraction": {
+        "d": 90,
+        "n": 41,
+        "rate": 0.45555555555555555
+      },
+      "unsupported": {
+        "d": 90,
+        "n": 0,
+        "rate": 0.0
+      }
+    },
+    "rules": {
+      "all_recall": {
+        "d": 60,
+        "n": 21,
+        "rate": 0.35
+      },
+      "audit": {
+        "all_frames_match": 36,
+        "confirmed_explanations": 29,
+        "executed": 36,
+        "explained": 29,
+        "frame_matches": 118,
+        "frames": 118,
+        "graph_claims": 7,
+        "independent_graph_matches": 7,
+        "initial_matches": 36,
+        "initials": 36,
+        "matching_coordinates": 624,
+        "source_coordinates": 624,
+        "witnesses": 36
+      },
+      "by_category": {
+        "A": {
+          "d": 5,
+          "n": 0,
+          "rate": 0.0
+        },
+        "B": {
+          "d": 9,
+          "n": 6,
+          "rate": 0.6666666666666666
+        },
+        "C": {
+          "d": 4,
+          "n": 2,
+          "rate": 0.5
+        },
+        "D": {
+          "d": 9,
+          "n": 3,
+          "rate": 0.3333333333333333
+        },
+        "E": {
+          "d": 7,
+          "n": 1,
+          "rate": 0.14285714285714285
+        },
+        "F": {
+          "d": 7,
+          "n": 0,
+          "rate": 0.0
+        },
+        "G": {
+          "d": 19,
+          "n": 9,
+          "rate": 0.47368421052631576
+        }
+      },
+      "by_game": {
+        "catan": {
+          "d": 10,
+          "n": 3,
+          "rate": 0.3
+        },
+        "connect-four": {
+          "d": 10,
+          "n": 1,
+          "rate": 0.1
+        },
+        "monopoly": {
+          "d": 10,
+          "n": 7,
+          "rate": 0.7
+        },
+        "othello": {
+          "d": 10,
+          "n": 3,
+          "rate": 0.3
+        },
+        "splendor": {
+          "d": 10,
+          "n": 5,
+          "rate": 0.5
+        },
+        "uno": {
+          "d": 10,
+          "n": 2,
+          "rate": 0.2
+        }
+      },
+      "by_level": {
+        "1": {
+          "d": 9,
+          "n": 3,
+          "rate": 0.3333333333333333
+        },
+        "2": {
+          "d": 13,
+          "n": 4,
+          "rate": 0.3076923076923077
+        },
+        "3": {
+          "d": 16,
+          "n": 4,
+          "rate": 0.25
+        },
+        "4": {
+          "d": 16,
+          "n": 7,
+          "rate": 0.4375
+        },
+        "5": {
+          "d": 6,
+          "n": 3,
+          "rate": 0.5
+        }
+      },
+      "cases": 90,
+      "cause": {
+        "d": 60,
+        "n": 0,
+        "rate": 0.0
+      },
+      "eligible_recall": {
+        "d": 22,
+        "n": 21,
+        "rate": 0.9545454545454546
+      },
+      "f1": 0.4883720930232558,
+      "finding_precision": {
+        "d": 29,
+        "n": 24,
+        "rate": 0.8275862068965517
+      },
+      "inconclusive_only": {
+        "d": 90,
+        "n": 0,
+        "rate": 0.0
+      },
+      "negatives": 30,
+      "normal_fpr": {
+        "d": 30,
+        "n": 0,
+        "rate": 0.0
+      },
+      "positives": 60,
+      "precision": {
+        "d": 26,
+        "n": 21,
+        "rate": 0.8076923076923077
+      },
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "proposed": 0,
+      "repair": null,
+      "repair_decisions": {
+        "null": 90
+      },
+      "replay": {
+        "d": 29,
+        "n": 29,
+        "rate": 1.0
+      },
+      "runtime": {
+        "max_ms": 1703.005,
+        "max_rss_bytes": 44548096,
+        "measured": 90,
+        "median_ms": 207.73250000000002,
+        "p95_ms": 482.767,
+        "states_max": 3863,
+        "states_sum": 15576
+      },
+      "statuses": {
+        "BOUNDED_NO_FINDING": 8,
+        "CONFIRMED": 25,
+        "POTENTIAL_RISK": 5,
+        "PROVEN": 52
+      },
+      "stop_reasons": {
+        "depth_limit": 15,
+        "reachable_state_space_exhausted": 75
+      },
+      "timeout": {
+        "d": 90,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unadjudicated": 2,
+      "uncertain_fraction": {
+        "d": 90,
+        "n": 13,
+        "rate": 0.14444444444444443
+      },
+      "unsupported": {
+        "d": 90,
+        "n": 0,
+        "rate": 0.0
+      }
+    }
+  },
+  "crosswalk-validation": {
+    "intent": {
+      "all_recall": {
+        "d": 20,
+        "n": 4,
+        "rate": 0.2
+      },
+      "audit": {
+        "all_frames_match": 7,
+        "confirmed_explanations": 7,
+        "executed": 7,
+        "explained": 7,
+        "frame_matches": 24,
+        "frames": 24,
+        "initial_matches": 7,
+        "initials": 7,
+        "matching_coordinates": 136,
+        "source_coordinates": 136,
+        "witnesses": 7
+      },
+      "by_category": {
+        "A": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "B": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "C": {
+          "d": 3,
+          "n": 2,
+          "rate": 0.6666666666666666
+        },
+        "D": {
+          "d": 5,
+          "n": 0,
+          "rate": 0.0
+        },
+        "E": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "F": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "G": {
+          "d": 8,
+          "n": 1,
+          "rate": 0.125
+        }
+      },
+      "by_game": {
+        "coup": {
+          "d": 10,
+          "n": 2,
+          "rate": 0.2
+        },
+        "love-letter": {
+          "d": 10,
+          "n": 2,
+          "rate": 0.2
+        }
+      },
+      "by_level": {
+        "1": {
+          "d": 2,
+          "n": 1,
+          "rate": 0.5
+        },
+        "2": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "3": {
+          "d": 5,
+          "n": 2,
+          "rate": 0.4
+        },
+        "4": {
+          "d": 8,
+          "n": 0,
+          "rate": 0.0
+        },
+        "5": {
+          "d": 3,
+          "n": 1,
+          "rate": 0.3333333333333333
+        }
+      },
+      "cases": 30,
+      "cause": {
+        "d": 20,
+        "n": 1,
+        "rate": 0.05
+      },
+      "eligible_recall": {
+        "d": 3,
+        "n": 2,
+        "rate": 0.6666666666666666
+      },
+      "f1": 0.3076923076923077,
+      "finding_precision": {
+        "d": 7,
+        "n": 4,
+        "rate": 0.5714285714285714
+      },
+      "inconclusive_only": {
+        "d": 30,
+        "n": 0,
+        "rate": 0.0
+      },
+      "negatives": 10,
+      "normal_fpr": {
+        "d": 10,
+        "n": 0,
+        "rate": 0.0
+      },
+      "positives": 20,
+      "precision": {
+        "d": 6,
+        "n": 4,
+        "rate": 0.6666666666666666
+      },
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "proposed": 0,
+      "repair": null,
+      "repair_decisions": {
+        "null": 30
+      },
+      "replay": {
+        "d": 7,
+        "n": 7,
+        "rate": 1.0
+      },
+      "runtime": {
+        "max_ms": 461.305,
+        "max_rss_bytes": 41582592,
+        "measured": 30,
+        "median_ms": 286.4085,
+        "p95_ms": 428.35,
+        "states_max": 135,
+        "states_sum": 1852
+      },
+      "statuses": {
+        "CONFIRMED": 6,
+        "PROVEN": 24
+      },
+      "stop_reasons": {
+        "all_properties_have_counterexamples": 1,
+        "reachable_state_space_exhausted": 29
+      },
+      "timeout": {
+        "d": 30,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unadjudicated": 1,
+      "uncertain_fraction": {
+        "d": 30,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unsupported": {
+        "d": 30,
+        "n": 0,
+        "rate": 0.0
+      }
+    },
+    "reference": {
+      "all_recall": {
+        "d": 20,
+        "n": 7,
+        "rate": 0.35
+      },
+      "audit": {
+        "all_frames_match": 67,
+        "confirmed_explanations": 30,
+        "executed": 67,
+        "explained": 30,
+        "frame_matches": 468,
+        "frames": 468,
+        "initial_matches": 134,
+        "initials": 134,
+        "matching_coordinates": 228,
+        "paths_without_yaml_node": 19,
+        "source_coordinates": 228,
+        "witnesses": 67
+      },
+      "by_category": {
+        "A": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "B": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "C": {
+          "d": 3,
+          "n": 1,
+          "rate": 0.3333333333333333
+        },
+        "D": {
+          "d": 5,
+          "n": 3,
+          "rate": 0.6
+        },
+        "E": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "F": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "G": {
+          "d": 8,
+          "n": 1,
+          "rate": 0.125
+        }
+      },
+      "by_game": {
+        "coup": {
+          "d": 10,
+          "n": 4,
+          "rate": 0.4
+        },
+        "love-letter": {
+          "d": 10,
+          "n": 3,
+          "rate": 0.3
+        }
+      },
+      "by_level": {
+        "1": {
+          "d": 2,
+          "n": 1,
+          "rate": 0.5
+        },
+        "2": {
+          "d": 2,
+          "n": 1,
+          "rate": 0.5
+        },
+        "3": {
+          "d": 5,
+          "n": 2,
+          "rate": 0.4
+        },
+        "4": {
+          "d": 8,
+          "n": 3,
+          "rate": 0.375
+        },
+        "5": {
+          "d": 3,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "cases": 30,
+      "cause": {
+        "d": 20,
+        "n": 5,
+        "rate": 0.25
+      },
+      "eligible_recall": {
+        "d": 3,
+        "n": 0,
+        "rate": 0.0
+      },
+      "f1": 0.3888888888888889,
+      "finding_precision": {
+        "d": 30,
+        "n": 12,
+        "rate": 0.4
+      },
+      "inconclusive_only": {
+        "d": 30,
+        "n": 0,
+        "rate": 0.0
+      },
+      "negatives": 10,
+      "normal_fpr": {
+        "d": 10,
+        "n": 0,
+        "rate": 0.0
+      },
+      "positives": 20,
+      "precision": {
+        "d": 16,
+        "n": 7,
+        "rate": 0.4375
+      },
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "proposed": 0,
+      "repair": null,
+      "repair_decisions": {
+        "null": 30
+      },
+      "replay": {
+        "d": 30,
+        "n": 30,
+        "rate": 1.0
+      },
+      "runtime": {
+        "max_ms": 510.295,
+        "max_rss_bytes": 42237952,
+        "measured": 30,
+        "median_ms": 303.5,
+        "p95_ms": 406.654,
+        "states_max": 88,
+        "states_sum": 1622
+      },
+      "statuses": {
+        "CONFIRMED": 13,
+        "NEEDS_INTENT": 12,
+        "PROVEN": 5
+      },
+      "stop_reasons": {
+        "reachable_state_space_exhausted": 13,
+        "unmatched_edition_branch": 17
+      },
+      "timeout": {
+        "d": 30,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unadjudicated": 1,
+      "uncertain_fraction": {
+        "d": 30,
+        "n": 12,
+        "rate": 0.4
+      },
+      "unsupported": {
+        "d": 30,
+        "n": 0,
+        "rate": 0.0
+      }
+    },
+    "rules": {
+      "all_recall": {
+        "d": 20,
+        "n": 3,
+        "rate": 0.15
+      },
+      "audit": {
+        "all_frames_match": 9,
+        "confirmed_explanations": 9,
+        "executed": 9,
+        "explained": 9,
+        "frame_matches": 44,
+        "frames": 44,
+        "initial_matches": 9,
+        "initials": 9,
+        "matching_coordinates": 220,
+        "source_coordinates": 220,
+        "witnesses": 9
+      },
+      "by_category": {
+        "A": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "B": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "C": {
+          "d": 3,
+          "n": 1,
+          "rate": 0.3333333333333333
+        },
+        "D": {
+          "d": 5,
+          "n": 0,
+          "rate": 0.0
+        },
+        "E": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "F": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "G": {
+          "d": 8,
+          "n": 1,
+          "rate": 0.125
+        }
+      },
+      "by_game": {
+        "coup": {
+          "d": 10,
+          "n": 0,
+          "rate": 0.0
+        },
+        "love-letter": {
+          "d": 10,
+          "n": 3,
+          "rate": 0.3
+        }
+      },
+      "by_level": {
+        "1": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "2": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "3": {
+          "d": 5,
+          "n": 2,
+          "rate": 0.4
+        },
+        "4": {
+          "d": 8,
+          "n": 0,
+          "rate": 0.0
+        },
+        "5": {
+          "d": 3,
+          "n": 1,
+          "rate": 0.3333333333333333
+        }
+      },
+      "cases": 30,
+      "cause": {
+        "d": 20,
+        "n": 1,
+        "rate": 0.05
+      },
+      "eligible_recall": {
+        "d": 3,
+        "n": 3,
+        "rate": 1.0
+      },
+      "f1": 0.24,
+      "finding_precision": {
+        "d": 9,
+        "n": 3,
+        "rate": 0.3333333333333333
+      },
+      "inconclusive_only": {
+        "d": 30,
+        "n": 0,
+        "rate": 0.0
+      },
+      "negatives": 10,
+      "normal_fpr": {
+        "d": 10,
+        "n": 0,
+        "rate": 0.0
+      },
+      "positives": 20,
+      "precision": {
+        "d": 5,
+        "n": 3,
+        "rate": 0.6
+      },
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "proposed": 0,
+      "repair": null,
+      "repair_decisions": {
+        "null": 30
+      },
+      "replay": {
+        "d": 9,
+        "n": 9,
+        "rate": 1.0
+      },
+      "runtime": {
+        "max_ms": 531.337,
+        "max_rss_bytes": 42041344,
+        "measured": 30,
+        "median_ms": 282.8615,
+        "p95_ms": 386.244,
+        "states_max": 1099,
+        "states_sum": 2879
+      },
+      "statuses": {
+        "CONFIRMED": 4,
+        "PROVEN": 26
+      },
+      "stop_reasons": {
+        "reachable_state_space_exhausted": 30
+      },
+      "timeout": {
+        "d": 30,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unadjudicated": 1,
+      "uncertain_fraction": {
+        "d": 30,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unsupported": {
+        "d": 30,
+        "n": 0,
+        "rate": 0.0
+      }
+    }
+  },
+  "v1-dev": {
+    "A": {
+      "analysis_ms": {
+        "mean": 29.624,
+        "measured": 90,
+        "median": 22.558999999999997,
+        "p95": 63.816
+      },
+      "audit": {
+        "executed": 36,
+        "frame_matches": 118,
+        "frames": 118,
+        "graph_claims": 7,
+        "independent_graph_matches": 7,
+        "initial_matches": 36,
+        "initials": 36,
+        "witnesses": 36
+      },
+      "by_category": {
+        "A": {
+          "d": 5,
+          "n": 2,
+          "rate": 0.4
+        },
+        "B": {
+          "d": 9,
+          "n": 6,
+          "rate": 0.66667
+        },
+        "C": {
+          "d": 4,
+          "n": 2,
+          "rate": 0.5
+        },
+        "D": {
+          "d": 9,
+          "n": 3,
+          "rate": 0.33333
+        },
+        "E": {
+          "d": 7,
+          "n": 4,
+          "rate": 0.57143
+        },
+        "F": {
+          "d": 7,
+          "n": 1,
+          "rate": 0.14286
+        },
+        "G": {
+          "d": 19,
+          "n": 10,
+          "rate": 0.52632
+        }
+      },
+      "by_game": {
+        "catan": {
+          "d": 10,
+          "n": 5,
+          "rate": 0.5
+        },
+        "connect-four": {
+          "d": 10,
+          "n": 2,
+          "rate": 0.2
+        },
+        "monopoly": {
+          "d": 10,
+          "n": 7,
+          "rate": 0.7
+        },
+        "othello": {
+          "d": 10,
+          "n": 6,
+          "rate": 0.6
+        },
+        "splendor": {
+          "d": 10,
+          "n": 5,
+          "rate": 0.5
+        },
+        "uno": {
+          "d": 10,
+          "n": 3,
+          "rate": 0.3
+        }
+      },
+      "by_level": {
+        "1": {
+          "d": 9,
+          "n": 4,
+          "rate": 0.44444
+        },
+        "2": {
+          "d": 13,
+          "n": 6,
+          "rate": 0.46154
+        },
+        "3": {
+          "d": 16,
+          "n": 5,
+          "rate": 0.3125
+        },
+        "4": {
+          "d": 16,
+          "n": 10,
+          "rate": 0.625
+        },
+        "5": {
+          "d": 6,
+          "n": 3,
+          "rate": 0.5
+        }
+      },
+      "by_split": {
+        "dev": {
+          "d": 60,
+          "n": 28,
+          "rate": 0.46667
+        }
+      },
+      "cases": 90,
+      "claim_precision": {
+        "d": 36,
+        "n": 32,
+        "rate": 0.88889
+      },
+      "controls": 30,
+      "counterexample_generation": {
+        "d": 60,
+        "n": 28,
+        "rate": 0.46667
+      },
+      "counterexample_replay": {
+        "d": 36,
+        "n": 36,
+        "rate": 1.0
+      },
+      "defects": 60,
+      "f1": 0.62222,
+      "false_positive_rate": {
+        "d": 30,
+        "n": 0,
+        "rate": 0.0
+      },
+      "fully_identified_precision": {
+        "d": 30,
+        "n": 2,
+        "rate": 0.06667
+      },
+      "max_rss_bytes": 43057152,
+      "new_defects_after_repair": {
+        "d": 23,
+        "n": 0,
+        "rate": 0.0
+      },
+      "precision": {
+        "d": 30,
+        "n": 28,
+        "rate": 0.93333
+      },
+      "recall": {
+        "d": 60,
+        "n": 28,
+        "rate": 0.46667
+      },
+      "repair_reasons": {
+        "CANDIDATES": 13,
+        "NO_COMPARISON": 35,
+        "NO_VERIFIED_CANDIDATE": 12
+      },
+      "repair_success": {
+        "d": 60,
+        "n": 11,
+        "rate": 0.18333
+      },
+      "runtime": {
+        "max_ms": 83.833,
+        "max_rss_bytes": 43057152,
+        "measured": 90,
+        "median_ms": 22.558999999999997,
+        "p95_ms": 63.816,
+        "states_max": 403,
+        "states_sum": 5347
+      },
+      "status": {
+        "COMPLETE": 90
+      },
+      "type_and_source_recall": {
+        "d": 60,
+        "n": 2,
+        "rate": 0.03333
+      },
+      "visited_states": 5347
+    }
+  },
+  "v1-validation": {
+    "A": {
+      "analysis_ms": {
+        "mean": 24.953,
+        "measured": 30,
+        "median": 22.742,
+        "p95": 46.247
+      },
+      "audit": {
+        "executed": 9,
+        "frame_matches": 44,
+        "frames": 44,
+        "initial_matches": 9,
+        "initials": 9,
+        "witnesses": 9
+      },
+      "by_category": {
+        "A": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "B": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "C": {
+          "d": 3,
+          "n": 1,
+          "rate": 0.33333
+        },
+        "D": {
+          "d": 5,
+          "n": 0,
+          "rate": 0.0
+        },
+        "E": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "F": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "G": {
+          "d": 8,
+          "n": 1,
+          "rate": 0.125
+        }
+      },
+      "by_game": {
+        "coup": {
+          "d": 10,
+          "n": 0,
+          "rate": 0.0
+        },
+        "love-letter": {
+          "d": 10,
+          "n": 4,
+          "rate": 0.4
+        }
+      },
+      "by_level": {
+        "1": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "2": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "3": {
+          "d": 5,
+          "n": 2,
+          "rate": 0.4
+        },
+        "4": {
+          "d": 8,
+          "n": 1,
+          "rate": 0.125
+        },
+        "5": {
+          "d": 3,
+          "n": 1,
+          "rate": 0.33333
+        }
+      },
+      "by_split": {
+        "validation": {
+          "d": 20,
+          "n": 4,
+          "rate": 0.2
+        }
+      },
+      "cases": 30,
+      "claim_precision": {
+        "d": 9,
+        "n": 5,
+        "rate": 0.55556
+      },
+      "controls": 10,
+      "counterexample_generation": {
+        "d": 20,
+        "n": 4,
+        "rate": 0.2
+      },
+      "counterexample_replay": {
+        "d": 9,
+        "n": 9,
+        "rate": 1.0
+      },
+      "defects": 20,
+      "f1": 0.33333,
+      "false_positive_rate": {
+        "d": 10,
+        "n": 0,
+        "rate": 0.0
+      },
+      "fully_identified_precision": {
+        "d": 4,
+        "n": 0,
+        "rate": 0.0
+      },
+      "max_rss_bytes": 42237952,
+      "new_defects_after_repair": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "precision": {
+        "d": 4,
+        "n": 4,
+        "rate": 1.0
+      },
+      "recall": {
+        "d": 20,
+        "n": 4,
+        "rate": 0.2
+      },
+      "repair_reasons": {
+        "NO_COMPARISON": 16,
+        "NO_VERIFIED_CANDIDATE": 4
+      },
+      "repair_success": {
+        "d": 20,
+        "n": 0,
+        "rate": 0.0
+      },
+      "runtime": {
+        "max_ms": 63.271,
+        "max_rss_bytes": 42237952,
+        "measured": 30,
+        "median_ms": 22.742,
+        "p95_ms": 46.247,
+        "states_max": 192,
+        "states_sum": 1589
+      },
+      "status": {
+        "COMPLETE": 30
+      },
+      "type_and_source_recall": {
+        "d": 20,
+        "n": 0,
+        "rate": 0.0
+      },
+      "visited_states": 1589
+    }
+  },
+  "v2-dev": {
+    "intent": {
+      "all_recall": {
+        "d": 4,
+        "n": 4,
+        "rate": 1.0
+      },
+      "audit": {
+        "all_frames_match": 7,
+        "confirmed_explanations": 7,
+        "executed": 7,
+        "explained": 7,
+        "frame_matches": 7,
+        "frames": 7,
+        "initial_matches": 7,
+        "initials": 7,
+        "matching_coordinates": 29,
+        "source_coordinates": 29,
+        "witnesses": 7
+      },
+      "by_category": {
+        "unrated": {
+          "d": 4,
+          "n": 4,
+          "rate": 1.0
+        }
+      },
+      "by_game": {
+        "chess": {
+          "d": 4,
+          "n": 4,
+          "rate": 1.0
+        }
+      },
+      "by_level": {
+        "unrated": {
+          "d": 4,
+          "n": 4,
+          "rate": 1.0
+        }
+      },
+      "cases": 7,
+      "cause": {
+        "d": 4,
+        "n": 4,
+        "rate": 1.0
+      },
+      "eligible_recall": {
+        "d": 1,
+        "n": 1,
+        "rate": 1.0
+      },
+      "f1": 1.0,
+      "finding_precision": {
+        "d": 7,
+        "n": 7,
+        "rate": 1.0
+      },
+      "inconclusive_only": {
+        "d": 7,
+        "n": 1,
+        "rate": 0.14285714285714285
+      },
+      "negatives": 3,
+      "normal_fpr": {
+        "d": 3,
+        "n": 0,
+        "rate": 0.0
+      },
+      "positives": 4,
+      "precision": {
+        "d": 4,
+        "n": 4,
+        "rate": 1.0
+      },
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "proposed": 0,
+      "repair": null,
+      "repair_decisions": {
+        "null": 7
+      },
+      "replay": {
+        "d": 7,
+        "n": 7,
+        "rate": 1.0
+      },
+      "runtime": {
+        "max_ms": 406.177,
+        "max_rss_bytes": 41091072,
+        "measured": 7,
+        "median_ms": 252.977,
+        "p95_ms": 406.177,
+        "states_max": 5,
+        "states_sum": 27
+      },
+      "statuses": {
+        "CONFIRMED": 4,
+        "INCONCLUSIVE": 1,
+        "PROVEN": 2
+      },
+      "stop_reasons": {
+        "reachable_state_space_exhausted": 4,
+        "unexercised_property": 3
+      },
+      "timeout": {
+        "d": 7,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unadjudicated": 0,
+      "uncertain_fraction": {
+        "d": 7,
+        "n": 1,
+        "rate": 0.14285714285714285
+      },
+      "unsupported": {
+        "d": 7,
+        "n": 0,
+        "rate": 0.0
+      }
+    },
+    "reference": {
+      "all_recall": {
+        "d": 4,
+        "n": 4,
+        "rate": 1.0
+      },
+      "audit": {
+        "all_frames_match": 7,
+        "confirmed_explanations": 7,
+        "executed": 7,
+        "explained": 7,
+        "frame_matches": 14,
+        "frames": 14,
+        "initial_matches": 14,
+        "initials": 14,
+        "matching_coordinates": 21,
+        "paths_without_yaml_node": 6,
+        "source_coordinates": 21,
+        "witnesses": 7
+      },
+      "by_category": {
+        "unrated": {
+          "d": 4,
+          "n": 4,
+          "rate": 1.0
+        }
+      },
+      "by_game": {
+        "chess": {
+          "d": 4,
+          "n": 4,
+          "rate": 1.0
+        }
+      },
+      "by_level": {
+        "unrated": {
+          "d": 4,
+          "n": 4,
+          "rate": 1.0
+        }
+      },
+      "cases": 7,
+      "cause": {
+        "d": 4,
+        "n": 4,
+        "rate": 1.0
+      },
+      "eligible_recall": {
+        "d": 1,
+        "n": 1,
+        "rate": 1.0
+      },
+      "f1": 1.0,
+      "finding_precision": {
+        "d": 7,
+        "n": 7,
+        "rate": 1.0
+      },
+      "inconclusive_only": {
+        "d": 7,
+        "n": 0,
+        "rate": 0.0
+      },
+      "negatives": 3,
+      "normal_fpr": {
+        "d": 3,
+        "n": 0,
+        "rate": 0.0
+      },
+      "positives": 4,
+      "precision": {
+        "d": 4,
+        "n": 4,
+        "rate": 1.0
+      },
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "proposed": 0,
+      "repair": null,
+      "repair_decisions": {
+        "null": 7
+      },
+      "replay": {
+        "d": 7,
+        "n": 7,
+        "rate": 1.0
+      },
+      "runtime": {
+        "max_ms": 312.63,
+        "max_rss_bytes": 41336832,
+        "measured": 7,
+        "median_ms": 264.532,
+        "p95_ms": 312.63,
+        "states_max": 5,
+        "states_sum": 28
+      },
+      "statuses": {
+        "CONFIRMED": 4,
+        "PROVEN": 3
+      },
+      "stop_reasons": {
+        "reachable_state_space_exhausted": 5,
+        "unmatched_edition_branch": 2
+      },
+      "timeout": {
+        "d": 7,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unadjudicated": 0,
+      "uncertain_fraction": {
+        "d": 7,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unsupported": {
+        "d": 7,
+        "n": 0,
+        "rate": 0.0
+      }
+    },
+    "rules": {
+      "all_recall": {
+        "d": 4,
+        "n": 1,
+        "rate": 0.25
+      },
+      "audit": {
+        "all_frames_match": 2,
+        "confirmed_explanations": 1,
+        "executed": 2,
+        "explained": 1,
+        "frame_matches": 2,
+        "frames": 2,
+        "graph_claims": 1,
+        "independent_graph_matches": 1,
+        "initial_matches": 2,
+        "initials": 2,
+        "matching_coordinates": 11,
+        "source_coordinates": 11,
+        "witnesses": 2
+      },
+      "by_category": {
+        "unrated": {
+          "d": 4,
+          "n": 1,
+          "rate": 0.25
+        }
+      },
+      "by_game": {
+        "chess": {
+          "d": 4,
+          "n": 1,
+          "rate": 0.25
+        }
+      },
+      "by_level": {
+        "unrated": {
+          "d": 4,
+          "n": 1,
+          "rate": 0.25
+        }
+      },
+      "cases": 7,
+      "cause": {
+        "d": 4,
+        "n": 0,
+        "rate": 0.0
+      },
+      "eligible_recall": {
+        "d": 1,
+        "n": 1,
+        "rate": 1.0
+      },
+      "f1": 0.4,
+      "finding_precision": {
+        "d": 1,
+        "n": 1,
+        "rate": 1.0
+      },
+      "inconclusive_only": {
+        "d": 7,
+        "n": 0,
+        "rate": 0.0
+      },
+      "negatives": 3,
+      "normal_fpr": {
+        "d": 3,
+        "n": 0,
+        "rate": 0.0
+      },
+      "positives": 4,
+      "precision": {
+        "d": 1,
+        "n": 1,
+        "rate": 1.0
+      },
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "proposed": 0,
+      "repair": null,
+      "repair_decisions": {
+        "null": 7
+      },
+      "replay": {
+        "d": 1,
+        "n": 1,
+        "rate": 1.0
+      },
+      "runtime": {
+        "max_ms": 387.084,
+        "max_rss_bytes": 41123840,
+        "measured": 7,
+        "median_ms": 246.239,
+        "p95_ms": 387.084,
+        "states_max": 5,
+        "states_sum": 27
+      },
+      "statuses": {
+        "CONFIRMED": 1,
+        "POTENTIAL_RISK": 1,
+        "PROVEN": 5
+      },
+      "stop_reasons": {
+        "reachable_state_space_exhausted": 7
+      },
+      "timeout": {
+        "d": 7,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unadjudicated": 0,
+      "uncertain_fraction": {
+        "d": 7,
+        "n": 1,
+        "rate": 0.14285714285714285
+      },
+      "unsupported": {
+        "d": 7,
+        "n": 0,
+        "rate": 0.0
+      }
+    }
+  },
+  "v2-validation": {
+    "intent": {
+      "all_recall": {
+        "d": 3,
+        "n": 3,
+        "rate": 1.0
+      },
+      "audit": {
+        "all_frames_match": 3,
+        "confirmed_explanations": 3,
+        "executed": 3,
+        "explained": 3,
+        "frame_matches": 3,
+        "frames": 3,
+        "initial_matches": 3,
+        "initials": 3,
+        "matching_coordinates": 19,
+        "source_coordinates": 19,
+        "witnesses": 3
+      },
+      "by_category": {
+        "unrated": {
+          "d": 3,
+          "n": 3,
+          "rate": 1.0
+        }
+      },
+      "by_game": {
+        "draughts": {
+          "d": 3,
+          "n": 3,
+          "rate": 1.0
+        }
+      },
+      "by_level": {
+        "unrated": {
+          "d": 3,
+          "n": 3,
+          "rate": 1.0
+        }
+      },
+      "cases": 5,
+      "cause": {
+        "d": 3,
+        "n": 3,
+        "rate": 1.0
+      },
+      "eligible_recall": {
+        "d": 1,
+        "n": 1,
+        "rate": 1.0
+      },
+      "f1": 1.0,
+      "finding_precision": {
+        "d": 3,
+        "n": 3,
+        "rate": 1.0
+      },
+      "inconclusive_only": {
+        "d": 5,
+        "n": 0,
+        "rate": 0.0
+      },
+      "negatives": 2,
+      "normal_fpr": {
+        "d": 2,
+        "n": 0,
+        "rate": 0.0
+      },
+      "positives": 3,
+      "precision": {
+        "d": 3,
+        "n": 3,
+        "rate": 1.0
+      },
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "proposed": 0,
+      "repair": null,
+      "repair_decisions": {
+        "null": 5
+      },
+      "replay": {
+        "d": 3,
+        "n": 3,
+        "rate": 1.0
+      },
+      "runtime": {
+        "max_ms": 275.045,
+        "max_rss_bytes": 41058304,
+        "measured": 5,
+        "median_ms": 209.593,
+        "p95_ms": 275.045,
+        "states_max": 3,
+        "states_sum": 14
+      },
+      "statuses": {
+        "CONFIRMED": 3,
+        "PROVEN": 2
+      },
+      "stop_reasons": {
+        "reachable_state_space_exhausted": 4,
+        "unexercised_property": 1
+      },
+      "timeout": {
+        "d": 5,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unadjudicated": 0,
+      "uncertain_fraction": {
+        "d": 5,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unsupported": {
+        "d": 5,
+        "n": 0,
+        "rate": 0.0
+      }
+    },
+    "reference": {
+      "all_recall": {
+        "d": 3,
+        "n": 3,
+        "rate": 1.0
+      },
+      "audit": {
+        "all_frames_match": 4,
+        "confirmed_explanations": 4,
+        "executed": 4,
+        "explained": 4,
+        "frame_matches": 8,
+        "frames": 8,
+        "initial_matches": 8,
+        "initials": 8,
+        "matching_coordinates": 12,
+        "paths_without_yaml_node": 6,
+        "source_coordinates": 12,
+        "witnesses": 4
+      },
+      "by_category": {
+        "unrated": {
+          "d": 3,
+          "n": 3,
+          "rate": 1.0
+        }
+      },
+      "by_game": {
+        "draughts": {
+          "d": 3,
+          "n": 3,
+          "rate": 1.0
+        }
+      },
+      "by_level": {
+        "unrated": {
+          "d": 3,
+          "n": 3,
+          "rate": 1.0
+        }
+      },
+      "cases": 5,
+      "cause": {
+        "d": 3,
+        "n": 3,
+        "rate": 1.0
+      },
+      "eligible_recall": {
+        "d": 1,
+        "n": 1,
+        "rate": 1.0
+      },
+      "f1": 1.0,
+      "finding_precision": {
+        "d": 4,
+        "n": 4,
+        "rate": 1.0
+      },
+      "inconclusive_only": {
+        "d": 5,
+        "n": 0,
+        "rate": 0.0
+      },
+      "negatives": 2,
+      "normal_fpr": {
+        "d": 2,
+        "n": 0,
+        "rate": 0.0
+      },
+      "positives": 3,
+      "precision": {
+        "d": 3,
+        "n": 3,
+        "rate": 1.0
+      },
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "proposed": 0,
+      "repair": null,
+      "repair_decisions": {
+        "null": 5
+      },
+      "replay": {
+        "d": 4,
+        "n": 4,
+        "rate": 1.0
+      },
+      "runtime": {
+        "max_ms": 274.609,
+        "max_rss_bytes": 41238528,
+        "measured": 5,
+        "median_ms": 224.191,
+        "p95_ms": 274.609,
+        "states_max": 3,
+        "states_sum": 14
+      },
+      "statuses": {
+        "CONFIRMED": 3,
+        "PROVEN": 2
+      },
+      "stop_reasons": {
+        "reachable_state_space_exhausted": 4,
+        "unmatched_edition_branch": 1
+      },
+      "timeout": {
+        "d": 5,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unadjudicated": 0,
+      "uncertain_fraction": {
+        "d": 5,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unsupported": {
+        "d": 5,
+        "n": 0,
+        "rate": 0.0
+      }
+    },
+    "rules": {
+      "all_recall": {
+        "d": 3,
+        "n": 1,
+        "rate": 0.3333333333333333
+      },
+      "audit": {
+        "all_frames_match": 3,
+        "confirmed_explanations": 2,
+        "executed": 3,
+        "explained": 2,
+        "frame_matches": 3,
+        "frames": 3,
+        "graph_claims": 1,
+        "independent_graph_matches": 1,
+        "initial_matches": 3,
+        "initials": 3,
+        "matching_coordinates": 15,
+        "source_coordinates": 15,
+        "witnesses": 3
+      },
+      "by_category": {
+        "unrated": {
+          "d": 3,
+          "n": 1,
+          "rate": 0.3333333333333333
+        }
+      },
+      "by_game": {
+        "draughts": {
+          "d": 3,
+          "n": 1,
+          "rate": 0.3333333333333333
+        }
+      },
+      "by_level": {
+        "unrated": {
+          "d": 3,
+          "n": 1,
+          "rate": 0.3333333333333333
+        }
+      },
+      "cases": 5,
+      "cause": {
+        "d": 3,
+        "n": 0,
+        "rate": 0.0
+      },
+      "eligible_recall": {
+        "d": 1,
+        "n": 1,
+        "rate": 1.0
+      },
+      "f1": 0.5,
+      "finding_precision": {
+        "d": 2,
+        "n": 2,
+        "rate": 1.0
+      },
+      "inconclusive_only": {
+        "d": 5,
+        "n": 0,
+        "rate": 0.0
+      },
+      "negatives": 2,
+      "normal_fpr": {
+        "d": 2,
+        "n": 0,
+        "rate": 0.0
+      },
+      "positives": 3,
+      "precision": {
+        "d": 1,
+        "n": 1,
+        "rate": 1.0
+      },
+      "product_accepted": 0,
+      "product_accepted_preservation": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "proposed": 0,
+      "repair": null,
+      "repair_decisions": {
+        "null": 5
+      },
+      "replay": {
+        "d": 2,
+        "n": 2,
+        "rate": 1.0
+      },
+      "runtime": {
+        "max_ms": 269.283,
+        "max_rss_bytes": 40976384,
+        "measured": 5,
+        "median_ms": 213.725,
+        "p95_ms": 269.283,
+        "states_max": 3,
+        "states_sum": 14
+      },
+      "statuses": {
+        "CONFIRMED": 2,
+        "PROVEN": 3
+      },
+      "stop_reasons": {
+        "reachable_state_space_exhausted": 5
+      },
+      "timeout": {
+        "d": 5,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unadjudicated": 0,
+      "uncertain_fraction": {
+        "d": 5,
+        "n": 0,
+        "rate": 0.0
+      },
+      "unsupported": {
+        "d": 5,
+        "n": 0,
+        "rate": 0.0
+      }
+    }
+  }
+}

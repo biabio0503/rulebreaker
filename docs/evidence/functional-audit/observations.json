@@ -1,0 +1,1642 @@
+[
+  {
+    "game": "invariant",
+    "variant": "mutant",
+    "kind": "invariant",
+    "asserted_facts": {
+      "pieces": 2
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "invariant",
+    "variant": "compound",
+    "kind": "invariant",
+    "asserted_facts": {
+      "pieces": 2
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "resource_conservation",
+    "variant": "mutant",
+    "kind": "resource_conservation",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "total_before": 1
+    },
+    "expected": 1,
+    "actual": 2,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          2,
+          "value"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "resource_conservation",
+    "variant": "compound",
+    "kind": "resource_conservation",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "total_before": 1
+    },
+    "expected": 1,
+    "actual": 2,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          2,
+          "value"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "resource_growth",
+    "variant": "mutant",
+    "kind": "resource_growth",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "total_before": 1
+    },
+    "expected": 1,
+    "actual": 2,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          2,
+          "value"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "resource_growth",
+    "variant": "compound",
+    "kind": "resource_growth",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "total_before": 1
+    },
+    "expected": 1,
+    "actual": 2,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          2,
+          "value"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "permission",
+    "variant": "mutant",
+    "kind": "permission",
+    "asserted_facts": {
+      "step_reason": "GUARD_FALSE",
+      "stage": 1
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "permission",
+    "variant": "compound",
+    "kind": "permission",
+    "asserted_facts": {
+      "step_reason": "GUARD_FALSE",
+      "stage": 1
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "ownership",
+    "variant": "mutant",
+    "kind": "ownership",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "turn": "east",
+      "active_player": "west"
+    },
+    "expected": false,
+    "actual": true,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "ownership",
+    "variant": "compound",
+    "kind": "ownership",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "turn": "east",
+      "active_player": "west"
+    },
+    "expected": false,
+    "actual": true,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "action_limit",
+    "variant": "mutant",
+    "kind": "action_limit",
+    "asserted_facts": {
+      "step_reason": "ALLOWED"
+    },
+    "expected": 1,
+    "actual": 2,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          0,
+          "value"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": false
+  },
+  {
+    "game": "action_limit",
+    "variant": "compound",
+    "kind": "action_limit",
+    "asserted_facts": {
+      "step_reason": "ALLOWED"
+    },
+    "expected": 1,
+    "actual": 2,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          0,
+          "value"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": false
+  },
+  {
+    "game": "precondition",
+    "variant": "mutant",
+    "kind": "precondition",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "pieces": 1
+    },
+    "expected": false,
+    "actual": true,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "precondition",
+    "variant": "compound",
+    "kind": "precondition",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "pieces": 1
+    },
+    "expected": false,
+    "actual": true,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "required_action",
+    "variant": "mutant",
+    "kind": "required_action",
+    "asserted_facts": {
+      "age": 1,
+      "within": 1,
+      "stage": 2,
+      "reason": "terminal",
+      "required_action": "finish",
+      "matched_response_move": false
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          2
+        ]
+      ]
+    ],
+    "returned_causes": [],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": false
+  },
+  {
+    "game": "required_action",
+    "variant": "compound",
+    "kind": "required_action",
+    "asserted_facts": {
+      "age": 1,
+      "within": 1,
+      "stage": 2,
+      "reason": "terminal",
+      "required_action": "finish",
+      "matched_response_move": false
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          2
+        ]
+      ]
+    ],
+    "returned_causes": [],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": false
+  },
+  {
+    "game": "action_order",
+    "variant": "mutant",
+    "kind": "action_order",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "prerequisites_met": false
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "action_order",
+    "variant": "compound",
+    "kind": "action_order",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "prerequisites_met": false
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "response",
+    "variant": "mutant",
+    "kind": "response",
+    "asserted_facts": {
+      "age": 1,
+      "within": 1,
+      "stage": 1,
+      "reason": "deadline"
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          2
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          2,
+          "effects",
+          0,
+          "value"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "response",
+    "variant": "compound",
+    "kind": "response",
+    "asserted_facts": {
+      "age": 1,
+      "within": 1,
+      "stage": 1,
+      "reason": "deadline"
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          2
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          2,
+          "effects",
+          0,
+          "value"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "turn_transition",
+    "variant": "mutant",
+    "kind": "turn_transition",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "pre_turn": "east",
+      "post_turn": "east"
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          3,
+          "value"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          3,
+          "value"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "turn_transition",
+    "variant": "compound",
+    "kind": "turn_transition",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "pre_turn": "east",
+      "post_turn": "east"
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          3,
+          "value"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          3,
+          "value"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "transition",
+    "variant": "mutant",
+    "kind": "transition",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "pre_pieces": 0,
+      "post_pieces": 2
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "transition",
+    "variant": "compound",
+    "kind": "transition",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "pre_pieces": 0,
+      "post_pieces": 2
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "deadlock",
+    "variant": "mutant",
+    "kind": "deadlock",
+    "asserted_facts": {
+      "tested_choices": 3
+    },
+    "expected": "legal successor or terminal",
+    "actual": "no legal successor",
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "returned_causes": [],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": false
+  },
+  {
+    "game": "deadlock",
+    "variant": "compound",
+    "kind": "deadlock",
+    "asserted_facts": {
+      "tested_choices": 4
+    },
+    "expected": "legal successor or terminal",
+    "actual": "no legal successor",
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "returned_causes": [],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": false
+  },
+  {
+    "game": "closed_cycle",
+    "variant": "mutant",
+    "kind": "closed_cycle",
+    "asserted_facts": {
+      "component_states": 1
+    },
+    "expected": "progress exit",
+    "actual": "closed nonterminal component",
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          0
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          2
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          3
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          4
+        ]
+      ]
+    ],
+    "returned_causes": [],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": false
+  },
+  {
+    "game": "closed_cycle",
+    "variant": "compound",
+    "kind": "closed_cycle",
+    "asserted_facts": {
+      "component_states": 1
+    },
+    "expected": "progress exit",
+    "actual": "closed nonterminal component",
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          0
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          2
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          3
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          4
+        ]
+      ]
+    ],
+    "returned_causes": [],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": false
+  },
+  {
+    "game": "terminal",
+    "variant": "mutant",
+    "kind": "terminal",
+    "asserted_facts": {
+      "stage": 2
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "terminal"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "terminal"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "terminal",
+    "variant": "compound",
+    "kind": "terminal",
+    "asserted_facts": {
+      "stage": 2
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "terminal"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "terminal"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "victory",
+    "variant": "mutant",
+    "kind": "victory",
+    "asserted_facts": {
+      "stage": 2,
+      "game_result": "loss"
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "outcomes",
+          0,
+          "result"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "outcomes",
+          0,
+          "when"
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "outcomes",
+          0,
+          "result"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "victory",
+    "variant": "compound",
+    "kind": "victory",
+    "asserted_facts": {
+      "stage": 2,
+      "game_result": "loss"
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "outcomes",
+          0,
+          "result"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "outcomes",
+          0,
+          "when"
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "outcomes",
+          0,
+          "result"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "reachability",
+    "variant": "mutant",
+    "kind": "reachability",
+    "asserted_facts": {
+      "target": "pieces == 1",
+      "reachable_states": 2
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          0
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          2
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          3
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          4
+        ]
+      ]
+    ],
+    "returned_causes": [],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": false
+  },
+  {
+    "game": "reachability",
+    "variant": "compound",
+    "kind": "reachability",
+    "asserted_facts": {
+      "target": "pieces == 1",
+      "reachable_states": 3
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          0
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          2
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          3
+        ]
+      ],
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          4
+        ]
+      ]
+    ],
+    "returned_causes": [],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": false
+  },
+  {
+    "game": "reward",
+    "variant": "mutant",
+    "kind": "reward",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "pre_reward": 0,
+      "post_reward": 2
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          4,
+          "add_reward"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          4,
+          "add_reward"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "reward",
+    "variant": "compound",
+    "kind": "reward",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "pre_reward": 0,
+      "post_reward": 2
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          4,
+          "add_reward"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          4,
+          "add_reward"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "contradiction",
+    "variant": "mutant",
+    "kind": "permission",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "stage": 1
+    },
+    "expected": false,
+    "actual": true,
+    "known_edit": [
+      [
+        "intent",
+        [
+          "properties",
+          1,
+          "when"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": false
+  },
+  {
+    "game": "contradiction",
+    "variant": "mutant",
+    "kind": "contradiction",
+    "asserted_facts": {
+      "requires_legal": "duty",
+      "requires_denied": "other",
+      "allowed": true
+    },
+    "expected": "one consistent permission",
+    "actual": "both required and prohibited",
+    "known_edit": [
+      [
+        "intent",
+        [
+          "properties",
+          1,
+          "when"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "intent",
+        [
+          "properties",
+          0
+        ]
+      ],
+      [
+        "intent",
+        [
+          "properties",
+          1
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "contradiction",
+    "variant": "compound",
+    "kind": "permission",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "stage": 1
+    },
+    "expected": false,
+    "actual": true,
+    "known_edit": [
+      [
+        "intent",
+        [
+          "properties",
+          1,
+          "when"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": false
+  },
+  {
+    "game": "contradiction",
+    "variant": "compound",
+    "kind": "contradiction",
+    "asserted_facts": {
+      "requires_legal": "duty",
+      "requires_denied": "other",
+      "allowed": true
+    },
+    "expected": "one consistent permission",
+    "actual": "both required and prohibited",
+    "known_edit": [
+      [
+        "intent",
+        [
+          "properties",
+          1,
+          "when"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "intent",
+        [
+          "properties",
+          0
+        ]
+      ],
+      [
+        "intent",
+        [
+          "properties",
+          1
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "interaction",
+    "variant": "mutant",
+    "kind": "interaction",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "pre_pieces": 0,
+      "post_pieces": 2,
+      "prerequisites_met": true
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  },
+  {
+    "game": "interaction",
+    "variant": "compound",
+    "kind": "interaction",
+    "asserted_facts": {
+      "step_reason": "ALLOWED",
+      "pre_pieces": 0,
+      "post_pieces": 2,
+      "prerequisites_met": true
+    },
+    "expected": true,
+    "actual": false,
+    "known_edit": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ]
+    ],
+    "returned_causes": [
+      [
+        "candidate",
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ]
+    ],
+    "initial_and_frame_check": true,
+    "target_verified": true,
+    "causal_clause_contains_edit": true
+  }
+]

@@ -21,7 +21,7 @@ router = APIRouter(prefix="/api/v1")
 
 class DraftRequest(DTO):
     text: str = Field(min_length=1, max_length=4000)
-    provider: Literal["template", "ollama"] = "template"
+    provider: Literal["auto", "template", "ollama"] = "auto"
     allow_local_model: bool = False
 
 
@@ -48,6 +48,10 @@ class Suggestions(DTO):
     mappings: list[Origin]
     provider: Literal["template", "ollama"]
     requires_confirmation: bool
+    route: Literal["template", "ollama-board", "ollama-reward"]
+    decision: str
+    model: str | None
+    semantic_checks: int
     message: str
 
 
@@ -68,11 +72,22 @@ class Comparison(DTO):
 @router.post("/draft")
 async def draft(data: DraftRequest) -> Suggestions:
     """Return suggestions without writing a project or committing a revision."""
-    result = (
-        draft_text(data.text)
-        if data.provider == "template"
-        else await local.suggest(data.text, data.allow_local_model)
-    )
+    if data.provider == "ollama":
+        result = await local.suggest(data.text, data.allow_local_model)
+        use_model = True
+    else:
+        result = draft_text(data.text)
+        use_model = (
+            data.provider == "auto"
+            and data.allow_local_model
+            and not result.candidates
+            and not result.questions
+        )
+        if use_model:
+            result = await local.suggest(data.text, True)
+    route: Literal["template", "ollama-board", "ollama-reward"] = "template"
+    if use_model:
+        route = "ollama-reward" if local.is_reward_note(data.text) else "ollama-board"
     candidates = [
         DraftCandidate(
             id=c.id,
@@ -98,7 +113,20 @@ async def draft(data: DraftRequest) -> Suggestions:
         questions=result.questions,
         clarification_clauses=list(result.clarification_clauses),
         mappings=list(mappings.values()),
-        provider=data.provider,
+        provider="ollama" if use_model else "template",
+        route=route,
+        decision=result.decision
+        or (
+            "CANDIDATE"
+            if candidates
+            else "CLARIFY"
+            if result.questions
+            else "UNAVAILABLE"
+            if use_model and not result.model
+            else "UNSUPPORTED"
+        ),
+        model=result.model,
+        semantic_checks=result.semantic_checks,
         requires_confirmation=True,
         message=result.message,
     )

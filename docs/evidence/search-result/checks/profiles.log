@@ -1,0 +1,226 @@
+         5089827 function calls (4097767 primitive calls) in 1.684 seconds
+
+   Ordered by: cumulative time
+   List reduced from 197 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.061    0.061    1.836    1.836 semantic_v2.py:437(verify_semantic)
+    46241    0.036    0.000    1.718    0.000 semantic_v2.py:231(step)
+     7886    0.101    0.000    0.864    0.000 semantic_checks.py:196(state)
+1014386/275463    0.425    0.000    0.788    0.000 expressions.py:66(evaluate)
+    46242    0.015    0.000    0.768    0.000 transitions.py:260(step)
+    46242    0.159    0.000    0.753    0.000 transitions.py:272(_step)
+   134968    0.027    0.000    0.428    0.000 {built-in method builtins.any}
+80790/72742    0.023    0.000    0.420    0.000 {built-in method builtins.all}
+   208975    0.028    0.000    0.400    0.000 expressions.py:78(<genexpr>)
+237771/215325    0.034    0.000    0.392    0.000 expressions.py:76(<genexpr>)
+   388373    0.122    0.000    0.228    0.000 expressions.py:33(_check)
+   126796    0.164    0.000    0.173    0.000 transitions.py:93(snapshot)
+     7884    0.058    0.000    0.149    0.000 transitions.py:186(_effects)
+    78846    0.033    0.000    0.139    0.000 semantic_checks.py:30(env)
+91570/15261    0.049    0.000    0.078    0.000 expressions.py:59(refs)
+198389/53414    0.028    0.000    0.070    0.000 expressions.py:64(<genexpr>)
+     7884    0.035    0.000    0.053    0.000 transitions.py:226(_commit)
+    46242    0.047    0.000    0.049    0.000 semantic_checks.py:286(edge)
+   741206    0.032    0.000    0.032    0.000 typing.py:2287(cast)
+     7625    0.008    0.000    0.031    0.000 semantic_checks.py:67(fact)
+   280879    0.025    0.000    0.025    0.000 expressions.py:27(_integer)
+     7655    0.003    0.000    0.023    0.000 main.py:270(__init__)
+     7657    0.020    0.000    0.020    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+    46242    0.013    0.000    0.017    0.000 semantic_v2.py:562(save)
+    47947    0.014    0.000    0.014    0.000 transitions.py:112(_env)
+    22858    0.009    0.000    0.014    0.000 schema.py:366(in_domain)
+    50107    0.009    0.000    0.013    0.000 semantic_v2.py:459(check_time)
+   126970    0.011    0.000    0.011    0.000 {built-in method builtins.isinstance}
+   150913    0.011    0.000    0.011    0.000 {method 'update' of 'dict' objects}
+    24122    0.008    0.000    0.009    0.000 transitions.py:138(winning_rule)
+
+
+         4116392 function calls (3124332 primitive calls) in 2.139 seconds
+
+   Ordered by: cumulative time
+   List reduced from 190 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.088    0.088    2.315    2.315 semantic_v2.py:439(verify_semantic)
+    46241    0.059    0.000    2.132    0.000 semantic_v2.py:233(step)
+     7886    0.148    0.000    1.191    0.000 semantic_checks.py:196(state)
+971701/232778    0.662    0.000    1.189    0.000 expressions.py:66(evaluate)
+    46242    0.018    0.000    0.804    0.000 transitions.py:289(step)
+    46242    0.099    0.000    0.786    0.000 transitions.py:301(_step)
+80790/72742    0.037    0.000    0.682    0.000 {built-in method builtins.all}
+    88726    0.028    0.000    0.662    0.000 {built-in method builtins.any}
+   208975    0.045    0.000    0.639    0.000 expressions.py:78(<genexpr>)
+237771/215325    0.056    0.000    0.635    0.000 expressions.py:76(<genexpr>)
+   345688    0.166    0.000    0.313    0.000 expressions.py:33(_check)
+     7884    0.096    0.000    0.246    0.000 transitions.py:199(_effects)
+91570/15261    0.082    0.000    0.128    0.000 expressions.py:59(refs)
+198389/53414    0.043    0.000    0.114    0.000 expressions.py:64(<genexpr>)
+     7884    0.056    0.000    0.081    0.000 transitions.py:239(_commit)
+    46242    0.073    0.000    0.077    0.000 semantic_checks.py:293(edge)
+     7625    0.013    0.000    0.056    0.000 semantic_checks.py:67(fact)
+   698521    0.048    0.000    0.048    0.000 typing.py:2287(cast)
+    46242    0.046    0.000    0.046    0.000 <string>:2(__init__)
+     7655    0.005    0.000    0.043    0.000 main.py:270(__init__)
+    13155    0.040    0.000    0.042    0.000 transitions.py:106(snapshot)
+   280879    0.039    0.000    0.039    0.000 expressions.py:27(_integer)
+     7657    0.038    0.000    0.038    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+     7890    0.009    0.000    0.034    0.000 semantic_checks.py:30(env)
+    46242    0.021    0.000    0.030    0.000 semantic_v2.py:564(save)
+    22858    0.015    0.000    0.021    0.000 schema.py:366(in_domain)
+    25045    0.010    0.000    0.020    0.000 {method 'get' of 'dict' objects}
+    50107    0.014    0.000    0.020    0.000 semantic_v2.py:461(check_time)
+     3404    0.001    0.000    0.015    0.000 semantic_v2.py:675(<genexpr>)
+    88612    0.014    0.000    0.014    0.000 {built-in method builtins.isinstance}
+
+
+         3136468 function calls (2860564 primitive calls) in 2.452 seconds
+
+   Ordered by: cumulative time
+   List reduced from 192 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.114    0.114    2.682    2.682 semantic_v2.py:437(verify_semantic)
+    46241    0.082    0.000    2.499    0.000 semantic_v2.py:231(step)
+    46242    0.031    0.000    1.748    0.000 transitions.py:260(step)
+    46242    0.342    0.000    1.717    0.000 transitions.py:272(_step)
+    46242    0.225    0.000    0.661    0.000 semantic_checks.py:286(edge)
+365986/135903    0.344    0.000    0.658    0.000 expressions.py:66(evaluate)
+91085/83037    0.044    0.000    0.409    0.000 {built-in method builtins.all}
+106011/83565    0.037    0.000    0.361    0.000 expressions.py:76(<genexpr>)
+     7884    0.140    0.000    0.329    0.000 transitions.py:186(_effects)
+    73962    0.235    0.000    0.246    0.000 transitions.py:93(snapshot)
+   151833    0.101    0.000    0.223    0.000 expressions.py:33(_check)
+   184965    0.106    0.000    0.143    0.000 semantic_checks.py:279(matches)
+    15768    0.063    0.000    0.135    0.000 semantic_checks.py:48(total)
+     7884    0.095    0.000    0.130    0.000 transitions.py:226(_commit)
+    27714    0.025    0.000    0.108    0.000 semantic_checks.py:30(env)
+    57415    0.027    0.000    0.086    0.000 {built-in method builtins.any}
+    19459    0.006    0.000    0.052    0.000 expressions.py:78(<genexpr>)
+    46245    0.031    0.000    0.031    0.000 transitions.py:112(_env)
+   342544    0.030    0.000    0.030    0.000 typing.py:2287(cast)
+    22858    0.019    0.000    0.030    0.000 schema.py:366(in_domain)
+    50107    0.020    0.000    0.027    0.000 semantic_v2.py:459(check_time)
+   126579    0.026    0.000    0.026    0.000 {built-in method builtins.isinstance}
+10169/2034    0.020    0.000    0.026    0.000 expressions.py:59(refs)
+    93475    0.025    0.000    0.025    0.000 expressions.py:27(_integer)
+    38358    0.025    0.000    0.025    0.000 transitions.py:40(__init__)
+     1030    0.004    0.000    0.024    0.000 semantic_checks.py:67(fact)
+12211/6100    0.006    0.000    0.023    0.000 expressions.py:64(<genexpr>)
+    24122    0.018    0.000    0.021    0.000 transitions.py:138(winning_rule)
+     1051    0.001    0.000    0.020    0.000 main.py:270(__init__)
+     1051    0.019    0.000    0.019    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+
+
+         2178719 function calls (1902815 primitive calls) in 1.498 seconds
+
+   Ordered by: cumulative time
+   List reduced from 184 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.083    0.083    1.658    1.658 semantic_v2.py:439(verify_semantic)
+    46241    0.066    0.000    1.506    0.000 semantic_v2.py:233(step)
+    46242    0.019    0.000    0.947    0.000 transitions.py:289(step)
+    46242    0.114    0.000    0.928    0.000 transitions.py:301(_step)
+    46242    0.186    0.000    0.486    0.000 semantic_checks.py:293(edge)
+323301/93218    0.264    0.000    0.467    0.000 expressions.py:66(evaluate)
+34172/26124    0.018    0.000    0.330    0.000 {built-in method builtins.all}
+106011/83565    0.034    0.000    0.316    0.000 expressions.py:76(<genexpr>)
+     7884    0.114    0.000    0.287    0.000 transitions.py:199(_effects)
+   109148    0.067    0.000    0.124    0.000 expressions.py:33(_check)
+    15768    0.058    0.000    0.124    0.000 semantic_checks.py:48(total)
+    27714    0.023    0.000    0.103    0.000 semantic_checks.py:30(env)
+    31277    0.088    0.000    0.093    0.000 transitions.py:106(snapshot)
+     7884    0.062    0.000    0.090    0.000 transitions.py:239(_commit)
+    11173    0.005    0.000    0.052    0.000 {built-in method builtins.any}
+    19459    0.005    0.000    0.047    0.000 expressions.py:78(<genexpr>)
+   184965    0.037    0.000    0.037    0.000 semantic_checks.py:282(matches)
+    90681    0.016    0.000    0.028    0.000 {method 'get' of 'dict' objects}
+   299859    0.024    0.000    0.024    0.000 typing.py:2287(cast)
+    22858    0.016    0.000    0.024    0.000 schema.py:366(in_domain)
+    50107    0.016    0.000    0.023    0.000 semantic_v2.py:461(check_time)
+     1030    0.003    0.000    0.019    0.000 semantic_checks.py:67(fact)
+    88221    0.017    0.000    0.017    0.000 {built-in method builtins.isinstance}
+    93475    0.016    0.000    0.016    0.000 expressions.py:27(_integer)
+     1051    0.001    0.000    0.016    0.000 main.py:270(__init__)
+10169/2034    0.010    0.000    0.016    0.000 expressions.py:59(refs)
+     4058    0.004    0.000    0.016    0.000 semantic_checks.py:44(prefix)
+     1051    0.015    0.000    0.015    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+    94608    0.013    0.000    0.013    0.000 transitions.py:280(<genexpr>)
+12211/6100    0.005    0.000    0.013    0.000 expressions.py:64(<genexpr>)
+
+
+         3811909 function calls (3429704 primitive calls) in 2.730 seconds
+
+   Ordered by: cumulative time
+   List reduced from 266 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.091    0.091    2.912    2.912 semantic_v2.py:437(verify_semantic)
+    31824    0.067    0.000    2.706    0.000 semantic_v2.py:231(step)
+    63854    0.040    0.000    2.087    0.000 transitions.py:260(step)
+    63854    0.427    0.000    2.046    0.000 transitions.py:272(_step)
+493453/162136    0.432    0.000    0.816    0.000 expressions.py:66(evaluate)
+     5149    0.068    0.000    0.559    0.000 semantic_reference.py:367(compare)
+42281/30495    0.023    0.000    0.494    0.000 {built-in method builtins.all}
+154751/121917    0.048    0.000    0.479    0.000 expressions.py:76(<genexpr>)
+    10801    0.145    0.000    0.374    0.000 transitions.py:186(_effects)
+    72406    0.085    0.000    0.345    0.000 semantic_reference.py:323(difference)
+   226338    0.139    0.000    0.265    0.000 expressions.py:33(_check)
+    84789    0.236    0.000    0.249    0.000 transitions.py:93(snapshot)
+    10418    0.067    0.000    0.188    0.000 board_types.py:165(rule_locations)
+    10801    0.088    0.000    0.134    0.000 transitions.py:226(_commit)
+    82446    0.032    0.000    0.120    0.000 {built-in method builtins.any}
+    17842    0.031    0.000    0.110    0.000 board_types.py:153(location)
+    23479    0.014    0.000    0.106    0.000 main.py:270(__init__)
+    23480    0.092    0.000    0.092    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+    10458    0.019    0.000    0.081    0.000 transitions.py:164(terminal)
+    27322    0.007    0.000    0.080    0.000 expressions.py:78(<genexpr>)
+    63854    0.078    0.000    0.078    0.000 <string>:2(__init__)
+    31825    0.022    0.000    0.046    0.000 semantic_v2.py:562(save)
+    74312    0.042    0.000    0.042    0.000 transitions.py:112(_env)
+    17715    0.014    0.000    0.037    0.000 {method 'extend' of 'list' objects}
+   229289    0.036    0.000    0.036    0.000 {built-in method builtins.isinstance}
+    27417    0.022    0.000    0.033    0.000 schema.py:366(in_domain)
+   381625    0.032    0.000    0.032    0.000 typing.py:2287(cast)
+    41112    0.026    0.000    0.030    0.000 transitions.py:138(winning_rule)
+   144998    0.028    0.000    0.028    0.000 board_types.py:144(precise)
+    53053    0.026    0.000    0.026    0.000 transitions.py:40(__init__)
+
+
+         2727174 function calls (2344969 primitive calls) in 1.855 seconds
+
+   Ordered by: cumulative time
+   List reduced from 259 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.072    0.072    1.996    1.996 semantic_v2.py:439(verify_semantic)
+    31824    0.055    0.000    1.815    0.000 semantic_v2.py:233(step)
+    63854    0.025    0.000    1.253    0.000 transitions.py:289(step)
+    63854    0.148    0.000    1.227    0.000 transitions.py:301(_step)
+434709/103392    0.369    0.000    0.659    0.000 expressions.py:66(evaluate)
+     5149    0.062    0.000    0.510    0.000 semantic_reference.py:367(compare)
+42281/30495    0.022    0.000    0.476    0.000 {built-in method builtins.all}
+154751/121917    0.044    0.000    0.462    0.000 expressions.py:76(<genexpr>)
+    10801    0.132    0.000    0.351    0.000 transitions.py:199(_effects)
+    72406    0.077    0.000    0.300    0.000 semantic_reference.py:323(difference)
+   167594    0.097    0.000    0.182    0.000 expressions.py:33(_check)
+    10418    0.061    0.000    0.159    0.000 board_types.py:165(rule_locations)
+    10801    0.078    0.000    0.114    0.000 transitions.py:239(_commit)
+    17842    0.026    0.000    0.087    0.000 board_types.py:153(location)
+    23479    0.013    0.000    0.085    0.000 main.py:270(__init__)
+    18592    0.008    0.000    0.082    0.000 {built-in method builtins.any}
+    10458    0.019    0.000    0.082    0.000 transitions.py:177(terminal)
+    26045    0.073    0.000    0.077    0.000 transitions.py:106(snapshot)
+    27322    0.007    0.000    0.074    0.000 expressions.py:78(<genexpr>)
+    23480    0.072    0.000    0.072    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+    63854    0.065    0.000    0.065    0.000 <string>:2(__init__)
+    31825    0.022    0.000    0.043    0.000 semantic_v2.py:564(save)
+    17715    0.014    0.000    0.035    0.000 {method 'extend' of 'list' objects}
+    27417    0.020    0.000    0.030    0.000 schema.py:366(in_domain)
+   176236    0.028    0.000    0.028    0.000 {built-in method builtins.isinstance}
+   144998    0.027    0.000    0.027    0.000 board_types.py:144(precise)
+   322881    0.026    0.000    0.026    0.000 typing.py:2287(cast)
+    24796    0.011    0.000    0.024    0.000 {method 'get' of 'dict' objects}
+   134081    0.023    0.000    0.023    0.000 expressions.py:27(_integer)
+        8    0.000    0.000    0.018    0.002 semantic_v2.py:278(attach)

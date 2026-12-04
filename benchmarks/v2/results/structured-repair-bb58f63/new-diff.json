@@ -1,0 +1,501 @@
+{
+  "panel": "new",
+  "baseline": "ed42483d4a55bbadd94514487870497171680885",
+  "candidate": "bb58f632774a73d479fe1736e5802ade91f046ce",
+  "input_sha256": "6f37f23999c5409961797e513ece13170fe6a4c6d64c2b5ea93c1724d670c5f3",
+  "contract_sha256": "ccecfb13153523d7a2683a8ef3810aeee892aa1ff39eb60e8278da8c747240d3",
+  "raw_sha256": [
+    "c3a056bc8c55908b512684ef88da15fe6884ead5d495dd91271a35306d650b73",
+    "d97b9040ee793e3409be25a36b485cddfbd911980b2249dbf7170b695bb7e3b6"
+  ],
+  "splits": {
+    "all": {
+      "rules": {
+        "counts": {
+          "all_recall": [
+            2,
+            7
+          ],
+          "eligible_recall": [
+            2,
+            2
+          ],
+          "precision": [
+            2,
+            2
+          ],
+          "finding_precision": [
+            3,
+            3
+          ],
+          "normal_fpr": [
+            0,
+            5
+          ],
+          "cause": [
+            0,
+            7
+          ],
+          "repair": [
+            0,
+            7
+          ],
+          "replay": [
+            3,
+            3
+          ],
+          "product_accepted_preservation": [
+            0,
+            0
+          ],
+          "uncertain_fraction": [
+            1,
+            12
+          ]
+        },
+        "changes": {}
+      },
+      "intent": {
+        "counts": {
+          "all_recall": [
+            7,
+            7
+          ],
+          "eligible_recall": [
+            2,
+            2
+          ],
+          "precision": [
+            7,
+            7
+          ],
+          "finding_precision": [
+            10,
+            10
+          ],
+          "normal_fpr": [
+            0,
+            5
+          ],
+          "cause": [
+            6,
+            7
+          ],
+          "repair": [
+            4,
+            7
+          ],
+          "replay": [
+            10,
+            10
+          ],
+          "product_accepted_preservation": [
+            4,
+            4
+          ],
+          "uncertain_fraction": [
+            1,
+            12
+          ]
+        },
+        "changes": {
+          "repair": [
+            [
+              0,
+              7
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "product_accepted_preservation": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "product_accepted": [
+            0,
+            4
+          ],
+          "repair_decisions": [
+            {
+              "NEEDS_PROTECTION_EVIDENCE": 5,
+              "NO_WITNESS": 4,
+              "INCONCLUSIVE": 1,
+              "NO_VERIFIED_CANDIDATE": 2
+            },
+            {
+              "CANDIDATES": 4,
+              "NO_WITNESS": 4,
+              "INCONCLUSIVE": 1,
+              "NO_VERIFIED_CANDIDATE": 2,
+              "NEEDS_PROTECTION_EVIDENCE": 1
+            }
+          ]
+        }
+      },
+      "reference": {
+        "counts": {
+          "all_recall": [
+            7,
+            7
+          ],
+          "eligible_recall": [
+            2,
+            2
+          ],
+          "precision": [
+            7,
+            7
+          ],
+          "finding_precision": [
+            11,
+            11
+          ],
+          "normal_fpr": [
+            0,
+            5
+          ],
+          "cause": [
+            7,
+            7
+          ],
+          "repair": [
+            7,
+            7
+          ],
+          "replay": [
+            11,
+            11
+          ],
+          "product_accepted_preservation": [
+            7,
+            7
+          ],
+          "uncertain_fraction": [
+            0,
+            12
+          ]
+        },
+        "changes": {}
+      }
+    },
+    "dev": {
+      "rules": {
+        "counts": {
+          "all_recall": [
+            1,
+            4
+          ],
+          "eligible_recall": [
+            1,
+            1
+          ],
+          "precision": [
+            1,
+            1
+          ],
+          "finding_precision": [
+            1,
+            1
+          ],
+          "normal_fpr": [
+            0,
+            3
+          ],
+          "cause": [
+            0,
+            4
+          ],
+          "repair": [
+            0,
+            4
+          ],
+          "replay": [
+            1,
+            1
+          ],
+          "product_accepted_preservation": [
+            0,
+            0
+          ],
+          "uncertain_fraction": [
+            1,
+            7
+          ]
+        },
+        "changes": {}
+      },
+      "intent": {
+        "counts": {
+          "all_recall": [
+            4,
+            4
+          ],
+          "eligible_recall": [
+            1,
+            1
+          ],
+          "precision": [
+            4,
+            4
+          ],
+          "finding_precision": [
+            7,
+            7
+          ],
+          "normal_fpr": [
+            0,
+            3
+          ],
+          "cause": [
+            4,
+            4
+          ],
+          "repair": [
+            4,
+            4
+          ],
+          "replay": [
+            7,
+            7
+          ],
+          "product_accepted_preservation": [
+            4,
+            4
+          ],
+          "uncertain_fraction": [
+            1,
+            7
+          ]
+        },
+        "changes": {
+          "repair": [
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "product_accepted_preservation": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "product_accepted": [
+            0,
+            4
+          ],
+          "repair_decisions": [
+            {
+              "NEEDS_PROTECTION_EVIDENCE": 4,
+              "NO_WITNESS": 2,
+              "INCONCLUSIVE": 1
+            },
+            {
+              "CANDIDATES": 4,
+              "NO_WITNESS": 2,
+              "INCONCLUSIVE": 1
+            }
+          ]
+        }
+      },
+      "reference": {
+        "counts": {
+          "all_recall": [
+            4,
+            4
+          ],
+          "eligible_recall": [
+            1,
+            1
+          ],
+          "precision": [
+            4,
+            4
+          ],
+          "finding_precision": [
+            7,
+            7
+          ],
+          "normal_fpr": [
+            0,
+            3
+          ],
+          "cause": [
+            4,
+            4
+          ],
+          "repair": [
+            4,
+            4
+          ],
+          "replay": [
+            7,
+            7
+          ],
+          "product_accepted_preservation": [
+            4,
+            4
+          ],
+          "uncertain_fraction": [
+            0,
+            7
+          ]
+        },
+        "changes": {}
+      }
+    },
+    "validation": {
+      "rules": {
+        "counts": {
+          "all_recall": [
+            1,
+            3
+          ],
+          "eligible_recall": [
+            1,
+            1
+          ],
+          "precision": [
+            1,
+            1
+          ],
+          "finding_precision": [
+            2,
+            2
+          ],
+          "normal_fpr": [
+            0,
+            2
+          ],
+          "cause": [
+            0,
+            3
+          ],
+          "repair": [
+            0,
+            3
+          ],
+          "replay": [
+            2,
+            2
+          ],
+          "product_accepted_preservation": [
+            0,
+            0
+          ],
+          "uncertain_fraction": [
+            0,
+            5
+          ]
+        },
+        "changes": {}
+      },
+      "intent": {
+        "counts": {
+          "all_recall": [
+            3,
+            3
+          ],
+          "eligible_recall": [
+            1,
+            1
+          ],
+          "precision": [
+            3,
+            3
+          ],
+          "finding_precision": [
+            3,
+            3
+          ],
+          "normal_fpr": [
+            0,
+            2
+          ],
+          "cause": [
+            2,
+            3
+          ],
+          "repair": [
+            0,
+            3
+          ],
+          "replay": [
+            3,
+            3
+          ],
+          "product_accepted_preservation": [
+            0,
+            0
+          ],
+          "uncertain_fraction": [
+            0,
+            5
+          ]
+        },
+        "changes": {}
+      },
+      "reference": {
+        "counts": {
+          "all_recall": [
+            3,
+            3
+          ],
+          "eligible_recall": [
+            1,
+            1
+          ],
+          "precision": [
+            3,
+            3
+          ],
+          "finding_precision": [
+            4,
+            4
+          ],
+          "normal_fpr": [
+            0,
+            2
+          ],
+          "cause": [
+            3,
+            3
+          ],
+          "repair": [
+            3,
+            3
+          ],
+          "replay": [
+            4,
+            4
+          ],
+          "product_accepted_preservation": [
+            3,
+            3
+          ],
+          "uncertain_fraction": [
+            0,
+            5
+          ]
+        },
+        "changes": {}
+      }
+    }
+  }
+}

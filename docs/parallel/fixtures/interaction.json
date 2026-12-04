@@ -1,0 +1,771 @@
+{
+  "format": "rulebreak.analysis-result.v1",
+  "candidate": {
+    "model_id": "table",
+    "source_sha256": "9fe4d36efc95bbf0f74c7791f3a6e72b54bbf768c2b100900503c3dc296f92f7",
+    "initial": {
+      "east": {
+        "state": {
+          "bank": 1,
+          "pieces": 0,
+          "stage": 0,
+          "turn": "east"
+        },
+        "reward": 0,
+        "contribution": {
+          "work": 0
+        },
+        "terminal": false
+      }
+    }
+  },
+  "reference": null,
+  "analysis": {
+    "mode": "intent",
+    "status": "CONFIRMED",
+    "search_extent": "partial",
+    "reason": "all_properties_have_counterexamples",
+    "bounds": {
+      "depth": 32,
+      "states": 12000,
+      "seconds": 5.0,
+      "transitions": 100000
+    },
+    "candidate_hash": "5dfc5cae229f2296dd8f8b377b93a216a24f20dc03cb40021e9341a9cc09cacb",
+    "reference_hash": null,
+    "states": 3,
+    "transitions": 6,
+    "coverage": {
+      "duty": 2
+    },
+    "witness": {
+      "condition": {
+        "criterion": "interaction",
+        "prerequisite_actions": [
+          "prepare"
+        ],
+        "id": "duty",
+        "kind": "transition",
+        "basis": "intent",
+        "source": "User-supplied property",
+        "expect": "post_pieces == pre_pieces + 1",
+        "when": true,
+        "actor": null,
+        "action": "finish",
+        "params": {},
+        "within": null,
+        "exempt_when": false,
+        "fields": [],
+        "weights": {},
+        "balance": 0,
+        "limit": null,
+        "reset_action": null
+      },
+      "certainty": "CONFIRMED",
+      "kind": "interaction",
+      "property_id": "duty",
+      "basis": "intent",
+      "source": "User-supplied property",
+      "actor": "east",
+      "moves": [
+        {
+          "actor": "east",
+          "action": "prepare",
+          "params": {}
+        },
+        {
+          "actor": "east",
+          "action": "finish",
+          "params": {
+            "slot": "left"
+          }
+        }
+      ],
+      "reference_moves": [],
+      "expected": true,
+      "actual": false,
+      "observed": {
+        "step_reason": "ALLOWED",
+        "prerequisites_met": true,
+        "pre_pieces": 0,
+        "post_pieces": 2
+      },
+      "locations": [
+        {
+          "side": "intent",
+          "path": [
+            "properties",
+            0
+          ],
+          "line": null,
+          "column": null
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            1,
+            "effects",
+            1,
+            "value"
+          ],
+          "line": 53,
+          "column": 12
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            1,
+            "guard"
+          ],
+          "line": 48,
+          "column": 10
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          "line": 45,
+          "column": 12
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            0,
+            "guard"
+          ],
+          "line": 42,
+          "column": 10
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "state",
+            "stage",
+            "initial"
+          ],
+          "line": 11,
+          "column": 14
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "state",
+            "pieces",
+            "initial"
+          ],
+          "line": 17,
+          "column": 14
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            1,
+            "id"
+          ],
+          "line": 47,
+          "column": 7
+        }
+      ],
+      "causes": [
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            1,
+            "effects",
+            1,
+            "value"
+          ],
+          "line": 53,
+          "column": 12
+        }
+      ],
+      "trace": [
+        {
+          "allowed": true,
+          "reason": "ALLOWED",
+          "before": {
+            "east": {
+              "state": {
+                "bank": 1,
+                "pieces": 0,
+                "stage": 0,
+                "turn": "east"
+              },
+              "reward": 0,
+              "contribution": {
+                "work": 0
+              },
+              "terminal": false
+            }
+          },
+          "after": {
+            "east": {
+              "state": {
+                "bank": 1,
+                "pieces": 0,
+                "stage": 1,
+                "turn": "east"
+              },
+              "reward": 0,
+              "contribution": {
+                "work": 0
+              },
+              "terminal": false
+            }
+          }
+        },
+        {
+          "allowed": true,
+          "reason": "ALLOWED",
+          "before": {
+            "east": {
+              "state": {
+                "bank": 1,
+                "pieces": 0,
+                "stage": 1,
+                "turn": "east"
+              },
+              "reward": 0,
+              "contribution": {
+                "work": 0
+              },
+              "terminal": false
+            }
+          },
+          "after": {
+            "east": {
+              "state": {
+                "bank": 0,
+                "pieces": 2,
+                "stage": 2,
+                "turn": "west"
+              },
+              "reward": 1,
+              "contribution": {
+                "work": 0
+              },
+              "terminal": true
+            }
+          }
+        }
+      ],
+      "reference_trace": [],
+      "initial": {
+        "east": {
+          "state": {
+            "bank": 1,
+            "pieces": 0,
+            "stage": 0,
+            "turn": "east"
+          },
+          "reward": 0,
+          "contribution": {
+            "work": 0
+          },
+          "terminal": false
+        }
+      },
+      "reference_initial": {},
+      "loop_start": null,
+      "certificate": null
+    },
+    "dependent_observations": {},
+    "findings": [
+      {
+        "condition": {
+          "criterion": "interaction",
+          "prerequisite_actions": [
+            "prepare"
+          ],
+          "id": "duty",
+          "kind": "transition",
+          "basis": "intent",
+          "source": "User-supplied property",
+          "expect": "post_pieces == pre_pieces + 1",
+          "when": true,
+          "actor": null,
+          "action": "finish",
+          "params": {},
+          "within": null,
+          "exempt_when": false,
+          "fields": [],
+          "weights": {},
+          "balance": 0,
+          "limit": null,
+          "reset_action": null
+        },
+        "certainty": "CONFIRMED",
+        "kind": "interaction",
+        "property_id": "duty",
+        "basis": "intent",
+        "source": "User-supplied property",
+        "actor": "east",
+        "moves": [
+          {
+            "actor": "east",
+            "action": "prepare",
+            "params": {}
+          },
+          {
+            "actor": "east",
+            "action": "finish",
+            "params": {
+              "slot": "left"
+            }
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "observed": {
+          "step_reason": "ALLOWED",
+          "prerequisites_met": true,
+          "pre_pieces": 0,
+          "post_pieces": 2
+        },
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              1,
+              "effects",
+              1,
+              "value"
+            ],
+            "line": 53,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              1,
+              "guard"
+            ],
+            "line": 48,
+            "column": 10
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              0,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 45,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              0,
+              "guard"
+            ],
+            "line": 42,
+            "column": 10
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "state",
+              "stage",
+              "initial"
+            ],
+            "line": 11,
+            "column": 14
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "state",
+              "pieces",
+              "initial"
+            ],
+            "line": 17,
+            "column": 14
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              1,
+              "id"
+            ],
+            "line": 47,
+            "column": 7
+          }
+        ],
+        "causes": [
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              1,
+              "effects",
+              1,
+              "value"
+            ],
+            "line": 53,
+            "column": 12
+          }
+        ],
+        "trace": [
+          {
+            "allowed": true,
+            "reason": "ALLOWED",
+            "before": {
+              "east": {
+                "state": {
+                  "bank": 1,
+                  "pieces": 0,
+                  "stage": 0,
+                  "turn": "east"
+                },
+                "reward": 0,
+                "contribution": {
+                  "work": 0
+                },
+                "terminal": false
+              }
+            },
+            "after": {
+              "east": {
+                "state": {
+                  "bank": 1,
+                  "pieces": 0,
+                  "stage": 1,
+                  "turn": "east"
+                },
+                "reward": 0,
+                "contribution": {
+                  "work": 0
+                },
+                "terminal": false
+              }
+            }
+          },
+          {
+            "allowed": true,
+            "reason": "ALLOWED",
+            "before": {
+              "east": {
+                "state": {
+                  "bank": 1,
+                  "pieces": 0,
+                  "stage": 1,
+                  "turn": "east"
+                },
+                "reward": 0,
+                "contribution": {
+                  "work": 0
+                },
+                "terminal": false
+              }
+            },
+            "after": {
+              "east": {
+                "state": {
+                  "bank": 0,
+                  "pieces": 2,
+                  "stage": 2,
+                  "turn": "west"
+                },
+                "reward": 1,
+                "contribution": {
+                  "work": 0
+                },
+                "terminal": true
+              }
+            }
+          }
+        ],
+        "reference_trace": [],
+        "initial": {
+          "east": {
+            "state": {
+              "bank": 1,
+              "pieces": 0,
+              "stage": 0,
+              "turn": "east"
+            },
+            "reward": 0,
+            "contribution": {
+              "work": 0
+            },
+            "terminal": false
+          }
+        },
+        "reference_initial": {},
+        "loop_start": null,
+        "certificate": null
+      }
+    ],
+    "impacts": [
+      {
+        "severity": "medium",
+        "reason": "observable_rule_violation"
+      }
+    ],
+    "evidence_hashes": [
+      "75315ff58586ab847771081aca04a24e1392f307a16e8f516cb43cf3c43fcf98"
+    ]
+  },
+  "finding_details": [
+    {
+      "finding_id": "finding-75315ff58586ab847771081aca04a24e1392f307a16e8f516cb43cf3c43fcf98",
+      "evidence_sha256": "75315ff58586ab847771081aca04a24e1392f307a16e8f516cb43cf3c43fcf98",
+      "violation_step": 2,
+      "candidate_steps": [
+        {
+          "execution": {
+            "guard": true,
+            "effects": [
+              {
+                "rule_id": "prepare.effects.0",
+                "condition": true,
+                "fired": true,
+                "reward_delta": 0,
+                "contribution_delta": {},
+                "assignment": [
+                  "stage",
+                  1
+                ]
+              }
+            ]
+          },
+          "targets": [],
+          "changed_state_variables": {
+            "east": [
+              "stage"
+            ]
+          },
+          "locations": [
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                0,
+                "id"
+              ],
+              "line": 41,
+              "column": 7
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                0,
+                "guard"
+              ],
+              "line": 42,
+              "column": 10
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                0,
+                "effects",
+                0
+              ],
+              "line": 44,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "execution": {
+            "guard": true,
+            "effects": [
+              {
+                "rule_id": "finish.effects.0",
+                "condition": true,
+                "fired": true,
+                "reward_delta": 0,
+                "contribution_delta": {},
+                "assignment": [
+                  "stage",
+                  2
+                ]
+              },
+              {
+                "rule_id": "finish.effects.1",
+                "condition": true,
+                "fired": true,
+                "reward_delta": 0,
+                "contribution_delta": {},
+                "assignment": [
+                  "pieces",
+                  2
+                ]
+              },
+              {
+                "rule_id": "finish.effects.2",
+                "condition": true,
+                "fired": true,
+                "reward_delta": 0,
+                "contribution_delta": {},
+                "assignment": [
+                  "bank",
+                  0
+                ]
+              },
+              {
+                "rule_id": "finish.effects.3",
+                "condition": true,
+                "fired": true,
+                "reward_delta": 0,
+                "contribution_delta": {},
+                "assignment": [
+                  "turn",
+                  "west"
+                ]
+              },
+              {
+                "rule_id": "finish.effects.4",
+                "condition": true,
+                "fired": true,
+                "reward_delta": 1,
+                "contribution_delta": {},
+                "assignment": null
+              }
+            ]
+          },
+          "targets": [
+            {
+              "role": "destination",
+              "parameter": "slot",
+              "value": "left"
+            }
+          ],
+          "changed_state_variables": {
+            "east": [
+              "bank",
+              "pieces",
+              "stage",
+              "turn"
+            ]
+          },
+          "locations": [
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                1,
+                "id"
+              ],
+              "line": 47,
+              "column": 7
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                1,
+                "guard"
+              ],
+              "line": 48,
+              "column": 10
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                1,
+                "effects",
+                0
+              ],
+              "line": 50,
+              "column": 5
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                1,
+                "effects",
+                1
+              ],
+              "line": 52,
+              "column": 5
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                1,
+                "effects",
+                2
+              ],
+              "line": 54,
+              "column": 5
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                1,
+                "effects",
+                3
+              ],
+              "line": 56,
+              "column": 5
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                1,
+                "effects",
+                4
+              ],
+              "line": 58,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "input": {
+    "source": "schema_version: 1\nid: table\nactors:\n- east\nstate:\n  stage:\n    type: int\n    scope: shared\n    min: 0\n    max: 2\n    initial: 0\n  pieces:\n    type: int\n    scope: shared\n    min: 0\n    max: 2\n    initial: 0\n  bank:\n    type: int\n    scope: shared\n    min: 0\n    max: 2\n    initial: 1\n  turn:\n    type: enum\n    scope: shared\n    values:\n    - east\n    - west\n    initial: east\nreward:\n  min: 0\n  max: 3\n  initial: 0\ncontribution:\n  work:\n    min: 0\n    max: 1\n    initial: 0\nactions:\n- id: prepare\n  guard: stage == 0\n  effects:\n  - set: stage\n    value: 1\n  target_bindings: {}\n- id: finish\n  guard: stage == 1\n  effects:\n  - set: stage\n    value: 2\n  - set: pieces\n    value: 2\n  - set: bank\n    value: 0\n  - set: turn\n    value: '''west'''\n  - add_reward: 1\n  params:\n    slot:\n      type: enum\n      values:\n      - left\n      - right\n      initial: left\n  target_bindings:\n    destination: slot\nnormal_actions: []\nterminal: stage == 2\n",
+    "contract": {
+      "mode": "intent",
+      "properties": [
+        {
+          "id": "duty",
+          "kind": "transition",
+          "action": "finish",
+          "expect": "post_pieces == pre_pieces + 1",
+          "criterion": "interaction",
+          "prerequisite_actions": [
+            "prepare"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -85,7 +85,7 @@ export default function GoldenEditor({
   };
   return (
     <Panel
-      title="보호 시나리오"
+      title="실행 시나리오"
       trail={
         <div className="action-row">
           <span className="count">{rows.length}</span>
@@ -104,7 +104,7 @@ export default function GoldenEditor({
             <Icon name="verify" size={15} />
             <div className="grow">
               <strong>{g.id || "ID 입력 필요"}</strong>
-              <small>{g.intent || "보호할 행동의 의도를 입력하세요."}</small>
+              <small>{g.intent || "시나리오의 목적을 입력하세요."}</small>
             </div>
             <button
               disabled={disabled || !model}
@@ -116,8 +116,8 @@ export default function GoldenEditor({
           </div>
         ))
       ) : (
-        <Empty title="보호 시나리오가 없습니다">
-          수정 뒤에도 유지해야 하는 행동과 기대 보상을 지정하세요.
+        <Empty title="실행 시나리오가 없습니다">
+          시뮬레이터에서 재생할 행동과 기대 결과를 지정하세요.
         </Empty>
       )}
       {undo && (
@@ -165,7 +165,7 @@ export default function GoldenEditor({
             </label>
           </div>
           <label className="field">
-            보호 의도
+            시나리오 목적
             <input
               value={selectedRow.intent}
               maxLength={120}
@@ -174,7 +174,7 @@ export default function GoldenEditor({
                   g.intent = e.target.value;
                 })
               }
-              placeholder="어떤 정상 행동을 보호해야 하나요?"
+              placeholder="이 행동열로 어떤 결과를 확인하나요?"
             />
           </label>
           <h3>행동과 기대 허용 여부</h3>
@@ -307,7 +307,49 @@ export default function GoldenEditor({
               </label>
             ))}
           </div>
-          <h3>보호할 최종 상태</h3>
+          <h3>기대하는 최종 상태</h3>
+          <div className="form-row">
+            <label className="field">
+              기대 종료 상태
+              <select
+                value={
+                  selectedRow.expected.terminal == null
+                    ? ""
+                    : String(selectedRow.expected.terminal)
+                }
+                onChange={(e) =>
+                  edit((g) => {
+                    g.expected.terminal =
+                      e.target.value === ""
+                        ? undefined
+                        : e.target.value === "true";
+                  })
+                }
+              >
+                <option value="">검사 생략</option>
+                <option value="true">종료</option>
+                <option value="false">진행 중</option>
+              </select>
+            </label>
+            <label className="field">
+              참여자의 기대 승패
+              <select
+                value={selectedRow.expected.outcome ?? ""}
+                onChange={(e) =>
+                  edit((g) => {
+                    g.expected.outcome = (e.target.value ||
+                      undefined) as Golden["expected"]["outcome"];
+                  })
+                }
+              >
+                <option value="">검사 생략</option>
+                <option value="undecided">미결정</option>
+                <option value="win">승리</option>
+                <option value="loss">패배</option>
+                <option value="draw">무승부</option>
+              </select>
+            </label>
+          </div>
           {Object.entries(model.state).map(([k, field]) => {
             const included = Object.hasOwn(selectedRow.expected.state || {}, k);
             return (
@@ -325,7 +367,7 @@ export default function GoldenEditor({
                       })
                     }
                   />
-                  {k} 보호
+                  {k} 결과 확인
                 </label>
                 {included && (
                   <DomainInput

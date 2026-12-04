@@ -1,0 +1,19 @@
+# 한 번에 돌 한 개 또는 두 개를 가져가는 행동
+schema_version: 1
+id: take-stones
+actors: [north, south]
+state:
+  stones: { type: int, scope: shared, min: 0, max: 3, initial: 3 }
+reward: { min: 0, max: 3, initial: 0 }
+contribution:
+  plays: { min: 0, max: 3, initial: 0 }
+actions:
+  - id: take
+    params:
+      count: { type: int, min: 1, max: 2, initial: 1 }
+    guard: stones >= count
+    effects:
+      - { set: stones, value: stones - count }
+      - { add_reward: count }
+normal_actions: [take]
+terminal: stones == 0

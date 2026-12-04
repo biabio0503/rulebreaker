@@ -16,9 +16,6 @@ from rulebreak.blame.invariant import invariant_sources
 from rulebreak.dsl.compiler import compile_model
 from rulebreak.dsl.expressions import Scalar
 from rulebreak.engine import Engine, Move
-from rulebreak.patch import GoldenCase
-from rulebreak.patch.board import repair_board
-from rulebreak.patch.compared import repair_against
 from rulebreak.search import Bounds, Hunt, run_hunt
 from rulebreak.verify.board import BoardRequest, replay_board_witness, verify_board
 from rulebreak.verify.board_types import (
@@ -31,6 +28,7 @@ from rulebreak.verify.board_types import (
 from rulebreak.verify.finish import check_finish
 
 router = APIRouter(prefix="/api/v1/board")
+legacy_router = APIRouter(prefix="/api/v1/board")
 _slots = BoundedSemaphore(2)
 Mode = Literal["rules", "intent", "reference"]
 
@@ -275,9 +273,13 @@ def analyze_board(data: BoardInput) -> BoardAnalysis:
         _slots.release()
 
 
-@router.post("/repair")
+@legacy_router.post("/repair")
 def repair(data: BoardInput) -> BoardRepairOutput:
     """Find and verify an invariant-preserving state edit before presenting it."""
+    from rulebreak.patch import GoldenCase
+    from rulebreak.patch.board import repair_board
+    from rulebreak.patch.compared import repair_against
+
     if not _slots.acquire(blocking=False):
         raise Error(429, "BOARD_BUSY", "Another board check is running. Retry shortly.")
     try:

@@ -9,7 +9,9 @@ from pydantic import Field
 
 from rulebreak.api.models import DTO, GoldenStep, Identifier
 from rulebreak.dsl.expressions import Scalar
+from rulebreak.dsl.schema import ResultKind
 from rulebreak.engine import Engine, Move, Trace
+from rulebreak.engine.types import EffectResult
 from rulebreak.search import Bounds, Hunt
 from rulebreak.worker.manager import ENGINE_VERSION
 
@@ -42,6 +44,18 @@ class EffectDTO(DTO):
     contribution_delta: dict[str, int]
     assignment: tuple[str, Scalar] | None
 
+    @classmethod
+    def from_event(cls, e: EffectResult) -> EffectDTO:
+        """Preserve the evaluated condition and committed deltas from one effect."""
+        return cls(
+            rule_id=e.rule_id,
+            condition=e.condition,
+            fired=e.fired,
+            reward_delta=e.reward_delta,
+            contribution_delta=dict(e.contribution_delta),
+            assignment=e.assignment,
+        )
+
 
 class StepDTO(DTO):
     move: GoldenStep
@@ -59,6 +73,9 @@ class Simulation(DTO):
     initial: dict[str, SnapshotDTO]
     steps: list[StepDTO]
     final: dict[str, SnapshotDTO]
+    outcomes: dict[str, ResultKind] = Field(
+        default_factory=dict, exclude_if=lambda value: not value
+    )
 
 
 class HuntRequest(DTO):
@@ -93,17 +110,7 @@ def simulation(engine: Engine, trace: Trace) -> Simulation:
                 reason=step.reason,
                 detail=step.detail,
                 guard=step.guard,
-                effects=[
-                    EffectDTO(
-                        rule_id=e.rule_id,
-                        condition=e.condition,
-                        fired=e.fired,
-                        reward_delta=e.reward_delta,
-                        contribution_delta=dict(e.contribution_delta),
-                        assignment=e.assignment,
-                    )
-                    for e in step.effects
-                ],
+                effects=[EffectDTO.from_event(e) for e in step.effects],
                 before=SnapshotDTO.model_validate(engine.snapshot(step.before, actor))
                 if actor in engine.actors
                 else None,
@@ -115,6 +122,11 @@ def simulation(engine: Engine, trace: Trace) -> Simulation:
     return Simulation(
         revision_hash=engine.compiled.digest,
         steps=steps,
+        outcomes={
+            actor: result
+            for actor in engine.actors
+            if (result := engine.outcome(trace.final, actor))
+        },
         initial={
             a: SnapshotDTO.model_validate(engine.snapshot(engine.initial, a))
             for a in engine.actors
@@ -182,7 +194,7 @@ def hunt_wire(hunt: Hunt, engine: Engine) -> dict[str, Any]:
         ],
         "violations": [
             {"rule_id": key, "moves": [wire_move(m).model_dump() for m in moves]}
-            for key, moves in hunt.violations.items()
+            for key, moves in (hunt.shortest_violations or hunt.violations).items()
         ],
     }
 

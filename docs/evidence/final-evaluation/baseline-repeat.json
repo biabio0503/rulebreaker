@@ -1,0 +1,44 @@
+{
+  "crosswalk-dev": {
+    "identical_predictions": 270,
+    "identical_witnesses": 367,
+    "identical_graded_rows": 270,
+    "target_matches": 54,
+    "exact_registered_cause": 11
+  },
+  "v2-dev": {
+    "identical_predictions": 21,
+    "identical_witnesses": 16,
+    "identical_graded_rows": 21,
+    "target_matches": 9,
+    "exact_registered_cause": 8
+  },
+  "v1-dev": {
+    "identical_predictions": 90,
+    "identical_witnesses": 36,
+    "identical_graded_rows": 90,
+    "target_matches": 28,
+    "exact_registered_cause": 2
+  },
+  "crosswalk-validation": {
+    "identical_predictions": 90,
+    "identical_witnesses": 83,
+    "identical_graded_rows": 90,
+    "target_matches": 14,
+    "exact_registered_cause": 7
+  },
+  "v2-validation": {
+    "identical_predictions": 15,
+    "identical_witnesses": 10,
+    "identical_graded_rows": 15,
+    "target_matches": 7,
+    "exact_registered_cause": 6
+  },
+  "v1-validation": {
+    "identical_predictions": 30,
+    "identical_witnesses": 9,
+    "identical_graded_rows": 30,
+    "target_matches": 4,
+    "exact_registered_cause": 0
+  }
+}

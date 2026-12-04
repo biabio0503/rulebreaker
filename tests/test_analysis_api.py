@@ -54,8 +54,8 @@ def test_saved_pair_graph_and_failure_response(lab):
     assert graph["cycles"] and not graph["truncated"]
 
 
-def test_patch_results_from_same_revision_only(lab):
-    client, project = lab
+def test_patch_results_from_same_revision_only(legacy_lab):
+    client, project = legacy_lab
     base = project["head_id"]
     hunt = wait_job(
         client, client.post("/api/v1/runs/hunt", json={"revision_id": base})
@@ -84,8 +84,8 @@ def test_patch_results_from_same_revision_only(lab):
     assert client.get(f"/api/v1/projects/{project['id']}").json()["head_id"] == base
 
 
-def test_verified_patch_explicit_apply_and_restore(lab):
-    client, project = lab
+def test_verified_patch_explicit_apply_and_restore(legacy_lab):
+    client, project = legacy_lab
     base = project["head_id"]
     hunt = wait_job(
         client, client.post("/api/v1/runs/hunt", json={"revision_id": base})
@@ -129,8 +129,8 @@ def test_verified_patch_explicit_apply_and_restore(lab):
     )
 
 
-def test_previous_engine_results_remain_readable_but_require_a_fresh_proof(lab):
-    client, project = lab
+def test_previous_engine_results_remain_readable_but_require_a_fresh_proof(legacy_lab):
+    client, project = legacy_lab
     repository = client.app.state.store
     old = repository.new_job("verify", project["head_id"], {"depth": 8}, 0, "0.1.0")
     response = client.post(

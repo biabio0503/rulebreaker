@@ -21,7 +21,7 @@ NPM_FOLDERS = ("frontend", "frontend/scripts/contracts")
 MIT_HASH = "4c6ffa9d8dc3e92629671f1918e20a4255536dfc2909ab13ba2247863197d3d0"
 
 USES = {
-    "Python runtime": "Python API, validation, server and local model adapter",
+    "Python runtime": "Python API, validation and server",
     "Python dev": "Python testing, static checks, audit and their dependencies",
     "Python build": "PEP 517 build backend and distribution metadata",
     "Frontend runtime": "Browser application, rendering and API response validation",

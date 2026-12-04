@@ -15,10 +15,12 @@ import httpx
 
 from rulebreak.dsl.schema import Model
 
+from . import structured_board
 from .templates import Draft, candidate, contains_reward_clause, draft_text, manual
 
 MAX_BODY = 256 * 1024
 TIMEOUT = 30.0
+BOARD_TIMEOUT = 120.0
 SLOTS = BoundedSemaphore(1)
 TOPICS = {
     "attendance": r"출석|attendance",
@@ -59,9 +61,15 @@ def client_for(url: str) -> httpx.AsyncClient:
 
 
 async def bounded_json(
-    client: httpx.AsyncClient, path: str, data: dict[str, Any]
+    client: httpx.AsyncClient,
+    path: str,
+    data: dict[str, Any],
+    *,
+    timeout: float | None = None,
 ) -> dict[str, Any]:
-    async with client.stream("POST", path, json=data) as response:
+    async with client.stream(
+        "POST", path, json=data, timeout=timeout or TIMEOUT
+    ) as response:
         if (
             response.status_code != 200
             or response.headers.get("content-encoding", "identity").lower()
@@ -88,7 +96,8 @@ async def generate(
     host: str, port: int, model: str, request: dict[str, Any]
 ) -> dict[str, Any]:
     authority = f"[{host}]:{port}" if ":" in host else f"{host}:{port}"
-    async with asyncio.timeout(TIMEOUT), client_for("http://" + authority) as client:
+    timeout = BOARD_TIMEOUT if isinstance(request.get("format"), dict) else TIMEOUT
+    async with asyncio.timeout(timeout), client_for("http://" + authority) as client:
         info = await bounded_json(
             client, "/api/show", {"model": model, "verbose": False}
         )
@@ -101,7 +110,11 @@ async def generate(
             or not info.get("model_info")
         ):
             raise ValueError("cannot attest local model metadata")
-        envelope = await bounded_json(client, "/api/generate", request)
+        if isinstance(request.get("format"), dict) and "thinking" in info.get(
+            "capabilities", []
+        ):
+            request = {**request, "think": False}
+        envelope = await bounded_json(client, "/api/generate", request, timeout=timeout)
         if (
             envelope.get("remote_host")
             or envelope.get("remote_model")
@@ -115,6 +128,55 @@ async def generate(
         return result
 
 
+async def board_suggestion(host: str, port: int, model: str, text: str) -> Draft:
+    if not SLOTS.acquire(blocking=False):
+        return Draft(
+            [],
+            [],
+            "로컬 모델이 다른 요청을 처리 중입니다.",
+            decision="LIMIT",
+            model=model,
+        )
+    try:
+        body = structured_board.request(text, model)
+        try:
+            proposed = await generate(host, port, model, body)
+        except (OSError, TimeoutError, httpx.HTTPError):
+            return Draft(
+                [],
+                [],
+                "로컬 모델이 응답하지 않았습니다. 서버와 모델 설치를 확인하세요.",
+                decision="UNAVAILABLE",
+                model=model,
+            )
+        return structured_board.translate(text, proposed, model)
+    except (ValueError, TypeError, RecursionError) as exc:
+        # ValidationError may include raw generated contents. Return only fixed
+        # application diagnostics, never provider or validation stack details.
+        message = (
+            str(exc)
+            if type(exc) is ValueError and str(exc).endswith("습니다.")
+            else "구조화 응답의 스키마·출처·실행 검증에 실패했습니다."
+        )
+        return Draft([], [], message, decision="INVALID_OUTPUT", model=model)
+    finally:
+        SLOTS.release()
+
+
+def reward_topics(text: str) -> list[str]:
+    return [
+        tag
+        for tag, pattern in TOPICS.items()
+        if re.search(pattern, text, re.IGNORECASE)
+    ]
+
+
+def is_reward_note(text: str) -> bool:
+    return bool(
+        set(reward_topics(text)) & {"attendance", "volunteer", "quest", "membership"}
+    )
+
+
 async def suggest(text: str, consent: bool) -> Draft:
     if not consent:
         return manual("로컬 모델 사용 동의가 필요합니다.")
@@ -125,11 +187,9 @@ async def suggest(text: str, consent: bool) -> Draft:
         host, port = endpoint(os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434"))
     except ValueError:
         return manual("Ollama 주소를 로컬 루프백 HTTP 주소로 설정하세요.")
-    topics = [
-        tag
-        for tag, pattern in TOPICS.items()
-        if re.search(pattern, text, re.IGNORECASE)
-    ]
+    if not is_reward_note(text):
+        return await board_suggestion(host, port, model, text)
+    topics = reward_topics(text)
     amounts = [
         int(m[1])
         for m in re.finditer(

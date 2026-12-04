@@ -8,12 +8,14 @@ import {
   Metric,
   Panel,
 } from "../components/UI";
+import { downloadText } from "../download";
 import { DomainInput } from "../components/DomainInput";
 import { ledger, StepDetail, Timeline } from "../components/Trace";
 import type { Move, ScreenProps } from "../workspace";
 
 export default function Simulator({
   revision,
+  navigate,
   selection,
   setSelection,
 }: ScreenProps) {
@@ -72,6 +74,33 @@ export default function Simulator({
           eyebrow="ANALYSIS / SIMULATION"
           title="Simulator"
           description="행동을 직접 실행해 각 단계의 상태, 보상, 기여를 확인하세요."
+          actions={
+            <div className="action-row">
+              <button onClick={() => navigate("hunter")}>행동 경로 탐색</button>
+              {trace && (
+                <button
+                  onClick={() =>
+                    downloadText(
+                      revision.ast.id + "-simulation.json",
+                      JSON.stringify(
+                        {
+                          format: "rulebreak.simulation.v1",
+                          revision_id: revision.id,
+                          source: revision.source,
+                          simulation: trace,
+                        },
+                        null,
+                        2,
+                      ),
+                      "application/json",
+                    )
+                  }
+                >
+                  실행 기록 내보내기
+                </button>
+              )}
+            </div>
+          }
         />
         <Panel title="행동 실행">
           <div className="inset">
@@ -140,7 +169,7 @@ export default function Simulator({
               </button>
             </div>
             <label className="field">
-              보호 시나리오 불러오기
+              실행 시나리오 불러오기
               <select
                 value=""
                 onChange={(e) => {
@@ -196,6 +225,16 @@ export default function Simulator({
           <>
             <Metric name="누적 보상" value={trace.final[actor].reward + "점"} />
             <p>{ledger(trace.final[actor].contribution)}</p>
+            {trace.outcomes?.[actor] && (
+              <Metric
+                name="게임 결과"
+                value={
+                  { win: "승리", loss: "패배", draw: "무승부" }[
+                    trace.outcomes[actor]
+                  ]
+                }
+              />
+            )}
           </>
         )}
         <hr />

@@ -1,0 +1,2710 @@
+{
+  "summary": {
+    "intent": {
+      "total": 100,
+      "certified": 22,
+      "upper": 28,
+      "status": {
+        "no_intersecting_obligation": 33,
+        "certified": 22,
+        "no_match_in_closure": 39,
+        "depth_limit": 5,
+        "state_limit": 1
+      }
+    },
+    "reference": {
+      "total": 100,
+      "certified": 32,
+      "upper": 32,
+      "status": {
+        "certified": 32,
+        "no_intersecting_obligation": 62,
+        "no_match_in_closure": 6
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "006ce0cdf3fa50c0",
+      "game": "coup",
+      "split": "validation",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "006ce0cdf3fa50c0",
+      "game": "coup",
+      "split": "validation",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 23,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "claim_assassin",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "waive_challenge",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "block",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "dispute_block",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "show_contessa",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "040ce4ffe55cf331",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "040ce4ffe55cf331",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "042782a3e239067f",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 1,
+      "property": "ascending",
+      "word": [
+        {
+          "actor": "table",
+          "action": "reveal_5_58_57",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "042782a3e239067f",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "06a80cf2db25c461",
+      "game": "othello",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "06a80cf2db25c461",
+      "game": "othello",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "0703bae80699cd2f",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "0703bae80699cd2f",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "07f12bb445ea4fea",
+      "game": "coup",
+      "split": "validation",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 102
+    },
+    {
+      "id": "07f12bb445ea4fea",
+      "game": "coup",
+      "split": "validation",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "091c9d7044648ffc",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 31
+    },
+    {
+      "id": "091c9d7044648ffc",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "0a46c05b97e79d29",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "intent",
+      "status": "depth_limit",
+      "nodes": 8747
+    },
+    {
+      "id": "0a46c05b97e79d29",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 1469,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "build_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "sell_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "build_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "sell_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "build_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "sell_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "build_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "sell_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "build_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "sell_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "build_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "sell_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "build_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "sell_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "sell_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "build_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "sell_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "build_kentucky",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "0ace209294ad5098",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "0ace209294ad5098",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "0b21be0aba425c90",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 2,
+      "property": "houses",
+      "word": [
+        {
+          "actor": "table",
+          "action": "sell_kentucky",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "0b21be0aba425c90",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "0f03340319ed11b5",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 329
+    },
+    {
+      "id": "0f03340319ed11b5",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 25,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "reveal_56_58_57",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "append_0",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "1064cdac29c02398",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "intent",
+      "status": "depth_limit",
+      "nodes": 515
+    },
+    {
+      "id": "1064cdac29c02398",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "11de3fbf65ce3402",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 1,
+      "property": "diamonds",
+      "word": [
+        {
+          "actor": "table",
+          "action": "take_pair",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "11de3fbf65ce3402",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "1237a5772339db7f",
+      "game": "catan",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "1237a5772339db7f",
+      "game": "catan",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "1382dca51872c728",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 24,
+      "property": "tied_survivors",
+      "word": [
+        {
+          "actor": "table",
+          "action": "draw_baron",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "baron",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "score",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "favor",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "1382dca51872c728",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "15d4808723a6185a",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "intent",
+      "status": "depth_limit",
+      "nodes": 1400
+    },
+    {
+      "id": "15d4808723a6185a",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "16570323aa34e836",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 54,
+      "property": "reserve_cap",
+      "word": [
+        {
+          "actor": "table",
+          "action": "reserve_face",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "next_turn",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "reserve_deck",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "next_turn",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "reserve_deck",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "next_turn",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "reserve_deck",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "16570323aa34e836",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "18c0b5e9a9a55e1f",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 3,
+      "property": "red_f6_result",
+      "word": [
+        {
+          "actor": "table",
+          "action": "red_f6",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "18c0b5e9a9a55e1f",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "1b45a66801a9b0e4",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 128
+    },
+    {
+      "id": "1b45a66801a9b0e4",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 7,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "take_pair",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "next_turn",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "take_pair",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "1b8dd41025048a2d",
+      "game": "uno",
+      "split": "dev",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 5,
+      "property": "score_target",
+      "word": [
+        {
+          "actor": "table",
+          "action": "blue_two",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "blue_skip",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "1b8dd41025048a2d",
+      "game": "uno",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "1c89ae59fd3afdab",
+      "game": "coup",
+      "split": "validation",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 69
+    },
+    {
+      "id": "1c89ae59fd3afdab",
+      "game": "coup",
+      "split": "validation",
+      "mode": "reference",
+      "status": "no_match_in_closure",
+      "nodes": 69
+    },
+    {
+      "id": "1fccc69f99156f61",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "1fccc69f99156f61",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "207a1eb1caff68c2",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "207a1eb1caff68c2",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 246,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "reveal_5_58_57",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "choose_0",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "collect_1",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "append_1",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "reveal_next",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "choose_0",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "append_1",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "append_2",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "21cd5c152734f555",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 57
+    },
+    {
+      "id": "21cd5c152734f555",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 50,
+      "property": "terminal",
+      "word": [
+        {
+          "actor": "table",
+          "action": "red_a6",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "gold_e5",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "red_e6",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "gold_f6",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "red_g5",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "2705704b1598d0d5",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 6,
+      "property": "houses",
+      "word": [
+        {
+          "actor": "table",
+          "action": "sell_illinois",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "2705704b1598d0d5",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "2aa993bb16f2f179",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 31
+    },
+    {
+      "id": "2aa993bb16f2f179",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "2b30ffdf7ebf324c",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "2b30ffdf7ebf324c",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 53,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "reveal_5_58_104",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "choose_0",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "collect_1",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "choose_3",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "2c89d741bbb9145b",
+      "game": "catan",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 34
+    },
+    {
+      "id": "2c89d741bbb9145b",
+      "game": "catan",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "2e9f3aedc146289c",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "2e9f3aedc146289c",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 25,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "reveal_56_58_57",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "append_0",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "2fad814e0a774723",
+      "game": "catan",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "2fad814e0a774723",
+      "game": "catan",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "371fc61ac7ca7d2c",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 123
+    },
+    {
+      "id": "371fc61ac7ca7d2c",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "38329682944805f6",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 3,
+      "property": "build_indiana_result",
+      "word": [
+        {
+          "actor": "table",
+          "action": "build_indiana",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "38329682944805f6",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "3875ec54790a1894",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "3875ec54790a1894",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "3cf3155ede93dc19",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "3cf3155ede93dc19",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 16,
+      "property": "terminal",
+      "word": [
+        {
+          "actor": "table",
+          "action": "take_pair",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "next_turn",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "pay_diamond",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "final_response",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "3e5d5b8afb2a4afa",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 88
+    },
+    {
+      "id": "3e5d5b8afb2a4afa",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "40dd34a10b3c9276",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 86
+    },
+    {
+      "id": "40dd34a10b3c9276",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "42cbb87a5e4c3f5c",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 71
+    },
+    {
+      "id": "42cbb87a5e4c3f5c",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 2,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "gold_a6",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "4490aed28c42361a",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 11,
+      "property": "jokers",
+      "word": [
+        {
+          "actor": "table",
+          "action": "reserve_face",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "next_turn",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "pay_joker",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "4490aed28c42361a",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "504969ed287b4e81",
+      "game": "coup",
+      "split": "validation",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 12,
+      "property": "withdraw_claim_result",
+      "word": [
+        {
+          "actor": "table",
+          "action": "claim_assassin",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "challenge",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "withdraw_claim",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "504969ed287b4e81",
+      "game": "coup",
+      "split": "validation",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "53ca67234bde7670",
+      "game": "uno",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 13
+    },
+    {
+      "id": "53ca67234bde7670",
+      "game": "uno",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "56f280ff1a4959a5",
+      "game": "othello",
+      "split": "dev",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 14,
+      "property": "winner_larger",
+      "word": [
+        {
+          "actor": "table",
+          "action": "white_pass_0",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "black_a1_1",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "white_pass_2",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "black_h8_5",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "white_pass_9",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "black_g8_12",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "56f280ff1a4959a5",
+      "game": "othello",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "5e1b3c400ef8d779",
+      "game": "coup",
+      "split": "validation",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 123
+    },
+    {
+      "id": "5e1b3c400ef8d779",
+      "game": "coup",
+      "split": "validation",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 19,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "claim_assassin",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "challenge",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "withdraw_claim",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "accept_hit",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "5e66bb61699f8482",
+      "game": "othello",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 15
+    },
+    {
+      "id": "5e66bb61699f8482",
+      "game": "othello",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 6,
+      "property": "terminal",
+      "word": [
+        {
+          "actor": "table",
+          "action": "white_pass_0",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "black_g8_1",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "white_h8_3",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "5ead7ac3b679c3d6",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 78
+    },
+    {
+      "id": "5ead7ac3b679c3d6",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "5fe347a203b477ac",
+      "game": "catan",
+      "split": "dev",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 21,
+      "property": "wood_stock",
+      "word": [
+        {
+          "actor": "table",
+          "action": "seven",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "discard",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "to_forest",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "take_card",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "exchange",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "5fe347a203b477ac",
+      "game": "catan",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "60e54fdd73630b11",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 102
+    },
+    {
+      "id": "60e54fdd73630b11",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "6319c69801c009bc",
+      "game": "uno",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 11
+    },
+    {
+      "id": "6319c69801c009bc",
+      "game": "uno",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "6683b03de69e7e01",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "6683b03de69e7e01",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 11,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "draw_prince",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "prince_target",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "68c90ec4b045f1fb",
+      "game": "catan",
+      "split": "dev",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 1,
+      "property": "wood_stock",
+      "word": [
+        {
+          "actor": "table",
+          "action": "forest_roll",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "68c90ec4b045f1fb",
+      "game": "catan",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "71e4d6175a6ebd1a",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 51,
+      "property": "houses",
+      "word": [
+        {
+          "actor": "table",
+          "action": "build_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "build_indiana",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "build_illinois",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "upgrade_illinois",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "71e4d6175a6ebd1a",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "72e6620578b794ff",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 71
+    },
+    {
+      "id": "72e6620578b794ff",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 9,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "reveal_5_58_57",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "choose_0",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "74f61e26defd722f",
+      "game": "uno",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "74f61e26defd722f",
+      "game": "uno",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 6,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "wild_blue",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "accept_four",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "accept_four",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "7f4fc1521b34098e",
+      "game": "othello",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "7f4fc1521b34098e",
+      "game": "othello",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 2,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "white_h8_3",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "7ff6f9e6a6814836",
+      "game": "uno",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 11
+    },
+    {
+      "id": "7ff6f9e6a6814836",
+      "game": "uno",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "801d861ecbc952dd",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "intent",
+      "status": "depth_limit",
+      "nodes": 511
+    },
+    {
+      "id": "801d861ecbc952dd",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 51,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "build_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "build_indiana",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "build_illinois",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "upgrade_illinois",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "8197f37c2d85ede0",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "intent",
+      "status": "state_limit",
+      "nodes": 12000
+    },
+    {
+      "id": "8197f37c2d85ede0",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "81b4b6a7a5550cfc",
+      "game": "othello",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 13
+    },
+    {
+      "id": "81b4b6a7a5550cfc",
+      "game": "othello",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 5,
+      "property": "terminal",
+      "word": [
+        {
+          "actor": "table",
+          "action": "white_pass_0",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "black_a1_1",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "white_pass_2",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "825117616c69428d",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "825117616c69428d",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "reference",
+      "status": "no_match_in_closure",
+      "nodes": 323
+    },
+    {
+      "id": "86995c4a8561ced1",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "86995c4a8561ced1",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "88291f5646f1330d",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 31
+    },
+    {
+      "id": "88291f5646f1330d",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "8d9d3ef88f10a2ce",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "8d9d3ef88f10a2ce",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 15,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "offer_five",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "take_green",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "8f36c02d1cf94f34",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "8f36c02d1cf94f34",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "9166396d55c7f72a",
+      "game": "othello",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "9166396d55c7f72a",
+      "game": "othello",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "9459a44b55fc44a0",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "9459a44b55fc44a0",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 8,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "draw_court",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "prince_self",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "97f9eb94933352d1",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 103
+    },
+    {
+      "id": "97f9eb94933352d1",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 20,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "red_a6",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "gold_g5",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "red_f6",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "9a4257d9367b5541",
+      "game": "othello",
+      "split": "dev",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 6,
+      "property": "winner_larger",
+      "word": [
+        {
+          "actor": "table",
+          "action": "white_pass_0",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "black_g8_1",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "white_h8_3",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "9a4257d9367b5541",
+      "game": "othello",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "9d6049d273bfc415",
+      "game": "coup",
+      "split": "validation",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 148
+    },
+    {
+      "id": "9d6049d273bfc415",
+      "game": "coup",
+      "split": "validation",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 15,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "claim_assassin",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "waive_challenge",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "block",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "income",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "9f08300af1f2290a",
+      "game": "uno",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 11
+    },
+    {
+      "id": "9f08300af1f2290a",
+      "game": "uno",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "a6b2940ce7daa7f5",
+      "game": "uno",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 11
+    },
+    {
+      "id": "a6b2940ce7daa7f5",
+      "game": "uno",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "af0c1fee15d7be61",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 27,
+      "property": "alive_award",
+      "word": [
+        {
+          "actor": "table",
+          "action": "draw_royal",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "prince_self",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "score",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "favor",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "af0c1fee15d7be61",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "b0dd7d6921d77b11",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "b0dd7d6921d77b11",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "b388345a74071483",
+      "game": "uno",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 11
+    },
+    {
+      "id": "b388345a74071483",
+      "game": "uno",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_match_in_closure",
+      "nodes": 11
+    },
+    {
+      "id": "b6fa46ef1cffed34",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 31
+    },
+    {
+      "id": "b6fa46ef1cffed34",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "b8d1f05919eeaeb8",
+      "game": "catan",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "b8d1f05919eeaeb8",
+      "game": "catan",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "b9ae092df363aab7",
+      "game": "uno",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 11
+    },
+    {
+      "id": "b9ae092df363aab7",
+      "game": "uno",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 6,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "wild_blue",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "accept_four",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "blue_skip",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "c08df1853f1a206a",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 31
+    },
+    {
+      "id": "c08df1853f1a206a",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "c170783bbe0be925",
+      "game": "coup",
+      "split": "validation",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 2,
+      "property": "launch_coup_result",
+      "word": [
+        {
+          "actor": "table",
+          "action": "launch_coup",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "c170783bbe0be925",
+      "game": "coup",
+      "split": "validation",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 2,
+      "property": "terminal",
+      "word": [
+        {
+          "actor": "table",
+          "action": "launch_coup",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "c5128d9bac1319c5",
+      "game": "coup",
+      "split": "validation",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 89
+    },
+    {
+      "id": "c5128d9bac1319c5",
+      "game": "coup",
+      "split": "validation",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "c6a50da2b418942f",
+      "game": "coup",
+      "split": "validation",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 104
+    },
+    {
+      "id": "c6a50da2b418942f",
+      "game": "coup",
+      "split": "validation",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "c89277239ead148c",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "c89277239ead148c",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "ceabb3a69f292854",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 71
+    },
+    {
+      "id": "ceabb3a69f292854",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "d29072403c228ceb",
+      "game": "othello",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "d29072403c228ceb",
+      "game": "othello",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 2,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "white_pass_0",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "white_pass_0",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "d36a65289f71edcd",
+      "game": "othello",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "d36a65289f71edcd",
+      "game": "othello",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "d4132271bee4ddcb",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "intent",
+      "status": "depth_limit",
+      "nodes": 5524
+    },
+    {
+      "id": "d4132271bee4ddcb",
+      "game": "love-letter",
+      "split": "validation",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 31,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "draw_court",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "countess",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "score",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "favor",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "draw_court",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "d5e5045c3eb143e9",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "d5e5045c3eb143e9",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 30,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "reveal_5_58_57",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "choose_1",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "append_1",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "d80a6099ff0bae8c",
+      "game": "othello",
+      "split": "dev",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 2,
+      "property": "board_occupancy",
+      "word": [
+        {
+          "actor": "table",
+          "action": "white_pass_0",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "black_a1_1",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "d80a6099ff0bae8c",
+      "game": "othello",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "dadf453144420810",
+      "game": "uno",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 11
+    },
+    {
+      "id": "dadf453144420810",
+      "game": "uno",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_match_in_closure",
+      "nodes": 11
+    },
+    {
+      "id": "db98998cc3034785",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 103
+    },
+    {
+      "id": "db98998cc3034785",
+      "game": "splendor",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 44,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "take_pair",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "next_turn",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "reserve_face",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "next_turn",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "reserve_deck",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "next_turn",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "take_pair",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "dd505c32047f2f6f",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 45
+    },
+    {
+      "id": "dd505c32047f2f6f",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 15,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "red_a6",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "gold_e5",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "red_e6",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "df684a07c6470074",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "df684a07c6470074",
+      "game": "connect-four",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 5,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "red_a6",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "red_a6",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "e036cad57701d46b",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 74,
+      "property": "houses",
+      "word": [
+        {
+          "actor": "table",
+          "action": "build_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "build_indiana",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "build_illinois",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "upgrade_illinois",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "downgrade_illinois",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "e036cad57701d46b",
+      "game": "monopoly",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "e498be8530326dbc",
+      "game": "catan",
+      "split": "dev",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 16,
+      "property": "brick_stock",
+      "word": [
+        {
+          "actor": "table",
+          "action": "seven",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "discard",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "to_forest",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "take_card",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "e498be8530326dbc",
+      "game": "catan",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "e5ece690feeba5e4",
+      "game": "catan",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 46
+    },
+    {
+      "id": "e5ece690feeba5e4",
+      "game": "catan",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 21,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "forest_roll",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "exchange",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "lay_road",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "exchange",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "lay_road",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "e7d84946e7114370",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "intent",
+      "status": "certified",
+      "nodes": 48,
+      "property": "flat_length_bonus",
+      "word": [
+        {
+          "actor": "table",
+          "action": "green_eight",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "take_stock",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "value_routes",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "weight_routes",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "record_match",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "e7d84946e7114370",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "e8f729d6ddbb66e1",
+      "game": "coup",
+      "split": "validation",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 109
+    },
+    {
+      "id": "e8f729d6ddbb66e1",
+      "game": "coup",
+      "split": "validation",
+      "mode": "reference",
+      "status": "no_match_in_closure",
+      "nodes": 87
+    },
+    {
+      "id": "f19edc260656221a",
+      "game": "catan",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "f19edc260656221a",
+      "game": "catan",
+      "split": "dev",
+      "mode": "reference",
+      "status": "certified",
+      "nodes": 11,
+      "property": "permission",
+      "word": [
+        {
+          "actor": "table",
+          "action": "seven",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "discard",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "to_desert",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "f53979de16238c14",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "f53979de16238c14",
+      "game": "six-nimmt",
+      "split": "final",
+      "mode": "reference",
+      "status": "no_match_in_closure",
+      "nodes": 329
+    },
+    {
+      "id": "f8120dc5036101bb",
+      "game": "catan",
+      "split": "dev",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "f8120dc5036101bb",
+      "game": "catan",
+      "split": "dev",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "f89e9bfc2ef034a4",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "f89e9bfc2ef034a4",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    },
+    {
+      "id": "ff879a0cca534187",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "intent",
+      "status": "no_match_in_closure",
+      "nodes": 71
+    },
+    {
+      "id": "ff879a0cca534187",
+      "game": "lost-cities",
+      "split": "final",
+      "mode": "reference",
+      "status": "no_intersecting_obligation",
+      "nodes": 0
+    }
+  ]
+}

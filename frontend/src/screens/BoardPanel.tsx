@@ -10,11 +10,6 @@ const statuses: Record<string, string> = {
   INCONCLUSIVE: "판단 불가",
   BOUNDED_NO_FINDING: "탐색 범위 내 미발견",
   PROVEN: "도달 가능한 전체 상태에서 일치",
-  CANDIDATES: "검증을 통과한 수정 후보",
-  NO_WITNESS: "수정할 반례 없음",
-  NO_VERIFIED_CANDIDATE: "조건을 충족한 후보 없음",
-  BUDGET_LIMIT: "후보 검사 한도 도달",
-  INCOMPLETE_SEARCH: "원본 탐색 미완료",
 };
 const kinds: Record<string, string> = {
   invariant: "불변조건",
@@ -45,7 +40,6 @@ const reasons: Record<string, string> = {
 type Mode = Schemas["BoardInput"]["mode"] | "finish";
 type Prop = Schemas["BoardProperty"];
 type Analysis = Schemas["BoardAnalysis"];
-type Repairs = Schemas["BoardRepairOutput"];
 
 function ReplayFinding({
   finding,
@@ -154,14 +148,10 @@ const initialProp = (): Prop => ({
 export default function BoardPanel({
   source,
   ready,
-  goldens,
-  onApply,
   onJump,
 }: {
   source: string;
   ready: boolean;
-  goldens: Schemas["Golden"][];
-  onApply: (s: string) => void;
   onJump: (n: number) => void;
 }) {
   const [mode, setMode] = useState<Mode>("rules"),
@@ -174,45 +164,32 @@ export default function BoardPanel({
     key: string;
     value: Analysis;
   } | null>(null);
-  const [repair, setRepair] = useState<{ key: string; value: Repairs } | null>(
-    null,
-  );
   const body = {
     source,
     mode,
     reference: mode === "reference" ? reference : null,
     properties: mode === "intent" ? props : [],
     bounds: { depth, states: 12000, seconds: 3 },
-    goldens,
   };
   const key = JSON.stringify(body);
   const result = ready && analysis?.key === key ? analysis.value : null;
-  const patches = ready && repair?.key === key ? repair.value : null;
   function change(i: number, next: Partial<Prop>) {
     setProps((old) => old.map((p, n) => (n === i ? { ...p, ...next } : p)));
   }
-  async function run(repairing: boolean) {
+  async function run() {
     setBusy(true);
     setError(null);
     try {
-      if (repairing) {
-        setRepair({
-          key,
-          value: await one("BoardRepairOutput", "/board/repair", body),
-        });
-      } else {
-        setRepair(null);
-        setAnalysis({
-          key,
-          value:
-            mode === "finish"
-              ? await one("BoardAnalysis", "/board/finish", {
-                  source,
-                  bounds: body.bounds,
-                })
-              : await one("BoardAnalysis", "/board/analyze", body),
-        });
-      }
+      setAnalysis({
+        key,
+        value:
+          mode === "finish"
+            ? await one("BoardAnalysis", "/board/finish", {
+                source,
+                bounds: body.bounds,
+              })
+            : await one("BoardAnalysis", "/board/analyze", body),
+      });
     } catch (e) {
       setError(e);
     } finally {
@@ -394,7 +371,7 @@ export default function BoardPanel({
             (mode === "reference" && !reference.trim()) ||
             (mode === "intent" && props.some((p) => p.expect === ""))
           }
-          onClick={() => void run(false)}
+          onClick={() => void run()}
         >
           보드게임 분석 실행
         </button>
@@ -434,56 +411,6 @@ export default function BoardPanel({
           {!!result.omitted && (
             <p>화면 표시 한도를 넘은 경고 {result.omitted}개</p>
           )}
-          {result.status === "CONFIRMED" && mode !== "finish" && (
-            <button disabled={busy} onClick={() => void run(true)}>
-              수정 후보 찾기
-            </button>
-          )}
-        </div>
-      )}
-      {patches && (
-        <div className="board-patches">
-          <h4>{statuses[patches.status] ?? patches.status}</h4>
-          <p>검사 후보 {patches.attempted}개</p>
-          {patches.candidates.length > 0 && (
-            <p>
-              깊이 {patches.bounds.depth} · 최대 {patches.bounds.states}개 상태
-              ·{" "}
-              {patches.golden_total
-                ? "사용자 보호 시나리오 " + patches.golden_total + "개 통과"
-                : "사용자 보호 시나리오 미제공"}
-            </p>
-          )}
-          {patches.candidates.length > 1 && (
-            <p>
-              서로 다른 수정이 같은 검사 조건을 만족합니다. 의도한 결과와
-              일치하는 후보를 선택하세요.
-            </p>
-          )}
-          {patches.candidates.map((p) => (
-            <article className="board-finding" key={p.digest}>
-              {p.edits.map((e) => (
-                <p key={e.path.join(".")}>
-                  <code>{e.path.join(".")}</code> · {JSON.stringify(e.before)} →{" "}
-                  {JSON.stringify(e.after)}
-                </p>
-              ))}
-              <p>
-                {statuses[p.verification] ?? p.verification} · 진행 확인{" "}
-                {p.progress_moves}수 ·{" "}
-                {mode === "reference"
-                  ? "기준 행동 판정"
-                  : "보존을 확인한 허용 전이"}{" "}
-                {p.protected_steps} · 재탐색 상태 {p.visited}
-              </p>
-              {p.protected_steps === 0 && (
-                <p>이 범위에서 비교 가능한 정상 전이를 확인하지 못했습니다.</p>
-              )}
-              <button disabled={busy} onClick={() => onApply(p.source)}>
-                편집기에 수정 적용
-              </button>
-            </article>
-          ))}
         </div>
       )}
     </details>

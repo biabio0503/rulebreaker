@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 from fastapi.testclient import TestClient
-from rulebreak.api.main import create_app
+from rulebreak.api.main import create_legacy_app
 from rulebreak.drafts import local
 from rulebreak.dsl.compiler import compile_model
 from rulebreak.engine import Engine, Move
@@ -15,7 +15,7 @@ from rulebreak.engine import Engine, Move
 @pytest.fixture
 def client(tmp_path: Path) -> Iterator[TestClient]:
     with TestClient(
-        create_app(tmp_path / "drafts.db"), base_url="http://127.0.0.1:8000"
+        create_legacy_app(tmp_path / "drafts.db"), base_url="http://127.0.0.1:8000"
     ) as app:
         yield app
 
