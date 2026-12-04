@@ -1,0 +1,4424 @@
+{
+  "inputs": {
+    "crosswalk-dev": {
+      "input_sha256": "8bea10eae669247490a4b89e7511f4b27e24c31d8e6bb0a6e35c6b4463166617",
+      "worker_sha256": "095ef235b67f952981b1c84b4a8337fe2821178c5a164b8a6aa5737b91ed9557",
+      "contract_sha256": "ccecfb13153523d7a2683a8ef3810aeee892aa1ff39eb60e8278da8c747240d3",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "count": 270,
+      "repair_requested": false
+    },
+    "v2-dev": {
+      "input_sha256": "a026802cdb391506b20aa11400ac8f9006e609455e776151489e34748971ec0d",
+      "worker_sha256": "095ef235b67f952981b1c84b4a8337fe2821178c5a164b8a6aa5737b91ed9557",
+      "contract_sha256": "ccecfb13153523d7a2683a8ef3810aeee892aa1ff39eb60e8278da8c747240d3",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "count": 21,
+      "repair_requested": false
+    }
+  },
+  "before": {
+    "selected": {
+      "positive_cases": 64,
+      "patterns": {
+        "none": {
+          "count": 19,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "06a80cf2db25c461",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1237a5772339db7f",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2c89d741bbb9145b",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2fad814e0a774723",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "3e5d5b8afb2a4afa",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "53ca67234bde7670",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5ead7ac3b679c3d6",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "60e54fdd73630b11",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "6319c69801c009bc",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "8f36c02d1cf94f34",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9166396d55c7f72a",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9f08300af1f2290a",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "a6b2940ce7daa7f5",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b0dd7d6921d77b11",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b388345a74071483",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b8d1f05919eeaeb8",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d36a65289f71edcd",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "dadf453144420810",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "f8120dc5036101bb",
+              "game": "catan"
+            }
+          ]
+        },
+        "A": {
+          "count": 7,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0703bae80699cd2f",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1064cdac29c02398",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "15d4808723a6185a",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "371fc61ac7ca7d2c",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "7ff6f9e6a6814836",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "8197f37c2d85ede0",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "86995c4a8561ced1",
+              "game": "splendor"
+            }
+          ]
+        },
+        "B": {
+          "count": 2,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "18c0b5e9a9a55e1f",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "38329682944805f6",
+              "game": "monopoly"
+            }
+          ]
+        },
+        "C": {
+          "count": 17,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0a46c05b97e79d29",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1b45a66801a9b0e4",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "21cd5c152734f555",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "3cf3155ede93dc19",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "42cbb87a5e4c3f5c",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5e66bb61699f8482",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "74f61e26defd722f",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "7f4fc1521b34098e",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "801d861ecbc952dd",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "81b4b6a7a5550cfc",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "97f9eb94933352d1",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b9ae092df363aab7",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d29072403c228ceb",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "db98998cc3034785",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "dd505c32047f2f6f",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "df684a07c6470074",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "f19edc260656221a",
+              "game": "catan"
+            }
+          ]
+        },
+        "AB": {
+          "count": 14,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0b21be0aba425c90",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "11de3fbf65ce3402",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "16570323aa34e836",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1b8dd41025048a2d",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2705704b1598d0d5",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "4490aed28c42361a",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "56f280ff1a4959a5",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5fe347a203b477ac",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "68c90ec4b045f1fb",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "71e4d6175a6ebd1a",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9a4257d9367b5541",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d80a6099ff0bae8c",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "e036cad57701d46b",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "e498be8530326dbc",
+              "game": "catan"
+            }
+          ]
+        },
+        "AC": {
+          "count": 1,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "e5ece690feeba5e4",
+              "game": "catan"
+            }
+          ]
+        },
+        "BC": {
+          "count": 3,
+          "cases": [
+            {
+              "panel": "v2-dev",
+              "id": "chess_choice",
+              "game": "chess"
+            },
+            {
+              "panel": "v2-dev",
+              "id": "chess_edition_conflict",
+              "game": "chess"
+            },
+            {
+              "panel": "v2-dev",
+              "id": "chess_interaction",
+              "game": "chess"
+            }
+          ]
+        },
+        "ABC": {
+          "count": 1,
+          "cases": [
+            {
+              "panel": "v2-dev",
+              "id": "chess_promotion_piece",
+              "game": "chess"
+            }
+          ]
+        }
+      },
+      "raw_findings_total": 386,
+      "raw_findings_by_certainty": {
+        "CONFIRMED": 183,
+        "POTENTIAL_RISK": 8,
+        "NEEDS_INTENT": 195
+      },
+      "target_warnings_over_graded_confirmations": [
+        78,
+        183
+      ],
+      "modes": {
+        "A": {
+          "rows": 97,
+          "recall": [
+            23,
+            64
+          ],
+          "case_precision": [
+            23,
+            28
+          ],
+          "normal_fp": [
+            0,
+            33
+          ],
+          "target_warnings": [
+            26,
+            31
+          ],
+          "replayed": [
+            31,
+            31
+          ],
+          "status": {
+            "PROVEN": 57,
+            "CONFIRMED": 26,
+            "BOUNDED_NO_FINDING": 8,
+            "POTENTIAL_RISK": 6
+          },
+          "median_ms": 102.255,
+          "p95_ms": 182.341,
+          "sum_worker_s": 11.259,
+          "raw_findings_total": 39,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 31,
+            "POTENTIAL_RISK": 8,
+            "NEEDS_INTENT": 0
+          }
+        },
+        "B": {
+          "rows": 97,
+          "recall": [
+            20,
+            64
+          ],
+          "case_precision": [
+            20,
+            23
+          ],
+          "normal_fp": [
+            0,
+            33
+          ],
+          "target_warnings": [
+            24,
+            27
+          ],
+          "replayed": [
+            27,
+            27
+          ],
+          "status": {
+            "PROVEN": 58,
+            "BOUNDED_NO_FINDING": 10,
+            "CONFIRMED": 23,
+            "INCONCLUSIVE": 6
+          },
+          "median_ms": 102.337,
+          "p95_ms": 172.658,
+          "sum_worker_s": 10.952,
+          "raw_findings_total": 27,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 27,
+            "POTENTIAL_RISK": 0,
+            "NEEDS_INTENT": 0
+          }
+        },
+        "C": {
+          "rows": 97,
+          "recall": [
+            22,
+            64
+          ],
+          "case_precision": [
+            22,
+            51
+          ],
+          "normal_fp": [
+            0,
+            33
+          ],
+          "target_warnings": [
+            28,
+            125
+          ],
+          "replayed": [
+            125,
+            125
+          ],
+          "status": {
+            "NEEDS_INTENT": 39,
+            "CONFIRMED": 42,
+            "PROVEN": 14,
+            "BOUNDED_NO_FINDING": 2
+          },
+          "median_ms": 111.968,
+          "p95_ms": 212.743,
+          "sum_worker_s": 12.475,
+          "raw_findings_total": 320,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 125,
+            "POTENTIAL_RISK": 0,
+            "NEEDS_INTENT": 195
+          }
+        }
+      }
+    },
+    "development": {
+      "positive_cases": 64,
+      "patterns": {
+        "none": {
+          "count": 19,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "06a80cf2db25c461",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1237a5772339db7f",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2c89d741bbb9145b",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2fad814e0a774723",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "3e5d5b8afb2a4afa",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "53ca67234bde7670",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5ead7ac3b679c3d6",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "60e54fdd73630b11",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "6319c69801c009bc",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "8f36c02d1cf94f34",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9166396d55c7f72a",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9f08300af1f2290a",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "a6b2940ce7daa7f5",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b0dd7d6921d77b11",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b388345a74071483",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b8d1f05919eeaeb8",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d36a65289f71edcd",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "dadf453144420810",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "f8120dc5036101bb",
+              "game": "catan"
+            }
+          ]
+        },
+        "A": {
+          "count": 7,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0703bae80699cd2f",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1064cdac29c02398",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "15d4808723a6185a",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "371fc61ac7ca7d2c",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "7ff6f9e6a6814836",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "8197f37c2d85ede0",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "86995c4a8561ced1",
+              "game": "splendor"
+            }
+          ]
+        },
+        "B": {
+          "count": 2,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "18c0b5e9a9a55e1f",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "38329682944805f6",
+              "game": "monopoly"
+            }
+          ]
+        },
+        "C": {
+          "count": 17,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0a46c05b97e79d29",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1b45a66801a9b0e4",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "21cd5c152734f555",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "3cf3155ede93dc19",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "42cbb87a5e4c3f5c",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5e66bb61699f8482",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "74f61e26defd722f",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "7f4fc1521b34098e",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "801d861ecbc952dd",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "81b4b6a7a5550cfc",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "97f9eb94933352d1",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b9ae092df363aab7",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d29072403c228ceb",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "db98998cc3034785",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "dd505c32047f2f6f",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "df684a07c6470074",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "f19edc260656221a",
+              "game": "catan"
+            }
+          ]
+        },
+        "AB": {
+          "count": 14,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0b21be0aba425c90",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "11de3fbf65ce3402",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "16570323aa34e836",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1b8dd41025048a2d",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2705704b1598d0d5",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "4490aed28c42361a",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "56f280ff1a4959a5",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5fe347a203b477ac",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "68c90ec4b045f1fb",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "71e4d6175a6ebd1a",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9a4257d9367b5541",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d80a6099ff0bae8c",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "e036cad57701d46b",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "e498be8530326dbc",
+              "game": "catan"
+            }
+          ]
+        },
+        "AC": {
+          "count": 1,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "e5ece690feeba5e4",
+              "game": "catan"
+            }
+          ]
+        },
+        "BC": {
+          "count": 3,
+          "cases": [
+            {
+              "panel": "v2-dev",
+              "id": "chess_choice",
+              "game": "chess"
+            },
+            {
+              "panel": "v2-dev",
+              "id": "chess_edition_conflict",
+              "game": "chess"
+            },
+            {
+              "panel": "v2-dev",
+              "id": "chess_interaction",
+              "game": "chess"
+            }
+          ]
+        },
+        "ABC": {
+          "count": 1,
+          "cases": [
+            {
+              "panel": "v2-dev",
+              "id": "chess_promotion_piece",
+              "game": "chess"
+            }
+          ]
+        }
+      },
+      "raw_findings_total": 386,
+      "raw_findings_by_certainty": {
+        "CONFIRMED": 183,
+        "POTENTIAL_RISK": 8,
+        "NEEDS_INTENT": 195
+      },
+      "target_warnings_over_graded_confirmations": [
+        78,
+        183
+      ],
+      "modes": {
+        "A": {
+          "rows": 97,
+          "recall": [
+            23,
+            64
+          ],
+          "case_precision": [
+            23,
+            28
+          ],
+          "normal_fp": [
+            0,
+            33
+          ],
+          "target_warnings": [
+            26,
+            31
+          ],
+          "replayed": [
+            31,
+            31
+          ],
+          "status": {
+            "PROVEN": 57,
+            "CONFIRMED": 26,
+            "BOUNDED_NO_FINDING": 8,
+            "POTENTIAL_RISK": 6
+          },
+          "median_ms": 102.255,
+          "p95_ms": 182.341,
+          "sum_worker_s": 11.259,
+          "raw_findings_total": 39,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 31,
+            "POTENTIAL_RISK": 8,
+            "NEEDS_INTENT": 0
+          }
+        },
+        "B": {
+          "rows": 97,
+          "recall": [
+            20,
+            64
+          ],
+          "case_precision": [
+            20,
+            23
+          ],
+          "normal_fp": [
+            0,
+            33
+          ],
+          "target_warnings": [
+            24,
+            27
+          ],
+          "replayed": [
+            27,
+            27
+          ],
+          "status": {
+            "PROVEN": 58,
+            "BOUNDED_NO_FINDING": 10,
+            "CONFIRMED": 23,
+            "INCONCLUSIVE": 6
+          },
+          "median_ms": 102.337,
+          "p95_ms": 172.658,
+          "sum_worker_s": 10.952,
+          "raw_findings_total": 27,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 27,
+            "POTENTIAL_RISK": 0,
+            "NEEDS_INTENT": 0
+          }
+        },
+        "C": {
+          "rows": 97,
+          "recall": [
+            22,
+            64
+          ],
+          "case_precision": [
+            22,
+            51
+          ],
+          "normal_fp": [
+            0,
+            33
+          ],
+          "target_warnings": [
+            28,
+            125
+          ],
+          "replayed": [
+            125,
+            125
+          ],
+          "status": {
+            "NEEDS_INTENT": 39,
+            "CONFIRMED": 42,
+            "PROVEN": 14,
+            "BOUNDED_NO_FINDING": 2
+          },
+          "median_ms": 111.968,
+          "p95_ms": 212.743,
+          "sum_worker_s": 12.475,
+          "raw_findings_total": 320,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 125,
+            "POTENTIAL_RISK": 0,
+            "NEEDS_INTENT": 195
+          }
+        }
+      }
+    },
+    "crosswalk-dev": {
+      "positive_cases": 60,
+      "patterns": {
+        "none": {
+          "count": 19,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "06a80cf2db25c461",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1237a5772339db7f",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2c89d741bbb9145b",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2fad814e0a774723",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "3e5d5b8afb2a4afa",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "53ca67234bde7670",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5ead7ac3b679c3d6",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "60e54fdd73630b11",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "6319c69801c009bc",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "8f36c02d1cf94f34",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9166396d55c7f72a",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9f08300af1f2290a",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "a6b2940ce7daa7f5",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b0dd7d6921d77b11",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b388345a74071483",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b8d1f05919eeaeb8",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d36a65289f71edcd",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "dadf453144420810",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "f8120dc5036101bb",
+              "game": "catan"
+            }
+          ]
+        },
+        "A": {
+          "count": 7,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0703bae80699cd2f",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1064cdac29c02398",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "15d4808723a6185a",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "371fc61ac7ca7d2c",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "7ff6f9e6a6814836",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "8197f37c2d85ede0",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "86995c4a8561ced1",
+              "game": "splendor"
+            }
+          ]
+        },
+        "B": {
+          "count": 2,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "18c0b5e9a9a55e1f",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "38329682944805f6",
+              "game": "monopoly"
+            }
+          ]
+        },
+        "C": {
+          "count": 17,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0a46c05b97e79d29",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1b45a66801a9b0e4",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "21cd5c152734f555",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "3cf3155ede93dc19",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "42cbb87a5e4c3f5c",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5e66bb61699f8482",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "74f61e26defd722f",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "7f4fc1521b34098e",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "801d861ecbc952dd",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "81b4b6a7a5550cfc",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "97f9eb94933352d1",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b9ae092df363aab7",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d29072403c228ceb",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "db98998cc3034785",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "dd505c32047f2f6f",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "df684a07c6470074",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "f19edc260656221a",
+              "game": "catan"
+            }
+          ]
+        },
+        "AB": {
+          "count": 14,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0b21be0aba425c90",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "11de3fbf65ce3402",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "16570323aa34e836",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1b8dd41025048a2d",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2705704b1598d0d5",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "4490aed28c42361a",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "56f280ff1a4959a5",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5fe347a203b477ac",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "68c90ec4b045f1fb",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "71e4d6175a6ebd1a",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9a4257d9367b5541",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d80a6099ff0bae8c",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "e036cad57701d46b",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "e498be8530326dbc",
+              "game": "catan"
+            }
+          ]
+        },
+        "AC": {
+          "count": 1,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "e5ece690feeba5e4",
+              "game": "catan"
+            }
+          ]
+        },
+        "BC": {
+          "count": 0,
+          "cases": []
+        },
+        "ABC": {
+          "count": 0,
+          "cases": []
+        }
+      },
+      "raw_findings_total": 370,
+      "raw_findings_by_certainty": {
+        "CONFIRMED": 168,
+        "POTENTIAL_RISK": 7,
+        "NEEDS_INTENT": 195
+      },
+      "target_warnings_over_graded_confirmations": [
+        63,
+        168
+      ],
+      "modes": {
+        "A": {
+          "rows": 90,
+          "recall": [
+            22,
+            60
+          ],
+          "case_precision": [
+            22,
+            27
+          ],
+          "normal_fp": [
+            0,
+            30
+          ],
+          "target_warnings": [
+            25,
+            30
+          ],
+          "replayed": [
+            30,
+            30
+          ],
+          "status": {
+            "PROVEN": 52,
+            "CONFIRMED": 25,
+            "BOUNDED_NO_FINDING": 8,
+            "POTENTIAL_RISK": 5
+          },
+          "median_ms": 102.92949999999999,
+          "p95_ms": 182.341,
+          "sum_worker_s": 10.589,
+          "raw_findings_total": 37,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 30,
+            "POTENTIAL_RISK": 7,
+            "NEEDS_INTENT": 0
+          }
+        },
+        "B": {
+          "rows": 90,
+          "recall": [
+            16,
+            60
+          ],
+          "case_precision": [
+            16,
+            19
+          ],
+          "normal_fp": [
+            0,
+            30
+          ],
+          "target_warnings": [
+            17,
+            20
+          ],
+          "replayed": [
+            20,
+            20
+          ],
+          "status": {
+            "PROVEN": 56,
+            "BOUNDED_NO_FINDING": 10,
+            "CONFIRMED": 19,
+            "INCONCLUSIVE": 5
+          },
+          "median_ms": 103.63300000000001,
+          "p95_ms": 172.658,
+          "sum_worker_s": 10.28,
+          "raw_findings_total": 20,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 20,
+            "POTENTIAL_RISK": 0,
+            "NEEDS_INTENT": 0
+          }
+        },
+        "C": {
+          "rows": 90,
+          "recall": [
+            18,
+            60
+          ],
+          "case_precision": [
+            18,
+            47
+          ],
+          "normal_fp": [
+            0,
+            30
+          ],
+          "target_warnings": [
+            21,
+            118
+          ],
+          "replayed": [
+            118,
+            118
+          ],
+          "status": {
+            "NEEDS_INTENT": 39,
+            "CONFIRMED": 38,
+            "PROVEN": 11,
+            "BOUNDED_NO_FINDING": 2
+          },
+          "median_ms": 113.129,
+          "p95_ms": 212.743,
+          "sum_worker_s": 11.751,
+          "raw_findings_total": 313,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 118,
+            "POTENTIAL_RISK": 0,
+            "NEEDS_INTENT": 195
+          }
+        }
+      }
+    },
+    "v2-dev": {
+      "positive_cases": 4,
+      "patterns": {
+        "none": {
+          "count": 0,
+          "cases": []
+        },
+        "A": {
+          "count": 0,
+          "cases": []
+        },
+        "B": {
+          "count": 0,
+          "cases": []
+        },
+        "C": {
+          "count": 0,
+          "cases": []
+        },
+        "AB": {
+          "count": 0,
+          "cases": []
+        },
+        "AC": {
+          "count": 0,
+          "cases": []
+        },
+        "BC": {
+          "count": 3,
+          "cases": [
+            {
+              "panel": "v2-dev",
+              "id": "chess_choice",
+              "game": "chess"
+            },
+            {
+              "panel": "v2-dev",
+              "id": "chess_edition_conflict",
+              "game": "chess"
+            },
+            {
+              "panel": "v2-dev",
+              "id": "chess_interaction",
+              "game": "chess"
+            }
+          ]
+        },
+        "ABC": {
+          "count": 1,
+          "cases": [
+            {
+              "panel": "v2-dev",
+              "id": "chess_promotion_piece",
+              "game": "chess"
+            }
+          ]
+        }
+      },
+      "raw_findings_total": 16,
+      "raw_findings_by_certainty": {
+        "CONFIRMED": 15,
+        "POTENTIAL_RISK": 1,
+        "NEEDS_INTENT": 0
+      },
+      "target_warnings_over_graded_confirmations": [
+        15,
+        15
+      ],
+      "modes": {
+        "A": {
+          "rows": 7,
+          "recall": [
+            1,
+            4
+          ],
+          "case_precision": [
+            1,
+            1
+          ],
+          "normal_fp": [
+            0,
+            3
+          ],
+          "target_warnings": [
+            1,
+            1
+          ],
+          "replayed": [
+            1,
+            1
+          ],
+          "status": {
+            "PROVEN": 5,
+            "POTENTIAL_RISK": 1,
+            "CONFIRMED": 1
+          },
+          "median_ms": 96.262,
+          "p95_ms": 96.807,
+          "sum_worker_s": 0.671,
+          "raw_findings_total": 2,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 1,
+            "POTENTIAL_RISK": 1,
+            "NEEDS_INTENT": 0
+          }
+        },
+        "B": {
+          "rows": 7,
+          "recall": [
+            4,
+            4
+          ],
+          "case_precision": [
+            4,
+            4
+          ],
+          "normal_fp": [
+            0,
+            3
+          ],
+          "target_warnings": [
+            7,
+            7
+          ],
+          "replayed": [
+            7,
+            7
+          ],
+          "status": {
+            "CONFIRMED": 4,
+            "PROVEN": 2,
+            "INCONCLUSIVE": 1
+          },
+          "median_ms": 96.429,
+          "p95_ms": 96.986,
+          "sum_worker_s": 0.672,
+          "raw_findings_total": 7,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 7,
+            "POTENTIAL_RISK": 0,
+            "NEEDS_INTENT": 0
+          }
+        },
+        "C": {
+          "rows": 7,
+          "recall": [
+            4,
+            4
+          ],
+          "case_precision": [
+            4,
+            4
+          ],
+          "normal_fp": [
+            0,
+            3
+          ],
+          "target_warnings": [
+            7,
+            7
+          ],
+          "replayed": [
+            7,
+            7
+          ],
+          "status": {
+            "CONFIRMED": 4,
+            "PROVEN": 3
+          },
+          "median_ms": 99.206,
+          "p95_ms": 132.65,
+          "sum_worker_s": 0.724,
+          "raw_findings_total": 7,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 7,
+            "POTENTIAL_RISK": 0,
+            "NEEDS_INTENT": 0
+          }
+        }
+      }
+    }
+  },
+  "after": {
+    "selected": {
+      "positive_cases": 64,
+      "patterns": {
+        "none": {
+          "count": 19,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "06a80cf2db25c461",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1237a5772339db7f",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2c89d741bbb9145b",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2fad814e0a774723",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "3e5d5b8afb2a4afa",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "53ca67234bde7670",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5ead7ac3b679c3d6",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "60e54fdd73630b11",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "6319c69801c009bc",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "8f36c02d1cf94f34",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9166396d55c7f72a",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9f08300af1f2290a",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "a6b2940ce7daa7f5",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b0dd7d6921d77b11",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b388345a74071483",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b8d1f05919eeaeb8",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d36a65289f71edcd",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "dadf453144420810",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "f8120dc5036101bb",
+              "game": "catan"
+            }
+          ]
+        },
+        "A": {
+          "count": 7,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0703bae80699cd2f",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1064cdac29c02398",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "15d4808723a6185a",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "371fc61ac7ca7d2c",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "7ff6f9e6a6814836",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "8197f37c2d85ede0",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "86995c4a8561ced1",
+              "game": "splendor"
+            }
+          ]
+        },
+        "B": {
+          "count": 2,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "18c0b5e9a9a55e1f",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "38329682944805f6",
+              "game": "monopoly"
+            }
+          ]
+        },
+        "C": {
+          "count": 17,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0a46c05b97e79d29",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1b45a66801a9b0e4",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "21cd5c152734f555",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "3cf3155ede93dc19",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "42cbb87a5e4c3f5c",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5e66bb61699f8482",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "74f61e26defd722f",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "7f4fc1521b34098e",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "801d861ecbc952dd",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "81b4b6a7a5550cfc",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "97f9eb94933352d1",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b9ae092df363aab7",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d29072403c228ceb",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "db98998cc3034785",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "dd505c32047f2f6f",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "df684a07c6470074",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "f19edc260656221a",
+              "game": "catan"
+            }
+          ]
+        },
+        "AB": {
+          "count": 14,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0b21be0aba425c90",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "11de3fbf65ce3402",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "16570323aa34e836",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1b8dd41025048a2d",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2705704b1598d0d5",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "4490aed28c42361a",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "56f280ff1a4959a5",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5fe347a203b477ac",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "68c90ec4b045f1fb",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "71e4d6175a6ebd1a",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9a4257d9367b5541",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d80a6099ff0bae8c",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "e036cad57701d46b",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "e498be8530326dbc",
+              "game": "catan"
+            }
+          ]
+        },
+        "AC": {
+          "count": 1,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "e5ece690feeba5e4",
+              "game": "catan"
+            }
+          ]
+        },
+        "BC": {
+          "count": 3,
+          "cases": [
+            {
+              "panel": "v2-dev",
+              "id": "chess_choice",
+              "game": "chess"
+            },
+            {
+              "panel": "v2-dev",
+              "id": "chess_edition_conflict",
+              "game": "chess"
+            },
+            {
+              "panel": "v2-dev",
+              "id": "chess_interaction",
+              "game": "chess"
+            }
+          ]
+        },
+        "ABC": {
+          "count": 1,
+          "cases": [
+            {
+              "panel": "v2-dev",
+              "id": "chess_promotion_piece",
+              "game": "chess"
+            }
+          ]
+        }
+      },
+      "raw_findings_total": 389,
+      "raw_findings_by_certainty": {
+        "CONFIRMED": 186,
+        "POTENTIAL_RISK": 8,
+        "NEEDS_INTENT": 195
+      },
+      "target_warnings_over_graded_confirmations": [
+        78,
+        186
+      ],
+      "modes": {
+        "A": {
+          "rows": 97,
+          "recall": [
+            23,
+            64
+          ],
+          "case_precision": [
+            23,
+            28
+          ],
+          "normal_fp": [
+            0,
+            33
+          ],
+          "target_warnings": [
+            26,
+            31
+          ],
+          "replayed": [
+            31,
+            31
+          ],
+          "status": {
+            "PROVEN": 57,
+            "CONFIRMED": 26,
+            "BOUNDED_NO_FINDING": 8,
+            "POTENTIAL_RISK": 6
+          },
+          "median_ms": 102.522,
+          "p95_ms": 157.046,
+          "sum_worker_s": 11.065,
+          "raw_findings_total": 39,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 31,
+            "POTENTIAL_RISK": 8,
+            "NEEDS_INTENT": 0
+          }
+        },
+        "B": {
+          "rows": 97,
+          "recall": [
+            20,
+            64
+          ],
+          "case_precision": [
+            20,
+            23
+          ],
+          "normal_fp": [
+            0,
+            33
+          ],
+          "target_warnings": [
+            24,
+            27
+          ],
+          "replayed": [
+            27,
+            27
+          ],
+          "status": {
+            "PROVEN": 58,
+            "BOUNDED_NO_FINDING": 10,
+            "CONFIRMED": 23,
+            "INCONCLUSIVE": 6
+          },
+          "median_ms": 102.862,
+          "p95_ms": 152.215,
+          "sum_worker_s": 10.785,
+          "raw_findings_total": 27,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 27,
+            "POTENTIAL_RISK": 0,
+            "NEEDS_INTENT": 0
+          }
+        },
+        "C": {
+          "rows": 97,
+          "recall": [
+            22,
+            64
+          ],
+          "case_precision": [
+            22,
+            51
+          ],
+          "normal_fp": [
+            0,
+            33
+          ],
+          "target_warnings": [
+            28,
+            128
+          ],
+          "replayed": [
+            128,
+            128
+          ],
+          "status": {
+            "NEEDS_INTENT": 39,
+            "CONFIRMED": 42,
+            "PROVEN": 14,
+            "BOUNDED_NO_FINDING": 2
+          },
+          "median_ms": 111.435,
+          "p95_ms": 162.286,
+          "sum_worker_s": 12.155,
+          "raw_findings_total": 323,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 128,
+            "POTENTIAL_RISK": 0,
+            "NEEDS_INTENT": 195
+          }
+        }
+      }
+    },
+    "development": {
+      "positive_cases": 64,
+      "patterns": {
+        "none": {
+          "count": 19,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "06a80cf2db25c461",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1237a5772339db7f",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2c89d741bbb9145b",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2fad814e0a774723",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "3e5d5b8afb2a4afa",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "53ca67234bde7670",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5ead7ac3b679c3d6",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "60e54fdd73630b11",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "6319c69801c009bc",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "8f36c02d1cf94f34",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9166396d55c7f72a",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9f08300af1f2290a",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "a6b2940ce7daa7f5",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b0dd7d6921d77b11",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b388345a74071483",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b8d1f05919eeaeb8",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d36a65289f71edcd",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "dadf453144420810",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "f8120dc5036101bb",
+              "game": "catan"
+            }
+          ]
+        },
+        "A": {
+          "count": 7,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0703bae80699cd2f",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1064cdac29c02398",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "15d4808723a6185a",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "371fc61ac7ca7d2c",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "7ff6f9e6a6814836",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "8197f37c2d85ede0",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "86995c4a8561ced1",
+              "game": "splendor"
+            }
+          ]
+        },
+        "B": {
+          "count": 2,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "18c0b5e9a9a55e1f",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "38329682944805f6",
+              "game": "monopoly"
+            }
+          ]
+        },
+        "C": {
+          "count": 17,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0a46c05b97e79d29",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1b45a66801a9b0e4",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "21cd5c152734f555",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "3cf3155ede93dc19",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "42cbb87a5e4c3f5c",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5e66bb61699f8482",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "74f61e26defd722f",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "7f4fc1521b34098e",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "801d861ecbc952dd",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "81b4b6a7a5550cfc",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "97f9eb94933352d1",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b9ae092df363aab7",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d29072403c228ceb",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "db98998cc3034785",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "dd505c32047f2f6f",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "df684a07c6470074",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "f19edc260656221a",
+              "game": "catan"
+            }
+          ]
+        },
+        "AB": {
+          "count": 14,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0b21be0aba425c90",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "11de3fbf65ce3402",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "16570323aa34e836",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1b8dd41025048a2d",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2705704b1598d0d5",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "4490aed28c42361a",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "56f280ff1a4959a5",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5fe347a203b477ac",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "68c90ec4b045f1fb",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "71e4d6175a6ebd1a",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9a4257d9367b5541",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d80a6099ff0bae8c",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "e036cad57701d46b",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "e498be8530326dbc",
+              "game": "catan"
+            }
+          ]
+        },
+        "AC": {
+          "count": 1,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "e5ece690feeba5e4",
+              "game": "catan"
+            }
+          ]
+        },
+        "BC": {
+          "count": 3,
+          "cases": [
+            {
+              "panel": "v2-dev",
+              "id": "chess_choice",
+              "game": "chess"
+            },
+            {
+              "panel": "v2-dev",
+              "id": "chess_edition_conflict",
+              "game": "chess"
+            },
+            {
+              "panel": "v2-dev",
+              "id": "chess_interaction",
+              "game": "chess"
+            }
+          ]
+        },
+        "ABC": {
+          "count": 1,
+          "cases": [
+            {
+              "panel": "v2-dev",
+              "id": "chess_promotion_piece",
+              "game": "chess"
+            }
+          ]
+        }
+      },
+      "raw_findings_total": 389,
+      "raw_findings_by_certainty": {
+        "CONFIRMED": 186,
+        "POTENTIAL_RISK": 8,
+        "NEEDS_INTENT": 195
+      },
+      "target_warnings_over_graded_confirmations": [
+        78,
+        186
+      ],
+      "modes": {
+        "A": {
+          "rows": 97,
+          "recall": [
+            23,
+            64
+          ],
+          "case_precision": [
+            23,
+            28
+          ],
+          "normal_fp": [
+            0,
+            33
+          ],
+          "target_warnings": [
+            26,
+            31
+          ],
+          "replayed": [
+            31,
+            31
+          ],
+          "status": {
+            "PROVEN": 57,
+            "CONFIRMED": 26,
+            "BOUNDED_NO_FINDING": 8,
+            "POTENTIAL_RISK": 6
+          },
+          "median_ms": 102.522,
+          "p95_ms": 157.046,
+          "sum_worker_s": 11.065,
+          "raw_findings_total": 39,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 31,
+            "POTENTIAL_RISK": 8,
+            "NEEDS_INTENT": 0
+          }
+        },
+        "B": {
+          "rows": 97,
+          "recall": [
+            20,
+            64
+          ],
+          "case_precision": [
+            20,
+            23
+          ],
+          "normal_fp": [
+            0,
+            33
+          ],
+          "target_warnings": [
+            24,
+            27
+          ],
+          "replayed": [
+            27,
+            27
+          ],
+          "status": {
+            "PROVEN": 58,
+            "BOUNDED_NO_FINDING": 10,
+            "CONFIRMED": 23,
+            "INCONCLUSIVE": 6
+          },
+          "median_ms": 102.862,
+          "p95_ms": 152.215,
+          "sum_worker_s": 10.785,
+          "raw_findings_total": 27,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 27,
+            "POTENTIAL_RISK": 0,
+            "NEEDS_INTENT": 0
+          }
+        },
+        "C": {
+          "rows": 97,
+          "recall": [
+            22,
+            64
+          ],
+          "case_precision": [
+            22,
+            51
+          ],
+          "normal_fp": [
+            0,
+            33
+          ],
+          "target_warnings": [
+            28,
+            128
+          ],
+          "replayed": [
+            128,
+            128
+          ],
+          "status": {
+            "NEEDS_INTENT": 39,
+            "CONFIRMED": 42,
+            "PROVEN": 14,
+            "BOUNDED_NO_FINDING": 2
+          },
+          "median_ms": 111.435,
+          "p95_ms": 162.286,
+          "sum_worker_s": 12.155,
+          "raw_findings_total": 323,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 128,
+            "POTENTIAL_RISK": 0,
+            "NEEDS_INTENT": 195
+          }
+        }
+      }
+    },
+    "crosswalk-dev": {
+      "positive_cases": 60,
+      "patterns": {
+        "none": {
+          "count": 19,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "06a80cf2db25c461",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1237a5772339db7f",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2c89d741bbb9145b",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2fad814e0a774723",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "3e5d5b8afb2a4afa",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "53ca67234bde7670",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5ead7ac3b679c3d6",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "60e54fdd73630b11",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "6319c69801c009bc",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "8f36c02d1cf94f34",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9166396d55c7f72a",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9f08300af1f2290a",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "a6b2940ce7daa7f5",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b0dd7d6921d77b11",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b388345a74071483",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b8d1f05919eeaeb8",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d36a65289f71edcd",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "dadf453144420810",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "f8120dc5036101bb",
+              "game": "catan"
+            }
+          ]
+        },
+        "A": {
+          "count": 7,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0703bae80699cd2f",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1064cdac29c02398",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "15d4808723a6185a",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "371fc61ac7ca7d2c",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "7ff6f9e6a6814836",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "8197f37c2d85ede0",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "86995c4a8561ced1",
+              "game": "splendor"
+            }
+          ]
+        },
+        "B": {
+          "count": 2,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "18c0b5e9a9a55e1f",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "38329682944805f6",
+              "game": "monopoly"
+            }
+          ]
+        },
+        "C": {
+          "count": 17,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0a46c05b97e79d29",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1b45a66801a9b0e4",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "21cd5c152734f555",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "3cf3155ede93dc19",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "42cbb87a5e4c3f5c",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5e66bb61699f8482",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "74f61e26defd722f",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "7f4fc1521b34098e",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "801d861ecbc952dd",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "81b4b6a7a5550cfc",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "97f9eb94933352d1",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "b9ae092df363aab7",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d29072403c228ceb",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "db98998cc3034785",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "dd505c32047f2f6f",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "df684a07c6470074",
+              "game": "connect-four"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "f19edc260656221a",
+              "game": "catan"
+            }
+          ]
+        },
+        "AB": {
+          "count": 14,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "0b21be0aba425c90",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "11de3fbf65ce3402",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "16570323aa34e836",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "1b8dd41025048a2d",
+              "game": "uno"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "2705704b1598d0d5",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "4490aed28c42361a",
+              "game": "splendor"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "56f280ff1a4959a5",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "5fe347a203b477ac",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "68c90ec4b045f1fb",
+              "game": "catan"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "71e4d6175a6ebd1a",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "9a4257d9367b5541",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "d80a6099ff0bae8c",
+              "game": "othello"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "e036cad57701d46b",
+              "game": "monopoly"
+            },
+            {
+              "panel": "crosswalk-dev",
+              "id": "e498be8530326dbc",
+              "game": "catan"
+            }
+          ]
+        },
+        "AC": {
+          "count": 1,
+          "cases": [
+            {
+              "panel": "crosswalk-dev",
+              "id": "e5ece690feeba5e4",
+              "game": "catan"
+            }
+          ]
+        },
+        "BC": {
+          "count": 0,
+          "cases": []
+        },
+        "ABC": {
+          "count": 0,
+          "cases": []
+        }
+      },
+      "raw_findings_total": 373,
+      "raw_findings_by_certainty": {
+        "CONFIRMED": 171,
+        "POTENTIAL_RISK": 7,
+        "NEEDS_INTENT": 195
+      },
+      "target_warnings_over_graded_confirmations": [
+        63,
+        171
+      ],
+      "modes": {
+        "A": {
+          "rows": 90,
+          "recall": [
+            22,
+            60
+          ],
+          "case_precision": [
+            22,
+            27
+          ],
+          "normal_fp": [
+            0,
+            30
+          ],
+          "target_warnings": [
+            25,
+            30
+          ],
+          "replayed": [
+            30,
+            30
+          ],
+          "status": {
+            "PROVEN": 52,
+            "CONFIRMED": 25,
+            "BOUNDED_NO_FINDING": 8,
+            "POTENTIAL_RISK": 5
+          },
+          "median_ms": 103.099,
+          "p95_ms": 157.046,
+          "sum_worker_s": 10.406,
+          "raw_findings_total": 37,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 30,
+            "POTENTIAL_RISK": 7,
+            "NEEDS_INTENT": 0
+          }
+        },
+        "B": {
+          "rows": 90,
+          "recall": [
+            16,
+            60
+          ],
+          "case_precision": [
+            16,
+            19
+          ],
+          "normal_fp": [
+            0,
+            30
+          ],
+          "target_warnings": [
+            17,
+            20
+          ],
+          "replayed": [
+            20,
+            20
+          ],
+          "status": {
+            "PROVEN": 56,
+            "BOUNDED_NO_FINDING": 10,
+            "CONFIRMED": 19,
+            "INCONCLUSIVE": 5
+          },
+          "median_ms": 103.4905,
+          "p95_ms": 152.215,
+          "sum_worker_s": 10.127,
+          "raw_findings_total": 20,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 20,
+            "POTENTIAL_RISK": 0,
+            "NEEDS_INTENT": 0
+          }
+        },
+        "C": {
+          "rows": 90,
+          "recall": [
+            18,
+            60
+          ],
+          "case_precision": [
+            18,
+            47
+          ],
+          "normal_fp": [
+            0,
+            30
+          ],
+          "target_warnings": [
+            21,
+            121
+          ],
+          "replayed": [
+            121,
+            121
+          ],
+          "status": {
+            "NEEDS_INTENT": 39,
+            "CONFIRMED": 38,
+            "PROVEN": 11,
+            "BOUNDED_NO_FINDING": 2
+          },
+          "median_ms": 112.047,
+          "p95_ms": 162.286,
+          "sum_worker_s": 11.479,
+          "raw_findings_total": 316,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 121,
+            "POTENTIAL_RISK": 0,
+            "NEEDS_INTENT": 195
+          }
+        }
+      }
+    },
+    "v2-dev": {
+      "positive_cases": 4,
+      "patterns": {
+        "none": {
+          "count": 0,
+          "cases": []
+        },
+        "A": {
+          "count": 0,
+          "cases": []
+        },
+        "B": {
+          "count": 0,
+          "cases": []
+        },
+        "C": {
+          "count": 0,
+          "cases": []
+        },
+        "AB": {
+          "count": 0,
+          "cases": []
+        },
+        "AC": {
+          "count": 0,
+          "cases": []
+        },
+        "BC": {
+          "count": 3,
+          "cases": [
+            {
+              "panel": "v2-dev",
+              "id": "chess_choice",
+              "game": "chess"
+            },
+            {
+              "panel": "v2-dev",
+              "id": "chess_edition_conflict",
+              "game": "chess"
+            },
+            {
+              "panel": "v2-dev",
+              "id": "chess_interaction",
+              "game": "chess"
+            }
+          ]
+        },
+        "ABC": {
+          "count": 1,
+          "cases": [
+            {
+              "panel": "v2-dev",
+              "id": "chess_promotion_piece",
+              "game": "chess"
+            }
+          ]
+        }
+      },
+      "raw_findings_total": 16,
+      "raw_findings_by_certainty": {
+        "CONFIRMED": 15,
+        "POTENTIAL_RISK": 1,
+        "NEEDS_INTENT": 0
+      },
+      "target_warnings_over_graded_confirmations": [
+        15,
+        15
+      ],
+      "modes": {
+        "A": {
+          "rows": 7,
+          "recall": [
+            1,
+            4
+          ],
+          "case_precision": [
+            1,
+            1
+          ],
+          "normal_fp": [
+            0,
+            3
+          ],
+          "target_warnings": [
+            1,
+            1
+          ],
+          "replayed": [
+            1,
+            1
+          ],
+          "status": {
+            "PROVEN": 5,
+            "POTENTIAL_RISK": 1,
+            "CONFIRMED": 1
+          },
+          "median_ms": 94.526,
+          "p95_ms": 96.837,
+          "sum_worker_s": 0.659,
+          "raw_findings_total": 2,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 1,
+            "POTENTIAL_RISK": 1,
+            "NEEDS_INTENT": 0
+          }
+        },
+        "B": {
+          "rows": 7,
+          "recall": [
+            4,
+            4
+          ],
+          "case_precision": [
+            4,
+            4
+          ],
+          "normal_fp": [
+            0,
+            3
+          ],
+          "target_warnings": [
+            7,
+            7
+          ],
+          "replayed": [
+            7,
+            7
+          ],
+          "status": {
+            "CONFIRMED": 4,
+            "PROVEN": 2,
+            "INCONCLUSIVE": 1
+          },
+          "median_ms": 94.236,
+          "p95_ms": 94.778,
+          "sum_worker_s": 0.659,
+          "raw_findings_total": 7,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 7,
+            "POTENTIAL_RISK": 0,
+            "NEEDS_INTENT": 0
+          }
+        },
+        "C": {
+          "rows": 7,
+          "recall": [
+            4,
+            4
+          ],
+          "case_precision": [
+            4,
+            4
+          ],
+          "normal_fp": [
+            0,
+            3
+          ],
+          "target_warnings": [
+            7,
+            7
+          ],
+          "replayed": [
+            7,
+            7
+          ],
+          "status": {
+            "CONFIRMED": 4,
+            "PROVEN": 3
+          },
+          "median_ms": 97.11,
+          "p95_ms": 98.488,
+          "sum_worker_s": 0.677,
+          "raw_findings_total": 7,
+          "raw_findings_by_certainty": {
+            "CONFIRMED": 7,
+            "POTENTIAL_RISK": 0,
+            "NEEDS_INTENT": 0
+          }
+        }
+      }
+    }
+  },
+  "changes_by_mode": {
+    "A": {
+      "new": [],
+      "lost": [],
+      "new_normal_fp": [],
+      "lost_normal_fp": []
+    },
+    "B": {
+      "new": [],
+      "lost": [],
+      "new_normal_fp": [],
+      "lost_normal_fp": []
+    },
+    "C": {
+      "new": [],
+      "lost": [],
+      "new_normal_fp": [],
+      "lost_normal_fp": []
+    }
+  },
+  "changed_witness_groups": [
+    {
+      "property": "permission",
+      "kind": "permission",
+      "actor": "table",
+      "panel": "crosswalk-dev",
+      "id": "0b21be0aba425c90",
+      "game": "monopoly",
+      "mode": "C",
+      "before": [
+        {
+          "raw_index": 0,
+          "changed": false,
+          "sha256": "ecac46f4d3c9cb9751982a271c2f6f1aea50f0f1eeee474197e2f29c2993871e",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": false,
+          "actual": true,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 1,
+          "changed": false,
+          "sha256": "98ddec33f4ffba2f71975c50858896245ca0cee657c6267e017073b20029faa2",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": false,
+          "actual": true,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 2,
+          "changed": false,
+          "sha256": "81056a41568ac33e4330b5a1a83c74a790ebe9d12b52a25ec2f504468a6d70c7",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": false,
+          "actual": true,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 3,
+          "changed": false,
+          "sha256": "72b64070df6bfcfb14f8f0f0fb57969c2cd45d323f6cd69d32d1ca1fb35d18fb",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": true,
+          "actual": false,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 4,
+          "changed": false,
+          "sha256": "7c6c81d9f1d6b0633628535719883f725a9a6c2d860f9068baa253e1f34ae599",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_illinois",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_illinois",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": true,
+          "actual": false,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 5,
+          "changed": false,
+          "sha256": "a89843f41d85808f281cf0e476b90546556fd9ba251efbfb527528f53a00f049",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": true,
+          "actual": false,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 6,
+          "changed": false,
+          "sha256": "a5585307a3c8d532c36f18c71e8c71952509fe3326376a8653d36058bf76ba82",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_indiana",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "upgrade_illinois",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_indiana",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "upgrade_illinois",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": false,
+          "actual": true,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 7,
+          "changed": false,
+          "sha256": "4aca2ff921f774d1d423951a38237bddc278f8d97f19e1ef862da6abf1383260",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_indiana",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "upgrade_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_indiana",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "upgrade_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": false,
+          "actual": true,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 8,
+          "changed": false,
+          "sha256": "2d09cd45e050614baa008a58212d85da630ce9309d2867c2f946933d5705df44",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_indiana",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "upgrade_kentucky",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_indiana",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "upgrade_kentucky",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": false,
+          "actual": true,
+          "matched_targets": []
+        }
+      ],
+      "after": [
+        {
+          "raw_index": 0,
+          "changed": false,
+          "sha256": "ecac46f4d3c9cb9751982a271c2f6f1aea50f0f1eeee474197e2f29c2993871e",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": false,
+          "actual": true,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 1,
+          "changed": false,
+          "sha256": "98ddec33f4ffba2f71975c50858896245ca0cee657c6267e017073b20029faa2",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": false,
+          "actual": true,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 2,
+          "changed": false,
+          "sha256": "81056a41568ac33e4330b5a1a83c74a790ebe9d12b52a25ec2f504468a6d70c7",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": false,
+          "actual": true,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 3,
+          "changed": false,
+          "sha256": "72b64070df6bfcfb14f8f0f0fb57969c2cd45d323f6cd69d32d1ca1fb35d18fb",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": true,
+          "actual": false,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 4,
+          "changed": false,
+          "sha256": "7c6c81d9f1d6b0633628535719883f725a9a6c2d860f9068baa253e1f34ae599",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_illinois",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_illinois",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": true,
+          "actual": false,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 5,
+          "changed": false,
+          "sha256": "a89843f41d85808f281cf0e476b90546556fd9ba251efbfb527528f53a00f049",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": true,
+          "actual": false,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 6,
+          "changed": true,
+          "sha256": "6c88f7b97d371a11374363c3fab66470b4bc0164b6adffab4740455f28eccb00",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "sell_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "sell_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": true,
+          "actual": false,
+          "matched_targets": [],
+          "independent_replay": {
+            "candidate": {
+              "decisions_match": true,
+              "initial_matches": true,
+              "frames_match": [
+                3,
+                3
+              ],
+              "pass": true
+            },
+            "reference": {
+              "decisions_match": true,
+              "initial_matches": true,
+              "frames_match": [
+                3,
+                3
+              ],
+              "pass": true
+            },
+            "replayed_and_valid": true,
+            "independent_matched_targets": [],
+            "agrees_with_frozen_claim": true
+          }
+        },
+        {
+          "raw_index": 7,
+          "changed": true,
+          "sha256": "42c85a97b10e61919ad397cc19388bf373635c23a2203f6a5cdcf5e629ee1739",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "sell_indiana",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "sell_indiana",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": false,
+          "actual": true,
+          "matched_targets": [],
+          "independent_replay": {
+            "candidate": {
+              "decisions_match": true,
+              "initial_matches": true,
+              "frames_match": [
+                3,
+                3
+              ],
+              "pass": true
+            },
+            "reference": {
+              "decisions_match": true,
+              "initial_matches": true,
+              "frames_match": [
+                3,
+                3
+              ],
+              "pass": true
+            },
+            "replayed_and_valid": true,
+            "independent_matched_targets": [],
+            "agrees_with_frozen_claim": true
+          }
+        },
+        {
+          "raw_index": 8,
+          "changed": false,
+          "sha256": "a5585307a3c8d532c36f18c71e8c71952509fe3326376a8653d36058bf76ba82",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_indiana",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "upgrade_illinois",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_indiana",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "upgrade_illinois",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": false,
+          "actual": true,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 9,
+          "changed": false,
+          "sha256": "4aca2ff921f774d1d423951a38237bddc278f8d97f19e1ef862da6abf1383260",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_indiana",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "upgrade_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_indiana",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "upgrade_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": false,
+          "actual": true,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 10,
+          "changed": false,
+          "sha256": "2d09cd45e050614baa008a58212d85da630ce9309d2867c2f946933d5705df44",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_indiana",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "upgrade_kentucky",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_indiana",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "upgrade_kentucky",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": false,
+          "actual": true,
+          "matched_targets": []
+        }
+      ]
+    },
+    {
+      "property": "permission",
+      "kind": "permission",
+      "actor": "table",
+      "panel": "crosswalk-dev",
+      "id": "8197f37c2d85ede0",
+      "game": "monopoly",
+      "mode": "C",
+      "before": [
+        {
+          "raw_index": 0,
+          "changed": false,
+          "sha256": "18d7c2ff0a0dab3addd43db1bd3885383dd1145821cdc3d5fdf75cba63a478e7",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": false,
+          "actual": true,
+          "matched_targets": []
+        }
+      ],
+      "after": [
+        {
+          "raw_index": 0,
+          "changed": false,
+          "sha256": "18d7c2ff0a0dab3addd43db1bd3885383dd1145821cdc3d5fdf75cba63a478e7",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "build_illinois",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": false,
+          "actual": true,
+          "matched_targets": []
+        },
+        {
+          "raw_index": 1,
+          "changed": true,
+          "sha256": "7dc80531dcd212ad86266720128576b631039b775d759401805f53b58b21eaaf",
+          "certainty": "CONFIRMED",
+          "moves": [
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "reference_moves": [
+            {
+              "action": "build_kentucky",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "sell_indiana",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": false,
+          "actual": true,
+          "matched_targets": [],
+          "independent_replay": {
+            "candidate": {
+              "decisions_match": true,
+              "initial_matches": true,
+              "frames_match": [
+                2,
+                2
+              ],
+              "pass": true
+            },
+            "reference": {
+              "decisions_match": true,
+              "initial_matches": true,
+              "frames_match": [
+                2,
+                2
+              ],
+              "pass": true
+            },
+            "replayed_and_valid": true,
+            "independent_matched_targets": [],
+            "agrees_with_frozen_claim": true
+          }
+        }
+      ]
+    }
+  ]
+}

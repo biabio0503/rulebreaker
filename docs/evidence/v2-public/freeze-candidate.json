@@ -1,0 +1,12 @@
+{
+  "baseline": "92a1eb4c6536f0d87f421806704159f1b3e04597",
+  "candidate": "584db6589731560a2978d0936bb9871e7b418a78",
+  "selection_split": [
+    "crosswalk-dev",
+    "v2-dev"
+  ],
+  "dev_result_sha256": "9d1744742f84c7cc154c1f1e24723f72484ebb77f6578953bae38e108994ce1f",
+  "hypothesis": "A second grounded guard rejection site may expose an omitted result on an existing prohibited permission. Keep the shortest original witness. At most one additional site per permission, actor, action and direction.",
+  "development_result": "Three additional confirmed permission warnings, no new or lost registered cases. Freeze the trial for the requested two full runs.",
+  "adopt_only_if": "Reproducible new V2 case detection, no lost detections, no increase in normal false positives. Do not revise after opening the candidate full-panel results."
+}
