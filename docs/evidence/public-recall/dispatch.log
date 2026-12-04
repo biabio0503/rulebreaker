@@ -1,0 +1,1 @@
+Counter({(0, 'control', False, False): 4, (1, 'control', False, False): 4, (1, 'overpayment', True, False): 4, (0, 'overpayment', False, False): 4, (0, 'extra_cargo', False, False): 4, (1, 'extra_cargo', True, False): 4, (1, 'reset_total', True, False): 4, (0, 'reset_total', False, False): 4})

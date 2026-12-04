@@ -1,0 +1,50 @@
+{
+  "final2.log": {
+    "original_sha256": "54bf8e191de81af0091b0b7a2ee68dd2f70a1297dc55173d82c5b52f46b4db0a",
+    "distributed_sha256": "bdbf7f86c0426ea759fdddb6c65061c00205be85ae0aa50bd1177d66af92a5ab"
+  },
+  "base2.log": {
+    "original_sha256": "d29f048cbc73ccdaf1c821dcbf16e57d8337c7864ace42f2a99bca34520acbf5",
+    "distributed_sha256": "4efb0b27937c00710fd9409d20bbeed08dd543c9f140eabdfea25d5447ec5367"
+  },
+  "cycle.log": {
+    "original_sha256": "65ccd9c17ad564c4d26d223173e42ec20fceac9f856ed819cf0bc641eddc702f",
+    "distributed_sha256": "ee95e8178ce9fc16f3c171db4238f8bacfbda07f37072e73e4ddcc885952db1f"
+  },
+  "modified.log": {
+    "original_sha256": "8b7eabae905d553d4527cc5ec8ec008e9db0fe267ab0dfa13daa881bc2e52c99",
+    "distributed_sha256": "2c0d50e47062898e0e0903e60b030ad86482bbac5108987e458d801761949f68"
+  },
+  "base.log": {
+    "original_sha256": "45ef58e3590b630a9a98e3320b000d78853a07c4476e87d7650af85d12fddf1d",
+    "distributed_sha256": "ebaed7ca55b85248cff370b2f067698cb04bb73a6beb816d4fc984f5ace27ea4"
+  },
+  "coverage-tests.log": {
+    "original_sha256": "4e598de5981259878a466930c510dc7c12fba39e78dd2da469aca44e386c9b41",
+    "distributed_sha256": "1dd57b961feea316509737aab4b5a83b30d88ad2e66427c58fad37a9f6b3c7e9"
+  },
+  "minimal-before.log": {
+    "original_sha256": "65e3f274c7ed688c23ccfe022afc65bee77314e0dca58b8dd04e1660ceb6fc6b",
+    "distributed_sha256": "b58cc3b357ec34c8141bf50e3a17a8ed7e4b4c8c51dc4f00ce4a5599a7be03cf"
+  },
+  "python-tests.log": {
+    "original_sha256": "422233549292feaf0fc4126163dd7048b91ce4b28ff092793bfa8d4e3d3e7199",
+    "distributed_sha256": "c7aa19d8e054bba3e4108b882d4dd63549fc106f87e55a83c4a877ae90b022f1"
+  },
+  "cycle-before.log": {
+    "original_sha256": "004dac6d933cafb47999a7cbdcfead883fc1837882618c50c02227c11e833c4c",
+    "distributed_sha256": "4780c05ff5e66b40bb8649c4a104a433d67475c4ac419e7481ccde9c5a6afd24"
+  },
+  "final.log": {
+    "original_sha256": "1cf4daba82163ce8c2b28692189c5378f7b5d2ed9dc1cd5a76709dcabaaf7c12",
+    "distributed_sha256": "7f0f9915ba3a30568b1943450df5a7ac69126d460b6d63421bb98446d2da7cfa"
+  },
+  "cycle-after.log": {
+    "original_sha256": "84bb09d94908fad390ae92ddcd0ce653e38f5089d92c9866a09305038ce12122",
+    "distributed_sha256": "817c559e700799b0c6b53e7cdcdde92ae4d57417e06fa316f74157ef8a6e2307"
+  },
+  "modified2.log": {
+    "original_sha256": "196d427702e54f7ec78afddd40efe5ddcd465ca3a92f530c1032b90ad8dea52a",
+    "distributed_sha256": "ea75a2eb797192715ae0d837ab14ba12d77374df58c531c913e279f4fdbd14e3"
+  }
+}

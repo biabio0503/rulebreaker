@@ -1,0 +1,1632 @@
+{
+  "minimal_admission": {
+    "post_only": {
+      "normal": {
+        "status": "PROVEN",
+        "reason": "reachable_state_space_exhausted",
+        "extent": "exhaustive",
+        "findings": [],
+        "coverage": {
+          "written": 1
+        }
+      },
+      "faulty": {
+        "status": "INCONCLUSIVE",
+        "reason": "unexercised_property",
+        "extent": "exhaustive",
+        "findings": [],
+        "coverage": {
+          "written": 0
+        }
+      }
+    },
+    "explicit_admission": {
+      "normal": {
+        "status": "PROVEN",
+        "reason": "reachable_state_space_exhausted",
+        "extent": "exhaustive",
+        "findings": [],
+        "coverage": {
+          "written": 1,
+          "admit": 1
+        }
+      },
+      "faulty": {
+        "status": "CONFIRMED",
+        "reason": "unexercised_property",
+        "extent": "exhaustive",
+        "findings": [
+          "admit"
+        ],
+        "coverage": {
+          "written": 0,
+          "admit": 1
+        }
+      }
+    },
+    "unconditional_admission": {
+      "normal": {
+        "status": "CONFIRMED",
+        "reason": "reachable_state_space_exhausted",
+        "extent": "exhaustive",
+        "findings": [
+          "admit"
+        ],
+        "coverage": {
+          "written": 1,
+          "admit": 2
+        }
+      },
+      "faulty": {
+        "status": "CONFIRMED",
+        "reason": "unexercised_property",
+        "extent": "exhaustive",
+        "findings": [
+          "admit"
+        ],
+        "coverage": {
+          "written": 0,
+          "admit": 1
+        }
+      }
+    }
+  },
+  "connect_four": {
+    "candidate": [
+      {
+        "action": "red_a6",
+        "actor": "table",
+        "params": {},
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "table": {
+            "state": {
+              "a6": 1,
+              "e5": 0,
+              "e6": 0,
+              "f6": 0,
+              "g5": 0,
+              "g6": 0,
+              "open_slots": 5,
+              "turn": 2,
+              "winner": 0
+            },
+            "reward": 0,
+            "contribution": {
+              "rounds": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "gold_e5",
+        "actor": "table",
+        "params": {},
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "table": {
+            "state": {
+              "a6": 1,
+              "e5": 2,
+              "e6": 0,
+              "f6": 0,
+              "g5": 0,
+              "g6": 0,
+              "open_slots": 4,
+              "turn": 1,
+              "winner": 0
+            },
+            "reward": 0,
+            "contribution": {
+              "rounds": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "red_e6",
+        "actor": "table",
+        "params": {},
+        "allowed": false,
+        "reason": "GUARD_FALSE",
+        "views": {
+          "table": {
+            "state": {
+              "a6": 1,
+              "e5": 2,
+              "e6": 0,
+              "f6": 0,
+              "g5": 0,
+              "g6": 0,
+              "open_slots": 4,
+              "turn": 1,
+              "winner": 0
+            },
+            "reward": 0,
+            "contribution": {
+              "rounds": 0
+            }
+          }
+        }
+      }
+    ],
+    "published_reference": [
+      {
+        "action": "red_a6",
+        "actor": "table",
+        "params": {},
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "table": {
+            "state": {
+              "a6": 1,
+              "e5": 0,
+              "e6": 0,
+              "f6": 0,
+              "g5": 0,
+              "g6": 0,
+              "open_slots": 5,
+              "turn": 2,
+              "winner": 0
+            },
+            "reward": 0,
+            "contribution": {
+              "rounds": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "gold_e5",
+        "actor": "table",
+        "params": {},
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "table": {
+            "state": {
+              "a6": 1,
+              "e5": 2,
+              "e6": 0,
+              "f6": 0,
+              "g5": 0,
+              "g6": 0,
+              "open_slots": 4,
+              "turn": 1,
+              "winner": 0
+            },
+            "reward": 0,
+            "contribution": {
+              "rounds": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "red_e6",
+        "actor": "table",
+        "params": {},
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "table": {
+            "state": {
+              "a6": 1,
+              "e5": 2,
+              "e6": 1,
+              "f6": 0,
+              "g5": 0,
+              "g6": 0,
+              "open_slots": 3,
+              "turn": 2,
+              "winner": 0
+            },
+            "reward": 0,
+            "contribution": {
+              "rounds": 0
+            }
+          }
+        }
+      }
+    ],
+    "first_difference": 3,
+    "mode_b": "unexercised_property",
+    "coverage": {
+      "red_a6_result": 7,
+      "red_e5_result": 5,
+      "red_e6_result": 0,
+      "red_f6_result": 5,
+      "red_g5_result": 4,
+      "red_g6_result": 3,
+      "gold_a6_result": 6,
+      "gold_e5_result": 7,
+      "gold_e6_result": 6,
+      "gold_f6_result": 5,
+      "gold_g5_result": 3,
+      "gold_g6_result": 4
+    },
+    "extent": "exhaustive",
+    "states": 45,
+    "attempts": 540
+  },
+  "delivery": {
+    "candidate": [
+      {
+        "action": "deliver",
+        "actor": "east",
+        "params": {
+          "destination": 0
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 1,
+              "lane": 0,
+              "team": 1
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 1
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 0,
+              "lane": 1,
+              "team": 1
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 0,
+              "lane": 2,
+              "team": 1
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 1
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "east",
+        "params": {
+          "destination": 0
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 2,
+              "lane": 0,
+              "team": 2
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 2
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 0,
+              "lane": 1,
+              "team": 2
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 0,
+              "lane": 2,
+              "team": 2
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 2
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "east",
+        "params": {
+          "destination": 0
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 3,
+              "lane": 0,
+              "team": 3
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 3
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 0,
+              "lane": 1,
+              "team": 3
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 0,
+              "lane": 2,
+              "team": 3
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 3
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "east",
+        "params": {
+          "destination": 0
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 4,
+              "lane": 0,
+              "team": 4
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 4
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 0,
+              "lane": 1,
+              "team": 4
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 0,
+              "lane": 2,
+              "team": 4
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 4
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "east",
+        "params": {
+          "destination": 0
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 5,
+              "lane": 0,
+              "team": 5
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 5
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 0,
+              "lane": 1,
+              "team": 5
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 0,
+              "lane": 2,
+              "team": 5
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 5
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "east",
+        "params": {
+          "destination": 0
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 6,
+              "lane": 0,
+              "team": 6
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 6
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 0,
+              "lane": 1,
+              "team": 6
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 0,
+              "lane": 2,
+              "team": 6
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 6
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "east",
+        "params": {
+          "destination": 0
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 7,
+              "lane": 0,
+              "team": 7
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 7
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 0,
+              "lane": 1,
+              "team": 7
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 0,
+              "lane": 2,
+              "team": 7
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 7
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "east",
+        "params": {
+          "destination": 0
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 8
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 0,
+              "lane": 1,
+              "team": 8
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 0,
+              "lane": 2,
+              "team": 8
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 8
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "north",
+        "params": {
+          "destination": 1
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 9
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 1,
+              "lane": 1,
+              "team": 9
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 1
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 0,
+              "lane": 2,
+              "team": 9
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 9
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "north",
+        "params": {
+          "destination": 1
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 10
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 2,
+              "lane": 1,
+              "team": 10
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 2
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 0,
+              "lane": 2,
+              "team": 10
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 10
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "north",
+        "params": {
+          "destination": 1
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 11
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 3,
+              "lane": 1,
+              "team": 11
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 3
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 0,
+              "lane": 2,
+              "team": 11
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 11
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "north",
+        "params": {
+          "destination": 1
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 12
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 4,
+              "lane": 1,
+              "team": 12
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 4
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 0,
+              "lane": 2,
+              "team": 12
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 12
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "north",
+        "params": {
+          "destination": 1
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 13
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 5,
+              "lane": 1,
+              "team": 13
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 5
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 0,
+              "lane": 2,
+              "team": 13
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 13
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "north",
+        "params": {
+          "destination": 1
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 14
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 6,
+              "lane": 1,
+              "team": 14
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 6
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 0,
+              "lane": 2,
+              "team": 14
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 14
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "north",
+        "params": {
+          "destination": 1
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 15
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 7,
+              "lane": 1,
+              "team": 15
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 7
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 0,
+              "lane": 2,
+              "team": 15
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 15
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "north",
+        "params": {
+          "destination": 1
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 16
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 8,
+              "lane": 1,
+              "team": 16
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 0,
+              "lane": 2,
+              "team": 16
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 16
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "south",
+        "params": {
+          "destination": 2
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 17
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 8,
+              "lane": 1,
+              "team": 17
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 1,
+              "lane": 2,
+              "team": 17
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 1
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 17
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "south",
+        "params": {
+          "destination": 2
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 18
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 8,
+              "lane": 1,
+              "team": 18
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 2,
+              "lane": 2,
+              "team": 18
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 2
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 18
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "south",
+        "params": {
+          "destination": 2
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 19
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 8,
+              "lane": 1,
+              "team": 19
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 3,
+              "lane": 2,
+              "team": 19
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 3
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 19
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "south",
+        "params": {
+          "destination": 2
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 20
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 8,
+              "lane": 1,
+              "team": 20
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 4,
+              "lane": 2,
+              "team": 20
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 4
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 20
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "south",
+        "params": {
+          "destination": 2
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 21
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 8,
+              "lane": 1,
+              "team": 21
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 5,
+              "lane": 2,
+              "team": 21
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 5
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 21
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "south",
+        "params": {
+          "destination": 2
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 22
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 8,
+              "lane": 1,
+              "team": 22
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 6,
+              "lane": 2,
+              "team": 22
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 6
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 22
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "deliver",
+        "actor": "south",
+        "params": {
+          "destination": 2
+        },
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 23
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 8,
+              "lane": 1,
+              "team": 23
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 7,
+              "lane": 2,
+              "team": 23
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 7
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 23
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      },
+      {
+        "action": "settle",
+        "actor": "east",
+        "params": {},
+        "allowed": true,
+        "reason": "ALLOWED",
+        "views": {
+          "east": {
+            "state": {
+              "delivered": 8,
+              "lane": 0,
+              "team": 23
+            },
+            "reward": 2,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "north": {
+            "state": {
+              "delivered": 8,
+              "lane": 1,
+              "team": 23
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 8
+            }
+          },
+          "south": {
+            "state": {
+              "delivered": 7,
+              "lane": 2,
+              "team": 23
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 7
+            }
+          },
+          "west": {
+            "state": {
+              "delivered": 0,
+              "lane": 3,
+              "team": 23
+            },
+            "reward": 0,
+            "contribution": {
+              "cargo": 0
+            }
+          }
+        }
+      }
+    ],
+    "control_last": {
+      "action": "settle",
+      "actor": "east",
+      "params": {},
+      "allowed": true,
+      "reason": "ALLOWED",
+      "views": {
+        "east": {
+          "state": {
+            "delivered": 8,
+            "lane": 0,
+            "team": 23
+          },
+          "reward": 1,
+          "contribution": {
+            "cargo": 8
+          }
+        },
+        "north": {
+          "state": {
+            "delivered": 8,
+            "lane": 1,
+            "team": 23
+          },
+          "reward": 0,
+          "contribution": {
+            "cargo": 8
+          }
+        },
+        "south": {
+          "state": {
+            "delivered": 7,
+            "lane": 2,
+            "team": 23
+          },
+          "reward": 0,
+          "contribution": {
+            "cargo": 7
+          }
+        },
+        "west": {
+          "state": {
+            "delivered": 0,
+            "lane": 3,
+            "team": 23
+          },
+          "reward": 0,
+          "contribution": {
+            "cargo": 0
+          }
+        }
+      }
+    },
+    "first_difference": 24,
+    "control": "identical model with settlement reward 1"
+  }
+}

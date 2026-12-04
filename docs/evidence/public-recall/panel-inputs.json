@@ -1,0 +1,22 @@
+{
+  "crosswalk-dev": {
+    "candidates": 90,
+    "with_action_parameters": 0
+  },
+  "v2-dev": {
+    "candidates": 7,
+    "with_action_parameters": 0
+  },
+  "crosswalk-validation": {
+    "candidates": 30,
+    "with_action_parameters": 0
+  },
+  "v2-validation": {
+    "candidates": 5,
+    "with_action_parameters": 0
+  },
+  "crosswalk-final": {
+    "candidates": 30,
+    "with_action_parameters": 0
+  }
+}

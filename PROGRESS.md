@@ -257,3 +257,9 @@ Ubuntu의 예제 전환 회귀를 실제 요청 지연으로 재현해 고쳤다
 ## 2026-12-05 최종 제출 평가
 
 최종 제품 a4ac8d7에서 공개 V1 182회·V2 486회, 기준 7933f67에서 같은 668회를 다시 실행했다. 개발·검증 게이트 미달로 신규 게임 봉인을 유지했다. 핵심 기능 20/20과 오프라인 Chromium 144/144를 확인했다. 배포 스냅숏과 ZIP의 해시·원격 판정은 ZIP 옆 최종 확인서로 식별한다. [최종 보고서](docs/optimization/FINAL_EVALUATION.md) · [원시 예측·독립 검토·실행 로그](docs/evidence/final-evaluation/)
+
+## 2026-12-05 공개 미탐 원인 실험
+
+제출판 `7a8c6d6`에서 분기한 `feature/public-recall-diagnosis`의 제품은 `0565dbd`다. 공개 668개 예측을 재현한 뒤 커넥트 포 3수 거부와 공동배송 24수 보상 위반을 직접 재생했다. 가드에서 항상 거부되는 인자 조합을 제거해 공동배송 0.5초 발견을 0/4에서 4/4로 높였다. 기존 공개 주평가의 신규·손실·정상 오탐은 각각 0건이며 기존 게이트는 미달이다. 봉인된 게임의 성능은 미측정이다.
+
+선택 축약은 `backend/rulebreak/verify/semantic_checks.py`, 최초 확장 경계는 `backend/rulebreak/verify/semantic_v2.py`, 합성 회귀 7개는 `tests/test_semantic_static_choices.py`에 있다. 재현 명령과 판정은 [실험 보고서](docs/optimization/PUBLIC_RECALL_EXPERIMENT.md), 독립 채점·원시 기록·기각한 실험 패치는 [실험 증거](docs/evidence/public-recall/)에 있다.

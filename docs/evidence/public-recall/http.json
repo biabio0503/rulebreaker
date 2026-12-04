@@ -1,0 +1,15 @@
+{
+  "http_analyze": 200,
+  "status": "CONFIRMED",
+  "bounds": {
+    "depth": 24,
+    "states": 12000,
+    "seconds": 3.0,
+    "transitions": 1000000
+  },
+  "states": 7095,
+  "transitions": 48528,
+  "witness_length": 24,
+  "http_replay": 200,
+  "matched": true
+}
