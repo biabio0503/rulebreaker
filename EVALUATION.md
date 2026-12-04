@@ -1,0 +1,50 @@
+# EVALUATION.md — append-only evidence ledger
+Product scores per [RUBRIC](RUBRIC.md); current latest round 0. Do not overwrite previous rounds. Missing evidence NE, release lower bound counts only evidenced points. 
+## Evaluation Round 0 — baseline (2026-12-04 KST)
+- 대상: `1b87a91499bc25d311129ee84b4f4f388872f46c` main, initial README only.
+- 환경: GitHub repository metadata and root contents/branch read via authenticated connector. Local runtime not accessed.
+- 검증: repository get, main branch metadata, root contents and branches listing, README content fetch. 결과: root README only, no implementation/test/CI. No application commands executed, no actual benchmark or browser screenshots.
+- 아이디어 및 창의성: NE; A1/A2/A3/A4 NE (concept documented; implementation and comparison run absent).
+- 완성도: NE; B1 verified ratio 0/24, evidenced B1=0/25 by formula; B2/B3/B4/B5 NE, no fabricated score.
+- 기술적 난이도: NE; C1/C2/C3/C4 NE. Previous delta N/A.
+- 현재 점수 목표 미검증. Completion BLOCKED by all mandatory work pending, no LICENSE, no evidence.
+- 경쟁 비교(문헌 검토, 2026-12-04):
+- Alloy Analyzer: https://alloytools.org/spec.html — 유한 scope의 반례 탐색. https://alloytools.org/faq/how_does_the_alloy_analyzer_differ_from_theorem_provers.html
+- TLA+ TLC: https://lamport.azurewebsites.net/tla/tools.html — 명시 상태 모델 검사 및 safety/liveness.
+- OPA: https://www.openpolicyagent.org/docs/policy-testing — Rego 정책과 테스트.
+- Z3: https://microsoft.github.io/z3guide/docs/optimization/combiningobjectives/ — 다목적/Pareto 최적화.
+- 위 공식 자료는 2026-12-04 확인. 문서 비교만 수행했고 실제 경쟁 제품 실행 비교는 아직 수행하지 않음. 관련 연구/유사 구현 추가 조사 필요; 세계 최초 주장 금지.
+- 차별성 가설: contribution-equivalent baseline/exploit pair + collateral-aware patch + fresh regression, natural-language ambiguity comparison integrated. Verify with real implemented case and compare feature/workflow against existing tools; search for reward-design/model repair literature. No uniqueness proof.
+- 기능별 상태: all 26 IDs TODO, no implementation or run (see PROGRESS). UI review: unavailable; original wireframe file not recovered, 10-screen summary used. Code quality/architecture/security/performance: not evaluated (no code).
+| Issue | Severity | Requirement/task | Evidence | Improvement |
+|---|---|---|---|---|
+| E0-01 | High (development gap) | ALL / T-01–T-15 | initial README-only commit | bootstrap then implement acceptance |
+| E0-02 | Medium | UI-001 / T-09 | original wireframe not accessible; prior outline only | reconcile if obtained, browser acceptance |
+| E0-03 | High (release blocker) | SEC-002 / T-15 | no LICENSE/inventory | choose compatible license, attribution |
+| E0-04 | Medium | A1 / T-14 | doc-only comparisons | competitor/workflow evidence and additional prior art |
+- 수정 사항: 관리 문서 설계 및 연결만; no product fixes. 회귀: not run. 다음 평가 목표: T-01 fixture contracts and environment evidence, then DSL/engine tests. Final gates not met.
+## 문서 검토 (제품 평가와 별개)
+작성 시 canonical inventory에서 PLAN/PROGRESS를 생성하여 ID 매핑 및 DAG 검사; 결과는 저장소 반영 후 실제 검증과 구분. 원본 기획 전문/와이어프레임과 대조 검증은 미완료. 
+## Evaluation Round N — append template
+- Version/commit and dirty diff hash:
+- Date/time, OS/CPU/RAM, runtime versions, browser:
+- Evaluator: main self-review / independent reviewer identity or unavailable:
+- Exact commands + exit, pass/fail/skip counts, paths to logs:
+- Requirement→task→source/test→result→rubric ID trace:
+- A1(30), A2(30), A3(25), A4(15): score/NE, evidence, deduction, subtotal:
+- B1(25), B2(25), B3(20), B4(20), B5(10): score/NE, evidence, deduction, subtotal:
+- C1(30), C2(25), C3(25), C4(20): score/NE, evidence, deduction, subtotal:
+- Delta from previous round, comparable basis:
+- Existing service comparison (date/source, actual vs documentation):
+- Functional/oracle/regression results including bounds/seed/cutoff:
+- UI/UX evidence screenshots, viewport, keyboard/console:
+- Code and architecture review:
+- Security/license audit; performance measured hardware and p95:
+- Issues (ID, Critical/High/Medium/Low, steps, req/task, evidence, priority):
+- Fixes actually applied (commit, before/after evidence):
+- Regression retest commands/results:
+- Remaining improvements/next goals:
+- Hard gates checklist, each PASS/FAIL/NE; final completion yes/no and rationale:
+
+### Document authoring static checks (2026-12-04)
+- 7 expected document names; 26 unique requirements (24 mandatory), 17 unique tasks (15 mandatory); zero orphan requirement→task links, zero orphan tasks, all dependencies exist and DAG acyclic; A/B/C weights each 100. Generated from shared in-memory inventory. This verifies document structure, not implementation or original wireframe completeness. Remote persistence/readback must be checked separately.
