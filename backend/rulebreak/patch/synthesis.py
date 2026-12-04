@@ -151,6 +151,38 @@ def _evaluate(
     )
 
 
+def _validate_cases(engine: Engine, cases: tuple[GoldenCase, ...]) -> None:
+    identifiers = {case.id for case in cases}
+    if "" in identifiers or len(identifiers) != len(cases):
+        raise ValueError("Provide unique, nonempty golden scenario identifiers.")
+    actions = {a.id for a in engine.model.actions}
+    for case in cases:
+        if case.actor not in engine.actors or any(
+            m.actor not in engine.actors or m.action not in actions for m in case.moves
+        ):
+            raise ValueError(
+                f"Golden {case.id} references an undeclared actor or action."
+            )
+        if len(case.moves) != len(case.allowed) or any(
+            type(a) is not bool for a in case.allowed
+        ):
+            raise ValueError(
+                f"Golden {case.id} requires one boolean decision per step."
+            )
+        if (
+            type(case.reward) is not int
+            or set(dict(case.contribution)) != set(engine.contribution_names)
+            or any(
+                type(amount) is not int or amount < 0 for _, amount in case.contribution
+            )
+        ):
+            raise ValueError(
+                f"Golden {case.id} requires integer reward and the complete contribution vector."
+            )
+        if any(k not in engine.model.state for k, _ in case.state):
+            raise ValueError(f"Golden {case.id} references an undeclared state field.")
+
+
 def synthesize(
     base: Compiled,
     baseline: Hunt,
@@ -182,8 +214,6 @@ def synthesize(
             (),
             (),
         )
-    if len({case.id for case in cases}) != len(cases):
-        raise ValueError("Provide unique golden scenario identifiers.")
     deadline = time.monotonic() + timeout_s
 
     def expired() -> bool:
@@ -197,17 +227,21 @@ def synthesize(
     seen = {base.digest}
     global_cutoff = None
     engine = Engine(base)
+    _validate_cases(engine, cases)
     try:
         for plan in plans(mutation_groups(base, expired), edit_budget, expired):
             source, edits = materialize(source_tree, plan)
             try:
                 compiled = compile_model(source)
             except CompileError as exc:
+                if len(candidates) + len(rejected) >= max_candidates:
+                    global_cutoff = "CANDIDATE_LIMIT"
+                    break
                 rejected.append(Rejected(edits, exc.message))
                 continue
             if compiled.digest in seen:
                 continue
-            if len(candidates) >= max_candidates:
+            if len(candidates) + len(rejected) >= max_candidates:
                 global_cutoff = "CANDIDATE_LIMIT"
                 break
             seen.add(compiled.digest)
@@ -224,6 +258,7 @@ def synthesize(
     all_rows = tuple(candidates)
     if global_cutoff:
         return Synthesis("PARTIAL", global_cutoff, all_rows, (), tuple(rejected))
-    return Synthesis(
-        "COMPLETE", None, all_rows, nondominated(all_rows), tuple(rejected)
-    )
+    frontier = nondominated(all_rows)
+    if expired():
+        return Synthesis("PARTIAL", "TIMEOUT", all_rows, (), tuple(rejected))
+    return Synthesis("COMPLETE", None, all_rows, frontier, tuple(rejected))

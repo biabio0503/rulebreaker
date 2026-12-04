@@ -11,9 +11,9 @@
 | FR-001 | P0 | T-04 | TODO | — | — | — |
 | FR-002 | P0 | T-02 T-09 | TODO | — | — | — |
 | FR-003 | P1 | T-10 | TODO | — | — | — |
-| FR-004 | P0 | T-03 T-11 | TODO | — | — | — |
-| FR-005 | P0 | T-05 T-11 | TODO | — | — | — |
-| FR-006 | P0 | T-06 T-11 | TODO | — | — | — |
+| FR-004 | P0 | T-03 T-11 | VERIFIED | engine · round-3, round-11 | core + integration | docs/evidence/ |
+| FR-005 | P0 | T-05 T-11 | VERIFIED | search · round-5, round-11 | core + integration | docs/evidence/ |
+| FR-006 | P0 | T-06 T-11 | VERIFIED | blame · round-6, round-11 | core + integration | docs/evidence/ |
 | FR-007 | P1 | T-06 T-12 | TODO | — | — | — |
 | FR-008 | P0 | T-07 T-12 | TODO | — | — | — |
 | FR-009 | P0 | T-08 T-12 | TODO | — | — | — |
@@ -25,7 +25,7 @@
 | ALG-002 | P0 | T-05 | TODO | — | — | — |
 | ALG-003 | P1 | T-06 | TODO | — | — | — |
 | ALG-004 | P0 | T-07 | TODO | — | — | — |
-| ALG-005 | P0 | T-08 | TODO | — | — | — |
+| ALG-005 | P0 | T-08 | VERIFIED | verify/regression.py · round-8 | core + integration | docs/evidence/ |
 | UI-001 | P1 | T-09 T-11 T-12 T-13 T-14 | TODO | — | — | — |
 | NFR-001 | P1 | T-01 T-15 | TODO | — | — | — |
 | NFR-002 | P1 | T-05 T-07 T-14 | TODO | — | — | — |
@@ -44,11 +44,11 @@
 | T-05 | P0 | VERIFIED | backend/rulebreak/search/ | round-5/differential.log, perf-smoke.log | T-06 |
 | T-06 | P1 | VERIFIED | backend/rulebreak/{blame,graph}/ | round-6/acceptance.log | T-07 |
 | T-07 | P0 | VERIFIED | backend/rulebreak/patch/ | tests/test_patch.py, tests/test_pareto.py, round-7/ | T-08 |
-| T-08 | P0 | IN_PROGRESS | tests/test_verify.py | verification verdict | fresh search |
+| T-08 | P0 | VERIFIED | tests/test_verify.py | verification verdict | T-12 |
 | T-09 | P1 | VERIFIED | frontend/src/screens/{Studio,RuleForm}.tsx | frontend/tests/e2e/, round-9/ | T-10/T-11 |
 | T-10 | P1 | IN_PROGRESS | draft and compare | round-10 pending | offline drafting |
-| T-11 | P1 | IN_PROGRESS | api/analysis.py | tests/test_analysis_api.py | Simulator/Hunter/Replay E2E |
-| T-12 | P1 | TODO | — | — | T-04 T-06 T-08 T-09 |
+| T-11 | P1 | VERIFIED | api/analysis.py | tests/test_analysis_api.py | T-13 |
+| T-12 | P1 | IN_PROGRESS | frontend/src/screens/ | round-12 pending | graph, patch, verify, history |
 | T-13 | P1 | TODO | — | — | T-11 T-12 |
 | T-14 | P1 | TODO | — | — | T-10 T-13 |
 | T-15 | P1 | TODO | — | — | T-14 |

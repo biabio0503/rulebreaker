@@ -7,6 +7,7 @@ from fastapi import APIRouter, Request
 
 from rulebreak.api.models import Error, GoldenStep, Job, Revision
 from rulebreak.api.wire import (
+    ApplyRequest,
     GraphDTO,
     HuntEvidence,
     HuntRequest,
@@ -16,6 +17,8 @@ from rulebreak.api.wire import (
     Settings,
     Simulation,
     SimulationRequest,
+    VerificationEvidence,
+    VerifyRequest,
     hunt_wire,
     simulation,
     to_move,
@@ -27,6 +30,7 @@ from rulebreak.graph.dependencies import build_graph
 from rulebreak.patch import GoldenCase, synthesize
 from rulebreak.search import Hunt, Pair, Witness, run_hunt, signature
 from rulebreak.storage.store import Store
+from rulebreak.verify import verify
 from rulebreak.worker.manager import JobOutcome, Manager
 
 router = APIRouter(prefix="/api/v1")
@@ -249,4 +253,100 @@ def patch(body: PatchRequest, request: Request) -> Job:
 def patch_evidence(ident: str, request: Request) -> PatchEvidence:
     return PatchEvidence.model_validate(
         checked_job(request, ident, "patch", partial=True).result
+    )
+
+
+def stored_candidate(job: Job, fingerprint: str) -> dict[str, Any]:
+    result = job.result or {}
+    for item in result.get("candidates", []):
+        if item["sha256"] == fingerprint:
+            candidate: dict[str, Any] = item
+            return candidate
+    raise Error(404, "CANDIDATE_NOT_FOUND", "Select a candidate from this patch run.")
+
+
+def verify_work(revision: Revision, payload: dict[str, Any]) -> JobOutcome:
+    engine = revision_engine(revision)
+    candidate = compile_model(payload["source"])
+    if candidate.digest != payload["candidate_hash"]:
+        raise ValueError("Candidate fingerprint mismatch.")
+    baseline = saved_hunt(engine, payload["baseline"])
+    outcome = verify(engine.compiled, candidate, baseline, cases_for(revision))
+    data = {
+        "verdict": outcome.verdict,
+        "reasons": outcome.reasons,
+        "candidate_hash": candidate.digest,
+        "revision_hash": revision.sha256,
+        "patch_run_id": payload["patch_run_id"],
+        "hunt_id": payload["hunt_id"],
+        "goldens": [asdict(g) for g in outcome.goldens],
+        "old_pairs": [asdict(p) for p in outcome.old_pairs],
+        "fresh": hunt_wire(outcome.fresh, Engine(candidate)) if outcome.fresh else None,
+        "bounds": asdict(outcome.bounds),
+    }
+    if outcome.fresh and outcome.fresh.status == "PARTIAL":
+        return JobOutcome(data, "PARTIAL", outcome.fresh.cutoff)
+    return JobOutcome(data)
+
+
+@router.post("/runs/verify", status_code=202)
+def verify_request(body: VerifyRequest, request: Request) -> Job:
+    patch_job = checked_job(request, body.patch_run_id, "patch", body.revision_id)
+    candidate = stored_candidate(patch_job, body.candidate_hash)
+    hunt_id = (patch_job.result or {})["hunt_id"]
+    prior = checked_job(request, hunt_id, "hunt", body.revision_id)
+    payload = body.model_dump() | {
+        "baseline": prior.result,
+        "source": candidate["source"],
+        "hunt_id": hunt_id,
+    }
+    return manager(request).submit(
+        "verify",
+        body.revision_id,
+        prior.bounds,
+        payload,
+        verify_work,
+        min(120, prior.bounds["timeout_s"] + 15),
+    )
+
+
+@router.get("/runs/{ident}/verify-evidence")
+def verification_evidence(ident: str, request: Request) -> VerificationEvidence:
+    return VerificationEvidence.model_validate(
+        checked_job(request, ident, "verify", partial=True).result
+    )
+
+
+@router.post("/patches/{fingerprint}/apply", status_code=201)
+def apply(fingerprint: str, body: ApplyRequest, request: Request) -> Revision:
+    verification = checked_job(request, body.verification_id, "verify", body.parent_id)
+    evidence = VerificationEvidence.model_validate(verification.result)
+    if evidence.verdict != "PASS" or evidence.candidate_hash != fingerprint:
+        raise Error(
+            409,
+            "UNVERIFIED_PATCH",
+            "Select a candidate that passed verification for this revision.",
+        )
+    patches = checked_job(request, evidence.patch_run_id, "patch", body.parent_id)
+    patch = stored_candidate(patches, fingerprint)
+    candidate = compile_model(patch["source"])
+    repo = store(request)
+    parent = repo.get_revision(body.parent_id)
+    if candidate.digest != fingerprint or parent.sha256 != evidence.revision_hash:
+        raise Error(
+            409, "STALE_CANDIDATE", "Re-run verification against the current revision."
+        )
+    return repo.save_revision(
+        parent.project_id,
+        parent.id,
+        patch["source"],
+        candidate,
+        None,
+        {
+            "kind": "patch",
+            "verification_id": verification.id,
+            "patch_run_id": patches.id,
+            "hunt_id": evidence.hunt_id,
+            "candidate_hash": fingerprint,
+        },
     )

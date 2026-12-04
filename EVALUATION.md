@@ -90,3 +90,9 @@ Python 3.11.18: .venv/bin/pytest -q tests/test_examples.py tests/test_toolchain.
 ## Round 7 · Pareto Patch
 - 독립 재계산으로 후보별 지표와 동률을 포함한 frontier를 확인했다. 동아리 예제의 lifetime 보너스 변경 한 건은 잔여 격차 0, 정상 실패 0, 보상 손실 0이다. 정수 변경과 actor별 1회 cap, 불변식 실패, 기존 hash 호환 및 제한 도달을 포함해 12개 수용 테스트가 통과했다. 후보가 실제 원본 revision을 변경하지 않는 HTTP 테스트도 통과했다. docs/evidence/round-7/{acceptance.log,http-patch.log}.
 - T-07/ALG-004 VERIFIED. 생성된 후보는 별도 검증과 명시적 적용을 거쳐야 프로젝트가 변경된다.
+
+## Round 8 · 보존 검증 및 명시적 적용
+- 기존 모든 반례가 사라지고 모든 고정 정상 기대값을 만족해도, 다른 경로에서 새 보상이 나오는 fixture를 fresh search로 찾아 FAIL을 반환했다. 정상 파괴 후보, 고정 비교 정책 변경, 빈 정상군, 유한 상태 한도, 취소, 안전한 모델을 점검했다. 실제 HTTP/worker PASS → apply → stale conflict → restore를 검증했다.
+- docs/evidence/round-8/regression.log 10 passed. T-08, ALG-005 VERIFIED. 증거는 immutable revision, candidate hash, hunt ID, bounds에 묶인다.
+## Round 11 · Simulator, Hunter, Replay
+- docs/evidence/round-11/browser.md: 2개 viewport에서 실제 시나리오 4 passed, 0 skipped. 50점 수동 실행, +40 자동 발견, 원본/최소 trace 전환, source jump, PARTIAL 및 취소 확인. FR-004, FR-005, FR-006, T-11 VERIFIED.

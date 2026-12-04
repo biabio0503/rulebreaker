@@ -109,3 +109,48 @@ def test_patch_results_from_same_revision_only(lab):
         == 409
     )
     assert client.get(f"/api/v1/projects/{project['id']}").json()["head_id"] == base
+
+
+def test_verified_patch_explicit_apply_and_restore(lab):
+    client, project = lab
+    base = project["head_id"]
+    hunt = wait_job(
+        client, client.post("/api/v1/runs/hunt", json={"revision_id": base})
+    )
+    patch = wait_job(
+        client,
+        client.post(
+            "/api/v1/runs/patch", json={"revision_id": base, "hunt_id": hunt["id"]}
+        ),
+    )
+    fingerprint = patch["result"]["frontier"][0]
+    for row in patch["result"]["candidates"]:
+        request = {
+            "revision_id": base,
+            "patch_run_id": patch["id"],
+            "candidate_hash": row["sha256"],
+        }
+        run = wait_job(client, client.post("/api/v1/runs/verify", json=request))
+        assert run["status"] == "COMPLETE", run
+        evidence = client.get(f"/api/v1/runs/{run['id']}/verify-evidence")
+        assert evidence.status_code == 200, evidence.text
+        apply = f"/api/v1/patches/{row['sha256']}/apply"
+        data = {"parent_id": base, "verification_id": run["id"]}
+        if row["sha256"] == fingerprint:
+            assert evidence.json()["verdict"] == "PASS"
+            chosen = (apply, data)
+        else:
+            assert evidence.json()["verdict"] == "FAIL"
+            assert client.post(apply, json=data).status_code == 409
+    applied = client.post(chosen[0], json=chosen[1])
+    assert applied.status_code == 201, applied.text
+    assert (
+        applied.json()["sha256"] == fingerprint and applied.json()["parent_id"] == base
+    )
+    assert client.post(chosen[0], json=chosen[1]).status_code == 409
+    restored = client.post(
+        f"/api/v1/revisions/{base}/restore", json={"parent_id": applied.json()["id"]}
+    ).json()
+    assert (
+        restored["id"] != base and restored["sha256"] == hunt["result"]["revision_hash"]
+    )

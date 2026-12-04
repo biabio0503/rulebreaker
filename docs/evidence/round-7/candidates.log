@@ -1,0 +1,9 @@
+club-attendance b46528aa4e8c81f83da585719b3d8c0f2166f069a22e480e85b0aa153d686b04 depth 8 status COMPLETE
+4c84113c511d3ab988bbf31699c64df4ebf0a7a714212c4ca29278f41d12f8fb residual 0 failed_goldens 0 reward_loss 0 edit_cost 1 eliminated 4 new winning pairs 0 frontier True
+d87000b8147d5aff889d026898e8cfeb9d59040d32ff5aa3d2f39acb3ccf87f1 residual 0 failed_goldens 4 reward_loss 80 edit_cost 1 eliminated 4 new winning pairs 0 frontier False
+089b86189839eba733883af19cddf388d896c450a95d8404cbf96f2d9e3f2ca6 residual 20 failed_goldens 4 reward_loss 40 edit_cost 1 eliminated 0 new winning pairs 0 frontier False
+quest-receipt 242bc555e882c738e9c8a1b6b3b99f3313096a7be60765f6f19f04ad38ed5117 depth 8 status COMPLETE
+c9b6f14d4d0e39a5ab8cf1fb6683cd6a4245098eb8800fb0f65786ab089908d2 residual 0 failed_goldens 0 reward_loss 0 edit_cost 2 eliminated 1 new winning pairs 0 frontier False
+afbcfdb9b09ab698a9147bdc3242dcbc539b69450e364c4d089ed9fe2129bc70 residual 0 failed_goldens 0 reward_loss 0 edit_cost 1 eliminated 1 new winning pairs 0 frontier True
+b0710611d696befd1a533a7dc73bf382485ee777744deca7ff3b4660eb774eea residual 30 failed_goldens 0 reward_loss 0 edit_cost 1 eliminated 0 new winning pairs 0 frontier False
+volunteer-points 22f80087d3f43e5f3a0f31327603681de73ec5bebb018960b34607307f59dd4d depth 8 status COMPLETE

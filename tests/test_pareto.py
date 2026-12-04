@@ -155,3 +155,66 @@ def test_empty_comparison_is_unknown_and_partial_predicates_are_recorded():
     partial = score(raw, cases)
     assert partial.status == "PARTIAL" and partial.cutoff == "PREDICATE_ERROR"
     assert partial.candidates[0].old_witnesses_blocked is None and not partial.frontier
+
+
+def test_limits_revision_and_golden_contracts():
+    raw, _, cases = membership()
+    base = compile_model(yaml.safe_dump(raw))
+    baseline = run_hunt(Engine(base))
+    other = {**raw, "id": "changed"}
+    with pytest.raises(ValueError, match="another revision"):
+        synthesize(compile_model(yaml.safe_dump(other)), baseline, cases)
+    for args in ({"timeout_s": 0}, {"max_candidates": True}, {"edit_budget": -1}):
+        with pytest.raises(ValueError):
+            synthesize(base, baseline, cases, **args)
+    for corrupt in (
+        (cases[0], cases[0]),
+        (replace(cases[0], actor="missing"),),
+        (replace(cases[0], allowed=(False,)),),
+        (replace(cases[0], contribution=()),),
+        (replace(cases[0], state=(("missing", False),)),),
+    ):
+        with pytest.raises(ValueError):
+            synthesize(base, baseline, corrupt)
+    timed = synthesize(base, baseline, cases, timeout_s=1e-9)
+    assert (
+        timed.status == "PARTIAL" and timed.cutoff == "TIMEOUT" and not timed.frontier
+    )
+
+
+def test_duplicate_noop_and_infeasible_scope_edits_are_bounded():
+    raw, _, cases = membership()
+    permission = raw["patch_allowlist"][0]
+    permission["guards"] = [
+        "not attended_in_membership",
+        "not lifetime_attended",
+        "(not lifetime_attended)",
+    ]
+    permission["rewards"] = []
+    assert len(score(raw, cases, max_candidates=1).candidates) == 1
+    # All 64 variables are in use; generating an extra cap would exceed the DSL limit.
+    raw["state"].update(
+        {f"unused{i}": {"type": "bool", "initial": False} for i in range(61)}
+    )
+    raw["patch_allowlist"] = [{"action": "attend", "effect": 1, "once_per_actor": True}]
+    failed = score(raw, cases, edit_budget=16)
+    assert len(failed.rejected) == 1 and not failed.candidates and not failed.frontier
+
+
+def test_two_new_flags_get_separate_update_slots_and_preserve_other_state():
+    raw, _, cases = membership()
+    raw["state"]["rb_once_attend_0"] = {"type": "bool", "initial": True}
+    raw["patch_allowlist"] = [
+        {"action": "attend", "effect": i, "once_per_actor": True} for i in (0, 1)
+    ]
+    result = score(raw, cases, edit_budget=20)
+    combined = next(row for row in result.candidates if len(row.edits) == 6)
+    appended = [
+        e.path[-1]
+        for e in combined.edits
+        if e.path[:3] == ("actions", 2, "effects") and len(e.path) == 4
+    ]
+    assert appended == [5, 6]
+    source = yaml.safe_load(combined.source)
+    assert source["state"]["rb_once_attend_0"]["initial"] is True
+    assert source["state"]["rb_once_attend_0_1"]["initial"] is False

@@ -345,5 +345,5 @@ class VerificationEvidence(DTO):
     hunt_id: str
     goldens: list[GoldenEvidence]
     old_pairs: list[OldPairDTO]
-    fresh: HuntEvidence
+    fresh: HuntEvidence | None
     bounds: Settings
