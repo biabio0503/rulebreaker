@@ -58,6 +58,15 @@ test("자연어로 시작한 국면의 기준 행동과 변경된 규칙을 재�
   await expect(
     page.getByText("모든 도달 국면에서 종료 경로 확인"),
   ).toBeVisible();
+  await page.getByLabel("분석 모드").selectOption("intent");
+  await page.getByLabel("조건 종류").selectOption("response");
+  await page.getByLabel("응답 기한 (허용된 수)").fill("1");
+  await page.getByLabel("기대 조건").fill("pile_1 == 0");
+  await page.getByRole("button", { name: "보드게임 분석 실행" }).click();
+  await expect(page.getByText("확인된 차이", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /기한 내 응답/ }),
+  ).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

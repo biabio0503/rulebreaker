@@ -1,0 +1,1951 @@
+{
+  "schema_version": 1,
+  "depth": 8,
+  "summary": {
+    "dev": {
+      "cases": 18,
+      "oracle_violations": 12,
+      "alerts": 12,
+      "proofs": 6,
+      "bounded": 0,
+      "unknown": 0,
+      "all_class_and_distance_matches": 18,
+      "checked_words": 85
+    },
+    "validation": {
+      "cases": 12,
+      "oracle_violations": 8,
+      "alerts": 8,
+      "proofs": 4,
+      "bounded": 0,
+      "unknown": 0,
+      "all_class_and_distance_matches": 12,
+      "checked_words": 171
+    }
+  },
+  "cases": [
+    {
+      "split": "dev",
+      "case": "relay_1_1_0",
+      "candidate_hash": "af4b542000286f00a79dbf69e33a3c41229b0e44e5de7e21ad2fbcc8c1d66105",
+      "contract_sha256": "cefa59921a793f778927a36cdb26cc21d8633433caadefa1ddfd95b8d34c723e",
+      "oracle_words": 3,
+      "oracle_distance": null,
+      "status": "PROVEN",
+      "verified": true,
+      "states": 3,
+      "transitions": 6,
+      "reason": "reachable_state_space_exhausted",
+      "replayed": null,
+      "witness": null
+    },
+    {
+      "split": "dev",
+      "case": "relay_1_1_1",
+      "candidate_hash": "4d93c47860745bf4109dc341f6933531606d7ace3c731598a21acf378cf369a7",
+      "contract_sha256": "cefa59921a793f778927a36cdb26cc21d8633433caadefa1ddfd95b8d34c723e",
+      "oracle_words": 4,
+      "oracle_distance": 2,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 2,
+      "transitions": 5,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              2,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 37,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              2,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 1,
+          "age": 1,
+          "within": 1,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case": "relay_1_2_0",
+      "candidate_hash": "af4b542000286f00a79dbf69e33a3c41229b0e44e5de7e21ad2fbcc8c1d66105",
+      "contract_sha256": "a155fdac77ffb1fa51c91e50b1e2945ce693e4638ca19ed83f7792ae1e178d74",
+      "oracle_words": 3,
+      "oracle_distance": null,
+      "status": "PROVEN",
+      "verified": true,
+      "states": 3,
+      "transitions": 6,
+      "reason": "reachable_state_space_exhausted",
+      "replayed": null,
+      "witness": null
+    },
+    {
+      "split": "dev",
+      "case": "relay_1_2_1",
+      "candidate_hash": "4d93c47860745bf4109dc341f6933531606d7ace3c731598a21acf378cf369a7",
+      "contract_sha256": "a155fdac77ffb1fa51c91e50b1e2945ce693e4638ca19ed83f7792ae1e178d74",
+      "oracle_words": 6,
+      "oracle_distance": 3,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 4,
+      "transitions": 8,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              2,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 37,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              2,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 1,
+          "age": 2,
+          "within": 2,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case": "relay_1_3_0",
+      "candidate_hash": "af4b542000286f00a79dbf69e33a3c41229b0e44e5de7e21ad2fbcc8c1d66105",
+      "contract_sha256": "e550dd38eaa63ef84a7a00da39a212766eefb62e825b2f16173c7345ea0de9f1",
+      "oracle_words": 3,
+      "oracle_distance": null,
+      "status": "PROVEN",
+      "verified": true,
+      "states": 3,
+      "transitions": 6,
+      "reason": "reachable_state_space_exhausted",
+      "replayed": null,
+      "witness": null
+    },
+    {
+      "split": "dev",
+      "case": "relay_1_3_1",
+      "candidate_hash": "4d93c47860745bf4109dc341f6933531606d7ace3c731598a21acf378cf369a7",
+      "contract_sha256": "e550dd38eaa63ef84a7a00da39a212766eefb62e825b2f16173c7345ea0de9f1",
+      "oracle_words": 8,
+      "oracle_distance": 4,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 5,
+      "transitions": 14,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              2,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 37,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              2,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 1,
+          "age": 3,
+          "within": 3,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case": "relay_2_1_0",
+      "candidate_hash": "a8921ec31575c1c0f114de5c6be20fa852ffc9e5cb59f0c9f83c73b19040f948",
+      "contract_sha256": "f3f41d51d75f7a43bf7260c9f04c2a8f6c9729868e91a90c013e645b4817fb73",
+      "oracle_words": 3,
+      "oracle_distance": 2,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 2,
+      "transitions": 5,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_2",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              1,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 32,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              1,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 2,
+          "age": 1,
+          "within": 1,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case": "relay_2_1_1",
+      "candidate_hash": "6df0e4882d99f5ca8c78f9cc87cbf1ff0815e4a9f9784eab41a08aad610b2648",
+      "contract_sha256": "f3f41d51d75f7a43bf7260c9f04c2a8f6c9729868e91a90c013e645b4817fb73",
+      "oracle_words": 3,
+      "oracle_distance": 2,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 2,
+      "transitions": 6,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              3,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 42,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              3,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 1,
+          "age": 1,
+          "within": 1,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case": "relay_2_2_0",
+      "candidate_hash": "a8921ec31575c1c0f114de5c6be20fa852ffc9e5cb59f0c9f83c73b19040f948",
+      "contract_sha256": "34a2931389e5f8bb9f2b828a2ff1d7ff55f69621533f63d356ec38253b54178a",
+      "oracle_words": 4,
+      "oracle_distance": null,
+      "status": "PROVEN",
+      "verified": true,
+      "states": 4,
+      "transitions": 12,
+      "reason": "reachable_state_space_exhausted",
+      "replayed": null,
+      "witness": null
+    },
+    {
+      "split": "dev",
+      "case": "relay_2_2_1",
+      "candidate_hash": "6df0e4882d99f5ca8c78f9cc87cbf1ff0815e4a9f9784eab41a08aad610b2648",
+      "contract_sha256": "34a2931389e5f8bb9f2b828a2ff1d7ff55f69621533f63d356ec38253b54178a",
+      "oracle_words": 6,
+      "oracle_distance": 3,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 4,
+      "transitions": 10,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              3,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 42,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              3,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 1,
+          "age": 2,
+          "within": 2,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case": "relay_2_3_0",
+      "candidate_hash": "a8921ec31575c1c0f114de5c6be20fa852ffc9e5cb59f0c9f83c73b19040f948",
+      "contract_sha256": "d20b71881838bbff47f3a770c36698f3aa9a62d118f3292664bbca0b8b9f726f",
+      "oracle_words": 4,
+      "oracle_distance": null,
+      "status": "PROVEN",
+      "verified": true,
+      "states": 4,
+      "transitions": 12,
+      "reason": "reachable_state_space_exhausted",
+      "replayed": null,
+      "witness": null
+    },
+    {
+      "split": "dev",
+      "case": "relay_2_3_1",
+      "candidate_hash": "6df0e4882d99f5ca8c78f9cc87cbf1ff0815e4a9f9784eab41a08aad610b2648",
+      "contract_sha256": "d20b71881838bbff47f3a770c36698f3aa9a62d118f3292664bbca0b8b9f726f",
+      "oracle_words": 9,
+      "oracle_distance": 4,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 7,
+      "transitions": 18,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              3,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 42,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              3,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 1,
+          "age": 3,
+          "within": 3,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case": "relay_3_1_0",
+      "candidate_hash": "41fa1ae026e3ea99039c63500a087ba877f3e76dc7f499f45a67e167969e31f7",
+      "contract_sha256": "28ca342e8f6a949217e3bc9434c49df1680cefb8d5eaac40fba03b1849136fda",
+      "oracle_words": 3,
+      "oracle_distance": 2,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 2,
+      "transitions": 6,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_2",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              1,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 32,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              1,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 2,
+          "age": 1,
+          "within": 1,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case": "relay_3_1_1",
+      "candidate_hash": "9a0ba99dd09b681aac4378122501634006debd3c874409cdf683c3a750afd950",
+      "contract_sha256": "28ca342e8f6a949217e3bc9434c49df1680cefb8d5eaac40fba03b1849136fda",
+      "oracle_words": 3,
+      "oracle_distance": 2,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 2,
+      "transitions": 7,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              4,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 47,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              4,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 1,
+          "age": 1,
+          "within": 1,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case": "relay_3_2_0",
+      "candidate_hash": "41fa1ae026e3ea99039c63500a087ba877f3e76dc7f499f45a67e167969e31f7",
+      "contract_sha256": "69284c860bde86ca749a91b72ed1ae4c867ef86f370947b484c29a853e2757b5",
+      "oracle_words": 4,
+      "oracle_distance": 3,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 3,
+      "transitions": 11,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_2",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_2_3",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              2,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 37,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              2,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 3,
+          "age": 2,
+          "within": 2,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case": "relay_3_2_1",
+      "candidate_hash": "9a0ba99dd09b681aac4378122501634006debd3c874409cdf683c3a750afd950",
+      "contract_sha256": "69284c860bde86ca749a91b72ed1ae4c867ef86f370947b484c29a853e2757b5",
+      "oracle_words": 5,
+      "oracle_distance": 3,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 4,
+      "transitions": 12,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              4,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 47,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              4,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 1,
+          "age": 2,
+          "within": 2,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "dev",
+      "case": "relay_3_3_0",
+      "candidate_hash": "41fa1ae026e3ea99039c63500a087ba877f3e76dc7f499f45a67e167969e31f7",
+      "contract_sha256": "5354d9bdd9a90193013a07ac033adf3fec2da5c1aa549d314fb2dcd87f521a97",
+      "oracle_words": 5,
+      "oracle_distance": null,
+      "status": "PROVEN",
+      "verified": true,
+      "states": 5,
+      "transitions": 20,
+      "reason": "reachable_state_space_exhausted",
+      "replayed": null,
+      "witness": null
+    },
+    {
+      "split": "dev",
+      "case": "relay_3_3_1",
+      "candidate_hash": "9a0ba99dd09b681aac4378122501634006debd3c874409cdf683c3a750afd950",
+      "contract_sha256": "5354d9bdd9a90193013a07ac033adf3fec2da5c1aa549d314fb2dcd87f521a97",
+      "oracle_words": 9,
+      "oracle_distance": 4,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 7,
+      "transitions": 22,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_1",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              4,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 47,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              4,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 1,
+          "age": 3,
+          "within": 3,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "validation",
+      "case": "junction_reply_1",
+      "candidate_hash": "30ee698a6623d89572b679a2b58838c09d21d2cafc80c6227f8ec4e3546c8b35",
+      "contract_sha256": "7bc73c600b5a3345ffcf03410a0b3f612e54266bec3344dbc75f404c5e5e3e20",
+      "oracle_words": 4,
+      "oracle_distance": 2,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 3,
+      "transitions": 10,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_3",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              3,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 42,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              3,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 3,
+          "age": 1,
+          "within": 1,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "validation",
+      "case": "junction_terminal_1",
+      "candidate_hash": "6abe772ec8dea2b4ee41289176132b7ada7f734ee4e18b520f6ef112d54fd989",
+      "contract_sha256": "7bc73c600b5a3345ffcf03410a0b3f612e54266bec3344dbc75f404c5e5e3e20",
+      "oracle_words": 4,
+      "oracle_distance": 2,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 3,
+      "transitions": 9,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_3",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              3,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 42,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              3,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 3,
+          "age": 1,
+          "within": 1,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "validation",
+      "case": "junction_exemption_1",
+      "candidate_hash": "b504166375c4800f93aa790c78f6bed13eead0fd33040f6282ad83b31b749133",
+      "contract_sha256": "7d1e71e8da5377b9f2e8301c112f5077a98fe8d1b3671210946fac2ef8c0eb80",
+      "oracle_words": 4,
+      "oracle_distance": 2,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 3,
+      "transitions": 10,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_3",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              3,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 42,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              3,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 3,
+          "age": 1,
+          "within": 1,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "validation",
+      "case": "junction_repeat_1",
+      "candidate_hash": "33cccdb93afc47911e7fd7bfe784145d40965895d5a8b400fd76e1361b7b2766",
+      "contract_sha256": "7bc73c600b5a3345ffcf03410a0b3f612e54266bec3344dbc75f404c5e5e3e20",
+      "oracle_words": 4,
+      "oracle_distance": 2,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 3,
+      "transitions": 10,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_3",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              3,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 42,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              3,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 3,
+          "age": 1,
+          "within": 1,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "validation",
+      "case": "junction_reply_2",
+      "candidate_hash": "30ee698a6623d89572b679a2b58838c09d21d2cafc80c6227f8ec4e3546c8b35",
+      "contract_sha256": "cf6ca608e8675a840e08e8effed7fbb2767af5eb9d55f9d3d5f5934204196fe8",
+      "oracle_words": 27,
+      "oracle_distance": null,
+      "status": "PROVEN",
+      "verified": true,
+      "states": 6,
+      "transitions": 42,
+      "reason": "reachable_state_space_exhausted",
+      "replayed": null,
+      "witness": null
+    },
+    {
+      "split": "validation",
+      "case": "junction_terminal_2",
+      "candidate_hash": "6abe772ec8dea2b4ee41289176132b7ada7f734ee4e18b520f6ef112d54fd989",
+      "contract_sha256": "cf6ca608e8675a840e08e8effed7fbb2767af5eb9d55f9d3d5f5934204196fe8",
+      "oracle_words": 5,
+      "oracle_distance": 2,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 4,
+      "transitions": 10,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_4",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "terminal"
+            ],
+            "line": 20,
+            "column": 11
+          }
+        ],
+        "observed": {
+          "state_station": 4,
+          "age": 1,
+          "within": 2,
+          "reason": "terminal"
+        }
+      }
+    },
+    {
+      "split": "validation",
+      "case": "junction_exemption_2",
+      "candidate_hash": "b504166375c4800f93aa790c78f6bed13eead0fd33040f6282ad83b31b749133",
+      "contract_sha256": "85d4d12032cb22e0a5ffc45073e5716dfad04110521450f9a7a95185583524be",
+      "oracle_words": 36,
+      "oracle_distance": null,
+      "status": "PROVEN",
+      "verified": true,
+      "states": 6,
+      "transitions": 42,
+      "reason": "reachable_state_space_exhausted",
+      "replayed": null,
+      "witness": null
+    },
+    {
+      "split": "validation",
+      "case": "junction_repeat_2",
+      "candidate_hash": "33cccdb93afc47911e7fd7bfe784145d40965895d5a8b400fd76e1361b7b2766",
+      "contract_sha256": "cf6ca608e8675a840e08e8effed7fbb2767af5eb9d55f9d3d5f5934204196fe8",
+      "oracle_words": 8,
+      "oracle_distance": 3,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 6,
+      "transitions": 35,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_4",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_4_1",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              6,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 57,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              6,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 1,
+          "age": 2,
+          "within": 2,
+          "reason": "deadline"
+        }
+      }
+    },
+    {
+      "split": "validation",
+      "case": "junction_reply_3",
+      "candidate_hash": "30ee698a6623d89572b679a2b58838c09d21d2cafc80c6227f8ec4e3546c8b35",
+      "contract_sha256": "db6f5bc68b85eb9df84ef1187419eed2f3b0f8437ca0b9db73cfda8e8f52571b",
+      "oracle_words": 27,
+      "oracle_distance": null,
+      "status": "PROVEN",
+      "verified": true,
+      "states": 6,
+      "transitions": 42,
+      "reason": "reachable_state_space_exhausted",
+      "replayed": null,
+      "witness": null
+    },
+    {
+      "split": "validation",
+      "case": "junction_terminal_3",
+      "candidate_hash": "6abe772ec8dea2b4ee41289176132b7ada7f734ee4e18b520f6ef112d54fd989",
+      "contract_sha256": "db6f5bc68b85eb9df84ef1187419eed2f3b0f8437ca0b9db73cfda8e8f52571b",
+      "oracle_words": 5,
+      "oracle_distance": 2,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 4,
+      "transitions": 10,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_4",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "terminal"
+            ],
+            "line": 20,
+            "column": 11
+          }
+        ],
+        "observed": {
+          "state_station": 4,
+          "age": 1,
+          "within": 3,
+          "reason": "terminal"
+        }
+      }
+    },
+    {
+      "split": "validation",
+      "case": "junction_exemption_3",
+      "candidate_hash": "b504166375c4800f93aa790c78f6bed13eead0fd33040f6282ad83b31b749133",
+      "contract_sha256": "8a00290276c6bbeff63c70d2ad84f794ceaefdd3dc53272fa0b9b2e4b90782ac",
+      "oracle_words": 36,
+      "oracle_distance": null,
+      "status": "PROVEN",
+      "verified": true,
+      "states": 6,
+      "transitions": 42,
+      "reason": "reachable_state_space_exhausted",
+      "replayed": null,
+      "witness": null
+    },
+    {
+      "split": "validation",
+      "case": "junction_repeat_3",
+      "candidate_hash": "33cccdb93afc47911e7fd7bfe784145d40965895d5a8b400fd76e1361b7b2766",
+      "contract_sha256": "db6f5bc68b85eb9df84ef1187419eed2f3b0f8437ca0b9db73cfda8e8f52571b",
+      "oracle_words": 11,
+      "oracle_distance": 4,
+      "status": "CONFIRMED",
+      "verified": true,
+      "states": 7,
+      "transitions": 45,
+      "reason": "reachable_counterexample",
+      "replayed": true,
+      "witness": {
+        "kind": "response",
+        "property_id": "delivery",
+        "field": null,
+        "actor": "player",
+        "moves": [
+          {
+            "actor": "player",
+            "action": "route_0_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_4",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_4_1",
+            "params": {}
+          },
+          {
+            "actor": "player",
+            "action": "route_1_3",
+            "params": {}
+          }
+        ],
+        "reference_moves": [],
+        "expected": true,
+        "actual": false,
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "expect"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0,
+              "within"
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              3,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 42,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              3,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": null,
+            "column": null
+          }
+        ],
+        "observed": {
+          "state_station": 3,
+          "age": 3,
+          "within": 3,
+          "reason": "deadline"
+        }
+      }
+    }
+  ]
+}

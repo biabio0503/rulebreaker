@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "python": "3.11.18",
+  "system": "Darwin",
+  "machine": "arm64",
+  "python_backend_sha256": "58675a48e25ccffa2ea3f988ef07fb8c867da41eb3e72ba9556cf88b1f4f7da9",
+  "outputs_sha256": "360a993942f57fb4647b9fab9c5f3b26884cf886f0adcef38f182841159f4f32",
+  "grades_sha256": "fd21fe0b906c042e61274dc3abd141827e7a6197e8c006caf2dd9be926abe0a6",
+  "files_sha256": {
+    "benchmarks/reference_worker.py": "b1375abd14a427e29dd7e61b719062b10fc46a7f765628e06fea0e1a7b83438e",
+    "benchmarks/reference_run.py": "86d83c94cd573b43f792c32055fca9eeb13a2cfb590c9052b3603dd9b9619484",
+    "benchmarks/reference_score.py": "d1c486bb1811a07ab1461e583770848ffed4a77224069ec0a473f6ea78c86949",
+    "benchmarks/oracle.py": "1eda914cb8a61ed833a125b76a3f835f37fb5f79c82cffc35f1881c126520835",
+    "benchmarks/worker.py": "a75de8de9f07f4ac3575e907b6c2be429eb24e5962f03b5d33b2adc0293375dc"
+  },
+  "input_pair_set_sha256": "4585451a29b366dae25413368bac5ceb161c4a85935010bbde62182ea7dd7861",
+  "limits": {
+    "depth": 8,
+    "states": 12000,
+    "seconds": 3.0,
+    "process_seconds": 18
+  },
+  "overall": {
+    "n": 150,
+    "mutants": 100,
+    "controls": 50,
+    "reported_mutants": 100,
+    "control_alerts": 28,
+    "oracle_mutants": 100,
+    "oracle_controls": 28,
+    "replayed": 128,
+    "confirmed": 128,
+    "shortest": 128,
+    "assertion": 79,
+    "exact_location": 91,
+    "strict_cause": 72,
+    "candidate_only": 18,
+    "reference_only": 6,
+    "kinds": {
+      "permission": 24,
+      "state": 101,
+      "terminal": 3
+    },
+    "statuses": {
+      "CONFIRMED": 128,
+      "PROVEN": 13,
+      "BOUNDED_NO_FINDING": 9
+    },
+    "oracle_statuses": {
+      "difference": 128,
+      "closure": 13,
+      "depth_limit": 9
+    }
+  },
+  "by_split": {
+    "dev": {
+      "n": 90,
+      "mutants": 60,
+      "controls": 30,
+      "reported_mutants": 60,
+      "control_alerts": 17,
+      "oracle_mutants": 60,
+      "oracle_controls": 17,
+      "replayed": 77,
+      "confirmed": 77,
+      "shortest": 77,
+      "assertion": 55,
+      "exact_location": 56,
+      "strict_cause": 52,
+      "candidate_only": 10,
+      "reference_only": 3,
+      "kinds": {
+        "state": 62,
+        "permission": 13,
+        "terminal": 2
+      },
+      "statuses": {
+        "CONFIRMED": 77,
+        "PROVEN": 6,
+        "BOUNDED_NO_FINDING": 7
+      },
+      "oracle_statuses": {
+        "difference": 77,
+        "closure": 6,
+        "depth_limit": 7
+      }
+    },
+    "validation": {
+      "n": 30,
+      "mutants": 20,
+      "controls": 10,
+      "reported_mutants": 20,
+      "control_alerts": 5,
+      "oracle_mutants": 20,
+      "oracle_controls": 5,
+      "replayed": 25,
+      "confirmed": 25,
+      "shortest": 25,
+      "assertion": 16,
+      "exact_location": 17,
+      "strict_cause": 13,
+      "candidate_only": 4,
+      "reference_only": 0,
+      "kinds": {
+        "permission": 4,
+        "state": 20,
+        "terminal": 1
+      },
+      "statuses": {
+        "CONFIRMED": 25,
+        "PROVEN": 4,
+        "BOUNDED_NO_FINDING": 1
+      },
+      "oracle_statuses": {
+        "difference": 25,
+        "closure": 4,
+        "depth_limit": 1
+      }
+    },
+    "final": {
+      "n": 30,
+      "mutants": 20,
+      "controls": 10,
+      "reported_mutants": 20,
+      "control_alerts": 6,
+      "oracle_mutants": 20,
+      "oracle_controls": 6,
+      "replayed": 26,
+      "confirmed": 26,
+      "shortest": 26,
+      "assertion": 8,
+      "exact_location": 18,
+      "strict_cause": 7,
+      "candidate_only": 4,
+      "reference_only": 3,
+      "kinds": {
+        "state": 19,
+        "permission": 7
+      },
+      "statuses": {
+        "CONFIRMED": 26,
+        "PROVEN": 3,
+        "BOUNDED_NO_FINDING": 1
+      },
+      "oracle_statuses": {
+        "difference": 26,
+        "closure": 3,
+        "depth_limit": 1
+      }
+    }
+  },
+  "elapsed_ms": {
+    "n": 150,
+    "p95": 62.999
+  },
+  "rss_bytes": {
+    "n": 150,
+    "p95": 41762816
+  }
+}

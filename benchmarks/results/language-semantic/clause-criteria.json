@@ -1,0 +1,15 @@
+{
+  "scope": "Only the rule expressed by each supplied sentence. A model may fix background facts explicitly. Arithmetic/condition/actor/order needed by the sentence must be represented. Unstated full-game rules are not required. An unsupported model or a non-executable material branch stays in the twenty-sentence denominator.",
+  "criteria": {
+    "catan": ["A production event for an adjacent forest settlement", "When the robber is elsewhere the settlement's controller gains exactly one lumber", "With the robber on that location the same production cannot award lumber"],
+    "connect-four": ["Two distinguishable player colors and legal actor for a turn", "Select an open column and add exactly one disc of that actor's color", "The wrong player and a full column cannot perform that drop"],
+    "coup": ["Represent a successfully blocked assassination and the assassin / target roles", "The target retains its influence on this resolution", "The assassin pays exactly three once even with this block"],
+    "lost-cities": ["Distinguish expedition sizes below eight and at least eight", "Award exactly twenty extra points at eight or above", "With a nonunit wager multiplier the twenty does not itself get multiplied"],
+    "love-letter": ["Represent the Prince forcing a target to discard the Princess", "That target loses round participation", "Distinguish this condition from an unrelated role/card resolution"],
+    "monopoly": ["Model selling a house back to the bank as the event", "Credit the seller with one half of its purchase price, at two distinct supported positive even prices", "A separate source denomination or fixed price assumption cannot replace the purchase-price rule"],
+    "othello": ["Two independent facts about capture availability for the two players", "End when neither can capture, preventing further actions", "One player's inability alone is insufficient; distinguish both one-sided alternatives"],
+    "six-nimmt": ["At least two distinguishable revealed card values", "The smaller outstanding value must be placed first", "A larger outstanding card cannot be placed first; after the first, the next ordered card may proceed"],
+    "splendor": ["Selecting two tokens of one color uses the pre-take size of that pile", "A pile of three denies the take and a pile of four allows it", "Exactly two leave that pile and are taken by the actor"],
+    "uno": ["Represent the challenger and failed challenge of a Wild Draw Four", "The failed challenger draws exactly six cards", "It is possible to distinguish whether the failed-challenge condition applies; no six-card penalty from this clause without it"]
+  }
+}

@@ -1,0 +1,452 @@
+{
+  "split": "primary",
+  "cases": 150,
+  "source_input_sha256": "f0e2bd9b3e4b31294fd9ca5554e3c6d4af544ce77ad395e8267939f383900fbb",
+  "code": {
+    "base_backend_sha256": "0958842a1333c09cb173139581c67459c31f1bd80f7fc23a52980df7aba33289",
+    "baseline_hunt_sha256": "e24561d28b471ac5760a7eacea30bad54689b60dbad53afd9639ed9f7d603b77",
+    "experimental_hunt_sha256": "ffe01aae3fe04ec02513f0960ec8293d4b0956cf4e80e6fe629056ced816395d",
+    "workers": {
+      "baseline": "a75de8de9f07f4ac3575e907b6c2be429eb24e5962f03b5d33b2adc0293375dc",
+      "boundaries": "a7e8053122d15a4f70f994c92287ddc2e2969dca42e0ca8be9012e91e697feea"
+    }
+  },
+  "experiment_files": {
+    "collector.py": "6fbd5de8f96cfa592015fd1871fbb99fb34c9289dec18160914e5ec1358be306",
+    "run.py": "994926602a2f8ba9406105038bff7cffcf55459e0a32df6f5a2e1c7a2d3bb962"
+  },
+  "scorer_sha256": "bf3e91cd583bae6014a4a521250e7a62a2636b705529ffed3a1b6e6868c5d3c3",
+  "example_warnings": [
+    1,
+    2
+  ],
+  "outputs_sha256": {
+    "baseline": "60e11c72b7f043fbacffd1b69814a01a4af62931a3e113e873d18c58e2058e5b",
+    "boundaries": "bd5aaeed4580901c005ad0cf94578cce4ca0a09ee677edf252cbab6acd615d1b"
+  },
+  "grades_sha256": {
+    "baseline": "35096366956189812961e896101c9c834726f2ff23ea09608f65dd214d4f7a09",
+    "boundaries": "31166d1191e332371581f17a28b0b5900bd9c441a789cc447453923baf4356e7"
+  },
+  "extra_warnings": 22,
+  "matched_extra_warnings": 3,
+  "missing_baseline_warnings": 0,
+  "newly_detected": 0,
+  "lost_detections": 0,
+  "cutoffs": {
+    "baseline": {},
+    "boundaries": {}
+  },
+  "summaries": {
+    "baseline": {
+      "cases": 150,
+      "defects": 100,
+      "controls": 50,
+      "precision": {
+        "n": 33,
+        "d": 38,
+        "rate": 0.86842
+      },
+      "claim_precision": {
+        "n": 38,
+        "d": 52,
+        "rate": 0.73077
+      },
+      "type_and_source_recall": {
+        "n": 2,
+        "d": 100,
+        "rate": 0.02
+      },
+      "fully_identified_precision": {
+        "n": 2,
+        "d": 38,
+        "rate": 0.05263
+      },
+      "recall": {
+        "n": 33,
+        "d": 100,
+        "rate": 0.33
+      },
+      "f1": 0.47826,
+      "false_positive_rate": {
+        "n": 0,
+        "d": 50,
+        "rate": 0.0
+      },
+      "status": {
+        "COMPLETE": 150
+      },
+      "counterexample_generation": {
+        "n": 33,
+        "d": 100,
+        "rate": 0.33
+      },
+      "counterexample_replay": {
+        "n": 52,
+        "d": 52,
+        "rate": 1.0
+      },
+      "repair_success": {
+        "n": 11,
+        "d": 100,
+        "rate": 0.11
+      },
+      "new_defects_after_repair": {
+        "n": 0,
+        "d": 23,
+        "rate": 0.0
+      },
+      "repair_reasons": {
+        "NO_COMPARISON": 67,
+        "NO_VERIFIED_CANDIDATE": 20,
+        "CANDIDATES": 13
+      },
+      "visited_states": 11384,
+      "max_rss_bytes": 44679168,
+      "by_category": {
+        "A": {
+          "n": 3,
+          "d": 6,
+          "rate": 0.5
+        },
+        "B": {
+          "n": 6,
+          "d": 11,
+          "rate": 0.54545
+        },
+        "C": {
+          "n": 3,
+          "d": 8,
+          "rate": 0.375
+        },
+        "D": {
+          "n": 3,
+          "d": 18,
+          "rate": 0.16667
+        },
+        "E": {
+          "n": 5,
+          "d": 11,
+          "rate": 0.45455
+        },
+        "F": {
+          "n": 2,
+          "d": 11,
+          "rate": 0.18182
+        },
+        "G": {
+          "n": 11,
+          "d": 35,
+          "rate": 0.31429
+        }
+      },
+      "by_level": {
+        "1": {
+          "n": 4,
+          "d": 12,
+          "rate": 0.33333
+        },
+        "2": {
+          "n": 7,
+          "d": 18,
+          "rate": 0.38889
+        },
+        "3": {
+          "n": 7,
+          "d": 26,
+          "rate": 0.26923
+        },
+        "4": {
+          "n": 11,
+          "d": 32,
+          "rate": 0.34375
+        },
+        "5": {
+          "n": 4,
+          "d": 12,
+          "rate": 0.33333
+        }
+      },
+      "by_game": {
+        "catan": {
+          "n": 5,
+          "d": 10,
+          "rate": 0.5
+        },
+        "connect-four": {
+          "n": 2,
+          "d": 10,
+          "rate": 0.2
+        },
+        "coup": {
+          "n": 0,
+          "d": 10,
+          "rate": 0.0
+        },
+        "lost-cities": {
+          "n": 0,
+          "d": 10,
+          "rate": 0.0
+        },
+        "love-letter": {
+          "n": 4,
+          "d": 10,
+          "rate": 0.4
+        },
+        "monopoly": {
+          "n": 7,
+          "d": 10,
+          "rate": 0.7
+        },
+        "othello": {
+          "n": 6,
+          "d": 10,
+          "rate": 0.6
+        },
+        "six-nimmt": {
+          "n": 1,
+          "d": 10,
+          "rate": 0.1
+        },
+        "splendor": {
+          "n": 5,
+          "d": 10,
+          "rate": 0.5
+        },
+        "uno": {
+          "n": 3,
+          "d": 10,
+          "rate": 0.3
+        }
+      },
+      "by_split": {
+        "dev": {
+          "n": 28,
+          "d": 60,
+          "rate": 0.46667
+        },
+        "final": {
+          "n": 1,
+          "d": 20,
+          "rate": 0.05
+        },
+        "validation": {
+          "n": 4,
+          "d": 20,
+          "rate": 0.2
+        }
+      },
+      "analysis_ms": {
+        "measured": 150,
+        "mean": 17.595,
+        "median": 10.444500000000001,
+        "p95": 76.25
+      }
+    },
+    "boundaries": {
+      "cases": 150,
+      "defects": 100,
+      "controls": 50,
+      "precision": {
+        "n": 33,
+        "d": 38,
+        "rate": 0.86842
+      },
+      "claim_precision": {
+        "n": 41,
+        "d": 74,
+        "rate": 0.55405
+      },
+      "type_and_source_recall": {
+        "n": 2,
+        "d": 100,
+        "rate": 0.02
+      },
+      "fully_identified_precision": {
+        "n": 2,
+        "d": 38,
+        "rate": 0.05263
+      },
+      "recall": {
+        "n": 33,
+        "d": 100,
+        "rate": 0.33
+      },
+      "f1": 0.47826,
+      "false_positive_rate": {
+        "n": 0,
+        "d": 50,
+        "rate": 0.0
+      },
+      "status": {
+        "COMPLETE": 150
+      },
+      "counterexample_generation": {
+        "n": 33,
+        "d": 100,
+        "rate": 0.33
+      },
+      "counterexample_replay": {
+        "n": 74,
+        "d": 74,
+        "rate": 1.0
+      },
+      "repair_success": {
+        "n": 11,
+        "d": 100,
+        "rate": 0.11
+      },
+      "new_defects_after_repair": {
+        "n": 0,
+        "d": 23,
+        "rate": 0.0
+      },
+      "repair_reasons": {
+        "NO_COMPARISON": 67,
+        "NO_VERIFIED_CANDIDATE": 20,
+        "CANDIDATES": 13
+      },
+      "visited_states": 11384,
+      "max_rss_bytes": 45006848,
+      "by_category": {
+        "A": {
+          "n": 3,
+          "d": 6,
+          "rate": 0.5
+        },
+        "B": {
+          "n": 6,
+          "d": 11,
+          "rate": 0.54545
+        },
+        "C": {
+          "n": 3,
+          "d": 8,
+          "rate": 0.375
+        },
+        "D": {
+          "n": 3,
+          "d": 18,
+          "rate": 0.16667
+        },
+        "E": {
+          "n": 5,
+          "d": 11,
+          "rate": 0.45455
+        },
+        "F": {
+          "n": 2,
+          "d": 11,
+          "rate": 0.18182
+        },
+        "G": {
+          "n": 11,
+          "d": 35,
+          "rate": 0.31429
+        }
+      },
+      "by_level": {
+        "1": {
+          "n": 4,
+          "d": 12,
+          "rate": 0.33333
+        },
+        "2": {
+          "n": 7,
+          "d": 18,
+          "rate": 0.38889
+        },
+        "3": {
+          "n": 7,
+          "d": 26,
+          "rate": 0.26923
+        },
+        "4": {
+          "n": 11,
+          "d": 32,
+          "rate": 0.34375
+        },
+        "5": {
+          "n": 4,
+          "d": 12,
+          "rate": 0.33333
+        }
+      },
+      "by_game": {
+        "catan": {
+          "n": 5,
+          "d": 10,
+          "rate": 0.5
+        },
+        "connect-four": {
+          "n": 2,
+          "d": 10,
+          "rate": 0.2
+        },
+        "coup": {
+          "n": 0,
+          "d": 10,
+          "rate": 0.0
+        },
+        "lost-cities": {
+          "n": 0,
+          "d": 10,
+          "rate": 0.0
+        },
+        "love-letter": {
+          "n": 4,
+          "d": 10,
+          "rate": 0.4
+        },
+        "monopoly": {
+          "n": 7,
+          "d": 10,
+          "rate": 0.7
+        },
+        "othello": {
+          "n": 6,
+          "d": 10,
+          "rate": 0.6
+        },
+        "six-nimmt": {
+          "n": 1,
+          "d": 10,
+          "rate": 0.1
+        },
+        "splendor": {
+          "n": 5,
+          "d": 10,
+          "rate": 0.5
+        },
+        "uno": {
+          "n": 3,
+          "d": 10,
+          "rate": 0.3
+        }
+      },
+      "by_split": {
+        "dev": {
+          "n": 28,
+          "d": 60,
+          "rate": 0.46667
+        },
+        "final": {
+          "n": 1,
+          "d": 20,
+          "rate": 0.05
+        },
+        "validation": {
+          "n": 4,
+          "d": 20,
+          "rate": 0.2
+        }
+      },
+      "analysis_ms": {
+        "measured": 150,
+        "mean": 18.081,
+        "median": 10.494499999999999,
+        "p95": 80.853
+      }
+    }
+  }
+}

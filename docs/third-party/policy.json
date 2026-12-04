@@ -115,6 +115,30 @@
       "origin": "RuleBreak original Chromium capture of the local game-rule editor",
       "source": "benchmarks/reports/ui.md",
       "sha256": "bed341765827386cd48d0fab9618165c69aff2b9bcccdb52dabf824e92b7b9b3"
+    },
+    "docs/evidence/round-18/board-repair-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium capture of the local board rule repair",
+      "source": "REFERENCES.md",
+      "sha256": "bb400fe78f91b69aa8e2bc8fb58553d3164ca0bc02de43a50df918113c2ceee7"
+    },
+    "docs/evidence/round-18/board-repair-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium capture of the local board rule repair",
+      "source": "REFERENCES.md",
+      "sha256": "17ada0284588d4e9725e65496626c7e220e594edc8ec0a54f31ec26887b8c7b7"
+    },
+    "benchmarks/reports/independent-repair-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium capture of independent local repair review",
+      "source": "benchmarks/reports/independent-repair-review.md",
+      "sha256": "c40b29a431b3041f172735dff30b1e7a5821b4148a075d5be89f70a9bc0704ba"
+    },
+    "benchmarks/reports/independent-repair-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium capture of independent local repair review",
+      "source": "benchmarks/reports/independent-repair-review.md",
+      "sha256": "abbb4f3a8631e8613c0f96d7585c1faf97054b7e3c9fc6b99b57d28070dd4a98"
     }
   },
   "supplemental_review": {

@@ -1,0 +1,426 @@
+{
+  "revision": "worktree",
+  "backend_sha256": "f8f47afe427018c4fd3fa0fdc918fed95e6a104ecfcccc7bcfdaa75ec478c495",
+  "corpus_sha256": "f0e2bd9b3e4b31294fd9ca5554e3c6d4af544ce77ad395e8267939f383900fbb",
+  "limits": {
+    "depth": 8,
+    "max_states": 12000,
+    "timeout_s": 3,
+    "max_candidates": 16,
+    "patch_s": 3
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "macOS-26.7.3-arm64-arm-64bit"
+  },
+  "overall": {
+    "cases": 150,
+    "defects": 100,
+    "controls": 50,
+    "precision": {
+      "n": 33,
+      "d": 38,
+      "rate": 0.86842
+    },
+    "claim_precision": {
+      "n": 38,
+      "d": 52,
+      "rate": 0.73077
+    },
+    "type_and_source_recall": {
+      "n": 2,
+      "d": 100,
+      "rate": 0.02
+    },
+    "fully_identified_precision": {
+      "n": 2,
+      "d": 38,
+      "rate": 0.05263
+    },
+    "recall": {
+      "n": 33,
+      "d": 100,
+      "rate": 0.33
+    },
+    "f1": 0.47826,
+    "false_positive_rate": {
+      "n": 0,
+      "d": 50,
+      "rate": 0.0
+    },
+    "status": {
+      "COMPLETE": 150
+    },
+    "counterexample_generation": {
+      "n": 33,
+      "d": 100,
+      "rate": 0.33
+    },
+    "counterexample_replay": {
+      "n": 52,
+      "d": 52,
+      "rate": 1.0
+    },
+    "repair_success": {
+      "n": 8,
+      "d": 100,
+      "rate": 0.08
+    },
+    "new_defects_after_repair": {
+      "n": 0,
+      "d": 18,
+      "rate": 0.0
+    },
+    "repair_reasons": {
+      "NO_COMPARISON": 67,
+      "NO_VERIFIED_CANDIDATE": 24,
+      "CANDIDATES": 9
+    },
+    "visited_states": 11384,
+    "max_rss_bytes": 41385984,
+    "by_category": {
+      "A": {
+        "n": 3,
+        "d": 6,
+        "rate": 0.5
+      },
+      "B": {
+        "n": 6,
+        "d": 11,
+        "rate": 0.54545
+      },
+      "C": {
+        "n": 3,
+        "d": 8,
+        "rate": 0.375
+      },
+      "D": {
+        "n": 3,
+        "d": 18,
+        "rate": 0.16667
+      },
+      "E": {
+        "n": 5,
+        "d": 11,
+        "rate": 0.45455
+      },
+      "F": {
+        "n": 2,
+        "d": 11,
+        "rate": 0.18182
+      },
+      "G": {
+        "n": 11,
+        "d": 35,
+        "rate": 0.31429
+      }
+    },
+    "by_level": {
+      "1": {
+        "n": 4,
+        "d": 12,
+        "rate": 0.33333
+      },
+      "2": {
+        "n": 7,
+        "d": 18,
+        "rate": 0.38889
+      },
+      "3": {
+        "n": 7,
+        "d": 26,
+        "rate": 0.26923
+      },
+      "4": {
+        "n": 11,
+        "d": 32,
+        "rate": 0.34375
+      },
+      "5": {
+        "n": 4,
+        "d": 12,
+        "rate": 0.33333
+      }
+    },
+    "by_game": {
+      "catan": {
+        "n": 5,
+        "d": 10,
+        "rate": 0.5
+      },
+      "connect-four": {
+        "n": 2,
+        "d": 10,
+        "rate": 0.2
+      },
+      "coup": {
+        "n": 0,
+        "d": 10,
+        "rate": 0.0
+      },
+      "lost-cities": {
+        "n": 0,
+        "d": 10,
+        "rate": 0.0
+      },
+      "love-letter": {
+        "n": 4,
+        "d": 10,
+        "rate": 0.4
+      },
+      "monopoly": {
+        "n": 7,
+        "d": 10,
+        "rate": 0.7
+      },
+      "othello": {
+        "n": 6,
+        "d": 10,
+        "rate": 0.6
+      },
+      "six-nimmt": {
+        "n": 1,
+        "d": 10,
+        "rate": 0.1
+      },
+      "splendor": {
+        "n": 5,
+        "d": 10,
+        "rate": 0.5
+      },
+      "uno": {
+        "n": 3,
+        "d": 10,
+        "rate": 0.3
+      }
+    },
+    "by_split": {
+      "dev": {
+        "n": 28,
+        "d": 60,
+        "rate": 0.46667
+      },
+      "final": {
+        "n": 1,
+        "d": 20,
+        "rate": 0.05
+      },
+      "validation": {
+        "n": 4,
+        "d": 20,
+        "rate": 0.2
+      }
+    },
+    "analysis_ms": {
+      "measured": 150,
+      "mean": 16.395,
+      "median": 10.122,
+      "p95": 75.563
+    }
+  },
+  "expressible": {
+    "cases": 150,
+    "defects": 100,
+    "controls": 50,
+    "precision": {
+      "n": 33,
+      "d": 38,
+      "rate": 0.86842
+    },
+    "claim_precision": {
+      "n": 38,
+      "d": 52,
+      "rate": 0.73077
+    },
+    "type_and_source_recall": {
+      "n": 2,
+      "d": 100,
+      "rate": 0.02
+    },
+    "fully_identified_precision": {
+      "n": 2,
+      "d": 38,
+      "rate": 0.05263
+    },
+    "recall": {
+      "n": 33,
+      "d": 100,
+      "rate": 0.33
+    },
+    "f1": 0.47826,
+    "false_positive_rate": {
+      "n": 0,
+      "d": 50,
+      "rate": 0.0
+    },
+    "status": {
+      "COMPLETE": 150
+    },
+    "counterexample_generation": {
+      "n": 33,
+      "d": 100,
+      "rate": 0.33
+    },
+    "counterexample_replay": {
+      "n": 52,
+      "d": 52,
+      "rate": 1.0
+    },
+    "repair_success": {
+      "n": 8,
+      "d": 100,
+      "rate": 0.08
+    },
+    "new_defects_after_repair": {
+      "n": 0,
+      "d": 18,
+      "rate": 0.0
+    },
+    "repair_reasons": {
+      "NO_COMPARISON": 67,
+      "NO_VERIFIED_CANDIDATE": 24,
+      "CANDIDATES": 9
+    },
+    "visited_states": 11384,
+    "max_rss_bytes": 41385984,
+    "by_category": {
+      "A": {
+        "n": 3,
+        "d": 6,
+        "rate": 0.5
+      },
+      "B": {
+        "n": 6,
+        "d": 11,
+        "rate": 0.54545
+      },
+      "C": {
+        "n": 3,
+        "d": 8,
+        "rate": 0.375
+      },
+      "D": {
+        "n": 3,
+        "d": 18,
+        "rate": 0.16667
+      },
+      "E": {
+        "n": 5,
+        "d": 11,
+        "rate": 0.45455
+      },
+      "F": {
+        "n": 2,
+        "d": 11,
+        "rate": 0.18182
+      },
+      "G": {
+        "n": 11,
+        "d": 35,
+        "rate": 0.31429
+      }
+    },
+    "by_level": {
+      "1": {
+        "n": 4,
+        "d": 12,
+        "rate": 0.33333
+      },
+      "2": {
+        "n": 7,
+        "d": 18,
+        "rate": 0.38889
+      },
+      "3": {
+        "n": 7,
+        "d": 26,
+        "rate": 0.26923
+      },
+      "4": {
+        "n": 11,
+        "d": 32,
+        "rate": 0.34375
+      },
+      "5": {
+        "n": 4,
+        "d": 12,
+        "rate": 0.33333
+      }
+    },
+    "by_game": {
+      "catan": {
+        "n": 5,
+        "d": 10,
+        "rate": 0.5
+      },
+      "connect-four": {
+        "n": 2,
+        "d": 10,
+        "rate": 0.2
+      },
+      "coup": {
+        "n": 0,
+        "d": 10,
+        "rate": 0.0
+      },
+      "lost-cities": {
+        "n": 0,
+        "d": 10,
+        "rate": 0.0
+      },
+      "love-letter": {
+        "n": 4,
+        "d": 10,
+        "rate": 0.4
+      },
+      "monopoly": {
+        "n": 7,
+        "d": 10,
+        "rate": 0.7
+      },
+      "othello": {
+        "n": 6,
+        "d": 10,
+        "rate": 0.6
+      },
+      "six-nimmt": {
+        "n": 1,
+        "d": 10,
+        "rate": 0.1
+      },
+      "splendor": {
+        "n": 5,
+        "d": 10,
+        "rate": 0.5
+      },
+      "uno": {
+        "n": 3,
+        "d": 10,
+        "rate": 0.3
+      }
+    },
+    "by_split": {
+      "dev": {
+        "n": 28,
+        "d": 60,
+        "rate": 0.46667
+      },
+      "final": {
+        "n": 1,
+        "d": 20,
+        "rate": 0.05
+      },
+      "validation": {
+        "n": 4,
+        "d": 20,
+        "rate": 0.2
+      }
+    },
+    "analysis_ms": {
+      "measured": 150,
+      "mean": 16.395,
+      "median": 10.122,
+      "p95": 75.563
+    }
+  }
+}

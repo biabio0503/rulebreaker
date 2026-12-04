@@ -61,3 +61,7 @@ benchmarks/run_benchmark --split all --build --out /tmp/rulebreak-all
 ```
 
 `report.py`는 `results/{baseline,current}-<split>/`의 저장 결과를 합산한다. 분할별 원시 결과를 교체하려면 먼저 두 커밋에서 같은 분할을 각각 실행해 해당 디렉터리에 저장한다. `results/deadlock-dev`는 첫 번째 개선만 적용한 중간 측정이다. 고정 커밋의 별도 전체 회귀는 저장소 [README](../README.md)의 명령을 따른다.
+
+## 입력 증거에 따른 후속 검증
+
+역사 점수는 기존 채점기와 네 경고 형식을 유지한다. 고정 규칙 단독의 원인 재현은 33/100이며, 깊이 8에서 해당 경고로 채점 가능한 최대치는 37/100이다. 불변식·허용 경계 수정과 정상 기준을 공급한 수정은 제공 정보가 달라 각각 독립 채점한다. [전체 목표](../GOAL.md) · [반복별 실행 및 지표](../ITERATIONS.md) · [고정 상한](reports/historical-ceiling.md) · [새 최종 평가 봉인](reports/heldout-protocol.md)
