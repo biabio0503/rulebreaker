@@ -73,3 +73,5 @@
 - Tests command, exit, counts, paths:
 - Current A/B/C (EVALUATION link):
 - Next unblocked task:
+
+2026-12-04: management commit `04add98919767026e0a2894ba7876a9a6e58754c` read back from main; only 7 markdown files changed. Clarified search baseline and Pareto semantics, added rubric scoring evidence subdivisions within original weights; product statuses unchanged. See EVALUATION Round 0 document check.

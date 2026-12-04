@@ -6,6 +6,7 @@
 - 목적: 기존 서비스와의 차별성을 RuleBreak 실제 산출물로 평가.
 - 구체적 만점 기준/필수 증거: Alloy/TLC/OPA/Z3 공식 비교 및 직접 경쟁 프로젝트 검색, 비교표·실행 evidence; integrated pair/patch/verify flow.
 - 구간별 적용: 위 공통 6개 구간을 이 항목의 필수 증거 충족 수준으로 적용; 90점 이상 비율은 모든 핵심 증거 필수. 핵심 검증 누락은 최대 79%; 핵심 기능 미구현/미검증 부분 0. 95% 이상은 재현/독립 대조까지 충족.
+- 세부 증거 배점: 공식 비교 및 추가 검색 8 / 기능·범위 비교표 8 / 같은 사례 기반 실행 비교 10 / 한계와 prior art 4점. 각 하위 배점은 완전 검증 시 전액, 부분 검증은 검증된 세부 수용 기준의 비율만, 미구현/미검증은 0(NE 별기); 항목 구간 제한도 동시에 적용하고 감점 근거 기록.
 - 감점: 기능 나열만, 세계 최초 주장, 라이브러리 기능 귀속.
 - 개선: 동일 fixture로 대조, 유사 연구/제품 추가 조사 및 한계 공개.
 - 요구사항 연결: FR-005 FR-008 FR-009 ALG-002 ALG-004.
@@ -14,6 +15,7 @@
 - 목적: 핵심 아이디어 독창성을 RuleBreak 실제 산출물로 평가.
 - 구체적 만점 기준/필수 증거: 기여 signature, 정상 vs 악용 paired witness, patch collateral가 서로 연결된 자체 구현; 3 fixture 및 independent oracle.
 - 구간별 적용: 위 공통 6개 구간을 이 항목의 필수 증거 충족 수준으로 적용; 90점 이상 비율은 모든 핵심 증거 필수. 핵심 검증 누락은 최대 79%; 핵심 기능 미구현/미검증 부분 0. 95% 이상은 재현/독립 대조까지 충족.
+- 세부 증거 배점: 기여·정상 정의 8 / pair 탐색 자체 구현 및 oracle 10 / 보존형 patch 실제 구현 8 / 다중 사례 연결 4점. 각 하위 배점은 완전 검증 시 전액, 부분 검증은 검증된 세부 수용 기준의 비율만, 미구현/미검증은 0(NE 별기); 항목 구간 제한도 동시에 적용하고 감점 근거 기록.
 - 감점: 일반 모델체커 래퍼, LLM 조언만, 가상 UI.
 - 개선: 보상형 DSL/기여 policy/정상 보호의 구체적 증거.
 - 요구사항 연결: ALG-001 ALG-002 ALG-004 FR-012.
@@ -22,6 +24,7 @@
 - 목적: 문제 해결 방식 참신함을 RuleBreak 실제 산출물로 평가.
 - 구체적 만점 기준/필수 증거: 탐색→최소 trace→blame→Pareto→fresh verification, 모호 해석 비교 실제 작동.
 - 구간별 적용: 위 공통 6개 구간을 이 항목의 필수 증거 충족 수준으로 적용; 90점 이상 비율은 모든 핵심 증거 필수. 핵심 검증 누락은 최대 79%; 핵심 기능 미구현/미검증 부분 0. 95% 이상은 재현/독립 대조까지 충족.
+- 세부 증거 배점: 최소 재현·blame 6 / 자동 patch 생성·Pareto 7 / fresh regression 7 / 해석 비교 5점. 각 하위 배점은 완전 검증 시 전액, 부분 검증은 검증된 세부 수용 기준의 비율만, 미구현/미검증은 0(NE 별기); 항목 구간 제한도 동시에 적용하고 감점 근거 기록.
 - 감점: hardcoded patch, 한 예제 전용, 단순 규칙 lint.
 - 개선: 새 사례/negative tests, 알고리즘 비교·제약 설명.
 - 요구사항 연결: FR-006 FR-008 FR-012 ALG-003 ALG-005.
@@ -30,6 +33,7 @@
 - 목적: 실제 사용 가치을 RuleBreak 실제 산출물로 평가.
 - 구체적 만점 기준/필수 증거: 대상 사용자 3 synthetic use cases, offline first use, actionable report; 사용자 시나리오 관찰(자체/독립 구분).
 - 구간별 적용: 위 공통 6개 구간을 이 항목의 필수 증거 충족 수준으로 적용; 90점 이상 비율은 모든 핵심 증거 필수. 핵심 검증 누락은 최대 79%; 핵심 기능 미구현/미검증 부분 0. 95% 이상은 재현/독립 대조까지 충족.
+- 세부 증거 배점: 대상과 사용 문제 3 / 3 사례 실행 6 / 초회 offline 사용 4 / 보고서 및 한계 2점. 각 하위 배점은 완전 검증 시 전액, 부분 검증은 검증된 세부 수용 기준의 비율만, 미구현/미검증은 0(NE 별기); 항목 구간 제한도 동시에 적용하고 감점 근거 기록.
 - 감점: 사용 과정 불명확, 입력 전제 누락, 사용자 검증 없는 과장.
 - 개선: clean first-run walkthrough, scope와 손실 설명.
 - 요구사항 연결: FR-001 FR-003 FR-011 FR-013.
@@ -46,6 +50,7 @@
 - 목적: 안정성 및 예외을 RuleBreak 실제 산출물로 평가.
 - 구체적 만점 기준/필수 증거: malformed, no baseline, new exploit, stale version, cancelled/timeout, offline and resource tests; no Critical/High.
 - 구간별 적용: 위 공통 6개 구간을 이 항목의 필수 증거 충족 수준으로 적용; 90점 이상 비율은 모든 핵심 증거 필수. 핵심 검증 누락은 최대 79%; 핵심 기능 미구현/미검증 부분 0. 95% 이상은 재현/독립 대조까지 충족.
+- 세부 증거 배점: invalid input·예외 6 / 정상 보존·새 반례 7 / persistence 및 동시 수정 5 / timeout/cancel/offline 7점. 각 하위 배점은 완전 검증 시 전액, 부분 검증은 검증된 세부 수용 기준의 비율만, 미구현/미검증은 0(NE 별기); 항목 구간 제한도 동시에 적용하고 감점 근거 기록.
 - 감점: partial을 safe 표시, crash, data corruption, error 누락.
 - 개선: negative tests와 fail closed, worker isolation.
 - 요구사항 연결: SEC-001 ALG-005 NFR-002 FR-010.
@@ -54,6 +59,7 @@
 - 목적: UI/UX을 RuleBreak 실제 산출물로 평가.
 - 구체적 만점 기준/필수 증거: 10 실제 화면 및 end-to-end workflow, 1280/1440 screenshots, keyboard focus/error/empty/partial; console logs.
 - 구간별 적용: 위 공통 6개 구간을 이 항목의 필수 증거 충족 수준으로 적용; 90점 이상 비율은 모든 핵심 증거 필수. 핵심 검증 누락은 최대 79%; 핵심 기능 미구현/미검증 부분 0. 95% 이상은 재현/독립 대조까지 충족.
+- 세부 증거 배점: 10 화면 실제 연결 8 / 핵심 E2E 5 / 2 viewport·layout 4 / keyboard·상태·오류 3점. 각 하위 배점은 완전 검증 시 전액, 부분 검증은 검증된 세부 수용 기준의 비율만, 미구현/미검증은 0(NE 별기); 항목 구간 제한도 동시에 적용하고 감점 근거 기록.
 - 감점: static mock, unreadable or disconnected screens.
 - 개선: browser replay and polished UX; fix focus/layout.
 - 요구사항 연결: UI-001 FR-002 FR-004 FR-005 FR-006 FR-007 FR-008 FR-009 FR-010 FR-011.
@@ -62,6 +68,7 @@
 - 목적: 테스트 및 검증을 RuleBreak 실제 산출물로 평가.
 - 구체적 만점 기준/필수 증거: unit/property/oracle/integration/E2E/security/perf clean CI logs; core branch≥85%, regression tests.
 - 구간별 적용: 위 공통 6개 구간을 이 항목의 필수 증거 충족 수준으로 적용; 90점 이상 비율은 모든 핵심 증거 필수. 핵심 검증 누락은 최대 79%; 핵심 기능 미구현/미검증 부분 0. 95% 이상은 재현/독립 대조까지 충족.
+- 세부 증거 배점: 단위/property 5 / 독립 oracle 5 / API/E2E 5 / security/perf/coverage/CI 5점. 각 하위 배점은 완전 검증 시 전액, 부분 검증은 검증된 세부 수용 기준의 비율만, 미구현/미검증은 0(NE 별기); 항목 구간 제한도 동시에 적용하고 감점 근거 기록.
 - 감점: skip/empty suite, only happy path, fake output.
 - 개선: independent brute-force oracle, mutation cases, clean run.
 - 요구사항 연결: ALG-002 ALG-004 ALG-005 NFR-003.
@@ -70,6 +77,7 @@
 - 목적: 문서화 및 편의을 RuleBreak 실제 산출물로 평가.
 - 구체적 만점 기준/필수 증거: fresh clone README commands verified, source/lock/license notices/limits, ZIP smoke, report examples.
 - 구간별 적용: 위 공통 6개 구간을 이 항목의 필수 증거 충족 수준으로 적용; 90점 이상 비율은 모든 핵심 증거 필수. 핵심 검증 누락은 최대 79%; 핵심 기능 미구현/미검증 부분 0. 95% 이상은 재현/독립 대조까지 충족.
+- 세부 증거 배점: clean run·설치 4 / README/limits/examples 3 / release ZIP/license notices 3점. 각 하위 배점은 완전 검증 시 전액, 부분 검증은 검증된 세부 수용 기준의 비율만, 미구현/미검증은 0(NE 별기); 항목 구간 제한도 동시에 적용하고 감점 근거 기록.
 - 감점: fake screenshots/deploy URL, missing references.
 - 개선: test instructions on clean env, license inventory, versioned evidence.
 - 요구사항 연결: NFR-001 NFR-003 SEC-002.
@@ -78,6 +86,7 @@
 - 목적: 핵심 알고리즘 및 로직을 RuleBreak 실제 산출물로 평가.
 - 구체적 만점 기준/필수 증거: typed DSL, transition, bounded BFS pair/oracle, reduction, Pareto, fresh verification; correctness and complexity explanation.
 - 구간별 적용: 위 공통 6개 구간을 이 항목의 필수 증거 충족 수준으로 적용; 90점 이상 비율은 모든 핵심 증거 필수. 핵심 검증 누락은 최대 79%; 핵심 기능 미구현/미검증 부분 0. 95% 이상은 재현/독립 대조까지 충족.
+- 세부 증거 배점: typed DSL/transition 7 / state search & pair 9 / replay/blame 4 / patch/Pareto 6 / fresh verify 4점. 각 하위 배점은 완전 검증 시 전액, 부분 검증은 검증된 세부 수용 기준의 비율만, 미구현/미검증은 0(NE 별기); 항목 구간 제한도 동시에 적용하고 감점 근거 기록.
 - 감점: library/LLM wrapper as own algorithm, unsafe dedup, hardcoded results.
 - 개선: oracle, benchmark, state-key proof reasoning and tests.
 - 요구사항 연결: ALG-001 ALG-002 ALG-003 ALG-004 ALG-005.
@@ -86,6 +95,7 @@
 - 목적: 소프트웨어 아키텍처을 RuleBreak 실제 산출물로 평가.
 - 구체적 만점 기준/필수 증거: pure core, typed DTO/API, worker isolation, immutable revisions, migrations, deterministic trace; modular tests.
 - 구간별 적용: 위 공통 6개 구간을 이 항목의 필수 증거 충족 수준으로 적용; 90점 이상 비율은 모든 핵심 증거 필수. 핵심 검증 누락은 최대 79%; 핵심 기능 미구현/미검증 부분 0. 95% 이상은 재현/독립 대조까지 충족.
+- 세부 증거 배점: core separation 7 / API contracts 5 / immutable storage 5 / worker/cancel 5 / deterministic evidence 3점. 각 하위 배점은 완전 검증 시 전액, 부분 검증은 검증된 세부 수용 기준의 비율만, 미구현/미검증은 0(NE 별기); 항목 구간 제한도 동시에 적용하고 감점 근거 기록.
 - 감점: UI recomputes engine, global mutable state, inconsistent schema.
 - 개선: dependency boundaries, interface contracts and restart tests.
 - 요구사항 연결: FR-001 FR-010 NFR-001 SEC-001.
@@ -94,6 +104,7 @@
 - 목적: 기술적 문제 해결을 RuleBreak 실제 산출물로 평가.
 - 구체적 만점 기준/필수 증거: state explosion bounds, ambiguity handling, resource cancel, collateral, regression and no false assurance; evidence of failure fixes.
 - 구간별 적용: 위 공통 6개 구간을 이 항목의 필수 증거 충족 수준으로 적용; 90점 이상 비율은 모든 핵심 증거 필수. 핵심 검증 누락은 최대 79%; 핵심 기능 미구현/미검증 부분 0. 95% 이상은 재현/독립 대조까지 충족.
+- 세부 증거 배점: state explosion/limits 7 / ambiguity 5 / collateral & new exploit 7 / adverse test and measured fixes 6점. 각 하위 배점은 완전 검증 시 전액, 부분 검증은 검증된 세부 수용 기준의 비율만, 미구현/미검증은 0(NE 별기); 항목 구간 제한도 동시에 적용하고 감점 근거 기록.
 - 감점: solver alone, unbounded search, timeout PASS, no negative tests.
 - 개선: independent oracle, adversarial cases, recorded before/after metrics.
 - 요구사항 연결: FR-003 FR-012 ALG-002 ALG-005 NFR-002.
@@ -102,6 +113,7 @@
 - 목적: 확장성·유지보수을 RuleBreak 실제 산출물로 평가.
 - 구체적 만점 기준/필수 증거: typed AST versioning, fixture/plugin adapter interfaces, lock/CI, code lint/types, docs traceability; meaningful modularity.
 - 구간별 적용: 위 공통 6개 구간을 이 항목의 필수 증거 충족 수준으로 적용; 90점 이상 비율은 모든 핵심 증거 필수. 핵심 검증 누락은 최대 79%; 핵심 기능 미구현/미검증 부분 0. 95% 이상은 재현/독립 대조까지 충족.
+- 세부 증거 배점: typed versioned interfaces 6 / maintainable separation 5 / tests/CI/locks 5 / traceability and contribution 4점. 각 하위 배점은 완전 검증 시 전액, 부분 검증은 검증된 세부 수용 기준의 비율만, 미구현/미검증은 0(NE 별기); 항목 구간 제한도 동시에 적용하고 감점 근거 기록.
 - 감점: unnecessary complexity, duplicated logic, unsupported feature claims.
 - 개선: stable contracts, tests and contributor docs; optional solver/CLI only if useful.
 - 요구사항 연결: NFR-001 NFR-003 SEC-002 ALG-001.

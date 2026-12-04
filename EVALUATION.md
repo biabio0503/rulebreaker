@@ -48,3 +48,7 @@ Product scores per [RUBRIC](RUBRIC.md); current latest round 0. Do not overwrite
 
 ### Document authoring static checks (2026-12-04)
 - 7 expected document names; 26 unique requirements (24 mandatory), 17 unique tasks (15 mandatory); zero orphan requirement→task links, zero orphan tasks, all dependencies exist and DAG acyclic; A/B/C weights each 100. Generated from shared in-memory inventory. This verifies document structure, not implementation or original wireframe completeness. Remote persistence/readback must be checked separately.
+
+### Remote readback and consistency review (2026-12-04)
+- First management commit `04add98919767026e0a2894ba7876a9a6e58754c`: main ref, exact 7 root files, all 7 text bodies fetched, diff confirms 6 added and README modified only. Readback parsed 26 requirement headings / 17 task headings; all forward links resolve to known task IDs, all IDs present in PROGRESS, no orphan requirements/tasks. This is static document verification, not program verification.
+- Review refinements: remove ambiguity around highest normal baseline vs non-normal reward, final context signature and missing comparisons; define exact collateral ordering; add per-evidence point allocations within existing rubric weights; clarify README current root. No product feature implemented or scored. Source design file not available; final fidelity review remains open.

@@ -26,7 +26,7 @@ Python 3.11, FastAPI, Pydantic, PyYAML/Lark, SQLite, React/TS/Vite, Monaco, Reac
 ## 설치 / 실행 / 테스트
 현재 소스/pyproject/package.json이 없으므로 실행 불가. 개발 후 예정 절차(검증 전): Python venv → pip install -e ".[dev]" → uvicorn local API; frontend npm ci → npm run dev; pytest, npm run lint/typecheck/build, Playwright. 실제 명령, 지원 환경과 포트는 [PLAN](PLAN.md) T-01/T-15에서 확정하고 clean checkout으로 확인한 후 여기 업데이트. 기본 로컬 모드에서는 API key 불필요를 목표로 하며 optional Ollama는 별도 설정 문서화. 환경 변수: 예정 RULEBREAK_DB_PATH, RULEBREAK_HOST(기본 loopback), optional OLLAMA_BASE_URL; 아직 구현되지 않음. .env.example 작성 예정, secret commit 금지.
 ## 저장소 구조
-현재 확인된 제품 파일은 없음(기존 README 제목만); 관리 파일 7종을 추가하는 단계다. 예정 구조: backend/rulebreak/ (core/API/storage/worker), frontend/ (IDE), tests/, examples/, docs/evidence/, pyproject.toml, locks. 
+현재 확인된 제품 파일은 없음(기존 README 제목만); 관리 파일 7종이 root에 있으며 제품 소스는 아직 없다. 예정 구조: backend/rulebreak/ (core/API/storage/worker), frontend/ (IDE), tests/, examples/, docs/evidence/, pyproject.toml, locks. 
 ## 개발/기여
 [AGENTS](AGENTS.md) 행동 규칙 · [SPEC](SPEC.md) 요구사항 · [PLAN](PLAN.md) 개발 작업 · [RUBRIC](RUBRIC.md) 평가 · [PROGRESS](PROGRESS.md) 실제 상태 · [EVALUATION](EVALUATION.md) 증거. 작은 branch/commit, requirement/task ID, 테스트와 출처 포함; 대규모 변경 전 scope 확인. 
 ## 한계 / 향후
