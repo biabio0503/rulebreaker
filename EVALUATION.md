@@ -60,3 +60,8 @@ Product scores per [RUBRIC](RUBRIC.md); current latest round 0. Do not overwrite
 
 ### T-01 설치 및 계약 gate
 Python 3.11.18: .venv/bin/pytest -q tests/test_examples.py tests/test_toolchain.py tests/test_schema.py → exit 0, 20 passed (round-1/bootstrap-tests.log). npm run lint, typecheck, test -- --run, build → 각각 exit 0, 도구 단위 테스트 1 passed. 세 모델 및 설계자 기대값 구문 검사. 엔진 검증, 화면 검증 및 성능 점수는 아직 NE.
+
+## Round 2 · DSL 컴파일
+- backend/rulebreak/dsl/{schema,source,expressions,compiler}.py. CPython 3.11.18, Ruff/mypy 및 예제·구조·표현식·컴파일러 테스트 87 passed. tests/test_dsl.py 구현 전 collection failure 및 수정 후 출력은 docs/evidence/round-2/에 보존.
+- 독립 리뷰에서 명시적 YAML 태그의 예외 누출, enum 순서에 따른 형식 비교, 음수 기여의 표현 방식별 처리, 오류 위치 손실을 발견했다. 태그 단계 검사, enum 도메인 정렬, 상수 기여 평가, 실제 원문 경로 매핑으로 수정했다. 동일 조건의 세 사례를 serialize→compile하여 SHA256 동일성 확인.
+- T-02 단계 수용 기준 통과. T-03/T-04를 진행한다. UI 왕복과 API 입력 보호는 해당 통합 단계에 남아 있다. 전체 필수 요구사항 0/24, 작업 2/15. 점수 평가 보류.

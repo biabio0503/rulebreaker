@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Annotated, Literal, TypeAlias
+from typing import Annotated, Any, Literal, TypeAlias
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Discriminator, Field, Tag, model_validator
 
 Name = Annotated[str, Field(pattern=r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")]
 Slug = Annotated[str, Field(pattern=r"^[A-Za-z][A-Za-z0-9_-]{0,79}$")]
@@ -85,12 +85,27 @@ class ContributionEffect(Conditional):
     value: Expression
 
 
+def _operation(value: Any) -> str | None:
+    for key in ("set", "add_reward", "add_contribution"):
+        if (isinstance(value, dict) and key in value) or hasattr(value, key):
+            return key
+    return None
+
+
+Effect = Annotated[
+    Annotated[SetEffect, Tag("set")]
+    | Annotated[RewardEffect, Tag("add_reward")]
+    | Annotated[ContributionEffect, Tag("add_contribution")],
+    Discriminator(_operation),
+]
+
+
 class Action(Record):
     id: Name
     guard: Expression = True
     params: dict[Name, Domain] = Field(default_factory=dict, max_length=4)
     actors: list[Name] | None = Field(default=None, min_length=1, max_length=4)
-    effects: list[SetEffect | RewardEffect | ContributionEffect] = Field(max_length=64)
+    effects: list[Effect] = Field(max_length=64)
 
 
 class Mutation(Record):

@@ -38,9 +38,9 @@
 | ID | Priority | State | Commit/code | Test/evidence | Next |
 |---|---|---|---|---|---|
 | T-01 | P0 | VERIFIED | pyproject.toml, uv.lock, frontend/package-lock.json, examples/, dsl/schema.py | round-1/bootstrap-tests.log · 20 passed, npm gates exit 0 | T-02 |
-| T-02 | P0 | IN_PROGRESS | backend/rulebreak/dsl/ | tests/test_dsl.py | compiler negatives and properties |
-| T-03 | P0 | TODO | — | — | T-02 |
-| T-04 | P0 | TODO | — | — | T-02 |
+| T-02 | P0 | VERIFIED | backend/rulebreak/dsl/ | round-2/compiler.log, 87 passed, mypy/Ruff | T-03/T-04 |
+| T-03 | P0 | IN_PROGRESS | engine/ | tests/test_engine.py | pure transitions |
+| T-04 | P0 | IN_PROGRESS | docs/api-v1.md | tests/test_versions.py | adapter and worker |
 | T-05 | P0 | TODO | — | — | T-03 |
 | T-06 | P1 | TODO | — | — | T-05 |
 | T-07 | P0 | TODO | — | — | T-05 T-06 |
