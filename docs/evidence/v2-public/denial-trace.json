@@ -1,0 +1,254 @@
+{
+  "revision": "92a1eb4c6536f0d87f421806704159f1b3e04597",
+  "id": "8197f37c2d85ede0",
+  "registered_check": [
+    "kentucky == 4 and indiana == 2"
+  ],
+  "policy": {
+    "required": [
+      "permission",
+      "terminal",
+      "reward"
+    ]
+  },
+  "attempts": 6474,
+  "states": 513,
+  "paths": {
+    "first_report": {
+      "word": [
+        {
+          "action": "build_illinois",
+          "actor": "table",
+          "params": {}
+        },
+        {
+          "action": "sell_indiana",
+          "actor": "table",
+          "params": {}
+        }
+      ],
+      "frames": [
+        {
+          "step": 0,
+          "allowed_reference_candidate": null,
+          "reason_reference_candidate": null,
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "indiana": [
+              3,
+              3
+            ],
+            "kentucky": [
+              3,
+              3
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 1,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "indiana": [
+              3,
+              3
+            ],
+            "kentucky": [
+              3,
+              3
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 2,
+          "allowed_reference_candidate": [
+            false,
+            true
+          ],
+          "reason_reference_candidate": [
+            "GUARD_FALSE",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {
+            "table.state.bank_houses": [
+              2,
+              3
+            ],
+            "table.state.cash": [
+              450,
+              525
+            ],
+            "table.state.indiana": [
+              3,
+              2
+            ]
+          },
+          "registered_values_reference_candidate": {
+            "indiana": [
+              3,
+              2
+            ],
+            "kentucky": [
+              3,
+              3
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        }
+      ],
+      "reference_denial_site": 3,
+      "automatic_attempt": 22,
+      "automatic_observations": [
+        [
+          "permission",
+          false,
+          true,
+          "CONFIRMED"
+        ]
+      ],
+      "submitted_before": true
+    },
+    "registered": {
+      "word": [
+        {
+          "actor": "table",
+          "action": "build_kentucky",
+          "params": {}
+        },
+        {
+          "actor": "table",
+          "action": "sell_indiana",
+          "params": {}
+        }
+      ],
+      "frames": [
+        {
+          "step": 0,
+          "allowed_reference_candidate": null,
+          "reason_reference_candidate": null,
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "indiana": [
+              3,
+              3
+            ],
+            "kentucky": [
+              3,
+              3
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 1,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "indiana": [
+              3,
+              3
+            ],
+            "kentucky": [
+              4,
+              4
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 2,
+          "allowed_reference_candidate": [
+            false,
+            true
+          ],
+          "reason_reference_candidate": [
+            "GUARD_FALSE",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {
+            "table.state.bank_houses": [
+              2,
+              3
+            ],
+            "table.state.cash": [
+              450,
+              525
+            ],
+            "table.state.indiana": [
+              3,
+              2
+            ]
+          },
+          "registered_values_reference_candidate": {
+            "indiana": [
+              3,
+              2
+            ],
+            "kentucky": [
+              4,
+              4
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              true
+            ]
+          ]
+        }
+      ],
+      "reference_denial_site": 2,
+      "automatic_attempt": 48,
+      "automatic_observations": [
+        [
+          "permission",
+          false,
+          true,
+          "CONFIRMED"
+        ]
+      ],
+      "submitted_before": false
+    }
+  }
+}

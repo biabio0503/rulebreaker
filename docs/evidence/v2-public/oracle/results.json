@@ -1,0 +1,7623 @@
+{
+  "version": "92a1eb4c6536f0d87f421806704159f1b3e04597",
+  "scope": "public legacy development only",
+  "input_sha256": "8bea10eae669247490a4b89e7511f4b27e24c31d8e6bb0a6e35c6b4463166617",
+  "backend_sha256": "b2f4a9940b8f5f3c0dc8a0436eda3733bc0302bd25c14f64e79254175834add1",
+  "baseline_reports_sha256": "88d16ea59d908d1052c21baa2f5325c077cdbd91451528b1e0d4225bb7e887fd",
+  "panel_counts": {
+    "games": 6,
+    "trials": 90,
+    "baseline_reports_independently_regraded": 270,
+    "missed_positive_trial_modes": 124
+  },
+  "status_definitions": {
+    "disjoint": "No field in the registered condition can be attributed to the supplied observations.",
+    "closed": "The paired-state graph closes within 24 moves under the checked prefix policy.",
+    "depth": "The paired-state graph has successors beyond depth 24. Check the separate complete candidate graph for any supplied obligation violation."
+  },
+  "summary": {
+    "rules": {
+      "misses": 38,
+      "by_conclusion": {
+        "disjoint": 12,
+        "closed": 24,
+        "depth": 2
+      },
+      "registered_trace_matches": 0,
+      "optimistic_matching_edges": 0,
+      "bounded_pair_states": 20402,
+      "bounded_choices_checked": 226991,
+      "cycle_targets": {
+        "disjoint": 5
+      },
+      "depth_limited_with_any_obligation_violation_in_full_candidate_graph": 0
+    },
+    "intent": {
+      "misses": 44,
+      "by_conclusion": {
+        "disjoint": 17,
+        "depth": 5,
+        "closed": 22
+      },
+      "registered_trace_matches": 0,
+      "optimistic_matching_edges": 0,
+      "bounded_pair_states": 33222,
+      "bounded_choices_checked": 390810,
+      "cycle_targets": {
+        "depth": 1,
+        "disjoint": 4
+      },
+      "depth_limited_with_any_obligation_violation_in_full_candidate_graph": 0
+    },
+    "reference": {
+      "misses": 42,
+      "by_conclusion": {
+        "disjoint": 40,
+        "closed": 2
+      },
+      "registered_trace_matches": 0,
+      "optimistic_matching_edges": 0,
+      "bounded_pair_states": 22,
+      "bounded_choices_checked": 176,
+      "cycle_targets": {
+        "disjoint": 1
+      },
+      "depth_limited_with_any_obligation_violation_in_full_candidate_graph": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "06a80cf2db25c461",
+      "game": "othello",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_g8_1",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "black_g8_1",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "g7",
+              "candidate": 2,
+              "reference": 1
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "06a80cf2db25c461",
+      "game": "othello",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_g8_1",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "black_g8_1",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "g7",
+              "candidate": 2,
+              "reference": 1
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "06a80cf2db25c461",
+      "game": "othello",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_g8_1",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "black_g8_1",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "g7",
+              "candidate": 2,
+              "reference": 1
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.g7",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "0703bae80699cd2f",
+      "game": "splendor",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "reserve_face",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "pay_joker",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "final_response",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "rival_purchase",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 5,
+          "move": {
+            "action": "rival_purchase",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "winner",
+              "candidate": 1,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "0703bae80699cd2f",
+      "game": "splendor",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "reserve_face",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "pay_joker",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "final_response",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "rival_purchase",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 5,
+          "move": {
+            "action": "rival_purchase",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "winner",
+              "candidate": 1,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.winner",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "0a46c05b97e79d29",
+      "game": "monopoly",
+      "mode": "rules",
+      "cycle_in_target": true,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "build_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "sell_kentucky",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "sell_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "cash",
+              "candidate": 600,
+              "reference": 525
+            },
+            {
+              "field": "cycle",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "0a46c05b97e79d29",
+      "game": "monopoly",
+      "mode": "intent",
+      "cycle_in_target": true,
+      "observable_target_intersection": [
+        "cash"
+      ],
+      "status": "depth",
+      "states": 8747,
+      "checked_choices": 100074,
+      "optimistic_hits": {},
+      "unlimited_candidate_closure": {
+        "states": 742,
+        "edges": 9646,
+        "maximum_shortest_distance": 48,
+        "any_violated_supplied_obligation": false
+      },
+      "registered_replay": {
+        "word": [
+          {
+            "action": "build_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "sell_kentucky",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "sell_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "cash",
+              "candidate": 600,
+              "reference": 525
+            },
+            {
+              "field": "cycle",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "0b21be0aba425c90",
+      "game": "monopoly",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "sell_kentucky",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "sell_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "kentucky",
+              "candidate": 3,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.kentucky",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "1064cdac29c02398",
+      "game": "monopoly",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "illinois"
+      ],
+      "status": "depth",
+      "states": 515,
+      "checked_choices": 6500,
+      "optimistic_hits": {},
+      "unlimited_candidate_closure": {
+        "states": 678,
+        "edges": 8814,
+        "maximum_shortest_distance": 42,
+        "any_violated_supplied_obligation": false
+      },
+      "registered_replay": {
+        "word": [
+          {
+            "action": "build_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "build_indiana",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "build_illinois",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "upgrade_illinois",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "downgrade_illinois",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 5,
+          "move": {
+            "action": "downgrade_illinois",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "hotel_illinois",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "1064cdac29c02398",
+      "game": "monopoly",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "build_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "build_indiana",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "build_illinois",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "upgrade_illinois",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "downgrade_illinois",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 5,
+          "move": {
+            "action": "downgrade_illinois",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "hotel_illinois",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.hotel_illinois",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "11de3fbf65ce3402",
+      "game": "splendor",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "pile",
+              "candidate": 3,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.pile",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "1237a5772339db7f",
+      "game": "catan",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "wood",
+              "candidate": 5,
+              "reference": 6
+            },
+            {
+              "field": "supply_wood",
+              "candidate": 14,
+              "reference": 13
+            },
+            {
+              "field": "discarded",
+              "candidate": 6,
+              "reference": 5
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "1237a5772339db7f",
+      "game": "catan",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "wood",
+              "candidate": 5,
+              "reference": 6
+            },
+            {
+              "field": "supply_wood",
+              "candidate": 14,
+              "reference": 13
+            },
+            {
+              "field": "discarded",
+              "candidate": 6,
+              "reference": 5
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "1237a5772339db7f",
+      "game": "catan",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "wood",
+              "candidate": 5,
+              "reference": 6
+            },
+            {
+              "field": "supply_wood",
+              "candidate": 14,
+              "reference": 13
+            },
+            {
+              "field": "discarded",
+              "candidate": 6,
+              "reference": 5
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.discarded",
+            "certainty": "NEEDS_INTENT"
+          },
+          {
+            "property": "state.supply_wood",
+            "certainty": "NEEDS_INTENT"
+          },
+          {
+            "property": "state.wood",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "15d4808723a6185a",
+      "game": "monopoly",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "illinois"
+      ],
+      "status": "depth",
+      "states": 1400,
+      "checked_choices": 17420,
+      "optimistic_hits": {},
+      "unlimited_candidate_closure": {
+        "states": 682,
+        "edges": 8866,
+        "maximum_shortest_distance": 42,
+        "any_violated_supplied_obligation": false
+      },
+      "registered_replay": {
+        "word": [
+          {
+            "action": "build_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "build_indiana",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "upgrade_kentucky",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "upgrade_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "bank_houses",
+              "candidate": 5,
+              "reference": 1
+            },
+            {
+              "field": "bank_hotels",
+              "candidate": 11,
+              "reference": 12
+            },
+            {
+              "field": "cash",
+              "candidate": 150,
+              "reference": 300
+            },
+            {
+              "field": "kentucky",
+              "candidate": 0,
+              "reference": 4
+            },
+            {
+              "field": "hotel_kentucky",
+              "candidate": true,
+              "reference": false
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "15d4808723a6185a",
+      "game": "monopoly",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "build_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "build_indiana",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "upgrade_kentucky",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "upgrade_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "bank_houses",
+              "candidate": 5,
+              "reference": 1
+            },
+            {
+              "field": "bank_hotels",
+              "candidate": 11,
+              "reference": 12
+            },
+            {
+              "field": "cash",
+              "candidate": 150,
+              "reference": 300
+            },
+            {
+              "field": "kentucky",
+              "candidate": 0,
+              "reference": 4
+            },
+            {
+              "field": "hotel_kentucky",
+              "candidate": true,
+              "reference": false
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "permission",
+            "certainty": "CONFIRMED"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "16570323aa34e836",
+      "game": "splendor",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "reserve_deck",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "reserve_deck",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "reserve_deck",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "reserve_deck",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 7,
+          "move": {
+            "action": "reserve_deck",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "stage",
+              "candidate": 1,
+              "reference": 0
+            },
+            {
+              "field": "holds",
+              "candidate": 4,
+              "reference": 3
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "permission",
+            "certainty": "CONFIRMED"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "18c0b5e9a9a55e1f",
+      "game": "connect-four",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "open_slots"
+      ],
+      "status": "closed",
+      "states": 62,
+      "checked_choices": 744,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_f6",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "red_f6",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "open_slots",
+              "candidate": 6,
+              "reference": 5
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "18c0b5e9a9a55e1f",
+      "game": "connect-four",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_f6",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "red_f6",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "open_slots",
+              "candidate": 6,
+              "reference": 5
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.open_slots",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "1b45a66801a9b0e4",
+      "game": "splendor",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "pile"
+      ],
+      "status": "closed",
+      "states": 128,
+      "checked_choices": 1024,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "stage",
+              "candidate": 1,
+              "reference": 0
+            },
+            {
+              "field": "white",
+              "candidate": 4,
+              "reference": 2
+            },
+            {
+              "field": "pile",
+              "candidate": 0,
+              "reference": 2
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "1b45a66801a9b0e4",
+      "game": "splendor",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "pile"
+      ],
+      "status": "closed",
+      "states": 128,
+      "checked_choices": 1024,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "stage",
+              "candidate": 1,
+              "reference": 0
+            },
+            {
+              "field": "white",
+              "candidate": 4,
+              "reference": 2
+            },
+            {
+              "field": "pile",
+              "candidate": 0,
+              "reference": 2
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "1b8dd41025048a2d",
+      "game": "uno",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "blue_two",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "blue_skip",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "blue_skip",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "game_winner",
+              "candidate": 2,
+              "reference": 0
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.game_winner",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "21cd5c152734f555",
+      "game": "connect-four",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "open_slots",
+        "winner"
+      ],
+      "status": "closed",
+      "states": 57,
+      "checked_choices": 684,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "gold_e5",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "red_e6",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "gold_f6",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "red_g5",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 5,
+          "move": {
+            "action": "red_g5",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "terminal",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "21cd5c152734f555",
+      "game": "connect-four",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "open_slots"
+      ],
+      "status": "closed",
+      "states": 57,
+      "checked_choices": 684,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "gold_e5",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "red_e6",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "gold_f6",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "red_g5",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 5,
+          "move": {
+            "action": "red_g5",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "terminal",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "2705704b1598d0d5",
+      "game": "monopoly",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "sell_illinois",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "sell_illinois",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "bank_houses",
+              "candidate": 2,
+              "reference": 4
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.bank_houses",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "2c89d741bbb9145b",
+      "game": "catan",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "forest",
+        "wood"
+      ],
+      "status": "closed",
+      "states": 34,
+      "checked_choices": 374,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "to_forest",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "take_card",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "pass_dice",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_forest_roll",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 6,
+          "move": {
+            "action": "next_forest_roll",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "wood",
+              "candidate": 7,
+              "reference": 6
+            },
+            {
+              "field": "foe_wood",
+              "candidate": 1,
+              "reference": 0
+            },
+            {
+              "field": "supply_wood",
+              "candidate": 11,
+              "reference": 13
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "2c89d741bbb9145b",
+      "game": "catan",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "wood"
+      ],
+      "status": "closed",
+      "states": 34,
+      "checked_choices": 374,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "to_forest",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "take_card",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "pass_dice",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_forest_roll",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 6,
+          "move": {
+            "action": "next_forest_roll",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "wood",
+              "candidate": 7,
+              "reference": 6
+            },
+            {
+              "field": "foe_wood",
+              "candidate": 1,
+              "reference": 0
+            },
+            {
+              "field": "supply_wood",
+              "candidate": 11,
+              "reference": 13
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "2c89d741bbb9145b",
+      "game": "catan",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "to_forest",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "take_card",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "pass_dice",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_forest_roll",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 6,
+          "move": {
+            "action": "next_forest_roll",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "wood",
+              "candidate": 7,
+              "reference": 6
+            },
+            {
+              "field": "foe_wood",
+              "candidate": 1,
+              "reference": 0
+            },
+            {
+              "field": "supply_wood",
+              "candidate": 11,
+              "reference": 13
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.foe_wood",
+            "certainty": "NEEDS_INTENT"
+          },
+          {
+            "property": "state.supply_wood",
+            "certainty": "NEEDS_INTENT"
+          },
+          {
+            "property": "state.wood",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "2fad814e0a774723",
+      "game": "catan",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "to_forest",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "to_forest",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "deadlock",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "2fad814e0a774723",
+      "game": "catan",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "to_forest",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "to_forest",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "deadlock",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "2fad814e0a774723",
+      "game": "catan",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "to_forest",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "to_forest",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "deadlock",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "371fc61ac7ca7d2c",
+      "game": "connect-four",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "e5",
+        "e6"
+      ],
+      "status": "closed",
+      "states": 123,
+      "checked_choices": 1476,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "gold_e6",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "gold_e6",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "turn",
+              "candidate": 1,
+              "reference": 2
+            },
+            {
+              "field": "open_slots",
+              "candidate": 4,
+              "reference": 5
+            },
+            {
+              "field": "e6",
+              "candidate": 2,
+              "reference": 0
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "371fc61ac7ca7d2c",
+      "game": "connect-four",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "gold_e6",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "gold_e6",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "turn",
+              "candidate": 1,
+              "reference": 2
+            },
+            {
+              "field": "open_slots",
+              "candidate": 4,
+              "reference": 5
+            },
+            {
+              "field": "e6",
+              "candidate": 2,
+              "reference": 0
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "permission",
+            "certainty": "CONFIRMED"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "38329682944805f6",
+      "game": "monopoly",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "indiana"
+      ],
+      "status": "depth",
+      "states": 18778,
+      "checked_choices": 209326,
+      "optimistic_hits": {},
+      "unlimited_candidate_closure": {
+        "states": 4766,
+        "edges": 61958,
+        "maximum_shortest_distance": 131,
+        "any_violated_supplied_obligation": false
+      },
+      "registered_replay": {
+        "word": [
+          {
+            "action": "build_indiana",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "build_indiana",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "cash",
+              "candidate": 600,
+              "reference": 450
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "38329682944805f6",
+      "game": "monopoly",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "build_indiana",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "build_indiana",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "cash",
+              "candidate": 600,
+              "reference": 450
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.cash",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "3cf3155ede93dc19",
+      "game": "splendor",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "winner"
+      ],
+      "status": "closed",
+      "states": 59,
+      "checked_choices": 472,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "pay_diamond",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "final_response",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 4,
+          "move": {
+            "action": "final_response",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "stage",
+              "candidate": 3,
+              "reference": 2
+            },
+            {
+              "field": "winner",
+              "candidate": 1,
+              "reference": 0
+            },
+            {
+              "field": "terminal",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "3cf3155ede93dc19",
+      "game": "splendor",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "pay_diamond",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "final_response",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 4,
+          "move": {
+            "action": "final_response",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "stage",
+              "candidate": 3,
+              "reference": 2
+            },
+            {
+              "field": "winner",
+              "candidate": 1,
+              "reference": 0
+            },
+            {
+              "field": "terminal",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "3e5d5b8afb2a4afa",
+      "game": "splendor",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "holds",
+        "place"
+      ],
+      "status": "closed",
+      "states": 88,
+      "checked_choices": 704,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "reserve_deck",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "reserve_deck",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "reserve_face",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 5,
+          "move": {
+            "action": "reserve_face",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "place",
+              "candidate": 0,
+              "reference": 1
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "3e5d5b8afb2a4afa",
+      "game": "splendor",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "holds"
+      ],
+      "status": "closed",
+      "states": 88,
+      "checked_choices": 704,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "reserve_deck",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "reserve_deck",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "reserve_face",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 5,
+          "move": {
+            "action": "reserve_face",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "place",
+              "candidate": 0,
+              "reference": 1
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "3e5d5b8afb2a4afa",
+      "game": "splendor",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "reserve_deck",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "reserve_deck",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "reserve_face",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 5,
+          "move": {
+            "action": "reserve_face",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "place",
+              "candidate": 0,
+              "reference": 1
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.place",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "42cbb87a5e4c3f5c",
+      "game": "connect-four",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "gold_a6",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "gold_a6",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "open_slots",
+              "candidate": 5,
+              "reference": 6
+            },
+            {
+              "field": "winner",
+              "candidate": 2,
+              "reference": 0
+            },
+            {
+              "field": "a6",
+              "candidate": 2,
+              "reference": 0
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            },
+            {
+              "field": "terminal",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "42cbb87a5e4c3f5c",
+      "game": "connect-four",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "a6"
+      ],
+      "status": "closed",
+      "states": 71,
+      "checked_choices": 852,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "gold_a6",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "gold_a6",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "open_slots",
+              "candidate": 5,
+              "reference": 6
+            },
+            {
+              "field": "winner",
+              "candidate": 2,
+              "reference": 0
+            },
+            {
+              "field": "a6",
+              "candidate": 2,
+              "reference": 0
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            },
+            {
+              "field": "terminal",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "4490aed28c42361a",
+      "game": "splendor",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "reserve_face",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "pay_joker",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "pay_joker",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "bank_gold",
+              "candidate": 1,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.bank_gold",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "53ca67234bde7670",
+      "game": "uno",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "b_cards",
+        "round_winner"
+      ],
+      "status": "closed",
+      "states": 13,
+      "checked_choices": 104,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "blue_one",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "blue_one",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 5,
+              "reference": 1
+            },
+            {
+              "field": "c_cards",
+              "candidate": 0,
+              "reference": 1
+            },
+            {
+              "field": "c_value",
+              "candidate": 0,
+              "reference": 1
+            },
+            {
+              "field": "round_winner",
+              "candidate": 3,
+              "reference": 0
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "53ca67234bde7670",
+      "game": "uno",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "b_cards",
+        "round_winner"
+      ],
+      "status": "closed",
+      "states": 13,
+      "checked_choices": 104,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "blue_one",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "blue_one",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 5,
+              "reference": 1
+            },
+            {
+              "field": "c_cards",
+              "candidate": 0,
+              "reference": 1
+            },
+            {
+              "field": "c_value",
+              "candidate": 0,
+              "reference": 1
+            },
+            {
+              "field": "round_winner",
+              "candidate": 3,
+              "reference": 0
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "53ca67234bde7670",
+      "game": "uno",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "blue_one",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "blue_one",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 5,
+              "reference": 1
+            },
+            {
+              "field": "c_cards",
+              "candidate": 0,
+              "reference": 1
+            },
+            {
+              "field": "c_value",
+              "candidate": 0,
+              "reference": 1
+            },
+            {
+              "field": "round_winner",
+              "candidate": 3,
+              "reference": 0
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "permission",
+            "certainty": "CONFIRMED"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "56f280ff1a4959a5",
+      "game": "othello",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "white_pass_2",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_h8_5",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "white_pass_9",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_g8_12",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 6,
+          "move": {
+            "action": "black_g8_12",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "winner",
+              "candidate": 0,
+              "reference": 1
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.winner",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "5e66bb61699f8482",
+      "game": "othello",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "empty"
+      ],
+      "status": "closed",
+      "states": 15,
+      "checked_choices": 240,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_g8_1",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "white_h8_3",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "white_h8_3",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "terminal",
+              "candidate": false,
+              "reference": true
+            },
+            {
+              "field": "deadlock",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "5e66bb61699f8482",
+      "game": "othello",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "empty"
+      ],
+      "status": "closed",
+      "states": 15,
+      "checked_choices": 240,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_g8_1",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "white_h8_3",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "white_h8_3",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "terminal",
+              "candidate": false,
+              "reference": true
+            },
+            {
+              "field": "deadlock",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "5ead7ac3b679c3d6",
+      "game": "splendor",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "holds",
+        "place"
+      ],
+      "status": "closed",
+      "states": 78,
+      "checked_choices": 624,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "reserve_face",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "pay_diamond",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 5,
+          "move": {
+            "action": "pay_diamond",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "holds",
+              "candidate": 1,
+              "reference": 0
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "5ead7ac3b679c3d6",
+      "game": "splendor",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "holds"
+      ],
+      "status": "closed",
+      "states": 78,
+      "checked_choices": 624,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "reserve_face",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "pay_diamond",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 5,
+          "move": {
+            "action": "pay_diamond",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "holds",
+              "candidate": 1,
+              "reference": 0
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "5ead7ac3b679c3d6",
+      "game": "splendor",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "reserve_face",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "pay_diamond",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 5,
+          "move": {
+            "action": "pay_diamond",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "holds",
+              "candidate": 1,
+              "reference": 0
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.holds",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "5fe347a203b477ac",
+      "game": "catan",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "to_forest",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "take_card",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "exchange",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 5,
+          "move": {
+            "action": "exchange",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "wood",
+              "candidate": 7,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.wood",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "60e54fdd73630b11",
+      "game": "connect-four",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "winner"
+      ],
+      "status": "closed",
+      "states": 102,
+      "checked_choices": 1224,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_f6",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "gold_a6",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "gold_a6",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "winner",
+              "candidate": 0,
+              "reference": 2
+            },
+            {
+              "field": "terminal",
+              "candidate": false,
+              "reference": true
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "60e54fdd73630b11",
+      "game": "connect-four",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "a6"
+      ],
+      "status": "closed",
+      "states": 102,
+      "checked_choices": 1224,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_f6",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "gold_a6",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "gold_a6",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "winner",
+              "candidate": 0,
+              "reference": 2
+            },
+            {
+              "field": "terminal",
+              "candidate": false,
+              "reference": true
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "60e54fdd73630b11",
+      "game": "connect-four",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_f6",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "gold_a6",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "gold_a6",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "winner",
+              "candidate": 0,
+              "reference": 2
+            },
+            {
+              "field": "terminal",
+              "candidate": false,
+              "reference": true
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "terminal",
+            "certainty": "CONFIRMED"
+          },
+          {
+            "property": "state.winner",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "6319c69801c009bc",
+      "game": "uno",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "b_cards"
+      ],
+      "status": "closed",
+      "states": 11,
+      "checked_choices": 88,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "accept_four",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "accept_four",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "stock",
+              "candidate": 86,
+              "reference": 82
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "6319c69801c009bc",
+      "game": "uno",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "b_cards"
+      ],
+      "status": "closed",
+      "states": 11,
+      "checked_choices": 88,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "accept_four",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "accept_four",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "stock",
+              "candidate": 86,
+              "reference": 82
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "6319c69801c009bc",
+      "game": "uno",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "accept_four",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "accept_four",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "stock",
+              "candidate": 86,
+              "reference": 82
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.stock",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "68c90ec4b045f1fb",
+      "game": "catan",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "forest_roll",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "forest_roll",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "wood",
+              "candidate": 13,
+              "reference": 12
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.wood",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "71e4d6175a6ebd1a",
+      "game": "monopoly",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "build_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "build_indiana",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "build_illinois",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "upgrade_illinois",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 4,
+          "move": {
+            "action": "upgrade_illinois",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "bank_houses",
+              "candidate": 0,
+              "reference": 4
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.bank_houses",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "74f61e26defd722f",
+      "game": "uno",
+      "mode": "rules",
+      "cycle_in_target": true,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "accept_four",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "accept_four",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 1,
+              "reference": 2
+            },
+            {
+              "field": "b_cards",
+              "candidate": 1,
+              "reference": 5
+            },
+            {
+              "field": "stock",
+              "candidate": 86,
+              "reference": 82
+            },
+            {
+              "field": "b_value",
+              "candidate": 20,
+              "reference": 30
+            },
+            {
+              "field": "cycle",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "74f61e26defd722f",
+      "game": "uno",
+      "mode": "intent",
+      "cycle_in_target": true,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "accept_four",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "accept_four",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 1,
+              "reference": 2
+            },
+            {
+              "field": "b_cards",
+              "candidate": 1,
+              "reference": 5
+            },
+            {
+              "field": "stock",
+              "candidate": 86,
+              "reference": 82
+            },
+            {
+              "field": "b_value",
+              "candidate": 20,
+              "reference": 30
+            },
+            {
+              "field": "cycle",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "7f4fc1521b34098e",
+      "game": "othello",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_h8_3",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "white_h8_3",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "layout",
+              "candidate": 6,
+              "reference": 0
+            },
+            {
+              "field": "side",
+              "candidate": 1,
+              "reference": 2
+            },
+            {
+              "field": "black",
+              "candidate": 27,
+              "reference": 30
+            },
+            {
+              "field": "white",
+              "candidate": 35,
+              "reference": 31
+            },
+            {
+              "field": "empty",
+              "candidate": 2,
+              "reference": 3
+            },
+            {
+              "field": "winner",
+              "candidate": 2,
+              "reference": 0
+            },
+            {
+              "field": "ended",
+              "candidate": true,
+              "reference": false
+            },
+            {
+              "field": "f6",
+              "candidate": 2,
+              "reference": 1
+            },
+            {
+              "field": "g8",
+              "candidate": 2,
+              "reference": 0
+            },
+            {
+              "field": "h8",
+              "candidate": 2,
+              "reference": 0
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            },
+            {
+              "field": "terminal",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "7f4fc1521b34098e",
+      "game": "othello",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_h8_3",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "white_h8_3",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "layout",
+              "candidate": 6,
+              "reference": 0
+            },
+            {
+              "field": "side",
+              "candidate": 1,
+              "reference": 2
+            },
+            {
+              "field": "black",
+              "candidate": 27,
+              "reference": 30
+            },
+            {
+              "field": "white",
+              "candidate": 35,
+              "reference": 31
+            },
+            {
+              "field": "empty",
+              "candidate": 2,
+              "reference": 3
+            },
+            {
+              "field": "winner",
+              "candidate": 2,
+              "reference": 0
+            },
+            {
+              "field": "ended",
+              "candidate": true,
+              "reference": false
+            },
+            {
+              "field": "f6",
+              "candidate": 2,
+              "reference": 1
+            },
+            {
+              "field": "g8",
+              "candidate": 2,
+              "reference": 0
+            },
+            {
+              "field": "h8",
+              "candidate": 2,
+              "reference": 0
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            },
+            {
+              "field": "terminal",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "7ff6f9e6a6814836",
+      "game": "uno",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "b_cards"
+      ],
+      "status": "closed",
+      "states": 11,
+      "checked_choices": 88,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "challenge",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "challenge",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "a_cards",
+              "candidate": 7,
+              "reference": 1
+            },
+            {
+              "field": "b_cards",
+              "candidate": 1,
+              "reference": 7
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "7ff6f9e6a6814836",
+      "game": "uno",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "challenge",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "challenge",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "a_cards",
+              "candidate": 7,
+              "reference": 1
+            },
+            {
+              "field": "b_cards",
+              "candidate": 1,
+              "reference": 7
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.a_cards",
+            "certainty": "NEEDS_INTENT"
+          },
+          {
+            "property": "state.b_cards",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "801d861ecbc952dd",
+      "game": "monopoly",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "illinois"
+      ],
+      "status": "depth",
+      "states": 511,
+      "checked_choices": 6448,
+      "optimistic_hits": {},
+      "unlimited_candidate_closure": {
+        "states": 674,
+        "edges": 8762,
+        "maximum_shortest_distance": 42,
+        "any_violated_supplied_obligation": false
+      },
+      "registered_replay": {
+        "word": [
+          {
+            "action": "build_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "build_indiana",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "build_illinois",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "upgrade_illinois",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 4,
+          "move": {
+            "action": "upgrade_illinois",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": false,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "bank_houses",
+              "candidate": 0,
+              "reference": 4
+            },
+            {
+              "field": "bank_hotels",
+              "candidate": 12,
+              "reference": 11
+            },
+            {
+              "field": "cash",
+              "candidate": 150,
+              "reference": 0
+            },
+            {
+              "field": "illinois",
+              "candidate": 4,
+              "reference": 0
+            },
+            {
+              "field": "hotel_illinois",
+              "candidate": false,
+              "reference": true
+            },
+            {
+              "field": "allowed",
+              "candidate": false,
+              "reference": true
+            }
+          ]
+        },
+        "final_decisions": [
+          false,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "801d861ecbc952dd",
+      "game": "monopoly",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "cash",
+        "illinois"
+      ],
+      "status": "depth",
+      "states": 511,
+      "checked_choices": 6448,
+      "optimistic_hits": {},
+      "unlimited_candidate_closure": {
+        "states": 674,
+        "edges": 8762,
+        "maximum_shortest_distance": 42,
+        "any_violated_supplied_obligation": false
+      },
+      "registered_replay": {
+        "word": [
+          {
+            "action": "build_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "build_indiana",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "build_illinois",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "upgrade_illinois",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 4,
+          "move": {
+            "action": "upgrade_illinois",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": false,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "bank_houses",
+              "candidate": 0,
+              "reference": 4
+            },
+            {
+              "field": "bank_hotels",
+              "candidate": 12,
+              "reference": 11
+            },
+            {
+              "field": "cash",
+              "candidate": 150,
+              "reference": 0
+            },
+            {
+              "field": "illinois",
+              "candidate": 4,
+              "reference": 0
+            },
+            {
+              "field": "hotel_illinois",
+              "candidate": false,
+              "reference": true
+            },
+            {
+              "field": "allowed",
+              "candidate": false,
+              "reference": true
+            }
+          ]
+        },
+        "final_decisions": [
+          false,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "8197f37c2d85ede0",
+      "game": "monopoly",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "indiana",
+        "kentucky"
+      ],
+      "status": "depth",
+      "states": 20953,
+      "checked_choices": 249132,
+      "optimistic_hits": {},
+      "unlimited_candidate_closure": {
+        "states": 1094,
+        "edges": 14222,
+        "maximum_shortest_distance": 42,
+        "any_violated_supplied_obligation": false
+      },
+      "registered_replay": {
+        "word": [
+          {
+            "action": "build_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "sell_indiana",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "sell_indiana",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "bank_houses",
+              "candidate": 3,
+              "reference": 2
+            },
+            {
+              "field": "cash",
+              "candidate": 525,
+              "reference": 450
+            },
+            {
+              "field": "indiana",
+              "candidate": 2,
+              "reference": 3
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "8197f37c2d85ede0",
+      "game": "monopoly",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "build_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "sell_indiana",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "sell_indiana",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "bank_houses",
+              "candidate": 3,
+              "reference": 2
+            },
+            {
+              "field": "cash",
+              "candidate": 525,
+              "reference": 450
+            },
+            {
+              "field": "indiana",
+              "candidate": 2,
+              "reference": 3
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "permission",
+            "certainty": "CONFIRMED"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "81b4b6a7a5550cfc",
+      "game": "othello",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "empty"
+      ],
+      "status": "closed",
+      "states": 13,
+      "checked_choices": 208,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "white_pass_2",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "white_pass_2",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "ended",
+              "candidate": true,
+              "reference": false
+            },
+            {
+              "field": "terminal",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "invariant_4",
+            "certainty": "CONFIRMED"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "81b4b6a7a5550cfc",
+      "game": "othello",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "empty"
+      ],
+      "status": "closed",
+      "states": 13,
+      "checked_choices": 208,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "white_pass_2",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "white_pass_2",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "ended",
+              "candidate": true,
+              "reference": false
+            },
+            {
+              "field": "terminal",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "winner_larger",
+            "certainty": "CONFIRMED"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "86995c4a8561ced1",
+      "game": "splendor",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "reserve_face",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "pay_joker",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "pay_joker",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "place",
+              "candidate": 1,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "86995c4a8561ced1",
+      "game": "splendor",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "reserve_face",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "pay_joker",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "pay_joker",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "place",
+              "candidate": 1,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.place",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "8f36c02d1cf94f34",
+      "game": "connect-four",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "winner"
+      ],
+      "status": "closed",
+      "states": 25,
+      "checked_choices": 300,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_g5",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "red_g5",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "turn",
+              "candidate": 0,
+              "reference": 2
+            },
+            {
+              "field": "deadlock",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "invariant_2",
+            "certainty": "CONFIRMED"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "8f36c02d1cf94f34",
+      "game": "connect-four",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_g5",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "red_g5",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "turn",
+              "candidate": 0,
+              "reference": 2
+            },
+            {
+              "field": "deadlock",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "8f36c02d1cf94f34",
+      "game": "connect-four",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_g5",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "red_g5",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "turn",
+              "candidate": 0,
+              "reference": 2
+            },
+            {
+              "field": "deadlock",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.turn",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "9166396d55c7f72a",
+      "game": "othello",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "layout",
+              "candidate": 0,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "9166396d55c7f72a",
+      "game": "othello",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "layout",
+              "candidate": 0,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "9166396d55c7f72a",
+      "game": "othello",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "layout",
+              "candidate": 0,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.layout",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "97f9eb94933352d1",
+      "game": "connect-four",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "g5",
+        "winner"
+      ],
+      "status": "closed",
+      "states": 103,
+      "checked_choices": 1236,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "gold_g5",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "gold_g5",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "winner",
+              "candidate": 0,
+              "reference": 2
+            },
+            {
+              "field": "terminal",
+              "candidate": false,
+              "reference": true
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "97f9eb94933352d1",
+      "game": "connect-four",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "g5"
+      ],
+      "status": "closed",
+      "states": 103,
+      "checked_choices": 1236,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "gold_g5",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "gold_g5",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "winner",
+              "candidate": 0,
+              "reference": 2
+            },
+            {
+              "field": "terminal",
+              "candidate": false,
+              "reference": true
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "9a4257d9367b5541",
+      "game": "othello",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_g8_1",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "white_h8_3",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "white_h8_3",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "winner",
+              "candidate": 1,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.winner",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "9f08300af1f2290a",
+      "game": "uno",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "phase",
+        "round_winner"
+      ],
+      "status": "closed",
+      "states": 11,
+      "checked_choices": 88,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "blue_two",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "blue_skip",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "blue_skip",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 0,
+              "reference": 4
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "9f08300af1f2290a",
+      "game": "uno",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "round_winner"
+      ],
+      "status": "closed",
+      "states": 11,
+      "checked_choices": 88,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "blue_two",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "blue_skip",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "blue_skip",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 0,
+              "reference": 4
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "9f08300af1f2290a",
+      "game": "uno",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "blue_two",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "blue_skip",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "blue_skip",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 0,
+              "reference": 4
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.phase",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "a6b2940ce7daa7f5",
+      "game": "uno",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "b_cards"
+      ],
+      "status": "closed",
+      "states": 11,
+      "checked_choices": 88,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "challenge",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "challenge",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "b_cards",
+              "candidate": 5,
+              "reference": 7
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "a6b2940ce7daa7f5",
+      "game": "uno",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "b_cards"
+      ],
+      "status": "closed",
+      "states": 11,
+      "checked_choices": 88,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "challenge",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "challenge",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "b_cards",
+              "candidate": 5,
+              "reference": 7
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "a6b2940ce7daa7f5",
+      "game": "uno",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "challenge",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "challenge",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "b_cards",
+              "candidate": 5,
+              "reference": 7
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.b_cards",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "b0dd7d6921d77b11",
+      "game": "connect-four",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "winner"
+      ],
+      "status": "closed",
+      "states": 45,
+      "checked_choices": 540,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "winner",
+              "candidate": 1,
+              "reference": 0
+            },
+            {
+              "field": "terminal",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "b0dd7d6921d77b11",
+      "game": "connect-four",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "winner",
+              "candidate": 1,
+              "reference": 0
+            },
+            {
+              "field": "terminal",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "b0dd7d6921d77b11",
+      "game": "connect-four",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "winner",
+              "candidate": 1,
+              "reference": 0
+            },
+            {
+              "field": "terminal",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "terminal",
+            "certainty": "CONFIRMED"
+          },
+          {
+            "property": "state.winner",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "b388345a74071483",
+      "game": "uno",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "b_cards",
+        "cara_points"
+      ],
+      "status": "closed",
+      "states": 11,
+      "checked_choices": 88,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "challenge",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "blue_one",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "score_cara",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "challenge",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "b_value",
+              "candidate": 30,
+              "reference": 41
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "b388345a74071483",
+      "game": "uno",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "b_cards",
+        "cara_points"
+      ],
+      "status": "closed",
+      "states": 11,
+      "checked_choices": 88,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "challenge",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "blue_one",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "score_cara",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "challenge",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "b_value",
+              "candidate": 30,
+              "reference": 41
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "b388345a74071483",
+      "game": "uno",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "terminal"
+      ],
+      "status": "closed",
+      "states": 11,
+      "checked_choices": 88,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "challenge",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "blue_one",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "score_cara",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "challenge",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "b_value",
+              "candidate": 30,
+              "reference": 41
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.b_value",
+            "certainty": "NEEDS_INTENT"
+          },
+          {
+            "property": "state.cara_points",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "b8d1f05919eeaeb8",
+      "game": "catan",
+      "mode": "rules",
+      "cycle_in_target": true,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "forest_roll",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "pass_dice",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "pass_dice",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 4,
+              "reference": 5
+            },
+            {
+              "field": "cycle",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "b8d1f05919eeaeb8",
+      "game": "catan",
+      "mode": "intent",
+      "cycle_in_target": true,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "forest_roll",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "pass_dice",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "pass_dice",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 4,
+              "reference": 5
+            },
+            {
+              "field": "cycle",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "b8d1f05919eeaeb8",
+      "game": "catan",
+      "mode": "reference",
+      "cycle_in_target": true,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "forest_roll",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "pass_dice",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "pass_dice",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 4,
+              "reference": 5
+            },
+            {
+              "field": "cycle",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.phase",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "b9ae092df363aab7",
+      "game": "uno",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "b_cards",
+        "round_winner"
+      ],
+      "status": "closed",
+      "states": 11,
+      "checked_choices": 88,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "accept_four",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "blue_skip",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "accept_four",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 3,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "b9ae092df363aab7",
+      "game": "uno",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "b_cards",
+        "round_winner"
+      ],
+      "status": "closed",
+      "states": 11,
+      "checked_choices": 88,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "wild_blue",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "accept_four",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "blue_skip",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "accept_four",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 3,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "d29072403c228ceb",
+      "game": "othello",
+      "mode": "rules",
+      "cycle_in_target": true,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "layout",
+              "candidate": 0,
+              "reference": 1
+            },
+            {
+              "field": "side",
+              "candidate": 2,
+              "reference": 1
+            },
+            {
+              "field": "cycle",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "d29072403c228ceb",
+      "game": "othello",
+      "mode": "intent",
+      "cycle_in_target": true,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "layout",
+              "candidate": 0,
+              "reference": 1
+            },
+            {
+              "field": "side",
+              "candidate": 2,
+              "reference": 1
+            },
+            {
+              "field": "cycle",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "d36a65289f71edcd",
+      "game": "othello",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "b2",
+              "candidate": 2,
+              "reference": 1
+            },
+            {
+              "field": "g8",
+              "candidate": 1,
+              "reference": 0
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "d36a65289f71edcd",
+      "game": "othello",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "b2",
+              "candidate": 2,
+              "reference": 1
+            },
+            {
+              "field": "g8",
+              "candidate": 1,
+              "reference": 0
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "d36a65289f71edcd",
+      "game": "othello",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "b2",
+              "candidate": 2,
+              "reference": 1
+            },
+            {
+              "field": "g8",
+              "candidate": 1,
+              "reference": 0
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.b2",
+            "certainty": "NEEDS_INTENT"
+          },
+          {
+            "property": "state.g8",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "d80a6099ff0bae8c",
+      "game": "othello",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "white_pass_0",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 2,
+          "move": {
+            "action": "black_a1_1",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "black",
+              "candidate": 36,
+              "reference": 35
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.black",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "dadf453144420810",
+      "game": "uno",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "bob_points",
+        "game_winner"
+      ],
+      "status": "closed",
+      "states": 11,
+      "checked_choices": 88,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "blue_two",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "blue_skip",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "score_bob",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "score_bob",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "game_winner",
+              "candidate": 0,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "dadf453144420810",
+      "game": "uno",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "bob_points",
+        "game_winner"
+      ],
+      "status": "closed",
+      "states": 11,
+      "checked_choices": 88,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "blue_two",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "blue_skip",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "score_bob",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "score_bob",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "game_winner",
+              "candidate": 0,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "dadf453144420810",
+      "game": "uno",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "terminal"
+      ],
+      "status": "closed",
+      "states": 11,
+      "checked_choices": 88,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "blue_two",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "blue_skip",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "score_bob",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "score_bob",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "game_winner",
+              "candidate": 0,
+              "reference": 2
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.game_winner",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "db98998cc3034785",
+      "game": "splendor",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "gold",
+        "pile"
+      ],
+      "status": "closed",
+      "states": 103,
+      "checked_choices": 824,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "reserve_deck",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "reserve_deck",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 7,
+          "move": {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "stage",
+              "candidate": 1,
+              "reference": 0
+            },
+            {
+              "field": "white",
+              "candidate": 4,
+              "reference": 2
+            },
+            {
+              "field": "pile",
+              "candidate": 0,
+              "reference": 2
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "db98998cc3034785",
+      "game": "splendor",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "gold",
+        "pile"
+      ],
+      "status": "closed",
+      "states": 103,
+      "checked_choices": 824,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "reserve_deck",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "reserve_deck",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "next_turn",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 7,
+          "move": {
+            "action": "take_pair",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "stage",
+              "candidate": 1,
+              "reference": 0
+            },
+            {
+              "field": "white",
+              "candidate": 4,
+              "reference": 2
+            },
+            {
+              "field": "pile",
+              "candidate": 0,
+              "reference": 2
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "dd505c32047f2f6f",
+      "game": "connect-four",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "e5",
+        "e6"
+      ],
+      "status": "closed",
+      "states": 45,
+      "checked_choices": 540,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "gold_e5",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "red_e6",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "red_e6",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": false,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "turn",
+              "candidate": 1,
+              "reference": 2
+            },
+            {
+              "field": "open_slots",
+              "candidate": 4,
+              "reference": 3
+            },
+            {
+              "field": "e6",
+              "candidate": 0,
+              "reference": 1
+            },
+            {
+              "field": "allowed",
+              "candidate": false,
+              "reference": true
+            }
+          ]
+        },
+        "final_decisions": [
+          false,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "dd505c32047f2f6f",
+      "game": "connect-four",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "e5",
+        "e6"
+      ],
+      "status": "closed",
+      "states": 45,
+      "checked_choices": 540,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "gold_e5",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "red_e6",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "red_e6",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": false,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "turn",
+              "candidate": 1,
+              "reference": 2
+            },
+            {
+              "field": "open_slots",
+              "candidate": 4,
+              "reference": 3
+            },
+            {
+              "field": "e6",
+              "candidate": 0,
+              "reference": 1
+            },
+            {
+              "field": "allowed",
+              "candidate": false,
+              "reference": true
+            }
+          ]
+        },
+        "final_decisions": [
+          false,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "df684a07c6470074",
+      "game": "connect-four",
+      "mode": "rules",
+      "cycle_in_target": true,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "turn",
+              "candidate": 1,
+              "reference": 2
+            },
+            {
+              "field": "open_slots",
+              "candidate": 6,
+              "reference": 5
+            },
+            {
+              "field": "a6",
+              "candidate": 0,
+              "reference": 1
+            },
+            {
+              "field": "cycle",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "df684a07c6470074",
+      "game": "connect-four",
+      "mode": "intent",
+      "cycle_in_target": true,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "red_a6",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "turn",
+              "candidate": 1,
+              "reference": 2
+            },
+            {
+              "field": "open_slots",
+              "candidate": 6,
+              "reference": 5
+            },
+            {
+              "field": "a6",
+              "candidate": 0,
+              "reference": 1
+            },
+            {
+              "field": "cycle",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "red_a6_result",
+            "certainty": "CONFIRMED"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "e036cad57701d46b",
+      "game": "monopoly",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "build_kentucky",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "build_indiana",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "build_illinois",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "upgrade_illinois",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "downgrade_illinois",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 5,
+          "move": {
+            "action": "downgrade_illinois",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "illinois",
+              "candidate": 0,
+              "reference": 4
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.illinois",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "e498be8530326dbc",
+      "game": "catan",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "to_forest",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "take_card",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 4,
+          "move": {
+            "action": "take_card",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "victim",
+              "candidate": 1,
+              "reference": 0
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.victim",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    },
+    {
+      "id": "e5ece690feeba5e4",
+      "game": "catan",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "road_pieces"
+      ],
+      "status": "closed",
+      "states": 46,
+      "checked_choices": 506,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "to_forest",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "take_card",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "lay_road",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "exchange",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "lay_road",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 6,
+          "move": {
+            "action": "exchange",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "road",
+              "candidate": false,
+              "reference": true
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "f19edc260656221a",
+      "game": "catan",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "forest"
+      ],
+      "status": "closed",
+      "states": 43,
+      "checked_choices": 473,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "to_desert",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "to_desert",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 4,
+              "reference": 2
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "f19edc260656221a",
+      "game": "catan",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "discard",
+            "actor": "table",
+            "params": {}
+          },
+          {
+            "action": "to_desert",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 3,
+          "move": {
+            "action": "to_desert",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 4,
+              "reference": 2
+            },
+            {
+              "field": "allowed",
+              "candidate": true,
+              "reference": false
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          false
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "f8120dc5036101bb",
+      "game": "catan",
+      "mode": "rules",
+      "cycle_in_target": false,
+      "observable_target_intersection": [
+        "phase"
+      ],
+      "status": "closed",
+      "states": 34,
+      "checked_choices": 374,
+      "optimistic_hits": {},
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 4,
+              "reference": 1
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "f8120dc5036101bb",
+      "game": "catan",
+      "mode": "intent",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 4,
+              "reference": 1
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [],
+        "matched": false
+      }
+    },
+    {
+      "id": "f8120dc5036101bb",
+      "game": "catan",
+      "mode": "reference",
+      "cycle_in_target": false,
+      "observable_target_intersection": [],
+      "status": "disjoint",
+      "registered_replay": {
+        "word": [
+          {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          }
+        ],
+        "first_divergence": {
+          "step": 1,
+          "move": {
+            "action": "seven",
+            "actor": "table",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "field_differences": [
+            {
+              "field": "phase",
+              "candidate": 4,
+              "reference": 1
+            }
+          ]
+        },
+        "final_decisions": [
+          true,
+          true
+        ],
+        "target_true_only_in_candidate": true,
+        "findings": [
+          {
+            "property": "state.phase",
+            "certainty": "NEEDS_INTENT"
+          }
+        ],
+        "matched": false
+      }
+    }
+  ]
+}

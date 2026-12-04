@@ -1,0 +1,30 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_keep_two_replayable_reasons_for_the_same_permission_difference ______
+
+    def test_keep_two_replayable_reasons_for_the_same_permission_difference():
+        def edition(guard):
+            return game(
+                [
+                    {"id": "advance", "guard": "x == 0", "effects": [{"set": "x", "value": 1}]},
+                    {"id": "use", "guard": guard, "effects": [{"set": "x", "value": "x"}]},
+                ],
+                actors=["p"],
+            )
+
+        open_edition = edition(True)
+        guarded = edition("x > 0 and x < 1")
+        demand = SemanticRequest(mode="reference", reference_policy={"required": ["permission"]})
+        for candidate, reference in ((open_edition, guarded), (guarded, open_edition)):
+            report = verify_semantic(candidate, demand, reference=reference)
+            proofs = [w for w in report.findings if w.property_id == "permission"]
+>           assert [[m.action for m in w.moves] for w in proofs] == [["use"], ["advance", "use"]]
+E           AssertionError: assert [['use']] == [['use'], ['advance', 'use']]
+E
+E             Right contains one more item: ['advance', 'use']
+E             Use -v to get more diff
+
+tests/test_v2_permission_witnesses.py:27: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_v2_permission_witnesses.py::test_keep_two_replayable_reasons_for_the_same_permission_difference
+1 failed, 1 warning in 0.10s

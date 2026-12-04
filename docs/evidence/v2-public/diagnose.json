@@ -1,0 +1,5156 @@
+{
+  "revision": "92a1eb4c6536f0d87f421806704159f1b3e04597",
+  "split": "dev",
+  "positive_patterns": {
+    "000": 19,
+    "A": 7,
+    "AB": 14,
+    "ABC": 1,
+    "AC": 1,
+    "B": 2,
+    "BC": 3,
+    "C": 17
+  },
+  "all_three_hit_in_frozen_baseline": [
+    "chess_promotion_piece"
+  ],
+  "path_selection": "Shortest deterministically sorted word among registered matched findings of a hit mode. Product search receives only the normal mode payload. For a case without a hit, the evaluator replays its registered public word. A passive observer compares each real BFS pre-world/choice with direct replay, records its first-discovered parent chain, and checks the frozen packet and graded claims.",
+  "scope": "Observations and explanations refer to the chosen word. State equality covers the candidate, optional reference and all monitor slots. A clean edition and registered truth are available to the evaluator only, except that C also receives the reference edition.",
+  "cases": [
+    {
+      "pattern": "A",
+      "case_note": "A's explicit invariant constrains the challenger hand. B's supplied winner/score conditions remain satisfied. C reports both hand-size changes as optional state differences.",
+      "id": "7ff6f9e6a6814836",
+      "game": "uno",
+      "registered_truth": [
+        "a_cards == 7 and b_cards == 1"
+      ],
+      "moves": [
+        {
+          "action": "wild_blue",
+          "actor": "table",
+          "params": {}
+        },
+        {
+          "action": "challenge",
+          "actor": "table",
+          "params": {}
+        }
+      ],
+      "first_engine_difference_step": 2,
+      "first_registered_witness_step": 2,
+      "direct_engine_frames": [
+        {
+          "step": 0,
+          "allowed_reference_candidate": null,
+          "reason_reference_candidate": null,
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "a_cards": [
+              2,
+              2
+            ],
+            "b_cards": [
+              1,
+              1
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 1,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "a_cards": [
+              1,
+              1
+            ],
+            "b_cards": [
+              1,
+              1
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 2,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {
+            "table.state.a_cards": [
+              1,
+              7
+            ],
+            "table.state.b_cards": [
+              7,
+              1
+            ]
+          },
+          "registered_values_reference_candidate": {
+            "a_cards": [
+              1,
+              7
+            ],
+            "b_cards": [
+              7,
+              1
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              true
+            ]
+          ]
+        }
+      ],
+      "modes": {
+        "A": {
+          "first_miss_stage_on_this_word": "returned_warning_matches_registered_target",
+          "input": {
+            "keys": [
+              "candidate",
+              "request"
+            ],
+            "sha256": "080d5d36237d7b08a47fa6d2720655d18452e2ec9d54f768b5b287f01783499f",
+            "candidate_sha256": "0d90be383bdcf05ed05248482031fde5808c6cd3380cf57053006533e79adaee",
+            "reference_sha256": null,
+            "candidate_invariants": [
+              "round_winner != 2 or b_cards == 0",
+              "round_winner != 3 or c_cards == 0",
+              "game_winner != 2 or bob_points >= 500",
+              "game_winner != 3 or cara_points >= 500",
+              "phase != 2 or b_cards >= 5",
+              "phase != 6 or round_winner != 0"
+            ],
+            "request": {
+              "mode": "rules",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              }
+            }
+          },
+          "direct_terminal_observations": [
+            {
+              "property_id": "invariant_4",
+              "kind": "invariant",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "challenge",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "b_cards",
+                    "phase"
+                  ],
+                  "registered_fields": [
+                    "a_cards",
+                    "b_cards"
+                  ],
+                  "differing_shared_fields": [
+                    "b_cards"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "direct_terminal_observations_hit": true,
+          "automatic_run": {
+            "status": "CONFIRMED",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 11,
+            "transitions": 88,
+            "coverage": {
+              "invariant_0": 11,
+              "invariant_1": 11,
+              "invariant_2": 11,
+              "invariant_3": 11,
+              "invariant_4": 11,
+              "invariant_5": 11,
+              "deadlock": 11,
+              "closed_cycle": 11
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "908d488b48f9c1ece3fee44bd29911d193cbfd7ea604f41544e1ed373b88246c",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 2,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "aa23b60b0125814a5e39cd9b5cce247e0f1e0192e4a5ced0bcaa4549d080a08e",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "invariant_4",
+                  "kind": "invariant",
+                  "actor": "table",
+                  "expected": true,
+                  "actual": false
+                }
+              ]
+            }
+          ],
+          "automatic_warnings": [
+            {
+              "property_id": "invariant_4",
+              "kind": "invariant",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "challenge",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "b_cards",
+                    "phase"
+                  ],
+                  "registered_fields": [
+                    "a_cards",
+                    "b_cards"
+                  ],
+                  "differing_shared_fields": [
+                    "b_cards"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "registered_hit": true,
+          "frozen_packet_and_claims_reproduced": true
+        },
+        "B": {
+          "first_miss_stage_on_this_word": "no_endpoint_violation_of_given_obligations",
+          "input": {
+            "keys": [
+              "candidate",
+              "request"
+            ],
+            "sha256": "21a265a28904adb256a6e96f49c0527428bd31c4f1daa2d603196c1db040bee8",
+            "candidate_sha256": "0d90be383bdcf05ed05248482031fde5808c6cd3380cf57053006533e79adaee",
+            "reference_sha256": null,
+            "candidate_invariants": [
+              "round_winner != 2 or b_cards == 0",
+              "round_winner != 3 or c_cards == 0",
+              "game_winner != 2 or bob_points >= 500",
+              "game_winner != 3 or cara_points >= 500",
+              "phase != 2 or b_cards >= 5",
+              "phase != 6 or round_winner != 0"
+            ],
+            "request": {
+              "mode": "intent",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              },
+              "properties": [
+                {
+                  "id": "round_winner_empty",
+                  "kind": "invariant",
+                  "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+                  "expect": "(round_winner != 2 or b_cards == 0) and (round_winner != 3 or c_cards == 0)"
+                },
+                {
+                  "id": "score_target",
+                  "kind": "invariant",
+                  "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+                  "expect": "(game_winner != 2 or bob_points >= 500) and (game_winner != 3 or cara_points >= 500)"
+                }
+              ]
+            }
+          },
+          "direct_terminal_observations": [],
+          "direct_terminal_observations_hit": false,
+          "automatic_run": {
+            "status": "PROVEN",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 11,
+            "transitions": 88,
+            "coverage": {
+              "round_winner_empty": 11,
+              "score_target": 11
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "908d488b48f9c1ece3fee44bd29911d193cbfd7ea604f41544e1ed373b88246c",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 2,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "aa23b60b0125814a5e39cd9b5cce247e0f1e0192e4a5ced0bcaa4549d080a08e",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            }
+          ],
+          "automatic_warnings": [],
+          "registered_hit": false,
+          "frozen_packet_and_claims_reproduced": true
+        },
+        "C": {
+          "first_miss_stage_on_this_word": "observed_edition_difference_lacks_required_policy",
+          "input": {
+            "keys": [
+              "candidate",
+              "reference",
+              "request"
+            ],
+            "sha256": "6bab2a07a829095505944fc0588d786a14afe1e4117033f774f4f9d9a4cf79d4",
+            "candidate_sha256": "0d90be383bdcf05ed05248482031fde5808c6cd3380cf57053006533e79adaee",
+            "reference_sha256": "2fce8c60ade80a65ab158e2ed5198f0a7ccaf26a23932682d4f8afd9ee3a875d",
+            "candidate_invariants": [
+              "round_winner != 2 or b_cards == 0",
+              "round_winner != 3 or c_cards == 0",
+              "game_winner != 2 or bob_points >= 500",
+              "game_winner != 3 or cara_points >= 500",
+              "phase != 2 or b_cards >= 5",
+              "phase != 6 or round_winner != 0"
+            ],
+            "request": {
+              "mode": "reference",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              },
+              "reference_policy": {
+                "required": [
+                  "permission",
+                  "terminal",
+                  "reward"
+                ]
+              }
+            }
+          },
+          "direct_terminal_observations": [
+            {
+              "property_id": "state.a_cards",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": 1,
+              "actual": 7,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "challenge",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            },
+            {
+              "property_id": "state.b_cards",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": 7,
+              "actual": 1,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "challenge",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            }
+          ],
+          "direct_terminal_observations_hit": false,
+          "automatic_run": {
+            "status": "NEEDS_INTENT",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 11,
+            "transitions": 88,
+            "coverage": {
+              "states": 11,
+              "permissions": 88
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "dbfde3641e013cd08e9a6f8a7c4ac71194c40506f994907b101472b15838f044",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 2,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "fdd3b8d8cb5900b63651a9f85de4c2fc1e96d7d7b13b32831b96e3cadd0852b2",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "state.a_cards",
+                  "kind": "state",
+                  "actor": "table",
+                  "expected": 1,
+                  "actual": 7
+                },
+                {
+                  "property_id": "state.b_cards",
+                  "kind": "state",
+                  "actor": "table",
+                  "expected": 7,
+                  "actual": 1
+                }
+              ]
+            }
+          ],
+          "automatic_warnings": [
+            {
+              "property_id": "state.a_cards",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": 1,
+              "actual": 7,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "challenge",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            },
+            {
+              "property_id": "state.b_cards",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": 7,
+              "actual": 1,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "challenge",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            }
+          ],
+          "registered_hit": false,
+          "frozen_packet_and_claims_reproduced": true
+        }
+      }
+    },
+    {
+      "pattern": "B",
+      "case_note": "The move is legal on both editions. A's declared invariants remain satisfied. B checks the slot decrement for the chosen action. C has no required observable for open_slots.",
+      "id": "18c0b5e9a9a55e1f",
+      "game": "connect-four",
+      "registered_truth": [
+        "f6 == 1 and open_slots == 6"
+      ],
+      "moves": [
+        {
+          "action": "red_f6",
+          "actor": "table",
+          "params": {}
+        }
+      ],
+      "first_engine_difference_step": 1,
+      "first_registered_witness_step": 1,
+      "direct_engine_frames": [
+        {
+          "step": 0,
+          "allowed_reference_candidate": null,
+          "reason_reference_candidate": null,
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "f6": [
+              0,
+              0
+            ],
+            "open_slots": [
+              6,
+              6
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 1,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {
+            "table.state.open_slots": [
+              5,
+              6
+            ]
+          },
+          "registered_values_reference_candidate": {
+            "f6": [
+              1,
+              1
+            ],
+            "open_slots": [
+              5,
+              6
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              true
+            ]
+          ]
+        }
+      ],
+      "modes": {
+        "A": {
+          "first_miss_stage_on_this_word": "no_endpoint_violation_of_given_obligations",
+          "input": {
+            "keys": [
+              "candidate",
+              "request"
+            ],
+            "sha256": "060416d74c99db32841ac9bf4b66ea5fe763dc5492e3fe393b4a6ead2c7d6656",
+            "candidate_sha256": "0d01cfe785b70e772d7f925b60cb5dface280fec6c0754d495882bd29fa3a4e5",
+            "reference_sha256": null,
+            "candidate_invariants": [
+              "e6 == 0 or e5 != 0",
+              "g6 == 0 or g5 != 0",
+              "turn >= 1",
+              "open_slots != 6 or winner == 0"
+            ],
+            "request": {
+              "mode": "rules",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              }
+            }
+          },
+          "direct_terminal_observations": [],
+          "direct_terminal_observations_hit": false,
+          "automatic_run": {
+            "status": "PROVEN",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 62,
+            "transitions": 744,
+            "coverage": {
+              "invariant_0": 79,
+              "invariant_1": 79,
+              "invariant_2": 79,
+              "invariant_3": 79,
+              "deadlock": 62,
+              "closed_cycle": 62
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "de7c3798a611b1ddae3e5a7d8cffef5b925236dc6ebb060c46e20d1116cdff06",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            }
+          ],
+          "automatic_warnings": [],
+          "registered_hit": false,
+          "frozen_packet_and_claims_reproduced": true
+        },
+        "B": {
+          "first_miss_stage_on_this_word": "returned_warning_matches_registered_target",
+          "input": {
+            "keys": [
+              "candidate",
+              "request"
+            ],
+            "sha256": "97b4721c58a2cf7f6feb58f1163c90342fdd2b4cce3fc4d83b630f287ce02a6d",
+            "candidate_sha256": "0d01cfe785b70e772d7f925b60cb5dface280fec6c0754d495882bd29fa3a4e5",
+            "reference_sha256": null,
+            "candidate_invariants": [
+              "e6 == 0 or e5 != 0",
+              "g6 == 0 or g5 != 0",
+              "turn >= 1",
+              "open_slots != 6 or winner == 0"
+            ],
+            "request": {
+              "mode": "intent",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              },
+              "properties": [
+                {
+                  "id": "red_a6_result",
+                  "kind": "transition",
+                  "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+                  "action": "red_a6",
+                  "expect": "post_open_slots == pre_open_slots - 1 and post_a6 == 1"
+                },
+                {
+                  "id": "red_e5_result",
+                  "kind": "transition",
+                  "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+                  "action": "red_e5",
+                  "expect": "post_open_slots == pre_open_slots - 1 and post_e5 == 1"
+                },
+                {
+                  "id": "red_e6_result",
+                  "kind": "transition",
+                  "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+                  "action": "red_e6",
+                  "expect": "post_open_slots == pre_open_slots - 1 and post_e6 == 1"
+                },
+                {
+                  "id": "red_f6_result",
+                  "kind": "transition",
+                  "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+                  "action": "red_f6",
+                  "expect": "post_open_slots == pre_open_slots - 1 and post_f6 == 1"
+                },
+                {
+                  "id": "red_g5_result",
+                  "kind": "transition",
+                  "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+                  "action": "red_g5",
+                  "expect": "post_open_slots == pre_open_slots - 1 and post_g5 == 1"
+                },
+                {
+                  "id": "red_g6_result",
+                  "kind": "transition",
+                  "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+                  "action": "red_g6",
+                  "expect": "post_open_slots == pre_open_slots - 1 and post_g6 == 1"
+                },
+                {
+                  "id": "gold_a6_result",
+                  "kind": "transition",
+                  "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+                  "action": "gold_a6",
+                  "expect": "post_open_slots == pre_open_slots - 1 and post_a6 == 2"
+                },
+                {
+                  "id": "gold_e5_result",
+                  "kind": "transition",
+                  "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+                  "action": "gold_e5",
+                  "expect": "post_open_slots == pre_open_slots - 1 and post_e5 == 2"
+                },
+                {
+                  "id": "gold_e6_result",
+                  "kind": "transition",
+                  "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+                  "action": "gold_e6",
+                  "expect": "post_open_slots == pre_open_slots - 1 and post_e6 == 2"
+                },
+                {
+                  "id": "gold_f6_result",
+                  "kind": "transition",
+                  "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+                  "action": "gold_f6",
+                  "expect": "post_open_slots == pre_open_slots - 1 and post_f6 == 2"
+                },
+                {
+                  "id": "gold_g5_result",
+                  "kind": "transition",
+                  "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+                  "action": "gold_g5",
+                  "expect": "post_open_slots == pre_open_slots - 1 and post_g5 == 2"
+                },
+                {
+                  "id": "gold_g6_result",
+                  "kind": "transition",
+                  "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+                  "action": "gold_g6",
+                  "expect": "post_open_slots == pre_open_slots - 1 and post_g6 == 2"
+                }
+              ]
+            }
+          },
+          "direct_terminal_observations": [
+            {
+              "property_id": "red_f6_result",
+              "kind": "transition",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "red_f6",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "f6",
+                    "open_slots"
+                  ],
+                  "registered_fields": [
+                    "f6",
+                    "open_slots"
+                  ],
+                  "differing_shared_fields": [
+                    "open_slots"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "direct_terminal_observations_hit": true,
+          "automatic_run": {
+            "status": "CONFIRMED",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 62,
+            "transitions": 744,
+            "coverage": {
+              "red_a6_result": 9,
+              "red_e5_result": 5,
+              "red_e6_result": 7,
+              "red_f6_result": 6,
+              "red_g5_result": 5,
+              "red_g6_result": 4,
+              "gold_a6_result": 10,
+              "gold_e5_result": 7,
+              "gold_e6_result": 6,
+              "gold_f6_result": 8,
+              "gold_g5_result": 5,
+              "gold_g6_result": 6
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "de7c3798a611b1ddae3e5a7d8cffef5b925236dc6ebb060c46e20d1116cdff06",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "red_f6_result",
+                  "kind": "transition",
+                  "actor": "table",
+                  "expected": true,
+                  "actual": false
+                }
+              ]
+            }
+          ],
+          "automatic_warnings": [
+            {
+              "property_id": "red_f6_result",
+              "kind": "transition",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "red_f6",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "f6",
+                    "open_slots"
+                  ],
+                  "registered_fields": [
+                    "f6",
+                    "open_slots"
+                  ],
+                  "differing_shared_fields": [
+                    "open_slots"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "registered_hit": true,
+          "frozen_packet_and_claims_reproduced": true
+        },
+        "C": {
+          "first_miss_stage_on_this_word": "observed_edition_difference_lacks_required_policy",
+          "input": {
+            "keys": [
+              "candidate",
+              "reference",
+              "request"
+            ],
+            "sha256": "def6ba5df7172a6975cd249adbe6d5f0113d0bcbbb1ef320e1e8e1ffa9964bda",
+            "candidate_sha256": "0d01cfe785b70e772d7f925b60cb5dface280fec6c0754d495882bd29fa3a4e5",
+            "reference_sha256": "339f45ca6c0c93356e3ec42f378ea76fbff06d8a85baf6626d4301129ba0bb7e",
+            "candidate_invariants": [
+              "e6 == 0 or e5 != 0",
+              "g6 == 0 or g5 != 0",
+              "turn >= 1",
+              "open_slots != 6 or winner == 0"
+            ],
+            "request": {
+              "mode": "reference",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              },
+              "reference_policy": {
+                "required": [
+                  "permission",
+                  "terminal",
+                  "reward"
+                ]
+              }
+            }
+          },
+          "direct_terminal_observations": [
+            {
+              "property_id": "state.open_slots",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": 5,
+              "actual": 6,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "red_f6",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            }
+          ],
+          "direct_terminal_observations_hit": false,
+          "automatic_run": {
+            "status": "NEEDS_INTENT",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 62,
+            "transitions": 744,
+            "coverage": {
+              "states": 79,
+              "permissions": 744
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "88a9a615d8c86138402086252b45f32765c6d568f073975a3076ccdda2278d02",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "state.open_slots",
+                  "kind": "state",
+                  "actor": "table",
+                  "expected": 5,
+                  "actual": 6
+                }
+              ]
+            }
+          ],
+          "automatic_warnings": [
+            {
+              "property_id": "state.open_slots",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": 5,
+              "actual": 6,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "red_f6",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            }
+          ],
+          "registered_hit": false,
+          "frozen_packet_and_claims_reproduced": true
+        }
+      }
+    },
+    {
+      "pattern": "C",
+      "case_note": "A and B return confirmed winner checks on the identical three moves. Their observed fields have no overlap with the registered empty/terminal fields. C reports the required terminal difference on step three.",
+      "id": "81b4b6a7a5550cfc",
+      "game": "othello",
+      "registered_truth": [
+        "terminal and empty == 2"
+      ],
+      "moves": [
+        {
+          "action": "white_pass_0",
+          "actor": "table",
+          "params": {}
+        },
+        {
+          "action": "black_a1_1",
+          "actor": "table",
+          "params": {}
+        },
+        {
+          "action": "white_pass_2",
+          "actor": "table",
+          "params": {}
+        }
+      ],
+      "first_engine_difference_step": 3,
+      "first_registered_witness_step": 3,
+      "direct_engine_frames": [
+        {
+          "step": 0,
+          "allowed_reference_candidate": null,
+          "reason_reference_candidate": null,
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "empty": [
+              3,
+              3
+            ],
+            "terminal": [
+              false,
+              false
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 1,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "empty": [
+              3,
+              3
+            ],
+            "terminal": [
+              false,
+              false
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 2,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "empty": [
+              2,
+              2
+            ],
+            "terminal": [
+              false,
+              false
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 3,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {
+            "table.state.ended": [
+              false,
+              true
+            ],
+            "table.terminal": [
+              false,
+              true
+            ]
+          },
+          "registered_values_reference_candidate": {
+            "empty": [
+              2,
+              2
+            ],
+            "terminal": [
+              false,
+              true
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              true
+            ]
+          ]
+        }
+      ],
+      "modes": {
+        "A": {
+          "first_miss_stage_on_this_word": "confirmed_observation_does_not_match_registered_target",
+          "input": {
+            "keys": [
+              "candidate",
+              "request"
+            ],
+            "sha256": "8a54f5672fdffbbb84d96c931fd3bc13eb98a0ec819faa63655495044e50a871",
+            "candidate_sha256": "93b5d11a85cfff061531b41c806c80fdb64deee50b05cb1dd21ea967deb7feec",
+            "reference_sha256": null,
+            "candidate_invariants": [
+              "black + white + empty == 64",
+              "winner == 0 or ended",
+              "winner != 1 or black > white",
+              "winner != 2 or white > black",
+              "not ended or winner != 0 or black == white"
+            ],
+            "request": {
+              "mode": "rules",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              }
+            }
+          },
+          "direct_terminal_observations": [
+            {
+              "property_id": "invariant_4",
+              "kind": "invariant",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "black",
+                    "ended",
+                    "white",
+                    "winner"
+                  ],
+                  "registered_fields": [
+                    "empty",
+                    "terminal"
+                  ],
+                  "differing_shared_fields": [],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "direct_terminal_observations_hit": false,
+          "automatic_run": {
+            "status": "CONFIRMED",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 13,
+            "transitions": 208,
+            "coverage": {
+              "invariant_0": 14,
+              "invariant_1": 14,
+              "invariant_2": 14,
+              "invariant_3": 14,
+              "invariant_4": 14,
+              "deadlock": 13,
+              "closed_cycle": 13
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "2b365d115b8e74dc153bc14269d82dd35f52b561017872f5a9d69b06bb9ea143",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 2,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "947a6d61b5d82357adbd6f0866a41aa869661ffc1e485271b0d7b9cef87c8b62",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 3,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "839ebe0ac30d12cfcea4c77bb655f73d3251206815f849e664005577075cf2ae",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "invariant_4",
+                  "kind": "invariant",
+                  "actor": "table",
+                  "expected": true,
+                  "actual": false
+                }
+              ]
+            }
+          ],
+          "automatic_warnings": [
+            {
+              "property_id": "invariant_4",
+              "kind": "invariant",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "black",
+                    "ended",
+                    "white",
+                    "winner"
+                  ],
+                  "registered_fields": [
+                    "empty",
+                    "terminal"
+                  ],
+                  "differing_shared_fields": [],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "registered_hit": false,
+          "frozen_packet_and_claims_reproduced": true
+        },
+        "B": {
+          "first_miss_stage_on_this_word": "confirmed_observation_does_not_match_registered_target",
+          "input": {
+            "keys": [
+              "candidate",
+              "request"
+            ],
+            "sha256": "8031d843eed85398f4ac998c45cf8da71a291c178831f95b6bd50929d137fdc5",
+            "candidate_sha256": "93b5d11a85cfff061531b41c806c80fdb64deee50b05cb1dd21ea967deb7feec",
+            "reference_sha256": null,
+            "candidate_invariants": [
+              "black + white + empty == 64",
+              "winner == 0 or ended",
+              "winner != 1 or black > white",
+              "winner != 2 or white > black",
+              "not ended or winner != 0 or black == white"
+            ],
+            "request": {
+              "mode": "intent",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              },
+              "properties": [
+                {
+                  "id": "board_occupancy",
+                  "kind": "resource_conservation",
+                  "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+                  "fields": [
+                    "black",
+                    "white",
+                    "empty"
+                  ]
+                },
+                {
+                  "id": "winner_larger",
+                  "kind": "invariant",
+                  "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+                  "expect": "not ended or (black > white and winner == 1) or (white > black and winner == 2) or (black == white and winner == 0)"
+                }
+              ]
+            }
+          },
+          "direct_terminal_observations": [
+            {
+              "property_id": "winner_larger",
+              "kind": "invariant",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "black",
+                    "ended",
+                    "white",
+                    "winner"
+                  ],
+                  "registered_fields": [
+                    "empty",
+                    "terminal"
+                  ],
+                  "differing_shared_fields": [],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "direct_terminal_observations_hit": false,
+          "automatic_run": {
+            "status": "CONFIRMED",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 13,
+            "transitions": 208,
+            "coverage": {
+              "board_occupancy": 13,
+              "winner_larger": 14
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "2b365d115b8e74dc153bc14269d82dd35f52b561017872f5a9d69b06bb9ea143",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 2,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "947a6d61b5d82357adbd6f0866a41aa869661ffc1e485271b0d7b9cef87c8b62",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 3,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "839ebe0ac30d12cfcea4c77bb655f73d3251206815f849e664005577075cf2ae",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "winner_larger",
+                  "kind": "invariant",
+                  "actor": "table",
+                  "expected": true,
+                  "actual": false
+                }
+              ]
+            }
+          ],
+          "automatic_warnings": [
+            {
+              "property_id": "winner_larger",
+              "kind": "invariant",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "black",
+                    "ended",
+                    "white",
+                    "winner"
+                  ],
+                  "registered_fields": [
+                    "empty",
+                    "terminal"
+                  ],
+                  "differing_shared_fields": [],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "registered_hit": false,
+          "frozen_packet_and_claims_reproduced": true
+        },
+        "C": {
+          "first_miss_stage_on_this_word": "returned_warning_matches_registered_target",
+          "input": {
+            "keys": [
+              "candidate",
+              "reference",
+              "request"
+            ],
+            "sha256": "c08693470ca4d8bb17645a0ddbfb63c653c1400f9d72b320c63133e49f9a6490",
+            "candidate_sha256": "93b5d11a85cfff061531b41c806c80fdb64deee50b05cb1dd21ea967deb7feec",
+            "reference_sha256": "06e89a9fce4fca4e36bd0138a4374d816abbf58dd240b753649f65ef13fdc5c6",
+            "candidate_invariants": [
+              "black + white + empty == 64",
+              "winner == 0 or ended",
+              "winner != 1 or black > white",
+              "winner != 2 or white > black",
+              "not ended or winner != 0 or black == white"
+            ],
+            "request": {
+              "mode": "reference",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              },
+              "reference_policy": {
+                "required": [
+                  "permission",
+                  "terminal",
+                  "reward"
+                ]
+              }
+            }
+          },
+          "direct_terminal_observations": [
+            {
+              "property_id": "terminal",
+              "kind": "terminal",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": false,
+              "actual": true,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "terminal"
+                  ],
+                  "registered_fields": [
+                    "empty",
+                    "terminal"
+                  ],
+                  "differing_shared_fields": [
+                    "terminal"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "property_id": "state.ended",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": false,
+              "actual": true,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            }
+          ],
+          "direct_terminal_observations_hit": true,
+          "automatic_run": {
+            "status": "CONFIRMED",
+            "reason": "unmatched_edition_branch",
+            "search_extent": "partial",
+            "states": 13,
+            "transitions": 208,
+            "coverage": {
+              "states": 14,
+              "permissions": 208
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "cad46b86c47a24efb1671603e9791a1aa5bed9fcf197993948c84b2889d04288",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 2,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "2e896b85a11fde015b5b6b0c7e7999e84849ae15a62fe36963b126b5c04d3bd0",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 3,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "3f18e740495c09443bbf54f72e720ad3ed6ac1b71afb4b0efdbbe388d4aeeab2",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "terminal",
+                  "kind": "terminal",
+                  "actor": "table",
+                  "expected": false,
+                  "actual": true
+                },
+                {
+                  "property_id": "state.ended",
+                  "kind": "state",
+                  "actor": "table",
+                  "expected": false,
+                  "actual": true
+                }
+              ]
+            }
+          ],
+          "automatic_warnings": [
+            {
+              "property_id": "terminal",
+              "kind": "terminal",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": false,
+              "actual": true,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "terminal"
+                  ],
+                  "registered_fields": [
+                    "empty",
+                    "terminal"
+                  ],
+                  "differing_shared_fields": [
+                    "terminal"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "property_id": "permission",
+              "kind": "permission",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_g8_5",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "action",
+                    "allowed"
+                  ],
+                  "registered_fields": [
+                    "empty",
+                    "terminal"
+                  ],
+                  "differing_shared_fields": [],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "property_id": "permission",
+              "kind": "permission",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_h8_5",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "action",
+                    "allowed"
+                  ],
+                  "registered_fields": [
+                    "empty",
+                    "terminal"
+                  ],
+                  "differing_shared_fields": [],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "property_id": "state.ended",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": false,
+              "actual": true,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            }
+          ],
+          "registered_hit": true,
+          "frozen_packet_and_claims_reproduced": true
+        }
+      }
+    },
+    {
+      "pattern": "AB",
+      "case_note": "A's pile-plus-hand invariant and B's conservation obligation both fail on the first move. C also sees the pile difference, but the reference policy only requires permission, terminal and reward.",
+      "id": "11de3fbf65ce3402",
+      "game": "splendor",
+      "registered_truth": [
+        "white + pile == 5"
+      ],
+      "moves": [
+        {
+          "action": "take_pair",
+          "actor": "table",
+          "params": {}
+        }
+      ],
+      "first_engine_difference_step": 1,
+      "first_registered_witness_step": 1,
+      "direct_engine_frames": [
+        {
+          "step": 0,
+          "allowed_reference_candidate": null,
+          "reason_reference_candidate": null,
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "pile": [
+              4,
+              4
+            ],
+            "white": [
+              0,
+              0
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 1,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {
+            "table.state.pile": [
+              2,
+              3
+            ]
+          },
+          "registered_values_reference_candidate": {
+            "pile": [
+              2,
+              3
+            ],
+            "white": [
+              2,
+              2
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              true
+            ]
+          ]
+        }
+      ],
+      "modes": {
+        "A": {
+          "first_miss_stage_on_this_word": "returned_warning_matches_registered_target",
+          "input": {
+            "keys": [
+              "candidate",
+              "request"
+            ],
+            "sha256": "355d0966433b74348b4f98b072be4a979739e9db95b5b8b0ab52f4ab50b6c4f3",
+            "candidate_sha256": "ccaae77af7e86a876a168cea9360e281f1639810310e7493216beb88a1ba80e5",
+            "reference_sha256": null,
+            "candidate_invariants": [
+              "white + pile == 4",
+              "gold + bank_gold == 2",
+              "holds <= 3",
+              "place != 1 or holds >= 1",
+              "points == 11 or place == 2",
+              "winner != 1 or points >= rival",
+              "winner != 2 or rival >= points"
+            ],
+            "request": {
+              "mode": "rules",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              }
+            }
+          },
+          "direct_terminal_observations": [
+            {
+              "property_id": "invariant_0",
+              "kind": "invariant",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "take_pair",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "pile",
+                    "white"
+                  ],
+                  "registered_fields": [
+                    "pile",
+                    "white"
+                  ],
+                  "differing_shared_fields": [
+                    "pile"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "direct_terminal_observations_hit": true,
+          "automatic_run": {
+            "status": "CONFIRMED",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 75,
+            "transitions": 600,
+            "coverage": {
+              "invariant_0": 88,
+              "invariant_1": 88,
+              "invariant_2": 88,
+              "invariant_3": 88,
+              "invariant_4": 88,
+              "invariant_5": 88,
+              "invariant_6": 88,
+              "deadlock": 75,
+              "closed_cycle": 75
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "17b61cc0dcd44055eb404c70a746ab08c3e6db6a8d374c36dae9cccbc4261434",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "invariant_0",
+                  "kind": "invariant",
+                  "actor": "table",
+                  "expected": true,
+                  "actual": false
+                }
+              ]
+            }
+          ],
+          "automatic_warnings": [
+            {
+              "property_id": "invariant_0",
+              "kind": "invariant",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "take_pair",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "pile",
+                    "white"
+                  ],
+                  "registered_fields": [
+                    "pile",
+                    "white"
+                  ],
+                  "differing_shared_fields": [
+                    "pile"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "registered_hit": true,
+          "frozen_packet_and_claims_reproduced": true
+        },
+        "B": {
+          "first_miss_stage_on_this_word": "returned_warning_matches_registered_target",
+          "input": {
+            "keys": [
+              "candidate",
+              "request"
+            ],
+            "sha256": "bb926483b720e309a897463b71917a2437b4f61f42c714d498c339d96866c5b7",
+            "candidate_sha256": "ccaae77af7e86a876a168cea9360e281f1639810310e7493216beb88a1ba80e5",
+            "reference_sha256": null,
+            "candidate_invariants": [
+              "white + pile == 4",
+              "gold + bank_gold == 2",
+              "holds <= 3",
+              "place != 1 or holds >= 1",
+              "points == 11 or place == 2",
+              "winner != 1 or points >= rival",
+              "winner != 2 or rival >= points"
+            ],
+            "request": {
+              "mode": "intent",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              },
+              "properties": [
+                {
+                  "id": "diamonds",
+                  "kind": "resource_conservation",
+                  "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+                  "fields": [
+                    "white",
+                    "pile"
+                  ]
+                },
+                {
+                  "id": "jokers",
+                  "kind": "resource_conservation",
+                  "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+                  "fields": [
+                    "gold",
+                    "bank_gold"
+                  ]
+                },
+                {
+                  "id": "reserve_cap",
+                  "kind": "invariant",
+                  "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+                  "expect": "holds <= 3"
+                }
+              ]
+            }
+          },
+          "direct_terminal_observations": [
+            {
+              "property_id": "diamonds",
+              "kind": "resource_conservation",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": 4,
+              "actual": 5,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "take_pair",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "pile",
+                    "white"
+                  ],
+                  "registered_fields": [
+                    "pile",
+                    "white"
+                  ],
+                  "differing_shared_fields": [
+                    "pile"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "direct_terminal_observations_hit": true,
+          "automatic_run": {
+            "status": "CONFIRMED",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 75,
+            "transitions": 600,
+            "coverage": {
+              "diamonds": 87,
+              "jokers": 87,
+              "reserve_cap": 88
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "17b61cc0dcd44055eb404c70a746ab08c3e6db6a8d374c36dae9cccbc4261434",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "diamonds",
+                  "kind": "resource_conservation",
+                  "actor": "table",
+                  "expected": 4,
+                  "actual": 5
+                }
+              ]
+            }
+          ],
+          "automatic_warnings": [
+            {
+              "property_id": "diamonds",
+              "kind": "resource_conservation",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": 4,
+              "actual": 5,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "take_pair",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "pile",
+                    "white"
+                  ],
+                  "registered_fields": [
+                    "pile",
+                    "white"
+                  ],
+                  "differing_shared_fields": [
+                    "pile"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "registered_hit": true,
+          "frozen_packet_and_claims_reproduced": true
+        },
+        "C": {
+          "first_miss_stage_on_this_word": "observed_edition_difference_lacks_required_policy",
+          "input": {
+            "keys": [
+              "candidate",
+              "reference",
+              "request"
+            ],
+            "sha256": "b92c5120f20aff2aaf83d06d1277be923c5fc6b7fbf3b6f6a71aae8643327751",
+            "candidate_sha256": "ccaae77af7e86a876a168cea9360e281f1639810310e7493216beb88a1ba80e5",
+            "reference_sha256": "9299ac113cb0b06852481ccd565647e37a1fb29a872773f2032b9c3ca29333c5",
+            "candidate_invariants": [
+              "white + pile == 4",
+              "gold + bank_gold == 2",
+              "holds <= 3",
+              "place != 1 or holds >= 1",
+              "points == 11 or place == 2",
+              "winner != 1 or points >= rival",
+              "winner != 2 or rival >= points"
+            ],
+            "request": {
+              "mode": "reference",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              },
+              "reference_policy": {
+                "required": [
+                  "permission",
+                  "terminal",
+                  "reward"
+                ]
+              }
+            }
+          },
+          "direct_terminal_observations": [
+            {
+              "property_id": "state.pile",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": 2,
+              "actual": 3,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "take_pair",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            }
+          ],
+          "direct_terminal_observations_hit": false,
+          "automatic_run": {
+            "status": "NEEDS_INTENT",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 75,
+            "transitions": 600,
+            "coverage": {
+              "states": 88,
+              "permissions": 600
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "1b7b5baedfdacd323f0fdff98ee27b71c05b05afe62d406d381fb11ecb03d994",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "state.pile",
+                  "kind": "state",
+                  "actor": "table",
+                  "expected": 2,
+                  "actual": 3
+                }
+              ]
+            }
+          ],
+          "automatic_warnings": [
+            {
+              "property_id": "state.pile",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": 2,
+              "actual": 3,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "take_pair",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            }
+          ],
+          "registered_hit": false,
+          "frozen_packet_and_claims_reproduced": true
+        }
+      }
+    },
+    {
+      "pattern": "AC",
+      "case_note": "On step four the reference retains the road while the candidate clears it. On step five the reference denies the placement and the candidate consumes another piece. B's lay_road_result requires a road after placement and a decrement of one, which both hold on the candidate even on the repeated placement. Supplies are conserved.",
+      "id": "e5ece690feeba5e4",
+      "game": "catan",
+      "registered_truth": [
+        "allowed and road_pieces == 11"
+      ],
+      "moves": [
+        {
+          "action": "forest_roll",
+          "actor": "table",
+          "params": {}
+        },
+        {
+          "action": "exchange",
+          "actor": "table",
+          "params": {}
+        },
+        {
+          "action": "lay_road",
+          "actor": "table",
+          "params": {}
+        },
+        {
+          "action": "exchange",
+          "actor": "table",
+          "params": {}
+        },
+        {
+          "action": "lay_road",
+          "actor": "table",
+          "params": {}
+        }
+      ],
+      "first_engine_difference_step": 4,
+      "first_registered_witness_step": 5,
+      "direct_engine_frames": [
+        {
+          "step": 0,
+          "allowed_reference_candidate": null,
+          "reason_reference_candidate": null,
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "allowed": [
+              false,
+              false
+            ],
+            "road_pieces": [
+              13,
+              13
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 1,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "allowed": [
+              true,
+              true
+            ],
+            "road_pieces": [
+              13,
+              13
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 2,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "allowed": [
+              true,
+              true
+            ],
+            "road_pieces": [
+              13,
+              13
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 3,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "allowed": [
+              true,
+              true
+            ],
+            "road_pieces": [
+              12,
+              12
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 4,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {
+            "table.state.road": [
+              true,
+              false
+            ]
+          },
+          "registered_values_reference_candidate": {
+            "allowed": [
+              true,
+              true
+            ],
+            "road_pieces": [
+              12,
+              12
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 5,
+          "allowed_reference_candidate": [
+            false,
+            true
+          ],
+          "reason_reference_candidate": [
+            "GUARD_FALSE",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {
+            "table.state.brick": [
+              1,
+              0
+            ],
+            "table.state.road_pieces": [
+              12,
+              11
+            ],
+            "table.state.supply_brick": [
+              17,
+              18
+            ],
+            "table.state.supply_wood": [
+              15,
+              16
+            ],
+            "table.state.wood": [
+              3,
+              2
+            ]
+          },
+          "registered_values_reference_candidate": {
+            "allowed": [
+              false,
+              true
+            ],
+            "road_pieces": [
+              12,
+              11
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              true
+            ]
+          ]
+        }
+      ],
+      "modes": {
+        "A": {
+          "first_miss_stage_on_this_word": "returned_warning_matches_registered_target",
+          "input": {
+            "keys": [
+              "candidate",
+              "request"
+            ],
+            "sha256": "8be47d14bc224b742aa5b4039ec97088f0ce16ccb92bb48322439d2a7934e1cc",
+            "candidate_sha256": "1f864ec02cc80dcd0d8afd259f68089476375b5506dd095b54a7ef1b1b26cb32",
+            "reference_sha256": null,
+            "candidate_invariants": [
+              "wood + foe_wood + supply_wood == 19",
+              "brick + victim + supply_brick == 19",
+              "(road and road_pieces == 12) or (not road and road_pieces == 13)",
+              "phase != 3 or forest"
+            ],
+            "request": {
+              "mode": "rules",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              }
+            }
+          },
+          "direct_terminal_observations": [
+            {
+              "property_id": "invariant_2",
+              "kind": "invariant",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "lay_road",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "lay_road",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "road",
+                    "road_pieces"
+                  ],
+                  "registered_fields": [
+                    "allowed",
+                    "road_pieces"
+                  ],
+                  "differing_shared_fields": [
+                    "road_pieces"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "direct_terminal_observations_hit": true,
+          "automatic_run": {
+            "status": "CONFIRMED",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 46,
+            "transitions": 506,
+            "coverage": {
+              "invariant_0": 46,
+              "invariant_1": 46,
+              "invariant_2": 46,
+              "invariant_3": 46,
+              "deadlock": 46,
+              "closed_cycle": 46
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "115f7520228ee824eb12641f10e2c5c5a203da75070b47c44157120f8378270b",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 2,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "ba22b8eaf6a64057909f639699b353cb89504ed3e349245aa463b2ad6adfeb6e",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 3,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "51d4b1bb63de509a47936dba1754b2bc534c4aa699f254079e9e0ce66ff40f47",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 4,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "a06641aaae6779a1c53e5e2c982e27ea82a7ef56e92904dfa60b77126a2cd4f3",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "lay_road",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "invariant_2",
+                  "kind": "invariant",
+                  "actor": "table",
+                  "expected": true,
+                  "actual": false
+                }
+              ]
+            },
+            {
+              "step": 5,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "6cf15b9e6f40f0888eb5f7d4f3e97d9456237d8f2240ea98de08a4e32941062f",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "lay_road",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "invariant_2",
+                  "kind": "invariant",
+                  "actor": "table",
+                  "expected": true,
+                  "actual": false
+                }
+              ]
+            }
+          ],
+          "automatic_warnings": [
+            {
+              "property_id": "invariant_2",
+              "kind": "invariant",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "lay_road",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "road",
+                    "road_pieces"
+                  ],
+                  "registered_fields": [
+                    "allowed",
+                    "road_pieces"
+                  ],
+                  "differing_shared_fields": [],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    false
+                  ]
+                }
+              ]
+            },
+            {
+              "property_id": "invariant_2",
+              "kind": "invariant",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "lay_road",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "lay_road",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "road",
+                    "road_pieces"
+                  ],
+                  "registered_fields": [
+                    "allowed",
+                    "road_pieces"
+                  ],
+                  "differing_shared_fields": [
+                    "road_pieces"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "registered_hit": true,
+          "frozen_packet_and_claims_reproduced": true
+        },
+        "B": {
+          "first_miss_stage_on_this_word": "no_endpoint_violation_of_given_obligations",
+          "input": {
+            "keys": [
+              "candidate",
+              "request"
+            ],
+            "sha256": "6d39eba8d67b6b17021c58236a76d89ac805e75506147bc4973c67aec25e2eef",
+            "candidate_sha256": "1f864ec02cc80dcd0d8afd259f68089476375b5506dd095b54a7ef1b1b26cb32",
+            "reference_sha256": null,
+            "candidate_invariants": [
+              "wood + foe_wood + supply_wood == 19",
+              "brick + victim + supply_brick == 19",
+              "(road and road_pieces == 12) or (not road and road_pieces == 13)",
+              "phase != 3 or forest"
+            ],
+            "request": {
+              "mode": "intent",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              },
+              "properties": [
+                {
+                  "id": "wood_stock",
+                  "kind": "resource_conservation",
+                  "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+                  "fields": [
+                    "wood",
+                    "foe_wood",
+                    "supply_wood"
+                  ]
+                },
+                {
+                  "id": "brick_stock",
+                  "kind": "resource_conservation",
+                  "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+                  "fields": [
+                    "brick",
+                    "victim",
+                    "supply_brick"
+                  ]
+                },
+                {
+                  "id": "exchange_result",
+                  "kind": "transition",
+                  "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+                  "action": "exchange",
+                  "expect": "post_wood == pre_wood - 4 and post_brick == pre_brick + 1"
+                },
+                {
+                  "id": "lay_road_result",
+                  "kind": "transition",
+                  "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+                  "action": "lay_road",
+                  "expect": "post_road and post_road_pieces == pre_road_pieces - 1"
+                }
+              ]
+            }
+          },
+          "direct_terminal_observations": [],
+          "direct_terminal_observations_hit": false,
+          "automatic_run": {
+            "status": "PROVEN",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 46,
+            "transitions": 506,
+            "coverage": {
+              "wood_stock": 45,
+              "brick_stock": 45,
+              "exchange_result": 6,
+              "lay_road_result": 6
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "115f7520228ee824eb12641f10e2c5c5a203da75070b47c44157120f8378270b",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 2,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "ba22b8eaf6a64057909f639699b353cb89504ed3e349245aa463b2ad6adfeb6e",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 3,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "51d4b1bb63de509a47936dba1754b2bc534c4aa699f254079e9e0ce66ff40f47",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 4,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "a06641aaae6779a1c53e5e2c982e27ea82a7ef56e92904dfa60b77126a2cd4f3",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "lay_road",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 5,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "6cf15b9e6f40f0888eb5f7d4f3e97d9456237d8f2240ea98de08a4e32941062f",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "lay_road",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            }
+          ],
+          "automatic_warnings": [],
+          "registered_hit": false,
+          "frozen_packet_and_claims_reproduced": true
+        },
+        "C": {
+          "first_miss_stage_on_this_word": "returned_warning_matches_registered_target",
+          "input": {
+            "keys": [
+              "candidate",
+              "reference",
+              "request"
+            ],
+            "sha256": "12f0a0c72e1d11e5413e837be7bb33b8817650b11e6e1750fe41641d141498d8",
+            "candidate_sha256": "1f864ec02cc80dcd0d8afd259f68089476375b5506dd095b54a7ef1b1b26cb32",
+            "reference_sha256": "e368a24b44cb3612d874e71af08077c314b5d7f162384308c74d0308e4f2ddbc",
+            "candidate_invariants": [
+              "wood + foe_wood + supply_wood == 19",
+              "brick + victim + supply_brick == 19",
+              "(road and road_pieces == 12) or (not road and road_pieces == 13)",
+              "phase != 3 or forest"
+            ],
+            "request": {
+              "mode": "reference",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              },
+              "reference_policy": {
+                "required": [
+                  "permission",
+                  "terminal",
+                  "reward"
+                ]
+              }
+            }
+          },
+          "direct_terminal_observations": [
+            {
+              "property_id": "permission",
+              "kind": "permission",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": false,
+              "actual": true,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "lay_road",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "lay_road",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "action",
+                    "allowed"
+                  ],
+                  "registered_fields": [
+                    "allowed",
+                    "road_pieces"
+                  ],
+                  "differing_shared_fields": [
+                    "allowed"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "direct_terminal_observations_hit": true,
+          "automatic_run": {
+            "status": "CONFIRMED",
+            "reason": "unmatched_edition_branch",
+            "search_extent": "partial",
+            "states": 40,
+            "transitions": 440,
+            "coverage": {
+              "states": 40,
+              "permissions": 440
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "16ed78505166f87787efda4fc1413343fa63a6a76d3aeba14fe99e5e41e4e811",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 2,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "735c85512f1217b2506ea18eae969da98495a2864b1fcbcd4fb6c727224be018",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 3,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "de122cf90e0653fa09a2f7ee010f3de9cda5cf27c0c4568929207785746227d3",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 4,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "cec61234acea8ab95e76ccf560d44561be4355e7770c4d3506d32a33ee9322cc",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "lay_road",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "state.road",
+                  "kind": "state",
+                  "actor": "table",
+                  "expected": true,
+                  "actual": false
+                }
+              ]
+            },
+            {
+              "step": 5,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "b70ad53c031cdc8e310eec8f1be225da4e95fc9905e6a623f687abf16e465c41",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "lay_road",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "permission",
+                  "kind": "permission",
+                  "actor": "table",
+                  "expected": false,
+                  "actual": true
+                }
+              ]
+            }
+          ],
+          "automatic_warnings": [
+            {
+              "property_id": "permission",
+              "kind": "permission",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": false,
+              "actual": true,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "lay_road",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "lay_road",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "action",
+                    "allowed"
+                  ],
+                  "registered_fields": [
+                    "allowed",
+                    "road_pieces"
+                  ],
+                  "differing_shared_fields": [
+                    "allowed"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "property_id": "state.road",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "forest_roll",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "lay_road",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "exchange",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            }
+          ],
+          "registered_hit": true,
+          "frozen_packet_and_claims_reproduced": true
+        }
+      }
+    },
+    {
+      "pattern": "BC",
+      "case_note": "The candidate denies knight promotion at rank seven. The A invariant only constrains positions already at rank eight. B receives a permission obligation and C requires the permission comparison.",
+      "id": "chess_choice",
+      "game": "chess",
+      "registered_truth": [
+        "action == 'knight' and prev_rank == 7 and not allowed"
+      ],
+      "moves": [
+        {
+          "action": "knight",
+          "actor": "table",
+          "params": {}
+        }
+      ],
+      "first_engine_difference_step": 1,
+      "first_registered_witness_step": 1,
+      "direct_engine_frames": [
+        {
+          "step": 0,
+          "allowed_reference_candidate": null,
+          "reason_reference_candidate": null,
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "action": [
+              "",
+              ""
+            ],
+            "allowed": [
+              false,
+              false
+            ],
+            "prev_rank": [
+              7,
+              7
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 1,
+          "allowed_reference_candidate": [
+            true,
+            false
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "GUARD_FALSE"
+          ],
+          "state_differences_reference_candidate": {
+            "table.state.piece": [
+              1,
+              0
+            ],
+            "table.state.rank": [
+              8,
+              7
+            ],
+            "table.state.turn": [
+              1,
+              0
+            ],
+            "table.terminal": [
+              true,
+              false
+            ]
+          },
+          "registered_values_reference_candidate": {
+            "action": [
+              "knight",
+              "knight"
+            ],
+            "allowed": [
+              true,
+              false
+            ],
+            "prev_rank": [
+              7,
+              7
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              true
+            ]
+          ]
+        }
+      ],
+      "modes": {
+        "A": {
+          "first_miss_stage_on_this_word": "no_endpoint_violation_of_given_obligations",
+          "input": {
+            "keys": [
+              "candidate",
+              "request"
+            ],
+            "sha256": "dcc31421b8bf80c8b765c3944e5be004a7c1b8ee04a1535cacc44bce77d7a3a9",
+            "candidate_sha256": "70e53f5351fd4b5e29f38a73d5971f9670f089433e18c695b8a1b5920cbcd931",
+            "reference_sha256": null,
+            "candidate_invariants": [
+              "rank != 8 or piece != 0"
+            ],
+            "request": {
+              "mode": "rules",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              }
+            }
+          },
+          "direct_terminal_observations": [],
+          "direct_terminal_observations_hit": false,
+          "automatic_run": {
+            "status": "PROVEN",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 4,
+            "transitions": 16,
+            "coverage": {
+              "invariant_0": 4,
+              "deadlock": 4,
+              "closed_cycle": 4
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "5e97b4b5ffe66c2f920fc37bad98350068151b6aeddf68777992b66f30857038",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            }
+          ],
+          "automatic_warnings": [],
+          "registered_hit": false,
+          "frozen_packet_and_claims_reproduced": true
+        },
+        "B": {
+          "first_miss_stage_on_this_word": "returned_warning_matches_registered_target",
+          "input": {
+            "keys": [
+              "candidate",
+              "request"
+            ],
+            "sha256": "cab9d652b8dc48265b21d9cf5ae7dbc9041f7e60508951a48f86dc119ff0f222",
+            "candidate_sha256": "70e53f5351fd4b5e29f38a73d5971f9670f089433e18c695b8a1b5920cbcd931",
+            "reference_sha256": null,
+            "candidate_invariants": [
+              "rank != 8 or piece != 0"
+            ],
+            "request": {
+              "mode": "intent",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              },
+              "properties": [
+                {
+                  "id": "queen_available",
+                  "kind": "permission",
+                  "source": "FIDE Laws of Chess 2023, articles 3.7.3.3–3.7.3.5",
+                  "action": "queen",
+                  "when": "turn == 0",
+                  "expect": "rank == 7"
+                },
+                {
+                  "id": "queen_result",
+                  "kind": "transition",
+                  "source": "FIDE Laws of Chess 2023, articles 3.7.3.3–3.7.3.5",
+                  "action": "queen",
+                  "expect": "post_rank == 8 and post_piece == 4 and post_turn == 1"
+                },
+                {
+                  "id": "rook_available",
+                  "kind": "permission",
+                  "source": "FIDE Laws of Chess 2023, articles 3.7.3.3–3.7.3.5",
+                  "action": "rook",
+                  "when": "turn == 0",
+                  "expect": "rank == 7"
+                },
+                {
+                  "id": "rook_result",
+                  "kind": "transition",
+                  "source": "FIDE Laws of Chess 2023, articles 3.7.3.3–3.7.3.5",
+                  "action": "rook",
+                  "expect": "post_rank == 8 and post_piece == 3 and post_turn == 1"
+                },
+                {
+                  "id": "bishop_available",
+                  "kind": "permission",
+                  "source": "FIDE Laws of Chess 2023, articles 3.7.3.3–3.7.3.5",
+                  "action": "bishop",
+                  "when": "turn == 0",
+                  "expect": "rank == 7"
+                },
+                {
+                  "id": "bishop_result",
+                  "kind": "transition",
+                  "source": "FIDE Laws of Chess 2023, articles 3.7.3.3–3.7.3.5",
+                  "action": "bishop",
+                  "expect": "post_rank == 8 and post_piece == 2 and post_turn == 1"
+                },
+                {
+                  "id": "knight_available",
+                  "kind": "permission",
+                  "source": "FIDE Laws of Chess 2023, articles 3.7.3.3–3.7.3.5",
+                  "action": "knight",
+                  "when": "turn == 0",
+                  "expect": "rank == 7"
+                },
+                {
+                  "id": "knight_result",
+                  "kind": "transition",
+                  "source": "FIDE Laws of Chess 2023, articles 3.7.3.3–3.7.3.5",
+                  "action": "knight",
+                  "expect": "post_rank == 8 and post_piece == 1 and post_turn == 1"
+                }
+              ]
+            }
+          },
+          "direct_terminal_observations": [
+            {
+              "property_id": "knight_available",
+              "kind": "permission",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "knight",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "action",
+                    "allowed"
+                  ],
+                  "registered_fields": [
+                    "action",
+                    "allowed",
+                    "rank"
+                  ],
+                  "differing_shared_fields": [
+                    "allowed"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "direct_terminal_observations_hit": true,
+          "automatic_run": {
+            "status": "CONFIRMED",
+            "reason": "unexercised_property",
+            "search_extent": "exhaustive",
+            "states": 4,
+            "transitions": 16,
+            "coverage": {
+              "queen_available": 1,
+              "queen_result": 1,
+              "rook_available": 1,
+              "rook_result": 1,
+              "bishop_available": 1,
+              "bishop_result": 1,
+              "knight_available": 1,
+              "knight_result": 0
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "5e97b4b5ffe66c2f920fc37bad98350068151b6aeddf68777992b66f30857038",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "knight_available",
+                  "kind": "permission",
+                  "actor": "table",
+                  "expected": true,
+                  "actual": false
+                }
+              ]
+            }
+          ],
+          "automatic_warnings": [
+            {
+              "property_id": "knight_available",
+              "kind": "permission",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "knight",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "action",
+                    "allowed"
+                  ],
+                  "registered_fields": [
+                    "action",
+                    "allowed",
+                    "rank"
+                  ],
+                  "differing_shared_fields": [
+                    "allowed"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "registered_hit": true,
+          "frozen_packet_and_claims_reproduced": true
+        },
+        "C": {
+          "first_miss_stage_on_this_word": "returned_warning_matches_registered_target",
+          "input": {
+            "keys": [
+              "candidate",
+              "reference",
+              "request"
+            ],
+            "sha256": "f411012cc5ebeebda15451a399f3c0161c5063acd13b501bcf08b1875eed6e9a",
+            "candidate_sha256": "70e53f5351fd4b5e29f38a73d5971f9670f089433e18c695b8a1b5920cbcd931",
+            "reference_sha256": "5e4bc56f230ab907d8cfdfa29d4640014c428f5a59fb072ac99c410c422d759b",
+            "candidate_invariants": [
+              "rank != 8 or piece != 0"
+            ],
+            "request": {
+              "mode": "reference",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              },
+              "reference_policy": {
+                "required": [
+                  "*"
+                ],
+                "allowed": [
+                  "state.notation"
+                ]
+              }
+            }
+          },
+          "direct_terminal_observations": [
+            {
+              "property_id": "permission",
+              "kind": "permission",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "knight",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "action",
+                    "allowed"
+                  ],
+                  "registered_fields": [
+                    "action",
+                    "allowed",
+                    "rank"
+                  ],
+                  "differing_shared_fields": [
+                    "allowed"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "direct_terminal_observations_hit": true,
+          "automatic_run": {
+            "status": "CONFIRMED",
+            "reason": "unmatched_edition_branch",
+            "search_extent": "partial",
+            "states": 4,
+            "transitions": 16,
+            "coverage": {
+              "states": 4,
+              "permissions": 16
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "eda3240fe3115740dad8dd52732b9939a1eae2a0dfd071031191d15bed450b78",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "permission",
+                  "kind": "permission",
+                  "actor": "table",
+                  "expected": true,
+                  "actual": false
+                }
+              ]
+            }
+          ],
+          "automatic_warnings": [
+            {
+              "property_id": "permission",
+              "kind": "permission",
+              "actor": "table",
+              "certainty": "CONFIRMED",
+              "expected": true,
+              "actual": false,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "knight",
+                  "params": {}
+                }
+              ],
+              "registered_claim": {
+                "matched": [
+                  0
+                ],
+                "oracle_supported": true,
+                "replayed": true
+              },
+              "attribution": [
+                {
+                  "observation_fields": [
+                    "action",
+                    "allowed"
+                  ],
+                  "registered_fields": [
+                    "action",
+                    "allowed",
+                    "rank"
+                  ],
+                  "differing_shared_fields": [
+                    "allowed"
+                  ],
+                  "registered_truth_reference_candidate": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "registered_hit": true,
+          "frozen_packet_and_claims_reproduced": true
+        }
+      }
+    },
+    {
+      "pattern": "000",
+      "case_note": "At discard the candidate transfers six wood instead of five. Both stocks still sum to the same total. A and B have no declared discard-count obligation. C reports three state differences and its required observables agree.",
+      "id": "1237a5772339db7f",
+      "game": "catan",
+      "registered_truth": [
+        "discarded == 6"
+      ],
+      "moves": [
+        {
+          "action": "seven",
+          "actor": "table",
+          "params": {}
+        },
+        {
+          "action": "discard",
+          "actor": "table",
+          "params": {}
+        }
+      ],
+      "first_engine_difference_step": 2,
+      "first_registered_witness_step": 2,
+      "direct_engine_frames": [
+        {
+          "step": 0,
+          "allowed_reference_candidate": null,
+          "reason_reference_candidate": null,
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "discarded": [
+              0,
+              0
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 1,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "discarded": [
+              0,
+              0
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 2,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {
+            "table.state.discarded": [
+              5,
+              6
+            ],
+            "table.state.supply_wood": [
+              13,
+              14
+            ],
+            "table.state.wood": [
+              6,
+              5
+            ]
+          },
+          "registered_values_reference_candidate": {
+            "discarded": [
+              5,
+              6
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              true
+            ]
+          ]
+        }
+      ],
+      "modes": {
+        "A": {
+          "first_miss_stage_on_this_word": "no_endpoint_violation_of_given_obligations",
+          "input": {
+            "keys": [
+              "candidate",
+              "request"
+            ],
+            "sha256": "7cc839fdf6579cb010a28f8baa134ce9cf88a7b398fcb6f028c008a80badec6d",
+            "candidate_sha256": "192a982e02694f1a40565b8825eb2464dc6802b2a6bab013ef34b661e4cd3cbb",
+            "reference_sha256": null,
+            "candidate_invariants": [
+              "wood + foe_wood + supply_wood == 19",
+              "brick + victim + supply_brick == 19",
+              "(road and road_pieces == 12) or (not road and road_pieces == 13)",
+              "phase != 3 or forest"
+            ],
+            "request": {
+              "mode": "rules",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              }
+            }
+          },
+          "direct_terminal_observations": [],
+          "direct_terminal_observations_hit": false,
+          "automatic_run": {
+            "status": "PROVEN",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 34,
+            "transitions": 374,
+            "coverage": {
+              "invariant_0": 36,
+              "invariant_1": 36,
+              "invariant_2": 36,
+              "invariant_3": 36,
+              "deadlock": 34,
+              "closed_cycle": 34
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "2d3cd5f914cb443c7118f5f0c0a769df98a44ba71ddaf67d8eb196fa984a6cb1",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 2,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "f24d14631d99bd440b002dbec562056a426a78de3621d9afa5d43686d2cda42c",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "seven",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            }
+          ],
+          "automatic_warnings": [],
+          "registered_hit": false,
+          "frozen_packet_and_claims_reproduced": true
+        },
+        "B": {
+          "first_miss_stage_on_this_word": "no_endpoint_violation_of_given_obligations",
+          "input": {
+            "keys": [
+              "candidate",
+              "request"
+            ],
+            "sha256": "55d95ff1eec7b3fc9bd6c17dde85cc29fe39b310bc0641304f97752e1470f111",
+            "candidate_sha256": "192a982e02694f1a40565b8825eb2464dc6802b2a6bab013ef34b661e4cd3cbb",
+            "reference_sha256": null,
+            "candidate_invariants": [
+              "wood + foe_wood + supply_wood == 19",
+              "brick + victim + supply_brick == 19",
+              "(road and road_pieces == 12) or (not road and road_pieces == 13)",
+              "phase != 3 or forest"
+            ],
+            "request": {
+              "mode": "intent",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              },
+              "properties": [
+                {
+                  "id": "wood_stock",
+                  "kind": "resource_conservation",
+                  "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+                  "fields": [
+                    "wood",
+                    "foe_wood",
+                    "supply_wood"
+                  ]
+                },
+                {
+                  "id": "brick_stock",
+                  "kind": "resource_conservation",
+                  "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+                  "fields": [
+                    "brick",
+                    "victim",
+                    "supply_brick"
+                  ]
+                },
+                {
+                  "id": "exchange_result",
+                  "kind": "transition",
+                  "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+                  "action": "exchange",
+                  "expect": "post_wood == pre_wood - 4 and post_brick == pre_brick + 1"
+                },
+                {
+                  "id": "lay_road_result",
+                  "kind": "transition",
+                  "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+                  "action": "lay_road",
+                  "expect": "post_road and post_road_pieces == pre_road_pieces - 1"
+                }
+              ]
+            }
+          },
+          "direct_terminal_observations": [],
+          "direct_terminal_observations_hit": false,
+          "automatic_run": {
+            "status": "PROVEN",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 34,
+            "transitions": 374,
+            "coverage": {
+              "wood_stock": 35,
+              "brick_stock": 35,
+              "exchange_result": 6,
+              "lay_road_result": 4
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "2d3cd5f914cb443c7118f5f0c0a769df98a44ba71ddaf67d8eb196fa984a6cb1",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 2,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "f24d14631d99bd440b002dbec562056a426a78de3621d9afa5d43686d2cda42c",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "seven",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            }
+          ],
+          "automatic_warnings": [],
+          "registered_hit": false,
+          "frozen_packet_and_claims_reproduced": true
+        },
+        "C": {
+          "first_miss_stage_on_this_word": "observed_edition_difference_lacks_required_policy",
+          "input": {
+            "keys": [
+              "candidate",
+              "reference",
+              "request"
+            ],
+            "sha256": "a19283baf5b7284768e4d04ace0f8eee1f470902674ddb4db1f153deb44ec1a9",
+            "candidate_sha256": "192a982e02694f1a40565b8825eb2464dc6802b2a6bab013ef34b661e4cd3cbb",
+            "reference_sha256": "e368a24b44cb3612d874e71af08077c314b5d7f162384308c74d0308e4f2ddbc",
+            "candidate_invariants": [
+              "wood + foe_wood + supply_wood == 19",
+              "brick + victim + supply_brick == 19",
+              "(road and road_pieces == 12) or (not road and road_pieces == 13)",
+              "phase != 3 or forest"
+            ],
+            "request": {
+              "mode": "reference",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              },
+              "reference_policy": {
+                "required": [
+                  "permission",
+                  "terminal",
+                  "reward"
+                ]
+              }
+            }
+          },
+          "direct_terminal_observations": [
+            {
+              "property_id": "state.discarded",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": 5,
+              "actual": 6,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "seven",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "discard",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            },
+            {
+              "property_id": "state.supply_wood",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": 13,
+              "actual": 14,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "seven",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "discard",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            },
+            {
+              "property_id": "state.wood",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": 6,
+              "actual": 5,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "seven",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "discard",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            }
+          ],
+          "direct_terminal_observations_hit": false,
+          "automatic_run": {
+            "status": "NEEDS_INTENT",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 34,
+            "transitions": 374,
+            "coverage": {
+              "states": 36,
+              "permissions": 374
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "644612c6b3b8bf6ed6dcfeeaa949d437bc024cd58ae74a6924aaa6e9d2f5222e",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 2,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "cce4277bcc6167702916ad1b08f5552b409dd16b5a6d093978459956debd66a2",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "seven",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "state.discarded",
+                  "kind": "state",
+                  "actor": "table",
+                  "expected": 5,
+                  "actual": 6
+                },
+                {
+                  "property_id": "state.supply_wood",
+                  "kind": "state",
+                  "actor": "table",
+                  "expected": 13,
+                  "actual": 14
+                },
+                {
+                  "property_id": "state.wood",
+                  "kind": "state",
+                  "actor": "table",
+                  "expected": 6,
+                  "actual": 5
+                }
+              ]
+            }
+          ],
+          "automatic_warnings": [
+            {
+              "property_id": "state.discarded",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": 5,
+              "actual": 6,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "seven",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "discard",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            },
+            {
+              "property_id": "state.supply_wood",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": 13,
+              "actual": 14,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "seven",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "discard",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            },
+            {
+              "property_id": "state.wood",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": 6,
+              "actual": 5,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "seven",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "discard",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            }
+          ],
+          "registered_hit": false,
+          "frozen_packet_and_claims_reproduced": true
+        }
+      }
+    },
+    {
+      "pattern": "000",
+      "case_note": "At 500 points both editions end the game. Only the reference sets the winner to Bob. A and B require a winner to have at least 500 points; an unset winner satisfies that implication. C reports game_winner as an optional state difference.",
+      "id": "dadf453144420810",
+      "game": "uno",
+      "registered_truth": [
+        "terminal and bob_points == 500 and game_winner == 0"
+      ],
+      "moves": [
+        {
+          "action": "blue_two",
+          "actor": "table",
+          "params": {}
+        },
+        {
+          "action": "blue_skip",
+          "actor": "table",
+          "params": {}
+        },
+        {
+          "action": "score_bob",
+          "actor": "table",
+          "params": {}
+        }
+      ],
+      "first_engine_difference_step": 3,
+      "first_registered_witness_step": 3,
+      "direct_engine_frames": [
+        {
+          "step": 0,
+          "allowed_reference_candidate": null,
+          "reason_reference_candidate": null,
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "bob_points": [
+              449,
+              449
+            ],
+            "game_winner": [
+              0,
+              0
+            ],
+            "terminal": [
+              false,
+              false
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 1,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "bob_points": [
+              449,
+              449
+            ],
+            "game_winner": [
+              0,
+              0
+            ],
+            "terminal": [
+              false,
+              false
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 2,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {},
+          "registered_values_reference_candidate": {
+            "bob_points": [
+              449,
+              449
+            ],
+            "game_winner": [
+              0,
+              0
+            ],
+            "terminal": [
+              false,
+              false
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 3,
+          "allowed_reference_candidate": [
+            true,
+            true
+          ],
+          "reason_reference_candidate": [
+            "ALLOWED",
+            "ALLOWED"
+          ],
+          "state_differences_reference_candidate": {
+            "table.state.game_winner": [
+              2,
+              0
+            ]
+          },
+          "registered_values_reference_candidate": {
+            "bob_points": [
+              500,
+              500
+            ],
+            "game_winner": [
+              2,
+              0
+            ],
+            "terminal": [
+              true,
+              true
+            ]
+          },
+          "registered_truth_reference_candidate": [
+            [
+              false,
+              true
+            ]
+          ]
+        }
+      ],
+      "modes": {
+        "A": {
+          "first_miss_stage_on_this_word": "no_endpoint_violation_of_given_obligations",
+          "input": {
+            "keys": [
+              "candidate",
+              "request"
+            ],
+            "sha256": "27825c722aa6935f5de254d40e97e44f22dd6bec638766154377a1a40d8cc6e0",
+            "candidate_sha256": "4290eea83ad4adffd6f39c73691e5eedaf2ee2c3e1c5955b09a74e144dbe5c59",
+            "reference_sha256": null,
+            "candidate_invariants": [
+              "round_winner != 2 or b_cards == 0",
+              "round_winner != 3 or c_cards == 0",
+              "game_winner != 2 or bob_points >= 500",
+              "game_winner != 3 or cara_points >= 500",
+              "phase != 2 or b_cards >= 5",
+              "phase != 6 or round_winner != 0"
+            ],
+            "request": {
+              "mode": "rules",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              }
+            }
+          },
+          "direct_terminal_observations": [],
+          "direct_terminal_observations_hit": false,
+          "automatic_run": {
+            "status": "PROVEN",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 11,
+            "transitions": 88,
+            "coverage": {
+              "invariant_0": 11,
+              "invariant_1": 11,
+              "invariant_2": 11,
+              "invariant_3": 11,
+              "invariant_4": 11,
+              "invariant_5": 11,
+              "deadlock": 11,
+              "closed_cycle": 11
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "2d4bcbce2bd0aa3fa6e4f32db423ee7d06bed560d9c051e543e81d780b63a051",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 2,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "9a453297ab1663131aa966a82dd2435675c3d0510e4575b6560d0945798769a6",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "blue_two",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 3,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "295a0a8b4a8be5aeac1a965873ae7f1d5c544bf3c979fdd78e353458516cd871",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "blue_two",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "blue_skip",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            }
+          ],
+          "automatic_warnings": [],
+          "registered_hit": false,
+          "frozen_packet_and_claims_reproduced": true
+        },
+        "B": {
+          "first_miss_stage_on_this_word": "no_endpoint_violation_of_given_obligations",
+          "input": {
+            "keys": [
+              "candidate",
+              "request"
+            ],
+            "sha256": "f7ad97d633ab2d64e14dcffd8a3833d61dbf17485ba41e2566806c13a489933e",
+            "candidate_sha256": "4290eea83ad4adffd6f39c73691e5eedaf2ee2c3e1c5955b09a74e144dbe5c59",
+            "reference_sha256": null,
+            "candidate_invariants": [
+              "round_winner != 2 or b_cards == 0",
+              "round_winner != 3 or c_cards == 0",
+              "game_winner != 2 or bob_points >= 500",
+              "game_winner != 3 or cara_points >= 500",
+              "phase != 2 or b_cards >= 5",
+              "phase != 6 or round_winner != 0"
+            ],
+            "request": {
+              "mode": "intent",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              },
+              "properties": [
+                {
+                  "id": "round_winner_empty",
+                  "kind": "invariant",
+                  "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+                  "expect": "(round_winner != 2 or b_cards == 0) and (round_winner != 3 or c_cards == 0)"
+                },
+                {
+                  "id": "score_target",
+                  "kind": "invariant",
+                  "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+                  "expect": "(game_winner != 2 or bob_points >= 500) and (game_winner != 3 or cara_points >= 500)"
+                }
+              ]
+            }
+          },
+          "direct_terminal_observations": [],
+          "direct_terminal_observations_hit": false,
+          "automatic_run": {
+            "status": "PROVEN",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 11,
+            "transitions": 88,
+            "coverage": {
+              "round_winner_empty": 11,
+              "score_target": 11
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "2d4bcbce2bd0aa3fa6e4f32db423ee7d06bed560d9c051e543e81d780b63a051",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 2,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "9a453297ab1663131aa966a82dd2435675c3d0510e4575b6560d0945798769a6",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "blue_two",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 3,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "295a0a8b4a8be5aeac1a965873ae7f1d5c544bf3c979fdd78e353458516cd871",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "blue_two",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "blue_skip",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            }
+          ],
+          "automatic_warnings": [],
+          "registered_hit": false,
+          "frozen_packet_and_claims_reproduced": true
+        },
+        "C": {
+          "first_miss_stage_on_this_word": "observed_edition_difference_lacks_required_policy",
+          "input": {
+            "keys": [
+              "candidate",
+              "reference",
+              "request"
+            ],
+            "sha256": "b9d01097007c6be8977c127ac4c55671e61e3fe912e7d67c5cbb53ae8002ab72",
+            "candidate_sha256": "4290eea83ad4adffd6f39c73691e5eedaf2ee2c3e1c5955b09a74e144dbe5c59",
+            "reference_sha256": "2fce8c60ade80a65ab158e2ed5198f0a7ccaf26a23932682d4f8afd9ee3a875d",
+            "candidate_invariants": [
+              "round_winner != 2 or b_cards == 0",
+              "round_winner != 3 or c_cards == 0",
+              "game_winner != 2 or bob_points >= 500",
+              "game_winner != 3 or cara_points >= 500",
+              "phase != 2 or b_cards >= 5",
+              "phase != 6 or round_winner != 0"
+            ],
+            "request": {
+              "mode": "reference",
+              "bounds": {
+                "depth": 24,
+                "states": 12000,
+                "seconds": 3.0,
+                "transitions": 1000000
+              },
+              "reference_policy": {
+                "required": [
+                  "permission",
+                  "terminal",
+                  "reward"
+                ]
+              }
+            }
+          },
+          "direct_terminal_observations": [
+            {
+              "property_id": "state.game_winner",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": 2,
+              "actual": 0,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "blue_two",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "blue_skip",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "score_bob",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            }
+          ],
+          "direct_terminal_observations_hit": false,
+          "automatic_run": {
+            "status": "NEEDS_INTENT",
+            "reason": "reachable_state_space_exhausted",
+            "search_extent": "exhaustive",
+            "states": 11,
+            "transitions": 88,
+            "coverage": {
+              "states": 11,
+              "permissions": 88
+            }
+          },
+          "automatic_trace_by_step": [
+            {
+              "step": 1,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "02776acaefeaf66be19cde092fc7c7b5582c1b5e1df2490b5095add52418b628",
+              "auto_bfs_prefix": [],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 2,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "370234f72a5f600a2d3079fd9721a458411e8c3e65b7f14495f0a7f568bd6286",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "blue_two",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": []
+            },
+            {
+              "step": 3,
+              "direct_prefix_replayable": true,
+              "pre_world_sha256": "92b0efe13e959f89bfa450378bf01702cedbc24b51396d51644ced2fbeb97aec",
+              "auto_bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "blue_two",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "blue_skip",
+                  "params": {}
+                }
+              ],
+              "exact_prefix_and_move_attempted": true,
+              "same_world_and_move_attempted": true,
+              "raw_observations_before_retention": [
+                {
+                  "property_id": "state.game_winner",
+                  "kind": "state",
+                  "actor": "table",
+                  "expected": 2,
+                  "actual": 0
+                }
+              ]
+            }
+          ],
+          "automatic_warnings": [
+            {
+              "property_id": "state.game_winner",
+              "kind": "state",
+              "actor": "table",
+              "certainty": "NEEDS_INTENT",
+              "expected": 2,
+              "actual": 0,
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "blue_two",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "blue_skip",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "score_bob",
+                  "params": {}
+                }
+              ],
+              "registered_claim": null
+            }
+          ],
+          "registered_hit": false,
+          "frozen_packet_and_claims_reproduced": true
+        }
+      }
+    }
+  ],
+  "legacy_dev_registered_word_screen": {
+    "A": {
+      "baseline_misses": 38,
+      "replayed": 38,
+      "registered_hits_on_direct_replay": 0
+    },
+    "B": {
+      "baseline_misses": 44,
+      "replayed": 44,
+      "registered_hits_on_direct_replay": 0
+    },
+    "C": {
+      "baseline_misses": 42,
+      "replayed": 42,
+      "registered_hits_on_direct_replay": 0
+    }
+  }
+}
