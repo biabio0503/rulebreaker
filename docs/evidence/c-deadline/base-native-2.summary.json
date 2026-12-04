@@ -1,0 +1,589 @@
+{
+  "7.5ms/100000": {
+    "n": 64,
+    "modes": {
+      "off": {
+        "hits": 0,
+        "stops": {
+          "timeout": 64
+        },
+        "attempts": [
+          305,
+          349.0,
+          357
+        ],
+        "wall_ms": [
+          7.52013,
+          7.5387900000000005,
+          7.57925
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      },
+      "focused": {
+        "hits": 0,
+        "stops": {
+          "timeout": 64
+        },
+        "attempts": [
+          305,
+          342.0,
+          352
+        ],
+        "wall_ms": [
+          7.55825,
+          7.571045,
+          7.65017
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      }
+    },
+    "by_order": {
+      "off": {
+        "--": 32
+      },
+      "focused": {
+        "--": 32
+      }
+    }
+  },
+  "8ms/100000": {
+    "n": 64,
+    "modes": {
+      "off": {
+        "hits": 38,
+        "stops": {
+          "timeout": 64
+        },
+        "attempts": [
+          128,
+          370.0,
+          370
+        ],
+        "wall_ms": [
+          8.02496,
+          9.4194,
+          9.74137
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 7
+      },
+      "focused": {
+        "hits": 6,
+        "stops": {
+          "timeout": 64
+        },
+        "attempts": [
+          154,
+          364.5,
+          370
+        ],
+        "wall_ms": [
+          8.05663,
+          8.0785,
+          9.77254
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      }
+    },
+    "by_order": {
+      "off": {
+        "++": 3,
+        "--": 11,
+        "+-": 18
+      },
+      "focused": {
+        "--": 15,
+        "+-": 14,
+        "++": 3
+      }
+    }
+  },
+  "8.5ms/100000": {
+    "n": 64,
+    "modes": {
+      "off": {
+        "hits": 62,
+        "stops": {
+          "timeout": 64
+        },
+        "attempts": [
+          113,
+          370.0,
+          372
+        ],
+        "wall_ms": [
+          8.53558,
+          9.583585,
+          10.12696
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      },
+      "focused": {
+        "hits": 58,
+        "stops": {
+          "timeout": 64
+        },
+        "attempts": [
+          127,
+          370.0,
+          370
+        ],
+        "wall_ms": [
+          8.61279,
+          9.80673,
+          14.34475
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 1
+      }
+    },
+    "by_order": {
+      "off": {
+        "++": 28,
+        "+-": 3,
+        "-+": 1
+      },
+      "focused": {
+        "++": 29,
+        "--": 1,
+        "+-": 2
+      }
+    }
+  },
+  "9ms/100000": {
+    "n": 64,
+    "modes": {
+      "off": {
+        "hits": 61,
+        "stops": {
+          "depth_limit": 34,
+          "timeout": 30
+        },
+        "attempts": [
+          187,
+          384.0,
+          384
+        ],
+        "wall_ms": [
+          9.04725,
+          9.866935,
+          10.95875
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      },
+      "focused": {
+        "hits": 60,
+        "stops": {
+          "timeout": 62,
+          "depth_limit": 2
+        },
+        "attempts": [
+          112,
+          376.0,
+          384
+        ],
+        "wall_ms": [
+          9.07329,
+          9.93877,
+          14.58938
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 1
+      }
+    },
+    "by_order": {
+      "off": {
+        "++": 28,
+        "-+": 1,
+        "+-": 3
+      },
+      "focused": {
+        "++": 30,
+        "--": 1,
+        "-+": 1
+      }
+    }
+  },
+  "10ms/100000": {
+    "n": 64,
+    "modes": {
+      "off": {
+        "hits": 63,
+        "stops": {
+          "depth_limit": 63,
+          "timeout": 1
+        },
+        "attempts": [
+          85,
+          384.0,
+          384
+        ],
+        "wall_ms": [
+          9.60675,
+          9.857205,
+          10.56596
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      },
+      "focused": {
+        "hits": 59,
+        "stops": {
+          "depth_limit": 58,
+          "timeout": 6
+        },
+        "attempts": [
+          155,
+          384.0,
+          384
+        ],
+        "wall_ms": [
+          10.07325,
+          10.09444,
+          13.14329
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      }
+    },
+    "by_order": {
+      "off": {
+        "++": 32
+      },
+      "focused": {
+        "++": 27,
+        "+-": 4,
+        "--": 1
+      }
+    }
+  },
+  "12ms/100000": {
+    "n": 64,
+    "modes": {
+      "off": {
+        "hits": 63,
+        "stops": {
+          "depth_limit": 63,
+          "timeout": 1
+        },
+        "attempts": [
+          272,
+          384.0,
+          384
+        ],
+        "wall_ms": [
+          9.52862,
+          9.83354,
+          12.92729
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      },
+      "focused": {
+        "hits": 58,
+        "stops": {
+          "depth_limit": 58,
+          "timeout": 6
+        },
+        "attempts": [
+          243,
+          384.0,
+          384
+        ],
+        "wall_ms": [
+          12.07192,
+          12.087644999999998,
+          15.56267
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      }
+    },
+    "by_order": {
+      "off": {
+        "++": 30,
+        "+-": 2
+      },
+      "focused": {
+        "++": 28,
+        "+-": 3,
+        "--": 1
+      }
+    }
+  },
+  "13ms/100000": {
+    "n": 64,
+    "modes": {
+      "off": {
+        "hits": 63,
+        "stops": {
+          "depth_limit": 63,
+          "timeout": 1
+        },
+        "attempts": [
+          314,
+          384.0,
+          384
+        ],
+        "wall_ms": [
+          9.55471,
+          9.864415000000001,
+          13.95108
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      },
+      "focused": {
+        "hits": 64,
+        "stops": {
+          "depth_limit": 62,
+          "timeout": 2
+        },
+        "attempts": [
+          370,
+          384.0,
+          384
+        ],
+        "wall_ms": [
+          13.07192,
+          13.088375,
+          17.94408
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      }
+    },
+    "by_order": {
+      "off": {
+        "++": 32
+      },
+      "focused": {
+        "++": 31,
+        "-+": 1
+      }
+    }
+  },
+  "1000ms/369": {
+    "n": 12,
+    "modes": {
+      "off": {
+        "hits": 0,
+        "stops": {
+          "transition_limit": 12
+        },
+        "attempts": [
+          369,
+          369.0,
+          369
+        ],
+        "wall_ms": [
+          7.90346,
+          7.96602,
+          8.28154
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      },
+      "focused": {
+        "hits": 0,
+        "stops": {
+          "transition_limit": 12
+        },
+        "attempts": [
+          369,
+          369.0,
+          369
+        ],
+        "wall_ms": [
+          12.87229,
+          13.160145,
+          13.77542
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      }
+    },
+    "by_order": {
+      "off": {
+        "--": 6
+      },
+      "focused": {
+        "--": 6
+      }
+    }
+  },
+  "1000ms/370": {
+    "n": 12,
+    "modes": {
+      "off": {
+        "hits": 12,
+        "stops": {
+          "transition_limit": 12
+        },
+        "attempts": [
+          370,
+          370.0,
+          370
+        ],
+        "wall_ms": [
+          9.39612,
+          9.66954,
+          10.391
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      },
+      "focused": {
+        "hits": 12,
+        "stops": {
+          "transition_limit": 12
+        },
+        "attempts": [
+          370,
+          370.0,
+          370
+        ],
+        "wall_ms": [
+          14.38042,
+          14.815375,
+          20.20529
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      }
+    },
+    "by_order": {
+      "off": {
+        "++": 6
+      },
+      "focused": {
+        "++": 6
+      }
+    }
+  },
+  "1000ms/371": {
+    "n": 12,
+    "modes": {
+      "off": {
+        "hits": 12,
+        "stops": {
+          "transition_limit": 12
+        },
+        "attempts": [
+          371,
+          371.0,
+          371
+        ],
+        "wall_ms": [
+          9.44504,
+          9.61075,
+          10.15742
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      },
+      "focused": {
+        "hits": 12,
+        "stops": {
+          "transition_limit": 12
+        },
+        "attempts": [
+          371,
+          371.0,
+          371
+        ],
+        "wall_ms": [
+          14.52783,
+          14.791080000000001,
+          18.854
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      }
+    },
+    "by_order": {
+      "off": {
+        "++": 6
+      },
+      "focused": {
+        "++": 6
+      }
+    }
+  },
+  "1000ms/384": {
+    "n": 12,
+    "modes": {
+      "off": {
+        "hits": 12,
+        "stops": {
+          "depth_limit": 12
+        },
+        "attempts": [
+          384,
+          384.0,
+          384
+        ],
+        "wall_ms": [
+          9.67471,
+          9.84448,
+          10.71583
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      },
+      "focused": {
+        "hits": 12,
+        "stops": {
+          "depth_limit": 12
+        },
+        "attempts": [
+          384,
+          384.0,
+          384
+        ],
+        "wall_ms": [
+          14.915,
+          15.339205,
+          19.66542
+        ],
+        "discovered_ms": null,
+        "stored_ms": null,
+        "reached_unstored": 0
+      }
+    },
+    "by_order": {
+      "off": {
+        "++": 6
+      },
+      "focused": {
+        "++": 6
+      }
+    }
+  }
+}
