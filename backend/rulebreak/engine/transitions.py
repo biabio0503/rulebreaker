@@ -8,7 +8,7 @@ from itertools import product
 from typing import TypeVar, cast
 
 from rulebreak.dsl.compiler import Compiled
-from rulebreak.dsl.expressions import Scalar
+from rulebreak.dsl.expressions import Expr, Scalar
 from rulebreak.dsl.schema import (
     BoolField,
     Domain,
@@ -41,6 +41,18 @@ class _Rejected(ValueError):
     def __init__(self, reason: str, message: str):
         super().__init__(message)
         self.reason = reason
+
+
+class _ObservedValues(dict[str, Scalar]):
+    """Record names actually evaluated, including expression short-circuiting."""
+
+    def __init__(self, values: dict[str, Scalar]):
+        super().__init__(values)
+        self.reads: set[str] = set()
+
+    def __getitem__(self, name: str) -> Scalar:
+        self.reads.add(name)
+        return super().__getitem__(name)
 
 
 @dataclass(frozen=True, slots=True)
@@ -382,6 +394,60 @@ class Engine:
             )
             return Step(state, state, move, False, reason, str(exc), guard, rolled_back)
         return Step(state, after, move, True, "ALLOWED", "", guard, tuple(events))
+
+    def propagates_input(self, step: Step, owner: str, assertion: Expr) -> bool:
+        """Check for a common executed read between an assertion and a changed output."""
+        actor = step.move.actor
+        source = _ObservedValues(self._env(self.snapshot(step.before, owner), owner))
+        assertion.evaluate(source)
+        inputs = source.reads if owner == actor else source.reads & self._shared_fields
+        inputs = inputs - dict(step.move.params).keys()
+        if not inputs:
+            return False
+        before = self._env(self.snapshot(step.before, actor), actor)
+        after = self._env(self.snapshot(step.after, actor), actor)
+        env = _ObservedValues(before | dict(step.move.params))
+        index = self._action_index[step.move.action]
+        for i, event in enumerate(step.effects):
+            if not event.fired:
+                continue
+            if event.assignment:
+                output = event.assignment[0]
+            elif event.contribution_delta:
+                output, delta = event.contribution_delta[0]
+                if not delta:
+                    continue
+            elif event.reward_delta:
+                output = "reward"
+            else:
+                continue
+            if output in inputs or before[output] == after[output]:
+                continue
+            value_key = "add_reward" if output == "reward" else "value"
+            value = self.compiled.expressions[
+                ("actions", index, "effects", i, value_key)
+            ]
+            env.reads.clear()
+            value.evaluate(env)
+            if inputs & env.reads:
+                return True
+        return False
+
+    def rejection_site(self, step: Step) -> str | int:
+        """Classify a denied move by reason or its first false guard conjunct."""
+        if step.reason == "GUARD_FALSE":
+            move = step.move
+            guard = self.compiled.expressions[
+                ("actions", self._action_index[move.action], "guard")
+            ]
+            if guard.op == "and":
+                values = self._env(
+                    self.snapshot(step.before, move.actor), move.actor
+                ) | dict(move.params)
+                for i, clause in enumerate(guard.children):
+                    if not clause.evaluate(values):
+                        return i
+        return step.reason
 
     def replay(self, moves: Iterable[Move]) -> Trace:
         """Replay from the revision's initial state, recording every attempted step."""

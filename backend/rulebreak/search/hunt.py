@@ -11,9 +11,13 @@ from typing import Literal
 
 from rulebreak.dsl.expressions import Expr, Scalar
 from rulebreak.dsl.invariant_domains import alternative_domains, still_possible
-from rulebreak.engine import Engine, Move, State
+from rulebreak.engine import Engine, Move, State, Step
 
 from .progress import ForcedEdge, ProgressFinding, forced_cycle
+
+
+# Bound supplemental evidence separately from the search frontier.
+MAX_DEADLOCK_WITNESSES = 16
 
 
 @dataclass(frozen=True, slots=True)
@@ -122,6 +126,8 @@ class Node:
     policy_prefix: tuple[str, ...] | None
     schedule: tuple[str, ...]
 
+    continuing_violations: frozenset[str] = frozenset()
+
     def key(
         self, compare_rewards: bool
     ) -> State | tuple[State, bool, tuple[str, ...] | None, tuple[str, ...]]:
@@ -155,6 +161,8 @@ class Exploration:
         self.other: dict[Signature, Witness] = {}
         self.violations: dict[str, tuple[Move, ...]] = {}
         self.specific_violations: dict[str, tuple[Move, ...]] = {}
+        self.terminal_violations: dict[str, tuple[Move, ...]] = {}
+        self.finish_candidates: dict[str, tuple[str, Expr]] = {}
         self.domains = {
             f"{actor}.invariants.{i}": domains
             for i in range(len(engine.model.invariants))
@@ -169,11 +177,13 @@ class Exploration:
             engine.compiled.expressions[("terminal",)]
         )
         self.forced: dict[State, ForcedEdge] = {}
-        self.progress: dict[str, ProgressFinding] = {}
+        self.progress: dict[str, list[ProgressFinding]] = {}
+        self.deadlock_profiles: set[tuple[str | int, ...]] = set()
         self.depth = 0
         self.cutoff: str | None = None
 
     def observe(self, node: Node) -> None:
+        self.finish_candidates.clear()
         self.depth = max(self.depth, len(node.moves))
         for rule, observed in self.engine.invariant_failures(node.state):
             domains = self.domains.get(rule)
@@ -188,6 +198,21 @@ class Exploration:
             ):
                 self.specific_violations[rule] = node.moves
                 del self.domains[rule]
+                self.terminal_violations.pop(rule, None)
+
+            # Consider continuations of the selected breach while the same
+            # assertion is false. Keep its shorter proof for ordinary callers.
+            prefix = self.specific_violations.get(rule, self.violations[rule])
+            if (
+                self.check_progress
+                and prefix
+                and rule not in self.terminal_violations
+                and (node.moves == prefix or rule in node.continuing_violations)
+                and node.moves[: len(prefix)] == prefix
+            ):
+                actor, _, index = rule.split(".")
+                assertion = self.engine.compiled.expressions[("invariants", int(index))]
+                self.finish_candidates[rule] = (actor, assertion)
         if not self.compare_rewards:
             return
         normal = node.normal_only or node.policy_prefix in self.paths
@@ -201,6 +226,23 @@ class Exploration:
             if key not in target or reward > target[key].reward:
                 target[key] = Witness(node.moves, reward)
 
+    def observe_finish(self, child: Node, step: Step) -> None:
+        # A final move must carry an input of the broken rule into a *different*
+        # changed output. Merely remaining invalid at game end adds no evidence.
+        try:
+            if not all(
+                self.engine.terminal(child.state, a) for a in self.engine.actors
+            ):
+                return
+            failures = self.engine.invariants(child.state)
+        except ValueError:
+            # Ordinary observation/expansion owns errors and its depth boundary.
+            return
+        for rule in failures:
+            candidate = self.finish_candidates.get(rule)
+            if candidate and self.engine.propagates_input(step, *candidate):
+                self.terminal_violations.setdefault(rule, child.moves)
+
     def interrupted(self) -> bool:
         if self.cancelled and self.cancelled():
             self.cutoff = "CANCELLED"
@@ -212,6 +254,11 @@ class Exploration:
         first: ForcedEdge | None = None
         branching = False
         accepted = False
+        classify = (
+            self.check_progress and len(self.deadlock_profiles) < MAX_DEADLOCK_WITNESSES
+        )
+        denials: list[Step] = []
+        continuing = frozenset(self.finish_candidates)
         for move in self.engine.moves:
             if self.interrupted():
                 return
@@ -220,6 +267,8 @@ class Exploration:
                 if step.reason == "EVALUATION_ERROR":
                     self.cutoff = "PREDICATE_ERROR"
                     return
+                if classify and not accepted:
+                    denials.append(step)
                 continue
             accepted = True
             if self.check_progress and not branching:
@@ -243,28 +292,41 @@ class Exploration:
                 node.normal_only and move.action in self.normal_actions,
                 prefix,
                 schedule,
+                continuing,
             )
             key = child.key(self.compare_rewards)
-            if key in self.seen:
-                continue
-            if len(self.seen) >= self.bounds.max_states:
-                self.cutoff = "STATE_LIMIT"
-                return
-            self.seen.add(key)
-            self.queue.append(child)
+            if key not in self.seen:
+                if len(self.seen) >= self.bounds.max_states:
+                    self.cutoff = "STATE_LIMIT"
+                    return
+                self.seen.add(key)
+                self.queue.append(child)
+            if self.finish_candidates:
+                self.observe_finish(child, step)
 
         if first is not None and not branching:
             self.forced.setdefault(node.state, first)
         if (
-            self.check_progress
+            classify
             and not accepted
-            and "deadlock" not in self.progress
             # Some actors may have no declared moves. Check every actor view.
             and not all(self.engine.terminal(node.state, a) for a in self.engine.actors)
         ):
-            self.progress["deadlock"] = ProgressFinding(
-                "deadlock", "terminal", node.moves, ("terminal",)
-            )
+            witness = ProgressFinding("deadlock", "terminal", node.moves, ("terminal",))
+            first_deadlock = not self.deadlock_profiles
+            if first_deadlock:
+                # Its proof is complete even if classifying the denials times out.
+                self.progress["deadlock"] = [witness]
+            sites: list[str | int] = []
+            for denial in denials:
+                if self.interrupted():
+                    return
+                sites.append(self.engine.rejection_site(denial))
+            profile = tuple(sites)
+            if profile not in self.deadlock_profiles:
+                self.deadlock_profiles.add(profile)
+                if not first_deadlock:
+                    self.progress["deadlock"].append(witness)
 
     def run(self) -> Hunt:
         while self.queue and not self.interrupted():
@@ -279,7 +341,7 @@ class Exploration:
         if self.forced and not self.interrupted():
             cycle = forced_cycle(self.forced, self.bounds.depth, self.interrupted)
             if cycle:
-                self.progress["closed_cycle"] = cycle
+                self.progress["closed_cycle"] = [cycle]
         comparable = self.normal.keys() & self.other.keys()
         pairs = []
         for key in comparable:
@@ -309,9 +371,9 @@ class Exploration:
             len(comparable),
             len(self.other.keys() - self.normal.keys()),
             tuple(pairs),
-            self.violations | self.specific_violations,
+            self.violations | self.specific_violations | self.terminal_violations,
             self.normal,
-            tuple(self.progress.values()),
+            tuple(f for group in self.progress.values() for f in group),
             self.violations,
         )
 
