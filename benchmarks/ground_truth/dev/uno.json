@@ -1,0 +1,1674 @@
+[
+  {
+    "id": "74f61e26defd722f",
+    "role": "mutant",
+    "game": "uno",
+    "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+    "edition": "Mattel W2085-0629, English sheet ©2012, 108-card edition",
+    "split": "dev",
+    "sha256": "29f781e77ab7e0e3c84e6d56d3a0ea623831f78a5ca3365edbb578c965989323",
+    "title": "Unresolvable accepted penalty",
+    "edits": [
+      [
+        "actions.accept_four.effects",
+        []
+      ]
+    ],
+    "category": "A",
+    "level": 2,
+    "severity": "high",
+    "condition": "Bob accepts a Draw Four.",
+    "abnormal": "Bob may accept the same penalty repeatedly.",
+    "witness": [
+      "wild_blue",
+      "accept_four"
+    ],
+    "check": "allowed and cycle",
+    "fix": "Advance to the next eligible player after the draw.",
+    "family": "uno-penalty-acknowledgement",
+    "original_values": [
+      [
+        "actions.accept_four.effects",
+        [
+          {
+            "set": "phase",
+            "value": 2
+          },
+          {
+            "set": "b_cards",
+            "value": "b_cards + 4"
+          },
+          {
+            "set": "stock",
+            "value": "stock - 4"
+          },
+          {
+            "set": "b_value",
+            "value": "b_value + 10"
+          }
+        ]
+      ]
+    ],
+    "expected_detection": "Bob may accept the same penalty repeatedly.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "color": 1,
+          "a_cards": 2,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 52,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 2,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 2,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "6319c69801c009bc",
+    "role": "mutant",
+    "game": "uno",
+    "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+    "edition": "Mattel W2085-0629, English sheet ©2012, 108-card edition",
+    "split": "dev",
+    "sha256": "3b1ebc414a350dcc9fe529be76516fceafe8d387853da4b12a63c92713e6f2df",
+    "title": "Penalty duplicates stock cards",
+    "edits": [
+      [
+        "actions.accept_four.effects.2.value",
+        "stock"
+      ]
+    ],
+    "category": "B",
+    "level": 2,
+    "severity": "high",
+    "condition": "Bob draws four cards.",
+    "abnormal": "Four cards enter his hand while stock stays unchanged.",
+    "witness": [
+      "wild_blue",
+      "accept_four"
+    ],
+    "check": "b_cards == 5 and stock == 86",
+    "fix": "Debit the draw pile by the packet dealt.",
+    "family": "uno-packet-conservation",
+    "original_values": [
+      [
+        "actions.accept_four.effects.2.value",
+        "stock - 4"
+      ]
+    ],
+    "expected_detection": "Four cards enter his hand while stock stays unchanged.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "color": 1,
+          "a_cards": 2,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 52,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 2,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 5,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 2,
+          "b_value": 30,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "1b8dd41025048a2d",
+    "role": "mutant",
+    "game": "uno",
+    "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+    "edition": "Mattel W2085-0629, English sheet ©2012, 108-card edition",
+    "split": "dev",
+    "sha256": "7de5daeac6a51efcc314f45f0bb80a47d9d870ec4a0ccdf27a3d24983c0e06a1",
+    "title": "Round winner crowned before scoring",
+    "edits": [
+      [
+        "actions.blue_skip.effects",
+        [
+          {
+            "set": "phase",
+            "value": 4
+          },
+          {
+            "set": "b_cards",
+            "value": 0
+          },
+          {
+            "set": "b_value",
+            "value": 0
+          },
+          {
+            "set": "round_winner",
+            "value": 2
+          },
+          {
+            "set": "game_winner",
+            "value": 2
+          }
+        ]
+      ]
+    ],
+    "category": "C",
+    "level": 2,
+    "severity": "high",
+    "condition": "Bob discards his last card with 449 game points.",
+    "abnormal": "Bob is champion before points are counted.",
+    "witness": [
+      "blue_two",
+      "blue_skip"
+    ],
+    "check": "game_winner == 2 and bob_points == 449",
+    "fix": "Assign the game winner during settlement after checking the total.",
+    "family": "uno-round-versus-match",
+    "original_values": [
+      [
+        "actions.blue_skip.effects",
+        [
+          {
+            "set": "phase",
+            "value": 4
+          },
+          {
+            "set": "b_cards",
+            "value": 0
+          },
+          {
+            "set": "b_value",
+            "value": 0
+          },
+          {
+            "set": "round_winner",
+            "value": 2
+          }
+        ]
+      ]
+    ],
+    "expected_detection": "Bob is champion before points are counted.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "color": 1,
+          "a_cards": 2,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 52,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 50,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 0,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 50,
+          "b_value": 0,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 2,
+          "game_winner": 2,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "53ca67234bde7670",
+    "role": "mutant",
+    "game": "uno",
+    "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+    "edition": "Mattel W2085-0629, English sheet ©2012, 108-card edition",
+    "split": "dev",
+    "sha256": "6aac3edb749fc3ef8233ccf62e984be31086bce17e524436a24e92f10eda1c63",
+    "title": "Cara may discard during the response window",
+    "edits": [
+      [
+        "actions.blue_one.guard",
+        "phase <= 2 and color == 2"
+      ]
+    ],
+    "category": "D",
+    "level": 2,
+    "severity": "high",
+    "condition": "Bob has not yet accepted or challenged.",
+    "abnormal": "Cara ends the round before Bob responds.",
+    "witness": [
+      "wild_blue",
+      "blue_one"
+    ],
+    "check": "round_winner == 3 and b_cards == 1",
+    "fix": "Keep the next turn closed until the penalty is resolved.",
+    "family": "uno-response-window",
+    "original_values": [
+      [
+        "actions.blue_one.guard",
+        "phase == 2 and color == 2"
+      ]
+    ],
+    "expected_detection": "Cara ends the round before Bob responds.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "color": 1,
+          "a_cards": 2,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 52,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 2,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 5,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 1,
+          "c_cards": 0,
+          "stock": 86,
+          "a_value": 2,
+          "b_value": 20,
+          "c_value": 0,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 3,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "9f08300af1f2290a",
+    "role": "mutant",
+    "game": "uno",
+    "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+    "edition": "Mattel W2085-0629, English sheet ©2012, 108-card edition",
+    "split": "dev",
+    "sha256": "966f60b43797866bc925ac4580e6fc26139ca70e412405a83db8e4f596f2bb70",
+    "title": "Settlement disappears after Bob goes out",
+    "edits": [
+      [
+        "actions.blue_skip.effects.0.value",
+        0
+      ]
+    ],
+    "category": "E",
+    "level": 3,
+    "severity": "high",
+    "condition": "Bob empties his hand after Alice's blue two.",
+    "abnormal": "The state sends play back to Alice instead of scoring.",
+    "witness": [
+      "blue_two",
+      "blue_skip"
+    ],
+    "check": "round_winner == 2 and phase == 0",
+    "fix": "Route last-card play to the winner's scoring step.",
+    "family": "uno-settlement-routing",
+    "original_values": [
+      [
+        "actions.blue_skip.effects.0.value",
+        4
+      ]
+    ],
+    "expected_detection": "The state sends play back to Alice instead of scoring.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "color": 1,
+          "a_cards": 2,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 52,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 50,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 0,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 0,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 50,
+          "b_value": 0,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 2,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "dadf453144420810",
+    "role": "mutant",
+    "game": "uno",
+    "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+    "edition": "Mattel W2085-0629, English sheet ©2012, 108-card edition",
+    "split": "dev",
+    "sha256": "84bb7ff222e9d233f5a93b3998c82b494495b2002780159a1b8798c3d9d7fc56",
+    "title": "A player with exactly 500 must play another round",
+    "edits": [
+      [
+        "actions.score_bob.effects.2.if",
+        "bob_points + a_value + c_value > 500"
+      ]
+    ],
+    "category": "F",
+    "level": 4,
+    "severity": "high",
+    "condition": "Bob wins the round with opponents holding 51 points.",
+    "abnormal": "Bob's total is 500 and no champion is declared.",
+    "witness": [
+      "blue_two",
+      "blue_skip",
+      "score_bob"
+    ],
+    "check": "terminal and bob_points == 500 and game_winner == 0",
+    "fix": "Treat the 500 threshold as inclusive.",
+    "family": "uno-score-target",
+    "original_values": [
+      [
+        "actions.score_bob.effects.2.if",
+        "bob_points + a_value + c_value >= 500"
+      ]
+    ],
+    "expected_detection": "Bob's total is 500 and no champion is declared.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "color": 1,
+          "a_cards": 2,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 52,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 50,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 0,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 50,
+          "b_value": 0,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 2,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 0,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 50,
+          "b_value": 0,
+          "c_value": 1,
+          "bob_points": 500,
+          "cara_points": 468,
+          "round_winner": 2,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "b388345a74071483",
+    "role": "mutant",
+    "game": "uno",
+    "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+    "edition": "Mattel W2085-0629, English sheet ©2012, 108-card edition",
+    "split": "dev",
+    "sha256": "74cc623bf94b92c0ae9b6eade399894a60c52b3aa9d13102bf2884eac2c1de1e",
+    "title": "Challenged penalty cards disappear from round scoring",
+    "edits": [
+      [
+        "actions.challenge.effects.3.value",
+        "b_value + 10"
+      ]
+    ],
+    "category": "G",
+    "level": 5,
+    "severity": "high",
+    "condition": "Alice legally chooses blue; Bob challenges, loses and draws six; Cara goes out.",
+    "abnormal": "The last two drawn cards are excluded from the round tally.",
+    "witness": [
+      "wild_blue",
+      "challenge",
+      "blue_one",
+      "score_cara"
+    ],
+    "check": "terminal and b_cards == 7 and cara_points == 500",
+    "fix": "Include the full six-card packet's pips in the opponent's retained value.",
+    "family": "uno-challenge-round-tally",
+    "original_values": [
+      [
+        "actions.challenge.effects.3.value",
+        "b_value + 21"
+      ]
+    ],
+    "expected_detection": "The last two drawn cards are excluded from the round tally.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "color": 1,
+          "a_cards": 2,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 52,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 2,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 7,
+          "c_cards": 1,
+          "stock": 80,
+          "a_value": 2,
+          "b_value": 30,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 5,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 7,
+          "c_cards": 0,
+          "stock": 80,
+          "a_value": 2,
+          "b_value": 30,
+          "c_value": 0,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 3,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 7,
+          "c_cards": 0,
+          "stock": 80,
+          "a_value": 2,
+          "b_value": 30,
+          "c_value": 0,
+          "bob_points": 449,
+          "cara_points": 500,
+          "round_winner": 3,
+          "game_winner": 3,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "b9ae092df363aab7",
+    "role": "mutant",
+    "game": "uno",
+    "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+    "edition": "Mattel W2085-0629, English sheet ©2012, 108-card edition",
+    "split": "dev",
+    "sha256": "4fa6a942240b1a5b9da5084805fce69b5274ad009d74562576455ae14f739dd0",
+    "title": "A skipped player gets to empty his hand",
+    "edits": [
+      [
+        "actions.accept_four.effects.0.value",
+        3
+      ]
+    ],
+    "category": "G",
+    "level": 3,
+    "severity": "high",
+    "condition": "Alice changes color and Bob accepts the four-card penalty.",
+    "abnormal": "Bob takes the next turn and is treated as if his multi-card hand were empty.",
+    "witness": [
+      "wild_blue",
+      "accept_four",
+      "blue_skip"
+    ],
+    "check": "allowed and round_winner == 2 and prev_b_cards == 5",
+    "fix": "Advance beyond the penalized player and check last-card eligibility.",
+    "family": "uno-draw-and-skip",
+    "original_values": [
+      [
+        "actions.accept_four.effects.0.value",
+        2
+      ]
+    ],
+    "expected_detection": "Bob takes the next turn and is treated as if his multi-card hand were empty.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "color": 1,
+          "a_cards": 2,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 52,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 2,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 5,
+          "c_cards": 1,
+          "stock": 82,
+          "a_value": 2,
+          "b_value": 30,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 0,
+          "c_cards": 1,
+          "stock": 82,
+          "a_value": 2,
+          "b_value": 0,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 2,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "7ff6f9e6a6814836",
+    "role": "mutant",
+    "game": "uno",
+    "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+    "edition": "Mattel W2085-0629, English sheet ©2012, 108-card edition",
+    "split": "dev",
+    "sha256": "c11962821b5ccd240dcec7649eac704bb5921dbecd7d5a704c26ba4544bf69de",
+    "title": "Challenge charges the wrong hand after color selection",
+    "edits": [
+      [
+        "actions.challenge.effects.1.set",
+        "a_cards"
+      ],
+      [
+        "actions.challenge.effects.1.value",
+        "a_cards + 6"
+      ]
+    ],
+    "category": "G",
+    "level": 4,
+    "severity": "high",
+    "condition": "Alice held no red card but chose blue while keeping a blue two; Bob challenges.",
+    "abnormal": "Alice draws the cards owed by the unsuccessful challenger.",
+    "witness": [
+      "wild_blue",
+      "challenge"
+    ],
+    "check": "a_cards == 7 and b_cards == 1",
+    "fix": "Resolve against the prior discard color and debit the challenger on a legal Wild Draw Four.",
+    "family": "uno-hidden-hand-challenge",
+    "original_values": [
+      [
+        "actions.challenge.effects.1.set",
+        "b_cards"
+      ],
+      [
+        "actions.challenge.effects.1.value",
+        "b_cards + 6"
+      ]
+    ],
+    "expected_detection": "Alice draws the cards owed by the unsuccessful challenger.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "color": 1,
+          "a_cards": 2,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 52,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 2,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "color": 2,
+          "a_cards": 7,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 80,
+          "a_value": 2,
+          "b_value": 41,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "a6b2940ce7daa7f5",
+    "role": "mutant",
+    "game": "uno",
+    "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+    "edition": "Mattel W2085-0629, English sheet ©2012, 108-card edition",
+    "split": "dev",
+    "sha256": "e4c9bd0de2a67b24bbbf6563f7b2ea255c909a48c00a85632e48c52ebc69a7a1",
+    "title": "Skipped draw is charged as four instead of six",
+    "edits": [
+      [
+        "actions.challenge.effects.1.value",
+        "b_cards + 4"
+      ]
+    ],
+    "category": "F",
+    "level": 3,
+    "severity": "high",
+    "condition": "Bob unsuccessfully challenges a legal Draw Four.",
+    "abnormal": "The six-card packet removes six cards from stock but only four reach Bob.",
+    "witness": [
+      "wild_blue",
+      "challenge"
+    ],
+    "check": "b_cards == 5 and stock == 80",
+    "fix": "Add the two-card unsuccessful-challenge surcharge.",
+    "family": "uno-challenge-surcharge",
+    "original_values": [
+      [
+        "actions.challenge.effects.1.value",
+        "b_cards + 6"
+      ]
+    ],
+    "expected_detection": "The six-card packet removes six cards from stock but only four reach Bob.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "color": 1,
+          "a_cards": 2,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 52,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 2,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 5,
+          "c_cards": 1,
+          "stock": 80,
+          "a_value": 2,
+          "b_value": 41,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "724159404ce41b45",
+    "role": "control",
+    "game": "uno",
+    "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+    "edition": "Mattel W2085-0629, English sheet ©2012, 108-card edition",
+    "split": "dev",
+    "sha256": "796aa392129c9ad8e4fcff0f2b1f5591b1120591d8e9b317aee777e267c2b6fe",
+    "title": "Matching number does not forbid Wild Draw Four",
+    "edits": [],
+    "witness": [
+      "wild_blue",
+      "accept_four",
+      "blue_one",
+      "score_cara"
+    ],
+    "check": "terminal and cara_points == 500 and game_winner == 3",
+    "condition": "Blue two matches the printed number but not the prior color.",
+    "original_values": [],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "color": 1,
+          "a_cards": 2,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 52,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 2,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 5,
+          "c_cards": 1,
+          "stock": 82,
+          "a_value": 2,
+          "b_value": 30,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 5,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 5,
+          "c_cards": 0,
+          "stock": 82,
+          "a_value": 2,
+          "b_value": 30,
+          "c_value": 0,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 3,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 5,
+          "c_cards": 0,
+          "stock": 82,
+          "a_value": 2,
+          "b_value": 30,
+          "c_value": 0,
+          "bob_points": 449,
+          "cara_points": 500,
+          "round_winner": 3,
+          "game_winner": 3,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "74b560621414bbb6",
+    "role": "control",
+    "game": "uno",
+    "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+    "edition": "Mattel W2085-0629, English sheet ©2012, 108-card edition",
+    "split": "dev",
+    "sha256": "23b66e02efd89c5332d4bcc392fb9f5daf51637a526afbb7b0170276d2396e74",
+    "title": "An unsuccessful challenge draws six",
+    "edits": [
+      [
+        "state.phase.initial",
+        1
+      ],
+      [
+        "state.color.initial",
+        2
+      ],
+      [
+        "state.a_cards.initial",
+        1
+      ],
+      [
+        "state.a_value.initial",
+        2
+      ]
+    ],
+    "witness": [
+      "challenge"
+    ],
+    "check": "b_cards == 7 and b_value == 41 and stock == 80",
+    "condition": "Entry after Alice's Wild and color choice.",
+    "original_values": [
+      [
+        "state.phase.initial",
+        0
+      ],
+      [
+        "state.color.initial",
+        1
+      ],
+      [
+        "state.a_cards.initial",
+        2
+      ],
+      [
+        "state.a_value.initial",
+        52
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 1,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 2,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 7,
+          "c_cards": 1,
+          "stock": 80,
+          "a_value": 2,
+          "b_value": 41,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "c8880de2cf55a9f7",
+    "role": "control",
+    "game": "uno",
+    "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+    "edition": "Mattel W2085-0629, English sheet ©2012, 108-card edition",
+    "split": "dev",
+    "sha256": "7284e354ef27e13d8f6141eba91d79bcdbd0bacd287e113ee2201ea6cf669ff5",
+    "title": "Choosing blue does not retroactively invalidate a Wild",
+    "edits": [
+      [
+        "actions.challenge.guard",
+        "stock >= 6 and phase == 1"
+      ]
+    ],
+    "witness": [
+      "wild_blue",
+      "challenge",
+      "blue_one",
+      "score_cara"
+    ],
+    "check": "terminal and cara_points == 511",
+    "condition": "The challenger sees the relevant hand. The penalty values persist to scoring.",
+    "original_values": [
+      [
+        "actions.challenge.guard",
+        "phase == 1 and stock >= 6"
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "color": 1,
+          "a_cards": 2,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 52,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 2,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 7,
+          "c_cards": 1,
+          "stock": 80,
+          "a_value": 2,
+          "b_value": 41,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 5,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 7,
+          "c_cards": 0,
+          "stock": 80,
+          "a_value": 2,
+          "b_value": 41,
+          "c_value": 0,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 3,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 7,
+          "c_cards": 0,
+          "stock": 80,
+          "a_value": 2,
+          "b_value": 41,
+          "c_value": 0,
+          "bob_points": 449,
+          "cara_points": 511,
+          "round_winner": 3,
+          "game_winner": 3,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "86119abae8a98494",
+    "role": "control",
+    "game": "uno",
+    "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+    "edition": "Mattel W2085-0629, English sheet ©2012, 108-card edition",
+    "split": "dev",
+    "sha256": "d0e7ed8c3b8521d7122a2695cb848042b1130b374349bf1dc8c07254955d0e7d",
+    "title": "Round can end below the match threshold",
+    "edits": [
+      [
+        "state.bob_points.initial",
+        0
+      ],
+      [
+        "state.cara_points.initial",
+        0
+      ]
+    ],
+    "witness": [
+      "blue_two",
+      "blue_skip",
+      "score_bob"
+    ],
+    "check": "terminal and round_winner == 2 and bob_points == 51 and game_winner == 0",
+    "condition": "First-round scores start at zero.",
+    "original_values": [
+      [
+        "state.bob_points.initial",
+        449
+      ],
+      [
+        "state.cara_points.initial",
+        468
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "color": 1,
+          "a_cards": 2,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 52,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 0,
+          "cara_points": 0,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 50,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 0,
+          "cara_points": 0,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 0,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 50,
+          "b_value": 0,
+          "c_value": 1,
+          "bob_points": 0,
+          "cara_points": 0,
+          "round_winner": 2,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "color": 2,
+          "a_cards": 1,
+          "b_cards": 0,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 50,
+          "b_value": 0,
+          "c_value": 1,
+          "bob_points": 51,
+          "cara_points": 0,
+          "round_winner": 2,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "62a556c5b81611d9",
+    "role": "control",
+    "game": "uno",
+    "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+    "edition": "Mattel W2085-0629, English sheet ©2012, 108-card edition",
+    "split": "dev",
+    "sha256": "a50f6931a9e746a4a06fd88446a04b70d817cf52a8219d9dd27e3bacd9bcf8eb",
+    "title": "Previously matching color excludes the legal Wild action",
+    "edits": [
+      [
+        "state.color.initial",
+        2
+      ]
+    ],
+    "witness": [
+      "wild_blue"
+    ],
+    "check": "not allowed and a_cards == 2",
+    "condition": "Alternate last discard Blue 2; Alice also holds Blue 2. The legal-play slice excludes bluffing.",
+    "original_values": [
+      [
+        "state.color.initial",
+        1
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      false
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "color": 2,
+          "a_cards": 2,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 52,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 0,
+          "color": 2,
+          "a_cards": 2,
+          "b_cards": 1,
+          "c_cards": 1,
+          "stock": 86,
+          "a_value": 52,
+          "b_value": 20,
+          "c_value": 1,
+          "bob_points": 449,
+          "cara_points": 468,
+          "round_winner": 0,
+          "game_winner": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  }
+]

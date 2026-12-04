@@ -1,0 +1,635 @@
+[
+  {
+    "id": "06a80cf2db25c461",
+    "game": "othello",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "0a46c05b97e79d29",
+    "game": "monopoly",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "1237a5772339db7f",
+    "game": "catan",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "18c0b5e9a9a55e1f",
+    "game": "connect-four",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 1,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "1b45a66801a9b0e4",
+    "game": "splendor",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 3,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "21cd5c152734f555",
+    "game": "connect-four",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 5,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "2c89d741bbb9145b",
+    "game": "catan",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 6,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "38329682944805f6",
+    "game": "monopoly",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 1,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "3cf3155ede93dc19",
+    "game": "splendor",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 4,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "3e5d5b8afb2a4afa",
+    "game": "splendor",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 5,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "42cbb87a5e4c3f5c",
+    "game": "connect-four",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 1,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "53ca67234bde7670",
+    "game": "uno",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "5ead7ac3b679c3d6",
+    "game": "splendor",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 5,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "60e54fdd73630b11",
+    "game": "connect-four",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "6319c69801c009bc",
+    "game": "uno",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "74f61e26defd722f",
+    "game": "uno",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "7f4fc1521b34098e",
+    "game": "othello",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 1,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "801d861ecbc952dd",
+    "game": "monopoly",
+    "reason": "필수 행동의 거부를 증인으로 표현하지 못함",
+    "reference_witness_length": 4,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "9166396d55c7f72a",
+    "game": "othello",
+    "reason": "경고 경로와 정답 현상이 일치하지 않음",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": [
+      {
+        "identified": false,
+        "rule": "table.invariants.3",
+        "kind": "invariant",
+        "matched": false,
+        "replayed": true
+      },
+      {
+        "identified": false,
+        "rule": "terminal",
+        "kind": "deadlock",
+        "matched": false,
+        "replayed": true
+      }
+    ]
+  },
+  {
+    "id": "97f9eb94933352d1",
+    "game": "connect-four",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "a6b2940ce7daa7f5",
+    "game": "uno",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "b0dd7d6921d77b11",
+    "game": "connect-four",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 1,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "b388345a74071483",
+    "game": "uno",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 4,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "b9ae092df363aab7",
+    "game": "uno",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 3,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "d36a65289f71edcd",
+    "game": "othello",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "dadf453144420810",
+    "game": "uno",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 3,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "db98998cc3034785",
+    "game": "splendor",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 7,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "dd505c32047f2f6f",
+    "game": "connect-four",
+    "reason": "필수 행동의 거부를 증인으로 표현하지 못함",
+    "reference_witness_length": 3,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "df684a07c6470074",
+    "game": "connect-four",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 1,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "e5ece690feeba5e4",
+    "game": "catan",
+    "reason": "경고 경로와 정답 현상이 일치하지 않음",
+    "reference_witness_length": 7,
+    "invariant_failures_on_reference_witness": [
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        2
+      ]
+    ],
+    "claims": [
+      {
+        "identified": false,
+        "rule": "table.invariants.2",
+        "kind": "invariant",
+        "matched": false,
+        "replayed": true
+      }
+    ]
+  },
+  {
+    "id": "f19edc260656221a",
+    "game": "catan",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 3,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "f8120dc5036101bb",
+    "game": "catan",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 1,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "006ce0cdf3fa50c0",
+    "game": "coup",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 5,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "07f12bb445ea4fea",
+    "game": "coup",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 5,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "091c9d7044648ffc",
+    "game": "love-letter",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "1c89ae59fd3afdab",
+    "game": "coup",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 4,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "504969ed287b4e81",
+    "game": "coup",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 3,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "5e1b3c400ef8d779",
+    "game": "coup",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 4,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "6683b03de69e7e01",
+    "game": "love-letter",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "88291f5646f1330d",
+    "game": "love-letter",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 3,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "9459a44b55fc44a0",
+    "game": "love-letter",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "9d6049d273bfc415",
+    "game": "coup",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 4,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "b6fa46ef1cffed34",
+    "game": "love-letter",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "c08df1853f1a206a",
+    "game": "love-letter",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 4,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "c170783bbe0be925",
+    "game": "coup",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 1,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "c5128d9bac1319c5",
+    "game": "coup",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 5,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "c6a50da2b418942f",
+    "game": "coup",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 4,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "e8f729d6ddbb66e1",
+    "game": "coup",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 3,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "040ce4ffe55cf331",
+    "game": "lost-cities",
+    "reason": "경고 경로와 정답 현상이 일치하지 않음",
+    "reference_witness_length": 5,
+    "invariant_failures_on_reference_witness": [
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ]
+    ],
+    "claims": [
+      {
+        "identified": false,
+        "rule": "table.invariants.4",
+        "kind": "invariant",
+        "matched": false,
+        "replayed": true
+      }
+    ]
+  },
+  {
+    "id": "0ace209294ad5098",
+    "game": "six-nimmt",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "0f03340319ed11b5",
+    "game": "six-nimmt",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "1fccc69f99156f61",
+    "game": "lost-cities",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 1,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "207a1eb1caff68c2",
+    "game": "six-nimmt",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 8,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "2b30ffdf7ebf324c",
+    "game": "six-nimmt",
+    "reason": "경고 경로와 정답 현상이 일치하지 않음",
+    "reference_witness_length": 4,
+    "invariant_failures_on_reference_witness": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "claims": [
+      {
+        "identified": false,
+        "rule": "table.invariants.1",
+        "kind": "invariant",
+        "matched": false,
+        "replayed": true
+      },
+      {
+        "identified": false,
+        "rule": "table.invariants.0",
+        "kind": "invariant",
+        "matched": false,
+        "replayed": true
+      },
+      {
+        "identified": false,
+        "rule": "terminal",
+        "kind": "deadlock",
+        "matched": false,
+        "replayed": true
+      }
+    ]
+  },
+  {
+    "id": "2e9f3aedc146289c",
+    "game": "six-nimmt",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "3875ec54790a1894",
+    "game": "lost-cities",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "40dd34a10b3c9276",
+    "game": "lost-cities",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 5,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "72e6620578b794ff",
+    "game": "six-nimmt",
+    "reason": "필수 행동의 거부를 증인으로 표현하지 못함",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "825117616c69428d",
+    "game": "six-nimmt",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 3,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "8d9d3ef88f10a2ce",
+    "game": "lost-cities",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "c89277239ead148c",
+    "game": "lost-cities",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 5,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "ceabb3a69f292854",
+    "game": "lost-cities",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 6,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "d5e5045c3eb143e9",
+    "game": "six-nimmt",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 3,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "e7d84946e7114370",
+    "game": "lost-cities",
+    "reason": "경고 경로와 정답 현상이 일치하지 않음",
+    "reference_witness_length": 5,
+    "invariant_failures_on_reference_witness": [
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        3
+      ]
+    ],
+    "claims": [
+      {
+        "identified": false,
+        "rule": "table.invariants.3",
+        "kind": "invariant",
+        "matched": false,
+        "replayed": true
+      }
+    ]
+  },
+  {
+    "id": "f53979de16238c14",
+    "game": "six-nimmt",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 2,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "f89e9bfc2ef034a4",
+    "game": "lost-cities",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 5,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  },
+  {
+    "id": "ff879a0cca534187",
+    "game": "lost-cities",
+    "reason": "도달한 오동작을 구별하는 검사 조건 부재",
+    "reference_witness_length": 5,
+    "invariant_failures_on_reference_witness": [],
+    "claims": []
+  }
+]

@@ -1,0 +1,4599 @@
+[
+  {
+    "id": "042782a3e239067f",
+    "role": "mutant",
+    "game": "six-nimmt",
+    "source": "https://blog.amigo-spiele.de/content/ap/rule/04910-GB-AmigoRule.pdf",
+    "edition": "AMIGO English base game, item 04910, version 2.10, copyright 1994/2011",
+    "split": "final",
+    "sha256": "2751a083d3fe0b77ed4336be345738cd2270de9f0e6621a11faaf7470196751a",
+    "title": "Reveal resolves in seating order",
+    "family": "reveal-seat-ranking",
+    "edits": [
+      [
+        "actions.reveal_5_58_57.effects.5.value",
+        58
+      ],
+      [
+        "actions.reveal_5_58_57.effects.6.value",
+        2
+      ],
+      [
+        "actions.reveal_5_58_57.effects.7.value",
+        1
+      ],
+      [
+        "actions.reveal_5_58_57.effects.8.value",
+        57
+      ],
+      [
+        "actions.reveal_5_58_57.effects.9.value",
+        3
+      ],
+      [
+        "actions.reveal_5_58_57.effects.10.value",
+        1
+      ],
+      [
+        "actions.reveal_5_71_57.effects.5.value",
+        71
+      ],
+      [
+        "actions.reveal_5_71_57.effects.6.value",
+        2
+      ],
+      [
+        "actions.reveal_5_71_57.effects.7.value",
+        1
+      ],
+      [
+        "actions.reveal_5_71_57.effects.8.value",
+        57
+      ],
+      [
+        "actions.reveal_5_71_57.effects.9.value",
+        3
+      ],
+      [
+        "actions.reveal_5_71_57.effects.10.value",
+        1
+      ],
+      [
+        "actions.reveal_56_58_57.effects.5.value",
+        58
+      ],
+      [
+        "actions.reveal_56_58_57.effects.6.value",
+        2
+      ],
+      [
+        "actions.reveal_56_58_57.effects.7.value",
+        1
+      ],
+      [
+        "actions.reveal_56_58_57.effects.8.value",
+        57
+      ],
+      [
+        "actions.reveal_56_58_57.effects.9.value",
+        3
+      ],
+      [
+        "actions.reveal_56_58_57.effects.10.value",
+        1
+      ],
+      [
+        "actions.reveal_56_71_57.effects.5.value",
+        71
+      ],
+      [
+        "actions.reveal_56_71_57.effects.6.value",
+        2
+      ],
+      [
+        "actions.reveal_56_71_57.effects.7.value",
+        1
+      ],
+      [
+        "actions.reveal_56_71_57.effects.8.value",
+        57
+      ],
+      [
+        "actions.reveal_56_71_57.effects.9.value",
+        3
+      ],
+      [
+        "actions.reveal_56_71_57.effects.10.value",
+        1
+      ],
+      [
+        "actions.reveal_next.effects.2.value",
+        68
+      ],
+      [
+        "actions.reveal_next.effects.3.value",
+        1
+      ],
+      [
+        "actions.reveal_next.effects.4.value",
+        1
+      ],
+      [
+        "actions.reveal_next.effects.5.value",
+        4
+      ],
+      [
+        "actions.reveal_next.effects.6.value",
+        2
+      ],
+      [
+        "actions.reveal_next.effects.7.value",
+        1
+      ],
+      [
+        "actions.reveal_next.effects.8.value",
+        59
+      ],
+      [
+        "actions.reveal_next.effects.9.value",
+        3
+      ],
+      [
+        "actions.reveal_next.effects.10.value",
+        1
+      ]
+    ],
+    "category": "E",
+    "level": 2,
+    "severity": "high",
+    "condition": "North reveals 56, East 58 and West 57.",
+    "abnormal": "East's 58 is queued ahead of West's 57.",
+    "witness": [
+      "reveal_56_58_57"
+    ],
+    "check": "left == 3 and second == 58 and third == 57",
+    "fix": "Sort paired values and their owners by number before assigning positions.",
+    "original_values": [
+      [
+        "actions.reveal_5_58_57.effects.5.value",
+        57
+      ],
+      [
+        "actions.reveal_5_58_57.effects.6.value",
+        3
+      ],
+      [
+        "actions.reveal_5_58_57.effects.7.value",
+        1
+      ],
+      [
+        "actions.reveal_5_58_57.effects.8.value",
+        58
+      ],
+      [
+        "actions.reveal_5_58_57.effects.9.value",
+        2
+      ],
+      [
+        "actions.reveal_5_58_57.effects.10.value",
+        1
+      ],
+      [
+        "actions.reveal_5_71_57.effects.5.value",
+        57
+      ],
+      [
+        "actions.reveal_5_71_57.effects.6.value",
+        3
+      ],
+      [
+        "actions.reveal_5_71_57.effects.7.value",
+        1
+      ],
+      [
+        "actions.reveal_5_71_57.effects.8.value",
+        71
+      ],
+      [
+        "actions.reveal_5_71_57.effects.9.value",
+        2
+      ],
+      [
+        "actions.reveal_5_71_57.effects.10.value",
+        1
+      ],
+      [
+        "actions.reveal_56_58_57.effects.5.value",
+        57
+      ],
+      [
+        "actions.reveal_56_58_57.effects.6.value",
+        3
+      ],
+      [
+        "actions.reveal_56_58_57.effects.7.value",
+        1
+      ],
+      [
+        "actions.reveal_56_58_57.effects.8.value",
+        58
+      ],
+      [
+        "actions.reveal_56_58_57.effects.9.value",
+        2
+      ],
+      [
+        "actions.reveal_56_58_57.effects.10.value",
+        1
+      ],
+      [
+        "actions.reveal_56_71_57.effects.5.value",
+        57
+      ],
+      [
+        "actions.reveal_56_71_57.effects.6.value",
+        3
+      ],
+      [
+        "actions.reveal_56_71_57.effects.7.value",
+        1
+      ],
+      [
+        "actions.reveal_56_71_57.effects.8.value",
+        71
+      ],
+      [
+        "actions.reveal_56_71_57.effects.9.value",
+        2
+      ],
+      [
+        "actions.reveal_56_71_57.effects.10.value",
+        1
+      ],
+      [
+        "actions.reveal_next.effects.2.value",
+        4
+      ],
+      [
+        "actions.reveal_next.effects.3.value",
+        2
+      ],
+      [
+        "actions.reveal_next.effects.4.value",
+        1
+      ],
+      [
+        "actions.reveal_next.effects.5.value",
+        59
+      ],
+      [
+        "actions.reveal_next.effects.6.value",
+        3
+      ],
+      [
+        "actions.reveal_next.effects.7.value",
+        1
+      ],
+      [
+        "actions.reveal_next.effects.8.value",
+        68
+      ],
+      [
+        "actions.reveal_next.effects.9.value",
+        1
+      ],
+      [
+        "actions.reveal_next.effects.10.value",
+        1
+      ]
+    ],
+    "expected_detection": "East's 58 is queued ahead of West's 57.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "batch": 0,
+          "left": 0,
+          "placed": 0,
+          "collected": 0,
+          "card": 0,
+          "second": 0,
+          "third": 0,
+          "owner": 0,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 0,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 3,
+          "placed": 0,
+          "collected": 0,
+          "card": 56,
+          "second": 58,
+          "third": 57,
+          "owner": 1,
+          "second_owner": 2,
+          "third_owner": 3,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 1,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "2e9f3aedc146289c",
+    "role": "mutant",
+    "game": "six-nimmt",
+    "source": "https://blog.amigo-spiele.de/content/ap/rule/04910-GB-AmigoRule.pdf",
+    "edition": "AMIGO English base game, item 04910, version 2.10, copyright 1994/2011",
+    "split": "final",
+    "sha256": "e9214f699b0be2dd95000a624fdfd2983ea8ba0b7b888528010306a69e56f034",
+    "title": "Use the farthest lower endpoint",
+    "family": "reversed-lower-predecessor",
+    "edits": [
+      [
+        "actions.append_0.guard",
+        "left > 0 and card > tip0 and (card <= tip1 or tip1 > tip0) and (card <= tip2 or tip2 > tip0) and (card <= tip3 or tip3 > tip0) and len0 < 5"
+      ],
+      [
+        "actions.collect_0.guard",
+        "left > 0 and card > tip0 and (card <= tip1 or tip1 > tip0) and (card <= tip2 or tip2 > tip0) and (card <= tip3 or tip3 > tip0) and len0 == 5"
+      ],
+      [
+        "actions.append_1.guard",
+        "left > 0 and card > tip1 and (card <= tip0 or tip0 > tip1) and (card <= tip2 or tip2 > tip1) and (card <= tip3 or tip3 > tip1) and len1 < 5"
+      ],
+      [
+        "actions.collect_1.guard",
+        "left > 0 and card > tip1 and (card <= tip0 or tip0 > tip1) and (card <= tip2 or tip2 > tip1) and (card <= tip3 or tip3 > tip1) and len1 == 5"
+      ],
+      [
+        "actions.append_2.guard",
+        "left > 0 and card > tip2 and (card <= tip0 or tip0 > tip2) and (card <= tip1 or tip1 > tip2) and (card <= tip3 or tip3 > tip2) and len2 < 5"
+      ],
+      [
+        "actions.collect_2.guard",
+        "left > 0 and card > tip2 and (card <= tip0 or tip0 > tip2) and (card <= tip1 or tip1 > tip2) and (card <= tip3 or tip3 > tip2) and len2 == 5"
+      ],
+      [
+        "actions.append_3.guard",
+        "left > 0 and card > tip3 and (card <= tip0 or tip0 > tip3) and (card <= tip1 or tip1 > tip3) and (card <= tip2 or tip2 > tip3) and len3 < 5"
+      ],
+      [
+        "actions.collect_3.guard",
+        "left > 0 and card > tip3 and (card <= tip0 or tip0 > tip3) and (card <= tip1 or tip1 > tip3) and (card <= tip2 or tip2 > tip3) and len3 == 5"
+      ]
+    ],
+    "category": "D",
+    "level": 2,
+    "severity": "high",
+    "condition": "Both 11 and 55 are lower than 56.",
+    "abnormal": "56 enters the row ending at 11 although 55 qualifies.",
+    "witness": [
+      "reveal_56_58_57",
+      "append_0"
+    ],
+    "check": "allowed and tip0 == 56 and tip1 == 55",
+    "fix": "Maximize the endpoint among rows ending below the card.",
+    "original_values": [
+      [
+        "actions.append_0.guard",
+        "left > 0 and card > tip0 and (card <= tip1 or tip1 < tip0) and (card <= tip2 or tip2 < tip0) and (card <= tip3 or tip3 < tip0) and len0 < 5"
+      ],
+      [
+        "actions.collect_0.guard",
+        "left > 0 and card > tip0 and (card <= tip1 or tip1 < tip0) and (card <= tip2 or tip2 < tip0) and (card <= tip3 or tip3 < tip0) and len0 == 5"
+      ],
+      [
+        "actions.append_1.guard",
+        "left > 0 and card > tip1 and (card <= tip0 or tip0 < tip1) and (card <= tip2 or tip2 < tip1) and (card <= tip3 or tip3 < tip1) and len1 < 5"
+      ],
+      [
+        "actions.collect_1.guard",
+        "left > 0 and card > tip1 and (card <= tip0 or tip0 < tip1) and (card <= tip2 or tip2 < tip1) and (card <= tip3 or tip3 < tip1) and len1 == 5"
+      ],
+      [
+        "actions.append_2.guard",
+        "left > 0 and card > tip2 and (card <= tip0 or tip0 < tip2) and (card <= tip1 or tip1 < tip2) and (card <= tip3 or tip3 < tip2) and len2 < 5"
+      ],
+      [
+        "actions.collect_2.guard",
+        "left > 0 and card > tip2 and (card <= tip0 or tip0 < tip2) and (card <= tip1 or tip1 < tip2) and (card <= tip3 or tip3 < tip2) and len2 == 5"
+      ],
+      [
+        "actions.append_3.guard",
+        "left > 0 and card > tip3 and (card <= tip0 or tip0 < tip3) and (card <= tip1 or tip1 < tip3) and (card <= tip2 or tip2 < tip3) and len3 < 5"
+      ],
+      [
+        "actions.collect_3.guard",
+        "left > 0 and card > tip3 and (card <= tip0 or tip0 < tip3) and (card <= tip1 or tip1 < tip3) and (card <= tip2 or tip2 < tip3) and len3 == 5"
+      ]
+    ],
+    "expected_detection": "56 enters the row ending at 11 although 55 qualifies.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "batch": 0,
+          "left": 0,
+          "placed": 0,
+          "collected": 0,
+          "card": 0,
+          "second": 0,
+          "third": 0,
+          "owner": 0,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 0,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 3,
+          "placed": 0,
+          "collected": 0,
+          "card": 56,
+          "second": 57,
+          "third": 58,
+          "owner": 1,
+          "second_owner": 3,
+          "third_owner": 2,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 1,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 2,
+          "placed": 1,
+          "collected": 0,
+          "card": 57,
+          "second": 58,
+          "third": 0,
+          "owner": 3,
+          "second_owner": 2,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 0,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 56,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 3,
+          "bulls0": 9,
+          "end_marks0": 1,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "0f03340319ed11b5",
+    "role": "mutant",
+    "game": "six-nimmt",
+    "source": "https://blog.amigo-spiele.de/content/ap/rule/04910-GB-AmigoRule.pdf",
+    "edition": "AMIGO English base game, item 04910, version 2.10, copyright 1994/2011",
+    "split": "final",
+    "sha256": "e2322323fe94602a86f38480f80e1042df8acd7863c12cb9bd9852f9dfa08b6f",
+    "title": "Skip the full closest row",
+    "family": "ignore-full-predecessor",
+    "edits": [
+      [
+        "actions.append_0.guard",
+        "left > 0 and card > tip0 and (card <= tip1 or tip1 < tip0 or len1 == 5) and (card <= tip2 or tip2 < tip0 or len2 == 5) and (card <= tip3 or tip3 < tip0 or len3 == 5) and len0 < 5"
+      ],
+      [
+        "actions.collect_0.guard",
+        "left > 0 and card > tip0 and ((card <= tip1 or tip1 < tip0) and (card <= tip1 or len1 == 5)) and ((card <= tip2 or tip2 < tip0) and (card <= tip2 or len2 == 5)) and ((card <= tip3 or tip3 < tip0) and (card <= tip3 or len3 == 5)) and len0 == 5"
+      ],
+      [
+        "actions.append_1.guard",
+        "left > 0 and card > tip1 and (card <= tip0 or tip0 < tip1 or len0 == 5) and (card <= tip2 or tip2 < tip1 or len2 == 5) and (card <= tip3 or tip3 < tip1 or len3 == 5) and len1 < 5"
+      ],
+      [
+        "actions.collect_1.guard",
+        "left > 0 and card > tip1 and ((card <= tip0 or tip0 < tip1) and (card <= tip0 or len0 == 5)) and ((card <= tip2 or tip2 < tip1) and (card <= tip2 or len2 == 5)) and ((card <= tip3 or tip3 < tip1) and (card <= tip3 or len3 == 5)) and len1 == 5"
+      ],
+      [
+        "actions.append_2.guard",
+        "left > 0 and card > tip2 and (card <= tip0 or tip0 < tip2 or len0 == 5) and (card <= tip1 or tip1 < tip2 or len1 == 5) and (card <= tip3 or tip3 < tip2 or len3 == 5) and len2 < 5"
+      ],
+      [
+        "actions.collect_2.guard",
+        "left > 0 and card > tip2 and ((card <= tip0 or tip0 < tip2) and (card <= tip0 or len0 == 5)) and ((card <= tip1 or tip1 < tip2) and (card <= tip1 or len1 == 5)) and ((card <= tip3 or tip3 < tip2) and (card <= tip3 or len3 == 5)) and len2 == 5"
+      ],
+      [
+        "actions.append_3.guard",
+        "left > 0 and card > tip3 and (card <= tip0 or tip0 < tip3 or len0 == 5) and (card <= tip1 or tip1 < tip3 or len1 == 5) and (card <= tip2 or tip2 < tip3 or len2 == 5) and len3 < 5"
+      ],
+      [
+        "actions.collect_3.guard",
+        "left > 0 and card > tip3 and ((card <= tip0 or tip0 < tip3) and (card <= tip0 or len0 == 5)) and ((card <= tip1 or tip1 < tip3) and (card <= tip1 or len1 == 5)) and ((card <= tip2 or tip2 < tip3) and (card <= tip2 or len2 == 5)) and len3 == 5"
+      ]
+    ],
+    "category": "G",
+    "level": 3,
+    "severity": "high",
+    "condition": "The nearest lower row is full; a less suitable row still has space.",
+    "abnormal": "The first player evades thirteen bullheads by moving farther away.",
+    "witness": [
+      "reveal_56_71_104",
+      "append_0"
+    ],
+    "check": "allowed and north == 0 and tip0 == 56 and len1 == 5",
+    "fix": "Choose the mandatory row first, then inspect its capacity.",
+    "original_values": [
+      [
+        "actions.append_0.guard",
+        "left > 0 and card > tip0 and (card <= tip1 or tip1 < tip0) and (card <= tip2 or tip2 < tip0) and (card <= tip3 or tip3 < tip0) and len0 < 5"
+      ],
+      [
+        "actions.collect_0.guard",
+        "left > 0 and card > tip0 and (card <= tip1 or tip1 < tip0) and (card <= tip2 or tip2 < tip0) and (card <= tip3 or tip3 < tip0) and len0 == 5"
+      ],
+      [
+        "actions.append_1.guard",
+        "left > 0 and card > tip1 and (card <= tip0 or tip0 < tip1) and (card <= tip2 or tip2 < tip1) and (card <= tip3 or tip3 < tip1) and len1 < 5"
+      ],
+      [
+        "actions.collect_1.guard",
+        "left > 0 and card > tip1 and (card <= tip0 or tip0 < tip1) and (card <= tip2 or tip2 < tip1) and (card <= tip3 or tip3 < tip1) and len1 == 5"
+      ],
+      [
+        "actions.append_2.guard",
+        "left > 0 and card > tip2 and (card <= tip0 or tip0 < tip2) and (card <= tip1 or tip1 < tip2) and (card <= tip3 or tip3 < tip2) and len2 < 5"
+      ],
+      [
+        "actions.collect_2.guard",
+        "left > 0 and card > tip2 and (card <= tip0 or tip0 < tip2) and (card <= tip1 or tip1 < tip2) and (card <= tip3 or tip3 < tip2) and len2 == 5"
+      ],
+      [
+        "actions.append_3.guard",
+        "left > 0 and card > tip3 and (card <= tip0 or tip0 < tip3) and (card <= tip1 or tip1 < tip3) and (card <= tip2 or tip2 < tip3) and len3 < 5"
+      ],
+      [
+        "actions.collect_3.guard",
+        "left > 0 and card > tip3 and (card <= tip0 or tip0 < tip3) and (card <= tip1 or tip1 < tip3) and (card <= tip2 or tip2 < tip3) and len3 == 5"
+      ]
+    ],
+    "expected_detection": "The first player evades thirteen bullheads by moving farther away.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "batch": 0,
+          "left": 0,
+          "placed": 0,
+          "collected": 0,
+          "card": 0,
+          "second": 0,
+          "third": 0,
+          "owner": 0,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 0,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 3,
+          "placed": 0,
+          "collected": 0,
+          "card": 56,
+          "second": 71,
+          "third": 104,
+          "owner": 1,
+          "second_owner": 2,
+          "third_owner": 3,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 1,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 2,
+          "placed": 1,
+          "collected": 0,
+          "card": 71,
+          "second": 104,
+          "third": 0,
+          "owner": 2,
+          "second_owner": 3,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 0,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 56,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 3,
+          "bulls0": 9,
+          "end_marks0": 1,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "72e6620578b794ff",
+    "role": "mutant",
+    "game": "six-nimmt",
+    "source": "https://blog.amigo-spiele.de/content/ap/rule/04910-GB-AmigoRule.pdf",
+    "edition": "AMIGO English base game, item 04910, version 2.10, copyright 1994/2011",
+    "split": "final",
+    "sha256": "d6fa62c40be39c68d8dff95aa2ece4fff071a13f314ccd4f7f83f7eb5883b93e",
+    "title": "Turn a tactical suggestion into a mandatory choice",
+    "family": "compulsory-cheapest-row",
+    "edits": [
+      [
+        "actions.choose_0.guard",
+        "left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3 and bulls0 <= bulls1 and bulls0 <= bulls2 and bulls0 <= bulls3"
+      ],
+      [
+        "actions.choose_1.guard",
+        "left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3 and bulls1 <= bulls0 and bulls1 <= bulls2 and bulls1 <= bulls3"
+      ],
+      [
+        "actions.choose_2.guard",
+        "left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3 and bulls2 <= bulls0 and bulls2 <= bulls1 and bulls2 <= bulls3"
+      ],
+      [
+        "actions.choose_3.guard",
+        "left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3 and bulls3 <= bulls0 and bulls3 <= bulls1 and bulls3 <= bulls2"
+      ]
+    ],
+    "category": "D",
+    "level": 3,
+    "severity": "medium",
+    "condition": "The revealed 5 fits no row. Its owner wants to clear the row ending in 55.",
+    "abnormal": "The player cannot choose the costly row even though doing so changes the opponents' placements.",
+    "witness": [
+      "reveal_5_58_57",
+      "choose_1"
+    ],
+    "check": "not allowed and card == 5 and left == 3",
+    "fix": "Allow any of the four rows when there is no lower endpoint.",
+    "original_values": [
+      [
+        "actions.choose_0.guard",
+        "left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3"
+      ],
+      [
+        "actions.choose_1.guard",
+        "left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3"
+      ],
+      [
+        "actions.choose_2.guard",
+        "left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3"
+      ],
+      [
+        "actions.choose_3.guard",
+        "left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3"
+      ]
+    ],
+    "expected_detection": "The player cannot choose the costly row even though doing so changes the opponents' placements.",
+    "reference_decisions": [
+      true,
+      false
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "batch": 0,
+          "left": 0,
+          "placed": 0,
+          "collected": 0,
+          "card": 0,
+          "second": 0,
+          "third": 0,
+          "owner": 0,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 0,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 3,
+          "placed": 0,
+          "collected": 0,
+          "card": 5,
+          "second": 57,
+          "third": 58,
+          "owner": 1,
+          "second_owner": 3,
+          "third_owner": 2,
+          "marks": 2,
+          "second_marks": 1,
+          "third_marks": 1,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 3,
+          "placed": 0,
+          "collected": 0,
+          "card": 5,
+          "second": 57,
+          "third": 58,
+          "owner": 1,
+          "second_owner": 3,
+          "third_owner": 2,
+          "marks": 2,
+          "second_marks": 1,
+          "third_marks": 1,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "d5e5045c3eb143e9",
+    "role": "mutant",
+    "game": "six-nimmt",
+    "source": "https://blog.amigo-spiele.de/content/ap/rule/04910-GB-AmigoRule.pdf",
+    "edition": "AMIGO English base game, item 04910, version 2.10, copyright 1994/2011",
+    "split": "final",
+    "sha256": "e6c84f43f0a1eb3783ffcdb74fba4165d2f1efed573bcc0e27c90794505bbd90",
+    "title": "Preassign every row at simultaneous reveal",
+    "family": "frozen-reveal-predecessor",
+    "edits": [
+      [
+        "actions.choose_0.guard",
+        "left > 0 and card < seen0 and card < seen1 and card < seen2 and card < seen3"
+      ],
+      [
+        "actions.append_0.guard",
+        "left > 0 and card > seen0 and (card <= seen1 or seen1 < seen0) and (card <= seen2 or seen2 < seen0) and (card <= seen3 or seen3 < seen0) and len0 < 5"
+      ],
+      [
+        "actions.collect_0.guard",
+        "left > 0 and card > seen0 and (card <= seen1 or seen1 < seen0) and (card <= seen2 or seen2 < seen0) and (card <= seen3 or seen3 < seen0) and len0 == 5"
+      ],
+      [
+        "actions.choose_1.guard",
+        "left > 0 and card < seen0 and card < seen1 and card < seen2 and card < seen3"
+      ],
+      [
+        "actions.append_1.guard",
+        "left > 0 and card > seen1 and (card <= seen0 or seen0 < seen1) and (card <= seen2 or seen2 < seen1) and (card <= seen3 or seen3 < seen1) and len1 < 5"
+      ],
+      [
+        "actions.collect_1.guard",
+        "left > 0 and card > seen1 and (card <= seen0 or seen0 < seen1) and (card <= seen2 or seen2 < seen1) and (card <= seen3 or seen3 < seen1) and len1 == 5"
+      ],
+      [
+        "actions.choose_2.guard",
+        "left > 0 and card < seen0 and card < seen1 and card < seen2 and card < seen3"
+      ],
+      [
+        "actions.append_2.guard",
+        "left > 0 and card > seen2 and (card <= seen0 or seen0 < seen2) and (card <= seen1 or seen1 < seen2) and (card <= seen3 or seen3 < seen2) and len2 < 5"
+      ],
+      [
+        "actions.collect_2.guard",
+        "left > 0 and card > seen2 and (card <= seen0 or seen0 < seen2) and (card <= seen1 or seen1 < seen2) and (card <= seen3 or seen3 < seen2) and len2 == 5"
+      ],
+      [
+        "actions.choose_3.guard",
+        "left > 0 and card < seen0 and card < seen1 and card < seen2 and card < seen3"
+      ],
+      [
+        "actions.append_3.guard",
+        "left > 0 and card > seen3 and (card <= seen0 or seen0 < seen3) and (card <= seen1 or seen1 < seen3) and (card <= seen2 or seen2 < seen3) and len3 < 5"
+      ],
+      [
+        "actions.collect_3.guard",
+        "left > 0 and card > seen3 and (card <= seen0 or seen0 < seen3) and (card <= seen1 or seen1 < seen3) and (card <= seen2 or seen2 < seen3) and len3 == 5"
+      ]
+    ],
+    "category": "G",
+    "level": 5,
+    "severity": "high",
+    "condition": "A 5 replaces the row ending in 55 before 57 is placed. The live endpoints include 11 and 5.",
+    "abnormal": "57 enters the replaced row because the old 55 was used for routing.",
+    "witness": [
+      "reveal_5_58_57",
+      "choose_1",
+      "append_1"
+    ],
+    "check": "allowed and tip1 == 57 and tip0 == 11",
+    "fix": "Use row endpoints after each lower-ranked card has resolved.",
+    "original_values": [
+      [
+        "actions.choose_0.guard",
+        "left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3"
+      ],
+      [
+        "actions.append_0.guard",
+        "left > 0 and card > tip0 and (card <= tip1 or tip1 < tip0) and (card <= tip2 or tip2 < tip0) and (card <= tip3 or tip3 < tip0) and len0 < 5"
+      ],
+      [
+        "actions.collect_0.guard",
+        "left > 0 and card > tip0 and (card <= tip1 or tip1 < tip0) and (card <= tip2 or tip2 < tip0) and (card <= tip3 or tip3 < tip0) and len0 == 5"
+      ],
+      [
+        "actions.choose_1.guard",
+        "left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3"
+      ],
+      [
+        "actions.append_1.guard",
+        "left > 0 and card > tip1 and (card <= tip0 or tip0 < tip1) and (card <= tip2 or tip2 < tip1) and (card <= tip3 or tip3 < tip1) and len1 < 5"
+      ],
+      [
+        "actions.collect_1.guard",
+        "left > 0 and card > tip1 and (card <= tip0 or tip0 < tip1) and (card <= tip2 or tip2 < tip1) and (card <= tip3 or tip3 < tip1) and len1 == 5"
+      ],
+      [
+        "actions.choose_2.guard",
+        "left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3"
+      ],
+      [
+        "actions.append_2.guard",
+        "left > 0 and card > tip2 and (card <= tip0 or tip0 < tip2) and (card <= tip1 or tip1 < tip2) and (card <= tip3 or tip3 < tip2) and len2 < 5"
+      ],
+      [
+        "actions.collect_2.guard",
+        "left > 0 and card > tip2 and (card <= tip0 or tip0 < tip2) and (card <= tip1 or tip1 < tip2) and (card <= tip3 or tip3 < tip2) and len2 == 5"
+      ],
+      [
+        "actions.choose_3.guard",
+        "left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3"
+      ],
+      [
+        "actions.append_3.guard",
+        "left > 0 and card > tip3 and (card <= tip0 or tip0 < tip3) and (card <= tip1 or tip1 < tip3) and (card <= tip2 or tip2 < tip3) and len3 < 5"
+      ],
+      [
+        "actions.collect_3.guard",
+        "left > 0 and card > tip3 and (card <= tip0 or tip0 < tip3) and (card <= tip1 or tip1 < tip3) and (card <= tip2 or tip2 < tip3) and len3 == 5"
+      ]
+    ],
+    "expected_detection": "57 enters the replaced row because the old 55 was used for routing.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "batch": 0,
+          "left": 0,
+          "placed": 0,
+          "collected": 0,
+          "card": 0,
+          "second": 0,
+          "third": 0,
+          "owner": 0,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 0,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 3,
+          "placed": 0,
+          "collected": 0,
+          "card": 5,
+          "second": 57,
+          "third": 58,
+          "owner": 1,
+          "second_owner": 3,
+          "third_owner": 2,
+          "marks": 2,
+          "second_marks": 1,
+          "third_marks": 1,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 2,
+          "placed": 1,
+          "collected": 5,
+          "card": 57,
+          "second": 58,
+          "third": 0,
+          "owner": 3,
+          "second_owner": 2,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 0,
+          "north": 13,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 5,
+          "opening1": 5,
+          "seen1": 55,
+          "len1": 1,
+          "bulls1": 2,
+          "end_marks1": 2,
+          "placer1": 1,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 1,
+          "placed": 2,
+          "collected": 5,
+          "card": 58,
+          "second": 0,
+          "third": 0,
+          "owner": 2,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 13,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 57,
+          "opening1": 5,
+          "seen1": 55,
+          "len1": 2,
+          "bulls1": 3,
+          "end_marks1": 1,
+          "placer1": 3,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "f53979de16238c14",
+    "role": "mutant",
+    "game": "six-nimmt",
+    "source": "https://blog.amigo-spiele.de/content/ap/rule/04910-GB-AmigoRule.pdf",
+    "edition": "AMIGO English base game, item 04910, version 2.10, copyright 1994/2011",
+    "split": "final",
+    "sha256": "c65e1082d858f001bf161bb1c441632bb9b98260110aa12baa9ad612df0ea50b",
+    "title": "Charge the player who filled slot five",
+    "family": "fifth-card-owner",
+    "edits": [
+      [
+        "actions.collect_0.effects.18.if",
+        "placer0 == 1"
+      ],
+      [
+        "actions.collect_0.effects.19.if",
+        "placer0 == 2"
+      ],
+      [
+        "actions.collect_0.effects.20.if",
+        "placer0 == 3"
+      ],
+      [
+        "actions.collect_1.effects.18.if",
+        "placer1 == 1"
+      ],
+      [
+        "actions.collect_1.effects.19.if",
+        "placer1 == 2"
+      ],
+      [
+        "actions.collect_1.effects.20.if",
+        "placer1 == 3"
+      ],
+      [
+        "actions.collect_2.effects.18.if",
+        "placer2 == 1"
+      ],
+      [
+        "actions.collect_2.effects.19.if",
+        "placer2 == 2"
+      ],
+      [
+        "actions.collect_2.effects.20.if",
+        "placer2 == 3"
+      ],
+      [
+        "actions.collect_3.effects.18.if",
+        "placer3 == 1"
+      ],
+      [
+        "actions.collect_3.effects.19.if",
+        "placer3 == 2"
+      ],
+      [
+        "actions.collect_3.effects.20.if",
+        "placer3 == 3"
+      ]
+    ],
+    "category": "G",
+    "level": 4,
+    "severity": "high",
+    "condition": "East had placed 55 in slot five on the preceding trick. North now plays 56.",
+    "abnormal": "The old last placer pays all thirteen heads for North's overflow.",
+    "witness": [
+      "reveal_56_58_57",
+      "collect_1"
+    ],
+    "check": "allowed and east == 13 and north == 0 and tip1 == 56",
+    "fix": "Assign the collected row to the owner of the newly revealed card.",
+    "original_values": [
+      [
+        "actions.collect_0.effects.18.if",
+        "owner == 1"
+      ],
+      [
+        "actions.collect_0.effects.19.if",
+        "owner == 2"
+      ],
+      [
+        "actions.collect_0.effects.20.if",
+        "owner == 3"
+      ],
+      [
+        "actions.collect_1.effects.18.if",
+        "owner == 1"
+      ],
+      [
+        "actions.collect_1.effects.19.if",
+        "owner == 2"
+      ],
+      [
+        "actions.collect_1.effects.20.if",
+        "owner == 3"
+      ],
+      [
+        "actions.collect_2.effects.18.if",
+        "owner == 1"
+      ],
+      [
+        "actions.collect_2.effects.19.if",
+        "owner == 2"
+      ],
+      [
+        "actions.collect_2.effects.20.if",
+        "owner == 3"
+      ],
+      [
+        "actions.collect_3.effects.18.if",
+        "owner == 1"
+      ],
+      [
+        "actions.collect_3.effects.19.if",
+        "owner == 2"
+      ],
+      [
+        "actions.collect_3.effects.20.if",
+        "owner == 3"
+      ]
+    ],
+    "expected_detection": "The old last placer pays all thirteen heads for North's overflow.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "batch": 0,
+          "left": 0,
+          "placed": 0,
+          "collected": 0,
+          "card": 0,
+          "second": 0,
+          "third": 0,
+          "owner": 0,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 0,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 3,
+          "placed": 0,
+          "collected": 0,
+          "card": 56,
+          "second": 57,
+          "third": 58,
+          "owner": 1,
+          "second_owner": 3,
+          "third_owner": 2,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 1,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 2,
+          "placed": 1,
+          "collected": 5,
+          "card": 57,
+          "second": 58,
+          "third": 0,
+          "owner": 3,
+          "second_owner": 2,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 0,
+          "north": 0,
+          "east": 13,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 56,
+          "opening1": 56,
+          "seen1": 55,
+          "len1": 1,
+          "bulls1": 1,
+          "end_marks1": 1,
+          "placer1": 1,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "0ace209294ad5098",
+    "role": "mutant",
+    "game": "six-nimmt",
+    "source": "https://blog.amigo-spiele.de/content/ap/rule/04910-GB-AmigoRule.pdf",
+    "edition": "AMIGO English base game, item 04910, version 2.10, copyright 1994/2011",
+    "split": "final",
+    "sha256": "e413bca6ef9e3f70e898a07e93971195e75cab5f166d55e45988f193536a0064",
+    "title": "Classify 55 as an ordinary double",
+    "family": "exceptional-fifty-five",
+    "edits": [
+      [
+        "state.bulls1.initial",
+        11
+      ],
+      [
+        "state.end_marks1.initial",
+        5
+      ]
+    ],
+    "category": "F",
+    "level": 4,
+    "severity": "medium",
+    "condition": "One of the five exposed cards is 55. A later player takes that row.",
+    "abnormal": "A row containing 50, 51, 52, 53 and 55 is scored as eleven heads.",
+    "witness": [
+      "reveal_56_58_57",
+      "collect_1"
+    ],
+    "check": "north == 11 and collected == 5",
+    "fix": "Treat 55 as a seven-head card before applying the ordinary double class.",
+    "original_values": [
+      [
+        "state.bulls1.initial",
+        13
+      ],
+      [
+        "state.end_marks1.initial",
+        7
+      ]
+    ],
+    "expected_detection": "A row containing 50, 51, 52, 53 and 55 is scored as eleven heads.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "batch": 0,
+          "left": 0,
+          "placed": 0,
+          "collected": 0,
+          "card": 0,
+          "second": 0,
+          "third": 0,
+          "owner": 0,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 0,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 11,
+          "end_marks1": 5,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 3,
+          "placed": 0,
+          "collected": 0,
+          "card": 56,
+          "second": 57,
+          "third": 58,
+          "owner": 1,
+          "second_owner": 3,
+          "third_owner": 2,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 1,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 11,
+          "end_marks1": 5,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 2,
+          "placed": 1,
+          "collected": 5,
+          "card": 57,
+          "second": 58,
+          "third": 0,
+          "owner": 3,
+          "second_owner": 2,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 0,
+          "north": 11,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 56,
+          "opening1": 56,
+          "seen1": 55,
+          "len1": 1,
+          "bulls1": 1,
+          "end_marks1": 1,
+          "placer1": 1,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "825117616c69428d",
+    "role": "mutant",
+    "game": "six-nimmt",
+    "source": "https://blog.amigo-spiele.de/content/ap/rule/04910-GB-AmigoRule.pdf",
+    "edition": "AMIGO English base game, item 04910, version 2.10, copyright 1994/2011",
+    "split": "final",
+    "sha256": "dad4dae68626af729116ac573443787e934e83694c2503ab7c679bc6ef5b934b",
+    "title": "The new card goes into the pile while the old tip remains",
+    "family": "fifth-sixth-membership",
+    "edits": [
+      [
+        "actions.collect_0.effects.18.value",
+        "north + bulls0 - end_marks0 + marks"
+      ],
+      [
+        "actions.collect_0.effects.19.value",
+        "east + bulls0 - end_marks0 + marks"
+      ],
+      [
+        "actions.collect_0.effects.20.value",
+        "west + bulls0 - end_marks0 + marks"
+      ],
+      [
+        "actions.collect_0.effects.11.value",
+        "tip0"
+      ],
+      [
+        "actions.collect_0.effects.16.value",
+        "tip0"
+      ],
+      [
+        "actions.collect_0.effects.12.value",
+        "end_marks0"
+      ],
+      [
+        "actions.collect_0.effects.15.value",
+        "end_marks0"
+      ],
+      [
+        "actions.collect_0.effects.13.value",
+        "placer0"
+      ],
+      [
+        "actions.collect_1.effects.18.value",
+        "north + bulls1 - end_marks1 + marks"
+      ],
+      [
+        "actions.collect_1.effects.19.value",
+        "east + bulls1 - end_marks1 + marks"
+      ],
+      [
+        "actions.collect_1.effects.20.value",
+        "west + bulls1 - end_marks1 + marks"
+      ],
+      [
+        "actions.collect_1.effects.11.value",
+        "tip1"
+      ],
+      [
+        "actions.collect_1.effects.16.value",
+        "tip1"
+      ],
+      [
+        "actions.collect_1.effects.12.value",
+        "end_marks1"
+      ],
+      [
+        "actions.collect_1.effects.15.value",
+        "end_marks1"
+      ],
+      [
+        "actions.collect_1.effects.13.value",
+        "placer1"
+      ],
+      [
+        "actions.collect_2.effects.18.value",
+        "north + bulls2 - end_marks2 + marks"
+      ],
+      [
+        "actions.collect_2.effects.19.value",
+        "east + bulls2 - end_marks2 + marks"
+      ],
+      [
+        "actions.collect_2.effects.20.value",
+        "west + bulls2 - end_marks2 + marks"
+      ],
+      [
+        "actions.collect_2.effects.11.value",
+        "tip2"
+      ],
+      [
+        "actions.collect_2.effects.16.value",
+        "tip2"
+      ],
+      [
+        "actions.collect_2.effects.12.value",
+        "end_marks2"
+      ],
+      [
+        "actions.collect_2.effects.15.value",
+        "end_marks2"
+      ],
+      [
+        "actions.collect_2.effects.13.value",
+        "placer2"
+      ],
+      [
+        "actions.collect_3.effects.18.value",
+        "north + bulls3 - end_marks3 + marks"
+      ],
+      [
+        "actions.collect_3.effects.19.value",
+        "east + bulls3 - end_marks3 + marks"
+      ],
+      [
+        "actions.collect_3.effects.20.value",
+        "west + bulls3 - end_marks3 + marks"
+      ],
+      [
+        "actions.collect_3.effects.11.value",
+        "tip3"
+      ],
+      [
+        "actions.collect_3.effects.16.value",
+        "tip3"
+      ],
+      [
+        "actions.collect_3.effects.12.value",
+        "end_marks3"
+      ],
+      [
+        "actions.collect_3.effects.15.value",
+        "end_marks3"
+      ],
+      [
+        "actions.collect_3.effects.13.value",
+        "placer3"
+      ]
+    ],
+    "category": "G",
+    "level": 5,
+    "severity": "high",
+    "condition": "The next player follows a six-card overflow in the same reveal batch.",
+    "abnormal": "The following card attaches to a row seeded by old 55, while 56 went into the pile.",
+    "witness": [
+      "reveal_56_58_57",
+      "collect_1",
+      "append_1"
+    ],
+    "check": "allowed and opening1 == 55 and tip1 == 57 and north == 7",
+    "fix": "The five old cards make up the penalty pile; start a row with the incoming card.",
+    "original_values": [
+      [
+        "actions.collect_0.effects.18.value",
+        "north + bulls0"
+      ],
+      [
+        "actions.collect_0.effects.19.value",
+        "east + bulls0"
+      ],
+      [
+        "actions.collect_0.effects.20.value",
+        "west + bulls0"
+      ],
+      [
+        "actions.collect_0.effects.11.value",
+        "card"
+      ],
+      [
+        "actions.collect_0.effects.16.value",
+        "card"
+      ],
+      [
+        "actions.collect_0.effects.12.value",
+        "marks"
+      ],
+      [
+        "actions.collect_0.effects.15.value",
+        "marks"
+      ],
+      [
+        "actions.collect_0.effects.13.value",
+        "owner"
+      ],
+      [
+        "actions.collect_1.effects.18.value",
+        "north + bulls1"
+      ],
+      [
+        "actions.collect_1.effects.19.value",
+        "east + bulls1"
+      ],
+      [
+        "actions.collect_1.effects.20.value",
+        "west + bulls1"
+      ],
+      [
+        "actions.collect_1.effects.11.value",
+        "card"
+      ],
+      [
+        "actions.collect_1.effects.16.value",
+        "card"
+      ],
+      [
+        "actions.collect_1.effects.12.value",
+        "marks"
+      ],
+      [
+        "actions.collect_1.effects.15.value",
+        "marks"
+      ],
+      [
+        "actions.collect_1.effects.13.value",
+        "owner"
+      ],
+      [
+        "actions.collect_2.effects.18.value",
+        "north + bulls2"
+      ],
+      [
+        "actions.collect_2.effects.19.value",
+        "east + bulls2"
+      ],
+      [
+        "actions.collect_2.effects.20.value",
+        "west + bulls2"
+      ],
+      [
+        "actions.collect_2.effects.11.value",
+        "card"
+      ],
+      [
+        "actions.collect_2.effects.16.value",
+        "card"
+      ],
+      [
+        "actions.collect_2.effects.12.value",
+        "marks"
+      ],
+      [
+        "actions.collect_2.effects.15.value",
+        "marks"
+      ],
+      [
+        "actions.collect_2.effects.13.value",
+        "owner"
+      ],
+      [
+        "actions.collect_3.effects.18.value",
+        "north + bulls3"
+      ],
+      [
+        "actions.collect_3.effects.19.value",
+        "east + bulls3"
+      ],
+      [
+        "actions.collect_3.effects.20.value",
+        "west + bulls3"
+      ],
+      [
+        "actions.collect_3.effects.11.value",
+        "card"
+      ],
+      [
+        "actions.collect_3.effects.16.value",
+        "card"
+      ],
+      [
+        "actions.collect_3.effects.12.value",
+        "marks"
+      ],
+      [
+        "actions.collect_3.effects.15.value",
+        "marks"
+      ],
+      [
+        "actions.collect_3.effects.13.value",
+        "owner"
+      ]
+    ],
+    "expected_detection": "The following card attaches to a row seeded by old 55, while 56 went into the pile.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "batch": 0,
+          "left": 0,
+          "placed": 0,
+          "collected": 0,
+          "card": 0,
+          "second": 0,
+          "third": 0,
+          "owner": 0,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 0,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 3,
+          "placed": 0,
+          "collected": 0,
+          "card": 56,
+          "second": 57,
+          "third": 58,
+          "owner": 1,
+          "second_owner": 3,
+          "third_owner": 2,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 1,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 2,
+          "placed": 1,
+          "collected": 5,
+          "card": 57,
+          "second": 58,
+          "third": 0,
+          "owner": 3,
+          "second_owner": 2,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 0,
+          "north": 7,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 55,
+          "seen1": 55,
+          "len1": 1,
+          "bulls1": 7,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 1,
+          "placed": 2,
+          "collected": 5,
+          "card": 58,
+          "second": 0,
+          "third": 0,
+          "owner": 2,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 7,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 57,
+          "opening1": 55,
+          "seen1": 55,
+          "len1": 2,
+          "bulls1": 8,
+          "end_marks1": 1,
+          "placer1": 3,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "2b30ffdf7ebf324c",
+    "role": "mutant",
+    "game": "six-nimmt",
+    "source": "https://blog.amigo-spiele.de/content/ap/rule/04910-GB-AmigoRule.pdf",
+    "edition": "AMIGO English base game, item 04910, version 2.10, copyright 1994/2011",
+    "split": "final",
+    "sha256": "155e984c343d7a56c0b8ddc8f87ff2e7792ed0f1037fc41a160f257cf0e4aaaa",
+    "title": "Three-digit card loses its hundreds digit",
+    "family": "two-digit-rank-codec",
+    "edits": [
+      [
+        "actions.reveal_5_58_104.effects.8.value",
+        4
+      ],
+      [
+        "actions.reveal_5_71_104.effects.8.value",
+        4
+      ],
+      [
+        "actions.reveal_56_58_104.effects.8.value",
+        4
+      ],
+      [
+        "actions.reveal_56_71_104.effects.8.value",
+        4
+      ]
+    ],
+    "category": "F",
+    "level": 4,
+    "severity": "high",
+    "condition": "West reveals card 104 next to two two-digit submissions.",
+    "abnormal": "After the lower cards resolve, West must process a spurious 4 instead of 104.",
+    "witness": [
+      "reveal_56_71_104",
+      "collect_1",
+      "append_2",
+      "choose_3"
+    ],
+    "check": "allowed and opening3 == 4 and west == 3",
+    "fix": "Carry the complete printed rank from the reveal through placement.",
+    "original_values": [
+      [
+        "actions.reveal_5_58_104.effects.8.value",
+        104
+      ],
+      [
+        "actions.reveal_5_71_104.effects.8.value",
+        104
+      ],
+      [
+        "actions.reveal_56_58_104.effects.8.value",
+        104
+      ],
+      [
+        "actions.reveal_56_71_104.effects.8.value",
+        104
+      ]
+    ],
+    "expected_detection": "After the lower cards resolve, West must process a spurious 4 instead of 104.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "batch": 0,
+          "left": 0,
+          "placed": 0,
+          "collected": 0,
+          "card": 0,
+          "second": 0,
+          "third": 0,
+          "owner": 0,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 0,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 3,
+          "placed": 0,
+          "collected": 0,
+          "card": 56,
+          "second": 71,
+          "third": 4,
+          "owner": 1,
+          "second_owner": 2,
+          "third_owner": 3,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 1,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 2,
+          "placed": 1,
+          "collected": 5,
+          "card": 71,
+          "second": 4,
+          "third": 0,
+          "owner": 2,
+          "second_owner": 3,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 0,
+          "north": 13,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 56,
+          "opening1": 56,
+          "seen1": 55,
+          "len1": 1,
+          "bulls1": 1,
+          "end_marks1": 1,
+          "placer1": 1,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 1,
+          "placed": 2,
+          "collected": 5,
+          "card": 4,
+          "second": 0,
+          "third": 0,
+          "owner": 3,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 13,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 56,
+          "opening1": 56,
+          "seen1": 55,
+          "len1": 1,
+          "bulls1": 1,
+          "end_marks1": 1,
+          "placer1": 1,
+          "tip2": 71,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 3,
+          "bulls2": 7,
+          "end_marks2": 1,
+          "placer2": 2,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 0,
+          "placed": 3,
+          "collected": 6,
+          "card": 0,
+          "second": 0,
+          "third": 0,
+          "owner": 0,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 0,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 13,
+          "east": 0,
+          "west": 3,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 56,
+          "opening1": 56,
+          "seen1": 55,
+          "len1": 1,
+          "bulls1": 1,
+          "end_marks1": 1,
+          "placer1": 1,
+          "tip2": 71,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 3,
+          "bulls2": 7,
+          "end_marks2": 1,
+          "placer2": 2,
+          "tip3": 4,
+          "opening3": 4,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 1,
+          "end_marks3": 1,
+          "placer3": 3,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "207a1eb1caff68c2",
+    "role": "mutant",
+    "game": "six-nimmt",
+    "source": "https://blog.amigo-spiele.de/content/ap/rule/04910-GB-AmigoRule.pdf",
+    "edition": "AMIGO English base game, item 04910, version 2.10, copyright 1994/2011",
+    "split": "final",
+    "sha256": "27e767b6e47006993570207e01753c39dd83aa26e44f8778b32d8b329cc6ba4b",
+    "title": "Use the first card as the comparison endpoint",
+    "family": "head-instead-of-exposed-tail",
+    "edits": [
+      [
+        "actions.choose_0.guard",
+        "left > 0 and card < opening0 and card < opening1 and card < opening2 and card < opening3"
+      ],
+      [
+        "actions.append_0.guard",
+        "left > 0 and card > opening0 and (card <= opening1 or opening1 < opening0) and (card <= opening2 or opening2 < opening0) and (card <= opening3 or opening3 < opening0) and len0 < 5"
+      ],
+      [
+        "actions.collect_0.guard",
+        "left > 0 and card > opening0 and (card <= opening1 or opening1 < opening0) and (card <= opening2 or opening2 < opening0) and (card <= opening3 or opening3 < opening0) and len0 == 5"
+      ],
+      [
+        "actions.choose_1.guard",
+        "left > 0 and card < opening0 and card < opening1 and card < opening2 and card < opening3"
+      ],
+      [
+        "actions.append_1.guard",
+        "left > 0 and card > opening1 and (card <= opening0 or opening0 < opening1) and (card <= opening2 or opening2 < opening1) and (card <= opening3 or opening3 < opening1) and len1 < 5"
+      ],
+      [
+        "actions.collect_1.guard",
+        "left > 0 and card > opening1 and (card <= opening0 or opening0 < opening1) and (card <= opening2 or opening2 < opening1) and (card <= opening3 or opening3 < opening1) and len1 == 5"
+      ],
+      [
+        "actions.choose_2.guard",
+        "left > 0 and card < opening0 and card < opening1 and card < opening2 and card < opening3"
+      ],
+      [
+        "actions.append_2.guard",
+        "left > 0 and card > opening2 and (card <= opening0 or opening0 < opening2) and (card <= opening1 or opening1 < opening2) and (card <= opening3 or opening3 < opening2) and len2 < 5"
+      ],
+      [
+        "actions.collect_2.guard",
+        "left > 0 and card > opening2 and (card <= opening0 or opening0 < opening2) and (card <= opening1 or opening1 < opening2) and (card <= opening3 or opening3 < opening2) and len2 == 5"
+      ],
+      [
+        "actions.choose_3.guard",
+        "left > 0 and card < opening0 and card < opening1 and card < opening2 and card < opening3"
+      ],
+      [
+        "actions.append_3.guard",
+        "left > 0 and card > opening3 and (card <= opening0 or opening0 < opening3) and (card <= opening1 or opening1 < opening3) and (card <= opening2 or opening2 < opening3) and len3 < 5"
+      ],
+      [
+        "actions.collect_3.guard",
+        "left > 0 and card > opening3 and (card <= opening0 or opening0 < opening3) and (card <= opening1 or opening1 < opening3) and (card <= opening2 or opening2 < opening3) and len3 == 5"
+      ]
+    ],
+    "category": "G",
+    "level": 5,
+    "severity": "high",
+    "condition": "A low 5 replaces row 0. Players extend the middle piles; the next reveal brings 4, 59 and 68.",
+    "abnormal": "68 ends up immediately after 70 even though it is lower.",
+    "witness": [
+      "reveal_5_58_57",
+      "choose_0",
+      "collect_1",
+      "append_1",
+      "reveal_next",
+      "choose_3",
+      "append_1",
+      "append_2"
+    ],
+    "check": "allowed and prev_tip2 == 70 and tip2 == 68",
+    "fix": "Read the last card in every candidate row, including rows longer than one.",
+    "original_values": [
+      [
+        "actions.choose_0.guard",
+        "left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3"
+      ],
+      [
+        "actions.append_0.guard",
+        "left > 0 and card > tip0 and (card <= tip1 or tip1 < tip0) and (card <= tip2 or tip2 < tip0) and (card <= tip3 or tip3 < tip0) and len0 < 5"
+      ],
+      [
+        "actions.collect_0.guard",
+        "left > 0 and card > tip0 and (card <= tip1 or tip1 < tip0) and (card <= tip2 or tip2 < tip0) and (card <= tip3 or tip3 < tip0) and len0 == 5"
+      ],
+      [
+        "actions.choose_1.guard",
+        "left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3"
+      ],
+      [
+        "actions.append_1.guard",
+        "left > 0 and card > tip1 and (card <= tip0 or tip0 < tip1) and (card <= tip2 or tip2 < tip1) and (card <= tip3 or tip3 < tip1) and len1 < 5"
+      ],
+      [
+        "actions.collect_1.guard",
+        "left > 0 and card > tip1 and (card <= tip0 or tip0 < tip1) and (card <= tip2 or tip2 < tip1) and (card <= tip3 or tip3 < tip1) and len1 == 5"
+      ],
+      [
+        "actions.choose_2.guard",
+        "left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3"
+      ],
+      [
+        "actions.append_2.guard",
+        "left > 0 and card > tip2 and (card <= tip0 or tip0 < tip2) and (card <= tip1 or tip1 < tip2) and (card <= tip3 or tip3 < tip2) and len2 < 5"
+      ],
+      [
+        "actions.collect_2.guard",
+        "left > 0 and card > tip2 and (card <= tip0 or tip0 < tip2) and (card <= tip1 or tip1 < tip2) and (card <= tip3 or tip3 < tip2) and len2 == 5"
+      ],
+      [
+        "actions.choose_3.guard",
+        "left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3"
+      ],
+      [
+        "actions.append_3.guard",
+        "left > 0 and card > tip3 and (card <= tip0 or tip0 < tip3) and (card <= tip1 or tip1 < tip3) and (card <= tip2 or tip2 < tip3) and len3 < 5"
+      ],
+      [
+        "actions.collect_3.guard",
+        "left > 0 and card > tip3 and (card <= tip0 or tip0 < tip3) and (card <= tip1 or tip1 < tip3) and (card <= tip2 or tip2 < tip3) and len3 == 5"
+      ]
+    ],
+    "expected_detection": "68 ends up immediately after 70 even though it is lower.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "batch": 0,
+          "left": 0,
+          "placed": 0,
+          "collected": 0,
+          "card": 0,
+          "second": 0,
+          "third": 0,
+          "owner": 0,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 0,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 3,
+          "placed": 0,
+          "collected": 0,
+          "card": 5,
+          "second": 57,
+          "third": 58,
+          "owner": 1,
+          "second_owner": 3,
+          "third_owner": 2,
+          "marks": 2,
+          "second_marks": 1,
+          "third_marks": 1,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 2,
+          "placed": 1,
+          "collected": 2,
+          "card": 57,
+          "second": 58,
+          "third": 0,
+          "owner": 3,
+          "second_owner": 2,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 0,
+          "north": 8,
+          "east": 0,
+          "west": 0,
+          "tip0": 5,
+          "opening0": 5,
+          "seen0": 11,
+          "len0": 1,
+          "bulls0": 2,
+          "end_marks0": 2,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 1,
+          "placed": 2,
+          "collected": 7,
+          "card": 58,
+          "second": 0,
+          "third": 0,
+          "owner": 2,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 8,
+          "east": 0,
+          "west": 13,
+          "tip0": 5,
+          "opening0": 5,
+          "seen0": 11,
+          "len0": 1,
+          "bulls0": 2,
+          "end_marks0": 2,
+          "placer0": 1,
+          "tip1": 57,
+          "opening1": 57,
+          "seen1": 55,
+          "len1": 1,
+          "bulls1": 1,
+          "end_marks1": 1,
+          "placer1": 3,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 0,
+          "placed": 3,
+          "collected": 7,
+          "card": 0,
+          "second": 0,
+          "third": 0,
+          "owner": 0,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 0,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 8,
+          "east": 0,
+          "west": 13,
+          "tip0": 5,
+          "opening0": 5,
+          "seen0": 11,
+          "len0": 1,
+          "bulls0": 2,
+          "end_marks0": 2,
+          "placer0": 1,
+          "tip1": 58,
+          "opening1": 57,
+          "seen1": 55,
+          "len1": 2,
+          "bulls1": 2,
+          "end_marks1": 1,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 2,
+          "left": 3,
+          "placed": 3,
+          "collected": 7,
+          "card": 4,
+          "second": 59,
+          "third": 68,
+          "owner": 2,
+          "second_owner": 3,
+          "third_owner": 1,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 1,
+          "north": 8,
+          "east": 0,
+          "west": 13,
+          "tip0": 5,
+          "opening0": 5,
+          "seen0": 5,
+          "len0": 1,
+          "bulls0": 2,
+          "end_marks0": 2,
+          "placer0": 1,
+          "tip1": 58,
+          "opening1": 57,
+          "seen1": 58,
+          "len1": 2,
+          "bulls1": 2,
+          "end_marks1": 1,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 2,
+          "left": 2,
+          "placed": 4,
+          "collected": 8,
+          "card": 59,
+          "second": 68,
+          "third": 0,
+          "owner": 3,
+          "second_owner": 1,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 0,
+          "north": 8,
+          "east": 3,
+          "west": 13,
+          "tip0": 5,
+          "opening0": 5,
+          "seen0": 5,
+          "len0": 1,
+          "bulls0": 2,
+          "end_marks0": 2,
+          "placer0": 1,
+          "tip1": 58,
+          "opening1": 57,
+          "seen1": 58,
+          "len1": 2,
+          "bulls1": 2,
+          "end_marks1": 1,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 4,
+          "opening3": 4,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 1,
+          "end_marks3": 1,
+          "placer3": 2,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 2,
+          "left": 1,
+          "placed": 5,
+          "collected": 8,
+          "card": 68,
+          "second": 0,
+          "third": 0,
+          "owner": 1,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 8,
+          "east": 3,
+          "west": 13,
+          "tip0": 5,
+          "opening0": 5,
+          "seen0": 5,
+          "len0": 1,
+          "bulls0": 2,
+          "end_marks0": 2,
+          "placer0": 1,
+          "tip1": 59,
+          "opening1": 57,
+          "seen1": 58,
+          "len1": 3,
+          "bulls1": 3,
+          "end_marks1": 1,
+          "placer1": 3,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 4,
+          "opening3": 4,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 1,
+          "end_marks3": 1,
+          "placer3": 2,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 2,
+          "left": 0,
+          "placed": 6,
+          "collected": 8,
+          "card": 0,
+          "second": 0,
+          "third": 0,
+          "owner": 0,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 0,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 8,
+          "east": 3,
+          "west": 13,
+          "tip0": 5,
+          "opening0": 5,
+          "seen0": 5,
+          "len0": 1,
+          "bulls0": 2,
+          "end_marks0": 2,
+          "placer0": 1,
+          "tip1": 59,
+          "opening1": 57,
+          "seen1": 58,
+          "len1": 3,
+          "bulls1": 3,
+          "end_marks1": 1,
+          "placer1": 3,
+          "tip2": 68,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 3,
+          "bulls2": 7,
+          "end_marks2": 1,
+          "placer2": 1,
+          "tip3": 4,
+          "opening3": 4,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 1,
+          "end_marks3": 1,
+          "placer3": 2,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "588a03eb89cf043d",
+    "role": "control",
+    "game": "six-nimmt",
+    "source": "https://blog.amigo-spiele.de/content/ap/rule/04910-GB-AmigoRule.pdf",
+    "edition": "AMIGO English base game, item 04910, version 2.10, copyright 1994/2011",
+    "split": "final",
+    "sha256": "dd3c41e30f658df8c9edced679739edde63d8a8df77746b81c4d8db97b0ec7ec",
+    "title": "The sixth card starts a fresh row",
+    "edits": [],
+    "witness": [
+      "reveal_56_58_57",
+      "collect_1",
+      "append_1"
+    ],
+    "check": "north == 13 and opening1 == 56 and tip1 == 57 and len1 == 2",
+    "condition": "The 56 is the new first card and West's 57 follows the updated row.",
+    "original_values": [],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "batch": 0,
+          "left": 0,
+          "placed": 0,
+          "collected": 0,
+          "card": 0,
+          "second": 0,
+          "third": 0,
+          "owner": 0,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 0,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 3,
+          "placed": 0,
+          "collected": 0,
+          "card": 56,
+          "second": 57,
+          "third": 58,
+          "owner": 1,
+          "second_owner": 3,
+          "third_owner": 2,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 1,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 2,
+          "placed": 1,
+          "collected": 5,
+          "card": 57,
+          "second": 58,
+          "third": 0,
+          "owner": 3,
+          "second_owner": 2,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 0,
+          "north": 13,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 56,
+          "opening1": 56,
+          "seen1": 55,
+          "len1": 1,
+          "bulls1": 1,
+          "end_marks1": 1,
+          "placer1": 1,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 1,
+          "placed": 2,
+          "collected": 5,
+          "card": 58,
+          "second": 0,
+          "third": 0,
+          "owner": 2,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 13,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 57,
+          "opening1": 56,
+          "seen1": 55,
+          "len1": 2,
+          "bulls1": 2,
+          "end_marks1": 1,
+          "placer1": 3,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "6600867d00e27643",
+    "role": "control",
+    "game": "six-nimmt",
+    "source": "https://blog.amigo-spiele.de/content/ap/rule/04910-GB-AmigoRule.pdf",
+    "edition": "AMIGO English base game, item 04910, version 2.10, copyright 1994/2011",
+    "split": "final",
+    "sha256": "bb1e28a00623384f4673c44f515a7996582439a9b1313918636493cf6d338510",
+    "title": "A low card can deliberately take the costly row",
+    "edits": [
+      [
+        "state.batch.initial",
+        1
+      ],
+      [
+        "state.left.initial",
+        3
+      ],
+      [
+        "state.card.initial",
+        5
+      ],
+      [
+        "state.owner.initial",
+        1
+      ],
+      [
+        "state.marks.initial",
+        2
+      ],
+      [
+        "state.second.initial",
+        57
+      ],
+      [
+        "state.second_owner.initial",
+        3
+      ],
+      [
+        "state.second_marks.initial",
+        1
+      ],
+      [
+        "state.third.initial",
+        58
+      ],
+      [
+        "state.third_owner.initial",
+        2
+      ],
+      [
+        "state.third_marks.initial",
+        1
+      ]
+    ],
+    "witness": [
+      "choose_1",
+      "append_0"
+    ],
+    "check": "north == 13 and east == 0 and tip0 == 57 and opening1 == 5",
+    "condition": "All three cards are public. The current chooser may take the thirteen-head row.",
+    "original_values": [
+      [
+        "state.batch.initial",
+        0
+      ],
+      [
+        "state.left.initial",
+        0
+      ],
+      [
+        "state.card.initial",
+        0
+      ],
+      [
+        "state.owner.initial",
+        0
+      ],
+      [
+        "state.marks.initial",
+        0
+      ],
+      [
+        "state.second.initial",
+        0
+      ],
+      [
+        "state.second_owner.initial",
+        0
+      ],
+      [
+        "state.second_marks.initial",
+        0
+      ],
+      [
+        "state.third.initial",
+        0
+      ],
+      [
+        "state.third_owner.initial",
+        0
+      ],
+      [
+        "state.third_marks.initial",
+        0
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "batch": 1,
+          "left": 3,
+          "placed": 0,
+          "collected": 0,
+          "card": 5,
+          "second": 57,
+          "third": 58,
+          "owner": 1,
+          "second_owner": 3,
+          "third_owner": 2,
+          "marks": 2,
+          "second_marks": 1,
+          "third_marks": 1,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 2,
+          "placed": 1,
+          "collected": 5,
+          "card": 57,
+          "second": 58,
+          "third": 0,
+          "owner": 3,
+          "second_owner": 2,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 0,
+          "north": 13,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 5,
+          "opening1": 5,
+          "seen1": 55,
+          "len1": 1,
+          "bulls1": 2,
+          "end_marks1": 2,
+          "placer1": 1,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 1,
+          "placed": 2,
+          "collected": 5,
+          "card": 58,
+          "second": 0,
+          "third": 0,
+          "owner": 2,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 13,
+          "east": 0,
+          "west": 0,
+          "tip0": 57,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 3,
+          "bulls0": 9,
+          "end_marks0": 1,
+          "placer0": 3,
+          "tip1": 5,
+          "opening1": 5,
+          "seen1": 55,
+          "len1": 1,
+          "bulls1": 2,
+          "end_marks1": 2,
+          "placer1": 1,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "a4c7c1163ac960fa",
+    "role": "control",
+    "game": "six-nimmt",
+    "source": "https://blog.amigo-spiele.de/content/ap/rule/04910-GB-AmigoRule.pdf",
+    "edition": "AMIGO English base game, item 04910, version 2.10, copyright 1994/2011",
+    "split": "final",
+    "sha256": "60b6ee1d6d87fb9c4777b46841ba372ae0a497d436906c5c713519af976b9c05",
+    "title": "An exact three-digit card fits the highest predecessor",
+    "edits": [
+      [
+        "state.batch.initial",
+        1
+      ],
+      [
+        "state.placed.initial",
+        2
+      ],
+      [
+        "state.collected.initial",
+        5
+      ],
+      [
+        "state.left.initial",
+        1
+      ],
+      [
+        "state.north.initial",
+        13
+      ],
+      [
+        "state.card.initial",
+        104
+      ],
+      [
+        "state.owner.initial",
+        3
+      ],
+      [
+        "state.marks.initial",
+        1
+      ],
+      [
+        "state.tip1.initial",
+        56
+      ],
+      [
+        "state.placer1.initial",
+        1
+      ],
+      [
+        "state.end_marks1.initial",
+        1
+      ],
+      [
+        "state.opening1.initial",
+        56
+      ],
+      [
+        "state.len1.initial",
+        1
+      ],
+      [
+        "state.bulls1.initial",
+        1
+      ],
+      [
+        "state.tip2.initial",
+        71
+      ],
+      [
+        "state.placer2.initial",
+        2
+      ],
+      [
+        "state.end_marks2.initial",
+        1
+      ],
+      [
+        "state.len2.initial",
+        3
+      ],
+      [
+        "state.bulls2.initial",
+        7
+      ]
+    ],
+    "witness": [
+      "append_3"
+    ],
+    "check": "tip3 == 104 and len3 == 2 and west == 0",
+    "condition": "Both smaller submissions have resolved. Card 104 follows the row ending in 90.",
+    "original_values": [
+      [
+        "state.batch.initial",
+        0
+      ],
+      [
+        "state.placed.initial",
+        0
+      ],
+      [
+        "state.collected.initial",
+        0
+      ],
+      [
+        "state.left.initial",
+        0
+      ],
+      [
+        "state.north.initial",
+        0
+      ],
+      [
+        "state.card.initial",
+        0
+      ],
+      [
+        "state.owner.initial",
+        0
+      ],
+      [
+        "state.marks.initial",
+        0
+      ],
+      [
+        "state.tip1.initial",
+        55
+      ],
+      [
+        "state.placer1.initial",
+        2
+      ],
+      [
+        "state.end_marks1.initial",
+        7
+      ],
+      [
+        "state.opening1.initial",
+        50
+      ],
+      [
+        "state.len1.initial",
+        5
+      ],
+      [
+        "state.bulls1.initial",
+        13
+      ],
+      [
+        "state.tip2.initial",
+        70
+      ],
+      [
+        "state.placer2.initial",
+        3
+      ],
+      [
+        "state.end_marks2.initial",
+        3
+      ],
+      [
+        "state.len2.initial",
+        2
+      ],
+      [
+        "state.bulls2.initial",
+        6
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "batch": 1,
+          "left": 1,
+          "placed": 2,
+          "collected": 5,
+          "card": 104,
+          "second": 0,
+          "third": 0,
+          "owner": 3,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 13,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 56,
+          "opening1": 56,
+          "seen1": 55,
+          "len1": 1,
+          "bulls1": 1,
+          "end_marks1": 1,
+          "placer1": 1,
+          "tip2": 71,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 3,
+          "bulls2": 7,
+          "end_marks2": 1,
+          "placer2": 2,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 0,
+          "placed": 3,
+          "collected": 5,
+          "card": 0,
+          "second": 0,
+          "third": 0,
+          "owner": 0,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 0,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 13,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 56,
+          "opening1": 56,
+          "seen1": 55,
+          "len1": 1,
+          "bulls1": 1,
+          "end_marks1": 1,
+          "placer1": 1,
+          "tip2": 71,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 3,
+          "bulls2": 7,
+          "end_marks2": 1,
+          "placer2": 2,
+          "tip3": 104,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 2,
+          "bulls3": 4,
+          "end_marks3": 1,
+          "placer3": 3,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "9b970238068e2e5f",
+    "role": "control",
+    "game": "six-nimmt",
+    "source": "https://blog.amigo-spiele.de/content/ap/rule/04910-GB-AmigoRule.pdf",
+    "edition": "AMIGO English base game, item 04910, version 2.10, copyright 1994/2011",
+    "split": "final",
+    "sha256": "7752ccdb982d40db1b21c3a88b74c0bed0e8a9305d85421fd9c00d2ad6f3db68",
+    "title": "Four cards in a row after repeated legal placement",
+    "edits": [
+      [
+        "state.batch.initial",
+        1
+      ],
+      [
+        "state.placed.initial",
+        3
+      ],
+      [
+        "state.collected.initial",
+        5
+      ],
+      [
+        "state.north.initial",
+        13
+      ],
+      [
+        "state.tip1.initial",
+        58
+      ],
+      [
+        "state.end_marks1.initial",
+        1
+      ],
+      [
+        "state.opening1.initial",
+        56
+      ],
+      [
+        "state.len1.initial",
+        3
+      ],
+      [
+        "state.bulls1.initial",
+        3
+      ]
+    ],
+    "witness": [
+      "reveal_next",
+      "choose_0",
+      "append_1"
+    ],
+    "check": "len1 == 4 and tip1 == 59 and north == 13",
+    "condition": "The first batch overflowed. Its replacement row grew to three. The next batch adds 59 without collecting.",
+    "original_values": [
+      [
+        "state.batch.initial",
+        0
+      ],
+      [
+        "state.placed.initial",
+        0
+      ],
+      [
+        "state.collected.initial",
+        0
+      ],
+      [
+        "state.north.initial",
+        0
+      ],
+      [
+        "state.tip1.initial",
+        55
+      ],
+      [
+        "state.end_marks1.initial",
+        7
+      ],
+      [
+        "state.opening1.initial",
+        50
+      ],
+      [
+        "state.len1.initial",
+        5
+      ],
+      [
+        "state.bulls1.initial",
+        13
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "batch": 1,
+          "left": 0,
+          "placed": 3,
+          "collected": 5,
+          "card": 0,
+          "second": 0,
+          "third": 0,
+          "owner": 0,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 0,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 13,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 58,
+          "opening1": 56,
+          "seen1": 55,
+          "len1": 3,
+          "bulls1": 3,
+          "end_marks1": 1,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 2,
+          "left": 3,
+          "placed": 3,
+          "collected": 5,
+          "card": 4,
+          "second": 59,
+          "third": 68,
+          "owner": 2,
+          "second_owner": 3,
+          "third_owner": 1,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 1,
+          "north": 13,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 58,
+          "opening1": 56,
+          "seen1": 58,
+          "len1": 3,
+          "bulls1": 3,
+          "end_marks1": 1,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 2,
+          "left": 2,
+          "placed": 4,
+          "collected": 7,
+          "card": 59,
+          "second": 68,
+          "third": 0,
+          "owner": 3,
+          "second_owner": 1,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 0,
+          "north": 13,
+          "east": 8,
+          "west": 0,
+          "tip0": 4,
+          "opening0": 4,
+          "seen0": 11,
+          "len0": 1,
+          "bulls0": 1,
+          "end_marks0": 1,
+          "placer0": 2,
+          "tip1": 58,
+          "opening1": 56,
+          "seen1": 58,
+          "len1": 3,
+          "bulls1": 3,
+          "end_marks1": 1,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 2,
+          "left": 1,
+          "placed": 5,
+          "collected": 7,
+          "card": 68,
+          "second": 0,
+          "third": 0,
+          "owner": 1,
+          "second_owner": 0,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 0,
+          "third_marks": 0,
+          "north": 13,
+          "east": 8,
+          "west": 0,
+          "tip0": 4,
+          "opening0": 4,
+          "seen0": 11,
+          "len0": 1,
+          "bulls0": 1,
+          "end_marks0": 1,
+          "placer0": 2,
+          "tip1": 59,
+          "opening1": 56,
+          "seen1": 58,
+          "len1": 4,
+          "bulls1": 4,
+          "end_marks1": 1,
+          "placer1": 3,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "83088631f1698c87",
+    "role": "control",
+    "game": "six-nimmt",
+    "source": "https://blog.amigo-spiele.de/content/ap/rule/04910-GB-AmigoRule.pdf",
+    "edition": "AMIGO English base game, item 04910, version 2.10, copyright 1994/2011",
+    "split": "final",
+    "sha256": "c569a2921dffcca2ac7926de7b9f1a41295dc88b3ca66c4be387659b9730376f",
+    "title": "A free choice can sacrifice a short high-mark row",
+    "edits": [
+      [
+        "state.batch.initial",
+        1
+      ],
+      [
+        "state.left.initial",
+        3
+      ],
+      [
+        "state.card.initial",
+        5
+      ],
+      [
+        "state.owner.initial",
+        1
+      ],
+      [
+        "state.marks.initial",
+        2
+      ],
+      [
+        "state.second.initial",
+        71
+      ],
+      [
+        "state.second_owner.initial",
+        2
+      ],
+      [
+        "state.second_marks.initial",
+        1
+      ],
+      [
+        "state.third.initial",
+        104
+      ],
+      [
+        "state.third_owner.initial",
+        3
+      ],
+      [
+        "state.third_marks.initial",
+        1
+      ]
+    ],
+    "witness": [
+      "choose_0"
+    ],
+    "check": "opening0 == 5 and north == 8 and len0 == 1",
+    "condition": "North takes both 10 and 11 from the non-full row, worth three and five marks respectively.",
+    "original_values": [
+      [
+        "state.batch.initial",
+        0
+      ],
+      [
+        "state.left.initial",
+        0
+      ],
+      [
+        "state.card.initial",
+        0
+      ],
+      [
+        "state.owner.initial",
+        0
+      ],
+      [
+        "state.marks.initial",
+        0
+      ],
+      [
+        "state.second.initial",
+        0
+      ],
+      [
+        "state.second_owner.initial",
+        0
+      ],
+      [
+        "state.second_marks.initial",
+        0
+      ],
+      [
+        "state.third.initial",
+        0
+      ],
+      [
+        "state.third_owner.initial",
+        0
+      ],
+      [
+        "state.third_marks.initial",
+        0
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "batch": 1,
+          "left": 3,
+          "placed": 0,
+          "collected": 0,
+          "card": 5,
+          "second": 71,
+          "third": 104,
+          "owner": 1,
+          "second_owner": 2,
+          "third_owner": 3,
+          "marks": 2,
+          "second_marks": 1,
+          "third_marks": 1,
+          "north": 0,
+          "east": 0,
+          "west": 0,
+          "tip0": 11,
+          "opening0": 10,
+          "seen0": 11,
+          "len0": 2,
+          "bulls0": 8,
+          "end_marks0": 5,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "batch": 1,
+          "left": 2,
+          "placed": 1,
+          "collected": 2,
+          "card": 71,
+          "second": 104,
+          "third": 0,
+          "owner": 2,
+          "second_owner": 3,
+          "third_owner": 0,
+          "marks": 1,
+          "second_marks": 1,
+          "third_marks": 0,
+          "north": 8,
+          "east": 0,
+          "west": 0,
+          "tip0": 5,
+          "opening0": 5,
+          "seen0": 11,
+          "len0": 1,
+          "bulls0": 2,
+          "end_marks0": 2,
+          "placer0": 1,
+          "tip1": 55,
+          "opening1": 50,
+          "seen1": 55,
+          "len1": 5,
+          "bulls1": 13,
+          "end_marks1": 7,
+          "placer1": 2,
+          "tip2": 70,
+          "opening2": 60,
+          "seen2": 70,
+          "len2": 2,
+          "bulls2": 6,
+          "end_marks2": 3,
+          "placer2": 3,
+          "tip3": 90,
+          "opening3": 90,
+          "seen3": 90,
+          "len3": 1,
+          "bulls3": 3,
+          "end_marks3": 3,
+          "placer3": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  }
+]

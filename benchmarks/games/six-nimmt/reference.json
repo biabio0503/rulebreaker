@@ -1,0 +1,22 @@
+{
+  "slug": "six-nimmt",
+  "name": "6 nimmt!",
+  "split": "final",
+  "source": "https://blog.amigo-spiele.de/content/ap/rule/04910-GB-AmigoRule.pdf",
+  "edition": "AMIGO English base game, item 04910, version 2.10, copyright 1994/2011",
+  "sections": "Setup; Playing Cards; Rules 1–4; Bullheads; End of a Round; End of the Game.",
+  "mapping": {
+    "Reachable starting rows": "Start four rows at 10,50,60,90. In seats North/East/West the first two reveals are [11,51,52] then [53,55,70]. Nobody took a row. The row arrays are stored in ROWS.",
+    "Simultaneous commitments": "Each legal first reveal selects one of two different cards per seat atomically. The second reveal is fixed at [68,4,59]. The remaining cards needed to complete ten-card hands can all be chosen from unused numbers in the 104-card deck.",
+    "Ordering and row choice": "The three queued numbers retain owners and printed bullheads. Each append or collection uses current row endpoints. A card below all four endpoints gives its owner the row choice.",
+    "Penalty": "The open row stores its length and sum of printed bullheads. north/east/west maintain cumulative penalty. The prior owner of each row tip is observed but has no authority over the current placement."
+  },
+  "limits": [
+    "Two three-player reveal batches from a reachable round checkpoint; undealt numbers, hidden commitments, win comparisons across complete rounds, and the Pro variant are outside the model.",
+    "The finite experiment terminates after both batches. In a full official round the remaining cards are still played. No probabilities or player belief/strategy model."
+  ],
+  "prose_inputs": [
+    "공개된 카드는 숫자가 작은 것부터 차례로 배치한다.",
+    "Place the revealed cards in ascending numerical order."
+  ]
+}

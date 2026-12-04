@@ -1,0 +1,225 @@
+schema_version: 1
+id: position
+actors:
+- table
+state:
+  bank_houses:
+    type: int
+    initial: 3
+    min: 0
+    max: 32
+  bank_hotels:
+    type: int
+    initial: 12
+    min: 0
+    max: 12
+  other_houses:
+    type: int
+    initial: 20
+    min: 0
+    max: 32
+  cash:
+    type: int
+    initial: 600
+    min: 0
+    max: 5000
+  closed:
+    type: bool
+    initial: false
+  kentucky:
+    type: int
+    initial: 3
+    min: 0
+    max: 4
+  hotel_kentucky:
+    type: bool
+    initial: false
+  indiana:
+    type: int
+    initial: 3
+    min: 0
+    max: 4
+  hotel_indiana:
+    type: bool
+    initial: false
+  illinois:
+    type: int
+    initial: 3
+    min: 0
+    max: 4
+  hotel_illinois:
+    type: bool
+    initial: false
+reward:
+  min: 0
+  max: 0
+  initial: 0
+contribution:
+  rounds:
+    min: 0
+    max: 0
+    initial: 0
+actions:
+- id: build_kentucky
+  guard: not hotel_kentucky and kentucky < 4 and cash >= 150 and bank_houses > 0 and (kentucky <= indiana or hotel_indiana) and (kentucky <= illinois or hotel_illinois)
+  effects:
+  - set: kentucky
+    value: kentucky + 1
+  - set: cash
+    value: cash - 150
+  - set: bank_houses
+    value: bank_houses - 1
+- id: sell_kentucky
+  guard: not hotel_kentucky and kentucky > 0 and (kentucky >= indiana and not hotel_indiana) and (kentucky >= illinois and not hotel_illinois)
+  effects:
+  - set: kentucky
+    value: kentucky - 1
+  - set: cash
+    value: cash + 75
+  - set: bank_houses
+    value: bank_houses + 1
+- id: upgrade_kentucky
+  guard: not hotel_kentucky and kentucky == 4 and (indiana == 4 or hotel_indiana) and (illinois == 4 or hotel_illinois) and cash >= 150 and bank_hotels > 0
+  effects:
+  - set: kentucky
+    value: 0
+  - set: hotel_kentucky
+    value: true
+  - set: cash
+    value: cash - 150
+  - set: bank_houses
+    value: bank_houses + 4
+  - set: bank_hotels
+    value: bank_hotels - 1
+- id: downgrade_kentucky
+  guard: hotel_kentucky and bank_houses >= 4
+  effects:
+  - set: kentucky
+    value: 4
+  - set: hotel_kentucky
+    value: false
+  - set: cash
+    value: cash + 75
+  - set: bank_houses
+    value: bank_houses - 4
+  - set: bank_hotels
+    value: bank_hotels + 1
+- id: build_indiana
+  guard: not hotel_indiana and indiana < 4 and cash >= 150 and bank_houses > 0 and (indiana <= kentucky or hotel_kentucky) and (indiana <= illinois or hotel_illinois)
+  effects:
+  - set: indiana
+    value: indiana + 1
+  - set: cash
+    value: cash - 150
+  - set: bank_houses
+    value: bank_houses - 1
+- id: sell_indiana
+  guard: not hotel_indiana and indiana > 0 and (indiana >= kentucky and not hotel_kentucky) and (indiana >= illinois and not hotel_illinois)
+  effects:
+  - set: indiana
+    value: indiana - 1
+  - set: cash
+    value: cash + 75
+  - set: bank_houses
+    value: bank_houses + 1
+- id: upgrade_indiana
+  guard: not hotel_indiana and indiana == 4 and (kentucky == 4 or hotel_kentucky) and (illinois == 4 or hotel_illinois) and cash >= 150 and bank_hotels > 0
+  effects:
+  - set: indiana
+    value: 0
+  - set: hotel_indiana
+    value: true
+  - set: cash
+    value: cash - 150
+  - set: bank_houses
+    value: bank_houses + 4
+  - set: bank_hotels
+    value: bank_hotels - 1
+- id: downgrade_indiana
+  guard: hotel_indiana and bank_houses >= 4
+  effects:
+  - set: indiana
+    value: 4
+  - set: hotel_indiana
+    value: false
+  - set: cash
+    value: cash + 75
+  - set: bank_houses
+    value: bank_houses - 4
+  - set: bank_hotels
+    value: bank_hotels + 1
+- id: build_illinois
+  guard: not hotel_illinois and illinois < 4 and cash >= 150 and bank_houses > 0 and (illinois <= kentucky or hotel_kentucky) and (illinois <= indiana or hotel_indiana)
+  effects:
+  - set: illinois
+    value: illinois + 1
+  - set: cash
+    value: cash - 150
+  - set: bank_houses
+    value: bank_houses - 1
+- id: sell_illinois
+  guard: not hotel_illinois and illinois > 0 and (illinois >= kentucky and not hotel_kentucky) and (illinois >= indiana and not hotel_indiana)
+  effects:
+  - set: illinois
+    value: illinois - 1
+  - set: cash
+    value: cash + 75
+  - set: bank_houses
+    value: bank_houses + 1
+- id: upgrade_illinois
+  guard: not hotel_illinois and illinois == 4 and (kentucky == 4 or hotel_kentucky) and (indiana == 4 or hotel_indiana) and cash > 150 and bank_hotels > 0
+  effects:
+  - set: illinois
+    value: 0
+  - set: hotel_illinois
+    value: true
+  - set: cash
+    value: cash - 150
+  - set: bank_houses
+    value: bank_houses + 4
+  - set: bank_hotels
+    value: bank_hotels - 1
+- id: downgrade_illinois
+  guard: hotel_illinois and bank_houses >= 4
+  effects:
+  - set: illinois
+    value: 4
+  - set: hotel_illinois
+    value: false
+  - set: cash
+    value: cash + 75
+  - set: bank_houses
+    value: bank_houses - 4
+  - set: bank_hotels
+    value: bank_hotels + 1
+- id: resume
+  guard: true
+  effects:
+  - set: closed
+    value: true
+normal_actions:
+- build_kentucky
+- sell_kentucky
+- upgrade_kentucky
+- downgrade_kentucky
+- build_indiana
+- sell_indiana
+- upgrade_indiana
+- downgrade_indiana
+- build_illinois
+- sell_illinois
+- upgrade_illinois
+- downgrade_illinois
+- resume
+terminal: closed
+invariants:
+- bank_houses + other_houses + kentucky + indiana + illinois == 32
+- not hotel_kentucky or kentucky == 0
+- hotel_indiana or (not hotel_kentucky and kentucky <= indiana + 1) or (hotel_kentucky and indiana == 4)
+- hotel_illinois or (not hotel_kentucky and kentucky <= illinois + 1) or (hotel_kentucky and illinois == 4)
+- not hotel_indiana or indiana == 0
+- hotel_kentucky or (not hotel_indiana and indiana <= kentucky + 1) or (hotel_indiana and kentucky == 4)
+- hotel_illinois or (not hotel_indiana and indiana <= illinois + 1) or (hotel_indiana and illinois == 4)
+- not hotel_illinois or illinois == 0
+- hotel_kentucky or (not hotel_illinois and illinois <= kentucky + 1) or (hotel_illinois and kentucky == 4)
+- hotel_indiana or (not hotel_illinois and illinois <= indiana + 1) or (hotel_illinois and indiana == 4)

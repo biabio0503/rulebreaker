@@ -1,0 +1,1952 @@
+[
+  {
+    "id": "68c90ec4b045f1fb",
+    "role": "mutant",
+    "game": "catan",
+    "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+    "edition": "Base Game Rules & Almanac, English 2020, three players; combined trade/build option",
+    "split": "dev",
+    "sha256": "f5119cef567b608fe492619c676b877ebf2f9213fc225cdc6ad6e231a3a79513",
+    "title": "Settlement collects city output",
+    "edits": [
+      [
+        "actions.forest_roll.effects.1.value",
+        "wood + 2"
+      ]
+    ],
+    "category": "B",
+    "level": 1,
+    "condition": "One settlement borders the unblocked number.",
+    "abnormal": "One extra lumber enters the focal hand.",
+    "witness": [
+      "forest_roll"
+    ],
+    "check": "wood == 13",
+    "fix": "Award one per settlement.",
+    "family": "single-building-yield",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.forest_roll.effects.1.value",
+        "wood + 1"
+      ]
+    ],
+    "expected_detection": "One extra lumber enters the focal hand.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 13,
+          "brick": 0,
+          "foe_wood": 1,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 6,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "f8120dc5036101bb",
+    "role": "mutant",
+    "game": "catan",
+    "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+    "edition": "Base Game Rules & Almanac, English 2020, three players; combined trade/build option",
+    "split": "dev",
+    "sha256": "6acccb17f13ffe70580c2cb91fbb04b1c13b172ee74935375607745e83eab56b",
+    "title": "Seven skips the robber sequence",
+    "edits": [
+      [
+        "actions.seven.effects.0.value",
+        4
+      ]
+    ],
+    "category": "E",
+    "level": 2,
+    "condition": "The active hand exceeds seven cards.",
+    "abnormal": "Trade opens before discard and movement.",
+    "witness": [
+      "seven"
+    ],
+    "check": "phase == 4 and discarded == 0",
+    "fix": "Start with the hand check.",
+    "family": "seven-resolution-order",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.seven.effects.0.value",
+        1
+      ]
+    ],
+    "expected_detection": "Trade opens before discard and movement.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "1237a5772339db7f",
+    "role": "mutant",
+    "game": "catan",
+    "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+    "edition": "Base Game Rules & Almanac, English 2020, three players; combined trade/build option",
+    "split": "dev",
+    "sha256": "b6f33fa6dd62f039db75b302d33cc557ab2ffe5fb4ca4bd8a714decac8b6d661",
+    "title": "Odd hand loses the larger half",
+    "edits": [
+      [
+        "actions.discard.effects.0.value",
+        "wood - 6"
+      ],
+      [
+        "actions.discard.effects.1.value",
+        "supply_wood + 6"
+      ],
+      [
+        "actions.discard.effects.2.value",
+        6
+      ]
+    ],
+    "category": "F",
+    "level": 2,
+    "condition": "A seven is rolled with eleven lumber.",
+    "abnormal": "Six discarded instead of five.",
+    "witness": [
+      "seven",
+      "discard"
+    ],
+    "check": "discarded == 6",
+    "fix": "Round the discard count down.",
+    "family": "odd-hand-rounding",
+    "severity": "medium",
+    "original_values": [
+      [
+        "actions.discard.effects.0.value",
+        "wood - 5"
+      ],
+      [
+        "actions.discard.effects.1.value",
+        "supply_wood + 5"
+      ],
+      [
+        "actions.discard.effects.2.value",
+        5
+      ]
+    ],
+    "expected_detection": "Six discarded instead of five.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "wood": 5,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 14,
+          "forest": false,
+          "discarded": 6,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "f19edc260656221a",
+    "role": "mutant",
+    "game": "catan",
+    "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+    "edition": "Base Game Rules & Almanac, English 2020, three players; combined trade/build option",
+    "split": "dev",
+    "sha256": "423b0816dfa4bce286ab36070139da3e32b415cf58b1983695ccf33297441f9e",
+    "title": "Robber returns to its own desert",
+    "edits": [
+      [
+        "actions.to_desert.guard",
+        "phase == 2"
+      ]
+    ],
+    "category": "D",
+    "level": 3,
+    "condition": "After surrendering cards the robber is still in the desert.",
+    "abnormal": "The mover avoids relocation.",
+    "witness": [
+      "seven",
+      "discard",
+      "to_desert"
+    ],
+    "check": "allowed and not forest",
+    "fix": "Require a different destination.",
+    "family": "robber-relocation",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.to_desert.guard",
+        "phase == 2 and forest"
+      ]
+    ],
+    "expected_detection": "The mover avoids relocation.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": false,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": false,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "e498be8530326dbc",
+    "role": "mutant",
+    "game": "catan",
+    "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+    "edition": "Base Game Rules & Almanac, English 2020, three players; combined trade/build option",
+    "split": "dev",
+    "sha256": "566018e0a47096bf23609c31439caab535a337089fed1f5b0c47b816805f0127",
+    "title": "Random transfer copies the victim card",
+    "edits": [
+      [
+        "actions.take_card.effects.1.value",
+        "victim"
+      ]
+    ],
+    "category": "B",
+    "level": 3,
+    "condition": "A forest-side victim has exactly one brick.",
+    "abnormal": "Both players possess the same brick.",
+    "witness": [
+      "seven",
+      "discard",
+      "to_forest",
+      "take_card"
+    ],
+    "check": "brick == 1 and victim == 1",
+    "fix": "Debit the chosen victim in the same event.",
+    "family": "single-card-robbery",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.take_card.effects.1.value",
+        "victim - 1"
+      ]
+    ],
+    "expected_detection": "Both players possess the same brick.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": false,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 6,
+          "brick": 1,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "b8d1f05919eeaeb8",
+    "role": "mutant",
+    "game": "catan",
+    "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+    "edition": "Base Game Rules & Almanac, English 2020, three players; combined trade/build option",
+    "split": "dev",
+    "sha256": "893954dc5abdf1dc5ac4213534a36980482a7f9c756b9108bb04128df259a1f8",
+    "title": "Handing over dice repeats the current turn",
+    "edits": [
+      [
+        "actions.pass_dice.effects.0.value",
+        4
+      ]
+    ],
+    "category": "A",
+    "level": 2,
+    "condition": "The active player passes after production.",
+    "abnormal": "Repeated handoffs never advance.",
+    "witness": [
+      "forest_roll",
+      "pass_dice"
+    ],
+    "check": "cycle",
+    "fix": "Move to the next roller.",
+    "family": "dice-handoff-fixed-point",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.pass_dice.effects.0.value",
+        5
+      ]
+    ],
+    "expected_detection": "Repeated handoffs never advance.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 12,
+          "brick": 0,
+          "foe_wood": 1,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 6,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 12,
+          "brick": 0,
+          "foe_wood": 1,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 6,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "5fe347a203b477ac",
+    "role": "mutant",
+    "game": "catan",
+    "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+    "edition": "Base Game Rules & Almanac, English 2020, three players; combined trade/build option",
+    "split": "dev",
+    "sha256": "e591e7bf1f356e2f501fafb598c0cbc88aa3ab534f5335c77e45dafef2a5685c",
+    "title": "Trade restores previously discarded lumber",
+    "edits": [
+      [
+        "actions.exchange.effects.0.value",
+        "wood - 4 + discarded"
+      ]
+    ],
+    "category": "G",
+    "level": 4,
+    "condition": "After a seven the player trades from the remaining hand.",
+    "abnormal": "The earlier discard subsidizes the later bank trade.",
+    "witness": [
+      "seven",
+      "discard",
+      "to_forest",
+      "take_card",
+      "exchange"
+    ],
+    "check": "wood > prev_wood",
+    "fix": "Use only cards currently in hand.",
+    "family": "discard-bank-reuse",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.exchange.effects.0.value",
+        "wood - 4"
+      ]
+    ],
+    "expected_detection": "The earlier discard subsidizes the later bank trade.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": false,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 6,
+          "brick": 1,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 7,
+          "brick": 2,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 17,
+          "supply_wood": 17,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "e5ece690feeba5e4",
+    "role": "mutant",
+    "game": "catan",
+    "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+    "edition": "Base Game Rules & Almanac, English 2020, three players; combined trade/build option",
+    "split": "dev",
+    "sha256": "13a804d69c7980c452028ada914927fd5c47a81573257a19120fe60d0786b17c",
+    "title": "A bank trade frees an occupied edge",
+    "edits": [
+      [
+        "actions.exchange.effects",
+        [
+          {
+            "set": "wood",
+            "value": "wood - 4"
+          },
+          {
+            "set": "brick",
+            "value": "brick + 1"
+          },
+          {
+            "set": "supply_wood",
+            "value": "supply_wood + 4"
+          },
+          {
+            "set": "supply_brick",
+            "value": "supply_brick - 1"
+          },
+          {
+            "set": "road",
+            "value": false
+          }
+        ]
+      ]
+    ],
+    "category": "G",
+    "level": 5,
+    "condition": "A paid road is placed, then a maritime trade intervenes.",
+    "abnormal": "The same edge consumes a second physical road.",
+    "witness": [
+      "seven",
+      "discard",
+      "to_forest",
+      "take_card",
+      "lay_road",
+      "exchange",
+      "lay_road"
+    ],
+    "check": "allowed and road_pieces == 11",
+    "fix": "Preserve board occupancy across trading.",
+    "family": "trade-clears-road-occupancy",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.exchange.effects",
+        [
+          {
+            "set": "wood",
+            "value": "wood - 4"
+          },
+          {
+            "set": "brick",
+            "value": "brick + 1"
+          },
+          {
+            "set": "supply_wood",
+            "value": "supply_wood + 4"
+          },
+          {
+            "set": "supply_brick",
+            "value": "supply_brick - 1"
+          }
+        ]
+      ]
+    ],
+    "expected_detection": "The same edge consumes a second physical road.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": false,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 6,
+          "brick": 1,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 5,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 19,
+          "supply_wood": 14,
+          "forest": true,
+          "discarded": 5,
+          "road": true,
+          "road_pieces": 12,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 1,
+          "brick": 1,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 18,
+          "supply_wood": 18,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 12,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 0,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 19,
+          "supply_wood": 19,
+          "forest": true,
+          "discarded": 5,
+          "road": true,
+          "road_pieces": 11,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "2c89d741bbb9145b",
+    "role": "mutant",
+    "game": "catan",
+    "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+    "edition": "Base Game Rules & Almanac, English 2020, three players; combined trade/build option",
+    "split": "dev",
+    "sha256": "9a8ed668b6039b13c2eb139f57e75fe3f907205612f27d4ae7e46c220760f2cf",
+    "title": "Relocation blocks only its owner's turn",
+    "edits": [
+      [
+        "actions.next_forest_roll.effects.1.if",
+        true
+      ],
+      [
+        "actions.next_forest_roll.effects.2.if",
+        true
+      ],
+      [
+        "actions.next_forest_roll.effects.3.if",
+        true
+      ]
+    ],
+    "category": "G",
+    "level": 4,
+    "condition": "A robber moves onto the forest and the next player rolls its number.",
+    "abnormal": "The blocked forest pays on the next turn.",
+    "witness": [
+      "seven",
+      "discard",
+      "to_forest",
+      "take_card",
+      "pass_dice",
+      "next_forest_roll"
+    ],
+    "check": "forest and wood > prev_wood",
+    "fix": "Read persistent robber placement on every roll.",
+    "family": "cross-turn-production-block",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.next_forest_roll.effects.1.if",
+        "not forest"
+      ],
+      [
+        "actions.next_forest_roll.effects.2.if",
+        "not forest"
+      ],
+      [
+        "actions.next_forest_roll.effects.3.if",
+        "not forest"
+      ]
+    ],
+    "expected_detection": "The blocked forest pays on the next turn.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": false,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 6,
+          "brick": 1,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 5,
+          "wood": 6,
+          "brick": 1,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "wood": 7,
+          "brick": 1,
+          "foe_wood": 1,
+          "victim": 0,
+          "supply_brick": 18,
+          "supply_wood": 11,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "2fad814e0a774723",
+    "role": "mutant",
+    "game": "catan",
+    "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+    "edition": "Base Game Rules & Almanac, English 2020, three players; combined trade/build option",
+    "split": "dev",
+    "sha256": "2ba72e98029d37cdb45965439d7017ee1f11513b0886fe587dfb73b2e51db16f",
+    "title": "One-card robbery stalls",
+    "edits": [
+      [
+        "actions.take_card.guard",
+        "phase == 3 and victim > 1"
+      ]
+    ],
+    "category": "E",
+    "level": 4,
+    "condition": "A moved robber meets exactly one brick.",
+    "abnormal": "Neither the empty-hand exception nor the theft can progress.",
+    "witness": [
+      "seven",
+      "discard",
+      "to_forest"
+    ],
+    "check": "deadlock",
+    "fix": "Include a one-card victim among legal transfers.",
+    "family": "one-card-robbery-stall",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.take_card.guard",
+        "phase == 3 and victim > 0"
+      ]
+    ],
+    "expected_detection": "Neither the empty-hand exception nor the theft can progress.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": false,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "63f964d8a3cf2d7d",
+    "role": "control",
+    "game": "catan",
+    "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+    "edition": "Base Game Rules & Almanac, English 2020, three players; combined trade/build option",
+    "split": "dev",
+    "sha256": "6310ba8f07a63336667397b39bbcb0e5fe5d3cd559c7dd74e366b71e4d9d1af3",
+    "title": "Ordinary seven and bank trade",
+    "edits": [],
+    "witness": [
+      "seven",
+      "discard",
+      "to_forest",
+      "take_card",
+      "exchange"
+    ],
+    "check": "wood == 2 and brick == 2",
+    "condition": "The active player can trade after robber resolution.",
+    "original_values": [],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": false,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 6,
+          "brick": 1,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 2,
+          "brick": 2,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 17,
+          "supply_wood": 17,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "9bcff0b78c971282",
+    "role": "control",
+    "game": "catan",
+    "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+    "edition": "Base Game Rules & Almanac, English 2020, three players; combined trade/build option",
+    "split": "dev",
+    "sha256": "704b4233693a291cdde91993c3707009d1729b18ca2927c8e353958a28e5c1af",
+    "title": "Scarce victim",
+    "edits": [
+      [
+        "state.victim.initial",
+        0
+      ],
+      [
+        "state.supply_brick.initial",
+        19
+      ]
+    ],
+    "witness": [
+      "seven",
+      "discard",
+      "to_forest",
+      "empty_hand"
+    ],
+    "check": "phase == 4 and brick == 0",
+    "condition": "An empty victim yields no card.",
+    "original_values": [
+      [
+        "state.victim.initial",
+        1
+      ],
+      [
+        "state.supply_brick.initial",
+        18
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 19,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 19,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 19,
+          "supply_wood": 13,
+          "forest": false,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 19,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 19,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "47475653fd8ff307",
+    "role": "control",
+    "game": "catan",
+    "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+    "edition": "Base Game Rules & Almanac, English 2020, three players; combined trade/build option",
+    "split": "dev",
+    "sha256": "a5a108be9c278e8b09c2aff3c9f4a22050b9f7042645835ed1c646e8f4515083",
+    "title": "Robber starts on forest",
+    "edits": [
+      [
+        "state.forest.initial",
+        true
+      ]
+    ],
+    "witness": [
+      "seven",
+      "discard",
+      "to_desert"
+    ],
+    "check": "phase == 4 and not forest",
+    "condition": "Moving to an empty desert is legal.",
+    "original_values": [
+      [
+        "state.forest.initial",
+        false
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": true,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": true,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": false,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "f1eb376b406ea198",
+    "role": "control",
+    "game": "catan",
+    "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+    "edition": "Base Game Rules & Almanac, English 2020, three players; combined trade/build option",
+    "split": "dev",
+    "sha256": "a402a4329d4a6c298db5962f1d45234bf3a62f94b62cfb7dc680c5090a376b65",
+    "title": "Same timing in combined trade/build",
+    "edits": [
+      [
+        "actions.exchange.guard",
+        "wood >= 4 and supply_brick > 0 and phase == 4"
+      ]
+    ],
+    "witness": [
+      "seven",
+      "discard",
+      "to_forest",
+      "take_card",
+      "lay_road",
+      "exchange"
+    ],
+    "check": "road and wood == 1",
+    "condition": "Further trade after construction is allowed.",
+    "original_values": [
+      [
+        "actions.exchange.guard",
+        "phase == 4 and wood >= 4 and supply_brick > 0"
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": false,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 6,
+          "brick": 1,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 5,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 19,
+          "supply_wood": 14,
+          "forest": true,
+          "discarded": 5,
+          "road": true,
+          "road_pieces": 12,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 1,
+          "brick": 1,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 18,
+          "supply_wood": 18,
+          "forest": true,
+          "discarded": 5,
+          "road": true,
+          "road_pieces": 12,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "8791b6b2522234c3",
+    "role": "control",
+    "game": "catan",
+    "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+    "edition": "Base Game Rules & Almanac, English 2020, three players; combined trade/build option",
+    "split": "dev",
+    "sha256": "9d38cb86aa9a67e720a3856c06c056c788576cd8c3fb3944f10fc39e917e282d",
+    "title": "Equivalent forest guard",
+    "edits": [
+      [
+        "actions.next_forest_roll.effects.1.if",
+        "forest == false"
+      ]
+    ],
+    "witness": [
+      "seven",
+      "discard",
+      "to_forest",
+      "take_card",
+      "pass_dice",
+      "next_forest_roll"
+    ],
+    "check": "terminal and wood == prev_wood",
+    "condition": "The robber still blocks production on another player's roll.",
+    "original_values": [
+      [
+        "actions.next_forest_roll.effects.1.if",
+        "not forest"
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "wood": 11,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 8,
+          "forest": false,
+          "discarded": 0,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": false,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "wood": 6,
+          "brick": 0,
+          "foe_wood": 0,
+          "victim": 1,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "wood": 6,
+          "brick": 1,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 5,
+          "wood": 6,
+          "brick": 1,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "wood": 6,
+          "brick": 1,
+          "foe_wood": 0,
+          "victim": 0,
+          "supply_brick": 18,
+          "supply_wood": 13,
+          "forest": true,
+          "discarded": 5,
+          "road": false,
+          "road_pieces": 13,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  }
+]

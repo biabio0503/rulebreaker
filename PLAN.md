@@ -214,3 +214,7 @@ Final: every mandatory requirement and required task VERIFIED; all hard gates in
 소유자가 MIT와 Junsuk Lee(2026)를 지정했다. NFR-003, SEC-002, T-15는 전체 잠금 의존성·플랫폼 선택 항목, 빌드 도구, 복사/생성 코드, 데이터·에셋, 선택 모델의 원본 근거까지 추적한다. npm/Python SHA와 원문, 개별 검토 범위, 소스 ZIP·wheel·sdist·프런트엔드 정적 배포물의 실제 고지를 함께 확인한다. 기존 기능·점수 문턱과 T-16/T-17의 우선순위는 유지한다.
 
 루트에서 `.venv/bin/python scripts/oss_inventory.py --check`, `npm run build --prefix frontend`, `uv build --out-dir <빈-출력-폴더>`, `.venv/bin/python scripts/check_license_artifacts.py --frontend frontend/dist --python-dist <출력-폴더>`를 실행한다. 커밋 후 `git archive`와 `scripts/audit_tree.py --ref HEAD --zip <ZIP> --release`로 원본 고지·메타데이터·소스 일치를 검사한다. 신규 조건/버전의 거부, 원본 고지 변경 및 누락의 음성 회귀는 tests/test_license_policy.py에서 유지한다.
+
+## 보드게임 외부 검증 · 2026-12-04
+
+추가 검증 흐름은 공식 국면 → 독립 재현 가능한 변이 → 변경 전 실행 → 개발군 교착·순환 개선 → 회귀 → 동결 엔진의 미사용 게임 평가 순으로 실행했다. 주평가 입력·정답·독립 실행기·원시 결과는 [벤치마크](benchmarks/README.md)에 보관한다. 다음 개발은 행동 후조건과 보상 없는 모델의 수정 검증을 대상으로 하며 새 최종용 자료가 필요하다.

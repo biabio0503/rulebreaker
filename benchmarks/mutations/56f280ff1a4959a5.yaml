@@ -1,0 +1,461 @@
+schema_version: 1
+id: position
+actors:
+- table
+state:
+  layout:
+    type: int
+    initial: 0
+    min: 0
+    max: 14
+  side:
+    type: int
+    initial: 2
+    min: 1
+    max: 2
+  black:
+    type: int
+    initial: 30
+    min: 0
+    max: 64
+  white:
+    type: int
+    initial: 31
+    min: 0
+    max: 64
+  empty:
+    type: int
+    initial: 3
+    min: 0
+    max: 64
+  winner:
+    type: int
+    initial: 0
+    min: 0
+    max: 2
+  ended:
+    type: bool
+    initial: false
+  a1:
+    type: int
+    initial: 0
+    min: 0
+    max: 2
+  b2:
+    type: int
+    initial: 2
+    min: 0
+    max: 2
+  c3:
+    type: int
+    initial: 2
+    min: 0
+    max: 2
+  d4:
+    type: int
+    initial: 2
+    min: 0
+    max: 2
+  e5:
+    type: int
+    initial: 2
+    min: 0
+    max: 2
+  h5:
+    type: int
+    initial: 2
+    min: 0
+    max: 2
+  f6:
+    type: int
+    initial: 1
+    min: 0
+    max: 2
+  h6:
+    type: int
+    initial: 2
+    min: 0
+    max: 2
+  f7:
+    type: int
+    initial: 2
+    min: 0
+    max: 2
+  g7:
+    type: int
+    initial: 2
+    min: 0
+    max: 2
+  h7:
+    type: int
+    initial: 2
+    min: 0
+    max: 2
+  g8:
+    type: int
+    initial: 0
+    min: 0
+    max: 2
+  h8:
+    type: int
+    initial: 0
+    min: 0
+    max: 2
+reward:
+  min: 0
+  max: 0
+  initial: 0
+contribution:
+  rounds:
+    min: 0
+    max: 0
+    initial: 0
+actions:
+- id: white_pass_0
+  guard: layout == 0 and side == 2
+  effects:
+  - set: layout
+    value: 1
+  - set: side
+    value: 1
+  - set: ended
+    value: false
+  - set: winner
+    value: 0
+- id: black_a1_1
+  guard: layout == 1 and side == 1
+  effects:
+  - set: layout
+    value: 2
+  - set: side
+    value: 2
+  - set: ended
+    value: false
+  - set: winner
+    value: 0
+  - set: empty
+    value: empty - 1
+  - set: black
+    value: black + 5
+  - set: white
+    value: white - 4
+  - set: a1
+    value: 1
+  - set: b2
+    value: 1
+  - set: c3
+    value: 1
+  - set: d4
+    value: 1
+  - set: e5
+    value: 1
+- id: black_g8_1
+  guard: layout == 1 and side == 1
+  effects:
+  - set: layout
+    value: 3
+  - set: side
+    value: 2
+  - set: ended
+    value: false
+  - set: winner
+    value: 0
+  - set: empty
+    value: empty - 1
+  - set: black
+    value: black + 3
+  - set: white
+    value: white - 2
+  - set: g8
+    value: 1
+  - set: f7
+    value: 1
+  - set: g7
+    value: 1
+- id: black_h8_1
+  guard: layout == 1 and side == 1
+  effects:
+  - set: layout
+    value: 4
+  - set: side
+    value: 2
+  - set: ended
+    value: false
+  - set: winner
+    value: 0
+  - set: empty
+    value: empty - 1
+  - set: black
+    value: black + 5
+  - set: white
+    value: white - 4
+  - set: h8
+    value: 1
+  - set: g7
+    value: 1
+  - set: h7
+    value: 1
+  - set: h6
+    value: 1
+  - set: h5
+    value: 1
+- id: white_pass_2
+  guard: layout == 2 and side == 2
+  effects:
+  - set: layout
+    value: 5
+  - set: side
+    value: 1
+  - set: ended
+    value: false
+  - set: winner
+    value: 0
+- id: white_h8_3
+  guard: layout == 3 and side == 2
+  effects:
+  - set: layout
+    value: 6
+  - set: side
+    value: 1
+  - set: ended
+    value: true
+  - set: winner
+    value: 2
+  - set: empty
+    value: empty - 1
+  - set: white
+    value: white + 4
+  - set: black
+    value: black - 3
+  - set: h8
+    value: 2
+  - set: g7
+    value: 2
+  - set: f6
+    value: 2
+  - set: g8
+    value: 2
+- id: white_pass_4
+  guard: layout == 4 and side == 2
+  effects:
+  - set: layout
+    value: 7
+  - set: side
+    value: 1
+  - set: ended
+    value: false
+  - set: winner
+    value: 0
+- id: black_g8_5
+  guard: layout == 5 and side == 1
+  effects:
+  - set: layout
+    value: 8
+  - set: side
+    value: 2
+  - set: ended
+    value: false
+  - set: winner
+    value: 0
+  - set: empty
+    value: empty - 1
+  - set: black
+    value: black + 3
+  - set: white
+    value: white - 2
+  - set: g8
+    value: 1
+  - set: f7
+    value: 1
+  - set: g7
+    value: 1
+- id: black_h8_5
+  guard: layout == 5 and side == 1
+  effects:
+  - set: layout
+    value: 9
+  - set: side
+    value: 2
+  - set: ended
+    value: false
+  - set: winner
+    value: 0
+  - set: empty
+    value: empty - 1
+  - set: black
+    value: black + 5
+  - set: white
+    value: white - 4
+  - set: h8
+    value: 1
+  - set: g7
+    value: 1
+  - set: h7
+    value: 1
+  - set: h6
+    value: 1
+  - set: h5
+    value: 1
+- id: black_a1_7
+  guard: layout == 7 and side == 1
+  effects:
+  - set: layout
+    value: 9
+  - set: side
+    value: 2
+  - set: ended
+    value: false
+  - set: winner
+    value: 0
+  - set: empty
+    value: empty - 1
+  - set: black
+    value: black + 5
+  - set: white
+    value: white - 4
+  - set: a1
+    value: 1
+  - set: b2
+    value: 1
+  - set: c3
+    value: 1
+  - set: d4
+    value: 1
+  - set: e5
+    value: 1
+- id: black_g8_7
+  guard: layout == 7 and side == 1
+  effects:
+  - set: layout
+    value: 10
+  - set: side
+    value: 2
+  - set: ended
+    value: false
+  - set: winner
+    value: 0
+  - set: empty
+    value: empty - 1
+  - set: black
+    value: black + 2
+  - set: white
+    value: white - 1
+  - set: g8
+    value: 1
+  - set: f7
+    value: 1
+- id: white_h8_8
+  guard: layout == 8 and side == 2
+  effects:
+  - set: layout
+    value: 11
+  - set: side
+    value: 1
+  - set: ended
+    value: true
+  - set: winner
+    value: 1
+  - set: empty
+    value: empty - 1
+  - set: white
+    value: white + 2
+  - set: black
+    value: black - 1
+  - set: h8
+    value: 2
+  - set: g8
+    value: 2
+- id: white_pass_9
+  guard: layout == 9 and side == 2
+  effects:
+  - set: layout
+    value: 12
+  - set: side
+    value: 1
+  - set: ended
+    value: false
+  - set: winner
+    value: 0
+- id: white_pass_10
+  guard: layout == 10 and side == 2
+  effects:
+  - set: layout
+    value: 13
+  - set: side
+    value: 1
+  - set: ended
+    value: false
+  - set: winner
+    value: 0
+- id: black_g8_12
+  guard: layout == 12 and side == 1
+  effects:
+  - set: layout
+    value: 14
+  - set: side
+    value: 2
+  - set: ended
+    value: true
+  - set: winner
+    value: 0
+  - set: empty
+    value: empty - 1
+  - set: black
+    value: black + 2
+  - set: white
+    value: white - 1
+  - set: g8
+    value: 1
+  - set: f7
+    value: 1
+- id: black_a1_13
+  guard: layout == 13 and side == 1
+  effects:
+  - set: layout
+    value: 14
+  - set: side
+    value: 2
+  - set: ended
+    value: true
+  - set: winner
+    value: 1
+  - set: empty
+    value: empty - 1
+  - set: black
+    value: black + 5
+  - set: white
+    value: white - 4
+  - set: a1
+    value: 1
+  - set: b2
+    value: 1
+  - set: c3
+    value: 1
+  - set: d4
+    value: 1
+  - set: e5
+    value: 1
+normal_actions:
+- white_pass_0
+- black_a1_1
+- black_g8_1
+- black_h8_1
+- white_pass_2
+- white_h8_3
+- white_pass_4
+- black_g8_5
+- black_h8_5
+- black_a1_7
+- black_g8_7
+- white_h8_8
+- white_pass_9
+- white_pass_10
+- black_g8_12
+- black_a1_13
+terminal: ended
+invariants:
+- black + white + empty == 64
+- winner == 0 or ended
+- winner != 1 or black > white
+- winner != 2 or white > black
+- not ended or winner != 0 or black == white

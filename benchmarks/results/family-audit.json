@@ -1,0 +1,1326 @@
+{
+  "case_count": 150,
+  "unique_yaml": 149,
+  "duplicate_inputs_across_splits": [],
+  "family_id_overlap": [],
+  "structural_review_pairs": [
+    [
+      {
+        "id": "f8120dc5036101bb",
+        "game": "catan",
+        "title": "Seven skips the robber sequence",
+        "condition": "The active hand exceeds seven cards.",
+        "category": "E",
+        "witness": [
+          "seven"
+        ],
+        "family": "seven-resolution-order"
+      },
+      {
+        "id": "5e1b3c400ef8d779",
+        "game": "coup",
+        "title": "Withdrawn assassination outlives its claimant's concession",
+        "condition": "The initial Assassin claim is challenged and surrendered while the target declines to block.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "challenge",
+          "withdraw_claim",
+          "accept_hit"
+        ],
+        "family": "conceded-role-action-survives-challenge"
+      }
+    ],
+    [
+      {
+        "id": "f8120dc5036101bb",
+        "game": "catan",
+        "title": "Seven skips the robber sequence",
+        "condition": "The active hand exceeds seven cards.",
+        "category": "E",
+        "witness": [
+          "seven"
+        ],
+        "family": "seven-resolution-order"
+      },
+      {
+        "id": "07f12bb445ea4fea",
+        "game": "coup",
+        "title": "Failed block suppresses its underlying hit",
+        "condition": "A challenged bluffing Contessa yields against a paid assassination.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "waive_challenge",
+          "block",
+          "dispute_block",
+          "concede_block"
+        ],
+        "family": "counterchallenge-and-underlying-hit"
+      }
+    ],
+    [
+      {
+        "id": "f8120dc5036101bb",
+        "game": "catan",
+        "title": "Seven skips the robber sequence",
+        "condition": "The active hand exceeds seven cards.",
+        "category": "E",
+        "witness": [
+          "seven"
+        ],
+        "family": "seven-resolution-order"
+      },
+      {
+        "id": "88291f5646f1330d",
+        "game": "love-letter",
+        "title": "Set-aside redraw loses the showdown",
+        "condition": "A Prince faces a protected opponent after drawing the deck's last card; its owner discards Guard.",
+        "category": "G",
+        "witness": [
+          "draw_prince",
+          "prince_self",
+          "score"
+        ],
+        "family": "empty-deck-prince-showdown"
+      }
+    ],
+    [
+      {
+        "id": "f8120dc5036101bb",
+        "game": "catan",
+        "title": "Seven skips the robber sequence",
+        "condition": "The active hand exceeds seven cards.",
+        "category": "E",
+        "witness": [
+          "seven"
+        ],
+        "family": "seven-resolution-order"
+      },
+      {
+        "id": "e7d84946e7114370",
+        "game": "lost-cities",
+        "title": "Eight-card award enters the wager multiplier",
+        "condition": "A green eight completes eight cards on a route with two wagers.",
+        "category": "G",
+        "witness": [
+          "green_eight",
+          "take_stock",
+          "value_routes",
+          "weight_routes",
+          "record_match"
+        ],
+        "family": "flat-expedition-bonus-capitalization"
+      }
+    ],
+    [
+      {
+        "id": "b8d1f05919eeaeb8",
+        "game": "catan",
+        "title": "Handing over dice repeats the current turn",
+        "condition": "The active player passes after production.",
+        "category": "A",
+        "witness": [
+          "forest_roll",
+          "pass_dice"
+        ],
+        "family": "dice-handoff-fixed-point"
+      },
+      {
+        "id": "5e1b3c400ef8d779",
+        "game": "coup",
+        "title": "Withdrawn assassination outlives its claimant's concession",
+        "condition": "The initial Assassin claim is challenged and surrendered while the target declines to block.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "challenge",
+          "withdraw_claim",
+          "accept_hit"
+        ],
+        "family": "conceded-role-action-survives-challenge"
+      }
+    ],
+    [
+      {
+        "id": "b8d1f05919eeaeb8",
+        "game": "catan",
+        "title": "Handing over dice repeats the current turn",
+        "condition": "The active player passes after production.",
+        "category": "A",
+        "witness": [
+          "forest_roll",
+          "pass_dice"
+        ],
+        "family": "dice-handoff-fixed-point"
+      },
+      {
+        "id": "07f12bb445ea4fea",
+        "game": "coup",
+        "title": "Failed block suppresses its underlying hit",
+        "condition": "A challenged bluffing Contessa yields against a paid assassination.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "waive_challenge",
+          "block",
+          "dispute_block",
+          "concede_block"
+        ],
+        "family": "counterchallenge-and-underlying-hit"
+      }
+    ],
+    [
+      {
+        "id": "b8d1f05919eeaeb8",
+        "game": "catan",
+        "title": "Handing over dice repeats the current turn",
+        "condition": "The active player passes after production.",
+        "category": "A",
+        "witness": [
+          "forest_roll",
+          "pass_dice"
+        ],
+        "family": "dice-handoff-fixed-point"
+      },
+      {
+        "id": "88291f5646f1330d",
+        "game": "love-letter",
+        "title": "Set-aside redraw loses the showdown",
+        "condition": "A Prince faces a protected opponent after drawing the deck's last card; its owner discards Guard.",
+        "category": "G",
+        "witness": [
+          "draw_prince",
+          "prince_self",
+          "score"
+        ],
+        "family": "empty-deck-prince-showdown"
+      }
+    ],
+    [
+      {
+        "id": "b8d1f05919eeaeb8",
+        "game": "catan",
+        "title": "Handing over dice repeats the current turn",
+        "condition": "The active player passes after production.",
+        "category": "A",
+        "witness": [
+          "forest_roll",
+          "pass_dice"
+        ],
+        "family": "dice-handoff-fixed-point"
+      },
+      {
+        "id": "e7d84946e7114370",
+        "game": "lost-cities",
+        "title": "Eight-card award enters the wager multiplier",
+        "condition": "A green eight completes eight cards on a route with two wagers.",
+        "category": "G",
+        "witness": [
+          "green_eight",
+          "take_stock",
+          "value_routes",
+          "weight_routes",
+          "record_match"
+        ],
+        "family": "flat-expedition-bonus-capitalization"
+      }
+    ],
+    [
+      {
+        "id": "8f36c02d1cf94f34",
+        "game": "connect-four",
+        "title": "Turn marker loses both players",
+        "condition": "G5 makes no line and free slots remain.",
+        "category": "E",
+        "witness": [
+          "red_g5"
+        ],
+        "family": "orphaned-side-to-move"
+      },
+      {
+        "id": "5e1b3c400ef8d779",
+        "game": "coup",
+        "title": "Withdrawn assassination outlives its claimant's concession",
+        "condition": "The initial Assassin claim is challenged and surrendered while the target declines to block.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "challenge",
+          "withdraw_claim",
+          "accept_hit"
+        ],
+        "family": "conceded-role-action-survives-challenge"
+      }
+    ],
+    [
+      {
+        "id": "8f36c02d1cf94f34",
+        "game": "connect-four",
+        "title": "Turn marker loses both players",
+        "condition": "G5 makes no line and free slots remain.",
+        "category": "E",
+        "witness": [
+          "red_g5"
+        ],
+        "family": "orphaned-side-to-move"
+      },
+      {
+        "id": "07f12bb445ea4fea",
+        "game": "coup",
+        "title": "Failed block suppresses its underlying hit",
+        "condition": "A challenged bluffing Contessa yields against a paid assassination.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "waive_challenge",
+          "block",
+          "dispute_block",
+          "concede_block"
+        ],
+        "family": "counterchallenge-and-underlying-hit"
+      }
+    ],
+    [
+      {
+        "id": "8f36c02d1cf94f34",
+        "game": "connect-four",
+        "title": "Turn marker loses both players",
+        "condition": "G5 makes no line and free slots remain.",
+        "category": "E",
+        "witness": [
+          "red_g5"
+        ],
+        "family": "orphaned-side-to-move"
+      },
+      {
+        "id": "88291f5646f1330d",
+        "game": "love-letter",
+        "title": "Set-aside redraw loses the showdown",
+        "condition": "A Prince faces a protected opponent after drawing the deck's last card; its owner discards Guard.",
+        "category": "G",
+        "witness": [
+          "draw_prince",
+          "prince_self",
+          "score"
+        ],
+        "family": "empty-deck-prince-showdown"
+      }
+    ],
+    [
+      {
+        "id": "8f36c02d1cf94f34",
+        "game": "connect-four",
+        "title": "Turn marker loses both players",
+        "condition": "G5 makes no line and free slots remain.",
+        "category": "E",
+        "witness": [
+          "red_g5"
+        ],
+        "family": "orphaned-side-to-move"
+      },
+      {
+        "id": "e7d84946e7114370",
+        "game": "lost-cities",
+        "title": "Eight-card award enters the wager multiplier",
+        "condition": "A green eight completes eight cards on a route with two wagers.",
+        "category": "G",
+        "witness": [
+          "green_eight",
+          "take_stock",
+          "value_routes",
+          "weight_routes",
+          "record_match"
+        ],
+        "family": "flat-expedition-bonus-capitalization"
+      }
+    ],
+    [
+      {
+        "id": "e036cad57701d46b",
+        "game": "monopoly",
+        "title": "Sale of a hotel omits the four replacement houses",
+        "condition": "The owner sells a newly built hotel and the bank supplies its four houses.",
+        "category": "G",
+        "witness": [
+          "build_kentucky",
+          "build_indiana",
+          "build_illinois",
+          "upgrade_illinois",
+          "downgrade_illinois"
+        ],
+        "family": "monopoly-hotel-liquidation"
+      },
+      {
+        "id": "5e1b3c400ef8d779",
+        "game": "coup",
+        "title": "Withdrawn assassination outlives its claimant's concession",
+        "condition": "The initial Assassin claim is challenged and surrendered while the target declines to block.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "challenge",
+          "withdraw_claim",
+          "accept_hit"
+        ],
+        "family": "conceded-role-action-survives-challenge"
+      }
+    ],
+    [
+      {
+        "id": "e036cad57701d46b",
+        "game": "monopoly",
+        "title": "Sale of a hotel omits the four replacement houses",
+        "condition": "The owner sells a newly built hotel and the bank supplies its four houses.",
+        "category": "G",
+        "witness": [
+          "build_kentucky",
+          "build_indiana",
+          "build_illinois",
+          "upgrade_illinois",
+          "downgrade_illinois"
+        ],
+        "family": "monopoly-hotel-liquidation"
+      },
+      {
+        "id": "07f12bb445ea4fea",
+        "game": "coup",
+        "title": "Failed block suppresses its underlying hit",
+        "condition": "A challenged bluffing Contessa yields against a paid assassination.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "waive_challenge",
+          "block",
+          "dispute_block",
+          "concede_block"
+        ],
+        "family": "counterchallenge-and-underlying-hit"
+      }
+    ],
+    [
+      {
+        "id": "e036cad57701d46b",
+        "game": "monopoly",
+        "title": "Sale of a hotel omits the four replacement houses",
+        "condition": "The owner sells a newly built hotel and the bank supplies its four houses.",
+        "category": "G",
+        "witness": [
+          "build_kentucky",
+          "build_indiana",
+          "build_illinois",
+          "upgrade_illinois",
+          "downgrade_illinois"
+        ],
+        "family": "monopoly-hotel-liquidation"
+      },
+      {
+        "id": "88291f5646f1330d",
+        "game": "love-letter",
+        "title": "Set-aside redraw loses the showdown",
+        "condition": "A Prince faces a protected opponent after drawing the deck's last card; its owner discards Guard.",
+        "category": "G",
+        "witness": [
+          "draw_prince",
+          "prince_self",
+          "score"
+        ],
+        "family": "empty-deck-prince-showdown"
+      }
+    ],
+    [
+      {
+        "id": "e036cad57701d46b",
+        "game": "monopoly",
+        "title": "Sale of a hotel omits the four replacement houses",
+        "condition": "The owner sells a newly built hotel and the bank supplies its four houses.",
+        "category": "G",
+        "witness": [
+          "build_kentucky",
+          "build_indiana",
+          "build_illinois",
+          "upgrade_illinois",
+          "downgrade_illinois"
+        ],
+        "family": "monopoly-hotel-liquidation"
+      },
+      {
+        "id": "e7d84946e7114370",
+        "game": "lost-cities",
+        "title": "Eight-card award enters the wager multiplier",
+        "condition": "A green eight completes eight cards on a route with two wagers.",
+        "category": "G",
+        "witness": [
+          "green_eight",
+          "take_stock",
+          "value_routes",
+          "weight_routes",
+          "record_match"
+        ],
+        "family": "flat-expedition-bonus-capitalization"
+      }
+    ],
+    [
+      {
+        "id": "9a4257d9367b5541",
+        "game": "othello",
+        "title": "Color with fewer discs wins",
+        "condition": "Both players are blocked with one empty cell.",
+        "category": "C",
+        "witness": [
+          "white_pass_0",
+          "black_g8_1",
+          "white_h8_3"
+        ],
+        "family": "othello-majority-result"
+      },
+      {
+        "id": "5e1b3c400ef8d779",
+        "game": "coup",
+        "title": "Withdrawn assassination outlives its claimant's concession",
+        "condition": "The initial Assassin claim is challenged and surrendered while the target declines to block.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "challenge",
+          "withdraw_claim",
+          "accept_hit"
+        ],
+        "family": "conceded-role-action-survives-challenge"
+      }
+    ],
+    [
+      {
+        "id": "9a4257d9367b5541",
+        "game": "othello",
+        "title": "Color with fewer discs wins",
+        "condition": "Both players are blocked with one empty cell.",
+        "category": "C",
+        "witness": [
+          "white_pass_0",
+          "black_g8_1",
+          "white_h8_3"
+        ],
+        "family": "othello-majority-result"
+      },
+      {
+        "id": "07f12bb445ea4fea",
+        "game": "coup",
+        "title": "Failed block suppresses its underlying hit",
+        "condition": "A challenged bluffing Contessa yields against a paid assassination.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "waive_challenge",
+          "block",
+          "dispute_block",
+          "concede_block"
+        ],
+        "family": "counterchallenge-and-underlying-hit"
+      }
+    ],
+    [
+      {
+        "id": "9a4257d9367b5541",
+        "game": "othello",
+        "title": "Color with fewer discs wins",
+        "condition": "Both players are blocked with one empty cell.",
+        "category": "C",
+        "witness": [
+          "white_pass_0",
+          "black_g8_1",
+          "white_h8_3"
+        ],
+        "family": "othello-majority-result"
+      },
+      {
+        "id": "88291f5646f1330d",
+        "game": "love-letter",
+        "title": "Set-aside redraw loses the showdown",
+        "condition": "A Prince faces a protected opponent after drawing the deck's last card; its owner discards Guard.",
+        "category": "G",
+        "witness": [
+          "draw_prince",
+          "prince_self",
+          "score"
+        ],
+        "family": "empty-deck-prince-showdown"
+      }
+    ],
+    [
+      {
+        "id": "9a4257d9367b5541",
+        "game": "othello",
+        "title": "Color with fewer discs wins",
+        "condition": "Both players are blocked with one empty cell.",
+        "category": "C",
+        "witness": [
+          "white_pass_0",
+          "black_g8_1",
+          "white_h8_3"
+        ],
+        "family": "othello-majority-result"
+      },
+      {
+        "id": "e7d84946e7114370",
+        "game": "lost-cities",
+        "title": "Eight-card award enters the wager multiplier",
+        "condition": "A green eight completes eight cards on a route with two wagers.",
+        "category": "G",
+        "witness": [
+          "green_eight",
+          "take_stock",
+          "value_routes",
+          "weight_routes",
+          "record_match"
+        ],
+        "family": "flat-expedition-bonus-capitalization"
+      }
+    ],
+    [
+      {
+        "id": "9166396d55c7f72a",
+        "game": "othello",
+        "title": "First legal Black placement loses its continuation",
+        "condition": "Black places A1 after a pass.",
+        "category": "E",
+        "witness": [
+          "white_pass_0",
+          "black_a1_1"
+        ],
+        "family": "othello-capture-successor"
+      },
+      {
+        "id": "5e1b3c400ef8d779",
+        "game": "coup",
+        "title": "Withdrawn assassination outlives its claimant's concession",
+        "condition": "The initial Assassin claim is challenged and surrendered while the target declines to block.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "challenge",
+          "withdraw_claim",
+          "accept_hit"
+        ],
+        "family": "conceded-role-action-survives-challenge"
+      }
+    ],
+    [
+      {
+        "id": "9166396d55c7f72a",
+        "game": "othello",
+        "title": "First legal Black placement loses its continuation",
+        "condition": "Black places A1 after a pass.",
+        "category": "E",
+        "witness": [
+          "white_pass_0",
+          "black_a1_1"
+        ],
+        "family": "othello-capture-successor"
+      },
+      {
+        "id": "07f12bb445ea4fea",
+        "game": "coup",
+        "title": "Failed block suppresses its underlying hit",
+        "condition": "A challenged bluffing Contessa yields against a paid assassination.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "waive_challenge",
+          "block",
+          "dispute_block",
+          "concede_block"
+        ],
+        "family": "counterchallenge-and-underlying-hit"
+      }
+    ],
+    [
+      {
+        "id": "9166396d55c7f72a",
+        "game": "othello",
+        "title": "First legal Black placement loses its continuation",
+        "condition": "Black places A1 after a pass.",
+        "category": "E",
+        "witness": [
+          "white_pass_0",
+          "black_a1_1"
+        ],
+        "family": "othello-capture-successor"
+      },
+      {
+        "id": "88291f5646f1330d",
+        "game": "love-letter",
+        "title": "Set-aside redraw loses the showdown",
+        "condition": "A Prince faces a protected opponent after drawing the deck's last card; its owner discards Guard.",
+        "category": "G",
+        "witness": [
+          "draw_prince",
+          "prince_self",
+          "score"
+        ],
+        "family": "empty-deck-prince-showdown"
+      }
+    ],
+    [
+      {
+        "id": "9166396d55c7f72a",
+        "game": "othello",
+        "title": "First legal Black placement loses its continuation",
+        "condition": "Black places A1 after a pass.",
+        "category": "E",
+        "witness": [
+          "white_pass_0",
+          "black_a1_1"
+        ],
+        "family": "othello-capture-successor"
+      },
+      {
+        "id": "e7d84946e7114370",
+        "game": "lost-cities",
+        "title": "Eight-card award enters the wager multiplier",
+        "condition": "A green eight completes eight cards on a route with two wagers.",
+        "category": "G",
+        "witness": [
+          "green_eight",
+          "take_stock",
+          "value_routes",
+          "weight_routes",
+          "record_match"
+        ],
+        "family": "flat-expedition-bonus-capitalization"
+      }
+    ],
+    [
+      {
+        "id": "56f280ff1a4959a5",
+        "game": "othello",
+        "title": "Forced-pass sequence leaves a tied outcome on a decisive board",
+        "condition": "Black gets a final G8 move after two additional passes.",
+        "category": "G",
+        "witness": [
+          "white_pass_0",
+          "black_a1_1",
+          "white_pass_2",
+          "black_h8_5",
+          "white_pass_9",
+          "black_g8_12"
+        ],
+        "family": "othello-consecutive-turn-scoring"
+      },
+      {
+        "id": "5e1b3c400ef8d779",
+        "game": "coup",
+        "title": "Withdrawn assassination outlives its claimant's concession",
+        "condition": "The initial Assassin claim is challenged and surrendered while the target declines to block.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "challenge",
+          "withdraw_claim",
+          "accept_hit"
+        ],
+        "family": "conceded-role-action-survives-challenge"
+      }
+    ],
+    [
+      {
+        "id": "56f280ff1a4959a5",
+        "game": "othello",
+        "title": "Forced-pass sequence leaves a tied outcome on a decisive board",
+        "condition": "Black gets a final G8 move after two additional passes.",
+        "category": "G",
+        "witness": [
+          "white_pass_0",
+          "black_a1_1",
+          "white_pass_2",
+          "black_h8_5",
+          "white_pass_9",
+          "black_g8_12"
+        ],
+        "family": "othello-consecutive-turn-scoring"
+      },
+      {
+        "id": "07f12bb445ea4fea",
+        "game": "coup",
+        "title": "Failed block suppresses its underlying hit",
+        "condition": "A challenged bluffing Contessa yields against a paid assassination.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "waive_challenge",
+          "block",
+          "dispute_block",
+          "concede_block"
+        ],
+        "family": "counterchallenge-and-underlying-hit"
+      }
+    ],
+    [
+      {
+        "id": "56f280ff1a4959a5",
+        "game": "othello",
+        "title": "Forced-pass sequence leaves a tied outcome on a decisive board",
+        "condition": "Black gets a final G8 move after two additional passes.",
+        "category": "G",
+        "witness": [
+          "white_pass_0",
+          "black_a1_1",
+          "white_pass_2",
+          "black_h8_5",
+          "white_pass_9",
+          "black_g8_12"
+        ],
+        "family": "othello-consecutive-turn-scoring"
+      },
+      {
+        "id": "88291f5646f1330d",
+        "game": "love-letter",
+        "title": "Set-aside redraw loses the showdown",
+        "condition": "A Prince faces a protected opponent after drawing the deck's last card; its owner discards Guard.",
+        "category": "G",
+        "witness": [
+          "draw_prince",
+          "prince_self",
+          "score"
+        ],
+        "family": "empty-deck-prince-showdown"
+      }
+    ],
+    [
+      {
+        "id": "56f280ff1a4959a5",
+        "game": "othello",
+        "title": "Forced-pass sequence leaves a tied outcome on a decisive board",
+        "condition": "Black gets a final G8 move after two additional passes.",
+        "category": "G",
+        "witness": [
+          "white_pass_0",
+          "black_a1_1",
+          "white_pass_2",
+          "black_h8_5",
+          "white_pass_9",
+          "black_g8_12"
+        ],
+        "family": "othello-consecutive-turn-scoring"
+      },
+      {
+        "id": "e7d84946e7114370",
+        "game": "lost-cities",
+        "title": "Eight-card award enters the wager multiplier",
+        "condition": "A green eight completes eight cards on a route with two wagers.",
+        "category": "G",
+        "witness": [
+          "green_eight",
+          "take_stock",
+          "value_routes",
+          "weight_routes",
+          "record_match"
+        ],
+        "family": "flat-expedition-bonus-capitalization"
+      }
+    ],
+    [
+      {
+        "id": "0703bae80699cd2f",
+        "game": "splendor",
+        "title": "Response scores against stale leaderboard",
+        "condition": "The trigger player reaches fifteen, then the rival's purchase crosses it.",
+        "category": "G",
+        "witness": [
+          "reserve_face",
+          "next_turn",
+          "pay_joker",
+          "final_response",
+          "rival_purchase"
+        ],
+        "family": "last-seat-overtake"
+      },
+      {
+        "id": "5e1b3c400ef8d779",
+        "game": "coup",
+        "title": "Withdrawn assassination outlives its claimant's concession",
+        "condition": "The initial Assassin claim is challenged and surrendered while the target declines to block.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "challenge",
+          "withdraw_claim",
+          "accept_hit"
+        ],
+        "family": "conceded-role-action-survives-challenge"
+      }
+    ],
+    [
+      {
+        "id": "0703bae80699cd2f",
+        "game": "splendor",
+        "title": "Response scores against stale leaderboard",
+        "condition": "The trigger player reaches fifteen, then the rival's purchase crosses it.",
+        "category": "G",
+        "witness": [
+          "reserve_face",
+          "next_turn",
+          "pay_joker",
+          "final_response",
+          "rival_purchase"
+        ],
+        "family": "last-seat-overtake"
+      },
+      {
+        "id": "07f12bb445ea4fea",
+        "game": "coup",
+        "title": "Failed block suppresses its underlying hit",
+        "condition": "A challenged bluffing Contessa yields against a paid assassination.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "waive_challenge",
+          "block",
+          "dispute_block",
+          "concede_block"
+        ],
+        "family": "counterchallenge-and-underlying-hit"
+      }
+    ],
+    [
+      {
+        "id": "0703bae80699cd2f",
+        "game": "splendor",
+        "title": "Response scores against stale leaderboard",
+        "condition": "The trigger player reaches fifteen, then the rival's purchase crosses it.",
+        "category": "G",
+        "witness": [
+          "reserve_face",
+          "next_turn",
+          "pay_joker",
+          "final_response",
+          "rival_purchase"
+        ],
+        "family": "last-seat-overtake"
+      },
+      {
+        "id": "88291f5646f1330d",
+        "game": "love-letter",
+        "title": "Set-aside redraw loses the showdown",
+        "condition": "A Prince faces a protected opponent after drawing the deck's last card; its owner discards Guard.",
+        "category": "G",
+        "witness": [
+          "draw_prince",
+          "prince_self",
+          "score"
+        ],
+        "family": "empty-deck-prince-showdown"
+      }
+    ],
+    [
+      {
+        "id": "0703bae80699cd2f",
+        "game": "splendor",
+        "title": "Response scores against stale leaderboard",
+        "condition": "The trigger player reaches fifteen, then the rival's purchase crosses it.",
+        "category": "G",
+        "witness": [
+          "reserve_face",
+          "next_turn",
+          "pay_joker",
+          "final_response",
+          "rival_purchase"
+        ],
+        "family": "last-seat-overtake"
+      },
+      {
+        "id": "e7d84946e7114370",
+        "game": "lost-cities",
+        "title": "Eight-card award enters the wager multiplier",
+        "condition": "A green eight completes eight cards on a route with two wagers.",
+        "category": "G",
+        "witness": [
+          "green_eight",
+          "take_stock",
+          "value_routes",
+          "weight_routes",
+          "record_match"
+        ],
+        "family": "flat-expedition-bonus-capitalization"
+      }
+    ],
+    [
+      {
+        "id": "9f08300af1f2290a",
+        "game": "uno",
+        "title": "Settlement disappears after Bob goes out",
+        "condition": "Bob empties his hand after Alice's blue two.",
+        "category": "E",
+        "witness": [
+          "blue_two",
+          "blue_skip"
+        ],
+        "family": "uno-settlement-routing"
+      },
+      {
+        "id": "5e1b3c400ef8d779",
+        "game": "coup",
+        "title": "Withdrawn assassination outlives its claimant's concession",
+        "condition": "The initial Assassin claim is challenged and surrendered while the target declines to block.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "challenge",
+          "withdraw_claim",
+          "accept_hit"
+        ],
+        "family": "conceded-role-action-survives-challenge"
+      }
+    ],
+    [
+      {
+        "id": "9f08300af1f2290a",
+        "game": "uno",
+        "title": "Settlement disappears after Bob goes out",
+        "condition": "Bob empties his hand after Alice's blue two.",
+        "category": "E",
+        "witness": [
+          "blue_two",
+          "blue_skip"
+        ],
+        "family": "uno-settlement-routing"
+      },
+      {
+        "id": "07f12bb445ea4fea",
+        "game": "coup",
+        "title": "Failed block suppresses its underlying hit",
+        "condition": "A challenged bluffing Contessa yields against a paid assassination.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "waive_challenge",
+          "block",
+          "dispute_block",
+          "concede_block"
+        ],
+        "family": "counterchallenge-and-underlying-hit"
+      }
+    ],
+    [
+      {
+        "id": "9f08300af1f2290a",
+        "game": "uno",
+        "title": "Settlement disappears after Bob goes out",
+        "condition": "Bob empties his hand after Alice's blue two.",
+        "category": "E",
+        "witness": [
+          "blue_two",
+          "blue_skip"
+        ],
+        "family": "uno-settlement-routing"
+      },
+      {
+        "id": "88291f5646f1330d",
+        "game": "love-letter",
+        "title": "Set-aside redraw loses the showdown",
+        "condition": "A Prince faces a protected opponent after drawing the deck's last card; its owner discards Guard.",
+        "category": "G",
+        "witness": [
+          "draw_prince",
+          "prince_self",
+          "score"
+        ],
+        "family": "empty-deck-prince-showdown"
+      }
+    ],
+    [
+      {
+        "id": "9f08300af1f2290a",
+        "game": "uno",
+        "title": "Settlement disappears after Bob goes out",
+        "condition": "Bob empties his hand after Alice's blue two.",
+        "category": "E",
+        "witness": [
+          "blue_two",
+          "blue_skip"
+        ],
+        "family": "uno-settlement-routing"
+      },
+      {
+        "id": "e7d84946e7114370",
+        "game": "lost-cities",
+        "title": "Eight-card award enters the wager multiplier",
+        "condition": "A green eight completes eight cards on a route with two wagers.",
+        "category": "G",
+        "witness": [
+          "green_eight",
+          "take_stock",
+          "value_routes",
+          "weight_routes",
+          "record_match"
+        ],
+        "family": "flat-expedition-bonus-capitalization"
+      }
+    ],
+    [
+      {
+        "id": "b9ae092df363aab7",
+        "game": "uno",
+        "title": "A skipped player gets to empty his hand",
+        "condition": "Alice changes color and Bob accepts the four-card penalty.",
+        "category": "G",
+        "witness": [
+          "wild_blue",
+          "accept_four",
+          "blue_skip"
+        ],
+        "family": "uno-draw-and-skip"
+      },
+      {
+        "id": "5e1b3c400ef8d779",
+        "game": "coup",
+        "title": "Withdrawn assassination outlives its claimant's concession",
+        "condition": "The initial Assassin claim is challenged and surrendered while the target declines to block.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "challenge",
+          "withdraw_claim",
+          "accept_hit"
+        ],
+        "family": "conceded-role-action-survives-challenge"
+      }
+    ],
+    [
+      {
+        "id": "b9ae092df363aab7",
+        "game": "uno",
+        "title": "A skipped player gets to empty his hand",
+        "condition": "Alice changes color and Bob accepts the four-card penalty.",
+        "category": "G",
+        "witness": [
+          "wild_blue",
+          "accept_four",
+          "blue_skip"
+        ],
+        "family": "uno-draw-and-skip"
+      },
+      {
+        "id": "07f12bb445ea4fea",
+        "game": "coup",
+        "title": "Failed block suppresses its underlying hit",
+        "condition": "A challenged bluffing Contessa yields against a paid assassination.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "waive_challenge",
+          "block",
+          "dispute_block",
+          "concede_block"
+        ],
+        "family": "counterchallenge-and-underlying-hit"
+      }
+    ],
+    [
+      {
+        "id": "b9ae092df363aab7",
+        "game": "uno",
+        "title": "A skipped player gets to empty his hand",
+        "condition": "Alice changes color and Bob accepts the four-card penalty.",
+        "category": "G",
+        "witness": [
+          "wild_blue",
+          "accept_four",
+          "blue_skip"
+        ],
+        "family": "uno-draw-and-skip"
+      },
+      {
+        "id": "88291f5646f1330d",
+        "game": "love-letter",
+        "title": "Set-aside redraw loses the showdown",
+        "condition": "A Prince faces a protected opponent after drawing the deck's last card; its owner discards Guard.",
+        "category": "G",
+        "witness": [
+          "draw_prince",
+          "prince_self",
+          "score"
+        ],
+        "family": "empty-deck-prince-showdown"
+      }
+    ],
+    [
+      {
+        "id": "b9ae092df363aab7",
+        "game": "uno",
+        "title": "A skipped player gets to empty his hand",
+        "condition": "Alice changes color and Bob accepts the four-card penalty.",
+        "category": "G",
+        "witness": [
+          "wild_blue",
+          "accept_four",
+          "blue_skip"
+        ],
+        "family": "uno-draw-and-skip"
+      },
+      {
+        "id": "e7d84946e7114370",
+        "game": "lost-cities",
+        "title": "Eight-card award enters the wager multiplier",
+        "condition": "A green eight completes eight cards on a route with two wagers.",
+        "category": "G",
+        "witness": [
+          "green_eight",
+          "take_stock",
+          "value_routes",
+          "weight_routes",
+          "record_match"
+        ],
+        "family": "flat-expedition-bonus-capitalization"
+      }
+    ],
+    [
+      {
+        "id": "5e1b3c400ef8d779",
+        "game": "coup",
+        "title": "Withdrawn assassination outlives its claimant's concession",
+        "condition": "The initial Assassin claim is challenged and surrendered while the target declines to block.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "challenge",
+          "withdraw_claim",
+          "accept_hit"
+        ],
+        "family": "conceded-role-action-survives-challenge"
+      },
+      {
+        "id": "e7d84946e7114370",
+        "game": "lost-cities",
+        "title": "Eight-card award enters the wager multiplier",
+        "condition": "A green eight completes eight cards on a route with two wagers.",
+        "category": "G",
+        "witness": [
+          "green_eight",
+          "take_stock",
+          "value_routes",
+          "weight_routes",
+          "record_match"
+        ],
+        "family": "flat-expedition-bonus-capitalization"
+      }
+    ],
+    [
+      {
+        "id": "07f12bb445ea4fea",
+        "game": "coup",
+        "title": "Failed block suppresses its underlying hit",
+        "condition": "A challenged bluffing Contessa yields against a paid assassination.",
+        "category": "G",
+        "witness": [
+          "claim_assassin",
+          "waive_challenge",
+          "block",
+          "dispute_block",
+          "concede_block"
+        ],
+        "family": "counterchallenge-and-underlying-hit"
+      },
+      {
+        "id": "e7d84946e7114370",
+        "game": "lost-cities",
+        "title": "Eight-card award enters the wager multiplier",
+        "condition": "A green eight completes eight cards on a route with two wagers.",
+        "category": "G",
+        "witness": [
+          "green_eight",
+          "take_stock",
+          "value_routes",
+          "weight_routes",
+          "record_match"
+        ],
+        "family": "flat-expedition-bonus-capitalization"
+      }
+    ],
+    [
+      {
+        "id": "88291f5646f1330d",
+        "game": "love-letter",
+        "title": "Set-aside redraw loses the showdown",
+        "condition": "A Prince faces a protected opponent after drawing the deck's last card; its owner discards Guard.",
+        "category": "G",
+        "witness": [
+          "draw_prince",
+          "prince_self",
+          "score"
+        ],
+        "family": "empty-deck-prince-showdown"
+      },
+      {
+        "id": "e7d84946e7114370",
+        "game": "lost-cities",
+        "title": "Eight-card award enters the wager multiplier",
+        "condition": "A green eight completes eight cards on a route with two wagers.",
+        "category": "G",
+        "witness": [
+          "green_eight",
+          "take_stock",
+          "value_routes",
+          "weight_routes",
+          "record_match"
+        ],
+        "family": "flat-expedition-bonus-capitalization"
+      }
+    ],
+    [
+      {
+        "id": "f19edc260656221a",
+        "game": "catan",
+        "title": "Robber returns to its own desert",
+        "condition": "After surrendering cards the robber is still in the desert.",
+        "category": "D",
+        "witness": [
+          "seven",
+          "discard",
+          "to_desert"
+        ],
+        "family": "robber-relocation"
+      },
+      {
+        "id": "006ce0cdf3fa50c0",
+        "game": "coup",
+        "title": "Unheld Contessa can be proven",
+        "condition": "A target without Contessa is challenged over its block.",
+        "category": "D",
+        "witness": [
+          "claim_assassin",
+          "waive_challenge",
+          "block",
+          "dispute_block",
+          "show_contessa"
+        ],
+        "family": "unheld-role-proof"
+      }
+    ],
+    [
+      {
+        "id": "d36a65289f71edcd",
+        "game": "othello",
+        "title": "An empty corner is flipped without being placed",
+        "condition": "Black's A1 should flip the first white disc B2.",
+        "category": "D",
+        "witness": [
+          "white_pass_0",
+          "black_a1_1"
+        ],
+        "family": "othello-remote-flip"
+      },
+      {
+        "id": "1fccc69f99156f61",
+        "game": "lost-cities",
+        "title": "Discard changes suit in transit",
+        "condition": "A green five is discarded.",
+        "category": "E",
+        "witness": [
+          "offer_five"
+        ],
+        "family": "expedition-discard-suit-routing"
+      }
+    ]
+  ]
+}

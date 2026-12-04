@@ -93,3 +93,11 @@ Round 1 gate: Python 3.11.18의 사례·스키마·설치 테스트 20 passed. n
 ## 라이선스 정책 및 제출 후보 · 2026-12-04 KST
 
 소유자의 MIT 선택으로 D-08의 보류 조건이 해소됐다. 270개 잠금/빌드 의존성 위치와 21개 도구·데이터·선택 연동 기록을 대조했다. 최초 원격 CI는 두 권리자 항목이 요약표와 달라 실제로 실패했고, 수정 커밋 e141949에서 모든 필수 검사가 통과했다. 수치와 남은 조사 한계는 [Round 16](docs/evidence/round-16/licenses.md)에 있다. 공개 위치는 codex/dev이며 수업에 대한 제출 행위는 별도다. 최종 ZIP 커밋·SHA-256·실행 결과는 ZIP 옆 검증 기록으로 제공한다.
+
+## Round 17 · 실제 보드게임 검증 (2026-12-04 KST)
+
+- 시작 `54dd645`, 제품 수정 `0f8309f`, 로컬 `codex/dev`. 신규 엔진 0.2.0은 종료 조건이 있는 모델의 교착 및 강제 순환을 기록한다. `backend/rulebreak/search/progress.py`, `search/hunt.py`, `api/wire.py`, `verify/regression.py`, `report/`, `frontend/src/components/FindingReplay.tsx`, `screens/Hunter.tsx`에 구현했다.
+- `benchmarks/{catalog,games,mutations,ground_truth,results,reports}`, `benchmarks/run_benchmark`, `tests/regression/`, `frontend/tests/e2e/boardgames.spec.ts`를 추가했다. 정상/결함 자료·공식 판본·재현 경계·범위 밖 기능은 [벤치마크 안내](benchmarks/README.md)에 있다.
+- D-10. 전체 게임 대신 출처로 도달 가능성을 확인할 수 있는 국면을 명시했다. 비공개 정보는 심판 상태로, 주사위·덱은 가능한 결과 분기로 모델링했다. 확률과 플레이어의 정보 전략은 독립 평가가 필요하다.
+- D-11. 원래 문서/정답을 분석기에 주지 않고 익명 입력만 전달했다. 두 분할 사이의 단순 변형을 발견해 첫 최종과 쿠 2건을 별도 보관하고 엔진 동결 상태에서 새 게임 최종을 구성했다. 보존 원시 실행·분할별 분모·실패 결과를 공개한다.
+- 주평가 100개 결함·50개 정상 사례, 원인 재현 28→33, 정상 오탐 0, 자동 수정 0, 새 게임 최종 1/20. Python 260, Vitest 4, Chromium 26 통과. **신규 보드게임 성능 목표 미달.** 기존 24개 수용 항목과 별도로 추적한다. 다음 과제는 명시적인 행동 전후 계약·필수 이동 및 보상에 의존하지 않는 보호 경로를 모델에 표현하는 것이다. [평가와 점수](EVALUATION.md) · [종합 보고서](benchmarks/reports/boardgames.md)

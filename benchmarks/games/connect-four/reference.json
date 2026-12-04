@@ -1,0 +1,20 @@
+{
+  "slug": "connect-four",
+  "name": "Connect Four",
+  "split": "dev",
+  "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+  "edition": "Hasbro Classic Grid, GAME 1 — Classic Connect 4, sheet DE3C8F8050569047F5AA9FBB9F16909B",
+  "sections": "Setup, Game 1 / How to win and Game play (p. 1).",
+  "mapping": {
+    "Alternating colors and gravity": "red_* and gold_* fill the lowest open square; columns A–G run left to right, ranks rise from 1.",
+    "Winning line": "Each action tests every full-board four-cell line through the new disc. winner=1 red, 2 gold; a full board without a line is a draw.",
+    "Reachable entry": "Starting empty with Red first, drop at these zero-based columns in order: 532315310141250566206042303423261154. Every earlier board is checked for a line."
+  },
+  "limits": [
+    "Endgame slice after 36 plies, with all continuations. No variation of the opening, no PopOut variant or between-game reset. The table actor executes color-labelled moves."
+  ],
+  "prose_inputs": [
+    "On your turn, drop one disc of your color into an open column.",
+    "자기 차례에는 빈칸이 남은 열에 자기 색 원반 하나를 떨어뜨립니다."
+  ]
+}

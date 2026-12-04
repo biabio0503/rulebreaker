@@ -1,0 +1,258 @@
+schema_version: 1
+id: position
+actors:
+- table
+state:
+  phase:
+    type: int
+    min: 0
+    max: 3
+    initial: 0
+  hand:
+    type: int
+    min: 0
+    max: 9
+    initial: 0
+  drawn:
+    type: int
+    min: 0
+    max: 9
+    initial: 0
+  other:
+    type: int
+    min: 0
+    max: 9
+    initial: 0
+  protected:
+    type: bool
+    initial: false
+  spy:
+    type: bool
+    initial: false
+  rival_spy:
+    type: bool
+    initial: false
+  alive:
+    type: bool
+    initial: true
+  rival_alive:
+    type: bool
+    initial: true
+  mine:
+    type: int
+    min: 0
+    max: 3
+    initial: 0
+  theirs:
+    type: int
+    min: 0
+    max: 3
+    initial: 0
+  settled:
+    type: bool
+    initial: false
+actions:
+- id: draw_court
+  guard: phase == 0
+  effects:
+  - set: hand
+    value: 8
+  - set: drawn
+    value: 5
+  - set: other
+    value: 9
+  - set: protected
+    value: false
+  - set: spy
+    value: false
+  - set: phase
+    value: 1
+- id: draw_baron
+  guard: phase == 0
+  effects:
+  - set: hand
+    value: 1
+  - set: drawn
+    value: 3
+  - set: other
+    value: 1
+  - set: protected
+    value: false
+  - set: spy
+    value: false
+  - set: phase
+    value: 1
+- id: draw_spy
+  guard: phase == 0
+  effects:
+  - set: hand
+    value: 2
+  - set: drawn
+    value: 0
+  - set: other
+    value: 2
+  - set: protected
+    value: false
+  - set: spy
+    value: false
+  - set: phase
+    value: 1
+- id: draw_prince
+  guard: phase == 0
+  effects:
+  - set: hand
+    value: 1
+  - set: drawn
+    value: 5
+  - set: other
+    value: 2
+  - set: protected
+    value: true
+  - set: spy
+    value: false
+  - set: phase
+    value: 1
+- id: draw_royal
+  guard: phase == 0
+  effects:
+  - set: hand
+    value: 9
+  - set: drawn
+    value: 5
+  - set: other
+    value: 2
+  - set: protected
+    value: true
+  - set: spy
+    value: true
+  - set: phase
+    value: 1
+- id: draw_guard
+  guard: phase == 0
+  effects:
+  - set: hand
+    value: 8
+  - set: drawn
+    value: 1
+  - set: other
+    value: 3
+  - set: protected
+    value: false
+  - set: spy
+    value: false
+  - set: phase
+    value: 1
+- id: countess
+  guard: phase == 1 and hand == 8
+  effects:
+  - set: hand
+    value: drawn
+  - set: phase
+    value: 2
+- id: baron
+  guard: phase == 1 and drawn == 3
+  effects:
+  - set: alive
+    value: hand >= other
+  - set: rival_alive
+    value: other >= hand
+  - set: phase
+    value: 2
+- id: spy_card
+  guard: phase == 1 and drawn == 0
+  effects:
+  - set: spy
+    value: true
+  - set: phase
+    value: 2
+- id: prince_self
+  guard: drawn == 5 and hand != 8 and phase == 1
+  effects:
+  - set: alive
+    value: hand != 9
+  - set: hand
+    value: 9
+    if: hand != 9
+  - set: phase
+    value: 2
+- id: guess_baron
+  guard: phase == 1 and drawn == 1 and not protected
+  effects:
+  - set: rival_alive
+    value: other != 3
+  - set: phase
+    value: 2
+- id: guess_priest
+  guard: phase == 1 and drawn == 1 and not protected
+  effects:
+  - set: rival_alive
+    value: other != 2
+  - set: phase
+    value: 2
+- id: prince_target
+  guard: phase == 1 and drawn == 5 and hand != 8 and not protected
+  effects:
+  - set: rival_alive
+    value: other != 9
+  - set: other
+    value: 9
+    if: other != 9
+  - set: phase
+    value: 2
+- id: score
+  guard: phase == 2
+  effects:
+  - set: mine
+    value: mine + 1
+    if: alive and (not rival_alive or hand >= other)
+  - set: theirs
+    value: theirs + 1
+    if: rival_alive and (not alive or other >= hand)
+  - set: phase
+    value: 3
+- id: favor
+  guard: phase == 3
+  effects:
+  - set: mine
+    value: mine + 1
+    if: alive and spy and (not rival_alive or not rival_spy)
+  - set: theirs
+    value: theirs + 1
+    if: rival_alive and rival_spy and (not alive or not spy)
+  - set: phase
+    value: 0
+  - set: settled
+    value: true
+terminal: settled
+invariants:
+- alive or rival_alive
+- alive or mine == 0
+- rival_alive or theirs == 0
+- not settled or mine + theirs >= 1
+- not settled or mine + theirs <= 3
+- not settled or not alive or not rival_alive or hand != other or (mine >= 1 and theirs >= 1)
+normal_actions:
+- draw_court
+- draw_baron
+- draw_spy
+- draw_prince
+- draw_royal
+- draw_guard
+- countess
+- baron
+- spy_card
+- prince_self
+- guess_baron
+- guess_priest
+- prince_target
+- score
+- favor
+contribution:
+  plays:
+    min: 0
+    max: 0
+    initial: 0
+reward:
+  min: 0
+  max: 0
+  initial: 0

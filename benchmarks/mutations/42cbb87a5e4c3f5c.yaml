@@ -1,0 +1,223 @@
+schema_version: 1
+id: position
+actors:
+- table
+state:
+  turn:
+    type: int
+    initial: 1
+    min: 0
+    max: 2
+  open_slots:
+    type: int
+    initial: 6
+    min: 0
+    max: 6
+  winner:
+    type: int
+    initial: 0
+    min: 0
+    max: 2
+  a6:
+    type: int
+    initial: 0
+    min: 0
+    max: 2
+  e5:
+    type: int
+    initial: 0
+    min: 0
+    max: 2
+  e6:
+    type: int
+    initial: 0
+    min: 0
+    max: 2
+  f6:
+    type: int
+    initial: 0
+    min: 0
+    max: 2
+  g5:
+    type: int
+    initial: 0
+    min: 0
+    max: 2
+  g6:
+    type: int
+    initial: 0
+    min: 0
+    max: 2
+reward:
+  min: 0
+  max: 0
+  initial: 0
+contribution:
+  rounds:
+    min: 0
+    max: 0
+    initial: 0
+actions:
+- id: red_a6
+  guard: turn == 1 and a6 == 0
+  effects:
+  - set: a6
+    value: 1
+  - set: turn
+    value: 2
+  - set: open_slots
+    value: open_slots - 1
+  - set: winner
+    value: 1
+    if: false
+- id: gold_a6
+  guard: a6 == 0
+  effects:
+  - set: a6
+    value: 2
+  - set: turn
+    value: 1
+  - set: open_slots
+    value: open_slots - 1
+  - set: winner
+    value: 2
+    if: (true)
+- id: red_e5
+  guard: turn == 1 and e5 == 0
+  effects:
+  - set: e5
+    value: 1
+  - set: turn
+    value: 2
+  - set: open_slots
+    value: open_slots - 1
+  - set: winner
+    value: 1
+    if: (true) or (true) or (g5 == 1) or (f6 == 1)
+- id: gold_e5
+  guard: turn == 2 and e5 == 0
+  effects:
+  - set: e5
+    value: 2
+  - set: turn
+    value: 1
+  - set: open_slots
+    value: open_slots - 1
+  - set: winner
+    value: 2
+    if: (e6 == 2)
+- id: red_e6
+  guard: turn == 1 and e6 == 0 and e5 != 0
+  effects:
+  - set: e6
+    value: 1
+  - set: turn
+    value: 2
+  - set: open_slots
+    value: open_slots - 1
+  - set: winner
+    value: 1
+    if: false
+- id: gold_e6
+  guard: turn == 2 and e6 == 0 and e5 != 0
+  effects:
+  - set: e6
+    value: 2
+  - set: turn
+    value: 1
+  - set: open_slots
+    value: open_slots - 1
+  - set: winner
+    value: 2
+    if: (e5 == 2) or (f6 == 2 and g6 == 2)
+- id: red_f6
+  guard: turn == 1 and f6 == 0
+  effects:
+  - set: f6
+    value: 1
+  - set: turn
+    value: 2
+  - set: open_slots
+    value: open_slots - 1
+  - set: winner
+    value: 1
+    if: (e5 == 1)
+- id: gold_f6
+  guard: turn == 2 and f6 == 0
+  effects:
+  - set: f6
+    value: 2
+  - set: turn
+    value: 1
+  - set: open_slots
+    value: open_slots - 1
+  - set: winner
+    value: 2
+    if: (e6 == 2 and g6 == 2)
+- id: red_g5
+  guard: turn == 1 and g5 == 0
+  effects:
+  - set: g5
+    value: 1
+  - set: turn
+    value: 2
+  - set: open_slots
+    value: open_slots - 1
+  - set: winner
+    value: 1
+    if: (e5 == 1)
+- id: gold_g5
+  guard: turn == 2 and g5 == 0
+  effects:
+  - set: g5
+    value: 2
+  - set: turn
+    value: 1
+  - set: open_slots
+    value: open_slots - 1
+  - set: winner
+    value: 2
+    if: (true)
+- id: red_g6
+  guard: turn == 1 and g6 == 0 and g5 != 0
+  effects:
+  - set: g6
+    value: 1
+  - set: turn
+    value: 2
+  - set: open_slots
+    value: open_slots - 1
+  - set: winner
+    value: 1
+    if: false
+- id: gold_g6
+  guard: turn == 2 and g6 == 0 and g5 != 0
+  effects:
+  - set: g6
+    value: 2
+  - set: turn
+    value: 1
+  - set: open_slots
+    value: open_slots - 1
+  - set: winner
+    value: 2
+    if: (e6 == 2 and f6 == 2)
+normal_actions:
+- red_a6
+- gold_a6
+- red_e5
+- gold_e5
+- red_e6
+- gold_e6
+- red_f6
+- gold_f6
+- red_g5
+- gold_g5
+- red_g6
+- gold_g6
+terminal: winner != 0 or open_slots == 0
+invariants:
+- e6 == 0 or e5 != 0
+- g6 == 0 or g5 != 0
+- turn >= 1
+- open_slots != 6 or winner == 0

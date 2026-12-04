@@ -1,0 +1,2340 @@
+[
+  {
+    "id": "d29072403c228ceb",
+    "role": "mutant",
+    "game": "othello",
+    "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+    "edition": "World Othello Federation, English official rules, unnumbered web edition (consulted 2026-12-04)",
+    "split": "dev",
+    "sha256": "36842daabcc114b51fbd97ba41678ededa9c67766b1af81ef1d221a6e8150f28",
+    "title": "Compulsory pass repeats forever",
+    "edits": [
+      [
+        "actions.white_pass_0.effects",
+        []
+      ]
+    ],
+    "category": "A",
+    "level": 1,
+    "severity": "high",
+    "condition": "White initially has no move.",
+    "abnormal": "Pass leaves the turn unchanged.",
+    "witness": [
+      "white_pass_0"
+    ],
+    "check": "allowed and cycle",
+    "fix": "Transfer play to Black.",
+    "family": "othello-compulsory-pass-loop",
+    "original_values": [
+      [
+        "actions.white_pass_0.effects",
+        [
+          {
+            "set": "layout",
+            "value": 1
+          },
+          {
+            "set": "side",
+            "value": 1
+          },
+          {
+            "set": "ended",
+            "value": false
+          },
+          {
+            "set": "winner",
+            "value": 0
+          }
+        ]
+      ]
+    ],
+    "expected_detection": "Pass leaves the turn unchanged.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "layout": 0,
+          "side": 2,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 0,
+          "side": 2,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "d80a6099ff0bae8c",
+    "role": "mutant",
+    "game": "othello",
+    "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+    "edition": "World Othello Federation, English official rules, unnumbered web edition (consulted 2026-12-04)",
+    "split": "dev",
+    "sha256": "a14417770cfbd31886ac135b6d83f90a505a3c734d44fcbc9e363b87c6123880",
+    "title": "Placement creates one surplus disc",
+    "edits": [
+      [
+        "actions.black_a1_1.effects.5.value",
+        "black + 6"
+      ]
+    ],
+    "category": "B",
+    "level": 2,
+    "severity": "high",
+    "condition": "Black places A1 and brackets four whites.",
+    "abnormal": "The occupied count exceeds the board capacity.",
+    "witness": [
+      "white_pass_0",
+      "black_a1_1"
+    ],
+    "check": "black + white + empty > 64",
+    "fix": "Count the new disc and the four conversions exactly once.",
+    "family": "othello-disc-transfer",
+    "original_values": [
+      [
+        "actions.black_a1_1.effects.5.value",
+        "black + 5"
+      ]
+    ],
+    "expected_detection": "The occupied count exceeds the board capacity.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "layout": 0,
+          "side": 2,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 1,
+          "side": 1,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 2,
+          "side": 2,
+          "black": 36,
+          "white": 27,
+          "empty": 2,
+          "winner": 0,
+          "ended": false,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "9a4257d9367b5541",
+    "role": "mutant",
+    "game": "othello",
+    "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+    "edition": "World Othello Federation, English official rules, unnumbered web edition (consulted 2026-12-04)",
+    "split": "dev",
+    "sha256": "e292d280b6bfe241753101063d050d57d8fc6af6b06d3d6a9f85bb47cad46a23",
+    "title": "Color with fewer discs wins",
+    "edits": [
+      [
+        "actions.white_h8_3.effects.3.value",
+        1
+      ]
+    ],
+    "category": "C",
+    "level": 3,
+    "severity": "high",
+    "condition": "Both players are blocked with one empty cell.",
+    "abnormal": "The minority color is declared winner.",
+    "witness": [
+      "white_pass_0",
+      "black_g8_1",
+      "white_h8_3"
+    ],
+    "check": "ended and winner == 1",
+    "fix": "Compare actual final disc counts.",
+    "family": "othello-majority-result",
+    "original_values": [
+      [
+        "actions.white_h8_3.effects.3.value",
+        2
+      ]
+    ],
+    "expected_detection": "The minority color is declared winner.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "layout": 0,
+          "side": 2,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 1,
+          "side": 1,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 3,
+          "side": 2,
+          "black": 33,
+          "white": 29,
+          "empty": 2,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 1,
+          "g7": 1,
+          "h7": 2,
+          "g8": 1,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 6,
+          "side": 1,
+          "black": 30,
+          "white": 33,
+          "empty": 1,
+          "winner": 1,
+          "ended": true,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 2,
+          "h6": 2,
+          "f7": 1,
+          "g7": 2,
+          "h7": 2,
+          "g8": 2,
+          "h8": 2,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "7f4fc1521b34098e",
+    "role": "mutant",
+    "game": "othello",
+    "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+    "edition": "World Othello Federation, English official rules, unnumbered web edition (consulted 2026-12-04)",
+    "split": "dev",
+    "sha256": "3dbc38d92c90d3cf24cbc40116316ca451ce099648846f18b3325f1a9f4a332d",
+    "title": "White may place without a bracket",
+    "edits": [
+      [
+        "actions.white_h8_3.guard",
+        "layout == 0 or side == 2 and layout == 3"
+      ]
+    ],
+    "category": "D",
+    "level": 2,
+    "severity": "high",
+    "condition": "White has no opening at the selected entry.",
+    "abnormal": "White places H8 before the compulsory pass.",
+    "witness": [
+      "white_h8_3"
+    ],
+    "check": "allowed and h8 == 2",
+    "fix": "Require a legal origin position and color.",
+    "family": "othello-bracket-authority",
+    "original_values": [
+      [
+        "actions.white_h8_3.guard",
+        "layout == 3 and side == 2"
+      ]
+    ],
+    "expected_detection": "White places H8 before the compulsory pass.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "layout": 0,
+          "side": 2,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 6,
+          "side": 1,
+          "black": 27,
+          "white": 35,
+          "empty": 2,
+          "winner": 2,
+          "ended": true,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 2,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 2,
+          "h8": 2,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "9166396d55c7f72a",
+    "role": "mutant",
+    "game": "othello",
+    "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+    "edition": "World Othello Federation, English official rules, unnumbered web edition (consulted 2026-12-04)",
+    "split": "dev",
+    "sha256": "08cc732bd1fe66713f55238e734a8951a881d6048d2f6f5cfb56c33b3c54ce15",
+    "title": "First legal Black placement loses its continuation",
+    "edits": [
+      [
+        "actions.black_a1_1.effects.0.value",
+        0
+      ]
+    ],
+    "category": "E",
+    "level": 3,
+    "severity": "high",
+    "condition": "Black places A1 after a pass.",
+    "abnormal": "The transition returns to the entry node despite a newly occupied A1.",
+    "witness": [
+      "white_pass_0",
+      "black_a1_1"
+    ],
+    "check": "a1 == 1 and layout == 0",
+    "fix": "Advance to the board after capture.",
+    "family": "othello-capture-successor",
+    "original_values": [
+      [
+        "actions.black_a1_1.effects.0.value",
+        2
+      ]
+    ],
+    "expected_detection": "The transition returns to the entry node despite a newly occupied A1.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "layout": 0,
+          "side": 2,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 1,
+          "side": 1,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 0,
+          "side": 2,
+          "black": 35,
+          "white": 27,
+          "empty": 2,
+          "winner": 0,
+          "ended": false,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "5e66bb61699f8482",
+    "role": "mutant",
+    "game": "othello",
+    "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+    "edition": "World Othello Federation, English official rules, unnumbered web edition (consulted 2026-12-04)",
+    "split": "dev",
+    "sha256": "5529620150a110b7551788019945f192281ab29e0552135f3ce4ed7ecfb8c8c8",
+    "title": "End depends on physical board capacity",
+    "edits": [
+      [
+        "terminal",
+        "empty == 0"
+      ]
+    ],
+    "category": "F",
+    "level": 4,
+    "severity": "high",
+    "condition": "Both colors are blocked with a vacant A1.",
+    "abnormal": "Neither side can act yet the model is nonterminal.",
+    "witness": [
+      "white_pass_0",
+      "black_g8_1",
+      "white_h8_3"
+    ],
+    "check": "not terminal and deadlock and empty == 1",
+    "fix": "End when both sides lack a bracket.",
+    "family": "othello-early-board-end",
+    "original_values": [
+      [
+        "terminal",
+        "ended"
+      ]
+    ],
+    "expected_detection": "Neither side can act yet the model is nonterminal.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "layout": 0,
+          "side": 2,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 1,
+          "side": 1,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 3,
+          "side": 2,
+          "black": 33,
+          "white": 29,
+          "empty": 2,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 1,
+          "g7": 1,
+          "h7": 2,
+          "g8": 1,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 6,
+          "side": 1,
+          "black": 30,
+          "white": 33,
+          "empty": 1,
+          "winner": 2,
+          "ended": true,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 2,
+          "h6": 2,
+          "f7": 1,
+          "g7": 2,
+          "h7": 2,
+          "g8": 2,
+          "h8": 2,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "06a80cf2db25c461",
+    "role": "mutant",
+    "game": "othello",
+    "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+    "edition": "World Othello Federation, English official rules, unnumbered web edition (consulted 2026-12-04)",
+    "split": "dev",
+    "sha256": "462fabf29e3ee2da92ce531fb4c3ef7f8b3688c0ea2e07bac494331f6d30371d",
+    "title": "One ray of a multi-direction capture is skipped",
+    "edits": [
+      [
+        "actions.black_g8_1.effects.9.if",
+        false
+      ]
+    ],
+    "category": "G",
+    "level": 3,
+    "severity": "high",
+    "condition": "After White passes, Black G8 brackets F7 and G7.",
+    "abnormal": "One bracketed disc stays white while the score counts both.",
+    "witness": [
+      "white_pass_0",
+      "black_g8_1"
+    ],
+    "check": "g7 == 2 and g8 == 1",
+    "fix": "Flip every bracketed ray on G8.",
+    "family": "othello-multiray-accounting",
+    "original_values": [
+      [
+        "actions.black_g8_1.effects.9.if",
+        null
+      ]
+    ],
+    "expected_detection": "One bracketed disc stays white while the score counts both.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "layout": 0,
+          "side": 2,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 1,
+          "side": 1,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 3,
+          "side": 2,
+          "black": 33,
+          "white": 29,
+          "empty": 2,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 1,
+          "g7": 2,
+          "h7": 2,
+          "g8": 1,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "81b4b6a7a5550cfc",
+    "role": "mutant",
+    "game": "othello",
+    "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+    "edition": "World Othello Federation, English official rules, unnumbered web edition (consulted 2026-12-04)",
+    "split": "dev",
+    "sha256": "9de73ae865a0c8c005dc34b1c1c538824cfad4b420cc1ff658bb7589b6c9430a",
+    "title": "Single pass ends the game while Black can play",
+    "edits": [
+      [
+        "actions.white_pass_2.effects.2.value",
+        true
+      ]
+    ],
+    "category": "G",
+    "level": 4,
+    "severity": "high",
+    "condition": "Black A1 leaves White without a bracket, but Black still has H8 and G8.",
+    "abnormal": "White's second compulsory pass ends the game.",
+    "witness": [
+      "white_pass_0",
+      "black_a1_1",
+      "white_pass_2"
+    ],
+    "check": "terminal and empty == 2",
+    "fix": "Check available moves for both colors after a pass.",
+    "family": "othello-two-sided-availability",
+    "original_values": [
+      [
+        "actions.white_pass_2.effects.2.value",
+        false
+      ]
+    ],
+    "expected_detection": "White's second compulsory pass ends the game.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "layout": 0,
+          "side": 2,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 1,
+          "side": 1,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 2,
+          "side": 2,
+          "black": 35,
+          "white": 27,
+          "empty": 2,
+          "winner": 0,
+          "ended": false,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 5,
+          "side": 1,
+          "black": 35,
+          "white": 27,
+          "empty": 2,
+          "winner": 0,
+          "ended": true,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "d36a65289f71edcd",
+    "role": "mutant",
+    "game": "othello",
+    "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+    "edition": "World Othello Federation, English official rules, unnumbered web edition (consulted 2026-12-04)",
+    "split": "dev",
+    "sha256": "0327e237a4ef2c5a6ff384ff6d585b754cc9c83978ab01873c368ec2f530293a",
+    "title": "An empty corner is flipped without being placed",
+    "edits": [
+      [
+        "actions.black_a1_1.effects.8.set",
+        "g8"
+      ]
+    ],
+    "category": "D",
+    "level": 2,
+    "severity": "high",
+    "condition": "Black's A1 should flip the first white disc B2.",
+    "abnormal": "Remote G8 changes color without placement.",
+    "witness": [
+      "white_pass_0",
+      "black_a1_1"
+    ],
+    "check": "g8 == 1 and b2 == 2",
+    "fix": "Limit flips to the directly bracketed ray.",
+    "family": "othello-remote-flip",
+    "original_values": [
+      [
+        "actions.black_a1_1.effects.8.set",
+        "b2"
+      ]
+    ],
+    "expected_detection": "Remote G8 changes color without placement.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "layout": 0,
+          "side": 2,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 1,
+          "side": 1,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 2,
+          "side": 2,
+          "black": 35,
+          "white": 27,
+          "empty": 2,
+          "winner": 0,
+          "ended": false,
+          "a1": 1,
+          "b2": 2,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 1,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "56f280ff1a4959a5",
+    "role": "mutant",
+    "game": "othello",
+    "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+    "edition": "World Othello Federation, English official rules, unnumbered web edition (consulted 2026-12-04)",
+    "split": "dev",
+    "sha256": "6c7b84709f7fcb0f9b34e6e9aeb53df80ac1fde6e1b767dc412d93d54e7411cc",
+    "title": "Forced-pass sequence leaves a tied outcome on a decisive board",
+    "edits": [
+      [
+        "actions.black_g8_12.effects.3.value",
+        0
+      ]
+    ],
+    "category": "G",
+    "level": 5,
+    "severity": "high",
+    "condition": "Black gets a final G8 move after two additional passes.",
+    "abnormal": "Board ends with unequal counts and no winning color.",
+    "witness": [
+      "white_pass_0",
+      "black_a1_1",
+      "white_pass_2",
+      "black_h8_5",
+      "white_pass_9",
+      "black_g8_12"
+    ],
+    "check": "ended and winner == 0 and black != white",
+    "fix": "Evaluate majority even when the last two placements belong to the same side.",
+    "family": "othello-consecutive-turn-scoring",
+    "original_values": [
+      [
+        "actions.black_g8_12.effects.3.value",
+        1
+      ]
+    ],
+    "expected_detection": "Board ends with unequal counts and no winning color.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "layout": 0,
+          "side": 2,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 1,
+          "side": 1,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 2,
+          "side": 2,
+          "black": 35,
+          "white": 27,
+          "empty": 2,
+          "winner": 0,
+          "ended": false,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 5,
+          "side": 1,
+          "black": 35,
+          "white": 27,
+          "empty": 2,
+          "winner": 0,
+          "ended": false,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 9,
+          "side": 2,
+          "black": 40,
+          "white": 23,
+          "empty": 1,
+          "winner": 0,
+          "ended": false,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 1,
+          "f6": 1,
+          "h6": 1,
+          "f7": 2,
+          "g7": 1,
+          "h7": 1,
+          "g8": 0,
+          "h8": 1,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 12,
+          "side": 1,
+          "black": 40,
+          "white": 23,
+          "empty": 1,
+          "winner": 0,
+          "ended": false,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 1,
+          "f6": 1,
+          "h6": 1,
+          "f7": 2,
+          "g7": 1,
+          "h7": 1,
+          "g8": 0,
+          "h8": 1,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 14,
+          "side": 2,
+          "black": 42,
+          "white": 22,
+          "empty": 0,
+          "winner": 0,
+          "ended": true,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 1,
+          "f6": 1,
+          "h6": 1,
+          "f7": 1,
+          "g7": 1,
+          "h7": 1,
+          "g8": 1,
+          "h8": 1,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "325f296b7d002644",
+    "role": "control",
+    "game": "othello",
+    "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+    "edition": "World Othello Federation, English official rules, unnumbered web edition (consulted 2026-12-04)",
+    "split": "dev",
+    "sha256": "c052a6bd645828cf70b2fe9b1742347a2eaefa281f0fe793c565aef31c6c814e",
+    "title": "White must pass",
+    "edits": [],
+    "witness": [
+      "white_pass_0"
+    ],
+    "check": "allowed and side == 1 and empty == 3",
+    "condition": "No white line brackets a black disc.",
+    "original_values": [],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "layout": 0,
+          "side": 2,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 1,
+          "side": 1,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "e544fdd6c9aed881",
+    "role": "control",
+    "game": "othello",
+    "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+    "edition": "World Othello Federation, English official rules, unnumbered web edition (consulted 2026-12-04)",
+    "split": "dev",
+    "sha256": "8fb7e7ad816d75a9d20a1d177c4ff668ab193c096eaf971b639254817fbd092f",
+    "title": "Capture in two directions",
+    "edits": [
+      [
+        "state.a1.initial",
+        0
+      ],
+      [
+        "state.b2.initial",
+        2
+      ],
+      [
+        "state.c3.initial",
+        2
+      ],
+      [
+        "state.d4.initial",
+        2
+      ],
+      [
+        "state.e5.initial",
+        2
+      ],
+      [
+        "state.h5.initial",
+        2
+      ],
+      [
+        "state.f6.initial",
+        1
+      ],
+      [
+        "state.h6.initial",
+        2
+      ],
+      [
+        "state.f7.initial",
+        2
+      ],
+      [
+        "state.g7.initial",
+        2
+      ],
+      [
+        "state.h7.initial",
+        2
+      ],
+      [
+        "state.g8.initial",
+        0
+      ],
+      [
+        "state.h8.initial",
+        0
+      ],
+      [
+        "state.side.initial",
+        1
+      ],
+      [
+        "state.layout.initial",
+        1
+      ],
+      [
+        "state.empty.initial",
+        3
+      ],
+      [
+        "state.white.initial",
+        31
+      ],
+      [
+        "state.black.initial",
+        30
+      ]
+    ],
+    "witness": [
+      "black_g8_1"
+    ],
+    "check": "allowed and f7 == 1 and g7 == 1",
+    "condition": "Entry after a legal pass.",
+    "original_values": [
+      [
+        "state.a1.initial",
+        0
+      ],
+      [
+        "state.b2.initial",
+        2
+      ],
+      [
+        "state.c3.initial",
+        2
+      ],
+      [
+        "state.d4.initial",
+        2
+      ],
+      [
+        "state.e5.initial",
+        2
+      ],
+      [
+        "state.h5.initial",
+        2
+      ],
+      [
+        "state.f6.initial",
+        1
+      ],
+      [
+        "state.h6.initial",
+        2
+      ],
+      [
+        "state.f7.initial",
+        2
+      ],
+      [
+        "state.g7.initial",
+        2
+      ],
+      [
+        "state.h7.initial",
+        2
+      ],
+      [
+        "state.g8.initial",
+        0
+      ],
+      [
+        "state.h8.initial",
+        0
+      ],
+      [
+        "state.side.initial",
+        2
+      ],
+      [
+        "state.layout.initial",
+        0
+      ],
+      [
+        "state.empty.initial",
+        3
+      ],
+      [
+        "state.white.initial",
+        31
+      ],
+      [
+        "state.black.initial",
+        30
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "layout": 1,
+          "side": 1,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 3,
+          "side": 2,
+          "black": 33,
+          "white": 29,
+          "empty": 2,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 1,
+          "g7": 1,
+          "h7": 2,
+          "g8": 1,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "a6cbced799277ad8",
+    "role": "control",
+    "game": "othello",
+    "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+    "edition": "World Othello Federation, English official rules, unnumbered web edition (consulted 2026-12-04)",
+    "split": "dev",
+    "sha256": "8664c72a864fd2bf9873733a8b91dcabb84d17555fe7bf43922a71686d3cb7ed",
+    "title": "Board ends with one empty cell",
+    "edits": [
+      [
+        "state.a1.initial",
+        0
+      ],
+      [
+        "state.b2.initial",
+        2
+      ],
+      [
+        "state.c3.initial",
+        2
+      ],
+      [
+        "state.d4.initial",
+        2
+      ],
+      [
+        "state.e5.initial",
+        2
+      ],
+      [
+        "state.h5.initial",
+        2
+      ],
+      [
+        "state.f6.initial",
+        1
+      ],
+      [
+        "state.h6.initial",
+        2
+      ],
+      [
+        "state.f7.initial",
+        1
+      ],
+      [
+        "state.g7.initial",
+        1
+      ],
+      [
+        "state.h7.initial",
+        2
+      ],
+      [
+        "state.g8.initial",
+        1
+      ],
+      [
+        "state.h8.initial",
+        0
+      ],
+      [
+        "state.side.initial",
+        2
+      ],
+      [
+        "state.layout.initial",
+        3
+      ],
+      [
+        "state.empty.initial",
+        2
+      ],
+      [
+        "state.white.initial",
+        29
+      ],
+      [
+        "state.black.initial",
+        33
+      ]
+    ],
+    "witness": [
+      "white_h8_3"
+    ],
+    "check": "terminal and empty == 1",
+    "condition": "Entry after White pass, Black G8.",
+    "original_values": [
+      [
+        "state.a1.initial",
+        0
+      ],
+      [
+        "state.b2.initial",
+        2
+      ],
+      [
+        "state.c3.initial",
+        2
+      ],
+      [
+        "state.d4.initial",
+        2
+      ],
+      [
+        "state.e5.initial",
+        2
+      ],
+      [
+        "state.h5.initial",
+        2
+      ],
+      [
+        "state.f6.initial",
+        1
+      ],
+      [
+        "state.h6.initial",
+        2
+      ],
+      [
+        "state.f7.initial",
+        2
+      ],
+      [
+        "state.g7.initial",
+        2
+      ],
+      [
+        "state.h7.initial",
+        2
+      ],
+      [
+        "state.g8.initial",
+        0
+      ],
+      [
+        "state.h8.initial",
+        0
+      ],
+      [
+        "state.side.initial",
+        2
+      ],
+      [
+        "state.layout.initial",
+        0
+      ],
+      [
+        "state.empty.initial",
+        3
+      ],
+      [
+        "state.white.initial",
+        31
+      ],
+      [
+        "state.black.initial",
+        30
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "layout": 3,
+          "side": 2,
+          "black": 33,
+          "white": 29,
+          "empty": 2,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 1,
+          "g7": 1,
+          "h7": 2,
+          "g8": 1,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 6,
+          "side": 1,
+          "black": 30,
+          "white": 33,
+          "empty": 1,
+          "winner": 2,
+          "ended": true,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 2,
+          "h6": 2,
+          "f7": 1,
+          "g7": 2,
+          "h7": 2,
+          "g8": 2,
+          "h8": 2,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "7db95abb9d5d1b29",
+    "role": "control",
+    "game": "othello",
+    "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+    "edition": "World Othello Federation, English official rules, unnumbered web edition (consulted 2026-12-04)",
+    "split": "dev",
+    "sha256": "d0270e02178c68ae317d96ca9d2eaaae0b782b78b0618858fc735301239473c1",
+    "title": "Black plays again",
+    "edits": [
+      [
+        "state.a1.initial",
+        1
+      ],
+      [
+        "state.b2.initial",
+        1
+      ],
+      [
+        "state.c3.initial",
+        1
+      ],
+      [
+        "state.d4.initial",
+        1
+      ],
+      [
+        "state.e5.initial",
+        1
+      ],
+      [
+        "state.h5.initial",
+        2
+      ],
+      [
+        "state.f6.initial",
+        1
+      ],
+      [
+        "state.h6.initial",
+        2
+      ],
+      [
+        "state.f7.initial",
+        2
+      ],
+      [
+        "state.g7.initial",
+        2
+      ],
+      [
+        "state.h7.initial",
+        2
+      ],
+      [
+        "state.g8.initial",
+        0
+      ],
+      [
+        "state.h8.initial",
+        0
+      ],
+      [
+        "state.side.initial",
+        2
+      ],
+      [
+        "state.layout.initial",
+        2
+      ],
+      [
+        "state.empty.initial",
+        2
+      ],
+      [
+        "state.white.initial",
+        27
+      ],
+      [
+        "state.black.initial",
+        35
+      ]
+    ],
+    "witness": [
+      "white_pass_2",
+      "black_h8_5"
+    ],
+    "check": "allowed and h8 == 1",
+    "condition": "Black placed A1. White must pass again.",
+    "original_values": [
+      [
+        "state.a1.initial",
+        0
+      ],
+      [
+        "state.b2.initial",
+        2
+      ],
+      [
+        "state.c3.initial",
+        2
+      ],
+      [
+        "state.d4.initial",
+        2
+      ],
+      [
+        "state.e5.initial",
+        2
+      ],
+      [
+        "state.h5.initial",
+        2
+      ],
+      [
+        "state.f6.initial",
+        1
+      ],
+      [
+        "state.h6.initial",
+        2
+      ],
+      [
+        "state.f7.initial",
+        2
+      ],
+      [
+        "state.g7.initial",
+        2
+      ],
+      [
+        "state.h7.initial",
+        2
+      ],
+      [
+        "state.g8.initial",
+        0
+      ],
+      [
+        "state.h8.initial",
+        0
+      ],
+      [
+        "state.side.initial",
+        2
+      ],
+      [
+        "state.layout.initial",
+        0
+      ],
+      [
+        "state.empty.initial",
+        3
+      ],
+      [
+        "state.white.initial",
+        31
+      ],
+      [
+        "state.black.initial",
+        30
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "layout": 2,
+          "side": 2,
+          "black": 35,
+          "white": 27,
+          "empty": 2,
+          "winner": 0,
+          "ended": false,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 5,
+          "side": 1,
+          "black": 35,
+          "white": 27,
+          "empty": 2,
+          "winner": 0,
+          "ended": false,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 9,
+          "side": 2,
+          "black": 40,
+          "white": 23,
+          "empty": 1,
+          "winner": 0,
+          "ended": false,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 1,
+          "f6": 1,
+          "h6": 1,
+          "f7": 2,
+          "g7": 1,
+          "h7": 1,
+          "g8": 0,
+          "h8": 1,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "db95caaa6d4e8f15",
+    "role": "control",
+    "game": "othello",
+    "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+    "edition": "World Othello Federation, English official rules, unnumbered web edition (consulted 2026-12-04)",
+    "split": "dev",
+    "sha256": "b5a632165968ee14195711a84832107eff01f1531cb2c3069ba690e7f924661c",
+    "title": "Completed board decides by majority",
+    "edits": [
+      [
+        "terminal",
+        "ended == true"
+      ]
+    ],
+    "witness": [
+      "white_pass_0",
+      "black_a1_1",
+      "white_pass_2",
+      "black_h8_5",
+      "white_pass_9",
+      "black_g8_12"
+    ],
+    "check": "terminal and empty == 0 and winner != 0",
+    "condition": "The same side can place several times across forced passes.",
+    "original_values": [
+      [
+        "terminal",
+        "ended"
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "layout": 0,
+          "side": 2,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 1,
+          "side": 1,
+          "black": 30,
+          "white": 31,
+          "empty": 3,
+          "winner": 0,
+          "ended": false,
+          "a1": 0,
+          "b2": 2,
+          "c3": 2,
+          "d4": 2,
+          "e5": 2,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 2,
+          "side": 2,
+          "black": 35,
+          "white": 27,
+          "empty": 2,
+          "winner": 0,
+          "ended": false,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 5,
+          "side": 1,
+          "black": 35,
+          "white": 27,
+          "empty": 2,
+          "winner": 0,
+          "ended": false,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 2,
+          "f6": 1,
+          "h6": 2,
+          "f7": 2,
+          "g7": 2,
+          "h7": 2,
+          "g8": 0,
+          "h8": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 9,
+          "side": 2,
+          "black": 40,
+          "white": 23,
+          "empty": 1,
+          "winner": 0,
+          "ended": false,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 1,
+          "f6": 1,
+          "h6": 1,
+          "f7": 2,
+          "g7": 1,
+          "h7": 1,
+          "g8": 0,
+          "h8": 1,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 12,
+          "side": 1,
+          "black": 40,
+          "white": 23,
+          "empty": 1,
+          "winner": 0,
+          "ended": false,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 1,
+          "f6": 1,
+          "h6": 1,
+          "f7": 2,
+          "g7": 1,
+          "h7": 1,
+          "g8": 0,
+          "h8": 1,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "layout": 14,
+          "side": 2,
+          "black": 42,
+          "white": 22,
+          "empty": 0,
+          "winner": 1,
+          "ended": true,
+          "a1": 1,
+          "b2": 1,
+          "c3": 1,
+          "d4": 1,
+          "e5": 1,
+          "h5": 1,
+          "f6": 1,
+          "h6": 1,
+          "f7": 1,
+          "g7": 1,
+          "h7": 1,
+          "g8": 1,
+          "h8": 1,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  }
+]

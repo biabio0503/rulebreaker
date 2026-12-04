@@ -1,0 +1,21 @@
+{
+  "slug": "uno",
+  "name": "UNO",
+  "split": "dev",
+  "source": "https://service.mattel.com/instruction_sheets/W2085.pdf",
+  "edition": "Mattel W2085-0629, English sheet ©2012, 108-card edition",
+  "sections": "Let's play, Functions of action cards, Going out and Scoring, English panel.",
+  "mapping": {
+    "Reachable deal": "Three seats B,C,A in order with A dealing. Begin with red 9; first 17 discards are red 0,1,1,3,3,4,4,5,5,6,6,7,7,8,8,9,2. Assign each to its seat's initial seven. Remaining hands: A Wild Draw Four and blue 2; B blue Skip; C blue 1. Draw pile starts with green 1 through 6. This fixes one legal shuffle.",
+    "Card choice and concealed information": "color 1=red, 2=blue. Alice may play a matching number or a legal Wild Draw Four with a declared blue continuation. She calls UNO when reaching one card.",
+    "Round and game": "Bob's choice after a legal Wild decides whether he draws four or six and loses his turn. Retained card values contribute once to the round winner's total. The game threshold is 500."
+  },
+  "limits": [
+    "Selected legal continuations with fixed hands, shuffle and color selection. Opponent draw choices, bluffing, missed UNO calls, stock recycling and later rounds are outside the slice. The model exposes the hidden hands to its referee and does not verify player observation equivalence.",
+    "Bob and Cara's prior cumulative scores are checkpoint parameters; their earlier scoring history is not part of the slice."
+  ],
+  "prose_inputs": [
+    "A player who unsuccessfully challenges a Wild Draw Four draws six cards.",
+    "와일드 드로 포에 이의를 제기했다가 실패한 플레이어는 여섯 장을 뽑습니다."
+  ]
+}

@@ -1,0 +1,1767 @@
+[
+  {
+    "id": "11de3fbf65ce3402",
+    "role": "mutant",
+    "game": "splendor",
+    "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+    "edition": "English original base game, ©2014 SPACE Cowboys, two players",
+    "split": "dev",
+    "sha256": "7ca98d2991189d0b79d961834daf04004ccccbfffbacca656eb97ee68115e551",
+    "title": "Two payouts withdraw one diamond",
+    "edits": [
+      [
+        "actions.take_pair.effects.1.value",
+        "pile - 1"
+      ]
+    ],
+    "category": "B",
+    "level": 1,
+    "condition": "The bank holds four diamonds.",
+    "abnormal": "The bank and hand count five diamonds together.",
+    "witness": [
+      "take_pair"
+    ],
+    "check": "white + pile == 5",
+    "fix": "Debit the same two tokens as awarded.",
+    "family": "same-colour-withdrawal",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.take_pair.effects.1.value",
+        "pile - 2"
+      ]
+    ],
+    "expected_detection": "The bank and hand count five diamonds together.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 2,
+          "pile": 3,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "1b45a66801a9b0e4",
+    "role": "mutant",
+    "game": "splendor",
+    "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+    "edition": "English original base game, ©2014 SPACE Cowboys, two players",
+    "split": "dev",
+    "sha256": "45660e342dcaabe4892c1a6db5d1f39cb6ba25156fdc32ea026752191ecb7b86",
+    "title": "Small pile pays another pair",
+    "edits": [
+      [
+        "actions.take_pair.guard",
+        "stage == 0 and pile >= 2"
+      ]
+    ],
+    "category": "F",
+    "level": 3,
+    "condition": "A first pair reduces the stock to two.",
+    "abnormal": "Two more are taken from the depleted pile.",
+    "witness": [
+      "take_pair",
+      "next_turn",
+      "take_pair"
+    ],
+    "check": "allowed and prev_pile == 2",
+    "fix": "Require four before the draw.",
+    "family": "double-take-stock-floor",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.take_pair.guard",
+        "stage == 0 and pile >= 4"
+      ]
+    ],
+    "expected_detection": "Two more are taken from the depleted pile.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 2,
+          "pile": 2,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 2,
+          "pile": 2,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 4,
+          "pile": 0,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "4490aed28c42361a",
+    "role": "mutant",
+    "game": "splendor",
+    "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+    "edition": "English original base game, ©2014 SPACE Cowboys, two players",
+    "split": "dev",
+    "sha256": "0752863156d7fa5edf23882af796834524fbcfdc480e91a5ae8663666cdcee15",
+    "title": "Spent joker disappears",
+    "edits": [
+      [
+        "actions.pay_joker.effects.3.value",
+        "bank_gold"
+      ]
+    ],
+    "category": "B",
+    "level": 3,
+    "condition": "A reservation supplied a joker used for purchase.",
+    "abnormal": "The spent joker never returns to supply.",
+    "witness": [
+      "reserve_face",
+      "next_turn",
+      "pay_joker"
+    ],
+    "check": "gold + bank_gold == 1",
+    "fix": "Return the wildcard to its own pile.",
+    "family": "spent-joker-return",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.pay_joker.effects.3.value",
+        "bank_gold + 1"
+      ]
+    ],
+    "expected_detection": "The spent joker never returns to supply.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 1,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 1,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 1,
+          "holds": 0,
+          "place": 2,
+          "points": 15,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "16570323aa34e836",
+    "role": "mutant",
+    "game": "splendor",
+    "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+    "edition": "English original base game, ©2014 SPACE Cowboys, two players",
+    "split": "dev",
+    "sha256": "851a3e95f023ae5bdb62c002aa7168ca0bcd7b0f085febd6999ee21314683c11",
+    "title": "Fourth reservation slips into hand",
+    "edits": [
+      [
+        "actions.reserve_deck.guard",
+        "stage == 0 and holds <= 3"
+      ]
+    ],
+    "category": "D",
+    "level": 4,
+    "condition": "Three unbought cards are already reserved.",
+    "abnormal": "A fourth blind reservation is held.",
+    "witness": [
+      "reserve_deck",
+      "next_turn",
+      "reserve_deck",
+      "next_turn",
+      "reserve_deck",
+      "next_turn",
+      "reserve_deck"
+    ],
+    "check": "holds == 4",
+    "fix": "Test the capacity before reserving.",
+    "family": "reserved-hand-cap",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.reserve_deck.guard",
+        "stage == 0 and holds < 3"
+      ]
+    ],
+    "expected_detection": "A fourth blind reservation is held.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 2,
+          "bank_gold": 0,
+          "holds": 2,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 2,
+          "bank_gold": 0,
+          "holds": 2,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 2,
+          "bank_gold": 0,
+          "holds": 3,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 2,
+          "bank_gold": 0,
+          "holds": 3,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 2,
+          "bank_gold": 0,
+          "holds": 4,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "3e5d5b8afb2a4afa",
+    "role": "mutant",
+    "game": "splendor",
+    "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+    "edition": "English original base game, ©2014 SPACE Cowboys, two players",
+    "split": "dev",
+    "sha256": "73ccc9b392b812be3895c7904b562dad539b62684f285af8ab843cd96fe7d0ad",
+    "title": "Gold shortage loses the reserved face card",
+    "edits": [
+      [
+        "actions.reserve_face.effects.0.if",
+        "bank_gold > 0"
+      ]
+    ],
+    "category": "E",
+    "level": 4,
+    "condition": "Two blind reservations exhaust both jokers.",
+    "abnormal": "The merchant spends the reservation turn but the focal card stays public.",
+    "witness": [
+      "reserve_deck",
+      "next_turn",
+      "reserve_deck",
+      "next_turn",
+      "reserve_face"
+    ],
+    "check": "holds == 3 and place == 0",
+    "fix": "Move the card even when no gold is available.",
+    "family": "no-joker-reservation",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.reserve_face.effects.0.if",
+        null
+      ]
+    ],
+    "expected_detection": "The merchant spends the reservation turn but the focal card stays public.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 2,
+          "bank_gold": 0,
+          "holds": 2,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 2,
+          "bank_gold": 0,
+          "holds": 2,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 2,
+          "bank_gold": 0,
+          "holds": 3,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "3cf3155ede93dc19",
+    "role": "mutant",
+    "game": "splendor",
+    "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+    "edition": "English original base game, ©2014 SPACE Cowboys, two players",
+    "split": "dev",
+    "sha256": "92eaee06dfd9560b4526faf209e794bc51c3b7d1be1b6bbdd2931e5e4cb1c408",
+    "title": "Trigger player immediately wins",
+    "edits": [
+      [
+        "actions.final_response.effects",
+        [
+          {
+            "set": "stage",
+            "value": 3
+          },
+          {
+            "set": "winner",
+            "value": 1
+          }
+        ]
+      ]
+    ],
+    "category": "C",
+    "level": 3,
+    "condition": "The first seat reaches fifteen with the rival yet to respond.",
+    "abnormal": "A final response is denied.",
+    "witness": [
+      "take_pair",
+      "next_turn",
+      "pay_diamond",
+      "final_response"
+    ],
+    "check": "terminal and winner == 1",
+    "fix": "Finish the open round before ranking prestige.",
+    "family": "incomplete-scoring-round",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.final_response.effects",
+        [
+          {
+            "set": "stage",
+            "value": 2
+          }
+        ]
+      ]
+    ],
+    "expected_detection": "A final response is denied.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 2,
+          "pile": 2,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 2,
+          "pile": 2,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 1,
+          "pile": 3,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 2,
+          "points": 15,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 3,
+          "white": 1,
+          "pile": 3,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 2,
+          "points": 15,
+          "rival": 12,
+          "winner": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "86995c4a8561ced1",
+    "role": "mutant",
+    "game": "splendor",
+    "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+    "edition": "English original base game, ©2014 SPACE Cowboys, two players",
+    "split": "dev",
+    "sha256": "28b12621ab4f733cc8d988706fee7ab10712bad3929730d3f19ac55639424a2d",
+    "title": "Joker reservation remains in hand after purchase",
+    "edits": [
+      [
+        "actions.pay_joker.effects.0.if",
+        "place != 1"
+      ]
+    ],
+    "category": "G",
+    "level": 4,
+    "condition": "A merchant reserves the focal card and pays its remaining cost using the awarded joker.",
+    "abnormal": "The card scores four while still marked reserved.",
+    "witness": [
+      "reserve_face",
+      "next_turn",
+      "pay_joker"
+    ],
+    "check": "points == 15 and place == 1",
+    "fix": "Remove a bought card from its current location.",
+    "family": "reserved-card-joker-lifecycle",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.pay_joker.effects.0.if",
+        null
+      ]
+    ],
+    "expected_detection": "The card scores four while still marked reserved.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 1,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 1,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 1,
+          "points": 15,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "db98998cc3034785",
+    "role": "mutant",
+    "game": "splendor",
+    "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+    "edition": "English original base game, ©2014 SPACE Cowboys, two players",
+    "split": "dev",
+    "sha256": "4a91af83197d8deec3086c299f2b25890542bf0b22f31c77bedca685a9d4f731",
+    "title": "Jokers refill a depleted color virtually",
+    "edits": [
+      [
+        "actions.take_pair.guard",
+        "stage == 0 and pile + gold >= 4"
+      ]
+    ],
+    "category": "G",
+    "level": 5,
+    "condition": "Two reservations yield two jokers after a diamond pair leaves only two in stock.",
+    "abnormal": "Gold substitutes during stock eligibility, allowing another pair.",
+    "witness": [
+      "take_pair",
+      "next_turn",
+      "reserve_deck",
+      "next_turn",
+      "reserve_deck",
+      "next_turn",
+      "take_pair"
+    ],
+    "check": "allowed and prev_pile == 2 and gold == 2",
+    "fix": "Confine joker substitution to purchase payment.",
+    "family": "purchase-wildcard-stock-contamination",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.take_pair.guard",
+        "stage == 0 and pile >= 4"
+      ]
+    ],
+    "expected_detection": "Gold substitutes during stock eligibility, allowing another pair.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 2,
+          "pile": 2,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 2,
+          "pile": 2,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 2,
+          "pile": 2,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 2,
+          "pile": 2,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 2,
+          "pile": 2,
+          "gold": 2,
+          "bank_gold": 0,
+          "holds": 2,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 2,
+          "pile": 2,
+          "gold": 2,
+          "bank_gold": 0,
+          "holds": 2,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 4,
+          "pile": 0,
+          "gold": 2,
+          "bank_gold": 0,
+          "holds": 2,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "0703bae80699cd2f",
+    "role": "mutant",
+    "game": "splendor",
+    "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+    "edition": "English original base game, ©2014 SPACE Cowboys, two players",
+    "split": "dev",
+    "sha256": "bf37006fb9020d8c961f12a6edd78c3656ed54b699f4d7a26452819edbcfd6a7",
+    "title": "Response scores against stale leaderboard",
+    "edits": [
+      [
+        "actions.rival_purchase.effects.1.value",
+        1
+      ]
+    ],
+    "category": "G",
+    "level": 4,
+    "condition": "The trigger player reaches fifteen, then the rival's purchase crosses it.",
+    "abnormal": "First seat wins despite a 15 to 16 result.",
+    "witness": [
+      "reserve_face",
+      "next_turn",
+      "pay_joker",
+      "final_response",
+      "rival_purchase"
+    ],
+    "check": "winner == 1 and points < rival",
+    "fix": "Rank the scores after the final purchase.",
+    "family": "last-seat-overtake",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.rival_purchase.effects.1.value",
+        2
+      ]
+    ],
+    "expected_detection": "First seat wins despite a 15 to 16 result.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 1,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 1,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 2,
+          "points": 15,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 2,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 2,
+          "points": 15,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 3,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 2,
+          "points": 15,
+          "rival": 16,
+          "winner": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "5ead7ac3b679c3d6",
+    "role": "mutant",
+    "game": "splendor",
+    "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+    "edition": "English original base game, ©2014 SPACE Cowboys, two players",
+    "split": "dev",
+    "sha256": "0ac25c53e900579699cf04918bcd0b9d1b52ed32529e45ac670328e5d5ed729b",
+    "title": "Private reservation is counted twice",
+    "edits": [
+      [
+        "actions.pay_diamond.effects.1.value",
+        "holds"
+      ]
+    ],
+    "category": "D",
+    "level": 3,
+    "condition": "The owner buys a reserved card using a diamond.",
+    "abnormal": "The purchased reservation keeps occupying a hand slot.",
+    "witness": [
+      "take_pair",
+      "next_turn",
+      "reserve_face",
+      "next_turn",
+      "pay_diamond"
+    ],
+    "check": "place == 2 and holds == 1",
+    "fix": "Free one hand slot on buying a held card.",
+    "family": "reservation-slot-lifecycle",
+    "severity": "medium",
+    "original_values": [
+      [
+        "actions.pay_diamond.effects.1.value",
+        "holds - 1"
+      ]
+    ],
+    "expected_detection": "The purchased reservation keeps occupying a hand slot.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 2,
+          "pile": 2,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 2,
+          "pile": 2,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 2,
+          "pile": 2,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 1,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 2,
+          "pile": 2,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 1,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 1,
+          "pile": 3,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 2,
+          "points": 15,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "95d74fa154e15b2f",
+    "role": "control",
+    "game": "splendor",
+    "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+    "edition": "English original base game, ©2014 SPACE Cowboys, two players",
+    "split": "dev",
+    "sha256": "7c6fdb349ee052b4be6f32d10c0f3a7dad0349a6a94c35e3344564e44d8faf52",
+    "title": "Official final round",
+    "edits": [],
+    "witness": [
+      "reserve_face",
+      "next_turn",
+      "pay_joker",
+      "final_response",
+      "rival_purchase"
+    ],
+    "check": "terminal and winner == 2 and points == 15 and rival == 16",
+    "condition": "The later seat can overtake.",
+    "original_values": [],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 1,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 1,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 2,
+          "points": 15,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 2,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 2,
+          "points": 15,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 3,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 2,
+          "points": 15,
+          "rival": 16,
+          "winner": 2,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "24ccb9f9d86e9cb2",
+    "role": "control",
+    "game": "splendor",
+    "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+    "edition": "English original base game, ©2014 SPACE Cowboys, two players",
+    "split": "dev",
+    "sha256": "53248704a097dd01f2c4bd84d2c9731db1744aef9a45dffb12fabc4d6a3e2fda",
+    "title": "No gold left",
+    "edits": [
+      [
+        "state.bank_gold.initial",
+        0
+      ],
+      [
+        "state.gold.initial",
+        2
+      ]
+    ],
+    "witness": [
+      "reserve_face"
+    ],
+    "check": "place == 1 and gold == 2",
+    "condition": "The remaining two gold were previously acquired and spent reservations bought; reservation is still legal.",
+    "original_values": [
+      [
+        "state.bank_gold.initial",
+        2
+      ],
+      [
+        "state.gold.initial",
+        0
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 2,
+          "bank_gold": 0,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 2,
+          "bank_gold": 0,
+          "holds": 1,
+          "place": 1,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "c52af57ade6f93de",
+    "role": "control",
+    "game": "splendor",
+    "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+    "edition": "English original base game, ©2014 SPACE Cowboys, two players",
+    "split": "dev",
+    "sha256": "dd26aa1fc0b9767c6d88ec6b3c16c0bd26dccee9b5e12d583d19eadd7ea4af92",
+    "title": "Private card bought with a diamond",
+    "edits": [
+      [
+        "state.pile.initial",
+        3
+      ],
+      [
+        "state.white.initial",
+        1
+      ]
+    ],
+    "witness": [
+      "reserve_face",
+      "next_turn",
+      "pay_diamond"
+    ],
+    "check": "place == 2 and holds == 0",
+    "condition": "The new joker may be kept when another payment works.",
+    "original_values": [
+      [
+        "state.pile.initial",
+        4
+      ],
+      [
+        "state.white.initial",
+        0
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "stage": 0,
+          "white": 1,
+          "pile": 3,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 1,
+          "pile": 3,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 1,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 0,
+          "white": 1,
+          "pile": 3,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 1,
+          "place": 1,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 0,
+          "pile": 4,
+          "gold": 1,
+          "bank_gold": 1,
+          "holds": 0,
+          "place": 2,
+          "points": 15,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "b59db95d43aed5e9",
+    "role": "control",
+    "game": "splendor",
+    "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+    "edition": "English original base game, ©2014 SPACE Cowboys, two players",
+    "split": "dev",
+    "sha256": "9c6441f31881d97cbd1f1e19a8ba547c397350782ae35a3216d0aae5277d6c5a",
+    "title": "Restock after purchase",
+    "edits": [
+      [
+        "state.pile.initial",
+        2
+      ],
+      [
+        "state.white.initial",
+        2
+      ]
+    ],
+    "witness": [
+      "pay_diamond"
+    ],
+    "check": "pile == 3 and white == 1",
+    "condition": "A spent colored token does go back to its pile.",
+    "original_values": [
+      [
+        "state.pile.initial",
+        4
+      ],
+      [
+        "state.white.initial",
+        0
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "stage": 0,
+          "white": 2,
+          "pile": 2,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 1,
+          "pile": 3,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 2,
+          "points": 15,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "96fb25fde1843f1c",
+    "role": "control",
+    "game": "splendor",
+    "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+    "edition": "English original base game, ©2014 SPACE Cowboys, two players",
+    "split": "dev",
+    "sha256": "6a9861d83604bf95dec4de154ffe829a5256aa37d0c5dcbae852a422c5c325f4",
+    "title": "Equivalent stock check",
+    "edits": [
+      [
+        "actions.take_pair.guard",
+        "stage == 0 and pile > 3"
+      ]
+    ],
+    "witness": [
+      "take_pair"
+    ],
+    "check": "pile == 2 and white == 2",
+    "condition": "The legal four-token boundary remains inclusive.",
+    "original_values": [
+      [
+        "actions.take_pair.guard",
+        "stage == 0 and pile >= 4"
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "stage": 0,
+          "white": 0,
+          "pile": 4,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "stage": 1,
+          "white": 2,
+          "pile": 2,
+          "gold": 0,
+          "bank_gold": 2,
+          "holds": 0,
+          "place": 0,
+          "points": 11,
+          "rival": 12,
+          "winner": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  }
+]

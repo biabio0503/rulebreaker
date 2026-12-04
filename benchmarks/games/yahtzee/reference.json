@@ -1,0 +1,21 @@
+{
+  "slug": "yahtzee",
+  "prose_inputs": [
+    "한 차례에 주사위를 최대 세 번 던질 수 있다.",
+    "On a turn you may roll the dice up to three times."
+  ],
+  "name": "Yahtzee",
+  "split": "first-final",
+  "source": "https://www.hasbro.com/common/instruct/Yahtzee_Deluxe_Edition_2004.pdf",
+  "edition": "Hasbro / Parker Brothers, USA, Deluxe Edition (2004)",
+  "sections": "Rolling the Dice; Upper Section; Chance; Yahtzee Bonus; Joker Rules; Ending a Game; Solo Play.",
+  "mapping": {
+    "Solo endgame checkpoint": "Ten of thirteen boxes filled; six_used, chance_used, straight_used track the remaining three. Earlier scores are fixed offsets.",
+    "Roll and bank": "throw_* branches choose feasible five-dice results; enter_* uses the last roll and closes that turn.",
+    "Scoring": "reward records incremental category values and earned bonuses. upper_base=33; prior_fifty records eligibility for repeated Yahtzees."
+  },
+  "limits": [
+    "Three roll outcomes and the last three solo turns only. No weighted distributions, selective holds, complete scorecard, or multiplayer comparisons.",
+    "The earned upper bonus is booked on filling the last upper box, equivalent to end tally for this slice. No model for other Yahtzee editions."
+  ]
+}

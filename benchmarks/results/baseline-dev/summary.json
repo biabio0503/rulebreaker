@@ -1,0 +1,362 @@
+{
+  "revision": "54dd645fbcc4c2a3ac8d8e2abd79814f91464d61",
+  "backend_sha256": "79c22d67a0326eb7ccd98507e8dfc53572ac82a1d72923672e25f2097591b6d6",
+  "corpus_sha256": "32f84a688cfd4be08cd98653f301e7ca2408a7983c9bba7b279edf93573adbbe",
+  "limits": {
+    "depth": 8,
+    "max_states": 12000,
+    "timeout_s": 3,
+    "max_candidates": 16,
+    "patch_s": 3
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "macOS-26.7.3-arm64-arm-64bit"
+  },
+  "overall": {
+    "cases": 90,
+    "defects": 60,
+    "controls": 30,
+    "precision": {
+      "n": 23,
+      "d": 25,
+      "rate": 0.92
+    },
+    "claim_precision": {
+      "n": 26,
+      "d": 29,
+      "rate": 0.89655
+    },
+    "type_and_source_recall": {
+      "n": 0,
+      "d": 60,
+      "rate": 0.0
+    },
+    "fully_identified_precision": {
+      "n": 0,
+      "d": 25,
+      "rate": 0.0
+    },
+    "recall": {
+      "n": 23,
+      "d": 60,
+      "rate": 0.38333
+    },
+    "f1": 0.54118,
+    "false_positive_rate": {
+      "n": 0,
+      "d": 30,
+      "rate": 0.0
+    },
+    "status": {
+      "COMPLETE": 90
+    },
+    "counterexample_generation": {
+      "n": 23,
+      "d": 60,
+      "rate": 0.38333
+    },
+    "counterexample_replay": {
+      "n": 29,
+      "d": 29,
+      "rate": 1.0
+    },
+    "repair_success": {
+      "n": 0,
+      "d": 60,
+      "rate": 0.0
+    },
+    "new_defects_after_repair": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "repair_reasons": {
+      "NO_COMPARISON": 60
+    },
+    "visited_states": 5347,
+    "max_rss_bytes": 40452096,
+    "by_category": {
+      "A": {
+        "n": 0,
+        "d": 5,
+        "rate": 0.0
+      },
+      "B": {
+        "n": 6,
+        "d": 9,
+        "rate": 0.66667
+      },
+      "C": {
+        "n": 2,
+        "d": 4,
+        "rate": 0.5
+      },
+      "D": {
+        "n": 3,
+        "d": 9,
+        "rate": 0.33333
+      },
+      "E": {
+        "n": 2,
+        "d": 7,
+        "rate": 0.28571
+      },
+      "F": {
+        "n": 0,
+        "d": 7,
+        "rate": 0.0
+      },
+      "G": {
+        "n": 10,
+        "d": 19,
+        "rate": 0.52632
+      }
+    },
+    "by_level": {
+      "1": {
+        "n": 3,
+        "d": 9,
+        "rate": 0.33333
+      },
+      "2": {
+        "n": 5,
+        "d": 13,
+        "rate": 0.38462
+      },
+      "3": {
+        "n": 4,
+        "d": 16,
+        "rate": 0.25
+      },
+      "4": {
+        "n": 8,
+        "d": 16,
+        "rate": 0.5
+      },
+      "5": {
+        "n": 3,
+        "d": 6,
+        "rate": 0.5
+      }
+    },
+    "by_game": {
+      "catan": {
+        "n": 3,
+        "d": 10,
+        "rate": 0.3
+      },
+      "connect-four": {
+        "n": 2,
+        "d": 10,
+        "rate": 0.2
+      },
+      "monopoly": {
+        "n": 7,
+        "d": 10,
+        "rate": 0.7
+      },
+      "othello": {
+        "n": 4,
+        "d": 10,
+        "rate": 0.4
+      },
+      "splendor": {
+        "n": 5,
+        "d": 10,
+        "rate": 0.5
+      },
+      "uno": {
+        "n": 2,
+        "d": 10,
+        "rate": 0.2
+      }
+    },
+    "by_split": {
+      "dev": {
+        "n": 23,
+        "d": 60,
+        "rate": 0.38333
+      }
+    },
+    "analysis_ms": {
+      "measured": 90,
+      "mean": 11.731,
+      "median": 9.2035,
+      "p95": 20.664
+    }
+  },
+  "expressible": {
+    "cases": 90,
+    "defects": 60,
+    "controls": 30,
+    "precision": {
+      "n": 23,
+      "d": 25,
+      "rate": 0.92
+    },
+    "claim_precision": {
+      "n": 26,
+      "d": 29,
+      "rate": 0.89655
+    },
+    "type_and_source_recall": {
+      "n": 0,
+      "d": 60,
+      "rate": 0.0
+    },
+    "fully_identified_precision": {
+      "n": 0,
+      "d": 25,
+      "rate": 0.0
+    },
+    "recall": {
+      "n": 23,
+      "d": 60,
+      "rate": 0.38333
+    },
+    "f1": 0.54118,
+    "false_positive_rate": {
+      "n": 0,
+      "d": 30,
+      "rate": 0.0
+    },
+    "status": {
+      "COMPLETE": 90
+    },
+    "counterexample_generation": {
+      "n": 23,
+      "d": 60,
+      "rate": 0.38333
+    },
+    "counterexample_replay": {
+      "n": 29,
+      "d": 29,
+      "rate": 1.0
+    },
+    "repair_success": {
+      "n": 0,
+      "d": 60,
+      "rate": 0.0
+    },
+    "new_defects_after_repair": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "repair_reasons": {
+      "NO_COMPARISON": 60
+    },
+    "visited_states": 5347,
+    "max_rss_bytes": 40452096,
+    "by_category": {
+      "A": {
+        "n": 0,
+        "d": 5,
+        "rate": 0.0
+      },
+      "B": {
+        "n": 6,
+        "d": 9,
+        "rate": 0.66667
+      },
+      "C": {
+        "n": 2,
+        "d": 4,
+        "rate": 0.5
+      },
+      "D": {
+        "n": 3,
+        "d": 9,
+        "rate": 0.33333
+      },
+      "E": {
+        "n": 2,
+        "d": 7,
+        "rate": 0.28571
+      },
+      "F": {
+        "n": 0,
+        "d": 7,
+        "rate": 0.0
+      },
+      "G": {
+        "n": 10,
+        "d": 19,
+        "rate": 0.52632
+      }
+    },
+    "by_level": {
+      "1": {
+        "n": 3,
+        "d": 9,
+        "rate": 0.33333
+      },
+      "2": {
+        "n": 5,
+        "d": 13,
+        "rate": 0.38462
+      },
+      "3": {
+        "n": 4,
+        "d": 16,
+        "rate": 0.25
+      },
+      "4": {
+        "n": 8,
+        "d": 16,
+        "rate": 0.5
+      },
+      "5": {
+        "n": 3,
+        "d": 6,
+        "rate": 0.5
+      }
+    },
+    "by_game": {
+      "catan": {
+        "n": 3,
+        "d": 10,
+        "rate": 0.3
+      },
+      "connect-four": {
+        "n": 2,
+        "d": 10,
+        "rate": 0.2
+      },
+      "monopoly": {
+        "n": 7,
+        "d": 10,
+        "rate": 0.7
+      },
+      "othello": {
+        "n": 4,
+        "d": 10,
+        "rate": 0.4
+      },
+      "splendor": {
+        "n": 5,
+        "d": 10,
+        "rate": 0.5
+      },
+      "uno": {
+        "n": 2,
+        "d": 10,
+        "rate": 0.2
+      }
+    },
+    "by_split": {
+      "dev": {
+        "n": 23,
+        "d": 60,
+        "rate": 0.38333
+      }
+    },
+    "analysis_ms": {
+      "measured": 90,
+      "mean": 11.731,
+      "median": 9.2035,
+      "p95": 20.664
+    }
+  }
+}

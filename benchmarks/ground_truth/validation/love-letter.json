@@ -1,0 +1,1775 @@
+[
+  {
+    "id": "9459a44b55fc44a0",
+    "role": "mutant",
+    "game": "love-letter",
+    "source": "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf",
+    "edition": "Z-Man Games 2019 English edition, two players, full 21-card deck with Spies",
+    "split": "validation",
+    "sha256": "acf644f0175fb7703ccaeda1e278971a2a741f5ee74d9a363c88a5114db8aa7d",
+    "title": "Prince overrides mandatory Countess",
+    "edits": [
+      [
+        "actions.prince_self.guard",
+        "phase == 1 and drawn == 5"
+      ]
+    ],
+    "category": "D",
+    "level": 2,
+    "condition": "The player holds Prince and Countess.",
+    "abnormal": "Prince is played instead of the compulsory Countess.",
+    "witness": [
+      "draw_court",
+      "prince_self"
+    ],
+    "check": "allowed and phase == 2",
+    "fix": "Enforce Countess priority for either Prince target.",
+    "family": "compulsory-countess",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.prince_self.guard",
+        "phase == 1 and drawn == 5 and hand != 8"
+      ]
+    ],
+    "expected_detection": "Prince is played instead of the compulsory Countess.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "hand": 0,
+          "drawn": 0,
+          "other": 0,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "hand": 8,
+          "drawn": 5,
+          "other": 9,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "hand": 9,
+          "drawn": 5,
+          "other": 9,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "2aa993bb16f2f179",
+    "role": "mutant",
+    "game": "love-letter",
+    "source": "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf",
+    "edition": "Z-Man Games 2019 English edition, two players, full 21-card deck with Spies",
+    "split": "validation",
+    "sha256": "8fa0d432a99bb4ab7a3fc9d909bad5898609a3906e125f16cf39f0c83638ddea",
+    "title": "Baron eliminates both tied guards",
+    "edits": [
+      [
+        "actions.baron.effects.0.value",
+        "hand > other"
+      ],
+      [
+        "actions.baron.effects.1.value",
+        "other > hand"
+      ]
+    ],
+    "category": "F",
+    "level": 3,
+    "condition": "Equal hands meet in a Baron comparison.",
+    "abnormal": "Both surviving players are eliminated.",
+    "witness": [
+      "draw_baron",
+      "baron"
+    ],
+    "check": "not alive and not rival_alive",
+    "fix": "Keep both players on equality.",
+    "family": "baron-comparison-tie",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.baron.effects.0.value",
+        "hand >= other"
+      ],
+      [
+        "actions.baron.effects.1.value",
+        "other >= hand"
+      ]
+    ],
+    "expected_detection": "Both surviving players are eliminated.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "hand": 0,
+          "drawn": 0,
+          "other": 0,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "hand": 1,
+          "drawn": 3,
+          "other": 1,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "hand": 1,
+          "drawn": 3,
+          "other": 1,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": false,
+          "rival_alive": false,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "091c9d7044648ffc",
+    "role": "mutant",
+    "game": "love-letter",
+    "source": "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf",
+    "edition": "Z-Man Games 2019 English edition, two players, full 21-card deck with Spies",
+    "split": "validation",
+    "sha256": "554e772d22d992e5e10c30f6caf2ee092641f22ea0d0d13f58c240069abb6cf1",
+    "title": "Wrong Guard guess eliminates a rival",
+    "edits": [
+      [
+        "actions.guess_priest.effects.0.value",
+        "other == 2"
+      ]
+    ],
+    "category": "D",
+    "level": 1,
+    "condition": "A Guard guesses Priest against a Baron.",
+    "abnormal": "A nonmatching card owner is eliminated.",
+    "witness": [
+      "draw_guard",
+      "guess_priest"
+    ],
+    "check": "not rival_alive",
+    "fix": "Eliminate only a matching hand.",
+    "family": "guard-guess-truth",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.guess_priest.effects.0.value",
+        "other != 2"
+      ]
+    ],
+    "expected_detection": "A nonmatching card owner is eliminated.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "hand": 0,
+          "drawn": 0,
+          "other": 0,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "hand": 8,
+          "drawn": 1,
+          "other": 3,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "hand": 8,
+          "drawn": 1,
+          "other": 3,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": false,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "1382dca51872c728",
+    "role": "mutant",
+    "game": "love-letter",
+    "source": "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf",
+    "edition": "Z-Man Games 2019 English edition, two players, full 21-card deck with Spies",
+    "split": "validation",
+    "sha256": "3241f0c1f6adfbe9b525a5a43fc9ca1211b2a23b5eede4d21547e3b37dcd7a6e",
+    "title": "Last-card score suppresses joint victory",
+    "edits": [
+      [
+        "actions.score.effects.1.if",
+        "rival_alive and (not alive or other > hand)"
+      ]
+    ],
+    "category": "C",
+    "level": 3,
+    "condition": "The players survive with hands of equal value.",
+    "abnormal": "Only one player receives the round token.",
+    "witness": [
+      "draw_baron",
+      "baron",
+      "score"
+    ],
+    "check": "alive and rival_alive and hand == other and theirs == 0",
+    "fix": "Award every tied survivor.",
+    "family": "joint-high-hand",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.score.effects.1.if",
+        "rival_alive and (not alive or other >= hand)"
+      ]
+    ],
+    "expected_detection": "Only one player receives the round token.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "hand": 0,
+          "drawn": 0,
+          "other": 0,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "hand": 1,
+          "drawn": 3,
+          "other": 1,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "hand": 1,
+          "drawn": 3,
+          "other": 1,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "hand": 1,
+          "drawn": 3,
+          "other": 1,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 1,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "b6fa46ef1cffed34",
+    "role": "mutant",
+    "game": "love-letter",
+    "source": "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf",
+    "edition": "Z-Man Games 2019 English edition, two players, full 21-card deck with Spies",
+    "split": "validation",
+    "sha256": "1fcd7db26b1b4cbd4afbf90b833c33991f44409586e29babb1c03f6355cc321a",
+    "title": "Discarded Princess survives",
+    "edits": [
+      [
+        "actions.prince_self.effects.0.value",
+        true
+      ]
+    ],
+    "category": "C",
+    "level": 2,
+    "condition": "A protected opponent forces Prince to target its player holding Princess.",
+    "abnormal": "The Princess owner stays alive after discarding her.",
+    "witness": [
+      "draw_royal",
+      "prince_self"
+    ],
+    "check": "alive",
+    "fix": "Eliminate on every Princess discard.",
+    "family": "princess-discard-elimination",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.prince_self.effects.0.value",
+        "hand != 9"
+      ]
+    ],
+    "expected_detection": "The Princess owner stays alive after discarding her.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "hand": 0,
+          "drawn": 0,
+          "other": 0,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "hand": 9,
+          "drawn": 5,
+          "other": 2,
+          "protected": true,
+          "spy": true,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "hand": 9,
+          "drawn": 5,
+          "other": 2,
+          "protected": true,
+          "spy": true,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "6683b03de69e7e01",
+    "role": "mutant",
+    "game": "love-letter",
+    "source": "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf",
+    "edition": "Z-Man Games 2019 English edition, two players, full 21-card deck with Spies",
+    "split": "validation",
+    "sha256": "004856767be5409b6a406be25e1960754c3ceb31d67c2ad9a925224b76c69b05",
+    "title": "Handmaid loses shield against Prince",
+    "edits": [
+      [
+        "actions.prince_target.guard",
+        "phase == 1 and drawn == 5 and hand != 8"
+      ]
+    ],
+    "category": "D",
+    "level": 3,
+    "condition": "The only opponent played Handmaid on their last turn.",
+    "abnormal": "The Prince targets the shielded opponent.",
+    "witness": [
+      "draw_prince",
+      "prince_target"
+    ],
+    "check": "allowed and protected",
+    "fix": "Respect the target shield and require self-targeting here.",
+    "family": "handmaid-prince-target",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.prince_target.guard",
+        "phase == 1 and drawn == 5 and hand != 8 and not protected"
+      ]
+    ],
+    "expected_detection": "The Prince targets the shielded opponent.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "hand": 0,
+          "drawn": 0,
+          "other": 0,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "hand": 1,
+          "drawn": 5,
+          "other": 2,
+          "protected": true,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "hand": 1,
+          "drawn": 5,
+          "other": 9,
+          "protected": true,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "88291f5646f1330d",
+    "role": "mutant",
+    "game": "love-letter",
+    "source": "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf",
+    "edition": "Z-Man Games 2019 English edition, two players, full 21-card deck with Spies",
+    "split": "validation",
+    "sha256": "745ffe4e14fa33fe818cebca2e36bc214ea85e979598de2610bce68b7a66362d",
+    "title": "Set-aside redraw loses the showdown",
+    "edits": [
+      [
+        "actions.prince_self.effects.1.value",
+        1
+      ]
+    ],
+    "category": "G",
+    "level": 4,
+    "condition": "A Prince faces a protected opponent after drawing the deck's last card; its owner discards Guard.",
+    "abnormal": "The owner keeps rank one instead of drawing the set-aside Princess and loses the showdown.",
+    "witness": [
+      "draw_prince",
+      "prince_self",
+      "score"
+    ],
+    "check": "mine == 0 and theirs == 1 and alive",
+    "fix": "Draw the actual set-aside card before comparison.",
+    "family": "empty-deck-prince-showdown",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.prince_self.effects.1.value",
+        9
+      ]
+    ],
+    "expected_detection": "The owner keeps rank one instead of drawing the set-aside Princess and loses the showdown.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "hand": 0,
+          "drawn": 0,
+          "other": 0,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "hand": 1,
+          "drawn": 5,
+          "other": 2,
+          "protected": true,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "hand": 1,
+          "drawn": 5,
+          "other": 2,
+          "protected": true,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "hand": 1,
+          "drawn": 5,
+          "other": 2,
+          "protected": true,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 1,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "c08df1853f1a206a",
+    "role": "mutant",
+    "game": "love-letter",
+    "source": "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf",
+    "edition": "Z-Man Games 2019 English edition, two players, full 21-card deck with Spies",
+    "split": "validation",
+    "sha256": "83fa00cfd21dbc34210b5a38c4adb3b05ec3aafa9497a4af1bbb74ad522a5033",
+    "title": "Tied Spy contribution fails to collect",
+    "edits": [
+      [
+        "actions.favor.effects.0.if",
+        "alive and spy and hand != other and (not rival_alive or not rival_spy)"
+      ]
+    ],
+    "category": "G",
+    "level": 4,
+    "condition": "A Spy is played on the final draw and both remaining hands tie.",
+    "abnormal": "The ordinary tie is scored, but the sole Spy player loses the separate token.",
+    "witness": [
+      "draw_spy",
+      "spy_card",
+      "score",
+      "favor"
+    ],
+    "check": "settled and mine == 1 and theirs == 1 and spy",
+    "fix": "Resolve the Spy payout independently of the high-hand tie.",
+    "family": "spy-tied-round-payout",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.favor.effects.0.if",
+        "alive and spy and (not rival_alive or not rival_spy)"
+      ]
+    ],
+    "expected_detection": "The ordinary tie is scored, but the sole Spy player loses the separate token.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "hand": 0,
+          "drawn": 0,
+          "other": 0,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "hand": 2,
+          "drawn": 0,
+          "other": 2,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "hand": 2,
+          "drawn": 0,
+          "other": 2,
+          "protected": false,
+          "spy": true,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "hand": 2,
+          "drawn": 0,
+          "other": 2,
+          "protected": false,
+          "spy": true,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 1,
+          "theirs": 1,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 0,
+          "hand": 2,
+          "drawn": 0,
+          "other": 2,
+          "protected": false,
+          "spy": true,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 1,
+          "theirs": 1,
+          "settled": true,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "af0c1fee15d7be61",
+    "role": "mutant",
+    "game": "love-letter",
+    "source": "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf",
+    "edition": "Z-Man Games 2019 English edition, two players, full 21-card deck with Spies",
+    "split": "validation",
+    "sha256": "8ddd834bc15286608ec7ccc4d155a2eb6861427096f2c2671a8d7c21fb7c0fdc",
+    "title": "Eliminated Spy contributor earns favor",
+    "edits": [
+      [
+        "actions.favor.effects.0.if",
+        "spy and (not rival_alive or not rival_spy)"
+      ]
+    ],
+    "category": "G",
+    "level": 5,
+    "condition": "A previous Spy player is forced by Handmaid to target their own Princess with Prince.",
+    "abnormal": "After elimination the two channels pay favor to both the loser and survivor.",
+    "witness": [
+      "draw_royal",
+      "prince_self",
+      "score",
+      "favor"
+    ],
+    "check": "settled and not alive and mine == 1",
+    "fix": "Remove eliminated players from Spy bonus eligibility.",
+    "family": "spy-survival-prince-discard",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.favor.effects.0.if",
+        "alive and spy and (not rival_alive or not rival_spy)"
+      ]
+    ],
+    "expected_detection": "After elimination the two channels pay favor to both the loser and survivor.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "hand": 0,
+          "drawn": 0,
+          "other": 0,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "hand": 9,
+          "drawn": 5,
+          "other": 2,
+          "protected": true,
+          "spy": true,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "hand": 9,
+          "drawn": 5,
+          "other": 2,
+          "protected": true,
+          "spy": true,
+          "rival_spy": false,
+          "alive": false,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "hand": 9,
+          "drawn": 5,
+          "other": 2,
+          "protected": true,
+          "spy": true,
+          "rival_spy": false,
+          "alive": false,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 1,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 0,
+          "hand": 9,
+          "drawn": 5,
+          "other": 2,
+          "protected": true,
+          "spy": true,
+          "rival_spy": false,
+          "alive": false,
+          "rival_alive": true,
+          "mine": 1,
+          "theirs": 1,
+          "settled": true,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "d4132271bee4ddcb",
+    "role": "mutant",
+    "game": "love-letter",
+    "source": "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf",
+    "edition": "Z-Man Games 2019 English edition, two players, full 21-card deck with Spies",
+    "split": "validation",
+    "sha256": "793a1fa0a106cac785c2a2ea56dc4276425dba596e103d9417f8f457cc562817",
+    "title": "Reopen the final hand after awards",
+    "edits": [
+      [
+        "terminal",
+        false
+      ]
+    ],
+    "category": "A",
+    "level": 4,
+    "condition": "Tokens were distributed for the exhausted deck.",
+    "abnormal": "The same resolved round accepts another draw without setup.",
+    "witness": [
+      "draw_spy",
+      "spy_card",
+      "score",
+      "favor",
+      "draw_guard"
+    ],
+    "check": "settled and allowed and phase == 1",
+    "fix": "Close this round atomically and require a fresh setup.",
+    "family": "exhausted-round-reentry",
+    "severity": "high",
+    "original_values": [
+      [
+        "terminal",
+        "settled"
+      ]
+    ],
+    "expected_detection": "The same resolved round accepts another draw without setup.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "hand": 0,
+          "drawn": 0,
+          "other": 0,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "hand": 2,
+          "drawn": 0,
+          "other": 2,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "hand": 2,
+          "drawn": 0,
+          "other": 2,
+          "protected": false,
+          "spy": true,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "hand": 2,
+          "drawn": 0,
+          "other": 2,
+          "protected": false,
+          "spy": true,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 1,
+          "theirs": 1,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 0,
+          "hand": 2,
+          "drawn": 0,
+          "other": 2,
+          "protected": false,
+          "spy": true,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 2,
+          "theirs": 1,
+          "settled": true,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "hand": 8,
+          "drawn": 1,
+          "other": 3,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 2,
+          "theirs": 1,
+          "settled": true,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "4073a44eec840f13",
+    "role": "control",
+    "game": "love-letter",
+    "source": "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf",
+    "edition": "Z-Man Games 2019 English edition, two players, full 21-card deck with Spies",
+    "split": "validation",
+    "sha256": "dae8c55d8613d4a97843ea47f3daa78e488fd3b73ba78021fb1fe107b93714a8",
+    "title": "Sole Spy ties",
+    "edits": [],
+    "witness": [
+      "draw_spy",
+      "spy_card",
+      "score",
+      "favor"
+    ],
+    "check": "mine == 2 and theirs == 1 and settled",
+    "condition": "Two distinct token sources legally stack.",
+    "original_values": [],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "hand": 0,
+          "drawn": 0,
+          "other": 0,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "hand": 2,
+          "drawn": 0,
+          "other": 2,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "hand": 2,
+          "drawn": 0,
+          "other": 2,
+          "protected": false,
+          "spy": true,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "hand": 2,
+          "drawn": 0,
+          "other": 2,
+          "protected": false,
+          "spy": true,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 1,
+          "theirs": 1,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 0,
+          "hand": 2,
+          "drawn": 0,
+          "other": 2,
+          "protected": false,
+          "spy": true,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 2,
+          "theirs": 1,
+          "settled": true,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "e7e4da9c2e95b9eb",
+    "role": "control",
+    "game": "love-letter",
+    "source": "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf",
+    "edition": "Z-Man Games 2019 English edition, two players, full 21-card deck with Spies",
+    "split": "validation",
+    "sha256": "41b42be85a666a549aca284501383a0a84ed8eecd34cbb8ca5f0830b1fc41023",
+    "title": "Both survivors played Spy",
+    "edits": [
+      [
+        "state.rival_spy.initial",
+        true
+      ]
+    ],
+    "witness": [
+      "draw_spy",
+      "spy_card",
+      "score",
+      "favor"
+    ],
+    "check": "mine == 1 and theirs == 1",
+    "condition": "One Spy per player in this hidden completion; neither gets the extra token.",
+    "original_values": [
+      [
+        "state.rival_spy.initial",
+        false
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "hand": 0,
+          "drawn": 0,
+          "other": 0,
+          "protected": false,
+          "spy": false,
+          "rival_spy": true,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "hand": 2,
+          "drawn": 0,
+          "other": 2,
+          "protected": false,
+          "spy": false,
+          "rival_spy": true,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "hand": 2,
+          "drawn": 0,
+          "other": 2,
+          "protected": false,
+          "spy": true,
+          "rival_spy": true,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "hand": 2,
+          "drawn": 0,
+          "other": 2,
+          "protected": false,
+          "spy": true,
+          "rival_spy": true,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 1,
+          "theirs": 1,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 0,
+          "hand": 2,
+          "drawn": 0,
+          "other": 2,
+          "protected": false,
+          "spy": true,
+          "rival_spy": true,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 1,
+          "theirs": 1,
+          "settled": true,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "7d1c4e9f6fca62b2",
+    "role": "control",
+    "game": "love-letter",
+    "source": "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf",
+    "edition": "Z-Man Games 2019 English edition, two players, full 21-card deck with Spies",
+    "split": "validation",
+    "sha256": "11b1ed7e4b085e85ca9bbd14e57ced17080d687d60aec2021f52d6277becb2c6",
+    "title": "A forced self-target",
+    "edits": [
+      [
+        "actions.prince_self.guard",
+        "drawn == 5 and hand != 8 and phase == 1"
+      ]
+    ],
+    "witness": [
+      "draw_prince",
+      "prince_self",
+      "score",
+      "favor"
+    ],
+    "check": "hand == 9 and mine == 1 and theirs == 0",
+    "condition": "Self-targeting when all opponents are shielded is legal.",
+    "original_values": [
+      [
+        "actions.prince_self.guard",
+        "phase == 1 and drawn == 5 and hand != 8"
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "hand": 0,
+          "drawn": 0,
+          "other": 0,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "hand": 1,
+          "drawn": 5,
+          "other": 2,
+          "protected": true,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "hand": 9,
+          "drawn": 5,
+          "other": 2,
+          "protected": true,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "hand": 9,
+          "drawn": 5,
+          "other": 2,
+          "protected": true,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 1,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 0,
+          "hand": 9,
+          "drawn": 5,
+          "other": 2,
+          "protected": true,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 1,
+          "theirs": 0,
+          "settled": true,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "d3f6a6ddffda7915",
+    "role": "control",
+    "game": "love-letter",
+    "source": "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf",
+    "edition": "Z-Man Games 2019 English edition, two players, full 21-card deck with Spies",
+    "split": "validation",
+    "sha256": "ec57b9846630ad7ddd488a72aefaab3c60d1f7121ceb63af2f162622bf90f263",
+    "title": "Voluntary Countess",
+    "edits": [
+      [
+        "actions.countess.guard",
+        "hand == 8 and phase == 1"
+      ]
+    ],
+    "witness": [
+      "draw_guard",
+      "countess",
+      "score",
+      "favor"
+    ],
+    "check": "hand == 1 and theirs == 1",
+    "condition": "The Countess may be played without holding King or Prince.",
+    "original_values": [
+      [
+        "actions.countess.guard",
+        "phase == 1 and hand == 8"
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "hand": 0,
+          "drawn": 0,
+          "other": 0,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "hand": 8,
+          "drawn": 1,
+          "other": 3,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "hand": 1,
+          "drawn": 1,
+          "other": 3,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "hand": 1,
+          "drawn": 1,
+          "other": 3,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 1,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 0,
+          "hand": 1,
+          "drawn": 1,
+          "other": 3,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 1,
+          "settled": true,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "e4dd117df741bb99",
+    "role": "control",
+    "game": "love-letter",
+    "source": "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf",
+    "edition": "Z-Man Games 2019 English edition, two players, full 21-card deck with Spies",
+    "split": "validation",
+    "sha256": "e235a4a7982a58b83123c53c9e59afa284d9d3107303076b0d7bdad360a18a6f",
+    "title": "Correct Guard guess",
+    "edits": [
+      [
+        "actions.guess_baron.effects.0.value",
+        "not (other == 3)"
+      ]
+    ],
+    "witness": [
+      "draw_guard",
+      "guess_baron",
+      "score",
+      "favor"
+    ],
+    "check": "not rival_alive and mine == 1",
+    "condition": "The last opponent's elimination awards the round immediately.",
+    "original_values": [
+      [
+        "actions.guess_baron.effects.0.value",
+        "other != 3"
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "hand": 0,
+          "drawn": 0,
+          "other": 0,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "hand": 8,
+          "drawn": 1,
+          "other": 3,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": true,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "hand": 8,
+          "drawn": 1,
+          "other": 3,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": false,
+          "mine": 0,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "hand": 8,
+          "drawn": 1,
+          "other": 3,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": false,
+          "mine": 1,
+          "theirs": 0,
+          "settled": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 0,
+          "hand": 8,
+          "drawn": 1,
+          "other": 3,
+          "protected": false,
+          "spy": false,
+          "rival_spy": false,
+          "alive": true,
+          "rival_alive": false,
+          "mine": 1,
+          "theirs": 0,
+          "settled": true,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  }
+]

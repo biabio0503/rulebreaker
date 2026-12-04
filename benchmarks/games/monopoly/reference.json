@@ -1,0 +1,20 @@
+{
+  "slug": "monopoly",
+  "name": "Monopoly",
+  "split": "dev",
+  "source": "https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/97DF546B6BF64A70A2A759D3FA5BD804.pdf",
+  "edition": "Hasbro US C1009, 101C100900, ©1935/2016, printed file 2017-02-15",
+  "sections": "Buildings, Selling Buildings, property deeds for Kentucky / Indiana / Illinois, bank contents.",
+  "mapping": {
+    "Reachable entry": "Owner collected the red set and evenly bought three houses on each; other owners built twenty houses, e.g. five on each of four complete sets distributed evenly within each. Original stock 32 houses/12 hotels. Cash 600 can be arranged through legal trades.",
+    "Construction / liquidation": "build_* and sell_* respect even development; each red street costs 150 to develop and returns 75 per sold house.",
+    "Hotel exchange": "upgrade_* uses four existing houses per upgraded street, one hotel and 150. downgrade_* returns the hotel and replaces it with four bank houses."
+  },
+  "limits": [
+    "One owner's optional property-management window in a multi-player game. resume returns to board play and is terminal for this window. Dice, rents, mortgages, auctions for scarce stock, trades and bankruptcy victory are outside the slice. No rival is bidding for these tokens."
+  ],
+  "prose_inputs": [
+    "A house sold back to the bank pays half its purchase price.",
+    "집을 은행에 되팔면 그 집 구입가의 절반을 받습니다."
+  ]
+}

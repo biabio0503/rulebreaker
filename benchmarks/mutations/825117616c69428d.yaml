@@ -1,0 +1,1087 @@
+schema_version: 1
+id: position
+actors:
+- table
+state:
+  batch:
+    type: int
+    min: 0
+    max: 2
+    initial: 0
+  left:
+    type: int
+    min: 0
+    max: 3
+    initial: 0
+  placed:
+    type: int
+    min: 0
+    max: 6
+    initial: 0
+  collected:
+    type: int
+    min: 0
+    max: 32
+    initial: 0
+  card:
+    type: int
+    min: 0
+    max: 104
+    initial: 0
+  second:
+    type: int
+    min: 0
+    max: 104
+    initial: 0
+  third:
+    type: int
+    min: 0
+    max: 104
+    initial: 0
+  owner:
+    type: int
+    min: 0
+    max: 3
+    initial: 0
+  second_owner:
+    type: int
+    min: 0
+    max: 3
+    initial: 0
+  third_owner:
+    type: int
+    min: 0
+    max: 3
+    initial: 0
+  marks:
+    type: int
+    min: 0
+    max: 7
+    initial: 0
+  second_marks:
+    type: int
+    min: 0
+    max: 7
+    initial: 0
+  third_marks:
+    type: int
+    min: 0
+    max: 7
+    initial: 0
+  north:
+    type: int
+    min: 0
+    max: 100
+    initial: 0
+  east:
+    type: int
+    min: 0
+    max: 100
+    initial: 0
+  west:
+    type: int
+    min: 0
+    max: 100
+    initial: 0
+  tip0:
+    type: int
+    min: 0
+    max: 104
+    initial: 11
+  opening0:
+    type: int
+    min: 0
+    max: 104
+    initial: 10
+  seen0:
+    type: int
+    min: 0
+    max: 104
+    initial: 11
+  len0:
+    type: int
+    min: 0
+    max: 6
+    initial: 2
+  bulls0:
+    type: int
+    min: 0
+    max: 40
+    initial: 8
+  end_marks0:
+    type: int
+    min: 0
+    max: 7
+    initial: 5
+  placer0:
+    type: int
+    min: 0
+    max: 3
+    initial: 1
+  tip1:
+    type: int
+    min: 0
+    max: 104
+    initial: 55
+  opening1:
+    type: int
+    min: 0
+    max: 104
+    initial: 50
+  seen1:
+    type: int
+    min: 0
+    max: 104
+    initial: 55
+  len1:
+    type: int
+    min: 0
+    max: 6
+    initial: 5
+  bulls1:
+    type: int
+    min: 0
+    max: 40
+    initial: 13
+  end_marks1:
+    type: int
+    min: 0
+    max: 7
+    initial: 7
+  placer1:
+    type: int
+    min: 0
+    max: 3
+    initial: 2
+  tip2:
+    type: int
+    min: 0
+    max: 104
+    initial: 70
+  opening2:
+    type: int
+    min: 0
+    max: 104
+    initial: 60
+  seen2:
+    type: int
+    min: 0
+    max: 104
+    initial: 70
+  len2:
+    type: int
+    min: 0
+    max: 6
+    initial: 2
+  bulls2:
+    type: int
+    min: 0
+    max: 40
+    initial: 6
+  end_marks2:
+    type: int
+    min: 0
+    max: 7
+    initial: 3
+  placer2:
+    type: int
+    min: 0
+    max: 3
+    initial: 3
+  tip3:
+    type: int
+    min: 0
+    max: 104
+    initial: 90
+  opening3:
+    type: int
+    min: 0
+    max: 104
+    initial: 90
+  seen3:
+    type: int
+    min: 0
+    max: 104
+    initial: 90
+  len3:
+    type: int
+    min: 0
+    max: 6
+    initial: 1
+  bulls3:
+    type: int
+    min: 0
+    max: 40
+    initial: 3
+  end_marks3:
+    type: int
+    min: 0
+    max: 7
+    initial: 3
+  placer3:
+    type: int
+    min: 0
+    max: 3
+    initial: 0
+reward:
+  min: 0
+  max: 0
+  initial: 0
+contribution:
+  rounds:
+    min: 0
+    max: 0
+    initial: 0
+actions:
+- id: reveal_5_58_57
+  guard: batch == 0 and left == 0
+  effects:
+  - set: batch
+    value: batch + 1
+  - set: left
+    value: 3
+  - set: card
+    value: 5
+  - set: owner
+    value: 1
+  - set: marks
+    value: 2
+  - set: second
+    value: 57
+  - set: second_owner
+    value: 3
+  - set: second_marks
+    value: 1
+  - set: third
+    value: 58
+  - set: third_owner
+    value: 2
+  - set: third_marks
+    value: 1
+  - set: seen0
+    value: tip0
+  - set: seen1
+    value: tip1
+  - set: seen2
+    value: tip2
+  - set: seen3
+    value: tip3
+- id: reveal_5_58_104
+  guard: batch == 0 and left == 0
+  effects:
+  - set: batch
+    value: batch + 1
+  - set: left
+    value: 3
+  - set: card
+    value: 5
+  - set: owner
+    value: 1
+  - set: marks
+    value: 2
+  - set: second
+    value: 58
+  - set: second_owner
+    value: 2
+  - set: second_marks
+    value: 1
+  - set: third
+    value: 104
+  - set: third_owner
+    value: 3
+  - set: third_marks
+    value: 1
+  - set: seen0
+    value: tip0
+  - set: seen1
+    value: tip1
+  - set: seen2
+    value: tip2
+  - set: seen3
+    value: tip3
+- id: reveal_5_71_57
+  guard: batch == 0 and left == 0
+  effects:
+  - set: batch
+    value: batch + 1
+  - set: left
+    value: 3
+  - set: card
+    value: 5
+  - set: owner
+    value: 1
+  - set: marks
+    value: 2
+  - set: second
+    value: 57
+  - set: second_owner
+    value: 3
+  - set: second_marks
+    value: 1
+  - set: third
+    value: 71
+  - set: third_owner
+    value: 2
+  - set: third_marks
+    value: 1
+  - set: seen0
+    value: tip0
+  - set: seen1
+    value: tip1
+  - set: seen2
+    value: tip2
+  - set: seen3
+    value: tip3
+- id: reveal_5_71_104
+  guard: batch == 0 and left == 0
+  effects:
+  - set: batch
+    value: batch + 1
+  - set: left
+    value: 3
+  - set: card
+    value: 5
+  - set: owner
+    value: 1
+  - set: marks
+    value: 2
+  - set: second
+    value: 71
+  - set: second_owner
+    value: 2
+  - set: second_marks
+    value: 1
+  - set: third
+    value: 104
+  - set: third_owner
+    value: 3
+  - set: third_marks
+    value: 1
+  - set: seen0
+    value: tip0
+  - set: seen1
+    value: tip1
+  - set: seen2
+    value: tip2
+  - set: seen3
+    value: tip3
+- id: reveal_56_58_57
+  guard: batch == 0 and left == 0
+  effects:
+  - set: batch
+    value: batch + 1
+  - set: left
+    value: 3
+  - set: card
+    value: 56
+  - set: owner
+    value: 1
+  - set: marks
+    value: 1
+  - set: second
+    value: 57
+  - set: second_owner
+    value: 3
+  - set: second_marks
+    value: 1
+  - set: third
+    value: 58
+  - set: third_owner
+    value: 2
+  - set: third_marks
+    value: 1
+  - set: seen0
+    value: tip0
+  - set: seen1
+    value: tip1
+  - set: seen2
+    value: tip2
+  - set: seen3
+    value: tip3
+- id: reveal_56_58_104
+  guard: batch == 0 and left == 0
+  effects:
+  - set: batch
+    value: batch + 1
+  - set: left
+    value: 3
+  - set: card
+    value: 56
+  - set: owner
+    value: 1
+  - set: marks
+    value: 1
+  - set: second
+    value: 58
+  - set: second_owner
+    value: 2
+  - set: second_marks
+    value: 1
+  - set: third
+    value: 104
+  - set: third_owner
+    value: 3
+  - set: third_marks
+    value: 1
+  - set: seen0
+    value: tip0
+  - set: seen1
+    value: tip1
+  - set: seen2
+    value: tip2
+  - set: seen3
+    value: tip3
+- id: reveal_56_71_57
+  guard: batch == 0 and left == 0
+  effects:
+  - set: batch
+    value: batch + 1
+  - set: left
+    value: 3
+  - set: card
+    value: 56
+  - set: owner
+    value: 1
+  - set: marks
+    value: 1
+  - set: second
+    value: 57
+  - set: second_owner
+    value: 3
+  - set: second_marks
+    value: 1
+  - set: third
+    value: 71
+  - set: third_owner
+    value: 2
+  - set: third_marks
+    value: 1
+  - set: seen0
+    value: tip0
+  - set: seen1
+    value: tip1
+  - set: seen2
+    value: tip2
+  - set: seen3
+    value: tip3
+- id: reveal_56_71_104
+  guard: batch == 0 and left == 0
+  effects:
+  - set: batch
+    value: batch + 1
+  - set: left
+    value: 3
+  - set: card
+    value: 56
+  - set: owner
+    value: 1
+  - set: marks
+    value: 1
+  - set: second
+    value: 71
+  - set: second_owner
+    value: 2
+  - set: second_marks
+    value: 1
+  - set: third
+    value: 104
+  - set: third_owner
+    value: 3
+  - set: third_marks
+    value: 1
+  - set: seen0
+    value: tip0
+  - set: seen1
+    value: tip1
+  - set: seen2
+    value: tip2
+  - set: seen3
+    value: tip3
+- id: reveal_next
+  guard: batch == 1 and left == 0
+  effects:
+  - set: batch
+    value: batch + 1
+  - set: left
+    value: 3
+  - set: card
+    value: 4
+  - set: owner
+    value: 2
+  - set: marks
+    value: 1
+  - set: second
+    value: 59
+  - set: second_owner
+    value: 3
+  - set: second_marks
+    value: 1
+  - set: third
+    value: 68
+  - set: third_owner
+    value: 1
+  - set: third_marks
+    value: 1
+  - set: seen0
+    value: tip0
+  - set: seen1
+    value: tip1
+  - set: seen2
+    value: tip2
+  - set: seen3
+    value: tip3
+- id: append_0
+  guard: left > 0 and card > tip0 and (card <= tip1 or tip1 < tip0) and (card <= tip2 or tip2 < tip0) and (card <= tip3 or tip3 < tip0) and len0 < 5
+  effects:
+  - set: left
+    value: left - 1
+  - set: placed
+    value: placed + 1
+  - set: card
+    value: second
+  - set: second
+    value: third
+  - set: third
+    value: 0
+  - set: owner
+    value: second_owner
+  - set: second_owner
+    value: third_owner
+  - set: third_owner
+    value: 0
+  - set: marks
+    value: second_marks
+  - set: second_marks
+    value: third_marks
+  - set: third_marks
+    value: 0
+  - set: tip0
+    value: card
+  - set: end_marks0
+    value: marks
+  - set: placer0
+    value: owner
+  - set: len0
+    value: len0 + 1
+  - set: bulls0
+    value: bulls0 + marks
+- id: collect_0
+  guard: left > 0 and card > tip0 and (card <= tip1 or tip1 < tip0) and (card <= tip2 or tip2 < tip0) and (card <= tip3 or tip3 < tip0) and len0 == 5
+  effects:
+  - set: left
+    value: left - 1
+  - set: placed
+    value: placed + 1
+  - set: card
+    value: second
+  - set: second
+    value: third
+  - set: third
+    value: 0
+  - set: owner
+    value: second_owner
+  - set: second_owner
+    value: third_owner
+  - set: third_owner
+    value: 0
+  - set: marks
+    value: second_marks
+  - set: second_marks
+    value: third_marks
+  - set: third_marks
+    value: 0
+  - set: tip0
+    value: tip0
+  - set: end_marks0
+    value: end_marks0
+  - set: placer0
+    value: placer0
+  - set: len0
+    value: 1
+  - set: bulls0
+    value: end_marks0
+  - set: opening0
+    value: tip0
+  - set: collected
+    value: collected + len0
+  - set: north
+    value: north + bulls0 - end_marks0 + marks
+    if: owner == 1
+  - set: east
+    value: east + bulls0 - end_marks0 + marks
+    if: owner == 2
+  - set: west
+    value: west + bulls0 - end_marks0 + marks
+    if: owner == 3
+- id: choose_0
+  guard: left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3
+  effects:
+  - set: left
+    value: left - 1
+  - set: placed
+    value: placed + 1
+  - set: card
+    value: second
+  - set: second
+    value: third
+  - set: third
+    value: 0
+  - set: owner
+    value: second_owner
+  - set: second_owner
+    value: third_owner
+  - set: third_owner
+    value: 0
+  - set: marks
+    value: second_marks
+  - set: second_marks
+    value: third_marks
+  - set: third_marks
+    value: 0
+  - set: tip0
+    value: card
+  - set: end_marks0
+    value: marks
+  - set: placer0
+    value: owner
+  - set: len0
+    value: 1
+  - set: bulls0
+    value: marks
+  - set: opening0
+    value: card
+  - set: collected
+    value: collected + len0
+  - set: north
+    value: north + bulls0
+    if: owner == 1
+  - set: east
+    value: east + bulls0
+    if: owner == 2
+  - set: west
+    value: west + bulls0
+    if: owner == 3
+- id: append_1
+  guard: left > 0 and card > tip1 and (card <= tip0 or tip0 < tip1) and (card <= tip2 or tip2 < tip1) and (card <= tip3 or tip3 < tip1) and len1 < 5
+  effects:
+  - set: left
+    value: left - 1
+  - set: placed
+    value: placed + 1
+  - set: card
+    value: second
+  - set: second
+    value: third
+  - set: third
+    value: 0
+  - set: owner
+    value: second_owner
+  - set: second_owner
+    value: third_owner
+  - set: third_owner
+    value: 0
+  - set: marks
+    value: second_marks
+  - set: second_marks
+    value: third_marks
+  - set: third_marks
+    value: 0
+  - set: tip1
+    value: card
+  - set: end_marks1
+    value: marks
+  - set: placer1
+    value: owner
+  - set: len1
+    value: len1 + 1
+  - set: bulls1
+    value: bulls1 + marks
+- id: collect_1
+  guard: left > 0 and card > tip1 and (card <= tip0 or tip0 < tip1) and (card <= tip2 or tip2 < tip1) and (card <= tip3 or tip3 < tip1) and len1 == 5
+  effects:
+  - set: left
+    value: left - 1
+  - set: placed
+    value: placed + 1
+  - set: card
+    value: second
+  - set: second
+    value: third
+  - set: third
+    value: 0
+  - set: owner
+    value: second_owner
+  - set: second_owner
+    value: third_owner
+  - set: third_owner
+    value: 0
+  - set: marks
+    value: second_marks
+  - set: second_marks
+    value: third_marks
+  - set: third_marks
+    value: 0
+  - set: tip1
+    value: tip1
+  - set: end_marks1
+    value: end_marks1
+  - set: placer1
+    value: placer1
+  - set: len1
+    value: 1
+  - set: bulls1
+    value: end_marks1
+  - set: opening1
+    value: tip1
+  - set: collected
+    value: collected + len1
+  - set: north
+    value: north + bulls1 - end_marks1 + marks
+    if: owner == 1
+  - set: east
+    value: east + bulls1 - end_marks1 + marks
+    if: owner == 2
+  - set: west
+    value: west + bulls1 - end_marks1 + marks
+    if: owner == 3
+- id: choose_1
+  guard: left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3
+  effects:
+  - set: left
+    value: left - 1
+  - set: placed
+    value: placed + 1
+  - set: card
+    value: second
+  - set: second
+    value: third
+  - set: third
+    value: 0
+  - set: owner
+    value: second_owner
+  - set: second_owner
+    value: third_owner
+  - set: third_owner
+    value: 0
+  - set: marks
+    value: second_marks
+  - set: second_marks
+    value: third_marks
+  - set: third_marks
+    value: 0
+  - set: tip1
+    value: card
+  - set: end_marks1
+    value: marks
+  - set: placer1
+    value: owner
+  - set: len1
+    value: 1
+  - set: bulls1
+    value: marks
+  - set: opening1
+    value: card
+  - set: collected
+    value: collected + len1
+  - set: north
+    value: north + bulls1
+    if: owner == 1
+  - set: east
+    value: east + bulls1
+    if: owner == 2
+  - set: west
+    value: west + bulls1
+    if: owner == 3
+- id: append_2
+  guard: left > 0 and card > tip2 and (card <= tip0 or tip0 < tip2) and (card <= tip1 or tip1 < tip2) and (card <= tip3 or tip3 < tip2) and len2 < 5
+  effects:
+  - set: left
+    value: left - 1
+  - set: placed
+    value: placed + 1
+  - set: card
+    value: second
+  - set: second
+    value: third
+  - set: third
+    value: 0
+  - set: owner
+    value: second_owner
+  - set: second_owner
+    value: third_owner
+  - set: third_owner
+    value: 0
+  - set: marks
+    value: second_marks
+  - set: second_marks
+    value: third_marks
+  - set: third_marks
+    value: 0
+  - set: tip2
+    value: card
+  - set: end_marks2
+    value: marks
+  - set: placer2
+    value: owner
+  - set: len2
+    value: len2 + 1
+  - set: bulls2
+    value: bulls2 + marks
+- id: collect_2
+  guard: left > 0 and card > tip2 and (card <= tip0 or tip0 < tip2) and (card <= tip1 or tip1 < tip2) and (card <= tip3 or tip3 < tip2) and len2 == 5
+  effects:
+  - set: left
+    value: left - 1
+  - set: placed
+    value: placed + 1
+  - set: card
+    value: second
+  - set: second
+    value: third
+  - set: third
+    value: 0
+  - set: owner
+    value: second_owner
+  - set: second_owner
+    value: third_owner
+  - set: third_owner
+    value: 0
+  - set: marks
+    value: second_marks
+  - set: second_marks
+    value: third_marks
+  - set: third_marks
+    value: 0
+  - set: tip2
+    value: tip2
+  - set: end_marks2
+    value: end_marks2
+  - set: placer2
+    value: placer2
+  - set: len2
+    value: 1
+  - set: bulls2
+    value: end_marks2
+  - set: opening2
+    value: tip2
+  - set: collected
+    value: collected + len2
+  - set: north
+    value: north + bulls2 - end_marks2 + marks
+    if: owner == 1
+  - set: east
+    value: east + bulls2 - end_marks2 + marks
+    if: owner == 2
+  - set: west
+    value: west + bulls2 - end_marks2 + marks
+    if: owner == 3
+- id: choose_2
+  guard: left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3
+  effects:
+  - set: left
+    value: left - 1
+  - set: placed
+    value: placed + 1
+  - set: card
+    value: second
+  - set: second
+    value: third
+  - set: third
+    value: 0
+  - set: owner
+    value: second_owner
+  - set: second_owner
+    value: third_owner
+  - set: third_owner
+    value: 0
+  - set: marks
+    value: second_marks
+  - set: second_marks
+    value: third_marks
+  - set: third_marks
+    value: 0
+  - set: tip2
+    value: card
+  - set: end_marks2
+    value: marks
+  - set: placer2
+    value: owner
+  - set: len2
+    value: 1
+  - set: bulls2
+    value: marks
+  - set: opening2
+    value: card
+  - set: collected
+    value: collected + len2
+  - set: north
+    value: north + bulls2
+    if: owner == 1
+  - set: east
+    value: east + bulls2
+    if: owner == 2
+  - set: west
+    value: west + bulls2
+    if: owner == 3
+- id: append_3
+  guard: left > 0 and card > tip3 and (card <= tip0 or tip0 < tip3) and (card <= tip1 or tip1 < tip3) and (card <= tip2 or tip2 < tip3) and len3 < 5
+  effects:
+  - set: left
+    value: left - 1
+  - set: placed
+    value: placed + 1
+  - set: card
+    value: second
+  - set: second
+    value: third
+  - set: third
+    value: 0
+  - set: owner
+    value: second_owner
+  - set: second_owner
+    value: third_owner
+  - set: third_owner
+    value: 0
+  - set: marks
+    value: second_marks
+  - set: second_marks
+    value: third_marks
+  - set: third_marks
+    value: 0
+  - set: tip3
+    value: card
+  - set: end_marks3
+    value: marks
+  - set: placer3
+    value: owner
+  - set: len3
+    value: len3 + 1
+  - set: bulls3
+    value: bulls3 + marks
+- id: collect_3
+  guard: left > 0 and card > tip3 and (card <= tip0 or tip0 < tip3) and (card <= tip1 or tip1 < tip3) and (card <= tip2 or tip2 < tip3) and len3 == 5
+  effects:
+  - set: left
+    value: left - 1
+  - set: placed
+    value: placed + 1
+  - set: card
+    value: second
+  - set: second
+    value: third
+  - set: third
+    value: 0
+  - set: owner
+    value: second_owner
+  - set: second_owner
+    value: third_owner
+  - set: third_owner
+    value: 0
+  - set: marks
+    value: second_marks
+  - set: second_marks
+    value: third_marks
+  - set: third_marks
+    value: 0
+  - set: tip3
+    value: tip3
+  - set: end_marks3
+    value: end_marks3
+  - set: placer3
+    value: placer3
+  - set: len3
+    value: 1
+  - set: bulls3
+    value: end_marks3
+  - set: opening3
+    value: tip3
+  - set: collected
+    value: collected + len3
+  - set: north
+    value: north + bulls3 - end_marks3 + marks
+    if: owner == 1
+  - set: east
+    value: east + bulls3 - end_marks3 + marks
+    if: owner == 2
+  - set: west
+    value: west + bulls3 - end_marks3 + marks
+    if: owner == 3
+- id: choose_3
+  guard: left > 0 and card < tip0 and card < tip1 and card < tip2 and card < tip3
+  effects:
+  - set: left
+    value: left - 1
+  - set: placed
+    value: placed + 1
+  - set: card
+    value: second
+  - set: second
+    value: third
+  - set: third
+    value: 0
+  - set: owner
+    value: second_owner
+  - set: second_owner
+    value: third_owner
+  - set: third_owner
+    value: 0
+  - set: marks
+    value: second_marks
+  - set: second_marks
+    value: third_marks
+  - set: third_marks
+    value: 0
+  - set: tip3
+    value: card
+  - set: end_marks3
+    value: marks
+  - set: placer3
+    value: owner
+  - set: len3
+    value: 1
+  - set: bulls3
+    value: marks
+  - set: opening3
+    value: card
+  - set: collected
+    value: collected + len3
+  - set: north
+    value: north + bulls3
+    if: owner == 1
+  - set: east
+    value: east + bulls3
+    if: owner == 2
+  - set: west
+    value: west + bulls3
+    if: owner == 3
+normal_actions:
+- reveal_5_58_57
+- reveal_5_58_104
+- reveal_5_71_57
+- reveal_5_71_104
+- reveal_56_58_57
+- reveal_56_58_104
+- reveal_56_71_57
+- reveal_56_71_104
+- reveal_next
+- append_0
+- collect_0
+- choose_0
+- append_1
+- collect_1
+- choose_1
+- append_2
+- collect_2
+- choose_2
+- append_3
+- collect_3
+- choose_3
+terminal: batch == 2 and left == 0
+invariants:
+- left < 2 or card < second
+- left < 3 or second < third
+- len0 + len1 + len2 + len3 + collected == 10 + placed
+- opening0 <= tip0 and len0 <= 5 and len0 <= bulls0
+- opening1 <= tip1 and len1 <= 5 and len1 <= bulls1
+- opening2 <= tip2 and len2 <= 5 and len2 <= bulls2
+- opening3 <= tip3 and len3 <= 5 and len3 <= bulls3

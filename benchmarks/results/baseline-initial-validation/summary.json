@@ -1,0 +1,322 @@
+{
+  "revision": "54dd645fbcc4c2a3ac8d8e2abd79814f91464d61",
+  "backend_sha256": "79c22d67a0326eb7ccd98507e8dfc53572ac82a1d72923672e25f2097591b6d6",
+  "corpus_sha256": "4121e8b4446d97c42cd715ecd5a42b1a2cd4fe04494ecde58b05698a8b9ea7c2",
+  "limits": {
+    "depth": 8,
+    "max_states": 12000,
+    "timeout_s": 3,
+    "max_candidates": 16,
+    "patch_s": 3
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "macOS-26.7.3-arm64-arm-64bit"
+  },
+  "overall": {
+    "cases": 30,
+    "defects": 20,
+    "controls": 10,
+    "precision": {
+      "n": 4,
+      "d": 4,
+      "rate": 1.0
+    },
+    "claim_precision": {
+      "n": 5,
+      "d": 9,
+      "rate": 0.55556
+    },
+    "type_and_source_recall": {
+      "n": 0,
+      "d": 20,
+      "rate": 0.0
+    },
+    "fully_identified_precision": {
+      "n": 0,
+      "d": 4,
+      "rate": 0.0
+    },
+    "recall": {
+      "n": 4,
+      "d": 20,
+      "rate": 0.2
+    },
+    "f1": 0.33333,
+    "false_positive_rate": {
+      "n": 0,
+      "d": 10,
+      "rate": 0.0
+    },
+    "status": {
+      "COMPLETE": 30
+    },
+    "counterexample_generation": {
+      "n": 4,
+      "d": 20,
+      "rate": 0.2
+    },
+    "counterexample_replay": {
+      "n": 9,
+      "d": 9,
+      "rate": 1.0
+    },
+    "repair_success": {
+      "n": 0,
+      "d": 20,
+      "rate": 0.0
+    },
+    "new_defects_after_repair": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "repair_reasons": {
+      "NO_COMPARISON": 20
+    },
+    "visited_states": 1604,
+    "max_rss_bytes": 40206336,
+    "by_category": {
+      "A": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "B": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "C": {
+        "n": 1,
+        "d": 3,
+        "rate": 0.33333
+      },
+      "D": {
+        "n": 0,
+        "d": 4,
+        "rate": 0.0
+      },
+      "E": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "F": {
+        "n": 1,
+        "d": 2,
+        "rate": 0.5
+      },
+      "G": {
+        "n": 1,
+        "d": 7,
+        "rate": 0.14286
+      }
+    },
+    "by_level": {
+      "1": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "2": {
+        "n": 0,
+        "d": 3,
+        "rate": 0.0
+      },
+      "3": {
+        "n": 2,
+        "d": 6,
+        "rate": 0.33333
+      },
+      "4": {
+        "n": 1,
+        "d": 6,
+        "rate": 0.16667
+      },
+      "5": {
+        "n": 1,
+        "d": 3,
+        "rate": 0.33333
+      }
+    },
+    "by_game": {
+      "coup": {
+        "n": 0,
+        "d": 10,
+        "rate": 0.0
+      },
+      "love-letter": {
+        "n": 4,
+        "d": 10,
+        "rate": 0.4
+      }
+    },
+    "by_split": {
+      "validation": {
+        "n": 4,
+        "d": 20,
+        "rate": 0.2
+      }
+    },
+    "analysis_ms": {
+      "measured": 30,
+      "mean": 10.332,
+      "median": 9.675,
+      "p95": 17.088
+    }
+  },
+  "expressible": {
+    "cases": 30,
+    "defects": 20,
+    "controls": 10,
+    "precision": {
+      "n": 4,
+      "d": 4,
+      "rate": 1.0
+    },
+    "claim_precision": {
+      "n": 5,
+      "d": 9,
+      "rate": 0.55556
+    },
+    "type_and_source_recall": {
+      "n": 0,
+      "d": 20,
+      "rate": 0.0
+    },
+    "fully_identified_precision": {
+      "n": 0,
+      "d": 4,
+      "rate": 0.0
+    },
+    "recall": {
+      "n": 4,
+      "d": 20,
+      "rate": 0.2
+    },
+    "f1": 0.33333,
+    "false_positive_rate": {
+      "n": 0,
+      "d": 10,
+      "rate": 0.0
+    },
+    "status": {
+      "COMPLETE": 30
+    },
+    "counterexample_generation": {
+      "n": 4,
+      "d": 20,
+      "rate": 0.2
+    },
+    "counterexample_replay": {
+      "n": 9,
+      "d": 9,
+      "rate": 1.0
+    },
+    "repair_success": {
+      "n": 0,
+      "d": 20,
+      "rate": 0.0
+    },
+    "new_defects_after_repair": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "repair_reasons": {
+      "NO_COMPARISON": 20
+    },
+    "visited_states": 1604,
+    "max_rss_bytes": 40206336,
+    "by_category": {
+      "A": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "B": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "C": {
+        "n": 1,
+        "d": 3,
+        "rate": 0.33333
+      },
+      "D": {
+        "n": 0,
+        "d": 4,
+        "rate": 0.0
+      },
+      "E": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "F": {
+        "n": 1,
+        "d": 2,
+        "rate": 0.5
+      },
+      "G": {
+        "n": 1,
+        "d": 7,
+        "rate": 0.14286
+      }
+    },
+    "by_level": {
+      "1": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      },
+      "2": {
+        "n": 0,
+        "d": 3,
+        "rate": 0.0
+      },
+      "3": {
+        "n": 2,
+        "d": 6,
+        "rate": 0.33333
+      },
+      "4": {
+        "n": 1,
+        "d": 6,
+        "rate": 0.16667
+      },
+      "5": {
+        "n": 1,
+        "d": 3,
+        "rate": 0.33333
+      }
+    },
+    "by_game": {
+      "coup": {
+        "n": 0,
+        "d": 10,
+        "rate": 0.0
+      },
+      "love-letter": {
+        "n": 4,
+        "d": 10,
+        "rate": 0.4
+      }
+    },
+    "by_split": {
+      "validation": {
+        "n": 4,
+        "d": 20,
+        "rate": 0.2
+      }
+    },
+    "analysis_ms": {
+      "measured": 30,
+      "mean": 10.332,
+      "median": 9.675,
+      "p95": 17.088
+    }
+  }
+}

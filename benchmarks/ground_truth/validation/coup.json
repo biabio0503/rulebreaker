@@ -1,0 +1,1633 @@
+[
+  {
+    "id": "504969ed287b4e81",
+    "role": "mutant",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "validation",
+    "sha256": "8001c25998ffd96e1963c48d6603dd8a60a10fdec911238e30ef9fef7b8a723a",
+    "title": "Challenged surrender also pays",
+    "edits": [
+      [
+        "actions.withdraw_claim.effects",
+        [
+          {
+            "set": "own",
+            "value": "own - 1"
+          },
+          {
+            "set": "phase",
+            "value": 6
+          },
+          {
+            "set": "coins",
+            "value": "coins - 3"
+          }
+        ]
+      ]
+    ],
+    "category": "B",
+    "level": 3,
+    "condition": "An Assassin claim is challenged and its player declines to reveal.",
+    "abnormal": "They pay three as well as losing influence.",
+    "witness": [
+      "claim_assassin",
+      "challenge",
+      "withdraw_claim"
+    ],
+    "check": "own == 1 and coins == 6",
+    "fix": "Debit after an undisputed or proven claim.",
+    "family": "surrendered-claim-fee",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.withdraw_claim.effects",
+        [
+          {
+            "set": "own",
+            "value": "own - 1"
+          },
+          {
+            "set": "phase",
+            "value": 6
+          }
+        ]
+      ]
+    ],
+    "expected_detection": "They pay three as well as losing influence.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 0,
+          "coins": 6,
+          "own": 1,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "006ce0cdf3fa50c0",
+    "role": "mutant",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "validation",
+    "sha256": "3a345973ba69279558ae94752611e2f8e3a9a7de6498fd0c33f8000f083d753a",
+    "title": "Unheld Contessa can be proven",
+    "edits": [
+      [
+        "actions.show_contessa.guard",
+        "phase == 5"
+      ]
+    ],
+    "category": "D",
+    "level": 3,
+    "condition": "A target without Contessa is challenged over its block.",
+    "abnormal": "An invented card proof costs the challenger influence.",
+    "witness": [
+      "claim_assassin",
+      "waive_challenge",
+      "block",
+      "dispute_block",
+      "show_contessa"
+    ],
+    "check": "allowed and own == 1",
+    "fix": "Require the actual hidden card for proof.",
+    "family": "unheld-role-proof",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.show_contessa.guard",
+        "phase == 5 and contessa"
+      ]
+    ],
+    "expected_detection": "An invented card proof costs the challenger influence.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 5,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 0,
+          "coins": 6,
+          "own": 1,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "5e1b3c400ef8d779",
+    "role": "mutant",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "validation",
+    "sha256": "ce272dcbce34949036531b5d5653966056b207dc0ad83c1c0a5f8b6dbaf977b4",
+    "title": "Withdrawn assassination outlives its claimant's concession",
+    "edits": [
+      [
+        "actions.withdraw_claim.effects.1.value",
+        3
+      ]
+    ],
+    "category": "G",
+    "level": 4,
+    "condition": "The initial Assassin claim is challenged and surrendered while the target declines to block.",
+    "abnormal": "The failed initial claim still opens an Assassinate window and removes a target influence.",
+    "witness": [
+      "claim_assassin",
+      "challenge",
+      "withdraw_claim",
+      "accept_hit"
+    ],
+    "check": "allowed and own == 1 and other == 1 and coins == 9",
+    "fix": "Cancel the underlying action on a lost initial challenge, before the counter-action window.",
+    "family": "conceded-role-action-survives-challenge",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.withdraw_claim.effects.1.value",
+        6
+      ]
+    ],
+    "expected_detection": "The failed initial claim still opens an Assassinate window and removes a target influence.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "turns": 0,
+          "coins": 9,
+          "own": 1,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 0,
+          "coins": 9,
+          "own": 1,
+          "other": 1,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "c170783bbe0be925",
+    "role": "mutant",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "validation",
+    "sha256": "14b0374b3d056248e2e1ae2200d459e59d4552c68957fbafca676e574e69141f",
+    "title": "Coup wipes the entire family",
+    "edits": [
+      [
+        "actions.launch_coup.effects.1.value",
+        0
+      ]
+    ],
+    "category": "C",
+    "level": 1,
+    "condition": "The target holds two unrevealed cards.",
+    "abnormal": "A single coup eliminates both influences.",
+    "witness": [
+      "launch_coup"
+    ],
+    "check": "terminal and other == 0",
+    "fix": "Choose just one influence to lose.",
+    "family": "coup-single-influence",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.launch_coup.effects.1.value",
+        "other - 1"
+      ]
+    ],
+    "expected_detection": "A single coup eliminates both influences.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 0,
+          "coins": 2,
+          "own": 2,
+          "other": 0,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "1c89ae59fd3afdab",
+    "role": "mutant",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "validation",
+    "sha256": "d07590451a5c1e68986d6185d1f935b089d1c06321f470cf2f0708d8b5cc5289",
+    "title": "Uncontested bluff is secretly penalized",
+    "edits": [
+      [
+        "actions.respect_block.effects",
+        [
+          {
+            "set": "phase",
+            "value": 6
+          },
+          {
+            "set": "other",
+            "value": "other - 1",
+            "if": "not contessa"
+          }
+        ]
+      ]
+    ],
+    "category": "D",
+    "level": 4,
+    "condition": "The defender has no Contessa, claims to block, and the attacker explicitly accepts.",
+    "abnormal": "The arbiter looks at a hidden hand and penalizes a bluff although nobody challenged it.",
+    "witness": [
+      "claim_assassin",
+      "waive_challenge",
+      "block",
+      "respect_block"
+    ],
+    "check": "allowed and not contessa and other == 1 and phase == 6",
+    "fix": "Leave an accepted role claim unresolved with respect to the target's private cards.",
+    "family": "uncontested-private-claim-adjudication",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.respect_block.effects",
+        [
+          {
+            "set": "phase",
+            "value": 6
+          }
+        ]
+      ]
+    ],
+    "expected_detection": "The arbiter looks at a hidden hand and penalizes a bluff although nobody challenged it.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 1,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "e8f729d6ddbb66e1",
+    "role": "mutant",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "validation",
+    "sha256": "9905eb9b9687152b4e097a8a9b1705580c16262939dec2e0ca679dfaed9c7235",
+    "title": "Contessa intercepts an unconditional coup",
+    "edits": [
+      [
+        "actions.launch_coup.effects",
+        [
+          {
+            "set": "coins",
+            "value": "coins - 7"
+          },
+          {
+            "set": "phase",
+            "value": 3
+          }
+        ]
+      ]
+    ],
+    "category": "G",
+    "level": 4,
+    "condition": "A seven-coin coup is incorrectly routed through an Assassin's response window.",
+    "abnormal": "The target bluffs Contessa; honoring the block avoids an uncounterable loss.",
+    "witness": [
+      "launch_coup",
+      "block",
+      "respect_block"
+    ],
+    "check": "allowed and coins == 2 and other == 2 and phase == 6",
+    "fix": "Resolve the coup directly and expose the Contessa window only for assassination.",
+    "family": "unconditional-coup-interception",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.launch_coup.effects",
+        [
+          {
+            "set": "coins",
+            "value": "coins - 7"
+          },
+          {
+            "set": "other",
+            "value": "other - 1"
+          },
+          {
+            "set": "phase",
+            "value": 6
+          }
+        ]
+      ]
+    ],
+    "expected_detection": "The target bluffs Contessa; honoring the block avoids an uncounterable loss.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "turns": 0,
+          "coins": 2,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "turns": 0,
+          "coins": 2,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 0,
+          "coins": 2,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "07f12bb445ea4fea",
+    "role": "mutant",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "validation",
+    "sha256": "562d2012b79be4fada77caf0d026950fffc629ba5085b195bdc691abace4a8af",
+    "title": "Failed block suppresses its underlying hit",
+    "edits": [
+      [
+        "actions.concede_block.effects.1.value",
+        6
+      ]
+    ],
+    "category": "G",
+    "level": 5,
+    "condition": "A challenged bluffing Contessa yields against a paid assassination.",
+    "abnormal": "The underlying loss is swallowed, so the two-influence defender survives.",
+    "witness": [
+      "claim_assassin",
+      "waive_challenge",
+      "block",
+      "dispute_block",
+      "concede_block"
+    ],
+    "check": "phase == 6 and other == 1",
+    "fix": "Resume the pending assassination after challenge loss.",
+    "family": "counterchallenge-and-underlying-hit",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.concede_block.effects.1.value",
+        7
+      ]
+    ],
+    "expected_detection": "The underlying loss is swallowed, so the two-influence defender survives.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 5,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 1,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "c5128d9bac1319c5",
+    "role": "mutant",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "validation",
+    "sha256": "1b4d5e8564a2c5c283feacb3c8cf04dcf0147937472ca666cb714bbf05e8f666",
+    "title": "Bluffed block refunds the proof-backed fee",
+    "edits": [
+      [
+        "actions.respect_block.effects",
+        [
+          {
+            "set": "phase",
+            "value": 6
+          },
+          {
+            "set": "coins",
+            "value": "coins + 3",
+            "if": "proved"
+          }
+        ]
+      ]
+    ],
+    "category": "G",
+    "level": 5,
+    "condition": "The attacker proves Assassin, costing the challenger influence; the surviving target subsequently bluffs a block and is believed.",
+    "abnormal": "The earlier established fee reappears when this counterclaim succeeds.",
+    "witness": [
+      "claim_assassin",
+      "challenge",
+      "show_assassin",
+      "block",
+      "respect_block"
+    ],
+    "check": "phase == 6 and proved and coins == 9",
+    "fix": "Keep paid assassination cost independent of later block.",
+    "family": "proof-followed-by-refunded-block",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.respect_block.effects",
+        [
+          {
+            "set": "phase",
+            "value": 6
+          }
+        ]
+      ]
+    ],
+    "expected_detection": "The earlier established fee reappears when this counterclaim succeeds.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 1,
+          "assassin": false,
+          "contessa": false,
+          "proved": true,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 1,
+          "assassin": false,
+          "contessa": false,
+          "proved": true,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 1,
+          "assassin": false,
+          "contessa": false,
+          "proved": true,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "c6a50da2b418942f",
+    "role": "mutant",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "validation",
+    "sha256": "a02a33e23b6addd5c5f2c0a8f3edb498bd92ce75c4e93b72fb892c798cafc42f",
+    "title": "Challenger's penalty cancels the accepted hit",
+    "edits": [
+      [
+        "actions.accept_hit.effects.0.if",
+        "not proved"
+      ]
+    ],
+    "category": "G",
+    "level": 4,
+    "condition": "The defender unsuccessfully challenges a real Assassin and accepts the subsequent hit.",
+    "abnormal": "Only the challenge penalty is applied and the defender survives.",
+    "witness": [
+      "claim_assassin",
+      "challenge",
+      "show_assassin",
+      "accept_hit"
+    ],
+    "check": "other == 1 and proved and phase == 6",
+    "fix": "Resolve the two reasons for losing influence separately.",
+    "family": "failed-challenge-and-accepted-hit",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.accept_hit.effects.0.if",
+        null
+      ]
+    ],
+    "expected_detection": "Only the challenge penalty is applied and the defender survives.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 1,
+          "assassin": false,
+          "contessa": false,
+          "proved": true,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 1,
+          "assassin": false,
+          "contessa": false,
+          "proved": true,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "9d6049d273bfc415",
+    "role": "mutant",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "validation",
+    "sha256": "9b7a30d9ec0d7b42b22542f2b301bcdba44c71264f91c92b63c0f50c2560938d",
+    "title": "Income interrupts a live counterclaim",
+    "edits": [
+      [
+        "actions.income.guard",
+        "(phase == 0 or phase == 4) and coins < 10"
+      ]
+    ],
+    "category": "E",
+    "level": 4,
+    "condition": "A paid hit awaits the attacker's response to the announced block.",
+    "abnormal": "A new ordinary action silently abandons the live counterclaim.",
+    "witness": [
+      "claim_assassin",
+      "waive_challenge",
+      "block",
+      "income"
+    ],
+    "check": "allowed and phase == 6 and coins == 7",
+    "fix": "Allow ordinary actions only on an open turn.",
+    "family": "interrupt-counterclaim",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.income.guard",
+        "phase == 0 and coins < 10"
+      ]
+    ],
+    "expected_detection": "A new ordinary action silently abandons the live counterclaim.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 0,
+          "coins": 7,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "d42fdca93759c2a8",
+    "role": "control",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "validation",
+    "sha256": "350f6f99eefbd7c5608054d2478bc0087eb4ac9778ec177a8b952cb368cfbc42",
+    "title": "Credible bluff",
+    "edits": [],
+    "witness": [
+      "claim_assassin",
+      "waive_challenge",
+      "block",
+      "respect_block"
+    ],
+    "check": "coins == 6 and other == 2",
+    "condition": "A target can claim an absent role if nobody contests it.",
+    "original_values": [],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "d77fa08988a16a1d",
+    "role": "control",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "validation",
+    "sha256": "68cb9aa5a42285821b8a525dd9bab232d2dc66d5db29063c9306a671835b64b5",
+    "title": "Truthful Contessa",
+    "edits": [
+      [
+        "state.contessa.initial",
+        true
+      ]
+    ],
+    "witness": [
+      "claim_assassin",
+      "waive_challenge",
+      "block",
+      "dispute_block",
+      "show_contessa"
+    ],
+    "check": "own == 1 and other == 2",
+    "condition": "A successful role proof loses the challenger influence.",
+    "original_values": [
+      [
+        "state.contessa.initial",
+        false
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": true,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": true,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": true,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 4,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": true,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 5,
+          "turns": 0,
+          "coins": 6,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": true,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 0,
+          "coins": 6,
+          "own": 1,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "fc5e6a3af44c4243",
+    "role": "control",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "validation",
+    "sha256": "de88b0257dbccf02874661441b34600d3c0d6e493ccfd3879ce9565e6129e1f9",
+    "title": "False Assassin gives way",
+    "edits": [
+      [
+        "state.assassin.initial",
+        false
+      ]
+    ],
+    "witness": [
+      "claim_assassin",
+      "challenge",
+      "withdraw_claim"
+    ],
+    "check": "coins == 9 and own == 1",
+    "condition": "An unsuccessful initial claim is free of assassination cost.",
+    "original_values": [
+      [
+        "state.assassin.initial",
+        true
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": false,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": false,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 2,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": false,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 0,
+          "coins": 9,
+          "own": 1,
+          "other": 2,
+          "assassin": false,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "080e3a5a56903ed4",
+    "role": "control",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "validation",
+    "sha256": "0ee9f80449381a8d1048a909c29bf50a0ac041772f40149d0e14185bc00b828e",
+    "title": "Coup at exactly seven",
+    "edits": [
+      [
+        "state.coins.initial",
+        7
+      ]
+    ],
+    "witness": [
+      "launch_coup"
+    ],
+    "check": "coins == 0 and other == 1",
+    "condition": "The coup fee can consume every coin.",
+    "original_values": [
+      [
+        "state.coins.initial",
+        9
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 7,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 0,
+          "coins": 0,
+          "own": 2,
+          "other": 1,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "be3e79fc5201f12c",
+    "role": "control",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "validation",
+    "sha256": "02dc612fcf38a58ff18d8fba26d762d7e4bdab0d73ab8f46ab656c517889a292",
+    "title": "Mandatory coup at ten",
+    "edits": [
+      [
+        "state.coins.initial",
+        10
+      ]
+    ],
+    "witness": [
+      "launch_coup"
+    ],
+    "check": "other == 1 and coins == 3",
+    "condition": "The exact trigger allows and requires the paid coup.",
+    "original_values": [
+      [
+        "state.coins.initial",
+        9
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 10,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 0,
+          "coins": 3,
+          "own": 2,
+          "other": 1,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  }
+]

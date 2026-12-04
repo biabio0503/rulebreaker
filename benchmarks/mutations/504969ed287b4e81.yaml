@@ -1,0 +1,179 @@
+schema_version: 1
+id: position
+actors:
+- table
+state:
+  phase:
+    type: int
+    min: 0
+    max: 7
+    initial: 0
+  turns:
+    type: int
+    min: 0
+    max: 2
+    initial: 0
+  coins:
+    type: int
+    min: 0
+    max: 20
+    initial: 9
+  own:
+    type: int
+    min: 0
+    max: 2
+    initial: 2
+  other:
+    type: int
+    min: 0
+    max: 2
+    initial: 2
+  assassin:
+    type: bool
+    initial: true
+  contessa:
+    type: bool
+    initial: false
+  proved:
+    type: bool
+    initial: false
+actions:
+- id: income
+  guard: phase == 0 and coins < 10
+  effects:
+  - set: coins
+    value: coins + 1
+  - set: phase
+    value: 6
+- id: launch_coup
+  guard: phase == 0 and coins >= 7
+  effects:
+  - set: coins
+    value: coins - 7
+  - set: other
+    value: other - 1
+  - set: phase
+    value: 6
+- id: claim_assassin
+  guard: phase == 0 and coins >= 3 and coins < 10
+  effects:
+  - set: phase
+    value: 1
+- id: waive_challenge
+  guard: phase == 1
+  effects:
+  - set: coins
+    value: coins - 3
+  - set: phase
+    value: 3
+- id: challenge
+  guard: phase == 1
+  effects:
+  - set: phase
+    value: 2
+- id: show_assassin
+  guard: phase == 2 and assassin
+  effects:
+  - set: other
+    value: other - 1
+  - set: coins
+    value: coins - 3
+  - set: assassin
+    value: false
+  - set: proved
+    value: true
+  - set: phase
+    value: 3
+- id: withdraw_claim
+  guard: phase == 2
+  effects:
+  - set: own
+    value: own - 1
+  - set: phase
+    value: 6
+  - set: coins
+    value: coins - 3
+- id: accept_hit
+  guard: phase == 3
+  effects:
+  - set: other
+    value: other - 1
+  - set: phase
+    value: 6
+- id: block
+  guard: phase == 3
+  effects:
+  - set: phase
+    value: 4
+- id: respect_block
+  guard: phase == 4
+  effects:
+  - set: phase
+    value: 6
+- id: dispute_block
+  guard: phase == 4
+  effects:
+  - set: phase
+    value: 5
+- id: show_contessa
+  guard: phase == 5 and contessa
+  effects:
+  - set: own
+    value: own - 1
+  - set: contessa
+    value: false
+  - set: phase
+    value: 6
+- id: concede_block
+  guard: phase == 5
+  effects:
+  - set: other
+    value: other - 1
+  - set: phase
+    value: 7
+- id: resolve_hit
+  guard: phase == 7
+  effects:
+  - set: other
+    value: other - 1
+  - set: phase
+    value: 6
+- id: rival_income
+  guard: phase == 6
+  effects:
+  - set: turns
+    value: turns + 1
+  - set: phase
+    value: 0
+  - set: proved
+    value: false
+terminal: own == 0 or other == 0 or turns == 2
+invariants:
+- own + other >= 1
+- not proved or not assassin
+- phase != 7 or other <= 1
+normal_actions:
+- income
+- launch_coup
+- claim_assassin
+- waive_challenge
+- challenge
+- show_assassin
+- withdraw_claim
+- accept_hit
+- block
+- respect_block
+- dispute_block
+- show_contessa
+- concede_block
+- resolve_hit
+- rival_income
+contribution:
+  plays:
+    min: 0
+    max: 0
+    initial: 0
+reward:
+  min: 0
+  max: 0
+  initial: 0

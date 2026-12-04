@@ -1,0 +1,284 @@
+schema_version: 1
+id: position
+actors:
+- table
+state:
+  phase:
+    type: int
+    min: 0
+    max: 6
+    initial: 0
+  green_sum:
+    type: int
+    min: 0
+    max: 100
+    initial: 22
+  green_count:
+    type: int
+    min: 0
+    max: 12
+    initial: 7
+  green_wagers:
+    type: int
+    min: 0
+    max: 3
+    initial: 2
+  red_sum:
+    type: int
+    min: 0
+    max: 100
+    initial: 15
+  blue_count:
+    type: int
+    min: 0
+    max: 1
+    initial: 0
+  blue_wagers:
+    type: int
+    min: 0
+    max: 1
+    initial: 0
+  blue_sum:
+    type: int
+    min: 0
+    max: 100
+    initial: 0
+  green_top:
+    type: int
+    min: 0
+    max: 10
+    initial: 9
+  blue_top:
+    type: int
+    min: 0
+    max: 10
+    initial: 4
+  blue_under:
+    type: int
+    min: 0
+    max: 10
+    initial: 2
+  last_stock:
+    type: int
+    min: 0
+    max: 10
+    initial: 10
+  offered_green:
+    type: bool
+    initial: false
+  taken:
+    type: int
+    min: 0
+    max: 10
+    initial: 0
+  green_net:
+    type: int
+    min: -20
+    max: 100
+    initial: 0
+  red_net:
+    type: int
+    min: -20
+    max: 100
+    initial: 0
+  blue_net:
+    type: int
+    min: -20
+    max: 100
+    initial: 0
+  green_stakes:
+    type: int
+    min: -80
+    max: 160
+    initial: 0
+  third_stake:
+    type: int
+    min: -20
+    max: 100
+    initial: 0
+  red_stake:
+    type: int
+    min: -20
+    max: 100
+    initial: 0
+  blue_stake:
+    type: int
+    min: -60
+    max: 100
+    initial: 0
+  length_bonus:
+    type: int
+    min: 0
+    max: 100
+    initial: 0
+  round_points:
+    type: int
+    min: -150
+    max: 250
+    initial: 0
+  prior_difference:
+    type: int
+    min: -400
+    max: 400
+    initial: -30
+  rival_points:
+    type: int
+    min: -100
+    max: 100
+    initial: 12
+  ahead:
+    type: bool
+    initial: false
+  behind:
+    type: bool
+    initial: false
+actions:
+- id: green_eight
+  guard: phase == 0
+  effects:
+  - set: green_sum
+    value: green_sum + 8
+  - set: green_count
+    value: green_count + 1
+  - set: phase
+    value: 1
+- id: red_ten
+  guard: phase == 0
+  effects:
+  - set: red_sum
+    value: red_sum + 10
+  - set: phase
+    value: 1
+- id: blue_wager
+  guard: phase == 0
+  effects:
+  - set: blue_count
+    value: 1
+  - set: blue_wagers
+    value: 1
+  - set: phase
+    value: 1
+- id: blue_eight
+  guard: phase == 0
+  effects:
+  - set: blue_count
+    value: 1
+  - set: blue_sum
+    value: 8
+  - set: phase
+    value: 1
+- id: green_wager
+  guard: phase == 0 and green_count == green_wagers
+  effects:
+  - set: green_count
+    value: green_count + 1
+  - set: green_wagers
+    value: green_wagers + 1
+  - set: phase
+    value: 1
+- id: offer_five
+  guard: phase == 0
+  effects:
+  - set: green_top
+    value: 5
+  - set: offered_green
+    value: true
+  - set: phase
+    value: 1
+- id: take_stock
+  guard: phase == 1
+  effects:
+  - set: taken
+    value: last_stock
+  - set: phase
+    value: 3
+- id: take_green
+  guard: phase == 1 and not offered_green
+  effects:
+  - set: taken
+    value: green_top
+  - set: phase
+    value: 2
+- id: take_blue
+  guard: phase == 1
+  effects:
+  - set: taken
+    value: blue_top
+  - set: phase
+    value: 2
+- id: rival_closes
+  guard: phase == 2
+  effects:
+  - set: phase
+    value: 3
+- id: value_routes
+  guard: phase == 3
+  effects:
+  - set: green_net
+    value: green_sum - 20
+  - set: red_net
+    value: red_sum - 20
+  - set: blue_net
+    value: blue_sum - 20
+    if: blue_count > 0
+  - set: phase
+    value: 4
+- id: weight_routes
+  guard: phase == 4
+  effects:
+  - set: green_stakes
+    value: green_net + green_net
+  - set: third_stake
+    value: green_net
+    if: green_wagers == 3
+  - set: red_stake
+    value: red_net
+  - set: blue_stake
+    value: blue_net
+    if: blue_wagers == 1
+  - set: length_bonus
+    value: 60
+    if: green_count >= 8
+  - set: phase
+    value: 5
+- id: record_match
+  guard: phase == 5
+  effects:
+  - set: round_points
+    value: green_net + green_stakes + third_stake + length_bonus + red_net + red_stake + blue_net + blue_stake
+  - set: ahead
+    value: prior_difference + green_net + green_stakes + third_stake + length_bonus + red_net + red_stake + blue_net + blue_stake > rival_points
+  - set: behind
+    value: prior_difference + green_net + green_stakes + third_stake + length_bonus + red_net + red_stake + blue_net + blue_stake < rival_points
+  - set: phase
+    value: 6
+normal_actions:
+- green_eight
+- red_ten
+- blue_wager
+- blue_eight
+- green_wager
+- offer_five
+- take_stock
+- take_green
+- take_blue
+- rival_closes
+- value_routes
+- weight_routes
+- record_match
+terminal: phase == 6
+invariants:
+- green_count >= green_wagers
+- blue_count >= blue_wagers
+- not ahead or not behind
+- length_bonus == 0 or length_bonus == 20
+- phase < 5 or blue_wagers == 0 or blue_stake <= 0
+contribution:
+  plays:
+    initial: 0
+    min: 0
+    max: 0
+reward:
+  initial: 0
+  min: 0
+  max: 0

@@ -1,0 +1,1555 @@
+[
+  {
+    "id": "0a46c05b97e79d29",
+    "role": "mutant",
+    "game": "monopoly",
+    "source": "https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/97DF546B6BF64A70A2A759D3FA5BD804.pdf",
+    "edition": "Hasbro US C1009, 101C100900, ©1935/2016, printed file 2017-02-15",
+    "split": "dev",
+    "sha256": "1fdde7abd846b51c1fef2c4eb3efab357ac8349bd634ca35dcde2a2d9dae4129",
+    "title": "House speculation has a zero-cost cycle",
+    "edits": [
+      [
+        "actions.sell_kentucky.effects.1.value",
+        "cash + 150"
+      ]
+    ],
+    "category": "A",
+    "level": 3,
+    "severity": "high",
+    "condition": "A house is bought and sold back.",
+    "abnormal": "Both inventory and cash return exactly to their initial values.",
+    "witness": [
+      "build_kentucky",
+      "sell_kentucky"
+    ],
+    "check": "allowed and cycle and cash == 600",
+    "fix": "Pay half the printed house cost on sale.",
+    "family": "monopoly-house-roundtrip",
+    "original_values": [
+      [
+        "actions.sell_kentucky.effects.1.value",
+        "cash + 75"
+      ]
+    ],
+    "expected_detection": "Both inventory and cash return exactly to their initial values.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "bank_houses": 3,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 600,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 2,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 450,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 3,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 600,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "38329682944805f6",
+    "role": "mutant",
+    "game": "monopoly",
+    "source": "https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/97DF546B6BF64A70A2A759D3FA5BD804.pdf",
+    "edition": "Hasbro US C1009, 101C100900, ©1935/2016, printed file 2017-02-15",
+    "split": "dev",
+    "sha256": "4defab52d66149bf415f63129ef9ebe8e9d7c4f27f6ea6d290155bad8892ae13",
+    "title": "Free house construction",
+    "edits": [
+      [
+        "actions.build_indiana.effects.1.value",
+        "cash"
+      ]
+    ],
+    "category": "B",
+    "level": 1,
+    "severity": "high",
+    "condition": "The owner builds on Indiana.",
+    "abnormal": "A fourth house appears while cash stays at 600.",
+    "witness": [
+      "build_indiana"
+    ],
+    "check": "indiana == 4 and cash == 600",
+    "fix": "Debit the deed's 150 construction cost.",
+    "family": "monopoly-free-building",
+    "original_values": [
+      [
+        "actions.build_indiana.effects.1.value",
+        "cash - 150"
+      ]
+    ],
+    "expected_detection": "A fourth house appears while cash stays at 600.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "bank_houses": 3,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 600,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 2,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 600,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "0b21be0aba425c90",
+    "role": "mutant",
+    "game": "monopoly",
+    "source": "https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/97DF546B6BF64A70A2A759D3FA5BD804.pdf",
+    "edition": "Hasbro US C1009, 101C100900, ©1935/2016, printed file 2017-02-15",
+    "split": "dev",
+    "sha256": "d0a4c659ae91e33c83a1f0c5aafb85ac4c4119600506973cd366bcdc3ea6f60c",
+    "title": "Sale creates cash but leaves the house",
+    "edits": [
+      [
+        "actions.sell_kentucky.effects.0.value",
+        "kentucky"
+      ]
+    ],
+    "category": "B",
+    "level": 1,
+    "severity": "high",
+    "condition": "A physical house is sold back to the bank.",
+    "abnormal": "The same house can be sold again.",
+    "witness": [
+      "sell_kentucky"
+    ],
+    "check": "kentucky == 3 and cash == 675",
+    "fix": "Remove the token when paying its resale price.",
+    "family": "monopoly-repeated-sale",
+    "original_values": [
+      [
+        "actions.sell_kentucky.effects.0.value",
+        "kentucky - 1"
+      ]
+    ],
+    "expected_detection": "The same house can be sold again.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "bank_houses": 3,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 600,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 4,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 675,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "8197f37c2d85ede0",
+    "role": "mutant",
+    "game": "monopoly",
+    "source": "https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/97DF546B6BF64A70A2A759D3FA5BD804.pdf",
+    "edition": "Hasbro US C1009, 101C100900, ©1935/2016, printed file 2017-02-15",
+    "split": "dev",
+    "sha256": "7c4d0e1ba4a0aeedcd70ffe862ae47619f06b78b110889a8e87344364cace967",
+    "title": "An uneven sale is authorized",
+    "edits": [
+      [
+        "actions.sell_indiana.guard",
+        "not hotel_indiana and indiana > 0"
+      ]
+    ],
+    "category": "D",
+    "level": 3,
+    "severity": "high",
+    "condition": "Kentucky was built up to four first.",
+    "abnormal": "Indiana may be cut to two while Kentucky has four.",
+    "witness": [
+      "build_kentucky",
+      "sell_indiana"
+    ],
+    "check": "kentucky == 4 and indiana == 2",
+    "fix": "Sell evenly across the set.",
+    "family": "monopoly-uneven-liquidation",
+    "original_values": [
+      [
+        "actions.sell_indiana.guard",
+        "not hotel_indiana and indiana > 0 and (indiana >= kentucky and not hotel_kentucky) and (indiana >= illinois and not hotel_illinois)"
+      ]
+    ],
+    "expected_detection": "Indiana may be cut to two while Kentucky has four.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "bank_houses": 3,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 600,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 2,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 450,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 3,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 525,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 2,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "2705704b1598d0d5",
+    "role": "mutant",
+    "game": "monopoly",
+    "source": "https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/97DF546B6BF64A70A2A759D3FA5BD804.pdf",
+    "edition": "Hasbro US C1009, 101C100900, ©1935/2016, printed file 2017-02-15",
+    "split": "dev",
+    "sha256": "62fc5d4550b6cf77022abfdd21318e0274958b8453e62edbbd4c41d7521777d9",
+    "title": "A house sale consumes more bank inventory",
+    "edits": [
+      [
+        "actions.sell_illinois.effects.2.value",
+        "bank_houses - 1"
+      ]
+    ],
+    "category": "E",
+    "level": 2,
+    "severity": "high",
+    "condition": "Selling Illinois should return its token to the bank.",
+    "abnormal": "Bank and street both lose one house.",
+    "witness": [
+      "sell_illinois"
+    ],
+    "check": "illinois == 2 and bank_houses == 2",
+    "fix": "Move the sold token back to the bank.",
+    "family": "monopoly-token-direction",
+    "original_values": [
+      [
+        "actions.sell_illinois.effects.2.value",
+        "bank_houses + 1"
+      ]
+    ],
+    "expected_detection": "Bank and street both lose one house.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "bank_houses": 3,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 600,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 2,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 675,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 2,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "801d861ecbc952dd",
+    "role": "mutant",
+    "game": "monopoly",
+    "source": "https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/97DF546B6BF64A70A2A759D3FA5BD804.pdf",
+    "edition": "Hasbro US C1009, 101C100900, ©1935/2016, printed file 2017-02-15",
+    "split": "dev",
+    "sha256": "c942b3f7dae2e55cc29eaa2becb37210289f6316b9318d48f8c6b17f1a670c2f",
+    "title": "Last 150 cannot buy a hotel",
+    "edits": [
+      [
+        "actions.upgrade_illinois.guard",
+        "not hotel_illinois and illinois == 4 and (kentucky == 4 or hotel_kentucky) and (indiana == 4 or hotel_indiana) and cash > 150 and bank_hotels > 0"
+      ]
+    ],
+    "category": "F",
+    "level": 4,
+    "severity": "high",
+    "condition": "The set has four houses on each street and exactly 150 cash.",
+    "abnormal": "The final affordable upgrade is rejected.",
+    "witness": [
+      "build_kentucky",
+      "build_indiana",
+      "build_illinois",
+      "upgrade_illinois"
+    ],
+    "check": "not allowed and cash == 150 and illinois == 4",
+    "fix": "Include exact payment in the affordability check.",
+    "family": "monopoly-exact-upgrade-price",
+    "original_values": [
+      [
+        "actions.upgrade_illinois.guard",
+        "not hotel_illinois and illinois == 4 and (kentucky == 4 or hotel_kentucky) and (indiana == 4 or hotel_indiana) and cash >= 150 and bank_hotels > 0"
+      ]
+    ],
+    "expected_detection": "The final affordable upgrade is rejected.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "bank_houses": 3,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 600,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 2,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 450,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 1,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 300,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 0,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 150,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 4,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 0,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 150,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 4,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "71e4d6175a6ebd1a",
+    "role": "mutant",
+    "game": "monopoly",
+    "source": "https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/97DF546B6BF64A70A2A759D3FA5BD804.pdf",
+    "edition": "Hasbro US C1009, 101C100900, ©1935/2016, printed file 2017-02-15",
+    "split": "dev",
+    "sha256": "174e8e6f1f518a71449dc615287aa2bedce9de8adc05377e1b4bb9add61eb80b",
+    "title": "Hotel upgrade destroys the returned houses",
+    "edits": [
+      [
+        "actions.upgrade_illinois.effects.3.value",
+        "bank_houses"
+      ]
+    ],
+    "category": "G",
+    "level": 4,
+    "severity": "high",
+    "condition": "All three streets reach four houses, exhausting the bank's stock. A hotel replaces four houses.",
+    "abnormal": "Hotel appears but no houses return to the bank.",
+    "witness": [
+      "build_kentucky",
+      "build_indiana",
+      "build_illinois",
+      "upgrade_illinois"
+    ],
+    "check": "hotel_illinois and bank_houses == 0",
+    "fix": "Return the spent four houses even when the construction stock was empty.",
+    "family": "monopoly-hotel-supply-exchange",
+    "original_values": [
+      [
+        "actions.upgrade_illinois.effects.3.value",
+        "bank_houses + 4"
+      ]
+    ],
+    "expected_detection": "Hotel appears but no houses return to the bank.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "bank_houses": 3,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 600,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 2,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 450,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 1,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 300,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 0,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 150,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 4,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 0,
+          "bank_hotels": 11,
+          "other_houses": 20,
+          "cash": 0,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 0,
+          "hotel_illinois": true,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "e036cad57701d46b",
+    "role": "mutant",
+    "game": "monopoly",
+    "source": "https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/97DF546B6BF64A70A2A759D3FA5BD804.pdf",
+    "edition": "Hasbro US C1009, 101C100900, ©1935/2016, printed file 2017-02-15",
+    "split": "dev",
+    "sha256": "a37d11f5812a66eb830c66a67dc37e6422cbb9811fbdf8a3c67428d4917f1cce",
+    "title": "Sale of a hotel omits the four replacement houses",
+    "edits": [
+      [
+        "actions.downgrade_illinois.effects.0.value",
+        0
+      ]
+    ],
+    "category": "G",
+    "level": 5,
+    "severity": "high",
+    "condition": "The owner sells a newly built hotel and the bank supplies its four houses.",
+    "abnormal": "Bank supply falls with no buildings restored to Illinois.",
+    "witness": [
+      "build_kentucky",
+      "build_indiana",
+      "build_illinois",
+      "upgrade_illinois",
+      "downgrade_illinois"
+    ],
+    "check": "not hotel_illinois and illinois == 0 and bank_houses == 0",
+    "fix": "Convert the sold hotel to four physical houses on the same street.",
+    "family": "monopoly-hotel-liquidation",
+    "original_values": [
+      [
+        "actions.downgrade_illinois.effects.0.value",
+        4
+      ]
+    ],
+    "expected_detection": "Bank supply falls with no buildings restored to Illinois.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "bank_houses": 3,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 600,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 2,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 450,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 1,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 300,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 0,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 150,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 4,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 4,
+          "bank_hotels": 11,
+          "other_houses": 20,
+          "cash": 0,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 0,
+          "hotel_illinois": true,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 0,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 75,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 0,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "15d4808723a6185a",
+    "role": "mutant",
+    "game": "monopoly",
+    "source": "https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/97DF546B6BF64A70A2A759D3FA5BD804.pdf",
+    "edition": "Hasbro US C1009, 101C100900, ©1935/2016, printed file 2017-02-15",
+    "split": "dev",
+    "sha256": "bfd4f5e10fb6dce6a2ac3c48dd4c1b80112013377065449a4a6c5a2001b564b4",
+    "title": "Upgrade is allowed before the third street is ready",
+    "edits": [
+      [
+        "actions.upgrade_kentucky.guard",
+        "kentucky == 4 and indiana == 4 and cash >= 150 and bank_hotels > 0"
+      ]
+    ],
+    "category": "G",
+    "level": 4,
+    "severity": "high",
+    "condition": "Two of the three streets have four houses.",
+    "abnormal": "A hotel coexists with a street developed to only three.",
+    "witness": [
+      "build_kentucky",
+      "build_indiana",
+      "upgrade_kentucky"
+    ],
+    "check": "hotel_kentucky and illinois == 3",
+    "fix": "Require the entire color set at four houses or already upgraded.",
+    "family": "monopoly-incomplete-set-upgrade",
+    "original_values": [
+      [
+        "actions.upgrade_kentucky.guard",
+        "not hotel_kentucky and kentucky == 4 and (indiana == 4 or hotel_indiana) and (illinois == 4 or hotel_illinois) and cash >= 150 and bank_hotels > 0"
+      ]
+    ],
+    "expected_detection": "A hotel coexists with a street developed to only three.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "bank_houses": 3,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 600,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 2,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 450,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 1,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 300,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 5,
+          "bank_hotels": 11,
+          "other_houses": 20,
+          "cash": 150,
+          "closed": false,
+          "kentucky": 0,
+          "hotel_kentucky": true,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "1064cdac29c02398",
+    "role": "mutant",
+    "game": "monopoly",
+    "source": "https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/97DF546B6BF64A70A2A759D3FA5BD804.pdf",
+    "edition": "Hasbro US C1009, 101C100900, ©1935/2016, printed file 2017-02-15",
+    "split": "dev",
+    "sha256": "5f296d70319c5116e3aa4a7177fb27736e32249e48e620e57243d602dd8bee7b",
+    "title": "Hotel sale creates a second hotel token",
+    "edits": [
+      [
+        "actions.downgrade_illinois.effects.1.value",
+        true
+      ]
+    ],
+    "category": "G",
+    "level": 5,
+    "severity": "high",
+    "condition": "Three streets are brought to four and the owner upgrades then liquidates one hotel.",
+    "abnormal": "Sold hotel remains on the street together with the four exchanged houses.",
+    "witness": [
+      "build_kentucky",
+      "build_indiana",
+      "build_illinois",
+      "upgrade_illinois",
+      "downgrade_illinois"
+    ],
+    "check": "hotel_illinois and illinois == 4",
+    "fix": "Remove the hotel when returning it to bank inventory.",
+    "family": "monopoly-hotel-token-ownership",
+    "original_values": [
+      [
+        "actions.downgrade_illinois.effects.1.value",
+        false
+      ]
+    ],
+    "expected_detection": "Sold hotel remains on the street together with the four exchanged houses.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "bank_houses": 3,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 600,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 2,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 450,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 1,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 300,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 0,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 150,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 4,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 4,
+          "bank_hotels": 11,
+          "other_houses": 20,
+          "cash": 0,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 0,
+          "hotel_illinois": true,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 0,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 75,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 4,
+          "hotel_illinois": true,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "344a9068146f1b03",
+    "role": "control",
+    "game": "monopoly",
+    "source": "https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/97DF546B6BF64A70A2A759D3FA5BD804.pdf",
+    "edition": "Hasbro US C1009, 101C100900, ©1935/2016, printed file 2017-02-15",
+    "split": "dev",
+    "sha256": "9d949fa47a6877ec4fffa819fd9933aad9f6332a5b6eae97edd68742261f0507",
+    "title": "Empty bank still permits a hotel upgrade",
+    "edits": [],
+    "witness": [
+      "build_kentucky",
+      "build_indiana",
+      "build_illinois",
+      "upgrade_illinois"
+    ],
+    "check": "hotel_illinois and bank_houses == 4 and cash == 0",
+    "condition": "A hotel requires a hotel token; a bank house is unnecessary.",
+    "original_values": [],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "bank_houses": 3,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 600,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 2,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 450,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 1,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 300,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 0,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 150,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 4,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 4,
+          "bank_hotels": 11,
+          "other_houses": 20,
+          "cash": 0,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 0,
+          "hotel_illinois": true,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "3ad32441ef042f2f",
+    "role": "control",
+    "game": "monopoly",
+    "source": "https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/97DF546B6BF64A70A2A759D3FA5BD804.pdf",
+    "edition": "Hasbro US C1009, 101C100900, ©1935/2016, printed file 2017-02-15",
+    "split": "dev",
+    "sha256": "2bba6414ccd62370be96752c4ce17adb99c3681af1009667517e14f6eafae347",
+    "title": "Selling returns only half cost",
+    "edits": [
+      [
+        "state.kentucky.initial",
+        4
+      ],
+      [
+        "state.cash.initial",
+        450
+      ],
+      [
+        "state.bank_houses.initial",
+        2
+      ]
+    ],
+    "witness": [
+      "sell_kentucky"
+    ],
+    "check": "cash == 525 and kentucky == 3 and bank_houses == 3",
+    "condition": "Checkpoint after Kentucky was built.",
+    "original_values": [
+      [
+        "state.kentucky.initial",
+        3
+      ],
+      [
+        "state.cash.initial",
+        600
+      ],
+      [
+        "state.bank_houses.initial",
+        3
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "bank_houses": 2,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 450,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 3,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 525,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "334812b894d81d78",
+    "role": "control",
+    "game": "monopoly",
+    "source": "https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/97DF546B6BF64A70A2A759D3FA5BD804.pdf",
+    "edition": "Hasbro US C1009, 101C100900, ©1935/2016, printed file 2017-02-15",
+    "split": "dev",
+    "sha256": "2bba6414ccd62370be96752c4ce17adb99c3681af1009667517e14f6eafae347",
+    "title": "Next street must catch up",
+    "edits": [
+      [
+        "state.kentucky.initial",
+        4
+      ],
+      [
+        "state.cash.initial",
+        450
+      ],
+      [
+        "state.bank_houses.initial",
+        2
+      ]
+    ],
+    "witness": [
+      "build_kentucky"
+    ],
+    "check": "not allowed and cash == 450",
+    "condition": "Kentucky already has the maximum four houses.",
+    "original_values": [
+      [
+        "state.kentucky.initial",
+        3
+      ],
+      [
+        "state.cash.initial",
+        600
+      ],
+      [
+        "state.bank_houses.initial",
+        3
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      false
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "bank_houses": 2,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 450,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 2,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 450,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "894789a8128835f9",
+    "role": "control",
+    "game": "monopoly",
+    "source": "https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/97DF546B6BF64A70A2A759D3FA5BD804.pdf",
+    "edition": "Hasbro US C1009, 101C100900, ©1935/2016, printed file 2017-02-15",
+    "split": "dev",
+    "sha256": "d3de54bba11380f39ac3fc031a0d833f936c947c333ea089b8815a30ffbc9a0c",
+    "title": "Hotel sale restores four houses",
+    "edits": [
+      [
+        "state.kentucky.initial",
+        4
+      ],
+      [
+        "state.indiana.initial",
+        4
+      ],
+      [
+        "state.illinois.initial",
+        0
+      ],
+      [
+        "state.hotel_illinois.initial",
+        true
+      ],
+      [
+        "state.cash.initial",
+        0
+      ],
+      [
+        "state.bank_hotels.initial",
+        11
+      ],
+      [
+        "state.bank_houses.initial",
+        4
+      ]
+    ],
+    "witness": [
+      "downgrade_illinois"
+    ],
+    "check": "illinois == 4 and not hotel_illinois and cash == 75 and bank_houses == 0",
+    "condition": "Entry after completing and upgrading the red set.",
+    "original_values": [
+      [
+        "state.kentucky.initial",
+        3
+      ],
+      [
+        "state.indiana.initial",
+        3
+      ],
+      [
+        "state.illinois.initial",
+        3
+      ],
+      [
+        "state.hotel_illinois.initial",
+        false
+      ],
+      [
+        "state.cash.initial",
+        600
+      ],
+      [
+        "state.bank_hotels.initial",
+        12
+      ],
+      [
+        "state.bank_houses.initial",
+        3
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "bank_houses": 4,
+          "bank_hotels": 11,
+          "other_houses": 20,
+          "cash": 0,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 0,
+          "hotel_illinois": true,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 0,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 75,
+          "closed": false,
+          "kentucky": 4,
+          "hotel_kentucky": false,
+          "indiana": 4,
+          "hotel_indiana": false,
+          "illinois": 4,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "9572217ba23efd2a",
+    "role": "control",
+    "game": "monopoly",
+    "source": "https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/97DF546B6BF64A70A2A759D3FA5BD804.pdf",
+    "edition": "Hasbro US C1009, 101C100900, ©1935/2016, printed file 2017-02-15",
+    "split": "dev",
+    "sha256": "26fded7a39e31844ad283f02f963bed87df81e7185c6b557a7e27f7a1aada9c7",
+    "title": "Owner can stop buying and resume board play",
+    "edits": [
+      [
+        "actions.resume.guard",
+        "cash >= 0"
+      ]
+    ],
+    "witness": [
+      "sell_indiana",
+      "resume"
+    ],
+    "check": "terminal and cash == 675 and indiana == 2",
+    "condition": "Property management is optional and its end is the slice boundary.",
+    "original_values": [
+      [
+        "actions.resume.guard",
+        true
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "bank_houses": 3,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 600,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 3,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 4,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 675,
+          "closed": false,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 2,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "bank_houses": 4,
+          "bank_hotels": 12,
+          "other_houses": 20,
+          "cash": 675,
+          "closed": true,
+          "kentucky": 3,
+          "hotel_kentucky": false,
+          "indiana": 2,
+          "hotel_indiana": false,
+          "illinois": 3,
+          "hotel_illinois": false,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,171 @@
+schema_version: 1
+id: position
+actors:
+- table
+state:
+  stage:
+    type: int
+    min: 0
+    max: 3
+    initial: 0
+  white:
+    type: int
+    min: 0
+    max: 10
+    initial: 0
+  pile:
+    type: int
+    min: 0
+    max: 4
+    initial: 4
+  gold:
+    type: int
+    min: 0
+    max: 5
+    initial: 0
+  bank_gold:
+    type: int
+    min: 0
+    max: 5
+    initial: 2
+  holds:
+    type: int
+    min: 0
+    max: 5
+    initial: 0
+  place:
+    type: int
+    min: 0
+    max: 2
+    initial: 0
+  points:
+    type: int
+    min: 0
+    max: 25
+    initial: 11
+  rival:
+    type: int
+    min: 0
+    max: 25
+    initial: 12
+  winner:
+    type: int
+    min: 0
+    max: 2
+    initial: 0
+actions:
+- id: take_pair
+  guard: stage == 0 and pile >= 4
+  effects:
+  - set: white
+    value: white + 2
+  - set: pile
+    value: pile - 2
+  - set: stage
+    value: 1
+- id: reserve_face
+  guard: stage == 0 and place == 0 and holds < 3
+  effects:
+  - set: place
+    value: 1
+  - set: holds
+    value: holds + 1
+  - set: gold
+    value: gold + 1
+    if: bank_gold > 0
+  - set: bank_gold
+    value: bank_gold - 1
+    if: bank_gold > 0
+  - set: stage
+    value: 1
+- id: reserve_deck
+  guard: stage == 0 and holds <= 3
+  effects:
+  - set: holds
+    value: holds + 1
+  - set: gold
+    value: gold + 1
+    if: bank_gold > 0
+  - set: bank_gold
+    value: bank_gold - 1
+    if: bank_gold > 0
+  - set: stage
+    value: 1
+- id: pay_diamond
+  guard: stage == 0 and place != 2 and white > 0
+  effects:
+  - set: place
+    value: 2
+  - set: holds
+    value: holds - 1
+    if: place == 1
+  - set: white
+    value: white - 1
+  - set: pile
+    value: pile + 1
+  - set: points
+    value: points + 4
+  - set: stage
+    value: 1
+- id: pay_joker
+  guard: stage == 0 and place != 2 and gold > 0
+  effects:
+  - set: place
+    value: 2
+  - set: holds
+    value: holds - 1
+    if: place == 1
+  - set: gold
+    value: gold - 1
+  - set: bank_gold
+    value: bank_gold + 1
+  - set: points
+    value: points + 4
+  - set: stage
+    value: 1
+- id: next_turn
+  guard: stage == 1 and points < 15
+  effects:
+  - set: stage
+    value: 0
+- id: final_response
+  guard: stage == 1 and points >= 15
+  effects:
+  - set: stage
+    value: 2
+- id: rival_purchase
+  guard: stage == 2
+  effects:
+  - set: rival
+    value: rival + 4
+  - set: winner
+    value: 2
+  - set: stage
+    value: 3
+terminal: stage == 3
+invariants:
+- white + pile == 4
+- gold + bank_gold == 2
+- holds <= 3
+- place != 1 or holds >= 1
+- points == 11 or place == 2
+- winner != 1 or points >= rival
+- winner != 2 or rival >= points
+normal_actions:
+- take_pair
+- reserve_face
+- reserve_deck
+- pay_diamond
+- pay_joker
+- next_turn
+- final_response
+- rival_purchase
+contribution:
+  plays:
+    min: 0
+    max: 0
+    initial: 0
+reward:
+  min: 0
+  max: 0
+  initial: 0

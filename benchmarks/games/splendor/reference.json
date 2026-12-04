@@ -1,0 +1,21 @@
+{
+  "slug": "splendor",
+  "name": "Splendor",
+  "split": "dev",
+  "source": "https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/02/Splendor-EN.pdf",
+  "edition": "English original base game, ©2014 SPACE Cowboys, two players",
+  "sections": "pp. 2–4, illustrated blue development, selecting tokens, reservation, purchases, nobles and endgame.",
+  "mapping": {
+    "Pre-turn position": "First seat has 11 prestige and discounts of three sapphire, three onyx, five diamond. The illustrated four-point blue development therefore costs one diamond or joker. Neither merchant qualifies for a new noble in this slice.",
+    "Supply and reservation": "Four diamonds are in the bank, two gold remain and the opponent holds the other three. Reserve the focal face-up card or a blind non-focal card (never bought in this slice). A sold or reserved face-up card is replaced with an untracked card.",
+    "Round completion": "After an ordinary focal turn the opponent buys an unrelated zero-point development with bonuses, holding the modeled assets constant. At 15 the opponent instead buys a previously affordable four-point card, reaching 16 from 12. Winner is specialized to this strict comparison."
+  },
+  "limits": [
+    "Finite late position with other colors collapsed into permanent discounts; deck order, initial setup, the other market slots, general tie-breakers and noble allocation are outside the slice. Choices are possible continuations, not a complete move generator. Private reservations are represented by counts and the focal card's location.",
+    "Once the first seat can no longer take a represented action, real games may still have other purchases. Such abstraction-frontier dead ends are valid controls; results must report them as false positives if flagged."
+  ],
+  "prose_inputs": [
+    "You may take two matching gem tokens only if at least four remain in that pile before you take them.",
+    "같은 색 보석 토큰 두 개를 가져가려면 가져가기 전에 그 색 더미에 네 개 이상 있어야 한다."
+  ]
+}

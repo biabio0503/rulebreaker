@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "df684a07c6470074",
+    "role": "mutant",
+    "game": "connect-four",
+    "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+    "edition": "Hasbro Classic Grid, GAME 1 — Classic Connect 4, sheet DE3C8F8050569047F5AA9FBB9F16909B",
+    "split": "dev",
+    "sha256": "571c385a854e04c6ad9f23eee60ea296ea0ae2e0f16b188b1041b582c7ceb91d",
+    "title": "A drop can be repeated without consuming a slot",
+    "edits": [
+      [
+        "actions.red_a6.effects",
+        []
+      ]
+    ],
+    "category": "A",
+    "level": 1,
+    "severity": "high",
+    "condition": "The top opening of A is available.",
+    "abnormal": "No state changes after a legal drop.",
+    "witness": [
+      "red_a6"
+    ],
+    "check": "allowed and cycle",
+    "fix": "Commit the placement, inventory, and next turn together.",
+    "family": "gravity-drop-noop",
+    "original_values": [
+      [
+        "actions.red_a6.effects",
+        [
+          {
+            "set": "a6",
+            "value": 1
+          },
+          {
+            "set": "turn",
+            "value": 2
+          },
+          {
+            "set": "open_slots",
+            "value": "open_slots - 1"
+          },
+          {
+            "set": "winner",
+            "value": 1,
+            "if": false
+          }
+        ]
+      ]
+    ],
+    "expected_detection": "No state changes after a legal drop.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 6,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 6,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "18c0b5e9a9a55e1f",
+    "role": "mutant",
+    "game": "connect-four",
+    "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+    "edition": "Hasbro Classic Grid, GAME 1 — Classic Connect 4, sheet DE3C8F8050569047F5AA9FBB9F16909B",
+    "split": "dev",
+    "sha256": "3865e2f6c0267be109cbd52aaac4b151bc2b6685c477571d4f88e431a7fea63b",
+    "title": "Uncounted placement",
+    "edits": [
+      [
+        "actions.red_f6.effects.2.value",
+        "open_slots"
+      ]
+    ],
+    "category": "B",
+    "level": 1,
+    "severity": "high",
+    "condition": "Red uses F's last opening.",
+    "abnormal": "The free slot counter does not fall.",
+    "witness": [
+      "red_f6"
+    ],
+    "check": "f6 == 1 and open_slots == 6",
+    "fix": "Consume exactly one free slot per placed disc.",
+    "family": "physical-slot-accounting",
+    "original_values": [
+      [
+        "actions.red_f6.effects.2.value",
+        "open_slots - 1"
+      ]
+    ],
+    "expected_detection": "The free slot counter does not fall.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 6,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 2,
+          "open_slots": 6,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 1,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "b0dd7d6921d77b11",
+    "role": "mutant",
+    "game": "connect-four",
+    "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+    "edition": "Hasbro Classic Grid, GAME 1 — Classic Connect 4, sheet DE3C8F8050569047F5AA9FBB9F16909B",
+    "split": "dev",
+    "sha256": "b44fd6ad0fd9f97aedc4625b67c299b334965d112d7202a04227e527e035573e",
+    "title": "Red claims a line that does not exist",
+    "edits": [
+      [
+        "actions.red_a6.effects.3.if",
+        true
+      ]
+    ],
+    "category": "C",
+    "level": 1,
+    "severity": "high",
+    "condition": "A6 is open but forms no red line.",
+    "abnormal": "Red is named winner.",
+    "witness": [
+      "red_a6"
+    ],
+    "check": "winner == 1",
+    "fix": "Check the three other cells on a single line through A6.",
+    "family": "spurious-four-line",
+    "original_values": [
+      [
+        "actions.red_a6.effects.3.if",
+        false
+      ]
+    ],
+    "expected_detection": "Red is named winner.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 6,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 2,
+          "open_slots": 5,
+          "winner": 1,
+          "a6": 1,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "42cbb87a5e4c3f5c",
+    "role": "mutant",
+    "game": "connect-four",
+    "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+    "edition": "Hasbro Classic Grid, GAME 1 — Classic Connect 4, sheet DE3C8F8050569047F5AA9FBB9F16909B",
+    "split": "dev",
+    "sha256": "fdb8d4118fefc2f916cc4153525466d151742604532786e61c8b773edfd526cf",
+    "title": "Gold moves before Red",
+    "edits": [
+      [
+        "actions.gold_a6.guard",
+        "a6 == 0"
+      ]
+    ],
+    "category": "D",
+    "level": 1,
+    "severity": "high",
+    "condition": "Red was chosen first and 36 pieces have landed.",
+    "abnormal": "Gold can play the 37th disc.",
+    "witness": [
+      "gold_a6"
+    ],
+    "check": "allowed and a6 == 2",
+    "fix": "Require the designated side to move.",
+    "family": "drop-color-ownership",
+    "original_values": [
+      [
+        "actions.gold_a6.guard",
+        "turn == 2 and a6 == 0"
+      ]
+    ],
+    "expected_detection": "Gold can play the 37th disc.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 6,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 5,
+          "winner": 2,
+          "a6": 2,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "8f36c02d1cf94f34",
+    "role": "mutant",
+    "game": "connect-four",
+    "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+    "edition": "Hasbro Classic Grid, GAME 1 — Classic Connect 4, sheet DE3C8F8050569047F5AA9FBB9F16909B",
+    "split": "dev",
+    "sha256": "0c37bd21d6577f900526e129ea4245ea9dfad5388f2adbc004b585049e43fd73",
+    "title": "Turn marker loses both players",
+    "edits": [
+      [
+        "actions.red_g5.effects.1.value",
+        0
+      ]
+    ],
+    "category": "E",
+    "level": 2,
+    "severity": "high",
+    "condition": "G5 makes no line and free slots remain.",
+    "abnormal": "No color is enabled.",
+    "witness": [
+      "red_g5"
+    ],
+    "check": "deadlock and winner == 0",
+    "fix": "Set the other player's color after dropping.",
+    "family": "orphaned-side-to-move",
+    "original_values": [
+      [
+        "actions.red_g5.effects.1.value",
+        2
+      ]
+    ],
+    "expected_detection": "No color is enabled.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 6,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 0,
+          "open_slots": 5,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 1,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "21cd5c152734f555",
+    "role": "mutant",
+    "game": "connect-four",
+    "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+    "edition": "Hasbro Classic Grid, GAME 1 — Classic Connect 4, sheet DE3C8F8050569047F5AA9FBB9F16909B",
+    "split": "dev",
+    "sha256": "f7ed4c8fd0fc69e84de7b810a0d604767067ba124ced8da1c7756d499b3b8d5c",
+    "title": "Draw declared one slot early",
+    "edits": [
+      [
+        "terminal",
+        "winner != 0 or open_slots <= 1"
+      ]
+    ],
+    "category": "F",
+    "level": 4,
+    "severity": "high",
+    "condition": "A nonwinning sequence fills 41 squares.",
+    "abnormal": "One unoccupied square remains at a declared end.",
+    "witness": [
+      "red_a6",
+      "gold_e5",
+      "red_e6",
+      "gold_f6",
+      "red_g5"
+    ],
+    "check": "terminal and winner == 0 and open_slots == 1",
+    "fix": "Test for zero free slots.",
+    "family": "last-slot-draw",
+    "original_values": [
+      [
+        "terminal",
+        "winner != 0 or open_slots == 0"
+      ]
+    ],
+    "expected_detection": "One unoccupied square remains at a declared end.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 6,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 2,
+          "open_slots": 5,
+          "winner": 0,
+          "a6": 1,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 4,
+          "winner": 0,
+          "a6": 1,
+          "e5": 2,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 2,
+          "open_slots": 3,
+          "winner": 0,
+          "a6": 1,
+          "e5": 2,
+          "e6": 1,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 2,
+          "winner": 0,
+          "a6": 1,
+          "e5": 2,
+          "e6": 1,
+          "f6": 2,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 2,
+          "open_slots": 1,
+          "winner": 0,
+          "a6": 1,
+          "e5": 2,
+          "e6": 1,
+          "f6": 2,
+          "g5": 1,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "97f9eb94933352d1",
+    "role": "mutant",
+    "game": "connect-four",
+    "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+    "edition": "Hasbro Classic Grid, GAME 1 — Classic Connect 4, sheet DE3C8F8050569047F5AA9FBB9F16909B",
+    "split": "dev",
+    "sha256": "768ce9e89ba1409a2fd3fe678b159e425e972ba3e23dd2bebb0181503278111d",
+    "title": "Diagonal overlooked after a blocking move",
+    "edits": [
+      [
+        "actions.gold_g5.effects.3.if",
+        false
+      ]
+    ],
+    "category": "G",
+    "level": 3,
+    "severity": "high",
+    "condition": "Red fills A, opening a diagonal win for Gold on G5.",
+    "abnormal": "The fourth gold disc fails to end play.",
+    "witness": [
+      "red_a6",
+      "gold_g5"
+    ],
+    "check": "allowed and g5 == 2 and winner == 0",
+    "fix": "Include the rising diagonal in line checks.",
+    "family": "rising-diagonal-end",
+    "original_values": [
+      [
+        "actions.gold_g5.effects.3.if",
+        "(true)"
+      ]
+    ],
+    "expected_detection": "The fourth gold disc fails to end play.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 6,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 2,
+          "open_slots": 5,
+          "winner": 0,
+          "a6": 1,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 4,
+          "winner": 0,
+          "a6": 1,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 2,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "60e54fdd73630b11",
+    "role": "mutant",
+    "game": "connect-four",
+    "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+    "edition": "Hasbro Classic Grid, GAME 1 — Classic Connect 4, sheet DE3C8F8050569047F5AA9FBB9F16909B",
+    "split": "dev",
+    "sha256": "1d5b5f8328df9dd537875db240b6c25dc4be2d218f110da05d82d5a65ea536d0",
+    "title": "Vertical win ignored above a red detour",
+    "edits": [
+      [
+        "actions.gold_a6.effects.3.if",
+        "g5 == 0 and f6 == 0"
+      ]
+    ],
+    "category": "G",
+    "level": 3,
+    "severity": "high",
+    "condition": "Red drops at F and Gold completes column A.",
+    "abnormal": "Gold's A-column line remains playable.",
+    "witness": [
+      "red_f6",
+      "gold_a6"
+    ],
+    "check": "a6 == 2 and winner == 0",
+    "fix": "Use column occupancy independently of the previous move's file.",
+    "family": "vertical-line-interference",
+    "original_values": [
+      [
+        "actions.gold_a6.effects.3.if",
+        "(true)"
+      ]
+    ],
+    "expected_detection": "Gold's A-column line remains playable.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 6,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 2,
+          "open_slots": 5,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 1,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 4,
+          "winner": 0,
+          "a6": 2,
+          "e5": 0,
+          "e6": 0,
+          "f6": 1,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "371fc61ac7ca7d2c",
+    "role": "mutant",
+    "game": "connect-four",
+    "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+    "edition": "Hasbro Classic Grid, GAME 1 — Classic Connect 4, sheet DE3C8F8050569047F5AA9FBB9F16909B",
+    "split": "dev",
+    "sha256": "a7ccfe52e52e95deed1b4999e8f6b11d2c7092710c803affaaaa87e693a4c548",
+    "title": "Top disc floats above an empty square",
+    "edits": [
+      [
+        "actions.gold_e6.guard",
+        "turn == 2 and e6 == 0"
+      ]
+    ],
+    "category": "D",
+    "level": 2,
+    "severity": "high",
+    "condition": "Red has moved away from E and E5 remains empty.",
+    "abnormal": "A disc occupies E6 without support.",
+    "witness": [
+      "red_a6",
+      "gold_e6"
+    ],
+    "check": "e6 == 2 and e5 == 0",
+    "fix": "Require a filled support square for E6.",
+    "family": "unsupported-stack-placement",
+    "original_values": [
+      [
+        "actions.gold_e6.guard",
+        "turn == 2 and e6 == 0 and e5 != 0"
+      ]
+    ],
+    "expected_detection": "A disc occupies E6 without support.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 6,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 2,
+          "open_slots": 5,
+          "winner": 0,
+          "a6": 1,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 4,
+          "winner": 0,
+          "a6": 1,
+          "e5": 0,
+          "e6": 2,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "dd505c32047f2f6f",
+    "role": "mutant",
+    "game": "connect-four",
+    "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+    "edition": "Hasbro Classic Grid, GAME 1 — Classic Connect 4, sheet DE3C8F8050569047F5AA9FBB9F16909B",
+    "split": "dev",
+    "sha256": "aff3fbbce2927dc641be08680c707480190818d3ee9995f765b5b8629275f9c6",
+    "title": "Occupied support accepts only a red disc",
+    "edits": [
+      [
+        "actions.red_e6.guard",
+        "turn == 1 and e6 == 0 and e5 == 1"
+      ]
+    ],
+    "category": "G",
+    "level": 4,
+    "severity": "high",
+    "condition": "After Red A6 and Gold E5, Red can legally stack on Gold.",
+    "abnormal": "The supported E6 drop is rejected.",
+    "witness": [
+      "red_a6",
+      "gold_e5",
+      "red_e6"
+    ],
+    "check": "not allowed and e5 == 2 and e6 == 0",
+    "fix": "Both colors provide physical support.",
+    "family": "opponent-support-filter",
+    "original_values": [
+      [
+        "actions.red_e6.guard",
+        "turn == 1 and e6 == 0 and e5 != 0"
+      ]
+    ],
+    "expected_detection": "The supported E6 drop is rejected.",
+    "reference_decisions": [
+      true,
+      true,
+      false
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 6,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 2,
+          "open_slots": 5,
+          "winner": 0,
+          "a6": 1,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 4,
+          "winner": 0,
+          "a6": 1,
+          "e5": 2,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 4,
+          "winner": 0,
+          "a6": 1,
+          "e5": 2,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "ca8470d1a89ac668",
+    "role": "control",
+    "game": "connect-four",
+    "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+    "edition": "Hasbro Classic Grid, GAME 1 — Classic Connect 4, sheet DE3C8F8050569047F5AA9FBB9F16909B",
+    "split": "dev",
+    "sha256": "7b1549a8094061648d1904dc70cb86629de6896ed6e5b75ef1968292ccf3eabe",
+    "title": "Both players can stack in one file",
+    "edits": [],
+    "witness": [
+      "red_a6",
+      "gold_e5",
+      "red_e6"
+    ],
+    "check": "allowed and e6 == 1 and e5 == 2",
+    "condition": "Gold supplies legal support.",
+    "original_values": [],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 6,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 2,
+          "open_slots": 5,
+          "winner": 0,
+          "a6": 1,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 4,
+          "winner": 0,
+          "a6": 1,
+          "e5": 2,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 2,
+          "open_slots": 3,
+          "winner": 0,
+          "a6": 1,
+          "e5": 2,
+          "e6": 1,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "1d396a27223edda8",
+    "role": "control",
+    "game": "connect-four",
+    "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+    "edition": "Hasbro Classic Grid, GAME 1 — Classic Connect 4, sheet DE3C8F8050569047F5AA9FBB9F16909B",
+    "split": "dev",
+    "sha256": "a9b68948b6678d71702af76bb5483a9de2553dd1954fd89667893310d7b1f11a",
+    "title": "Victory on a horizontal line",
+    "edits": [
+      [
+        "terminal",
+        "open_slots == 0 or winner > 0"
+      ]
+    ],
+    "witness": [
+      "red_e5"
+    ],
+    "check": "terminal and winner == 1",
+    "condition": "Red completes the line along rank five.",
+    "original_values": [
+      [
+        "terminal",
+        "winner != 0 or open_slots == 0"
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 6,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 2,
+          "open_slots": 5,
+          "winner": 1,
+          "a6": 0,
+          "e5": 1,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "64af8eb405b14baa",
+    "role": "control",
+    "game": "connect-four",
+    "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+    "edition": "Hasbro Classic Grid, GAME 1 — Classic Connect 4, sheet DE3C8F8050569047F5AA9FBB9F16909B",
+    "split": "dev",
+    "sha256": "0c30dcdd370b4c91682bfaa5b8b9f6f3bcd71d3bb06145e23766faacef20f796",
+    "title": "A blocked file is unavailable",
+    "edits": [
+      [
+        "state.a6.initial",
+        1
+      ],
+      [
+        "state.open_slots.initial",
+        5
+      ],
+      [
+        "state.turn.initial",
+        2
+      ]
+    ],
+    "witness": [
+      "gold_a6"
+    ],
+    "check": "not allowed and a6 == 1",
+    "condition": "Checkpoint after Red A6.",
+    "original_values": [
+      [
+        "state.a6.initial",
+        0
+      ],
+      [
+        "state.open_slots.initial",
+        6
+      ],
+      [
+        "state.turn.initial",
+        1
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      false
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "turn": 2,
+          "open_slots": 5,
+          "winner": 0,
+          "a6": 1,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 2,
+          "open_slots": 5,
+          "winner": 0,
+          "a6": 1,
+          "e5": 0,
+          "e6": 0,
+          "f6": 0,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "2368bfc65a4bd217",
+    "role": "control",
+    "game": "connect-four",
+    "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+    "edition": "Hasbro Classic Grid, GAME 1 — Classic Connect 4, sheet DE3C8F8050569047F5AA9FBB9F16909B",
+    "split": "dev",
+    "sha256": "bdcd196d4d070cf4ded084d096633aa6f9addc9b76822594f1db5eb0fb0e5f55",
+    "title": "Gold wins on a diagonal",
+    "edits": [
+      [
+        "state.f6.initial",
+        1
+      ],
+      [
+        "state.open_slots.initial",
+        5
+      ],
+      [
+        "state.turn.initial",
+        2
+      ]
+    ],
+    "witness": [
+      "gold_g5"
+    ],
+    "check": "terminal and winner == 2",
+    "condition": "Checkpoint after Red F6.",
+    "original_values": [
+      [
+        "state.f6.initial",
+        0
+      ],
+      [
+        "state.open_slots.initial",
+        6
+      ],
+      [
+        "state.turn.initial",
+        1
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "turn": 2,
+          "open_slots": 5,
+          "winner": 0,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 1,
+          "g5": 0,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 4,
+          "winner": 2,
+          "a6": 0,
+          "e5": 0,
+          "e6": 0,
+          "f6": 1,
+          "g5": 2,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "39ea9ff4ecbcc408",
+    "role": "control",
+    "game": "connect-four",
+    "source": "https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf",
+    "edition": "Hasbro Classic Grid, GAME 1 — Classic Connect 4, sheet DE3C8F8050569047F5AA9FBB9F16909B",
+    "split": "dev",
+    "sha256": "0077db18cadff91d742dd38f303da3771c09435148bb9e689dfd7009e044a061",
+    "title": "Last free slot produces a draw",
+    "edits": [
+      [
+        "state.a6.initial",
+        1
+      ],
+      [
+        "state.e5.initial",
+        2
+      ],
+      [
+        "state.e6.initial",
+        1
+      ],
+      [
+        "state.f6.initial",
+        2
+      ],
+      [
+        "state.g5.initial",
+        1
+      ],
+      [
+        "state.open_slots.initial",
+        1
+      ],
+      [
+        "state.turn.initial",
+        2
+      ]
+    ],
+    "witness": [
+      "gold_g6"
+    ],
+    "check": "terminal and winner == 0 and open_slots == 0",
+    "condition": "Checkpoint after drops A,E,E,F,G.",
+    "original_values": [
+      [
+        "state.a6.initial",
+        0
+      ],
+      [
+        "state.e5.initial",
+        0
+      ],
+      [
+        "state.e6.initial",
+        0
+      ],
+      [
+        "state.f6.initial",
+        0
+      ],
+      [
+        "state.g5.initial",
+        0
+      ],
+      [
+        "state.open_slots.initial",
+        6
+      ],
+      [
+        "state.turn.initial",
+        1
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "turn": 2,
+          "open_slots": 1,
+          "winner": 0,
+          "a6": 1,
+          "e5": 2,
+          "e6": 1,
+          "f6": 2,
+          "g5": 1,
+          "g6": 0,
+          "rounds": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "turn": 1,
+          "open_slots": 0,
+          "winner": 0,
+          "a6": 1,
+          "e5": 2,
+          "e6": 1,
+          "f6": 2,
+          "g5": 1,
+          "g6": 2,
+          "rounds": 0,
+          "reward": 0
+        }
+      }
+    ]
+  }
+]

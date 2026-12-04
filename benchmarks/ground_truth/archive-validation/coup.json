@@ -1,0 +1,184 @@
+[
+  {
+    "id": "cf79ef277dd2adf2",
+    "role": "mutant",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "archive-validation",
+    "sha256": "2b10d0ff1ec3297f981ae5761ad8843d80c6ff8ee26a9d227f122a7bc5bbb875",
+    "title": "Ten coins bypass mandatory coup",
+    "edits": [
+      [
+        "actions.income.guard",
+        "phase == 0 and coins <= 10"
+      ]
+    ],
+    "category": "F",
+    "level": 3,
+    "condition": "Income raises nine coins to ten and the next focal turn begins.",
+    "abnormal": "The compulsory coup is deferred for further income.",
+    "witness": [
+      "income",
+      "rival_income",
+      "income"
+    ],
+    "check": "coins == 11",
+    "fix": "Make all voluntary actions require strictly fewer than ten.",
+    "family": "mandatory-coup-at-ten",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.income.guard",
+        "phase == 0 and coins < 10"
+      ]
+    ],
+    "expected_detection": "The compulsory coup is deferred for further income.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 0,
+          "coins": 10,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 0,
+          "turns": 1,
+          "coins": 10,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 6,
+          "turns": 1,
+          "coins": 11,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "3497e67823253e54",
+    "role": "mutant",
+    "game": "coup",
+    "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+    "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+    "split": "archive-validation",
+    "sha256": "3b07fe2955700626a537ad91ec4e1ad99d2bc0751307a2ef20ad6d9d8d6d9544",
+    "title": "Unchallenged claim is free",
+    "edits": [
+      [
+        "actions.waive_challenge.effects.0.value",
+        "coins"
+      ]
+    ],
+    "category": "B",
+    "level": 2,
+    "condition": "The target does not challenge Assassin.",
+    "abnormal": "The attack reaches the block window without the fee.",
+    "witness": [
+      "claim_assassin",
+      "waive_challenge"
+    ],
+    "check": "phase == 3 and coins == 9",
+    "fix": "Charge three upon confirmation.",
+    "family": "confirmed-assassin-fee",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.waive_challenge.effects.0.value",
+        "coins - 3"
+      ]
+    ],
+    "expected_detection": "The attack reaches the block window without the fee.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "phase": 0,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 1,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "phase": 3,
+          "turns": 0,
+          "coins": 9,
+          "own": 2,
+          "other": 2,
+          "assassin": true,
+          "contessa": false,
+          "proved": false,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  }
+]

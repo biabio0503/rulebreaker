@@ -1,0 +1,183 @@
+schema_version: 1
+id: position
+actors:
+- table
+state:
+  phase:
+    type: int
+    initial: 0
+    min: 0
+    max: 6
+  color:
+    type: int
+    initial: 1
+    min: 0
+    max: 2
+  a_cards:
+    type: int
+    initial: 2
+    min: 0
+    max: 108
+  b_cards:
+    type: int
+    initial: 1
+    min: 0
+    max: 108
+  c_cards:
+    type: int
+    initial: 1
+    min: 0
+    max: 108
+  stock:
+    type: int
+    initial: 86
+    min: 0
+    max: 108
+  a_value:
+    type: int
+    initial: 52
+    min: 0
+    max: 500
+  b_value:
+    type: int
+    initial: 20
+    min: 0
+    max: 500
+  c_value:
+    type: int
+    initial: 1
+    min: 0
+    max: 500
+  bob_points:
+    type: int
+    initial: 449
+    min: 0
+    max: 1000
+  cara_points:
+    type: int
+    initial: 468
+    min: 0
+    max: 1000
+  round_winner:
+    type: int
+    initial: 0
+    min: 0
+    max: 3
+  game_winner:
+    type: int
+    initial: 0
+    min: 0
+    max: 3
+reward:
+  min: 0
+  max: 0
+  initial: 0
+contribution:
+  rounds:
+    min: 0
+    max: 0
+    initial: 0
+actions:
+- id: wild_blue
+  guard: phase == 0 and color != 2
+  effects:
+  - set: phase
+    value: 1
+  - set: color
+    value: 2
+  - set: a_cards
+    value: 1
+  - set: a_value
+    value: 2
+- id: blue_two
+  guard: phase == 0
+  effects:
+  - set: phase
+    value: 3
+  - set: color
+    value: 2
+  - set: a_cards
+    value: 1
+  - set: a_value
+    value: 50
+- id: accept_four
+  guard: phase == 1 and stock >= 4
+  effects:
+  - set: phase
+    value: 2
+  - set: b_cards
+    value: b_cards + 4
+  - set: stock
+    value: stock - 4
+  - set: b_value
+    value: b_value + 10
+- id: challenge
+  guard: phase == 1 and stock >= 6
+  effects:
+  - set: phase
+    value: 2
+  - set: b_cards
+    value: b_cards + 6
+  - set: stock
+    value: stock - 6
+  - set: b_value
+    value: b_value + 10
+- id: blue_one
+  guard: phase == 2 and color == 2
+  effects:
+  - set: phase
+    value: 5
+  - set: c_cards
+    value: 0
+  - set: c_value
+    value: 0
+  - set: round_winner
+    value: 3
+- id: blue_skip
+  guard: phase == 3 and color == 2
+  effects:
+  - set: phase
+    value: 4
+  - set: b_cards
+    value: 0
+  - set: b_value
+    value: 0
+  - set: round_winner
+    value: 2
+- id: score_bob
+  guard: phase == 4
+  effects:
+  - set: phase
+    value: 6
+  - set: bob_points
+    value: bob_points + a_value + c_value
+  - set: game_winner
+    value: 2
+    if: bob_points + a_value + c_value >= 500
+- id: score_cara
+  guard: phase == 5
+  effects:
+  - set: phase
+    value: 6
+  - set: cara_points
+    value: cara_points + a_value + b_value
+  - set: game_winner
+    value: 3
+    if: cara_points + a_value + b_value >= 500
+normal_actions:
+- wild_blue
+- blue_two
+- accept_four
+- challenge
+- blue_one
+- blue_skip
+- score_bob
+- score_cara
+terminal: phase == 6
+invariants:
+- round_winner != 2 or b_cards == 0
+- round_winner != 3 or c_cards == 0
+- game_winner != 2 or bob_points >= 500
+- game_winner != 3 or cara_points >= 500
+- phase != 2 or b_cards >= 5
+- phase != 6 or round_winner != 0

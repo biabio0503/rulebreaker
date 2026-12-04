@@ -1,0 +1,161 @@
+[
+  {
+    "game": "catan",
+    "text": "A settlement beside a producing forest receives one lumber if the robber is elsewhere.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "catan",
+    "text": "도둑이 다른 칸에 있을 때 생산하는 숲에 인접한 정착지는 목재 한 장을 받는다.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "connect-four",
+    "text": "On your turn, drop one disc of your color into an open column.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "connect-four",
+    "text": "자기 차례에는 빈칸이 남은 열에 자기 색 원반 하나를 떨어뜨립니다.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "coup",
+    "text": "A successful Contessa block stops an assassination while the assassin still pays the three coins.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "coup",
+    "text": "백작부인이 암살을 막아도 암살을 선언한 플레이어는 동전 세 개를 지불한다.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "lost-cities",
+    "text": "An expedition with at least eight cards earns twenty extra points after applying its wager multiplier.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "lost-cities",
+    "text": "탐험에 카드가 여덟 장 이상이면 내기 배수를 적용한 뒤 20점을 더한다.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "love-letter",
+    "text": "If the Prince forces you to discard the Princess, you are eliminated from the round.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "love-letter",
+    "text": "왕자의 효과로 공주를 버리면 그 라운드에서 탈락한다.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "mancala",
+    "text": "마지막 돌이 자기 홈에 들어가면 한 번 더 차례를 갖는다.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "mancala",
+    "text": "Take another turn when the last stone lands in your own home cup.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "monopoly",
+    "text": "A house sold back to the bank pays half its purchase price.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "monopoly",
+    "text": "집을 은행에 되팔면 그 집 구입가의 절반을 받습니다.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "othello",
+    "text": "If neither player can make a capturing placement, end the game.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "othello",
+    "text": "두 선수 모두 상대 돌을 뒤집는 착수를 할 수 없으면 경기가 끝납니다.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "six-nimmt",
+    "text": "공개된 카드는 숫자가 작은 것부터 차례로 배치한다.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "six-nimmt",
+    "text": "Place the revealed cards in ascending numerical order.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "splendor",
+    "text": "You may take two matching gem tokens only if at least four remain in that pile before you take them.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "splendor",
+    "text": "같은 색 보석 토큰 두 개를 가져가려면 가져가기 전에 그 색 더미에 네 개 이상 있어야 한다.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "uno",
+    "text": "A player who unsuccessfully challenges a Wild Draw Four draws six cards.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "uno",
+    "text": "와일드 드로 포에 이의를 제기했다가 실패한 플레이어는 여섯 장을 뽑습니다.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "yahtzee",
+    "text": "한 차례에 주사위를 최대 세 번 던질 수 있다.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "yahtzee",
+    "text": "On a turn you may roll the dice up to three times.",
+    "candidates": 0,
+    "outcome": "unsupported"
+  },
+  {
+    "game": "template_control",
+    "text": "출석할 때마다 7점",
+    "correct": true
+  },
+  {
+    "game": "template_control",
+    "text": "Give 7 points per attendance.",
+    "correct": true
+  },
+  {
+    "game": "template_control",
+    "text": "Award 7 points per attendance.",
+    "correct": true
+  }
+]

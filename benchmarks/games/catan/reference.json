@@ -1,0 +1,22 @@
+{
+  "slug": "catan",
+  "name": "CATAN",
+  "split": "dev",
+  "edition": "Base Game Rules & Almanac, English 2020, three players; combined trade/build option",
+  "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+  "sections": "pp. 4–5 and Almanac entries Combined Trade/Build Phase, Maritime Trade, Roads, Rolling a 7.",
+  "mapping": {
+    "Production and random outcomes": "forest_roll / seven represent selected possible dice totals. One settlement each for the active player and the victim border the producing forest; both collect when the hex is clear.",
+    "Maritime trade and roads": "exchange trades four identical lumber for one brick. lay_road pays one of each and occupies the fixed connected edge.",
+    "Seven and robber": "The active player has eleven lumber built up on earlier turns, one rival holds only one brick, and the third has no resources. Discard five; move from the desert to the forest, take the only card. The alternate desert is unoccupied.",
+    "Turn boundary": "pass_dice advances to the next player's roll. A second forest roll settles the slice."
+  },
+  "limits": [
+    "The producing forest and robber destination are the same hex. The third player has no producing building for the selected number; only fixed holdings and the two selected outcomes are represented.",
+    "The 11-card discard is specialized to this hand, not a generic division operator. Hex layout, other builds, dice probabilities, victory points, trades among players and later turns are outside the slice."
+  ],
+  "prose_inputs": [
+    "A settlement beside a producing forest receives one lumber if the robber is elsewhere.",
+    "도둑이 다른 칸에 있을 때 생산하는 숲에 인접한 정착지는 목재 한 장을 받는다."
+  ]
+}

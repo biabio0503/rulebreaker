@@ -1,0 +1,22 @@
+{
+  "slug": "coup",
+  "name": "Coup",
+  "split": "validation",
+  "source": "https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/01BDqR14SIS-pOg0SX72aw/assassinate-assassin",
+  "edition": "Indie Boards & Cards original base game (publisher lists 2012 release), English publisher-verified Dized rules, consulted 2026-12-04; no Reformation",
+  "sections": "Restrictions on choosing actions, Coup, Winning and losing challenges, Assassinate, Block assassinate. Product https://indieboardsandcards.com/our-games/coup/ ; index https://rules.dized.com/game/xzsTtI3VTV-2wvos3otxIg/undefined",
+  "mapping": {
+    "Public and private state": "Final two survivors of a multiplayer game both retain two influence. Focal player holds nine coins and one Assassin; target has no Contessa and fewer than nine coins. Both were able to accumulate or keep this position while others were eliminated.",
+    "Claim sequence": "An unchallenged or proven Assassin claim commits three coins; a surrendered challenged claim loses influence and pays nothing. A proof exchanges its card with the court deck; one possible distinct nonmatching replacement is selected.",
+    "Blocking and challenge": "The target may bluff Contessa. A respected block cancels the hit, leaving its price paid. A failed block challenge first removes influence for the lie, then for the original hit if the target is still in play.",
+    "Coup and later turns": "A coup unconditionally removes one influence for seven coins. Ten or more forces that choice; rival_income abstracts the responding survivor's income turn and hands play back."
+  },
+  "limits": [
+    "Other roles, multiple challengers, stealing and deck probabilities are excluded. The role booleans select one hidden realization, without proving anything about strategic information.",
+    "rival_income fixes an opponent with enough headroom that the ten-coin obligation does not apply. The modeled horizon ends at the second rival handoff or earlier when someone loses all influence. Withdrawing a claim may deliberately concede. When both influences were held, assume the other card is discarded, preserving any recorded role; subsequent claims may always be bluffs."
+  ],
+  "prose_inputs": [
+    "A successful Contessa block stops an assassination while the assassin still pays the three coins.",
+    "백작부인이 암살을 막아도 암살을 선언한 플레이어는 동전 세 개를 지불한다."
+  ]
+}

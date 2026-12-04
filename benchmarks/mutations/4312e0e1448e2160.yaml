@@ -1,0 +1,149 @@
+schema_version: 1
+id: position
+actors:
+- table
+state:
+  rolls:
+    type: int
+    min: 0
+    max: 4
+    initial: 0
+  six_points:
+    type: int
+    min: 0
+    max: 30
+    initial: 0
+  pips:
+    type: int
+    min: 0
+    max: 30
+    initial: 0
+  five_kind:
+    type: bool
+    initial: false
+  straight:
+    type: bool
+    initial: false
+  prior_fifty:
+    type: bool
+    initial: true
+  six_used:
+    type: bool
+    initial: false
+  chance_used:
+    type: bool
+    initial: false
+  straight_used:
+    type: bool
+    initial: false
+  upper_base:
+    type: int
+    min: 0
+    max: 75
+    initial: 33
+  entries:
+    type: int
+    min: 0
+    max: 5
+    initial: 0
+reward:
+  min: 0
+  max: 800
+  initial: 0
+contribution:
+  plays:
+    min: 0
+    max: 100
+    initial: 0
+actions:
+- id: throw_sixes
+  guard: rolls < 3
+  effects:
+  - set: rolls
+    value: rolls + 1
+  - set: six_points
+    value: 30
+  - set: pips
+    value: 30
+  - set: five_kind
+    value: true
+  - set: straight
+    value: false
+- id: throw_run
+  guard: rolls <= 3
+  effects:
+  - set: rolls
+    value: rolls + 1
+  - set: six_points
+    value: 6
+  - set: pips
+    value: 20
+  - set: five_kind
+    value: false
+  - set: straight
+    value: true
+- id: throw_pair
+  guard: rolls < 3
+  effects:
+  - set: rolls
+    value: rolls + 1
+  - set: six_points
+    value: 12
+  - set: pips
+    value: 15
+  - set: five_kind
+    value: false
+  - set: straight
+    value: false
+- id: enter_six
+  guard: rolls > 0 and not six_used
+  effects:
+  - set: six_used
+    value: true
+  - set: rolls
+    value: 0
+  - set: entries
+    value: entries + 1
+  - if: five_kind and prior_fifty
+    add_reward: 100
+  - add_reward: six_points
+  - if: upper_base + six_points >= 63
+    add_reward: 35
+- id: enter_chance
+  guard: rolls > 0 and not chance_used and (not five_kind or six_used)
+  effects:
+  - set: chance_used
+    value: true
+  - set: rolls
+    value: 0
+  - set: entries
+    value: entries + 1
+  - if: five_kind and prior_fifty
+    add_reward: 100
+  - add_reward: pips
+- id: enter_straight
+  guard: rolls > 0 and not straight_used and (not five_kind or six_used)
+  effects:
+  - set: straight_used
+    value: true
+  - set: rolls
+    value: 0
+  - set: entries
+    value: entries + 1
+  - if: five_kind and prior_fifty
+    add_reward: 100
+  - if: straight or (five_kind and six_used)
+    add_reward: 40
+normal_actions:
+- throw_sixes
+- throw_run
+- throw_pair
+- enter_six
+- enter_chance
+- enter_straight
+terminal: six_used and chance_used and straight_used
+invariants:
+- rolls <= 3
+- entries <= 3
+- entries != 0 or (not six_used and not chance_used and not straight_used)
+- entries != 3 or (six_used and chance_used and straight_used)

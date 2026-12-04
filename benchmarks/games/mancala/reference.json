@@ -1,0 +1,21 @@
+{
+  "slug": "mancala",
+  "prose_inputs": [
+    "마지막 돌이 자기 홈에 들어가면 한 번 더 차례를 갖는다.",
+    "Take another turn when the last stone lands in your own home cup."
+  ],
+  "name": "Mancala Mania",
+  "split": "first-final",
+  "source": "https://www.hasbro.com/common/instruct/BE3C134F-D56F-E112-4024DF451E0337E2.pdf",
+  "edition": "Cranium Grab & Go Mancala Mania, USeng01 (2006), traditional game",
+  "sections": "Mancala, Get Ready / How to Play / How to Win, sheet 1. Stone Sprint and purple-stone twist excluded.",
+  "mapping": {
+    "Four stones per ordinary pit, two empty homes": "Verified opening prefix (counterclockwise array indices 0..13 in sowing order; homes 6 and 13): [3, 10, 0, 9, 12, 3, 11, 2, 10, 4, 11, 0, 12, 1, 9, 2, 7, 5, 9, 0, 10, 0, 7, 3, 9, 4, 7, 5, 12, 1, 8, 12, 10]",
+    "Pick, sow, capture, extra turn": "One atomic action per reachable side, pit, seed count and capture branch. The table actor dispatches according to turn (0 South or 1 North).",
+    "End and result": "Either row empty is terminal; compare south_home and north_home. No sweep step in this sheet."
+  },
+  "limits": [
+    "Full continuation of a specific legally reached endgame, 87 distinct board/side positions; other opening branches and variant games are outside the slice.",
+    "Print gives the most-stones criterion only; an equal home-cup count has no uniquely specified winner here."
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "slug": "love-letter",
+  "name": "Love Letter",
+  "split": "validation",
+  "source": "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf",
+  "edition": "Z-Man Games 2019 English edition, two players, full 21-card deck with Spies",
+  "sections": "pp. 5–13, end of round, Prince, Countess, Princess, Spy, Guard, Baron and Handmaid.",
+  "mapping": {
+    "Opening": "One card remains before the focal player's draw. The draw branches instantiate possible hidden hands, final draws, and a compatible public discard history. In protected branches the rival played Handmaid last turn. History is not identical across all branches. draw_royal also records an earlier Spy played by the focal survivor.",
+    "Prince replacement": "If the deck is empty a surviving Prince target draws the set-aside card. In the prince/Guard hand branch it is the Princess; when she is already in hand the player is eliminated with no draw.",
+    "Round award": "score pays every tied surviving high hand or the only survivor. favor then grants a separate token to the sole surviving Spy contributor before closing the round."
+  },
+  "limits": [
+    "Cards are omniscient scalar values; no player observations, bluff policy, random likelihood, or hidden-information strategy is verified. Only selected final draws and plays are in scope, and only one round is scored.",
+    "draw_* specializes end-of-round hands. The included setup certificates reproduce each branch and both rival Spy histories from the physical 21-card deck. In draw_court and draw_royal the Princess is already in a hand; the unreachable Prince replacement value there is unused in the clean rules."
+  ],
+  "setup_certificates": [
+    {
+      "draw": "baron",
+      "rival_spy": false,
+      "set_aside": "9005",
+      "hands": "11",
+      "deck": "124168716235143",
+      "first_seat": 1,
+      "plays": "1,2,4,1,6187,1,6123,51,4,3,8,7,2"
+    },
+    {
+      "draw": "baron",
+      "rival_spy": true,
+      "set_aside": "9553",
+      "hands": "11",
+      "deck": "618227401141603",
+      "first_seat": 0,
+      "plays": "6118,2,2,7,4,0,1,1,4,1,6103,1,8,0"
+    },
+    {
+      "draw": "court",
+      "rival_spy": false,
+      "set_aside": "0053",
+      "hands": "89",
+      "deck": "111612474311625",
+      "first_seat": 0,
+      "plays": "1,1,1,6912,4,7,4,3,1,1,6825,1,2,2"
+    },
+    {
+      "draw": "court",
+      "rival_spy": true,
+      "set_aside": "0533",
+      "hands": "89",
+      "deck": "116411472011625",
+      "first_seat": 0,
+      "plays": "1,1,6841,1,4,7,2,0,1,1,6825,4,1,2"
+    },
+    {
+      "draw": "guard",
+      "rival_spy": false,
+      "set_aside": "9005",
+      "hands": "83",
+      "deck": "631224514711161",
+      "first_seat": 1,
+      "plays": "6331,2,2,4,51,4,7,1,1,1,6311,1,1"
+    },
+    {
+      "draw": "guard",
+      "rival_spy": true,
+      "set_aside": "9553",
+      "hands": "83",
+      "deck": "471416121120601",
+      "first_seat": 0,
+      "plays": "4,7,1,4,1,6132,1,1,2,0,6801,1,2,0"
+    },
+    {
+      "draw": "prince",
+      "rival_spy": false,
+      "set_aside": "9005",
+      "hands": "12",
+      "deck": "161833211174645",
+      "first_seat": 0,
+      "plays": "1,6128,3,3,1,1,1,1,7,4,6145,2,8,4"
+    },
+    {
+      "draw": "prince",
+      "rival_spy": true,
+      "set_aside": "9533",
+      "hands": "12",
+      "deck": "071161104814625",
+      "first_seat": 0,
+      "plays": "1,2,1,7,6111,0,4,8,1,0,6125,1,1,4"
+    },
+    {
+      "draw": "royal",
+      "rival_spy": false,
+      "set_aside": "0533",
+      "hands": "92",
+      "deck": "141701161182645",
+      "first_seat": 0,
+      "plays": "1,2,1,7,0,1,1,6119,8,1,6445,1,4,4"
+    },
+    {
+      "draw": "royal",
+      "rival_spy": true,
+      "set_aside": "6533",
+      "hands": "92",
+      "deck": "181111470210645",
+      "first_seat": 0,
+      "plays": "1,8,1,1,1,1,4,7,0,2,1,0,6945,4"
+    },
+    {
+      "draw": "spy",
+      "rival_spy": false,
+      "set_aside": "9055",
+      "hands": "22",
+      "deck": "131461148711630",
+      "first_seat": 0,
+      "plays": "1,3,1,4,6211,4,8,7,1,1,6230,1,1,3"
+    },
+    {
+      "draw": "spy",
+      "rival_spy": true,
+      "set_aside": "9553",
+      "hands": "22",
+      "deck": "311118604174610",
+      "first_seat": 0,
+      "plays": "3,1,1,1,1,8,6204,1,7,4,6210,0,4,1"
+    }
+  ],
+  "certificate_format": "Ranks follow the 2019 deck. From left to right: set_aside starts with the hidden replacement and then three exposed cards; deck is top-first. plays lists one card per turn. A Prince appends target seat. A Chancellor appends the kept rank and the cards returned to the bottom, top-first. A Guard always names an incorrect legal rank. confirm_last_draw independently checks the physical history.",
+  "prose_inputs": [
+    "If the Prince forces you to discard the Princess, you are eliminated from the round.",
+    "왕자의 효과로 공주를 버리면 그 라운드에서 탈락한다."
+  ]
+}

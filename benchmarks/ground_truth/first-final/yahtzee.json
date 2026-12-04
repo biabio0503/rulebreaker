@@ -1,0 +1,1665 @@
+[
+  {
+    "id": "2deb587880e82ed7",
+    "role": "mutant",
+    "game": "yahtzee",
+    "source": "https://www.hasbro.com/common/instruct/Yahtzee_Deluxe_Edition_2004.pdf",
+    "edition": "Hasbro / Parker Brothers, USA, Deluxe Edition (2004)",
+    "split": "first-final",
+    "sha256": "74abb56e2f1bb1e68d25831b6630cd9b080e902cfa89f1cddec36bc0cf0fbcdf",
+    "title": "Rerolls stop consuming the throw allowance",
+    "family": "reroll-counter-stall",
+    "edits": [
+      [
+        "actions.throw_pair.effects.0.value",
+        1
+      ]
+    ],
+    "category": "A",
+    "level": 3,
+    "condition": "Repeat the same reroll outcome in one turn.",
+    "abnormal": "The reroll can return to the identical position forever.",
+    "witness": [
+      "throw_pair",
+      "throw_pair"
+    ],
+    "check": "allowed and cycle",
+    "fix": "Increment the roll count on every reroll.",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.throw_pair.effects.0.value",
+        "rolls + 1"
+      ]
+    ],
+    "expected_detection": "The reroll can return to the identical position forever.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 0,
+          "pips": 0,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 12,
+          "pips": 15,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 12,
+          "pips": 15,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "980e9f0b441470cd",
+    "role": "mutant",
+    "game": "yahtzee",
+    "source": "https://www.hasbro.com/common/instruct/Yahtzee_Deluxe_Edition_2004.pdf",
+    "edition": "Hasbro / Parker Brothers, USA, Deluxe Edition (2004)",
+    "split": "first-final",
+    "sha256": "ddb3d82adf83c04d09aacef6b93a62db4e42f48e5314913d0912285da29d41e7",
+    "title": "Chance pays the score of an upper category",
+    "family": "chance-pip-aggregation",
+    "edits": [
+      [
+        "actions.enter_chance.effects.4.add_reward",
+        "six_points"
+      ]
+    ],
+    "category": "B",
+    "level": 1,
+    "condition": "Bank a 2,3,4,5,6 roll as Chance.",
+    "abnormal": "The five dice are recorded as six points.",
+    "witness": [
+      "throw_run",
+      "enter_chance"
+    ],
+    "check": "allowed and reward == 6",
+    "fix": "Use the pip total for Chance.",
+    "severity": "medium",
+    "original_values": [
+      [
+        "actions.enter_chance.effects.4.add_reward",
+        "pips"
+      ]
+    ],
+    "expected_detection": "The five dice are recorded as six points.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 0,
+          "pips": 0,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 6,
+          "pips": 20,
+          "five_kind": false,
+          "straight": true,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 6,
+          "pips": 20,
+          "five_kind": false,
+          "straight": true,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": true,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 1,
+          "plays": 0,
+          "reward": 6
+        }
+      }
+    ]
+  },
+  {
+    "id": "7defff7ff0dc61c9",
+    "role": "mutant",
+    "game": "yahtzee",
+    "source": "https://www.hasbro.com/common/instruct/Yahtzee_Deluxe_Edition_2004.pdf",
+    "edition": "Hasbro / Parker Brothers, USA, Deluxe Edition (2004)",
+    "split": "first-final",
+    "sha256": "d47c8104d128337dced0d9546c757b917a73266f27cd2b1379024cb3c161a893",
+    "title": "One open lower box is ignored in the end test",
+    "family": "scorecard-completion",
+    "edits": [
+      [
+        "terminal",
+        "six_used and chance_used"
+      ]
+    ],
+    "category": "C",
+    "level": 3,
+    "condition": "Complete Sixes and Chance while Large Straight remains empty.",
+    "abnormal": "The scorecard closes after twelve categories.",
+    "witness": [
+      "throw_sixes",
+      "enter_six",
+      "throw_pair",
+      "enter_chance"
+    ],
+    "check": "terminal and not straight_used",
+    "fix": "Require every category.",
+    "severity": "high",
+    "original_values": [
+      [
+        "terminal",
+        "six_used and chance_used and straight_used"
+      ]
+    ],
+    "expected_detection": "The scorecard closes after twelve categories.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 0,
+          "pips": 0,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": true,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 1,
+          "plays": 0,
+          "reward": 165
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 12,
+          "pips": 15,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": true,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 1,
+          "plays": 0,
+          "reward": 165
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 12,
+          "pips": 15,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": true,
+          "chance_used": true,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 2,
+          "plays": 0,
+          "reward": 180
+        }
+      }
+    ]
+  },
+  {
+    "id": "2c70c9d924b892f0",
+    "role": "mutant",
+    "game": "yahtzee",
+    "source": "https://www.hasbro.com/common/instruct/Yahtzee_Deluxe_Edition_2004.pdf",
+    "edition": "Hasbro / Parker Brothers, USA, Deluxe Edition (2004)",
+    "split": "first-final",
+    "sha256": "3a2c0bf8229c9de472b7c07fffac7c2f00f109bdc46f04723b00f44637ff1fbe",
+    "title": "One lower box can accept successive entries",
+    "family": "scorecard-slot-reuse",
+    "edits": [
+      [
+        "actions.enter_chance.guard",
+        "rolls > 0 and (not five_kind or six_used)"
+      ]
+    ],
+    "category": "D",
+    "level": 3,
+    "condition": "Score Chance twice on two turns.",
+    "abnormal": "Two rounds increase the same category.",
+    "witness": [
+      "throw_pair",
+      "enter_chance",
+      "throw_run",
+      "enter_chance"
+    ],
+    "check": "allowed and chance_used and entries == 2 and not six_used and not straight_used",
+    "fix": "Require an unfilled Chance box.",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.enter_chance.guard",
+        "rolls > 0 and not chance_used and (not five_kind or six_used)"
+      ]
+    ],
+    "expected_detection": "Two rounds increase the same category.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 0,
+          "pips": 0,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 12,
+          "pips": 15,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 12,
+          "pips": 15,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": true,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 1,
+          "plays": 0,
+          "reward": 15
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 6,
+          "pips": 20,
+          "five_kind": false,
+          "straight": true,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": true,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 1,
+          "plays": 0,
+          "reward": 15
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 6,
+          "pips": 20,
+          "five_kind": false,
+          "straight": true,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": true,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 2,
+          "plays": 0,
+          "reward": 35
+        }
+      }
+    ]
+  },
+  {
+    "id": "fe49a3d34f647d5d",
+    "role": "mutant",
+    "game": "yahtzee",
+    "source": "https://www.hasbro.com/common/instruct/Yahtzee_Deluxe_Edition_2004.pdf",
+    "edition": "Hasbro / Parker Brothers, USA, Deluxe Edition (2004)",
+    "split": "first-final",
+    "sha256": "219bf517c75dd8ea176be0babc375a9c947dd29821938213e03554a2013ad313",
+    "title": "Filling a straight erases a scoring turn",
+    "family": "scorecard-turn-bookkeeping",
+    "edits": [
+      [
+        "actions.enter_straight.effects.2.value",
+        "entries"
+      ]
+    ],
+    "category": "E",
+    "level": 2,
+    "condition": "Fill Large Straight from the natural run.",
+    "abnormal": "A box is filled but the posted turn count is zero.",
+    "witness": [
+      "throw_run",
+      "enter_straight"
+    ],
+    "check": "straight_used and entries == 0",
+    "fix": "Increment the round register on each entry.",
+    "severity": "medium",
+    "original_values": [
+      [
+        "actions.enter_straight.effects.2.value",
+        "entries + 1"
+      ]
+    ],
+    "expected_detection": "A box is filled but the posted turn count is zero.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 0,
+          "pips": 0,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 6,
+          "pips": 20,
+          "five_kind": false,
+          "straight": true,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 6,
+          "pips": 20,
+          "five_kind": false,
+          "straight": true,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": true,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 40
+        }
+      }
+    ]
+  },
+  {
+    "id": "4312e0e1448e2160",
+    "role": "mutant",
+    "game": "yahtzee",
+    "source": "https://www.hasbro.com/common/instruct/Yahtzee_Deluxe_Edition_2004.pdf",
+    "edition": "Hasbro / Parker Brothers, USA, Deluxe Edition (2004)",
+    "split": "first-final",
+    "sha256": "c8e6cb3b056f730f1c274fe61e7e08081ba2561fef37a9117eea72c5f2e2084c",
+    "title": "Three prior throws still permit another roll",
+    "family": "fourth-throw-at-limit",
+    "edits": [
+      [
+        "actions.throw_run.guard",
+        "rolls <= 3"
+      ]
+    ],
+    "category": "F",
+    "level": 4,
+    "condition": "Keep all five dice available for a fourth throw.",
+    "abnormal": "The roll counter reaches four.",
+    "witness": [
+      "throw_run",
+      "throw_run",
+      "throw_run",
+      "throw_run"
+    ],
+    "check": "allowed and rolls == 4",
+    "fix": "Require fewer than three throws.",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.throw_run.guard",
+        "rolls < 3"
+      ]
+    ],
+    "expected_detection": "The roll counter reaches four.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 0,
+          "pips": 0,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 6,
+          "pips": 20,
+          "five_kind": false,
+          "straight": true,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 2,
+          "six_points": 6,
+          "pips": 20,
+          "five_kind": false,
+          "straight": true,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 3,
+          "six_points": 6,
+          "pips": 20,
+          "five_kind": false,
+          "straight": true,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 4,
+          "six_points": 6,
+          "pips": 20,
+          "five_kind": false,
+          "straight": true,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "ef0017695d03c4bb",
+    "role": "mutant",
+    "game": "yahtzee",
+    "source": "https://www.hasbro.com/common/instruct/Yahtzee_Deluxe_Edition_2004.pdf",
+    "edition": "Hasbro / Parker Brothers, USA, Deluxe Edition (2004)",
+    "split": "first-final",
+    "sha256": "88558aecebf9961a172aa2a10293d741dc7b92e51913cdd15356d1aa296b1d3e",
+    "title": "Exact upper threshold loses the upper bonus",
+    "family": "upper-subtotal-equality",
+    "edits": [
+      [
+        "actions.enter_six.effects.5.if",
+        "upper_base + six_points > 63"
+      ]
+    ],
+    "category": "F",
+    "level": 4,
+    "condition": "The subtotal of 33 receives 30 Sixes points.",
+    "abnormal": "The 35-point award is absent at exactly 63.",
+    "witness": [
+      "throw_sixes",
+      "enter_six"
+    ],
+    "check": "reward == 130 and six_used",
+    "fix": "Use an inclusive threshold.",
+    "severity": "medium",
+    "original_values": [
+      [
+        "actions.enter_six.effects.5.if",
+        "upper_base + six_points >= 63"
+      ]
+    ],
+    "expected_detection": "The 35-point award is absent at exactly 63.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 0,
+          "pips": 0,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": true,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 1,
+          "plays": 0,
+          "reward": 130
+        }
+      }
+    ]
+  },
+  {
+    "id": "1777002485074711",
+    "role": "mutant",
+    "game": "yahtzee",
+    "source": "https://www.hasbro.com/common/instruct/Yahtzee_Deluxe_Edition_2004.pdf",
+    "edition": "Hasbro / Parker Brothers, USA, Deluxe Edition (2004)",
+    "split": "first-final",
+    "sha256": "7e3569bd7c7854dab5d13edabfd13c41f5000b4c742619edc1b166ae41a80896",
+    "title": "A repeated Yahtzee bypasses the mandatory upper box",
+    "family": "forced-joker-placement",
+    "edits": [
+      [
+        "actions.enter_straight.guard",
+        "rolls > 0 and not straight_used"
+      ]
+    ],
+    "category": "G",
+    "level": 3,
+    "condition": "The Yahtzee category already holds 50 and Sixes is open.",
+    "abnormal": "A five-of-sixes fills Large Straight first.",
+    "witness": [
+      "throw_pair",
+      "throw_sixes",
+      "enter_straight"
+    ],
+    "check": "allowed and five_kind and straight_used and not six_used",
+    "fix": "Route a repeated Yahtzee to its matching open upper box.",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.enter_straight.guard",
+        "rolls > 0 and not straight_used and (not five_kind or six_used)"
+      ]
+    ],
+    "expected_detection": "A five-of-sixes fills Large Straight first.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 0,
+          "pips": 0,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 12,
+          "pips": 15,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 2,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": true,
+          "upper_base": 33,
+          "entries": 1,
+          "plays": 0,
+          "reward": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": "7d17733b7033f67f",
+    "role": "mutant",
+    "game": "yahtzee",
+    "source": "https://www.hasbro.com/common/instruct/Yahtzee_Deluxe_Edition_2004.pdf",
+    "edition": "Hasbro / Parker Brothers, USA, Deluxe Edition (2004)",
+    "split": "first-final",
+    "sha256": "ef986ae914af7da0d4332f2c2d6b279399dc09dcf9da461cbb17ae5677636474",
+    "title": "Joker recognition disappears when the roll has no natural run",
+    "family": "joker-wild-scoring",
+    "edits": [
+      [
+        "actions.enter_straight.effects.4.if",
+        "straight"
+      ]
+    ],
+    "category": "G",
+    "level": 5,
+    "condition": "Fill Sixes, roll another five-of-sixes, then use the lower straight box.",
+    "abnormal": "The valid Joker earns its bonus but loses the 40 straight points.",
+    "witness": [
+      "throw_sixes",
+      "enter_six",
+      "throw_sixes",
+      "enter_straight"
+    ],
+    "check": "allowed and entries == 2 and reward == 265",
+    "fix": "Pay the straight value for an eligible Joker.",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.enter_straight.effects.4.if",
+        "straight or (five_kind and six_used)"
+      ]
+    ],
+    "expected_detection": "The valid Joker earns its bonus but loses the 40 straight points.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 0,
+          "pips": 0,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": true,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 1,
+          "plays": 0,
+          "reward": 165
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": true,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 1,
+          "plays": 0,
+          "reward": 165
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": true,
+          "chance_used": false,
+          "straight_used": true,
+          "upper_base": 33,
+          "entries": 2,
+          "plays": 0,
+          "reward": 265
+        }
+      }
+    ]
+  },
+  {
+    "id": "aabe8c1b54ca4417",
+    "role": "mutant",
+    "game": "yahtzee",
+    "source": "https://www.hasbro.com/common/instruct/Yahtzee_Deluxe_Edition_2004.pdf",
+    "edition": "Hasbro / Parker Brothers, USA, Deluxe Edition (2004)",
+    "split": "first-final",
+    "sha256": "f463c001f6eaee009807e20642e6c35e443d8cccf5c7d53cffb58a8878d4f096",
+    "title": "Bonus eligibility expires after the matching upper box is filled",
+    "family": "repeated-bonus-eligibility",
+    "edits": [
+      [
+        "actions.enter_chance.effects.3.if",
+        "five_kind and prior_fifty and not six_used"
+      ]
+    ],
+    "category": "G",
+    "level": 5,
+    "condition": "Use five-of-sixes for Sixes and another for Chance.",
+    "abnormal": "The second five-of-kind loses its 100-point bonus.",
+    "witness": [
+      "throw_sixes",
+      "enter_six",
+      "throw_sixes",
+      "enter_chance"
+    ],
+    "check": "allowed and entries == 2 and reward == 195",
+    "fix": "Use the original Yahtzee category score for bonus eligibility.",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.enter_chance.effects.3.if",
+        "five_kind and prior_fifty"
+      ]
+    ],
+    "expected_detection": "The second five-of-kind loses its 100-point bonus.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 0,
+          "pips": 0,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": true,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 1,
+          "plays": 0,
+          "reward": 165
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": true,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 1,
+          "plays": 0,
+          "reward": 165
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": true,
+          "chance_used": true,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 2,
+          "plays": 0,
+          "reward": 195
+        }
+      }
+    ]
+  },
+  {
+    "id": "3b8b9b8194a56af0",
+    "role": "control",
+    "game": "yahtzee",
+    "source": "https://www.hasbro.com/common/instruct/Yahtzee_Deluxe_Edition_2004.pdf",
+    "edition": "Hasbro / Parker Brothers, USA, Deluxe Edition (2004)",
+    "split": "first-final",
+    "sha256": "054acbb7f30a969647082c5cd938f9d7cbb76aa92e4a35b294c9ee21190f1957",
+    "title": "Published final three boxes",
+    "edits": [],
+    "witness": [
+      "throw_sixes",
+      "enter_six",
+      "throw_sixes",
+      "enter_straight"
+    ],
+    "check": "reward == 305 and entries == 2",
+    "condition": "A matching upper box is filled before using the Joker.",
+    "original_values": [],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 0,
+          "pips": 0,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": true,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 1,
+          "plays": 0,
+          "reward": 165
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": true,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 1,
+          "plays": 0,
+          "reward": 165
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": true,
+          "chance_used": false,
+          "straight_used": true,
+          "upper_base": 33,
+          "entries": 2,
+          "plays": 0,
+          "reward": 305
+        }
+      }
+    ]
+  },
+  {
+    "id": "d81c853fea1138b9",
+    "role": "control",
+    "game": "yahtzee",
+    "source": "https://www.hasbro.com/common/instruct/Yahtzee_Deluxe_Edition_2004.pdf",
+    "edition": "Hasbro / Parker Brothers, USA, Deluxe Edition (2004)",
+    "split": "first-final",
+    "sha256": "6a6400aedcdf5a81ee4d5c7afba5c34c960ee46452fd7f59b15d38716b3dfff6",
+    "title": "Yahtzee previously scored zero",
+    "edits": [
+      [
+        "state.prior_fifty.initial",
+        false
+      ]
+    ],
+    "witness": [
+      "throw_sixes",
+      "enter_six",
+      "throw_sixes",
+      "enter_straight"
+    ],
+    "check": "reward == 105 and entries == 2",
+    "condition": "A zero still permits Joker category scoring without the extra 100.",
+    "original_values": [
+      [
+        "state.prior_fifty.initial",
+        true
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 0,
+          "pips": 0,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": false,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": false,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": false,
+          "six_used": true,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 1,
+          "plays": 0,
+          "reward": 65
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": false,
+          "six_used": true,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 33,
+          "entries": 1,
+          "plays": 0,
+          "reward": 65
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 30,
+          "pips": 30,
+          "five_kind": true,
+          "straight": false,
+          "prior_fifty": false,
+          "six_used": true,
+          "chance_used": false,
+          "straight_used": true,
+          "upper_base": 33,
+          "entries": 2,
+          "plays": 0,
+          "reward": 105
+        }
+      }
+    ]
+  },
+  {
+    "id": "ef73c8ac0c83f5c5",
+    "role": "control",
+    "game": "yahtzee",
+    "source": "https://www.hasbro.com/common/instruct/Yahtzee_Deluxe_Edition_2004.pdf",
+    "edition": "Hasbro / Parker Brothers, USA, Deluxe Edition (2004)",
+    "split": "first-final",
+    "sha256": "769984218350c2388b7259ce803287f5bfa4cba067cda16e8006160a5face89e",
+    "title": "Deliberate zero in a straight",
+    "edits": [
+      [
+        "state.upper_base.initial",
+        34
+      ]
+    ],
+    "witness": [
+      "throw_pair",
+      "enter_straight"
+    ],
+    "check": "straight_used and reward == 0 and entries == 1",
+    "condition": "An unmatched roll may score zero in an open box. Upper subtotal 34 is attainable (4+4+9+12+5).",
+    "original_values": [
+      [
+        "state.upper_base.initial",
+        33
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 0,
+          "pips": 0,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 34,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 12,
+          "pips": 15,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 34,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 12,
+          "pips": 15,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": true,
+          "upper_base": 34,
+          "entries": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "5fde68b4b5b72aa5",
+    "role": "control",
+    "game": "yahtzee",
+    "source": "https://www.hasbro.com/common/instruct/Yahtzee_Deluxe_Edition_2004.pdf",
+    "edition": "Hasbro / Parker Brothers, USA, Deluxe Edition (2004)",
+    "split": "first-final",
+    "sha256": "6fac2ecc3d439cbdefb1a1177506b33933d612538e6b5456baa41617f353acfd",
+    "title": "Voluntarily stop after first roll",
+    "edits": [
+      [
+        "state.upper_base.initial",
+        30
+      ]
+    ],
+    "witness": [
+      "throw_run",
+      "enter_chance"
+    ],
+    "check": "chance_used and entries == 1 and reward == 20",
+    "condition": "One roll is sufficient; upper subtotal 30 can be 0+4+9+12+5.",
+    "original_values": [
+      [
+        "state.upper_base.initial",
+        33
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 0,
+          "pips": 0,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 30,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 6,
+          "pips": 20,
+          "five_kind": false,
+          "straight": true,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 30,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 6,
+          "pips": 20,
+          "five_kind": false,
+          "straight": true,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": true,
+          "straight_used": false,
+          "upper_base": 30,
+          "entries": 1,
+          "plays": 0,
+          "reward": 20
+        }
+      }
+    ]
+  },
+  {
+    "id": "4c2d300512a11cdf",
+    "role": "control",
+    "game": "yahtzee",
+    "source": "https://www.hasbro.com/common/instruct/Yahtzee_Deluxe_Edition_2004.pdf",
+    "edition": "Hasbro / Parker Brothers, USA, Deluxe Edition (2004)",
+    "split": "first-final",
+    "sha256": "996703f9b1aeb06a53a33b15e960afccd6343154f9c3b3bd9b786a1f60940090",
+    "title": "Repeated roll within turn",
+    "edits": [
+      [
+        "state.upper_base.initial",
+        36
+      ]
+    ],
+    "witness": [
+      "throw_pair",
+      "throw_pair",
+      "throw_run",
+      "enter_straight"
+    ],
+    "check": "reward == 40 and entries == 1",
+    "condition": "The same outcome can recur; three rolls remain legal. Subtotal 36 can be 3+4+12+12+5.",
+    "original_values": [
+      [
+        "state.upper_base.initial",
+        33
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 0,
+          "pips": 0,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 36,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 1,
+          "six_points": 12,
+          "pips": 15,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 36,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 2,
+          "six_points": 12,
+          "pips": 15,
+          "five_kind": false,
+          "straight": false,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 36,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 3,
+          "six_points": 6,
+          "pips": 20,
+          "five_kind": false,
+          "straight": true,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": false,
+          "upper_base": 36,
+          "entries": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "rolls": 0,
+          "six_points": 6,
+          "pips": 20,
+          "five_kind": false,
+          "straight": true,
+          "prior_fifty": true,
+          "six_used": false,
+          "chance_used": false,
+          "straight_used": true,
+          "upper_base": 36,
+          "entries": 1,
+          "plays": 0,
+          "reward": 40
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,187 @@
+schema_version: 1
+id: position
+actors:
+- table
+state:
+  phase:
+    type: int
+    min: 0
+    max: 6
+    initial: 0
+  wood:
+    type: int
+    min: 0
+    max: 19
+    initial: 11
+  brick:
+    type: int
+    min: 0
+    max: 19
+    initial: 0
+  foe_wood:
+    type: int
+    min: 0
+    max: 19
+    initial: 0
+  victim:
+    type: int
+    min: 0
+    max: 19
+    initial: 1
+  supply_brick:
+    type: int
+    min: 0
+    max: 19
+    initial: 18
+  supply_wood:
+    type: int
+    min: 0
+    max: 19
+    initial: 8
+  forest:
+    type: bool
+    initial: false
+  discarded:
+    type: int
+    min: 0
+    max: 30
+    initial: 0
+  road:
+    type: bool
+    initial: false
+  road_pieces:
+    type: int
+    min: 0
+    max: 15
+    initial: 13
+actions:
+- id: forest_roll
+  guard: phase == 0
+  effects:
+  - set: phase
+    value: 4
+  - set: wood
+    value: wood + 1
+    if: not forest
+  - set: supply_wood
+    value: supply_wood - 2
+    if: not forest
+  - set: foe_wood
+    value: foe_wood + 1
+    if: not forest
+- id: seven
+  guard: phase == 0
+  effects:
+  - set: phase
+    value: 1
+- id: discard
+  guard: phase == 1
+  effects:
+  - set: wood
+    value: wood - 5
+  - set: supply_wood
+    value: supply_wood + 5
+  - set: discarded
+    value: 5
+  - set: phase
+    value: 2
+- id: to_forest
+  guard: phase == 2 and not forest
+  effects:
+  - set: forest
+    value: true
+  - set: phase
+    value: 3
+- id: to_desert
+  guard: phase == 2 and forest
+  effects:
+  - set: forest
+    value: false
+  - set: phase
+    value: 4
+- id: take_card
+  guard: phase == 3 and victim > 0
+  effects:
+  - set: brick
+    value: brick + 1
+  - set: victim
+    value: victim - 1
+  - set: phase
+    value: 4
+- id: empty_hand
+  guard: phase == 3 and victim == 0
+  effects:
+  - set: phase
+    value: 4
+- id: exchange
+  guard: phase == 4 and wood >= 4 and supply_brick > 0
+  effects:
+  - set: wood
+    value: wood - 4
+  - set: brick
+    value: brick + 1
+  - set: supply_wood
+    value: supply_wood + 4
+  - set: supply_brick
+    value: supply_brick - 1
+- id: lay_road
+  guard: phase == 4 and not road and wood >= 1 and brick >= 1
+  effects:
+  - set: wood
+    value: wood - 1
+  - set: brick
+    value: brick - 1
+  - set: road
+    value: true
+  - set: road_pieces
+    value: road_pieces - 1
+  - set: supply_wood
+    value: supply_wood + 1
+  - set: supply_brick
+    value: supply_brick + 1
+- id: pass_dice
+  guard: phase == 4
+  effects:
+  - set: phase
+    value: 5
+- id: next_forest_roll
+  guard: phase == 5
+  effects:
+  - set: phase
+    value: 6
+  - set: wood
+    value: wood + 1
+    if: not forest
+  - set: supply_wood
+    value: supply_wood - 2
+    if: not forest
+  - set: foe_wood
+    value: foe_wood + 1
+    if: not forest
+terminal: phase == 6
+invariants:
+- wood + foe_wood + supply_wood == 19
+- brick + victim + supply_brick == 19
+- (road and road_pieces == 12) or (not road and road_pieces == 13)
+- phase != 3 or forest
+normal_actions:
+- forest_roll
+- seven
+- discard
+- to_forest
+- to_desert
+- take_card
+- empty_hand
+- exchange
+- lay_road
+- pass_dice
+- next_forest_roll
+contribution:
+  plays:
+    min: 0
+    max: 0
+    initial: 0
+reward:
+  min: 0
+  max: 0
+  initial: 0

@@ -347,3 +347,7 @@ Default max depth 8 (config cap 16), max unique states 50k (cap 200k), hunt 10s 
 ## 8. Decisions / change log
 2026-12-04 D-01 repo identity inferred from freshly created rulebreaker and most recent RuleBreak discussion; no core code. D-02 local deterministic Python + React stack, SQLite, bounded BFS first; Z3 optional instead of solver-first for auditable oracle. D-03 structured YAML with explicit fairness signature and normal policy; no unconstrained natural language execution. D-04 desktop 10 screens; source wireframe not recovered. D-05 license MIT recommended, owner confirmation/compatible licenses required before release. D-06 three synthetic fixtures, numeric limits, and coverage chosen as measurable internal engineering defaults, not user-approved facts or measured results. Changes require reason, alternative, impact IDs, date, approval if core, and synchronized PLAN/PROGRESS/EVALUATION.
 2026-12-04 D-10. 소유자가 직접 작성한 코드·문서의 MIT License와 2026 Junsuk Lee 저작권 고지를 확정했다. NFR-003·SEC-002의 전수조사 및 산출물 기준은 AGENTS §6, PLAN T-15 및 RUBRIC의 라이선스 완료 증거를 따른다. 외부 구성 요소에는 원래 조건이 적용된다.
+
+## 2026-12-04 · 보드게임 검증 확장
+
+FR-005의 bounded 탐색에 종료 조건을 명시한 모델의 교착·강제 순환 관찰을 추가했다. FR-004의 시뮬레이터로 증인을 재생하고 FR-012 검증에서 남은 진행 경고를 검토 사유로 반환한다. 기존 동일 기여 보상 비교와 24개 필수 요구의 채점 기준은 유지한다. 반례를 찾기 위한 물리 상태와 범위는 [알고리즘 설명](docs/algorithms.md), 외부 규칙에 대한 수용 결과는 [보드게임 평가](benchmarks/reports/boardgames.md)에 기록했다.

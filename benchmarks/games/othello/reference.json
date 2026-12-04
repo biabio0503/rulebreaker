@@ -1,0 +1,20 @@
+{
+  "slug": "othello",
+  "name": "Othello",
+  "split": "dev",
+  "source": "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english",
+  "edition": "World Othello Federation, English official rules, unnumbered web edition (consulted 2026-12-04)",
+  "sections": "Setup and rules 1–8.",
+  "mapping": {
+    "Entry": "From the standard four discs with Black to move (D4/E5 white), play d3 c3 c4 c5 b3 c2 b5 d2 f5 d6 c7 a5 b4 c6 b6 g5 f4 a7 h6 b7 b1 g4 d1 a4 b2 e7 b8 d8 h4 c1 d7 e2 f1 h5 f7 c8 a6 g3 a3 e6 h2 g2 h3 f8 e1 g1 e8 f6 f3 a2 f2 a8 h1 e3 g7 h7 g6.",
+    "Outflank / flip": "The generator enumerates up to eight rays on the complete 8×8 board. Each grounded action records its source position, flips, both counts, and occupancy.",
+    "Pass / conclusion": "A single forced pass changes side. No placement for either color ends immediately. Winner compares facing discs."
+  },
+  "limits": [
+    "Exact continuations for three vacant squares in a reachable late position. Layout IDs distinguish complete positions and side. Transition lookup specializes this board; it is not a full-opening engine or a tournament clock."
+  ],
+  "prose_inputs": [
+    "If neither player can make a capturing placement, end the game.",
+    "두 선수 모두 상대 돌을 뒤집는 착수를 할 수 없으면 경기가 끝납니다."
+  ]
+}

@@ -1,0 +1,1658 @@
+[
+  {
+    "id": "6e8c3d24da432ecf",
+    "role": "mutant",
+    "game": "mancala",
+    "source": "https://www.hasbro.com/common/instruct/BE3C134F-D56F-E112-4024DF451E0337E2.pdf",
+    "edition": "Cranium Grab & Go Mancala Mania, USeng01 (2006), traditional game",
+    "split": "first-final",
+    "sha256": "5370012ec52bfa90dbbc9d63e10ebb6e42a674d93d502f591faf307679fdd1e0",
+    "title": "Ordinary sow can pass without touching a stone",
+    "family": "sowing-null-move",
+    "edits": [
+      [
+        "actions.s2_1_sow.effects",
+        []
+      ]
+    ],
+    "category": "A",
+    "level": 2,
+    "condition": "Choose the occupied third southern pit.",
+    "abnormal": "Neither turn nor board advances, so the same choice remains legal.",
+    "witness": [
+      "s2_1_sow",
+      "s2_1_sow"
+    ],
+    "check": "allowed and cycle and turn == 0",
+    "fix": "Lift the entire source pit, distribute, and yield the turn.",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.s2_1_sow.effects",
+        [
+          {
+            "set": "s2",
+            "value": 0
+          },
+          {
+            "set": "s3",
+            "value": "s3 + 1"
+          },
+          {
+            "set": "turn",
+            "value": 1
+          }
+        ]
+      ]
+    ],
+    "expected_detection": "Neither turn nor board advances, so the same choice remains legal.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "8e45412abe23fdd9",
+    "role": "mutant",
+    "game": "mancala",
+    "source": "https://www.hasbro.com/common/instruct/BE3C134F-D56F-E112-4024DF451E0337E2.pdf",
+    "edition": "Cranium Grab & Go Mancala Mania, USeng01 (2006), traditional game",
+    "split": "first-final",
+    "sha256": "d0dd92beca4c833b705d195eae72072c3bee8500e2288e72e44474ca1eea530c",
+    "title": "Captured stones stay on the opponent's row",
+    "family": "capture-source-not-cleared",
+    "edits": [
+      [
+        "actions.s0_1_take.effects.3.value",
+        "n4"
+      ]
+    ],
+    "category": "B",
+    "level": 1,
+    "condition": "The last seed drops in empty s1 opposite three northern seeds.",
+    "abnormal": "South banks four while the northern pile is still playable.",
+    "witness": [
+      "s0_1_take"
+    ],
+    "check": "south_home == 22 and n4 == 3",
+    "fix": "Clear the opposite pit atomically with the transfer.",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.s0_1_take.effects.3.value",
+        0
+      ]
+    ],
+    "expected_detection": "South banks four while the northern pile is still playable.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 0,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 22,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "034bdbceb2153519",
+    "role": "mutant",
+    "game": "mancala",
+    "source": "https://www.hasbro.com/common/instruct/BE3C134F-D56F-E112-4024DF451E0337E2.pdf",
+    "edition": "Cranium Grab & Go Mancala Mania, USeng01 (2006), traditional game",
+    "split": "first-final",
+    "sha256": "03cd8d32c6463af8ffb18d6088977344e88e04858cfaf039ccd667eab47260a8",
+    "title": "Half the supply prematurely closes the game",
+    "family": "half-supply-end",
+    "edits": [
+      [
+        "terminal",
+        "((s0 + s1 + s2 + s3 + s4 + s5 == 0) or (n0 + n1 + n2 + n3 + n4 + n5 == 0)) or north_home >= 24"
+      ]
+    ],
+    "category": "C",
+    "level": 4,
+    "condition": "North banks exactly 24 while both players have playable pits.",
+    "abnormal": "Remaining southern sowing choices disappear.",
+    "witness": [
+      "s3_1_sow",
+      "n2_1_take"
+    ],
+    "check": "terminal and n4 > 0 and s4 > 0",
+    "fix": "Apply this edition's empty-side condition.",
+    "severity": "high",
+    "original_values": [
+      [
+        "terminal",
+        "(s0 + s1 + s2 + s3 + s4 + s5 == 0) or (n0 + n1 + n2 + n3 + n4 + n5 == 0)"
+      ]
+    ],
+    "expected_detection": "Remaining southern sowing choices disappear.",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 0,
+          "s4": 2,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 2,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 24,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "bc8f84c8a91d16a6",
+    "role": "mutant",
+    "game": "mancala",
+    "source": "https://www.hasbro.com/common/instruct/BE3C134F-D56F-E112-4024DF451E0337E2.pdf",
+    "edition": "Cranium Grab & Go Mancala Mania, USeng01 (2006), traditional game",
+    "split": "first-final",
+    "sha256": "05a127dd95c7cc55c7f9ad43752444bbe58f206093c35841eeec1904fd1099d0",
+    "title": "Northern player moves during the southern turn",
+    "family": "wrong-side-pick",
+    "edits": [
+      [
+        "actions.n4_3_sow.guard",
+        "n4 == 3"
+      ]
+    ],
+    "category": "D",
+    "level": 1,
+    "condition": "The fifth northern pit is occupied before South has played.",
+    "abnormal": "North takes the opening move from the checkpoint.",
+    "witness": [
+      "n4_3_sow"
+    ],
+    "check": "allowed and prev_turn == 0 and n4 == 0",
+    "fix": "Enforce the active side when picking.",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.n4_3_sow.guard",
+        "turn == 1 and n4 == 3"
+      ]
+    ],
+    "expected_detection": "North takes the opening move from the checkpoint.",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 2,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 0,
+          "n5": 1,
+          "north_home": 23,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "524c2c278ca08e63",
+    "role": "mutant",
+    "game": "mancala",
+    "source": "https://www.hasbro.com/common/instruct/BE3C134F-D56F-E112-4024DF451E0337E2.pdf",
+    "edition": "Cranium Grab & Go Mancala Mania, USeng01 (2006), traditional game",
+    "split": "first-final",
+    "sha256": "70db6a86142d433f4a2d83feee25ea2874ce4a5bc7886a722d3a952fd56b8081",
+    "title": "Sowing continues after the other row empties",
+    "family": "empty-row-continuation",
+    "edits": [
+      [
+        "terminal",
+        "(s0 + s1 + s2 + s3 + s4 + s5 == 0) and (n0 + n1 + n2 + n3 + n4 + n5 == 0)"
+      ]
+    ],
+    "category": "E",
+    "level": 3,
+    "condition": "South captures three stones and North then empties its row.",
+    "abnormal": "South distributes stones even though the game has ended.",
+    "witness": [
+      "s0_1_take",
+      "n2_1_take",
+      "s3_1_sow"
+    ],
+    "check": "allowed and s4 == 2 and n2 == 0 and n4 == 0",
+    "fix": "End when either row empties.",
+    "severity": "high",
+    "original_values": [
+      [
+        "terminal",
+        "(s0 + s1 + s2 + s3 + s4 + s5 == 0) or (n0 + n1 + n2 + n3 + n4 + n5 == 0)"
+      ]
+    ],
+    "expected_detection": "South distributes stones even though the game has ended.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 0,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 22,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 0,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 0,
+          "s1": 0,
+          "s2": 0,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 22,
+          "n0": 0,
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 0,
+          "n5": 0,
+          "north_home": 24,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 0,
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 2,
+          "s5": 0,
+          "south_home": 22,
+          "n0": 0,
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 0,
+          "n5": 0,
+          "north_home": 24,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "24927392878f3136",
+    "role": "mutant",
+    "game": "mancala",
+    "source": "https://www.hasbro.com/common/instruct/BE3C134F-D56F-E112-4024DF451E0337E2.pdf",
+    "edition": "Cranium Grab & Go Mancala Mania, USeng01 (2006), traditional game",
+    "split": "first-final",
+    "sha256": "1f2cbf26c5d47b420df6bed1be726a82fb11cc5da8cab3cf002d20e34e0b3d77",
+    "title": "An empty opposite pit suppresses the legal single capture",
+    "family": "empty-opposite-capture",
+    "edits": [
+      [
+        "actions.s4_1_take.guard",
+        "turn == 0 and s4 == 1 and s5 == 0 and n0 > 0"
+      ]
+    ],
+    "category": "F",
+    "level": 4,
+    "condition": "Last seed goes into empty s5 with n0 empty.",
+    "abnormal": "A legal one-stone capture is unavailable.",
+    "witness": [
+      "s4_1_take"
+    ],
+    "check": "not allowed and s4 == 1",
+    "fix": "Keep the edition's empty-opposite capture.",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.s4_1_take.guard",
+        "turn == 0 and s4 == 1 and s5 == 0"
+      ]
+    ],
+    "expected_detection": "A legal one-stone capture is unavailable.",
+    "reference_decisions": [
+      false
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "118d953c28ee2fda",
+    "role": "mutant",
+    "game": "mancala",
+    "source": "https://www.hasbro.com/common/instruct/BE3C134F-D56F-E112-4024DF451E0337E2.pdf",
+    "edition": "Cranium Grab & Go Mancala Mania, USeng01 (2006), traditional game",
+    "split": "first-final",
+    "sha256": "aba3c3813ec655523c0beb0334e5c60c0cf8517b2a3aa29ef3ccfa0ac72e650d",
+    "title": "One sow leaves a stone in its source pit",
+    "family": "two-seed-pickup",
+    "edits": [
+      [
+        "actions.s0_2_sow.effects.0.value",
+        1
+      ]
+    ],
+    "category": "B",
+    "level": 3,
+    "condition": "North sows across the end of the board, leaving two in s0; South sows both.",
+    "abnormal": "The destination pits and source together gain an extra seed.",
+    "witness": [
+      "s3_1_sow",
+      "n4_3_sow",
+      "s0_2_sow"
+    ],
+    "check": "allowed and s0 == 1 and s2 == 2",
+    "fix": "Empty the entire selected pit.",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.s0_2_sow.effects.0.value",
+        0
+      ]
+    ],
+    "expected_detection": "The destination pits and source together gain an extra seed.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 0,
+          "s4": 2,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 2,
+          "s1": 0,
+          "s2": 1,
+          "s3": 0,
+          "s4": 2,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 0,
+          "n5": 1,
+          "north_home": 23,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 1,
+          "s1": 1,
+          "s2": 2,
+          "s3": 0,
+          "s4": 2,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 0,
+          "n5": 1,
+          "north_home": 23,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "56ca7f1dbb1e2724",
+    "role": "mutant",
+    "game": "mancala",
+    "source": "https://www.hasbro.com/common/instruct/BE3C134F-D56F-E112-4024DF451E0337E2.pdf",
+    "edition": "Cranium Grab & Go Mancala Mania, USeng01 (2006), traditional game",
+    "split": "first-final",
+    "sha256": "0a71a2cb6838a1d38e619e56787c473c9c38b82da2efe2fc20d39edcab4a6f55",
+    "title": "A crossing move earns another northern turn",
+    "family": "passing-home-extra-go",
+    "edits": [
+      [
+        "actions.n4_3_sow.effects.4.value",
+        1
+      ]
+    ],
+    "category": "G",
+    "level": 4,
+    "condition": "North passes through its store and deposits its last seed on the southern side; then it immediately sows again.",
+    "abnormal": "The intermediate store deposit incorrectly enables another northern move.",
+    "witness": [
+      "s3_1_sow",
+      "n4_3_sow",
+      "n5_1_sow"
+    ],
+    "check": "allowed and turn == 1 and north_home == 24",
+    "fix": "Determine the next player from the last destination.",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.n4_3_sow.effects.4.value",
+        0
+      ]
+    ],
+    "expected_detection": "The intermediate store deposit incorrectly enables another northern move.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 0,
+          "s4": 2,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 2,
+          "s1": 0,
+          "s2": 1,
+          "s3": 0,
+          "s4": 2,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 0,
+          "n5": 1,
+          "north_home": 23,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 2,
+          "s1": 0,
+          "s2": 1,
+          "s3": 0,
+          "s4": 2,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 0,
+          "n5": 0,
+          "north_home": 24,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "66a9bcc7df6775ff",
+    "role": "mutant",
+    "game": "mancala",
+    "source": "https://www.hasbro.com/common/instruct/BE3C134F-D56F-E112-4024DF451E0337E2.pdf",
+    "edition": "Cranium Grab & Go Mancala Mania, USeng01 (2006), traditional game",
+    "split": "first-final",
+    "sha256": "38bdede4440b8bc0bf7681b6ee4530189de60998d8039fdb6f162ed7f27cfcf4",
+    "title": "Capture takes stones from the adjacent northern pit",
+    "family": "opposite-pit-orientation",
+    "edits": [
+      [
+        "actions.s2_1_take.effects",
+        [
+          {
+            "set": "s2",
+            "value": 0
+          },
+          {
+            "set": "s3",
+            "value": 0
+          },
+          {
+            "set": "south_home",
+            "value": "south_home + n3 + 1"
+          },
+          {
+            "set": "n3",
+            "value": 0
+          },
+          {
+            "set": "turn",
+            "value": 1
+          }
+        ]
+      ]
+    ],
+    "category": "G",
+    "level": 5,
+    "condition": "South empties s3, North distributes, and South's last stone now lands in s3 opposite n2.",
+    "abnormal": "The orientation error captures from n3 and leaves the actual opposing stone in place.",
+    "witness": [
+      "s3_1_sow",
+      "n4_3_sow",
+      "s2_1_take"
+    ],
+    "check": "allowed and n2 == 1 and south_home == 19",
+    "fix": "Mirror the landing pit across the rows before transferring the stones.",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.s2_1_take.effects",
+        [
+          {
+            "set": "s2",
+            "value": 0
+          },
+          {
+            "set": "s3",
+            "value": 0
+          },
+          {
+            "set": "south_home",
+            "value": "south_home + n2 + 1"
+          },
+          {
+            "set": "n2",
+            "value": 0
+          },
+          {
+            "set": "turn",
+            "value": 1
+          }
+        ]
+      ]
+    ],
+    "expected_detection": "The orientation error captures from n3 and leaves the actual opposing stone in place.",
+    "reference_decisions": [
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 0,
+          "s4": 2,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 2,
+          "s1": 0,
+          "s2": 1,
+          "s3": 0,
+          "s4": 2,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 0,
+          "n5": 1,
+          "north_home": 23,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 2,
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 2,
+          "s5": 0,
+          "south_home": 19,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 0,
+          "n5": 1,
+          "north_home": 23,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "6c6cac217f748d38",
+    "role": "mutant",
+    "game": "mancala",
+    "source": "https://www.hasbro.com/common/instruct/BE3C134F-D56F-E112-4024DF451E0337E2.pdf",
+    "edition": "Cranium Grab & Go Mancala Mania, USeng01 (2006), traditional game",
+    "split": "first-final",
+    "sha256": "f387e330ef282733cd6167a816219be822833775effbea41c2a67725848cfc87",
+    "title": "An extra southern move disappears mid-sequence",
+    "family": "home-landing-chain",
+    "edits": [
+      [
+        "actions.s4_2_sow.effects.3.value",
+        1
+      ]
+    ],
+    "category": "G",
+    "level": 5,
+    "condition": "Build two seeds in s4, survive a northern capture and land the last seed in the southern store.",
+    "abnormal": "North can intervene between two consecutive southern home landings.",
+    "witness": [
+      "s3_1_sow",
+      "n2_1_take",
+      "s4_2_sow",
+      "n4_3_sow"
+    ],
+    "check": "allowed and n4 == 0 and s5 == 1",
+    "fix": "Retain the active side after landing the final seed in its store.",
+    "severity": "high",
+    "original_values": [
+      [
+        "actions.s4_2_sow.effects.3.value",
+        0
+      ]
+    ],
+    "expected_detection": "North can intervene between two consecutive southern home landings.",
+    "reference_decisions": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 0,
+          "s4": 2,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 2,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 24,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 1,
+          "south_home": 19,
+          "n0": 0,
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 24,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 2,
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 1,
+          "south_home": 19,
+          "n0": 0,
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 0,
+          "n5": 1,
+          "north_home": 25,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "0de634591f62fc8e",
+    "role": "control",
+    "game": "mancala",
+    "source": "https://www.hasbro.com/common/instruct/BE3C134F-D56F-E112-4024DF451E0337E2.pdf",
+    "edition": "Cranium Grab & Go Mancala Mania, USeng01 (2006), traditional game",
+    "split": "first-final",
+    "sha256": "81800903e5588775b68c4cb7d022c06e310e2f67f91c11c8e17568708d7de32e",
+    "title": "Starting position's legal capture",
+    "edits": [],
+    "witness": [
+      "s0_1_take"
+    ],
+    "check": "south_home == 22 and n4 == 0 and turn == 1",
+    "condition": "Bank the landing seed and all three opposite stones.",
+    "original_values": [],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 0,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 22,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 0,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "6e91ef62f8eec33f",
+    "role": "control",
+    "game": "mancala",
+    "source": "https://www.hasbro.com/common/instruct/BE3C134F-D56F-E112-4024DF451E0337E2.pdf",
+    "edition": "Cranium Grab & Go Mancala Mania, USeng01 (2006), traditional game",
+    "split": "first-final",
+    "sha256": "63ac2711ad0ddc211a58894653dd36b684dfb41d17454bf933af6f1442ef23f9",
+    "title": "Legal consecutive home landings",
+    "edits": [
+      [
+        "state.s2.initial",
+        0
+      ],
+      [
+        "state.s3.initial",
+        0
+      ],
+      [
+        "state.s4.initial",
+        2
+      ],
+      [
+        "state.n2.initial",
+        0
+      ],
+      [
+        "state.north_home.initial",
+        24
+      ]
+    ],
+    "witness": [
+      "s4_2_sow",
+      "s5_1_sow"
+    ],
+    "check": "turn == 0 and south_home == 20",
+    "condition": "Two separate deposits end in the moving side's store.",
+    "original_values": [
+      [
+        "state.s2.initial",
+        1
+      ],
+      [
+        "state.s3.initial",
+        1
+      ],
+      [
+        "state.s4.initial",
+        1
+      ],
+      [
+        "state.n2.initial",
+        1
+      ],
+      [
+        "state.north_home.initial",
+        22
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true,
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 2,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 24,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 1,
+          "south_home": 19,
+          "n0": 0,
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 24,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 0,
+          "south_home": 20,
+          "n0": 0,
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 24,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "eadcff00fbbe5b49",
+    "role": "control",
+    "game": "mancala",
+    "source": "https://www.hasbro.com/common/instruct/BE3C134F-D56F-E112-4024DF451E0337E2.pdf",
+    "edition": "Cranium Grab & Go Mancala Mania, USeng01 (2006), traditional game",
+    "split": "first-final",
+    "sha256": "ea1b5faf783e1493233b832e4dc7a7bab326c6f5e2f841a3b3d5a9ca4298c8a9",
+    "title": "No opposite stones at capture",
+    "edits": [
+      [
+        "state.s2.initial",
+        0
+      ],
+      [
+        "state.s4.initial",
+        0
+      ],
+      [
+        "state.south_home.initial",
+        19
+      ],
+      [
+        "state.n2.initial",
+        0
+      ],
+      [
+        "state.north_home.initial",
+        24
+      ]
+    ],
+    "witness": [
+      "s3_1_take"
+    ],
+    "check": "south_home == 20 and s4 == 0",
+    "condition": "The 2006 printed rule also puts the capturing seed in the store.",
+    "original_values": [
+      [
+        "state.s2.initial",
+        1
+      ],
+      [
+        "state.s4.initial",
+        1
+      ],
+      [
+        "state.south_home.initial",
+        18
+      ],
+      [
+        "state.n2.initial",
+        1
+      ],
+      [
+        "state.north_home.initial",
+        22
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 0,
+          "s3": 1,
+          "s4": 0,
+          "s5": 0,
+          "south_home": 19,
+          "n0": 0,
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 24,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0,
+          "s5": 0,
+          "south_home": 20,
+          "n0": 0,
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 24,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "64ee00e98d9d7dc8",
+    "role": "control",
+    "game": "mancala",
+    "source": "https://www.hasbro.com/common/instruct/BE3C134F-D56F-E112-4024DF451E0337E2.pdf",
+    "edition": "Cranium Grab & Go Mancala Mania, USeng01 (2006), traditional game",
+    "split": "first-final",
+    "sha256": "72b8c75966420be676f240e30fb1fea69b0c5f18d02fc02c693868a04b8d45dd",
+    "title": "Cross the store en route",
+    "edits": [
+      [
+        "state.s2.initial",
+        0
+      ],
+      [
+        "state.s3.initial",
+        2
+      ],
+      [
+        "state.turn.initial",
+        1
+      ]
+    ],
+    "witness": [
+      "n4_3_sow"
+    ],
+    "check": "s0 == 2 and north_home == 23 and turn == 0",
+    "condition": "Drop one in own store and continue around the ring.",
+    "original_values": [
+      [
+        "state.s2.initial",
+        1
+      ],
+      [
+        "state.s3.initial",
+        1
+      ],
+      [
+        "state.turn.initial",
+        0
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "s0": 1,
+          "s1": 0,
+          "s2": 0,
+          "s3": 2,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 3,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 2,
+          "s1": 0,
+          "s2": 0,
+          "s3": 2,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 18,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 0,
+          "n5": 1,
+          "north_home": 23,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "2ece470edbae6448",
+    "role": "control",
+    "game": "mancala",
+    "source": "https://www.hasbro.com/common/instruct/BE3C134F-D56F-E112-4024DF451E0337E2.pdf",
+    "edition": "Cranium Grab & Go Mancala Mania, USeng01 (2006), traditional game",
+    "split": "first-final",
+    "sha256": "1c80fbc5feb46e92d53446728300e73084f052c294be715f79a50a8abab9206b",
+    "title": "Legitimate finish with pits still occupied",
+    "edits": [
+      [
+        "state.s0.initial",
+        0
+      ],
+      [
+        "state.south_home.initial",
+        22
+      ],
+      [
+        "state.n4.initial",
+        0
+      ],
+      [
+        "state.turn.initial",
+        1
+      ]
+    ],
+    "witness": [
+      "n2_1_take"
+    ],
+    "check": "terminal and s3 == 1 and s4 == 1 and north_home == 24",
+    "condition": "The game ends on an empty row; this rule sheet awards the larger home-cup total.",
+    "original_values": [
+      [
+        "state.s0.initial",
+        1
+      ],
+      [
+        "state.south_home.initial",
+        18
+      ],
+      [
+        "state.n4.initial",
+        3
+      ],
+      [
+        "state.turn.initial",
+        0
+      ]
+    ],
+    "expected_detection": "no defect",
+    "reference_decisions": [
+      true
+    ],
+    "reference_states": [
+      {
+        "table": {
+          "s0": 0,
+          "s1": 0,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 22,
+          "n0": 0,
+          "n1": 0,
+          "n2": 1,
+          "n3": 0,
+          "n4": 0,
+          "n5": 0,
+          "north_home": 22,
+          "turn": 1,
+          "plays": 0,
+          "reward": 0
+        }
+      },
+      {
+        "table": {
+          "s0": 0,
+          "s1": 0,
+          "s2": 0,
+          "s3": 1,
+          "s4": 1,
+          "s5": 0,
+          "south_home": 22,
+          "n0": 0,
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 0,
+          "n5": 0,
+          "north_home": 24,
+          "turn": 0,
+          "plays": 0,
+          "reward": 0
+        }
+      }
+    ]
+  }
+]

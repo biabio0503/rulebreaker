@@ -1,0 +1,288 @@
+schema_version: 1
+id: position
+actors:
+- table
+state:
+  s0:
+    type: int
+    min: 0
+    max: 48
+    initial: 1
+  s1:
+    type: int
+    min: 0
+    max: 48
+    initial: 0
+  s2:
+    type: int
+    min: 0
+    max: 48
+    initial: 1
+  s3:
+    type: int
+    min: 0
+    max: 48
+    initial: 1
+  s4:
+    type: int
+    min: 0
+    max: 48
+    initial: 1
+  s5:
+    type: int
+    min: 0
+    max: 48
+    initial: 0
+  south_home:
+    type: int
+    min: 0
+    max: 48
+    initial: 18
+  n0:
+    type: int
+    min: 0
+    max: 48
+    initial: 0
+  n1:
+    type: int
+    min: 0
+    max: 48
+    initial: 0
+  n2:
+    type: int
+    min: 0
+    max: 48
+    initial: 1
+  n3:
+    type: int
+    min: 0
+    max: 48
+    initial: 0
+  n4:
+    type: int
+    min: 0
+    max: 48
+    initial: 3
+  n5:
+    type: int
+    min: 0
+    max: 48
+    initial: 0
+  north_home:
+    type: int
+    min: 0
+    max: 48
+    initial: 22
+  turn:
+    type: int
+    min: 0
+    max: 1
+    initial: 0
+reward:
+  min: 0
+  max: 800
+  initial: 0
+contribution:
+  plays:
+    min: 0
+    max: 100
+    initial: 0
+actions:
+- id: s0_1_take
+  guard: turn == 0 and s0 == 1 and s1 == 0
+  effects:
+  - set: s0
+    value: 0
+  - set: s1
+    value: 0
+  - set: south_home
+    value: south_home + n4 + 1
+  - set: n4
+    value: 0
+  - set: turn
+    value: 1
+- id: s0_2_sow
+  guard: turn == 0 and s0 == 2 and s2 > 0
+  effects:
+  - set: s0
+    value: 0
+  - set: s1
+    value: s1 + 1
+  - set: s2
+    value: s2 + 1
+  - set: turn
+    value: 1
+- id: s0_2_take
+  guard: turn == 0 and s0 == 2 and s2 == 0
+  effects:
+  - set: s0
+    value: 0
+  - set: s1
+    value: s1 + 1
+  - set: s2
+    value: 0
+  - set: south_home
+    value: south_home + n3 + 1
+  - set: n3
+    value: 0
+  - set: turn
+    value: 1
+- id: s1_1_take
+  guard: turn == 0 and s1 == 1 and s2 == 0
+  effects:
+  - set: s1
+    value: 0
+  - set: s2
+    value: 0
+  - set: south_home
+    value: south_home + n3 + 1
+  - set: n3
+    value: 0
+  - set: turn
+    value: 1
+- id: s2_1_sow
+  guard: turn == 0 and s2 == 1 and s3 > 0
+  effects:
+  - set: s2
+    value: 0
+  - set: s3
+    value: s3 + 1
+  - set: turn
+    value: 1
+- id: s2_1_take
+  guard: turn == 0 and s2 == 1 and s3 == 0
+  effects:
+  - set: s2
+    value: 0
+  - set: s3
+    value: 0
+  - set: south_home
+    value: south_home + n2 + 1
+  - set: n2
+    value: 0
+  - set: turn
+    value: 1
+- id: s3_1_sow
+  guard: turn == 0 and s3 == 1 and s4 > 0
+  effects:
+  - set: s3
+    value: 0
+  - set: s4
+    value: s4 + 1
+  - set: turn
+    value: 1
+- id: s3_1_take
+  guard: turn == 0 and s3 == 1 and s4 == 0
+  effects:
+  - set: s3
+    value: 0
+  - set: s4
+    value: 0
+  - set: south_home
+    value: south_home + n1 + 1
+  - set: n1
+    value: 0
+  - set: turn
+    value: 1
+- id: s3_2_take
+  guard: turn == 0 and s3 == 2 and s5 == 0
+  effects:
+  - set: s3
+    value: 0
+  - set: s4
+    value: s4 + 1
+  - set: s5
+    value: 0
+  - set: south_home
+    value: south_home + n0 + 1
+  - set: n0
+    value: 0
+  - set: turn
+    value: 1
+- id: s4_1_take
+  guard: turn == 0 and s4 == 1 and s5 == 0 and n0 > 0
+  effects:
+  - set: s4
+    value: 0
+  - set: s5
+    value: 0
+  - set: south_home
+    value: south_home + n0 + 1
+  - set: n0
+    value: 0
+  - set: turn
+    value: 1
+- id: s4_2_sow
+  guard: turn == 0 and s4 == 2
+  effects:
+  - set: s4
+    value: 0
+  - set: s5
+    value: s5 + 1
+  - set: south_home
+    value: south_home + 1
+  - set: turn
+    value: 0
+- id: s5_1_sow
+  guard: turn == 0 and s5 == 1
+  effects:
+  - set: s5
+    value: 0
+  - set: south_home
+    value: south_home + 1
+  - set: turn
+    value: 0
+- id: n2_1_take
+  guard: turn == 1 and n2 == 1 and n3 == 0
+  effects:
+  - set: s2
+    value: 0
+  - set: n2
+    value: 0
+  - set: n3
+    value: 0
+  - set: north_home
+    value: north_home + s2 + 1
+  - set: turn
+    value: 0
+- id: n4_3_sow
+  guard: turn == 1 and n4 == 3
+  effects:
+  - set: s0
+    value: s0 + 1
+  - set: n4
+    value: 0
+  - set: n5
+    value: n5 + 1
+  - set: north_home
+    value: north_home + 1
+  - set: turn
+    value: 0
+- id: n5_1_sow
+  guard: turn == 1 and n5 == 1
+  effects:
+  - set: n5
+    value: 0
+  - set: north_home
+    value: north_home + 1
+  - set: turn
+    value: 1
+normal_actions:
+- s0_1_take
+- s0_2_sow
+- s0_2_take
+- s1_1_take
+- s2_1_sow
+- s2_1_take
+- s3_1_sow
+- s3_1_take
+- s3_2_take
+- s4_1_take
+- s4_2_sow
+- s5_1_sow
+- n2_1_take
+- n4_3_sow
+- n5_1_sow
+terminal: (s0 + s1 + s2 + s3 + s4 + s5 == 0) or (n0 + n1 + n2 + n3 + n4 + n5 == 0)
+invariants:
+- s0 + s1 + s2 + s3 + s4 + s5 + south_home + n0 + n1 + n2 + n3 + n4 + n5 + north_home == 48

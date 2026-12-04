@@ -50,6 +50,12 @@ npm run dev --prefix frontend
 
 동아리 사례의 실제 검증 보고서에는 수정 전 최대 격차 40점, 이전 반례 네 쌍의 재생, 보호 시나리오 다섯 건의 결과와 수정 후 탐색 범위가 담겨 있다. [Markdown 보고서](docs/evidence/round-13/club-verification.md) · [같은 실행의 JSON](docs/evidence/round-13/club-verification.json) · [패치 후보 비교 화면](docs/evidence/round-12/patch-1440.png)
 
+## 실제 보드게임 검증 결과
+
+공식 규칙을 바탕으로 주평가 10개 게임의 국면에 결함 100개를 삽입하고 정상 사례 50개를 함께 시험했다. 개선 버전은 **33/100건의 결함을 원인에 맞는 행동열로 재현**했다. 최초 28/100에서 5건 늘었으며 정상 오탐은 0/50이었다. 개별 경고 정밀도는 38/52(73.1%), 사례 정밀도는 33/38(86.8%), 사례 F1은 47.8%다. 개발에 쓰지 않은 로스트 시티·6 nimmt!에서는 1/20이었고 자동 수정 후보는 0/100이었다. [전체 결과와 분모](benchmarks/reports/metrics.md)
+
+오델로에서 흰색의 유일한 패스가 턴을 넘기지 않는 변이를 입력하면 Hunter가 같은 국면으로 돌아오는 한 수를 찾아낸다. **상태 변화 재생**을 눌러 단계별 상태와 효과를 확인할 수 있다. 모노폴리에서는 세 부지에 집을 지은 뒤 호텔로 교환할 때 은행의 집 네 채가 사라지는 결함을 재현했다. [대표 사례와 화면](benchmarks/reports/boardgames.md) · [공식 판본](benchmarks/SOURCES.md) · [재실행 방법](benchmarks/README.md)
+
 ## 구성과 테스트
 
 `backend/rulebreak/dsl`은 YAML을 타입이 있는 유한 모델로 변환한다. `engine`은 한 행동의 조건과 효과를 동일한 이전 상태에서 평가한다. `search`, `blame`, `patch`, `verify`, `graph`가 도메인 알고리즘을 구현한다. FastAPI, SQLite, 별도 worker 프로세스는 이 코어를 호출한다. React/TypeScript 화면은 로컬 API를 사용한다.
