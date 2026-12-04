@@ -1,0 +1,1581 @@
+{
+  "revision": null,
+  "backend_sha256": "6b8ac78bc5efd94fadb2d3a2303e92ecc8b8ffd352dbdf540f5eb70deea5bdaf",
+  "scope": "dev",
+  "worker_count": 1,
+  "wall_seconds": 48.02684845900512,
+  "definition": "Official fixed claims only in off; augmented = union of fixed registered targets and independently reproduced, field-attributed additional observations. Prior NEEDS_INTENT state evidence is counted separately. Additional observations on controls are descriptive differences, not official false positives. Ranks are one-based within the additional list.",
+  "panels": {
+    "selected": {
+      "off": {
+        "cases": 97,
+        "official_recall": [
+          22,
+          64
+        ],
+        "augmented_recall": [
+          22,
+          64
+        ],
+        "new_vs_92a1eb4": [],
+        "lost_vs_92a1eb4": [],
+        "official_normal_fp": [
+          0,
+          33
+        ],
+        "normal_cases_with_automatic_difference": [
+          0,
+          33
+        ],
+        "normal_automatic_reports": 0,
+        "old_needs_intent_state_reports": 124,
+        "old_needs_intent_valid": 124,
+        "normal_prior_needs_intent_reports": 64,
+        "normal_cases_with_prior_needs_intent_state": 17,
+        "basis": {},
+        "read_by": {},
+        "official_plus_prior_needs_intent_recall": [
+          56,
+          64
+        ],
+        "official_plus_prior_and_automatic_recall": [
+          56,
+          64
+        ],
+        "automatic_reports_at_old_site": 0,
+        "automatic_reports_at_old_receipt": 0,
+        "official_claims": 125,
+        "official_target_claims": 28,
+        "official_causes": 22,
+        "same_fixed_claims": 97,
+        "original_confirmed_witnesses_missing": 0,
+        "original_output_exact_except_cost_and_additions": 97,
+        "old_packet_changed_fields": {},
+        "automatic_valid": [
+          0,
+          0
+        ],
+        "automatic_attributed": [
+          0,
+          0
+        ],
+        "status": {
+          "NEEDS_INTENT": 39,
+          "CONFIRMED": 42,
+          "PROVEN": 14,
+          "BOUNDED_NO_FINDING": 2
+        },
+        "extent": {
+          "exhaustive": 40,
+          "partial": 57
+        },
+        "stop_reasons": {
+          "reachable_state_space_exhausted": 40,
+          "depth_limit": 14,
+          "unmatched_edition_branch": 43
+        },
+        "bounds": [
+          {
+            "depth": 24,
+            "seconds": 3.0,
+            "states": 12000,
+            "transitions": 1000000
+          }
+        ],
+        "states": {
+          "measured": 97,
+          "sum": 13890,
+          "median": 28,
+          "mean": 143.1958762886598,
+          "max": 2594,
+          "p95": 515
+        },
+        "transitions": {
+          "measured": 97,
+          "sum": 167149,
+          "median": 300,
+          "mean": 1723.1855670103093,
+          "max": 31824,
+          "p95": 6500
+        },
+        "worker_ms": {
+          "measured": 97,
+          "sum": 12421.356000000002,
+          "median": 112.152,
+          "mean": 128.05521649484535,
+          "max": 412.16,
+          "p95": 188.439
+        },
+        "rss_bytes": {
+          "measured": 97,
+          "sum": 4147085312,
+          "median": 42500096,
+          "mean": 42753456.824742265,
+          "max": 45318144,
+          "p95": 43925504
+        },
+        "raw_findings_per_case": {
+          "measured": 97,
+          "sum": 320,
+          "median": 2,
+          "mean": 3.2989690721649483,
+          "max": 14,
+          "p95": 12
+        },
+        "automatic_reports_per_case": {
+          "measured": 97,
+          "sum": 0,
+          "median": 0,
+          "mean": 0,
+          "max": 0,
+          "p95": 0
+        },
+        "total_reports_per_case": {
+          "measured": 97,
+          "sum": 320,
+          "median": 2,
+          "mean": 3.2989690721649483,
+          "max": 14,
+          "p95": 12
+        },
+        "first_target_rank": {
+          "measured": 0
+        },
+        "first_additional_target_rank": {
+          "measured": 0
+        },
+        "all_targets_rank_official_is_zero": {
+          "measured": 22,
+          "sum": 0,
+          "median": 0.0,
+          "mean": 0,
+          "max": 0,
+          "p95": 0
+        }
+      },
+      "all": {
+        "cases": 97,
+        "official_recall": [
+          22,
+          64
+        ],
+        "augmented_recall": [
+          62,
+          64
+        ],
+        "new_vs_92a1eb4": [
+          "crosswalk-dev/06a80cf2db25c461",
+          "crosswalk-dev/0703bae80699cd2f",
+          "crosswalk-dev/0b21be0aba425c90",
+          "crosswalk-dev/1064cdac29c02398",
+          "crosswalk-dev/11de3fbf65ce3402",
+          "crosswalk-dev/1237a5772339db7f",
+          "crosswalk-dev/15d4808723a6185a",
+          "crosswalk-dev/16570323aa34e836",
+          "crosswalk-dev/18c0b5e9a9a55e1f",
+          "crosswalk-dev/1b8dd41025048a2d",
+          "crosswalk-dev/2705704b1598d0d5",
+          "crosswalk-dev/2c89d741bbb9145b",
+          "crosswalk-dev/371fc61ac7ca7d2c",
+          "crosswalk-dev/38329682944805f6",
+          "crosswalk-dev/3e5d5b8afb2a4afa",
+          "crosswalk-dev/4490aed28c42361a",
+          "crosswalk-dev/53ca67234bde7670",
+          "crosswalk-dev/56f280ff1a4959a5",
+          "crosswalk-dev/5ead7ac3b679c3d6",
+          "crosswalk-dev/5fe347a203b477ac",
+          "crosswalk-dev/60e54fdd73630b11",
+          "crosswalk-dev/6319c69801c009bc",
+          "crosswalk-dev/68c90ec4b045f1fb",
+          "crosswalk-dev/71e4d6175a6ebd1a",
+          "crosswalk-dev/7ff6f9e6a6814836",
+          "crosswalk-dev/8197f37c2d85ede0",
+          "crosswalk-dev/86995c4a8561ced1",
+          "crosswalk-dev/8f36c02d1cf94f34",
+          "crosswalk-dev/9166396d55c7f72a",
+          "crosswalk-dev/9a4257d9367b5541",
+          "crosswalk-dev/9f08300af1f2290a",
+          "crosswalk-dev/a6b2940ce7daa7f5",
+          "crosswalk-dev/b0dd7d6921d77b11",
+          "crosswalk-dev/b388345a74071483",
+          "crosswalk-dev/d36a65289f71edcd",
+          "crosswalk-dev/d80a6099ff0bae8c",
+          "crosswalk-dev/dadf453144420810",
+          "crosswalk-dev/e036cad57701d46b",
+          "crosswalk-dev/e498be8530326dbc",
+          "crosswalk-dev/f8120dc5036101bb"
+        ],
+        "lost_vs_92a1eb4": [],
+        "official_normal_fp": [
+          0,
+          33
+        ],
+        "normal_cases_with_automatic_difference": [
+          17,
+          33
+        ],
+        "normal_automatic_reports": 414,
+        "old_needs_intent_state_reports": 124,
+        "old_needs_intent_valid": 124,
+        "normal_prior_needs_intent_reports": 64,
+        "normal_cases_with_prior_needs_intent_state": 17,
+        "basis": {
+          "effect": 310,
+          "permission": 630,
+          "initial": 60
+        },
+        "read_by": {},
+        "official_plus_prior_needs_intent_recall": [
+          56,
+          64
+        ],
+        "official_plus_prior_and_automatic_recall": [
+          62,
+          64
+        ],
+        "automatic_reports_at_old_site": 607,
+        "automatic_reports_at_old_receipt": 124,
+        "official_claims": 125,
+        "official_target_claims": 28,
+        "official_causes": 22,
+        "same_fixed_claims": 97,
+        "original_confirmed_witnesses_missing": 0,
+        "original_output_exact_except_cost_and_additions": 97,
+        "old_packet_changed_fields": {},
+        "automatic_valid": [
+          1000,
+          1000
+        ],
+        "automatic_attributed": [
+          142,
+          1000
+        ],
+        "status": {
+          "NEEDS_INTENT": 39,
+          "CONFIRMED": 42,
+          "PROVEN": 14,
+          "BOUNDED_NO_FINDING": 2
+        },
+        "extent": {
+          "exhaustive": 40,
+          "partial": 57
+        },
+        "stop_reasons": {
+          "reachable_state_space_exhausted": 40,
+          "depth_limit": 14,
+          "unmatched_edition_branch": 43
+        },
+        "bounds": [
+          {
+            "depth": 24,
+            "seconds": 3.0,
+            "states": 12000,
+            "transitions": 1000000
+          }
+        ],
+        "states": {
+          "measured": 97,
+          "sum": 13890,
+          "median": 28,
+          "mean": 143.1958762886598,
+          "max": 2594,
+          "p95": 515
+        },
+        "transitions": {
+          "measured": 97,
+          "sum": 167149,
+          "median": 300,
+          "mean": 1723.1855670103093,
+          "max": 31824,
+          "p95": 6500
+        },
+        "worker_ms": {
+          "measured": 97,
+          "sum": 12669.723000000002,
+          "median": 113.394,
+          "mean": 130.61570103092782,
+          "max": 488.75,
+          "p95": 182.142
+        },
+        "rss_bytes": {
+          "measured": 97,
+          "sum": 4150558720,
+          "median": 42532864,
+          "mean": 42789265.15463918,
+          "max": 45465600,
+          "p95": 44089344
+        },
+        "raw_findings_per_case": {
+          "measured": 97,
+          "sum": 320,
+          "median": 2,
+          "mean": 3.2989690721649483,
+          "max": 14,
+          "p95": 12
+        },
+        "automatic_reports_per_case": {
+          "measured": 97,
+          "sum": 1000,
+          "median": 5,
+          "mean": 10.309278350515465,
+          "max": 32,
+          "p95": 32
+        },
+        "total_reports_per_case": {
+          "measured": 97,
+          "sum": 1320,
+          "median": 7,
+          "mean": 13.608247422680412,
+          "max": 46,
+          "p95": 44
+        },
+        "first_target_rank": {
+          "measured": 53,
+          "sum": 92,
+          "median": 1,
+          "mean": 1.7358490566037736,
+          "max": 6,
+          "p95": 6
+        },
+        "first_additional_target_rank": {
+          "measured": 40,
+          "sum": 60,
+          "median": 1.0,
+          "mean": 1.5,
+          "max": 6,
+          "p95": 4
+        },
+        "all_targets_rank_official_is_zero": {
+          "measured": 62,
+          "sum": 60,
+          "median": 1.0,
+          "mean": 0.967741935483871,
+          "max": 6,
+          "p95": 4
+        }
+      },
+      "focused": {
+        "cases": 97,
+        "official_recall": [
+          22,
+          64
+        ],
+        "augmented_recall": [
+          59,
+          64
+        ],
+        "new_vs_92a1eb4": [
+          "crosswalk-dev/06a80cf2db25c461",
+          "crosswalk-dev/0703bae80699cd2f",
+          "crosswalk-dev/0b21be0aba425c90",
+          "crosswalk-dev/1064cdac29c02398",
+          "crosswalk-dev/11de3fbf65ce3402",
+          "crosswalk-dev/1237a5772339db7f",
+          "crosswalk-dev/15d4808723a6185a",
+          "crosswalk-dev/16570323aa34e836",
+          "crosswalk-dev/18c0b5e9a9a55e1f",
+          "crosswalk-dev/1b8dd41025048a2d",
+          "crosswalk-dev/2c89d741bbb9145b",
+          "crosswalk-dev/371fc61ac7ca7d2c",
+          "crosswalk-dev/38329682944805f6",
+          "crosswalk-dev/3e5d5b8afb2a4afa",
+          "crosswalk-dev/4490aed28c42361a",
+          "crosswalk-dev/53ca67234bde7670",
+          "crosswalk-dev/56f280ff1a4959a5",
+          "crosswalk-dev/5ead7ac3b679c3d6",
+          "crosswalk-dev/5fe347a203b477ac",
+          "crosswalk-dev/60e54fdd73630b11",
+          "crosswalk-dev/6319c69801c009bc",
+          "crosswalk-dev/68c90ec4b045f1fb",
+          "crosswalk-dev/71e4d6175a6ebd1a",
+          "crosswalk-dev/7ff6f9e6a6814836",
+          "crosswalk-dev/8197f37c2d85ede0",
+          "crosswalk-dev/86995c4a8561ced1",
+          "crosswalk-dev/9166396d55c7f72a",
+          "crosswalk-dev/9a4257d9367b5541",
+          "crosswalk-dev/9f08300af1f2290a",
+          "crosswalk-dev/a6b2940ce7daa7f5",
+          "crosswalk-dev/b0dd7d6921d77b11",
+          "crosswalk-dev/d36a65289f71edcd",
+          "crosswalk-dev/d80a6099ff0bae8c",
+          "crosswalk-dev/dadf453144420810",
+          "crosswalk-dev/e036cad57701d46b",
+          "crosswalk-dev/e498be8530326dbc",
+          "crosswalk-dev/f8120dc5036101bb"
+        ],
+        "lost_vs_92a1eb4": [],
+        "official_normal_fp": [
+          0,
+          33
+        ],
+        "normal_cases_with_automatic_difference": [
+          16,
+          33
+        ],
+        "normal_automatic_reports": 59,
+        "old_needs_intent_state_reports": 124,
+        "old_needs_intent_valid": 124,
+        "normal_prior_needs_intent_reports": 64,
+        "normal_cases_with_prior_needs_intent_state": 17,
+        "basis": {
+          "effect": 61,
+          "permission": 114
+        },
+        "read_by": {
+          "terminal": 35
+        },
+        "official_plus_prior_needs_intent_recall": [
+          56,
+          64
+        ],
+        "official_plus_prior_and_automatic_recall": [
+          61,
+          64
+        ],
+        "automatic_reports_at_old_site": 62,
+        "automatic_reports_at_old_receipt": 61,
+        "official_claims": 125,
+        "official_target_claims": 28,
+        "official_causes": 22,
+        "same_fixed_claims": 97,
+        "original_confirmed_witnesses_missing": 0,
+        "original_output_exact_except_cost_and_additions": 97,
+        "old_packet_changed_fields": {},
+        "automatic_valid": [
+          175,
+          175
+        ],
+        "automatic_attributed": [
+          50,
+          175
+        ],
+        "status": {
+          "NEEDS_INTENT": 39,
+          "CONFIRMED": 42,
+          "PROVEN": 14,
+          "BOUNDED_NO_FINDING": 2
+        },
+        "extent": {
+          "exhaustive": 40,
+          "partial": 57
+        },
+        "stop_reasons": {
+          "reachable_state_space_exhausted": 40,
+          "depth_limit": 14,
+          "unmatched_edition_branch": 43
+        },
+        "bounds": [
+          {
+            "depth": 24,
+            "seconds": 3.0,
+            "states": 12000,
+            "transitions": 1000000
+          }
+        ],
+        "states": {
+          "measured": 97,
+          "sum": 13890,
+          "median": 28,
+          "mean": 143.1958762886598,
+          "max": 2594,
+          "p95": 515
+        },
+        "transitions": {
+          "measured": 97,
+          "sum": 167149,
+          "median": 300,
+          "mean": 1723.1855670103093,
+          "max": 31824,
+          "p95": 6500
+        },
+        "worker_ms": {
+          "measured": 97,
+          "sum": 12762.140000000003,
+          "median": 112.105,
+          "mean": 131.5684536082474,
+          "max": 535.493,
+          "p95": 196.27
+        },
+        "rss_bytes": {
+          "measured": 97,
+          "sum": 4147134464,
+          "median": 42483712,
+          "mean": 42753963.546391755,
+          "max": 45416448,
+          "p95": 44007424
+        },
+        "raw_findings_per_case": {
+          "measured": 97,
+          "sum": 320,
+          "median": 2,
+          "mean": 3.2989690721649483,
+          "max": 14,
+          "p95": 12
+        },
+        "automatic_reports_per_case": {
+          "measured": 97,
+          "sum": 175,
+          "median": 1,
+          "mean": 1.8041237113402062,
+          "max": 15,
+          "p95": 5
+        },
+        "total_reports_per_case": {
+          "measured": 97,
+          "sum": 495,
+          "median": 4,
+          "mean": 5.103092783505154,
+          "max": 21,
+          "p95": 14
+        },
+        "first_target_rank": {
+          "measured": 46,
+          "sum": 66,
+          "median": 1.0,
+          "mean": 1.434782608695652,
+          "max": 7,
+          "p95": 4
+        },
+        "first_additional_target_rank": {
+          "measured": 37,
+          "sum": 47,
+          "median": 1,
+          "mean": 1.2702702702702702,
+          "max": 4,
+          "p95": 4
+        },
+        "all_targets_rank_official_is_zero": {
+          "measured": 59,
+          "sum": 47,
+          "median": 1,
+          "mean": 0.7966101694915254,
+          "max": 4,
+          "p95": 3
+        }
+      }
+    },
+    "crosswalk-dev": {
+      "off": {
+        "cases": 90,
+        "official_recall": [
+          18,
+          60
+        ],
+        "augmented_recall": [
+          18,
+          60
+        ],
+        "new_vs_92a1eb4": [],
+        "lost_vs_92a1eb4": [],
+        "official_normal_fp": [
+          0,
+          30
+        ],
+        "normal_cases_with_automatic_difference": [
+          0,
+          30
+        ],
+        "normal_automatic_reports": 0,
+        "old_needs_intent_state_reports": 124,
+        "old_needs_intent_valid": 124,
+        "normal_prior_needs_intent_reports": 64,
+        "normal_cases_with_prior_needs_intent_state": 17,
+        "basis": {},
+        "read_by": {},
+        "official_plus_prior_needs_intent_recall": [
+          52,
+          60
+        ],
+        "official_plus_prior_and_automatic_recall": [
+          52,
+          60
+        ],
+        "automatic_reports_at_old_site": 0,
+        "automatic_reports_at_old_receipt": 0,
+        "official_claims": 118,
+        "official_target_claims": 21,
+        "official_causes": 18,
+        "same_fixed_claims": 90,
+        "original_confirmed_witnesses_missing": 0,
+        "original_output_exact_except_cost_and_additions": 90,
+        "old_packet_changed_fields": {},
+        "automatic_valid": [
+          0,
+          0
+        ],
+        "automatic_attributed": [
+          0,
+          0
+        ],
+        "status": {
+          "NEEDS_INTENT": 39,
+          "CONFIRMED": 38,
+          "PROVEN": 11,
+          "BOUNDED_NO_FINDING": 2
+        },
+        "extent": {
+          "exhaustive": 35,
+          "partial": 55
+        },
+        "stop_reasons": {
+          "reachable_state_space_exhausted": 35,
+          "depth_limit": 14,
+          "unmatched_edition_branch": 41
+        },
+        "bounds": [
+          {
+            "depth": 24,
+            "seconds": 3.0,
+            "states": 12000,
+            "transitions": 1000000
+          }
+        ],
+        "states": {
+          "measured": 90,
+          "sum": 13862,
+          "median": 34.0,
+          "mean": 154.0222222222222,
+          "max": 2594,
+          "p95": 515
+        },
+        "transitions": {
+          "measured": 90,
+          "sum": 167037,
+          "median": 374.0,
+          "mean": 1855.9666666666667,
+          "max": 31824,
+          "p95": 6500
+        },
+        "worker_ms": {
+          "measured": 90,
+          "sum": 11723.702,
+          "median": 113.445,
+          "mean": 130.26335555555556,
+          "max": 412.16,
+          "p95": 188.439
+        },
+        "rss_bytes": {
+          "measured": 90,
+          "sum": 3853287424,
+          "median": 42532864.0,
+          "mean": 42814304.71111111,
+          "max": 45318144,
+          "p95": 43925504
+        },
+        "raw_findings_per_case": {
+          "measured": 90,
+          "sum": 313,
+          "median": 2.0,
+          "mean": 3.477777777777778,
+          "max": 14,
+          "p95": 12
+        },
+        "automatic_reports_per_case": {
+          "measured": 90,
+          "sum": 0,
+          "median": 0.0,
+          "mean": 0,
+          "max": 0,
+          "p95": 0
+        },
+        "total_reports_per_case": {
+          "measured": 90,
+          "sum": 313,
+          "median": 2.0,
+          "mean": 3.477777777777778,
+          "max": 14,
+          "p95": 12
+        },
+        "first_target_rank": {
+          "measured": 0
+        },
+        "first_additional_target_rank": {
+          "measured": 0
+        },
+        "all_targets_rank_official_is_zero": {
+          "measured": 18,
+          "sum": 0,
+          "median": 0.0,
+          "mean": 0,
+          "max": 0,
+          "p95": 0
+        }
+      },
+      "all": {
+        "cases": 90,
+        "official_recall": [
+          18,
+          60
+        ],
+        "augmented_recall": [
+          58,
+          60
+        ],
+        "new_vs_92a1eb4": [
+          "crosswalk-dev/06a80cf2db25c461",
+          "crosswalk-dev/0703bae80699cd2f",
+          "crosswalk-dev/0b21be0aba425c90",
+          "crosswalk-dev/1064cdac29c02398",
+          "crosswalk-dev/11de3fbf65ce3402",
+          "crosswalk-dev/1237a5772339db7f",
+          "crosswalk-dev/15d4808723a6185a",
+          "crosswalk-dev/16570323aa34e836",
+          "crosswalk-dev/18c0b5e9a9a55e1f",
+          "crosswalk-dev/1b8dd41025048a2d",
+          "crosswalk-dev/2705704b1598d0d5",
+          "crosswalk-dev/2c89d741bbb9145b",
+          "crosswalk-dev/371fc61ac7ca7d2c",
+          "crosswalk-dev/38329682944805f6",
+          "crosswalk-dev/3e5d5b8afb2a4afa",
+          "crosswalk-dev/4490aed28c42361a",
+          "crosswalk-dev/53ca67234bde7670",
+          "crosswalk-dev/56f280ff1a4959a5",
+          "crosswalk-dev/5ead7ac3b679c3d6",
+          "crosswalk-dev/5fe347a203b477ac",
+          "crosswalk-dev/60e54fdd73630b11",
+          "crosswalk-dev/6319c69801c009bc",
+          "crosswalk-dev/68c90ec4b045f1fb",
+          "crosswalk-dev/71e4d6175a6ebd1a",
+          "crosswalk-dev/7ff6f9e6a6814836",
+          "crosswalk-dev/8197f37c2d85ede0",
+          "crosswalk-dev/86995c4a8561ced1",
+          "crosswalk-dev/8f36c02d1cf94f34",
+          "crosswalk-dev/9166396d55c7f72a",
+          "crosswalk-dev/9a4257d9367b5541",
+          "crosswalk-dev/9f08300af1f2290a",
+          "crosswalk-dev/a6b2940ce7daa7f5",
+          "crosswalk-dev/b0dd7d6921d77b11",
+          "crosswalk-dev/b388345a74071483",
+          "crosswalk-dev/d36a65289f71edcd",
+          "crosswalk-dev/d80a6099ff0bae8c",
+          "crosswalk-dev/dadf453144420810",
+          "crosswalk-dev/e036cad57701d46b",
+          "crosswalk-dev/e498be8530326dbc",
+          "crosswalk-dev/f8120dc5036101bb"
+        ],
+        "lost_vs_92a1eb4": [],
+        "official_normal_fp": [
+          0,
+          30
+        ],
+        "normal_cases_with_automatic_difference": [
+          17,
+          30
+        ],
+        "normal_automatic_reports": 414,
+        "old_needs_intent_state_reports": 124,
+        "old_needs_intent_valid": 124,
+        "normal_prior_needs_intent_reports": 64,
+        "normal_cases_with_prior_needs_intent_state": 17,
+        "basis": {
+          "effect": 310,
+          "permission": 630,
+          "initial": 60
+        },
+        "read_by": {},
+        "official_plus_prior_needs_intent_recall": [
+          52,
+          60
+        ],
+        "official_plus_prior_and_automatic_recall": [
+          58,
+          60
+        ],
+        "automatic_reports_at_old_site": 607,
+        "automatic_reports_at_old_receipt": 124,
+        "official_claims": 118,
+        "official_target_claims": 21,
+        "official_causes": 18,
+        "same_fixed_claims": 90,
+        "original_confirmed_witnesses_missing": 0,
+        "original_output_exact_except_cost_and_additions": 90,
+        "old_packet_changed_fields": {},
+        "automatic_valid": [
+          1000,
+          1000
+        ],
+        "automatic_attributed": [
+          142,
+          1000
+        ],
+        "status": {
+          "NEEDS_INTENT": 39,
+          "CONFIRMED": 38,
+          "PROVEN": 11,
+          "BOUNDED_NO_FINDING": 2
+        },
+        "extent": {
+          "exhaustive": 35,
+          "partial": 55
+        },
+        "stop_reasons": {
+          "reachable_state_space_exhausted": 35,
+          "depth_limit": 14,
+          "unmatched_edition_branch": 41
+        },
+        "bounds": [
+          {
+            "depth": 24,
+            "seconds": 3.0,
+            "states": 12000,
+            "transitions": 1000000
+          }
+        ],
+        "states": {
+          "measured": 90,
+          "sum": 13862,
+          "median": 34.0,
+          "mean": 154.0222222222222,
+          "max": 2594,
+          "p95": 515
+        },
+        "transitions": {
+          "measured": 90,
+          "sum": 167037,
+          "median": 374.0,
+          "mean": 1855.9666666666667,
+          "max": 31824,
+          "p95": 6500
+        },
+        "worker_ms": {
+          "measured": 90,
+          "sum": 11975.883000000003,
+          "median": 115.3925,
+          "mean": 133.06536666666668,
+          "max": 488.75,
+          "p95": 182.142
+        },
+        "rss_bytes": {
+          "measured": 90,
+          "sum": 3856515072,
+          "median": 42590208.0,
+          "mean": 42850167.46666667,
+          "max": 45465600,
+          "p95": 44089344
+        },
+        "raw_findings_per_case": {
+          "measured": 90,
+          "sum": 313,
+          "median": 2.0,
+          "mean": 3.477777777777778,
+          "max": 14,
+          "p95": 12
+        },
+        "automatic_reports_per_case": {
+          "measured": 90,
+          "sum": 1000,
+          "median": 6.0,
+          "mean": 11.11111111111111,
+          "max": 32,
+          "p95": 32
+        },
+        "total_reports_per_case": {
+          "measured": 90,
+          "sum": 1313,
+          "median": 8.0,
+          "mean": 14.588888888888889,
+          "max": 46,
+          "p95": 44
+        },
+        "first_target_rank": {
+          "measured": 53,
+          "sum": 92,
+          "median": 1,
+          "mean": 1.7358490566037736,
+          "max": 6,
+          "p95": 6
+        },
+        "first_additional_target_rank": {
+          "measured": 40,
+          "sum": 60,
+          "median": 1.0,
+          "mean": 1.5,
+          "max": 6,
+          "p95": 4
+        },
+        "all_targets_rank_official_is_zero": {
+          "measured": 58,
+          "sum": 60,
+          "median": 1.0,
+          "mean": 1.0344827586206897,
+          "max": 6,
+          "p95": 4
+        }
+      },
+      "focused": {
+        "cases": 90,
+        "official_recall": [
+          18,
+          60
+        ],
+        "augmented_recall": [
+          55,
+          60
+        ],
+        "new_vs_92a1eb4": [
+          "crosswalk-dev/06a80cf2db25c461",
+          "crosswalk-dev/0703bae80699cd2f",
+          "crosswalk-dev/0b21be0aba425c90",
+          "crosswalk-dev/1064cdac29c02398",
+          "crosswalk-dev/11de3fbf65ce3402",
+          "crosswalk-dev/1237a5772339db7f",
+          "crosswalk-dev/15d4808723a6185a",
+          "crosswalk-dev/16570323aa34e836",
+          "crosswalk-dev/18c0b5e9a9a55e1f",
+          "crosswalk-dev/1b8dd41025048a2d",
+          "crosswalk-dev/2c89d741bbb9145b",
+          "crosswalk-dev/371fc61ac7ca7d2c",
+          "crosswalk-dev/38329682944805f6",
+          "crosswalk-dev/3e5d5b8afb2a4afa",
+          "crosswalk-dev/4490aed28c42361a",
+          "crosswalk-dev/53ca67234bde7670",
+          "crosswalk-dev/56f280ff1a4959a5",
+          "crosswalk-dev/5ead7ac3b679c3d6",
+          "crosswalk-dev/5fe347a203b477ac",
+          "crosswalk-dev/60e54fdd73630b11",
+          "crosswalk-dev/6319c69801c009bc",
+          "crosswalk-dev/68c90ec4b045f1fb",
+          "crosswalk-dev/71e4d6175a6ebd1a",
+          "crosswalk-dev/7ff6f9e6a6814836",
+          "crosswalk-dev/8197f37c2d85ede0",
+          "crosswalk-dev/86995c4a8561ced1",
+          "crosswalk-dev/9166396d55c7f72a",
+          "crosswalk-dev/9a4257d9367b5541",
+          "crosswalk-dev/9f08300af1f2290a",
+          "crosswalk-dev/a6b2940ce7daa7f5",
+          "crosswalk-dev/b0dd7d6921d77b11",
+          "crosswalk-dev/d36a65289f71edcd",
+          "crosswalk-dev/d80a6099ff0bae8c",
+          "crosswalk-dev/dadf453144420810",
+          "crosswalk-dev/e036cad57701d46b",
+          "crosswalk-dev/e498be8530326dbc",
+          "crosswalk-dev/f8120dc5036101bb"
+        ],
+        "lost_vs_92a1eb4": [],
+        "official_normal_fp": [
+          0,
+          30
+        ],
+        "normal_cases_with_automatic_difference": [
+          16,
+          30
+        ],
+        "normal_automatic_reports": 59,
+        "old_needs_intent_state_reports": 124,
+        "old_needs_intent_valid": 124,
+        "normal_prior_needs_intent_reports": 64,
+        "normal_cases_with_prior_needs_intent_state": 17,
+        "basis": {
+          "effect": 61,
+          "permission": 114
+        },
+        "read_by": {
+          "terminal": 35
+        },
+        "official_plus_prior_needs_intent_recall": [
+          52,
+          60
+        ],
+        "official_plus_prior_and_automatic_recall": [
+          57,
+          60
+        ],
+        "automatic_reports_at_old_site": 62,
+        "automatic_reports_at_old_receipt": 61,
+        "official_claims": 118,
+        "official_target_claims": 21,
+        "official_causes": 18,
+        "same_fixed_claims": 90,
+        "original_confirmed_witnesses_missing": 0,
+        "original_output_exact_except_cost_and_additions": 90,
+        "old_packet_changed_fields": {},
+        "automatic_valid": [
+          175,
+          175
+        ],
+        "automatic_attributed": [
+          50,
+          175
+        ],
+        "status": {
+          "NEEDS_INTENT": 39,
+          "CONFIRMED": 38,
+          "PROVEN": 11,
+          "BOUNDED_NO_FINDING": 2
+        },
+        "extent": {
+          "exhaustive": 35,
+          "partial": 55
+        },
+        "stop_reasons": {
+          "reachable_state_space_exhausted": 35,
+          "depth_limit": 14,
+          "unmatched_edition_branch": 41
+        },
+        "bounds": [
+          {
+            "depth": 24,
+            "seconds": 3.0,
+            "states": 12000,
+            "transitions": 1000000
+          }
+        ],
+        "states": {
+          "measured": 90,
+          "sum": 13862,
+          "median": 34.0,
+          "mean": 154.0222222222222,
+          "max": 2594,
+          "p95": 515
+        },
+        "transitions": {
+          "measured": 90,
+          "sum": 167037,
+          "median": 374.0,
+          "mean": 1855.9666666666667,
+          "max": 31824,
+          "p95": 6500
+        },
+        "worker_ms": {
+          "measured": 90,
+          "sum": 12064.638000000003,
+          "median": 113.16900000000001,
+          "mean": 134.05153333333334,
+          "max": 535.493,
+          "p95": 196.27
+        },
+        "rss_bytes": {
+          "measured": 90,
+          "sum": 3852976128,
+          "median": 42508288.0,
+          "mean": 42810845.86666667,
+          "max": 45416448,
+          "p95": 44007424
+        },
+        "raw_findings_per_case": {
+          "measured": 90,
+          "sum": 313,
+          "median": 2.0,
+          "mean": 3.477777777777778,
+          "max": 14,
+          "p95": 12
+        },
+        "automatic_reports_per_case": {
+          "measured": 90,
+          "sum": 175,
+          "median": 1.0,
+          "mean": 1.9444444444444444,
+          "max": 15,
+          "p95": 5
+        },
+        "total_reports_per_case": {
+          "measured": 90,
+          "sum": 488,
+          "median": 4.0,
+          "mean": 5.4222222222222225,
+          "max": 21,
+          "p95": 14
+        },
+        "first_target_rank": {
+          "measured": 46,
+          "sum": 66,
+          "median": 1.0,
+          "mean": 1.434782608695652,
+          "max": 7,
+          "p95": 4
+        },
+        "first_additional_target_rank": {
+          "measured": 37,
+          "sum": 47,
+          "median": 1,
+          "mean": 1.2702702702702702,
+          "max": 4,
+          "p95": 4
+        },
+        "all_targets_rank_official_is_zero": {
+          "measured": 55,
+          "sum": 47,
+          "median": 1,
+          "mean": 0.8545454545454545,
+          "max": 4,
+          "p95": 3
+        }
+      }
+    },
+    "v2-dev": {
+      "off": {
+        "cases": 7,
+        "official_recall": [
+          4,
+          4
+        ],
+        "augmented_recall": [
+          4,
+          4
+        ],
+        "new_vs_92a1eb4": [],
+        "lost_vs_92a1eb4": [],
+        "official_normal_fp": [
+          0,
+          3
+        ],
+        "normal_cases_with_automatic_difference": [
+          0,
+          3
+        ],
+        "normal_automatic_reports": 0,
+        "old_needs_intent_state_reports": 0,
+        "old_needs_intent_valid": 0,
+        "normal_prior_needs_intent_reports": 0,
+        "normal_cases_with_prior_needs_intent_state": 0,
+        "basis": {},
+        "read_by": {},
+        "official_plus_prior_needs_intent_recall": [
+          4,
+          4
+        ],
+        "official_plus_prior_and_automatic_recall": [
+          4,
+          4
+        ],
+        "automatic_reports_at_old_site": 0,
+        "automatic_reports_at_old_receipt": 0,
+        "official_claims": 7,
+        "official_target_claims": 7,
+        "official_causes": 4,
+        "same_fixed_claims": 7,
+        "original_confirmed_witnesses_missing": 0,
+        "original_output_exact_except_cost_and_additions": 7,
+        "old_packet_changed_fields": {},
+        "automatic_valid": [
+          0,
+          0
+        ],
+        "automatic_attributed": [
+          0,
+          0
+        ],
+        "status": {
+          "CONFIRMED": 4,
+          "PROVEN": 3
+        },
+        "extent": {
+          "exhaustive": 5,
+          "partial": 2
+        },
+        "stop_reasons": {
+          "reachable_state_space_exhausted": 5,
+          "unmatched_edition_branch": 2
+        },
+        "bounds": [
+          {
+            "depth": 24,
+            "seconds": 3.0,
+            "states": 12000,
+            "transitions": 1000000
+          }
+        ],
+        "states": {
+          "measured": 7,
+          "sum": 28,
+          "median": 5,
+          "mean": 4,
+          "max": 5,
+          "p95": 5
+        },
+        "transitions": {
+          "measured": 7,
+          "sum": 112,
+          "median": 20,
+          "mean": 16,
+          "max": 20,
+          "p95": 20
+        },
+        "worker_ms": {
+          "measured": 7,
+          "sum": 697.6540000000001,
+          "median": 98.401,
+          "mean": 99.66485714285714,
+          "max": 103.08,
+          "p95": 103.08
+        },
+        "rss_bytes": {
+          "measured": 7,
+          "sum": 293797888,
+          "median": 41992192,
+          "mean": 41971126.85714286,
+          "max": 42106880,
+          "p95": 42106880
+        },
+        "raw_findings_per_case": {
+          "measured": 7,
+          "sum": 7,
+          "median": 1,
+          "mean": 1,
+          "max": 3,
+          "p95": 3
+        },
+        "automatic_reports_per_case": {
+          "measured": 7,
+          "sum": 0,
+          "median": 0,
+          "mean": 0,
+          "max": 0,
+          "p95": 0
+        },
+        "total_reports_per_case": {
+          "measured": 7,
+          "sum": 7,
+          "median": 1,
+          "mean": 1,
+          "max": 3,
+          "p95": 3
+        },
+        "first_target_rank": {
+          "measured": 0
+        },
+        "first_additional_target_rank": {
+          "measured": 0
+        },
+        "all_targets_rank_official_is_zero": {
+          "measured": 4,
+          "sum": 0,
+          "median": 0.0,
+          "mean": 0,
+          "max": 0,
+          "p95": 0
+        }
+      },
+      "all": {
+        "cases": 7,
+        "official_recall": [
+          4,
+          4
+        ],
+        "augmented_recall": [
+          4,
+          4
+        ],
+        "new_vs_92a1eb4": [],
+        "lost_vs_92a1eb4": [],
+        "official_normal_fp": [
+          0,
+          3
+        ],
+        "normal_cases_with_automatic_difference": [
+          0,
+          3
+        ],
+        "normal_automatic_reports": 0,
+        "old_needs_intent_state_reports": 0,
+        "old_needs_intent_valid": 0,
+        "normal_prior_needs_intent_reports": 0,
+        "normal_cases_with_prior_needs_intent_state": 0,
+        "basis": {},
+        "read_by": {},
+        "official_plus_prior_needs_intent_recall": [
+          4,
+          4
+        ],
+        "official_plus_prior_and_automatic_recall": [
+          4,
+          4
+        ],
+        "automatic_reports_at_old_site": 0,
+        "automatic_reports_at_old_receipt": 0,
+        "official_claims": 7,
+        "official_target_claims": 7,
+        "official_causes": 4,
+        "same_fixed_claims": 7,
+        "original_confirmed_witnesses_missing": 0,
+        "original_output_exact_except_cost_and_additions": 7,
+        "old_packet_changed_fields": {},
+        "automatic_valid": [
+          0,
+          0
+        ],
+        "automatic_attributed": [
+          0,
+          0
+        ],
+        "status": {
+          "CONFIRMED": 4,
+          "PROVEN": 3
+        },
+        "extent": {
+          "exhaustive": 5,
+          "partial": 2
+        },
+        "stop_reasons": {
+          "reachable_state_space_exhausted": 5,
+          "unmatched_edition_branch": 2
+        },
+        "bounds": [
+          {
+            "depth": 24,
+            "seconds": 3.0,
+            "states": 12000,
+            "transitions": 1000000
+          }
+        ],
+        "states": {
+          "measured": 7,
+          "sum": 28,
+          "median": 5,
+          "mean": 4,
+          "max": 5,
+          "p95": 5
+        },
+        "transitions": {
+          "measured": 7,
+          "sum": 112,
+          "median": 20,
+          "mean": 16,
+          "max": 20,
+          "p95": 20
+        },
+        "worker_ms": {
+          "measured": 7,
+          "sum": 693.84,
+          "median": 98.767,
+          "mean": 99.12,
+          "max": 100.899,
+          "p95": 100.899
+        },
+        "rss_bytes": {
+          "measured": 7,
+          "sum": 294043648,
+          "median": 41992192,
+          "mean": 42006235.428571425,
+          "max": 42205184,
+          "p95": 42205184
+        },
+        "raw_findings_per_case": {
+          "measured": 7,
+          "sum": 7,
+          "median": 1,
+          "mean": 1,
+          "max": 3,
+          "p95": 3
+        },
+        "automatic_reports_per_case": {
+          "measured": 7,
+          "sum": 0,
+          "median": 0,
+          "mean": 0,
+          "max": 0,
+          "p95": 0
+        },
+        "total_reports_per_case": {
+          "measured": 7,
+          "sum": 7,
+          "median": 1,
+          "mean": 1,
+          "max": 3,
+          "p95": 3
+        },
+        "first_target_rank": {
+          "measured": 0
+        },
+        "first_additional_target_rank": {
+          "measured": 0
+        },
+        "all_targets_rank_official_is_zero": {
+          "measured": 4,
+          "sum": 0,
+          "median": 0.0,
+          "mean": 0,
+          "max": 0,
+          "p95": 0
+        }
+      },
+      "focused": {
+        "cases": 7,
+        "official_recall": [
+          4,
+          4
+        ],
+        "augmented_recall": [
+          4,
+          4
+        ],
+        "new_vs_92a1eb4": [],
+        "lost_vs_92a1eb4": [],
+        "official_normal_fp": [
+          0,
+          3
+        ],
+        "normal_cases_with_automatic_difference": [
+          0,
+          3
+        ],
+        "normal_automatic_reports": 0,
+        "old_needs_intent_state_reports": 0,
+        "old_needs_intent_valid": 0,
+        "normal_prior_needs_intent_reports": 0,
+        "normal_cases_with_prior_needs_intent_state": 0,
+        "basis": {},
+        "read_by": {},
+        "official_plus_prior_needs_intent_recall": [
+          4,
+          4
+        ],
+        "official_plus_prior_and_automatic_recall": [
+          4,
+          4
+        ],
+        "automatic_reports_at_old_site": 0,
+        "automatic_reports_at_old_receipt": 0,
+        "official_claims": 7,
+        "official_target_claims": 7,
+        "official_causes": 4,
+        "same_fixed_claims": 7,
+        "original_confirmed_witnesses_missing": 0,
+        "original_output_exact_except_cost_and_additions": 7,
+        "old_packet_changed_fields": {},
+        "automatic_valid": [
+          0,
+          0
+        ],
+        "automatic_attributed": [
+          0,
+          0
+        ],
+        "status": {
+          "CONFIRMED": 4,
+          "PROVEN": 3
+        },
+        "extent": {
+          "exhaustive": 5,
+          "partial": 2
+        },
+        "stop_reasons": {
+          "reachable_state_space_exhausted": 5,
+          "unmatched_edition_branch": 2
+        },
+        "bounds": [
+          {
+            "depth": 24,
+            "seconds": 3.0,
+            "states": 12000,
+            "transitions": 1000000
+          }
+        ],
+        "states": {
+          "measured": 7,
+          "sum": 28,
+          "median": 5,
+          "mean": 4,
+          "max": 5,
+          "p95": 5
+        },
+        "transitions": {
+          "measured": 7,
+          "sum": 112,
+          "median": 20,
+          "mean": 16,
+          "max": 20,
+          "p95": 20
+        },
+        "worker_ms": {
+          "measured": 7,
+          "sum": 697.502,
+          "median": 98.997,
+          "mean": 99.64314285714286,
+          "max": 105.487,
+          "p95": 105.487
+        },
+        "rss_bytes": {
+          "measured": 7,
+          "sum": 294158336,
+          "median": 42024960,
+          "mean": 42022619.428571425,
+          "max": 42172416,
+          "p95": 42172416
+        },
+        "raw_findings_per_case": {
+          "measured": 7,
+          "sum": 7,
+          "median": 1,
+          "mean": 1,
+          "max": 3,
+          "p95": 3
+        },
+        "automatic_reports_per_case": {
+          "measured": 7,
+          "sum": 0,
+          "median": 0,
+          "mean": 0,
+          "max": 0,
+          "p95": 0
+        },
+        "total_reports_per_case": {
+          "measured": 7,
+          "sum": 7,
+          "median": 1,
+          "mean": 1,
+          "max": 3,
+          "p95": 3
+        },
+        "first_target_rank": {
+          "measured": 0
+        },
+        "first_additional_target_rank": {
+          "measured": 0
+        },
+        "all_targets_rank_official_is_zero": {
+          "measured": 4,
+          "sum": 0,
+          "median": 0.0,
+          "mean": 0,
+          "max": 0,
+          "p95": 0
+        }
+      }
+    }
+  },
+  "first_target_rank_on_common_cases": {
+    "all": {
+      "measured": 46,
+      "sum": 68,
+      "median": 1.0,
+      "mean": 1.4782608695652173,
+      "max": 6,
+      "p95": 4
+    },
+    "focused": {
+      "measured": 46,
+      "sum": 66,
+      "median": 1.0,
+      "mean": 1.434782608695652,
+      "max": 7,
+      "p95": 4
+    },
+    "focused_earlier": 3,
+    "focused_later": 4,
+    "same": 39
+  },
+  "all_vs_focused": {
+    "fields": {
+      "all_only": 194,
+      "focused_only": 0,
+      "common": 174
+    },
+    "receipts": {
+      "all_only": 825,
+      "focused_only": 0,
+      "common": 175
+    },
+    "targets": {
+      "all_only": 3,
+      "focused_only": 0,
+      "common": 62
+    }
+  },
+  "lost_cases_all_to_focused": [
+    "crosswalk-dev/2705704b1598d0d5",
+    "crosswalk-dev/8f36c02d1cf94f34",
+    "crosswalk-dev/b388345a74071483"
+  ],
+  "new_cases_all_to_focused": []
+}

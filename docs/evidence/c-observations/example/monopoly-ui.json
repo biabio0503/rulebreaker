@@ -1,0 +1,89 @@
+{
+  "item": {
+    "actor": "table",
+    "reference_actor": "table",
+    "field": "indiana",
+    "candidate_field": "indiana",
+    "moves": [
+      {
+        "actor": "table",
+        "action": "build_kentucky",
+        "params": {}
+      },
+      {
+        "actor": "table",
+        "action": "sell_indiana",
+        "params": {}
+      }
+    ],
+    "reference_moves": [
+      {
+        "actor": "table",
+        "action": "build_kentucky",
+        "params": {}
+      },
+      {
+        "actor": "table",
+        "action": "sell_indiana",
+        "params": {}
+      }
+    ],
+    "candidate_before": 3,
+    "reference_before": 3,
+    "candidate_after": 2,
+    "reference_after": 3,
+    "candidate_allowed": true,
+    "reference_allowed": false,
+    "basis": "permission",
+    "context": {
+      "kentucky": 4
+    },
+    "read_by": [],
+    "read_moves": [],
+    "reference_read_moves": []
+  },
+  "replay": {
+    "matched": true,
+    "candidate": [
+      {
+        "before": 3,
+        "after": 3,
+        "allowed": null
+      },
+      {
+        "before": 3,
+        "after": 3,
+        "allowed": true
+      },
+      {
+        "before": 3,
+        "after": 2,
+        "allowed": true
+      }
+    ],
+    "reference": [
+      {
+        "before": 3,
+        "after": 3,
+        "allowed": null
+      },
+      {
+        "before": 3,
+        "after": 3,
+        "allowed": true
+      },
+      {
+        "before": 3,
+        "after": 3,
+        "allowed": false
+      }
+    ]
+  },
+  "matched": [
+    {
+      "property": "permission",
+      "certainty": "CONFIRMED"
+    }
+  ],
+  "steps": 6474
+}

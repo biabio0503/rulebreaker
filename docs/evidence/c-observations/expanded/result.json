@@ -1,0 +1,91 @@
+{
+  "totals": {
+    "original": {
+      "all_recall": {
+        "n": 18,
+        "d": 60,
+        "rate": 0.3
+      },
+      "normal_fpr": {
+        "n": 0,
+        "d": 30,
+        "rate": 0.0
+      },
+      "finding_precision": {
+        "n": 21,
+        "d": 118,
+        "rate": 0.17796610169491525
+      },
+      "replay": {
+        "n": 118,
+        "d": 118,
+        "rate": 1.0
+      }
+    },
+    "supplemented": {
+      "all_recall": {
+        "n": 50,
+        "d": 60,
+        "rate": 0.8333333333333334
+      },
+      "normal_fpr": {
+        "n": 0,
+        "d": 30,
+        "rate": 0.0
+      },
+      "finding_precision": {
+        "n": 56,
+        "d": 161,
+        "rate": 0.34782608695652173
+      },
+      "replay": {
+        "n": 161,
+        "d": 161,
+        "rate": 1.0
+      }
+    }
+  },
+  "changes": {
+    "new": [
+      "06a80cf2db25c461",
+      "0703bae80699cd2f",
+      "0b21be0aba425c90",
+      "1064cdac29c02398",
+      "11de3fbf65ce3402",
+      "1237a5772339db7f",
+      "18c0b5e9a9a55e1f",
+      "1b8dd41025048a2d",
+      "2705704b1598d0d5",
+      "2c89d741bbb9145b",
+      "38329682944805f6",
+      "3e5d5b8afb2a4afa",
+      "4490aed28c42361a",
+      "56f280ff1a4959a5",
+      "5ead7ac3b679c3d6",
+      "5fe347a203b477ac",
+      "60e54fdd73630b11",
+      "6319c69801c009bc",
+      "68c90ec4b045f1fb",
+      "71e4d6175a6ebd1a",
+      "7ff6f9e6a6814836",
+      "86995c4a8561ced1",
+      "9166396d55c7f72a",
+      "9a4257d9367b5541",
+      "9f08300af1f2290a",
+      "a6b2940ce7daa7f5",
+      "b0dd7d6921d77b11",
+      "b388345a74071483",
+      "d36a65289f71edcd",
+      "d80a6099ff0bae8c",
+      "dadf453144420810",
+      "e036cad57701d46b",
+      "e498be8530326dbc",
+      "f8120dc5036101bb"
+    ],
+    "lost": [
+      "81b4b6a7a5550cfc",
+      "b9ae092df363aab7"
+    ],
+    "new_normal_fp": []
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "revision": "7011a8057b5fe8df7e3ca57bc6b191221310afca",
+  "backend_sha256": "a76f18a45afb77564dbd5adfe2297005725a991e8a3d480e4b6ef1c38cd48393",
+  "corpus_sha256": "fb1322f3ac2af4b48f7e61b4027ef49a4a50770d4b72baad4c0864ce78a33e0f",
+  "limits": {
+    "depth": 8,
+    "max_states": 12000,
+    "timeout_s": 3,
+    "max_candidates": 16,
+    "patch_s": 3
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "macOS-26.7.3-arm64-arm-64bit"
+  },
+  "overall": {
+    "cases": 2,
+    "defects": 2,
+    "controls": 0,
+    "precision": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "claim_precision": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "type_and_source_recall": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    },
+    "fully_identified_precision": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "recall": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    },
+    "f1": 0,
+    "false_positive_rate": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "status": {
+      "COMPLETE": 2
+    },
+    "counterexample_generation": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    },
+    "counterexample_replay": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "repair_success": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    },
+    "new_defects_after_repair": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "repair_reasons": {
+      "NO_COMPARISON": 2
+    },
+    "visited_states": 134,
+    "max_rss_bytes": 40648704,
+    "by_category": {
+      "B": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "F": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      }
+    },
+    "by_level": {
+      "2": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "3": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      }
+    },
+    "by_game": {
+      "coup": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      }
+    },
+    "by_split": {
+      "archive-validation": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      }
+    },
+    "analysis_ms": {
+      "measured": 2,
+      "mean": 12.213,
+      "median": 12.2125,
+      "p95": 12.454
+    }
+  },
+  "expressible": {
+    "cases": 2,
+    "defects": 2,
+    "controls": 0,
+    "precision": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "claim_precision": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "type_and_source_recall": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    },
+    "fully_identified_precision": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "recall": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    },
+    "f1": 0,
+    "false_positive_rate": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "status": {
+      "COMPLETE": 2
+    },
+    "counterexample_generation": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    },
+    "counterexample_replay": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "repair_success": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    },
+    "new_defects_after_repair": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "repair_reasons": {
+      "NO_COMPARISON": 2
+    },
+    "visited_states": 134,
+    "max_rss_bytes": 40648704,
+    "by_category": {
+      "B": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "F": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      }
+    },
+    "by_level": {
+      "2": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "3": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      }
+    },
+    "by_game": {
+      "coup": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      }
+    },
+    "by_split": {
+      "archive-validation": {
+        "n": 0,
+        "d": 2,
+        "rate": 0.0
+      }
+    },
+    "analysis_ms": {
+      "measured": 2,
+      "mean": 12.213,
+      "median": 12.2125,
+      "p95": 12.454
+    }
+  }
+}

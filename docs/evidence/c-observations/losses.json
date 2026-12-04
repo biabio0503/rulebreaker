@@ -1,0 +1,2453 @@
+{
+  "revision": "92a1eb4c6536f0d87f421806704159f1b3e04597",
+  "public_split": "legacy-dev",
+  "ablation": {
+    "original_source_sha256": "a3fdc10808cfe71abf46d5d5c5751b78d26eef39006933e9a8e2f28d4d24f06c",
+    "diagnostic_source_sha256": "2c49da5c765c9c80050df98ff159b18b66dd533b5b19603a7146c48bdac3e044",
+    "edit": [
+      "self.related.setdefault(label, keys)\n        return True",
+      "self.related.setdefault(label, keys)\n        return False"
+    ],
+    "stable_packet_sha256": "9eea7041a40f97efb720f7bf7395a8c1cab3f52c57783e7cc469d4295a52fa68",
+    "worker": "benchmarks/v2/worker.py; identical 3s search, 18s process timeout, 512 MiB RSS checks"
+  },
+  "source_locations_at_revision": {
+    "decision_input_swap_check": "backend/rulebreak/verify/semantic_reference.py:258",
+    "record_downstream": "backend/rulebreak/verify/semantic_reference.py:286",
+    "fold_terminal_before_save": "backend/rulebreak/verify/semantic_reference.py:406",
+    "fold_permission_before_save": "backend/rulebreak/verify/semantic_v2.py:259",
+    "bfs_attempt": "backend/rulebreak/verify/semantic_v2.py:649",
+    "attachment": "backend/rulebreak/verify/semantic_v2.py:617",
+    "evidence_cell_limit": "backend/rulebreak/verify/semantic_v2.py:304",
+    "post_search_attribution": "backend/rulebreak/verify/semantic_v2.py:499",
+    "registered_target_attribution": "benchmarks/v2/adjudicate.py:281"
+  },
+  "metrics": {
+    "original": {
+      "all_recall": {
+        "n": 18,
+        "d": 60,
+        "rate": 0.3
+      },
+      "normal_fpr": {
+        "n": 0,
+        "d": 30,
+        "rate": 0.0
+      },
+      "finding_precision": {
+        "n": 21,
+        "d": 118,
+        "rate": 0.17796610169491525
+      },
+      "replay": {
+        "n": 118,
+        "d": 118,
+        "rate": 1.0
+      },
+      "versus_expanded": {
+        "new": [
+          "81b4b6a7a5550cfc",
+          "b9ae092df363aab7"
+        ],
+        "lost": [
+          "06a80cf2db25c461",
+          "0703bae80699cd2f",
+          "0b21be0aba425c90",
+          "1064cdac29c02398",
+          "11de3fbf65ce3402",
+          "1237a5772339db7f",
+          "18c0b5e9a9a55e1f",
+          "1b8dd41025048a2d",
+          "2705704b1598d0d5",
+          "2c89d741bbb9145b",
+          "38329682944805f6",
+          "3e5d5b8afb2a4afa",
+          "4490aed28c42361a",
+          "56f280ff1a4959a5",
+          "5ead7ac3b679c3d6",
+          "5fe347a203b477ac",
+          "60e54fdd73630b11",
+          "6319c69801c009bc",
+          "68c90ec4b045f1fb",
+          "71e4d6175a6ebd1a",
+          "7ff6f9e6a6814836",
+          "86995c4a8561ced1",
+          "9166396d55c7f72a",
+          "9a4257d9367b5541",
+          "9f08300af1f2290a",
+          "a6b2940ce7daa7f5",
+          "b0dd7d6921d77b11",
+          "b388345a74071483",
+          "d36a65289f71edcd",
+          "d80a6099ff0bae8c",
+          "dadf453144420810",
+          "e036cad57701d46b",
+          "e498be8530326dbc",
+          "f8120dc5036101bb"
+        ]
+      },
+      "versus_keep_explicit": {
+        "new": [],
+        "lost": [
+          "06a80cf2db25c461",
+          "0703bae80699cd2f",
+          "0b21be0aba425c90",
+          "1064cdac29c02398",
+          "11de3fbf65ce3402",
+          "1237a5772339db7f",
+          "18c0b5e9a9a55e1f",
+          "1b8dd41025048a2d",
+          "2705704b1598d0d5",
+          "2c89d741bbb9145b",
+          "38329682944805f6",
+          "3e5d5b8afb2a4afa",
+          "4490aed28c42361a",
+          "56f280ff1a4959a5",
+          "5ead7ac3b679c3d6",
+          "5fe347a203b477ac",
+          "60e54fdd73630b11",
+          "6319c69801c009bc",
+          "68c90ec4b045f1fb",
+          "71e4d6175a6ebd1a",
+          "7ff6f9e6a6814836",
+          "86995c4a8561ced1",
+          "9166396d55c7f72a",
+          "9a4257d9367b5541",
+          "9f08300af1f2290a",
+          "a6b2940ce7daa7f5",
+          "b0dd7d6921d77b11",
+          "b388345a74071483",
+          "d36a65289f71edcd",
+          "d80a6099ff0bae8c",
+          "dadf453144420810",
+          "e036cad57701d46b",
+          "e498be8530326dbc",
+          "f8120dc5036101bb"
+        ]
+      }
+    },
+    "expanded": {
+      "all_recall": {
+        "n": 50,
+        "d": 60,
+        "rate": 0.8333333333333334
+      },
+      "normal_fpr": {
+        "n": 0,
+        "d": 30,
+        "rate": 0.0
+      },
+      "finding_precision": {
+        "n": 56,
+        "d": 161,
+        "rate": 0.34782608695652173
+      },
+      "replay": {
+        "n": 161,
+        "d": 161,
+        "rate": 1.0
+      },
+      "versus_original": {
+        "new": [
+          "06a80cf2db25c461",
+          "0703bae80699cd2f",
+          "0b21be0aba425c90",
+          "1064cdac29c02398",
+          "11de3fbf65ce3402",
+          "1237a5772339db7f",
+          "18c0b5e9a9a55e1f",
+          "1b8dd41025048a2d",
+          "2705704b1598d0d5",
+          "2c89d741bbb9145b",
+          "38329682944805f6",
+          "3e5d5b8afb2a4afa",
+          "4490aed28c42361a",
+          "56f280ff1a4959a5",
+          "5ead7ac3b679c3d6",
+          "5fe347a203b477ac",
+          "60e54fdd73630b11",
+          "6319c69801c009bc",
+          "68c90ec4b045f1fb",
+          "71e4d6175a6ebd1a",
+          "7ff6f9e6a6814836",
+          "86995c4a8561ced1",
+          "9166396d55c7f72a",
+          "9a4257d9367b5541",
+          "9f08300af1f2290a",
+          "a6b2940ce7daa7f5",
+          "b0dd7d6921d77b11",
+          "b388345a74071483",
+          "d36a65289f71edcd",
+          "d80a6099ff0bae8c",
+          "dadf453144420810",
+          "e036cad57701d46b",
+          "e498be8530326dbc",
+          "f8120dc5036101bb"
+        ],
+        "lost": [
+          "81b4b6a7a5550cfc",
+          "b9ae092df363aab7"
+        ]
+      },
+      "versus_keep_explicit": {
+        "new": [],
+        "lost": [
+          "81b4b6a7a5550cfc",
+          "b9ae092df363aab7"
+        ]
+      }
+    },
+    "keep_explicit": {
+      "all_recall": {
+        "n": 52,
+        "d": 60,
+        "rate": 0.8666666666666667
+      },
+      "normal_fpr": {
+        "n": 0,
+        "d": 30,
+        "rate": 0.0
+      },
+      "finding_precision": {
+        "n": 59,
+        "d": 178,
+        "rate": 0.33146067415730335
+      },
+      "replay": {
+        "n": 178,
+        "d": 178,
+        "rate": 1.0
+      },
+      "versus_original": {
+        "new": [
+          "06a80cf2db25c461",
+          "0703bae80699cd2f",
+          "0b21be0aba425c90",
+          "1064cdac29c02398",
+          "11de3fbf65ce3402",
+          "1237a5772339db7f",
+          "18c0b5e9a9a55e1f",
+          "1b8dd41025048a2d",
+          "2705704b1598d0d5",
+          "2c89d741bbb9145b",
+          "38329682944805f6",
+          "3e5d5b8afb2a4afa",
+          "4490aed28c42361a",
+          "56f280ff1a4959a5",
+          "5ead7ac3b679c3d6",
+          "5fe347a203b477ac",
+          "60e54fdd73630b11",
+          "6319c69801c009bc",
+          "68c90ec4b045f1fb",
+          "71e4d6175a6ebd1a",
+          "7ff6f9e6a6814836",
+          "86995c4a8561ced1",
+          "9166396d55c7f72a",
+          "9a4257d9367b5541",
+          "9f08300af1f2290a",
+          "a6b2940ce7daa7f5",
+          "b0dd7d6921d77b11",
+          "b388345a74071483",
+          "d36a65289f71edcd",
+          "d80a6099ff0bae8c",
+          "dadf453144420810",
+          "e036cad57701d46b",
+          "e498be8530326dbc",
+          "f8120dc5036101bb"
+        ],
+        "lost": []
+      },
+      "versus_expanded": {
+        "new": [
+          "81b4b6a7a5550cfc",
+          "b9ae092df363aab7"
+        ],
+        "lost": []
+      }
+    }
+  },
+  "full_original_witness_preservation": {
+    "expanded": {
+      "original_confirmed_full_packets": 118,
+      "verbatim_retained": 101,
+      "missing": [
+        {
+          "id": "3cf3155ede93dc19",
+          "witness_sha256": "aa68aa8e0f6778e85eb370eedb1a4dbaa83693346b0ee29e43afbac7f9a7105b"
+        },
+        {
+          "id": "3cf3155ede93dc19",
+          "witness_sha256": "8dc3874774532ff096dda77f9412c17120c66c0f51f148b21064b400b090c0cc"
+        },
+        {
+          "id": "74f61e26defd722f",
+          "witness_sha256": "358d1fba2901cbf969e25aa6e0c50c41fd9bddbdec0df55b799ae700f4af4c39"
+        },
+        {
+          "id": "81b4b6a7a5550cfc",
+          "witness_sha256": "ef88c420534fe6719be54d2df228c156fecd41a5f4a8ea7f24f7a0eccc801896"
+        },
+        {
+          "id": "81b4b6a7a5550cfc",
+          "witness_sha256": "f7339e777bf6a59b22397ae83ca218e1bebc3dec3d4d11789a1d3b8c8f8b5f55"
+        },
+        {
+          "id": "81b4b6a7a5550cfc",
+          "witness_sha256": "9c98c34004f735806b29d755bc03680eecca0394d02bb7e59ebf413cb917904b"
+        },
+        {
+          "id": "9f08300af1f2290a",
+          "witness_sha256": "3495db11b35f4bfb1a4e2f4a65ce0691fd136433fb75c96249f1fc3e813603dd"
+        },
+        {
+          "id": "9f08300af1f2290a",
+          "witness_sha256": "75dfe034eb2fb761673983eb28ea46320628a33dcd041a521e89ee55c2d80f55"
+        },
+        {
+          "id": "b8d1f05919eeaeb8",
+          "witness_sha256": "e0d894b624f7539552b69e88f387580eab2e49b2cba83c7c2985b8972b92ccc6"
+        },
+        {
+          "id": "b8d1f05919eeaeb8",
+          "witness_sha256": "99919fc64973736f659d7015401a7972d7e4dc668d4dac8f910da6fd90ea1a8b"
+        },
+        {
+          "id": "b8d1f05919eeaeb8",
+          "witness_sha256": "9560a3045e34fea1722106945bee31c95a60f29c44690071c9e20d5dec81dbd3"
+        },
+        {
+          "id": "b8d1f05919eeaeb8",
+          "witness_sha256": "6f84f414e9c121188d9b18da2d9ac79b755fe8de81f639fede1100e6aa3599ad"
+        },
+        {
+          "id": "b9ae092df363aab7",
+          "witness_sha256": "e3bf5741803159d0e91055d755fa2286af9a2d2bda3a0b656c1b8f1c4c4da06f"
+        },
+        {
+          "id": "b9ae092df363aab7",
+          "witness_sha256": "34e1ff3a48595208572c08a7a7e4db992e382ec75a5e41386ed31e2dc6589302"
+        },
+        {
+          "id": "f8120dc5036101bb",
+          "witness_sha256": "04cd6573c7698fef005c52e4bc72eff35fae1c6cbcd578681df963c78eb00dd8"
+        },
+        {
+          "id": "f8120dc5036101bb",
+          "witness_sha256": "e045aa199a2496970c742efaca9c55a9f47e9c3c1aab1110360813e48893a42a"
+        },
+        {
+          "id": "f8120dc5036101bb",
+          "witness_sha256": "13c0f3f60dd24cbecbc2b64fb17a45366b17a84a5e75c8c2979a33c1377fb6f1"
+        }
+      ]
+    },
+    "keep_explicit": {
+      "original_confirmed_full_packets": 118,
+      "verbatim_retained": 118,
+      "missing": []
+    }
+  },
+  "losses": [
+    {
+      "first_policy_effect_on_path": {
+        "step": 3,
+        "attempt": 46
+      },
+      "first_missing_registered_observation": {
+        "after_swapping_required_values_reference_candidate": [
+          true,
+          false
+        ],
+        "attempt": 46,
+        "step": 3,
+        "observable": "terminal",
+        "expected": false,
+        "actual": true,
+        "required": true,
+        "swapped_required_inputs": {
+          "state.ended": [
+            false,
+            true
+          ]
+        },
+        "original_fold_decision": true,
+        "filtered_before_save": true
+      },
+      "id": "81b4b6a7a5550cfc",
+      "game": "othello",
+      "truth": [
+        "terminal and empty == 2"
+      ],
+      "original_selected_word": [
+        {
+          "action": "white_pass_0",
+          "actor": "table",
+          "params": {}
+        },
+        {
+          "action": "black_a1_1",
+          "actor": "table",
+          "params": {}
+        },
+        {
+          "action": "white_pass_2",
+          "actor": "table",
+          "params": {}
+        }
+      ],
+      "original_policy": {
+        "required": [
+          "permission",
+          "terminal",
+          "reward"
+        ]
+      },
+      "expanded_policy": {
+        "required": [
+          "permission",
+          "terminal",
+          "reward",
+          "state.layout",
+          "state.side",
+          "state.black",
+          "state.white",
+          "state.empty",
+          "state.winner",
+          "state.ended",
+          "state.a1",
+          "state.b2",
+          "state.c3",
+          "state.d4",
+          "state.e5",
+          "state.h5",
+          "state.f6",
+          "state.h6",
+          "state.f7",
+          "state.g7",
+          "state.h7",
+          "state.g8",
+          "state.h8"
+        ]
+      },
+      "runs": {
+        "original": {
+          "direct_engine_replay_reference_candidate": [
+            {
+              "step": 1,
+              "action": "white_pass_0",
+              "allowed": [
+                true,
+                true
+              ],
+              "reason": [
+                "ALLOWED",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                false
+              ],
+              "state_differences": {}
+            },
+            {
+              "step": 2,
+              "action": "black_a1_1",
+              "allowed": [
+                true,
+                true
+              ],
+              "reason": [
+                "ALLOWED",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                false
+              ],
+              "state_differences": {}
+            },
+            {
+              "step": 3,
+              "action": "white_pass_2",
+              "allowed": [
+                true,
+                true
+              ],
+              "reason": [
+                "ALLOWED",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                true
+              ],
+              "state_differences": {
+                "state.ended[table]": [
+                  false,
+                  true
+                ]
+              }
+            }
+          ],
+          "target_observable": "terminal",
+          "bfs": [
+            {
+              "step": 1,
+              "attempt": 12,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [],
+              "observables_passed_to_save": [],
+              "required_before_save": {}
+            },
+            {
+              "step": 2,
+              "attempt": 17,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                }
+              ],
+              "observables_passed_to_save": [],
+              "required_before_save": {}
+            },
+            {
+              "step": 3,
+              "attempt": 46,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                }
+              ],
+              "observables_passed_to_save": [
+                "terminal",
+                "state.ended"
+              ],
+              "required_before_save": {
+                "terminal": true,
+                "state.ended": false
+              }
+            }
+          ],
+          "downstream": [
+            {
+              "after_swapping_required_values_reference_candidate": null,
+              "attempt": 46,
+              "step": 3,
+              "observable": "terminal",
+              "expected": false,
+              "actual": true,
+              "required": true,
+              "swapped_required_inputs": {},
+              "original_fold_decision": false,
+              "filtered_before_save": false
+            }
+          ],
+          "evidence_attachment": [
+            {
+              "attempt": 46,
+              "property": "terminal",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2"
+              ],
+              "cells_before": 200000,
+              "cells_after": 199678
+            },
+            {
+              "attempt": 46,
+              "property": "state.ended",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2"
+              ],
+              "cells_before": 199678,
+              "cells_after": 199356
+            },
+            {
+              "attempt": 86,
+              "property": "permission",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2",
+                "black_g8_5"
+              ],
+              "cells_before": 199356,
+              "cells_after": 198942
+            },
+            {
+              "attempt": 89,
+              "property": "permission",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2",
+                "black_h8_5"
+              ],
+              "cells_before": 198942,
+              "cells_after": 198528
+            }
+          ],
+          "post_search_attribution": [
+            {
+              "property": "terminal",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2"
+              ],
+              "causes": [
+                [
+                  "actions",
+                  4,
+                  "effects",
+                  2,
+                  "value"
+                ]
+              ]
+            },
+            {
+              "property": "permission",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2",
+                "black_g8_5"
+              ],
+              "causes": [
+                [
+                  "actions",
+                  4,
+                  "effects",
+                  2,
+                  "value"
+                ]
+              ]
+            },
+            {
+              "property": "permission",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2",
+                "black_h8_5"
+              ],
+              "causes": [
+                [
+                  "actions",
+                  4,
+                  "effects",
+                  2,
+                  "value"
+                ]
+              ]
+            },
+            {
+              "property": "state.ended",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2"
+              ],
+              "causes": [
+                [
+                  "actions",
+                  4,
+                  "effects",
+                  2,
+                  "value"
+                ]
+              ]
+            }
+          ],
+          "retained": [
+            {
+              "property_id": "terminal",
+              "actor": "table",
+              "expected": false,
+              "actual": true,
+              "certainty": "CONFIRMED",
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                }
+              ],
+              "first_violation_step": 3,
+              "registered_claim": {
+                "replayed": true,
+                "oracle_supported": true,
+                "matched": [
+                  0
+                ]
+              },
+              "registered_field_intersection": [
+                [
+                  "terminal"
+                ]
+              ]
+            },
+            {
+              "property_id": "permission",
+              "actor": "table",
+              "expected": true,
+              "actual": false,
+              "certainty": "CONFIRMED",
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_g8_5",
+                  "params": {}
+                }
+              ],
+              "first_violation_step": 4,
+              "registered_claim": {
+                "replayed": true,
+                "oracle_supported": true,
+                "matched": []
+              },
+              "registered_field_intersection": [
+                []
+              ]
+            },
+            {
+              "property_id": "permission",
+              "actor": "table",
+              "expected": true,
+              "actual": false,
+              "certainty": "CONFIRMED",
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_h8_5",
+                  "params": {}
+                }
+              ],
+              "first_violation_step": 4,
+              "registered_claim": {
+                "replayed": true,
+                "oracle_supported": true,
+                "matched": []
+              },
+              "registered_field_intersection": [
+                []
+              ]
+            },
+            {
+              "property_id": "state.ended",
+              "actor": "table",
+              "expected": false,
+              "actual": true,
+              "certainty": "NEEDS_INTENT",
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                }
+              ],
+              "first_violation_step": 3,
+              "registered_claim": null
+            }
+          ],
+          "registered_hit": true,
+          "dependencies": {},
+          "status": {
+            "states": 13,
+            "transitions": 208,
+            "reason": "unmatched_edition_branch",
+            "status": "CONFIRMED",
+            "search_extent": "partial"
+          }
+        },
+        "expanded": {
+          "direct_engine_replay_reference_candidate": [
+            {
+              "step": 1,
+              "action": "white_pass_0",
+              "allowed": [
+                true,
+                true
+              ],
+              "reason": [
+                "ALLOWED",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                false
+              ],
+              "state_differences": {}
+            },
+            {
+              "step": 2,
+              "action": "black_a1_1",
+              "allowed": [
+                true,
+                true
+              ],
+              "reason": [
+                "ALLOWED",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                false
+              ],
+              "state_differences": {}
+            },
+            {
+              "step": 3,
+              "action": "white_pass_2",
+              "allowed": [
+                true,
+                true
+              ],
+              "reason": [
+                "ALLOWED",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                true
+              ],
+              "state_differences": {
+                "state.ended[table]": [
+                  false,
+                  true
+                ]
+              }
+            }
+          ],
+          "target_observable": "terminal",
+          "bfs": [
+            {
+              "step": 1,
+              "attempt": 12,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [],
+              "observables_passed_to_save": [],
+              "required_before_save": {}
+            },
+            {
+              "step": 2,
+              "attempt": 17,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                }
+              ],
+              "observables_passed_to_save": [],
+              "required_before_save": {}
+            },
+            {
+              "step": 3,
+              "attempt": 46,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                }
+              ],
+              "observables_passed_to_save": [
+                "state.ended"
+              ],
+              "required_before_save": {
+                "state.ended": true
+              }
+            }
+          ],
+          "downstream": [
+            {
+              "after_swapping_required_values_reference_candidate": [
+                true,
+                false
+              ],
+              "attempt": 46,
+              "step": 3,
+              "observable": "terminal",
+              "expected": false,
+              "actual": true,
+              "required": true,
+              "swapped_required_inputs": {
+                "state.ended": [
+                  false,
+                  true
+                ]
+              },
+              "original_fold_decision": true,
+              "filtered_before_save": true
+            }
+          ],
+          "evidence_attachment": [
+            {
+              "attempt": 46,
+              "property": "state.ended",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2"
+              ],
+              "cells_before": 200000,
+              "cells_after": 199678
+            }
+          ],
+          "post_search_attribution": [
+            {
+              "property": "state.ended",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2"
+              ],
+              "causes": [
+                [
+                  "actions",
+                  4,
+                  "effects",
+                  2,
+                  "value"
+                ]
+              ]
+            }
+          ],
+          "retained": [
+            {
+              "property_id": "state.ended",
+              "actor": "table",
+              "expected": false,
+              "actual": true,
+              "certainty": "CONFIRMED",
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                }
+              ],
+              "first_violation_step": 3,
+              "registered_claim": {
+                "replayed": true,
+                "oracle_supported": true,
+                "matched": []
+              },
+              "registered_field_intersection": [
+                []
+              ]
+            }
+          ],
+          "registered_hit": false,
+          "dependencies": {
+            "terminal[table]": [
+              "state.ended"
+            ],
+            "permission[table.black_g8_5]": [
+              "state.ended"
+            ],
+            "permission[table.black_h8_5]": [
+              "state.ended"
+            ]
+          },
+          "status": {
+            "states": 13,
+            "transitions": 208,
+            "reason": "unmatched_edition_branch",
+            "status": "CONFIRMED",
+            "search_extent": "partial"
+          }
+        },
+        "keep_explicit": {
+          "direct_engine_replay_reference_candidate": [
+            {
+              "step": 1,
+              "action": "white_pass_0",
+              "allowed": [
+                true,
+                true
+              ],
+              "reason": [
+                "ALLOWED",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                false
+              ],
+              "state_differences": {}
+            },
+            {
+              "step": 2,
+              "action": "black_a1_1",
+              "allowed": [
+                true,
+                true
+              ],
+              "reason": [
+                "ALLOWED",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                false
+              ],
+              "state_differences": {}
+            },
+            {
+              "step": 3,
+              "action": "white_pass_2",
+              "allowed": [
+                true,
+                true
+              ],
+              "reason": [
+                "ALLOWED",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                true
+              ],
+              "state_differences": {
+                "state.ended[table]": [
+                  false,
+                  true
+                ]
+              }
+            }
+          ],
+          "target_observable": "terminal",
+          "bfs": [
+            {
+              "step": 1,
+              "attempt": 12,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [],
+              "observables_passed_to_save": [],
+              "required_before_save": {}
+            },
+            {
+              "step": 2,
+              "attempt": 17,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                }
+              ],
+              "observables_passed_to_save": [],
+              "required_before_save": {}
+            },
+            {
+              "step": 3,
+              "attempt": 46,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                }
+              ],
+              "observables_passed_to_save": [
+                "terminal",
+                "state.ended"
+              ],
+              "required_before_save": {
+                "terminal": true,
+                "state.ended": true
+              }
+            }
+          ],
+          "downstream": [
+            {
+              "after_swapping_required_values_reference_candidate": [
+                true,
+                false
+              ],
+              "attempt": 46,
+              "step": 3,
+              "observable": "terminal",
+              "expected": false,
+              "actual": true,
+              "required": true,
+              "swapped_required_inputs": {
+                "state.ended": [
+                  false,
+                  true
+                ]
+              },
+              "original_fold_decision": true,
+              "filtered_before_save": false
+            }
+          ],
+          "evidence_attachment": [
+            {
+              "attempt": 46,
+              "property": "terminal",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2"
+              ],
+              "cells_before": 200000,
+              "cells_after": 199678
+            },
+            {
+              "attempt": 46,
+              "property": "state.ended",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2"
+              ],
+              "cells_before": 199678,
+              "cells_after": 199356
+            },
+            {
+              "attempt": 86,
+              "property": "permission",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2",
+                "black_g8_5"
+              ],
+              "cells_before": 199356,
+              "cells_after": 198942
+            },
+            {
+              "attempt": 89,
+              "property": "permission",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2",
+                "black_h8_5"
+              ],
+              "cells_before": 198942,
+              "cells_after": 198528
+            }
+          ],
+          "post_search_attribution": [
+            {
+              "property": "terminal",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2"
+              ],
+              "causes": [
+                [
+                  "actions",
+                  4,
+                  "effects",
+                  2,
+                  "value"
+                ]
+              ]
+            },
+            {
+              "property": "state.ended",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2"
+              ],
+              "causes": [
+                [
+                  "actions",
+                  4,
+                  "effects",
+                  2,
+                  "value"
+                ]
+              ]
+            },
+            {
+              "property": "permission",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2",
+                "black_g8_5"
+              ],
+              "causes": [
+                [
+                  "actions",
+                  4,
+                  "effects",
+                  2,
+                  "value"
+                ]
+              ]
+            },
+            {
+              "property": "permission",
+              "word": [
+                "white_pass_0",
+                "black_a1_1",
+                "white_pass_2",
+                "black_h8_5"
+              ],
+              "causes": [
+                [
+                  "actions",
+                  4,
+                  "effects",
+                  2,
+                  "value"
+                ]
+              ]
+            }
+          ],
+          "retained": [
+            {
+              "property_id": "terminal",
+              "actor": "table",
+              "expected": false,
+              "actual": true,
+              "certainty": "CONFIRMED",
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                }
+              ],
+              "first_violation_step": 3,
+              "registered_claim": {
+                "replayed": true,
+                "oracle_supported": true,
+                "matched": [
+                  0
+                ]
+              },
+              "registered_field_intersection": [
+                [
+                  "terminal"
+                ]
+              ]
+            },
+            {
+              "property_id": "state.ended",
+              "actor": "table",
+              "expected": false,
+              "actual": true,
+              "certainty": "CONFIRMED",
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                }
+              ],
+              "first_violation_step": 3,
+              "registered_claim": {
+                "replayed": true,
+                "oracle_supported": true,
+                "matched": []
+              },
+              "registered_field_intersection": [
+                []
+              ]
+            },
+            {
+              "property_id": "permission",
+              "actor": "table",
+              "expected": true,
+              "actual": false,
+              "certainty": "CONFIRMED",
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_g8_5",
+                  "params": {}
+                }
+              ],
+              "first_violation_step": 4,
+              "registered_claim": {
+                "replayed": true,
+                "oracle_supported": true,
+                "matched": []
+              },
+              "registered_field_intersection": [
+                []
+              ]
+            },
+            {
+              "property_id": "permission",
+              "actor": "table",
+              "expected": true,
+              "actual": false,
+              "certainty": "CONFIRMED",
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "white_pass_0",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_a1_1",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "white_pass_2",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "black_h8_5",
+                  "params": {}
+                }
+              ],
+              "first_violation_step": 4,
+              "registered_claim": {
+                "replayed": true,
+                "oracle_supported": true,
+                "matched": []
+              },
+              "registered_field_intersection": [
+                []
+              ]
+            }
+          ],
+          "registered_hit": true,
+          "dependencies": {
+            "terminal[table]": [
+              "state.ended"
+            ],
+            "permission[table.black_g8_5]": [
+              "state.ended"
+            ],
+            "permission[table.black_h8_5]": [
+              "state.ended"
+            ]
+          },
+          "status": {
+            "states": 13,
+            "transitions": 208,
+            "reason": "unmatched_edition_branch",
+            "status": "CONFIRMED",
+            "search_extent": "partial"
+          }
+        }
+      }
+    },
+    {
+      "first_policy_effect_on_path": {
+        "step": 2,
+        "attempt": 17
+      },
+      "first_missing_registered_observation": {
+        "after_swapping_required_values_reference_candidate": [
+          true,
+          false
+        ],
+        "attempt": 35,
+        "step": 3,
+        "observable": "permission",
+        "expected": false,
+        "actual": true,
+        "required": true,
+        "swapped_required_inputs": {
+          "state.phase": [
+            2,
+            3
+          ]
+        },
+        "original_fold_decision": true,
+        "filtered_before_save": true
+      },
+      "id": "b9ae092df363aab7",
+      "game": "uno",
+      "truth": [
+        "allowed and round_winner == 2 and prev_b_cards == 5"
+      ],
+      "original_selected_word": [
+        {
+          "action": "wild_blue",
+          "actor": "table",
+          "params": {}
+        },
+        {
+          "action": "accept_four",
+          "actor": "table",
+          "params": {}
+        },
+        {
+          "action": "blue_skip",
+          "actor": "table",
+          "params": {}
+        }
+      ],
+      "original_policy": {
+        "required": [
+          "permission",
+          "terminal",
+          "reward"
+        ]
+      },
+      "expanded_policy": {
+        "required": [
+          "permission",
+          "terminal",
+          "reward",
+          "state.phase",
+          "state.color",
+          "state.a_cards",
+          "state.b_cards",
+          "state.c_cards",
+          "state.stock",
+          "state.a_value",
+          "state.b_value",
+          "state.c_value",
+          "state.bob_points",
+          "state.cara_points",
+          "state.round_winner",
+          "state.game_winner"
+        ]
+      },
+      "runs": {
+        "original": {
+          "direct_engine_replay_reference_candidate": [
+            {
+              "step": 1,
+              "action": "wild_blue",
+              "allowed": [
+                true,
+                true
+              ],
+              "reason": [
+                "ALLOWED",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                false
+              ],
+              "state_differences": {}
+            },
+            {
+              "step": 2,
+              "action": "accept_four",
+              "allowed": [
+                true,
+                true
+              ],
+              "reason": [
+                "ALLOWED",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                false
+              ],
+              "state_differences": {
+                "state.phase[table]": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "step": 3,
+              "action": "blue_skip",
+              "allowed": [
+                false,
+                true
+              ],
+              "reason": [
+                "GUARD_FALSE",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                false
+              ],
+              "state_differences": {
+                "state.b_cards[table]": [
+                  5,
+                  0
+                ],
+                "state.b_value[table]": [
+                  30,
+                  0
+                ],
+                "state.phase[table]": [
+                  2,
+                  4
+                ],
+                "state.round_winner[table]": [
+                  0,
+                  2
+                ]
+              }
+            }
+          ],
+          "target_observable": "permission",
+          "bfs": [
+            {
+              "step": 1,
+              "attempt": 8,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [],
+              "observables_passed_to_save": [],
+              "required_before_save": {}
+            },
+            {
+              "step": 2,
+              "attempt": 17,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                }
+              ],
+              "observables_passed_to_save": [
+                "state.phase"
+              ],
+              "required_before_save": {
+                "state.phase": false
+              }
+            },
+            {
+              "step": 3,
+              "attempt": 35,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "accept_four",
+                  "params": {}
+                }
+              ],
+              "observables_passed_to_save": [
+                "permission"
+              ],
+              "required_before_save": {
+                "permission": true
+              }
+            }
+          ],
+          "downstream": [
+            {
+              "after_swapping_required_values_reference_candidate": null,
+              "attempt": 35,
+              "step": 3,
+              "observable": "permission",
+              "expected": false,
+              "actual": true,
+              "required": true,
+              "swapped_required_inputs": {},
+              "original_fold_decision": false,
+              "filtered_before_save": false
+            }
+          ],
+          "evidence_attachment": [
+            {
+              "attempt": 17,
+              "property": "state.phase",
+              "word": [
+                "wild_blue",
+                "accept_four"
+              ],
+              "cells_before": 200000,
+              "cells_after": 199840
+            },
+            {
+              "attempt": 34,
+              "property": "permission",
+              "word": [
+                "wild_blue",
+                "accept_four",
+                "blue_one"
+              ],
+              "cells_before": 199840,
+              "cells_after": 199616
+            },
+            {
+              "attempt": 35,
+              "property": "permission",
+              "word": [
+                "wild_blue",
+                "accept_four",
+                "blue_skip"
+              ],
+              "cells_before": 199616,
+              "cells_after": 199392
+            }
+          ],
+          "post_search_attribution": [
+            {
+              "property": "permission",
+              "word": [
+                "wild_blue",
+                "accept_four",
+                "blue_one"
+              ],
+              "causes": [
+                [
+                  "actions",
+                  2,
+                  "effects",
+                  0,
+                  "value"
+                ]
+              ]
+            },
+            {
+              "property": "permission",
+              "word": [
+                "wild_blue",
+                "accept_four",
+                "blue_skip"
+              ],
+              "causes": [
+                [
+                  "actions",
+                  2,
+                  "effects",
+                  0,
+                  "value"
+                ]
+              ]
+            },
+            {
+              "property": "state.phase",
+              "word": [
+                "wild_blue",
+                "accept_four"
+              ],
+              "causes": [
+                [
+                  "actions",
+                  2,
+                  "effects",
+                  0,
+                  "value"
+                ]
+              ]
+            }
+          ],
+          "retained": [
+            {
+              "property_id": "permission",
+              "actor": "table",
+              "expected": true,
+              "actual": false,
+              "certainty": "CONFIRMED",
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "accept_four",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "blue_one",
+                  "params": {}
+                }
+              ],
+              "first_violation_step": 3,
+              "registered_claim": {
+                "replayed": true,
+                "oracle_supported": true,
+                "matched": []
+              },
+              "registered_field_intersection": [
+                [
+                  "allowed"
+                ]
+              ]
+            },
+            {
+              "property_id": "permission",
+              "actor": "table",
+              "expected": false,
+              "actual": true,
+              "certainty": "CONFIRMED",
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "accept_four",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "blue_skip",
+                  "params": {}
+                }
+              ],
+              "first_violation_step": 3,
+              "registered_claim": {
+                "replayed": true,
+                "oracle_supported": true,
+                "matched": [
+                  0
+                ]
+              },
+              "registered_field_intersection": [
+                [
+                  "allowed"
+                ]
+              ]
+            },
+            {
+              "property_id": "state.phase",
+              "actor": "table",
+              "expected": 2,
+              "actual": 3,
+              "certainty": "NEEDS_INTENT",
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "accept_four",
+                  "params": {}
+                }
+              ],
+              "first_violation_step": 2,
+              "registered_claim": null
+            }
+          ],
+          "registered_hit": true,
+          "dependencies": {},
+          "status": {
+            "states": 9,
+            "transitions": 72,
+            "reason": "unmatched_edition_branch",
+            "status": "CONFIRMED",
+            "search_extent": "partial"
+          }
+        },
+        "expanded": {
+          "direct_engine_replay_reference_candidate": [
+            {
+              "step": 1,
+              "action": "wild_blue",
+              "allowed": [
+                true,
+                true
+              ],
+              "reason": [
+                "ALLOWED",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                false
+              ],
+              "state_differences": {}
+            },
+            {
+              "step": 2,
+              "action": "accept_four",
+              "allowed": [
+                true,
+                true
+              ],
+              "reason": [
+                "ALLOWED",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                false
+              ],
+              "state_differences": {
+                "state.phase[table]": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "step": 3,
+              "action": "blue_skip",
+              "allowed": [
+                false,
+                true
+              ],
+              "reason": [
+                "GUARD_FALSE",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                false
+              ],
+              "state_differences": {
+                "state.b_cards[table]": [
+                  5,
+                  0
+                ],
+                "state.b_value[table]": [
+                  30,
+                  0
+                ],
+                "state.phase[table]": [
+                  2,
+                  4
+                ],
+                "state.round_winner[table]": [
+                  0,
+                  2
+                ]
+              }
+            }
+          ],
+          "target_observable": "permission",
+          "bfs": [
+            {
+              "step": 1,
+              "attempt": 8,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [],
+              "observables_passed_to_save": [],
+              "required_before_save": {}
+            },
+            {
+              "step": 2,
+              "attempt": 17,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                }
+              ],
+              "observables_passed_to_save": [
+                "state.phase"
+              ],
+              "required_before_save": {
+                "state.phase": true
+              }
+            },
+            {
+              "step": 3,
+              "attempt": 35,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "accept_four",
+                  "params": {}
+                }
+              ],
+              "observables_passed_to_save": [],
+              "required_before_save": {}
+            }
+          ],
+          "downstream": [
+            {
+              "after_swapping_required_values_reference_candidate": [
+                true,
+                false
+              ],
+              "attempt": 35,
+              "step": 3,
+              "observable": "permission",
+              "expected": false,
+              "actual": true,
+              "required": true,
+              "swapped_required_inputs": {
+                "state.phase": [
+                  2,
+                  3
+                ]
+              },
+              "original_fold_decision": true,
+              "filtered_before_save": true
+            }
+          ],
+          "evidence_attachment": [
+            {
+              "attempt": 17,
+              "property": "state.phase",
+              "word": [
+                "wild_blue",
+                "accept_four"
+              ],
+              "cells_before": 200000,
+              "cells_after": 199840
+            }
+          ],
+          "post_search_attribution": [
+            {
+              "property": "state.phase",
+              "word": [
+                "wild_blue",
+                "accept_four"
+              ],
+              "causes": [
+                [
+                  "actions",
+                  2,
+                  "effects",
+                  0,
+                  "value"
+                ]
+              ]
+            }
+          ],
+          "retained": [
+            {
+              "property_id": "state.phase",
+              "actor": "table",
+              "expected": 2,
+              "actual": 3,
+              "certainty": "CONFIRMED",
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "accept_four",
+                  "params": {}
+                }
+              ],
+              "first_violation_step": 2,
+              "registered_claim": {
+                "replayed": true,
+                "oracle_supported": true,
+                "matched": []
+              },
+              "registered_field_intersection": [
+                []
+              ]
+            }
+          ],
+          "registered_hit": false,
+          "dependencies": {
+            "permission[table.blue_one]": [
+              "state.phase"
+            ],
+            "permission[table.blue_skip]": [
+              "state.phase"
+            ]
+          },
+          "status": {
+            "states": 9,
+            "transitions": 72,
+            "reason": "unmatched_edition_branch",
+            "status": "CONFIRMED",
+            "search_extent": "partial"
+          }
+        },
+        "keep_explicit": {
+          "direct_engine_replay_reference_candidate": [
+            {
+              "step": 1,
+              "action": "wild_blue",
+              "allowed": [
+                true,
+                true
+              ],
+              "reason": [
+                "ALLOWED",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                false
+              ],
+              "state_differences": {}
+            },
+            {
+              "step": 2,
+              "action": "accept_four",
+              "allowed": [
+                true,
+                true
+              ],
+              "reason": [
+                "ALLOWED",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                false
+              ],
+              "state_differences": {
+                "state.phase[table]": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "step": 3,
+              "action": "blue_skip",
+              "allowed": [
+                false,
+                true
+              ],
+              "reason": [
+                "GUARD_FALSE",
+                "ALLOWED"
+              ],
+              "terminal": [
+                false,
+                false
+              ],
+              "state_differences": {
+                "state.b_cards[table]": [
+                  5,
+                  0
+                ],
+                "state.b_value[table]": [
+                  30,
+                  0
+                ],
+                "state.phase[table]": [
+                  2,
+                  4
+                ],
+                "state.round_winner[table]": [
+                  0,
+                  2
+                ]
+              }
+            }
+          ],
+          "target_observable": "permission",
+          "bfs": [
+            {
+              "step": 1,
+              "attempt": 8,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [],
+              "observables_passed_to_save": [],
+              "required_before_save": {}
+            },
+            {
+              "step": 2,
+              "attempt": 17,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                }
+              ],
+              "observables_passed_to_save": [
+                "state.phase"
+              ],
+              "required_before_save": {
+                "state.phase": true
+              }
+            },
+            {
+              "step": 3,
+              "attempt": 35,
+              "exact_bfs_prefix": true,
+              "bfs_prefix": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "accept_four",
+                  "params": {}
+                }
+              ],
+              "observables_passed_to_save": [
+                "permission"
+              ],
+              "required_before_save": {
+                "permission": true
+              }
+            }
+          ],
+          "downstream": [
+            {
+              "after_swapping_required_values_reference_candidate": [
+                true,
+                false
+              ],
+              "attempt": 35,
+              "step": 3,
+              "observable": "permission",
+              "expected": false,
+              "actual": true,
+              "required": true,
+              "swapped_required_inputs": {
+                "state.phase": [
+                  2,
+                  3
+                ]
+              },
+              "original_fold_decision": true,
+              "filtered_before_save": false
+            }
+          ],
+          "evidence_attachment": [
+            {
+              "attempt": 17,
+              "property": "state.phase",
+              "word": [
+                "wild_blue",
+                "accept_four"
+              ],
+              "cells_before": 200000,
+              "cells_after": 199840
+            },
+            {
+              "attempt": 34,
+              "property": "permission",
+              "word": [
+                "wild_blue",
+                "accept_four",
+                "blue_one"
+              ],
+              "cells_before": 199840,
+              "cells_after": 199616
+            },
+            {
+              "attempt": 35,
+              "property": "permission",
+              "word": [
+                "wild_blue",
+                "accept_four",
+                "blue_skip"
+              ],
+              "cells_before": 199616,
+              "cells_after": 199392
+            }
+          ],
+          "post_search_attribution": [
+            {
+              "property": "state.phase",
+              "word": [
+                "wild_blue",
+                "accept_four"
+              ],
+              "causes": [
+                [
+                  "actions",
+                  2,
+                  "effects",
+                  0,
+                  "value"
+                ]
+              ]
+            },
+            {
+              "property": "permission",
+              "word": [
+                "wild_blue",
+                "accept_four",
+                "blue_one"
+              ],
+              "causes": [
+                [
+                  "actions",
+                  2,
+                  "effects",
+                  0,
+                  "value"
+                ]
+              ]
+            },
+            {
+              "property": "permission",
+              "word": [
+                "wild_blue",
+                "accept_four",
+                "blue_skip"
+              ],
+              "causes": [
+                [
+                  "actions",
+                  2,
+                  "effects",
+                  0,
+                  "value"
+                ]
+              ]
+            }
+          ],
+          "retained": [
+            {
+              "property_id": "state.phase",
+              "actor": "table",
+              "expected": 2,
+              "actual": 3,
+              "certainty": "CONFIRMED",
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "accept_four",
+                  "params": {}
+                }
+              ],
+              "first_violation_step": 2,
+              "registered_claim": {
+                "replayed": true,
+                "oracle_supported": true,
+                "matched": []
+              },
+              "registered_field_intersection": [
+                []
+              ]
+            },
+            {
+              "property_id": "permission",
+              "actor": "table",
+              "expected": true,
+              "actual": false,
+              "certainty": "CONFIRMED",
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "accept_four",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "blue_one",
+                  "params": {}
+                }
+              ],
+              "first_violation_step": 3,
+              "registered_claim": {
+                "replayed": true,
+                "oracle_supported": true,
+                "matched": []
+              },
+              "registered_field_intersection": [
+                [
+                  "allowed"
+                ]
+              ]
+            },
+            {
+              "property_id": "permission",
+              "actor": "table",
+              "expected": false,
+              "actual": true,
+              "certainty": "CONFIRMED",
+              "moves": [
+                {
+                  "actor": "table",
+                  "action": "wild_blue",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "accept_four",
+                  "params": {}
+                },
+                {
+                  "actor": "table",
+                  "action": "blue_skip",
+                  "params": {}
+                }
+              ],
+              "first_violation_step": 3,
+              "registered_claim": {
+                "replayed": true,
+                "oracle_supported": true,
+                "matched": [
+                  0
+                ]
+              },
+              "registered_field_intersection": [
+                [
+                  "allowed"
+                ]
+              ]
+            }
+          ],
+          "registered_hit": true,
+          "dependencies": {
+            "permission[table.blue_one]": [
+              "state.phase"
+            ],
+            "permission[table.blue_skip]": [
+              "state.phase"
+            ]
+          },
+          "status": {
+            "states": 9,
+            "transitions": 72,
+            "reason": "unmatched_edition_branch",
+            "status": "CONFIRMED",
+            "search_extent": "partial"
+          }
+        }
+      }
+    }
+  ]
+}
