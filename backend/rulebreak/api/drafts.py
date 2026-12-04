@@ -78,9 +78,14 @@ async def draft(data: DraftRequest) -> Suggestions:
             source=c.source,
             sha256=c.sha256,
             mapping=[Origin(**asdict(m)) for m in c.mapping],
-            example_actions=[
-                GoldenStep(action=action, actor=c.actor) for action in c.example
-            ],
+            example_actions=(
+                [
+                    GoldenStep(action=m.action, actor=m.actor, params=dict(m.params))
+                    for m in c.example_moves
+                ]
+                if c.example_moves
+                else [GoldenStep(action=action, actor=c.actor) for action in c.example]
+            ),
         )
         for c in result.candidates
     ]

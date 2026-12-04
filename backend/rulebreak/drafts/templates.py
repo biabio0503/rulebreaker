@@ -8,7 +8,10 @@ from typing import Any
 
 import yaml
 
-from rulebreak.dsl.compiler import compile_model
+from rulebreak.dsl.compiler import CompileError, compile_model
+from rulebreak.engine import Move
+
+from .board import from_prose
 
 POINT = r"(?P<points>[0-9]{1,4})"
 BONUS = r"(?P<bonus>[0-9]{1,4})"
@@ -53,6 +56,7 @@ class Suggestion:
     mapping: list[Mapping]
     example: list[str]
     actor: str
+    example_moves: tuple[Move, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -74,11 +78,19 @@ def candidate(
     model: dict[str, Any],
     mapped: list[Mapping],
     example: list[str],
+    example_moves: tuple[Move, ...] = (),
 ) -> Suggestion:
     source = yaml.safe_dump(model, allow_unicode=True, sort_keys=False)
     compiled = compile_model(source)
     return Suggestion(
-        ident, label, source, compiled.digest, mapped, example, compiled.model.actors[0]
+        ident,
+        label,
+        source,
+        compiled.digest,
+        mapped,
+        example,
+        compiled.model.actors[0],
+        example_moves,
     )
 
 
@@ -219,4 +231,26 @@ def draft_text(text: str) -> Draft:
             )
             if match:
                 return welcome(match) if kind == "welcome" else simple(kind, match)
-    return manual("지원하는 출석·퀘스트·봉사 문형과 일치하지 않습니다.")
+    try:
+        board = from_prose(text)
+        item = candidate(
+            "board-position",
+            "보드게임 국면",
+            board.model(),
+            [Mapping(*m) for m in board.mappings],
+            [board.actions[0]["id"]],
+            tuple(board.example_moves),
+        )
+    except (ValueError, CompileError) as exc:
+        return manual(f"검토 필요. {exc}")
+    return Draft(
+        [item],
+        [],
+        board.description
+        or "명시된 국면의 행동, 종료 조건과 불변식을 검토하세요. "
+        + (
+            "한 명의 행동으로 표시합니다."
+            if len(board.actors) == 1
+            else "정해진 플레이어 순서를 적용합니다."
+        ),
+    )
