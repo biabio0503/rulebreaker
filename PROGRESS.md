@@ -263,3 +263,7 @@ Ubuntu의 예제 전환 회귀를 실제 요청 지연으로 재현해 고쳤다
 제출판 `7a8c6d6`에서 분기한 `feature/public-recall-diagnosis`의 제품은 `0565dbd`다. 공개 668개 예측을 재현한 뒤 커넥트 포 3수 거부와 공동배송 24수 보상 위반을 직접 재생했다. 가드에서 항상 거부되는 인자 조합을 제거해 공동배송 0.5초 발견을 0/4에서 4/4로 높였다. 기존 공개 주평가의 신규·손실·정상 오탐은 각각 0건이며 기존 게이트는 미달이다. 봉인된 게임의 성능은 미측정이다.
 
 선택 축약은 `backend/rulebreak/verify/semantic_checks.py`, 최초 확장 경계는 `backend/rulebreak/verify/semantic_v2.py`, 합성 회귀 7개는 `tests/test_semantic_static_choices.py`에 있다. 재현 명령과 판정은 [실험 보고서](docs/optimization/PUBLIC_RECALL_EXPERIMENT.md), 독립 채점·원시 기록·기각한 실험 패치는 [실험 증거](docs/evidence/public-recall/)에 있다.
+
+## 2026-12-05 공개 V1 미탐 세 건 복구
+
+종료 결과에 위반 값이 반영되는 경로와 서로 다른 조건에 막힌 교착의 대표 경로를 보존했다. 실험 브랜치 `feature/public-recall-diagnosis`의 검증 제품은 `92a1eb4`다. 깊이 8의 옛 final에서 1/20 → 4/20, V1 주평가에서 34/100 → 37/100을 달성했다. 기존 적중 손실과 정상 오탐은 0건이며, 비표적 V1 주평가 경고는 4개 늘었다. V2는 A 28/107, B 28/107, C 38/107로 이전과 같다. 봉인 게임 성능은 미측정이다. [직접 재생·실패 시안·채점](docs/optimization/V1_THREE_REPLAY.md) · [최소 회귀 테스트](tests/test_v1_witness_selection.py) · [반례와 독립 검산](docs/evidence/v1-three/)

@@ -1,0 +1,60 @@
+revision d3d197bccca7a797b54c4bcebc2d74bc7e9553d4
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_________ test_terminal_witness_retains_the_first_failure_as_a_prefix __________
+
+    def test_terminal_witness_retains_the_first_failure_as_a_prefix():
+        engine = Engine(
+            game(
+                [
+                    action("start", "phase == 0", phase=1),
+                    action("finish", "phase == 1", phase=2, tally="phase"),
+                ],
+                state={"phase": counter(2), "tally": counter(2)},
+                actors=["p"],
+                endpoint=False,
+                terminal="phase == 2",
+                invariants=["phase == 0"],
+            )
+        )
+        r = run_hunt(engine, Bounds(depth=2))
+        first = r.shortest_violations["p.invariants.0"]
+        final = r.violations["p.invariants.0"]
+        assert [m.action for m in first] == ["start"]
+>       assert [m.action for m in final] == ["start", "finish"]
+E       AssertionError: assert ['start'] == ['start', 'finish']
+E
+E         Right contains one more item: 'finish'
+E         Use -v to get more diff
+
+tests/test_v1_witness_selection.py:38: AssertionError
+________ test_distinct_guard_blockers_keep_shortest_deadlock_witnesses _________
+
+    def test_distinct_guard_blockers_keep_shortest_deadlock_witnesses():
+        engine = Engine(
+            game(
+                [
+                    action("alpha", "stage == 0", stage=1),
+                    action("beta", "stage == 0", stage=2),
+                    action("duplicate", "stage == 0", stage=1, marker=1),
+                    action("exit", "stage > 0 and stage != 1 and stage != 2", stage=3),
+                ],
+                state={"stage": counter(3), "marker": counter(1)},
+                actors=["p"],
+                endpoint=False,
+                terminal="stage == 3",
+            )
+        )
+        r = run_hunt(engine, Bounds(depth=2))
+        blocked = [f.moves for f in r.progress_findings if f.kind == "deadlock"]
+>       assert [[m.action for m in word] for word in blocked] == [["alpha"], ["beta"]]
+E       AssertionError: assert [['alpha']] == [['alpha'], ['beta']]
+E
+E         Right contains one more item: ['beta']
+E         Use -v to get more diff
+
+tests/test_v1_witness_selection.py:60: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_v1_witness_selection.py::test_terminal_witness_retains_the_first_failure_as_a_prefix
+FAILED tests/test_v1_witness_selection.py::test_distinct_guard_blockers_keep_shortest_deadlock_witnesses
+2 failed, 1 warning in 0.13s

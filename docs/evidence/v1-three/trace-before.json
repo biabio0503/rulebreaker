@@ -1,0 +1,684 @@
+{
+  "revision": "d3d197bccca7a797b54c4bcebc2d74bc7e9553d4",
+  "cases": [
+    {
+      "id": "040ce4ffe55cf331",
+      "registered_check": "blue_net == -20 and blue_stake == 20 and round_points == -4",
+      "rule": "phase < 5 or blue_wagers == 0 or blue_stake <= 0",
+      "status": "COMPLETE",
+      "states": 71,
+      "distinct_deadlocks": 0,
+      "frames": [
+        {
+          "prefix": 0,
+          "choice": null,
+          "candidate_allowed": null,
+          "reference_allowed": null,
+          "candidate_invariants": [],
+          "reference_invariants": [],
+          "candidate_terminal": false,
+          "reference_terminal": false,
+          "candidate_legal": 5,
+          "reference_legal": 5,
+          "different_fields": {},
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": false
+        },
+        {
+          "prefix": 1,
+          "choice": {
+            "actor": "table",
+            "action": "blue_wager",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "candidate_invariants": [],
+          "reference_invariants": [],
+          "candidate_terminal": false,
+          "reference_terminal": false,
+          "candidate_legal": 3,
+          "reference_legal": 3,
+          "different_fields": {},
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": false
+        },
+        {
+          "prefix": 2,
+          "choice": {
+            "actor": "table",
+            "action": "take_stock",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "candidate_invariants": [],
+          "reference_invariants": [],
+          "candidate_terminal": false,
+          "reference_terminal": false,
+          "candidate_legal": 1,
+          "reference_legal": 1,
+          "different_fields": {},
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": false
+        },
+        {
+          "prefix": 3,
+          "choice": {
+            "actor": "table",
+            "action": "value_routes",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "candidate_invariants": [],
+          "reference_invariants": [],
+          "candidate_terminal": false,
+          "reference_terminal": false,
+          "candidate_legal": 1,
+          "reference_legal": 1,
+          "different_fields": {},
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": false
+        },
+        {
+          "prefix": 4,
+          "choice": {
+            "actor": "table",
+            "action": "weight_routes",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "candidate_invariants": [
+            "table.invariants.4"
+          ],
+          "reference_invariants": [],
+          "candidate_terminal": false,
+          "reference_terminal": false,
+          "candidate_legal": 1,
+          "reference_legal": 1,
+          "different_fields": {
+            "blue_stake": {
+              "expected": -20,
+              "actual": 20
+            }
+          },
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": false
+        },
+        {
+          "prefix": 5,
+          "choice": {
+            "actor": "table",
+            "action": "record_match",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "candidate_invariants": [
+            "table.invariants.4"
+          ],
+          "reference_invariants": [],
+          "candidate_terminal": true,
+          "reference_terminal": true,
+          "candidate_legal": 0,
+          "reference_legal": 0,
+          "different_fields": {
+            "blue_stake": {
+              "expected": -20,
+              "actual": 20
+            },
+            "round_points": {
+              "expected": -44,
+              "actual": -4
+            }
+          },
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": true
+        }
+      ],
+      "blind_reports": [
+        {
+          "kind": "invariant",
+          "rule": "table.invariants.4",
+          "moves": [
+            {
+              "actor": "table",
+              "action": "blue_wager",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "take_stock",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "value_routes",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "weight_routes",
+              "params": {}
+            }
+          ],
+          "credited": false
+        }
+      ]
+    },
+    {
+      "id": "e7d84946e7114370",
+      "registered_check": "length_bonus == 60 and round_points == 80",
+      "rule": "length_bonus == 0 or length_bonus == 20",
+      "status": "COMPLETE",
+      "states": 71,
+      "distinct_deadlocks": 0,
+      "frames": [
+        {
+          "prefix": 0,
+          "choice": null,
+          "candidate_allowed": null,
+          "reference_allowed": null,
+          "candidate_invariants": [],
+          "reference_invariants": [],
+          "candidate_terminal": false,
+          "reference_terminal": false,
+          "candidate_legal": 5,
+          "reference_legal": 5,
+          "different_fields": {},
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": false
+        },
+        {
+          "prefix": 1,
+          "choice": {
+            "actor": "table",
+            "action": "green_eight",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "candidate_invariants": [],
+          "reference_invariants": [],
+          "candidate_terminal": false,
+          "reference_terminal": false,
+          "candidate_legal": 3,
+          "reference_legal": 3,
+          "different_fields": {},
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": false
+        },
+        {
+          "prefix": 2,
+          "choice": {
+            "actor": "table",
+            "action": "take_stock",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "candidate_invariants": [],
+          "reference_invariants": [],
+          "candidate_terminal": false,
+          "reference_terminal": false,
+          "candidate_legal": 1,
+          "reference_legal": 1,
+          "different_fields": {},
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": false
+        },
+        {
+          "prefix": 3,
+          "choice": {
+            "actor": "table",
+            "action": "value_routes",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "candidate_invariants": [],
+          "reference_invariants": [],
+          "candidate_terminal": false,
+          "reference_terminal": false,
+          "candidate_legal": 1,
+          "reference_legal": 1,
+          "different_fields": {},
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": false
+        },
+        {
+          "prefix": 4,
+          "choice": {
+            "actor": "table",
+            "action": "weight_routes",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "candidate_invariants": [
+            "table.invariants.3"
+          ],
+          "reference_invariants": [],
+          "candidate_terminal": false,
+          "reference_terminal": false,
+          "candidate_legal": 1,
+          "reference_legal": 1,
+          "different_fields": {
+            "length_bonus": {
+              "expected": 20,
+              "actual": 60
+            }
+          },
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": false
+        },
+        {
+          "prefix": 5,
+          "choice": {
+            "actor": "table",
+            "action": "record_match",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "candidate_invariants": [
+            "table.invariants.3"
+          ],
+          "reference_invariants": [],
+          "candidate_terminal": true,
+          "reference_terminal": true,
+          "candidate_legal": 0,
+          "reference_legal": 0,
+          "different_fields": {
+            "ahead": {
+              "expected": false,
+              "actual": true
+            },
+            "behind": {
+              "expected": true,
+              "actual": false
+            },
+            "length_bonus": {
+              "expected": 20,
+              "actual": 60
+            },
+            "round_points": {
+              "expected": 40,
+              "actual": 80
+            }
+          },
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": true
+        }
+      ],
+      "blind_reports": [
+        {
+          "kind": "invariant",
+          "rule": "table.invariants.3",
+          "moves": [
+            {
+              "actor": "table",
+              "action": "green_eight",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "take_stock",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "value_routes",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "weight_routes",
+              "params": {}
+            }
+          ],
+          "credited": false
+        }
+      ]
+    },
+    {
+      "id": "2b30ffdf7ebf324c",
+      "registered_check": "allowed and opening3 == 4 and west == 3",
+      "rule": "batch == 2 and left == 0",
+      "status": "COMPLETE",
+      "states": 267,
+      "distinct_deadlocks": 39,
+      "frames": [
+        {
+          "prefix": 0,
+          "choice": null,
+          "candidate_allowed": null,
+          "reference_allowed": null,
+          "candidate_invariants": [],
+          "reference_invariants": [],
+          "candidate_terminal": false,
+          "reference_terminal": false,
+          "candidate_legal": 8,
+          "reference_legal": 8,
+          "different_fields": {},
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": false
+        },
+        {
+          "prefix": 1,
+          "choice": {
+            "actor": "table",
+            "action": "reveal_5_58_104",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "candidate_invariants": [
+            "table.invariants.1"
+          ],
+          "reference_invariants": [],
+          "candidate_terminal": false,
+          "reference_terminal": false,
+          "candidate_legal": 4,
+          "reference_legal": 4,
+          "different_fields": {
+            "third": {
+              "expected": 104,
+              "actual": 4
+            }
+          },
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": false
+        },
+        {
+          "prefix": 2,
+          "choice": {
+            "actor": "table",
+            "action": "choose_0",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "candidate_invariants": [
+            "table.invariants.0"
+          ],
+          "reference_invariants": [],
+          "candidate_terminal": false,
+          "reference_terminal": false,
+          "candidate_legal": 1,
+          "reference_legal": 1,
+          "different_fields": {
+            "second": {
+              "expected": 104,
+              "actual": 4
+            }
+          },
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": false
+        },
+        {
+          "prefix": 3,
+          "choice": {
+            "actor": "table",
+            "action": "collect_1",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": true,
+          "candidate_invariants": [],
+          "reference_invariants": [],
+          "candidate_terminal": false,
+          "reference_terminal": false,
+          "candidate_legal": 4,
+          "reference_legal": 1,
+          "different_fields": {
+            "card": {
+              "expected": 104,
+              "actual": 4
+            }
+          },
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": false
+        },
+        {
+          "prefix": 4,
+          "choice": {
+            "actor": "table",
+            "action": "choose_3",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "candidate_invariants": [],
+          "reference_invariants": [],
+          "candidate_terminal": false,
+          "reference_terminal": false,
+          "candidate_legal": 1,
+          "reference_legal": 1,
+          "different_fields": {
+            "bulls3": {
+              "expected": 3,
+              "actual": 1
+            },
+            "card": {
+              "expected": 104,
+              "actual": 0
+            },
+            "collected": {
+              "expected": 7,
+              "actual": 8
+            },
+            "end_marks3": {
+              "expected": 3,
+              "actual": 1
+            },
+            "left": {
+              "expected": 1,
+              "actual": 0
+            },
+            "marks": {
+              "expected": 1,
+              "actual": 0
+            },
+            "opening3": {
+              "expected": 90,
+              "actual": 4
+            },
+            "owner": {
+              "expected": 3,
+              "actual": 0
+            },
+            "placed": {
+              "expected": 2,
+              "actual": 3
+            },
+            "placer3": {
+              "expected": 0,
+              "actual": 3
+            },
+            "tip3": {
+              "expected": 90,
+              "actual": 4
+            },
+            "west": {
+              "expected": 0,
+              "actual": 3
+            }
+          },
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": false
+        },
+        {
+          "prefix": 5,
+          "choice": {
+            "actor": "table",
+            "action": "reveal_next",
+            "params": {}
+          },
+          "candidate_allowed": true,
+          "reference_allowed": false,
+          "candidate_invariants": [],
+          "reference_invariants": [],
+          "candidate_terminal": false,
+          "reference_terminal": false,
+          "candidate_legal": 0,
+          "reference_legal": 1,
+          "different_fields": {
+            "batch": {
+              "expected": 1,
+              "actual": 2
+            },
+            "bulls3": {
+              "expected": 3,
+              "actual": 1
+            },
+            "card": {
+              "expected": 104,
+              "actual": 4
+            },
+            "collected": {
+              "expected": 7,
+              "actual": 8
+            },
+            "end_marks3": {
+              "expected": 3,
+              "actual": 1
+            },
+            "left": {
+              "expected": 1,
+              "actual": 3
+            },
+            "opening3": {
+              "expected": 90,
+              "actual": 4
+            },
+            "owner": {
+              "expected": 3,
+              "actual": 2
+            },
+            "placed": {
+              "expected": 2,
+              "actual": 3
+            },
+            "placer3": {
+              "expected": 0,
+              "actual": 3
+            },
+            "second": {
+              "expected": 0,
+              "actual": 59
+            },
+            "second_marks": {
+              "expected": 0,
+              "actual": 1
+            },
+            "second_owner": {
+              "expected": 0,
+              "actual": 3
+            },
+            "seen0": {
+              "expected": 11,
+              "actual": 5
+            },
+            "seen1": {
+              "expected": 55,
+              "actual": 58
+            },
+            "seen3": {
+              "expected": 90,
+              "actual": 4
+            },
+            "third": {
+              "expected": 0,
+              "actual": 68
+            },
+            "third_marks": {
+              "expected": 0,
+              "actual": 1
+            },
+            "third_owner": {
+              "expected": 0,
+              "actual": 1
+            },
+            "tip3": {
+              "expected": 90,
+              "actual": 4
+            },
+            "west": {
+              "expected": 0,
+              "actual": 3
+            }
+          },
+          "exact_bfs_prefix_visited": true,
+          "fixed_scorer_accepts": true
+        }
+      ],
+      "blind_reports": [
+        {
+          "kind": "invariant",
+          "rule": "table.invariants.1",
+          "moves": [
+            {
+              "actor": "table",
+              "action": "reveal_56_58_104",
+              "params": {}
+            }
+          ],
+          "credited": false
+        },
+        {
+          "kind": "invariant",
+          "rule": "table.invariants.0",
+          "moves": [
+            {
+              "actor": "table",
+              "action": "reveal_56_58_104",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "collect_1",
+              "params": {}
+            }
+          ],
+          "credited": false
+        },
+        {
+          "kind": "deadlock",
+          "rule": "terminal",
+          "moves": [
+            {
+              "actor": "table",
+              "action": "reveal_56_58_104",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "collect_1",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "append_1",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "choose_0",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "reveal_next",
+              "params": {}
+            }
+          ],
+          "loop_start": null,
+          "credited": false
+        }
+      ]
+    }
+  ]
+}

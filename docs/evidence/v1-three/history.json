@@ -1,0 +1,814 @@
+{
+  "corpus_sha256": "4efc5b68a38a73bfd14cb4160e41294fa97d98ece4f5b2594d482cdaa5ff0463",
+  "detector": {
+    "history": {
+      "revision": "0f8309fc17960f912f8f9f8d63166a3570b07e79",
+      "backend_sha256": "5be31c298196e40a1ab3eee6ea91eb2ef51a67ba415d579c840522ec0521e9ec",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      }
+    },
+    "current": {
+      "revision": "0565dbdfeac73e6968c5f1fef3e33d88c0a2cbc5",
+      "backend_sha256": "022c1600aa83ed65ba8b2777eb78428f5fac60e677ada4125d3c21916b66bed3",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      }
+    }
+  },
+  "grader_sha256": "bf3e91cd583bae6014a4a521250e7a62a2636b705529ffed3a1b6e6868c5d3c3",
+  "oracle_sha256": "1eda914cb8a61ed833a125b76a3f835f37fb5f79c82cffc35f1881c126520835",
+  "cases": [
+    {
+      "id": "040ce4ffe55cf331",
+      "game": "lost-cities",
+      "candidate_sha256": "b61edc189f4682792beb5c9250790988fcf868a912855f1bc771bf0de0a69ba3",
+      "normal_sha256": "ad9a371b306703740b4f9efa7fbf96e1cc4ea98c1ac3e145cdec6a6e06a82631",
+      "rule_families": [
+        "invariant"
+      ],
+      "historical_audit_dfs_first": {
+        "report": {
+          "kind": "invariant",
+          "rule": "table.invariant.4",
+          "moves": [
+            {
+              "actor": "table",
+              "action": "blue_wager",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "take_stock",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "value_routes",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "weight_routes",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "record_match",
+              "params": {}
+            }
+          ]
+        },
+        "first_pair_divergence": 4,
+        "candidate_allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "reference_allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "at_first_divergence": {
+          "table": {
+            "blue_stake": [
+              -20,
+              20
+            ]
+          }
+        },
+        "target_check_distinguishes": true,
+        "fixed_scorer_accepted": true
+      },
+      "minimum_length": 5,
+      "shortest_accepted": {
+        "report": {
+          "kind": "invariant",
+          "rule": "table.invariant.4",
+          "moves": [
+            {
+              "actor": "table",
+              "action": "blue_wager",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "take_stock",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "value_routes",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "weight_routes",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "record_match",
+              "params": {}
+            }
+          ]
+        },
+        "first_pair_divergence": 4,
+        "candidate_allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "reference_allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "at_first_divergence": {
+          "table": {
+            "blue_stake": [
+              -20,
+              20
+            ]
+          }
+        },
+        "target_check_distinguishes": true,
+        "fixed_scorer_accepted": true
+      },
+      "product_runs": {
+        "history": {
+          "status": "COMPLETE",
+          "visited": 71,
+          "cutoff": null,
+          "detected": false,
+          "reports": [
+            {
+              "kind": "invariant",
+              "rule": "table.invariants.4",
+              "moves": [
+                {
+                  "action": "blue_wager",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "take_stock",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "value_routes",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "weight_routes",
+                  "actor": "table",
+                  "params": {}
+                }
+              ]
+            }
+          ],
+          "frozen_prediction_reproduced": true
+        },
+        "current": {
+          "status": "COMPLETE",
+          "visited": 71,
+          "cutoff": null,
+          "detected": false,
+          "reports": [
+            {
+              "kind": "invariant",
+              "rule": "table.invariants.4",
+              "moves": [
+                {
+                  "action": "blue_wager",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "take_stock",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "value_routes",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "weight_routes",
+                  "actor": "table",
+                  "params": {}
+                }
+              ]
+            }
+          ],
+          "frozen_prediction_reproduced": true
+        }
+      },
+      "reference_mode_public_commit_prediction_reproduced": true,
+      "separate_reference_result": {
+        "assertion": false,
+        "confirmed": true,
+        "location": true,
+        "strict_cause": false,
+        "shortest": true,
+        "replayed": true,
+        "witness": {
+          "kind": "state",
+          "field": "blue_stake",
+          "moves": [
+            {
+              "action": "blue_wager",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "take_stock",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "value_routes",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "weight_routes",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": -20,
+          "actual": 20
+        }
+      }
+    },
+    {
+      "id": "e7d84946e7114370",
+      "game": "lost-cities",
+      "candidate_sha256": "dc7a2a05f62b76e600adb0fd6dd93a47d35480681421fd76ccf6d1be317737a3",
+      "normal_sha256": "ad9a371b306703740b4f9efa7fbf96e1cc4ea98c1ac3e145cdec6a6e06a82631",
+      "rule_families": [
+        "invariant"
+      ],
+      "historical_audit_dfs_first": {
+        "report": {
+          "kind": "invariant",
+          "rule": "table.invariant.3",
+          "moves": [
+            {
+              "actor": "table",
+              "action": "green_eight",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "take_stock",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "value_routes",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "weight_routes",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "record_match",
+              "params": {}
+            }
+          ]
+        },
+        "first_pair_divergence": 4,
+        "candidate_allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "reference_allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "at_first_divergence": {
+          "table": {
+            "length_bonus": [
+              20,
+              60
+            ]
+          }
+        },
+        "target_check_distinguishes": true,
+        "fixed_scorer_accepted": true
+      },
+      "minimum_length": 5,
+      "shortest_accepted": {
+        "report": {
+          "kind": "invariant",
+          "rule": "table.invariant.3",
+          "moves": [
+            {
+              "actor": "table",
+              "action": "green_eight",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "take_stock",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "value_routes",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "weight_routes",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "record_match",
+              "params": {}
+            }
+          ]
+        },
+        "first_pair_divergence": 4,
+        "candidate_allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "reference_allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "at_first_divergence": {
+          "table": {
+            "length_bonus": [
+              20,
+              60
+            ]
+          }
+        },
+        "target_check_distinguishes": true,
+        "fixed_scorer_accepted": true
+      },
+      "product_runs": {
+        "history": {
+          "status": "COMPLETE",
+          "visited": 71,
+          "cutoff": null,
+          "detected": false,
+          "reports": [
+            {
+              "kind": "invariant",
+              "rule": "table.invariants.3",
+              "moves": [
+                {
+                  "action": "green_eight",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "take_stock",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "value_routes",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "weight_routes",
+                  "actor": "table",
+                  "params": {}
+                }
+              ]
+            }
+          ],
+          "frozen_prediction_reproduced": true
+        },
+        "current": {
+          "status": "COMPLETE",
+          "visited": 71,
+          "cutoff": null,
+          "detected": false,
+          "reports": [
+            {
+              "kind": "invariant",
+              "rule": "table.invariants.3",
+              "moves": [
+                {
+                  "action": "green_eight",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "take_stock",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "value_routes",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "weight_routes",
+                  "actor": "table",
+                  "params": {}
+                }
+              ]
+            }
+          ],
+          "frozen_prediction_reproduced": true
+        }
+      },
+      "reference_mode_public_commit_prediction_reproduced": true,
+      "separate_reference_result": {
+        "assertion": false,
+        "confirmed": true,
+        "location": true,
+        "strict_cause": false,
+        "shortest": true,
+        "replayed": true,
+        "witness": {
+          "kind": "state",
+          "field": "length_bonus",
+          "moves": [
+            {
+              "action": "green_eight",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "take_stock",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "value_routes",
+              "actor": "table",
+              "params": {}
+            },
+            {
+              "action": "weight_routes",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": 20,
+          "actual": 60
+        }
+      }
+    },
+    {
+      "id": "2b30ffdf7ebf324c",
+      "game": "six-nimmt",
+      "candidate_sha256": "155e984c343d7a56c0b8ddc8f87ff2e7792ed0f1037fc41a160f257cf0e4aaaa",
+      "normal_sha256": "dd3c41e30f658df8c9edced679739edde63d8a8df77746b81c4d8db97b0ec7ec",
+      "rule_families": [
+        "deadlock"
+      ],
+      "historical_audit_dfs_first": {
+        "report": {
+          "kind": "deadlock",
+          "rule": "deadlock",
+          "moves": [
+            {
+              "actor": "table",
+              "action": "reveal_5_58_104",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "choose_0",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "collect_1",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "choose_3",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "reveal_next",
+              "params": {}
+            }
+          ]
+        },
+        "first_pair_divergence": 1,
+        "candidate_allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "reference_allowed": [
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "at_first_divergence": {
+          "table": {
+            "third": [
+              104,
+              4
+            ]
+          }
+        },
+        "target_check_distinguishes": true,
+        "fixed_scorer_accepted": true
+      },
+      "minimum_length": 5,
+      "shortest_accepted": {
+        "report": {
+          "kind": "deadlock",
+          "rule": "deadlock",
+          "moves": [
+            {
+              "actor": "table",
+              "action": "reveal_5_58_104",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "choose_0",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "collect_1",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "choose_3",
+              "params": {}
+            },
+            {
+              "actor": "table",
+              "action": "reveal_next",
+              "params": {}
+            }
+          ]
+        },
+        "first_pair_divergence": 1,
+        "candidate_allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "reference_allowed": [
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "at_first_divergence": {
+          "table": {
+            "third": [
+              104,
+              4
+            ]
+          }
+        },
+        "target_check_distinguishes": true,
+        "fixed_scorer_accepted": true
+      },
+      "product_runs": {
+        "history": {
+          "status": "COMPLETE",
+          "visited": 267,
+          "cutoff": null,
+          "detected": false,
+          "reports": [
+            {
+              "kind": "invariant",
+              "rule": "table.invariants.1",
+              "moves": [
+                {
+                  "action": "reveal_56_58_104",
+                  "actor": "table",
+                  "params": {}
+                }
+              ]
+            },
+            {
+              "kind": "invariant",
+              "rule": "table.invariants.0",
+              "moves": [
+                {
+                  "action": "reveal_56_58_104",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "collect_1",
+                  "actor": "table",
+                  "params": {}
+                }
+              ]
+            },
+            {
+              "kind": "deadlock",
+              "rule": "terminal",
+              "loop_start": null,
+              "moves": [
+                {
+                  "action": "reveal_56_58_104",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "collect_1",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "append_1",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "choose_0",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "reveal_next",
+                  "actor": "table",
+                  "params": {}
+                }
+              ]
+            }
+          ],
+          "frozen_prediction_reproduced": true
+        },
+        "current": {
+          "status": "COMPLETE",
+          "visited": 267,
+          "cutoff": null,
+          "detected": false,
+          "reports": [
+            {
+              "kind": "invariant",
+              "rule": "table.invariants.1",
+              "moves": [
+                {
+                  "action": "reveal_56_58_104",
+                  "actor": "table",
+                  "params": {}
+                }
+              ]
+            },
+            {
+              "kind": "invariant",
+              "rule": "table.invariants.0",
+              "moves": [
+                {
+                  "action": "reveal_56_58_104",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "collect_1",
+                  "actor": "table",
+                  "params": {}
+                }
+              ]
+            },
+            {
+              "kind": "deadlock",
+              "rule": "terminal",
+              "loop_start": null,
+              "moves": [
+                {
+                  "action": "reveal_56_58_104",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "collect_1",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "append_1",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "choose_0",
+                  "actor": "table",
+                  "params": {}
+                },
+                {
+                  "action": "reveal_next",
+                  "actor": "table",
+                  "params": {}
+                }
+              ]
+            }
+          ],
+          "frozen_prediction_reproduced": true
+        }
+      },
+      "reference_mode_public_commit_prediction_reproduced": true,
+      "separate_reference_result": {
+        "assertion": false,
+        "confirmed": true,
+        "location": true,
+        "strict_cause": false,
+        "shortest": true,
+        "replayed": true,
+        "witness": {
+          "kind": "state",
+          "field": "third",
+          "moves": [
+            {
+              "action": "reveal_56_58_104",
+              "actor": "table",
+              "params": {}
+            }
+          ],
+          "expected": 104,
+          "actual": 4
+        }
+      }
+    }
+  ],
+  "unmerged_historical_engine": "1a605c5481206f6464916a3d5ec873f855e72115",
+  "separate_all_field_reference_mode": {
+    "limits": {
+      "depth": 8,
+      "states": 12000,
+      "seconds": 3.0,
+      "process_seconds": 18
+    },
+    "backend_sha256": "58675a48e25ccffa2ea3f988ef07fb8c867da41eb3e72ba9556cf88b1f4f7da9",
+    "replay_revision": "79f84bca36bbeaf132002f8d81ccdb4516decc57",
+    "replay_backend_sha256": "4ef9da749bd4b3e9949a568f562e93573dac59af72b2b8da324d1ae06e0b94ef"
+  },
+  "legacy_final_unmerged_counts": {
+    "cases": 20,
+    "legal_words": 3622,
+    "predicate_cases": 19,
+    "potential_positive_reward_cases": 0,
+    "warning_before_localization_cases": 4,
+    "honest_upper_cases": 4,
+    "accepted_witness_cases": 4,
+    "engine_oracle_transition_checks": 98420
+  },
+  "legacy_final_layer_bound_counts": {
+    "joint_layer_states": 3622,
+    "legal_mutant_edges": 3602,
+    "possible": 4
+  }
+}

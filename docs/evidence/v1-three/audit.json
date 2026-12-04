@@ -1,0 +1,259 @@
+{
+  "cases": {
+    "040ce4ffe55cf331": {
+      "V1": [
+        false,
+        true
+      ],
+      "intent": {
+        "checked": {
+          "exclusive_result": 71,
+          "flat_length_bonus": 71
+        },
+        "findings": [],
+        "status": "PROVEN",
+        "target_before_after": [
+          false,
+          false
+        ]
+      },
+      "reference": {
+        "checked": {
+          "permissions": 923,
+          "states": 71
+        },
+        "findings": [
+          [
+            "state.blue_stake",
+            "NEEDS_INTENT"
+          ],
+          [
+            "state.round_points",
+            "NEEDS_INTENT"
+          ]
+        ],
+        "status": "NEEDS_INTENT",
+        "target_before_after": [
+          false,
+          false
+        ]
+      },
+      "rules": {
+        "checked": {
+          "closed_cycle": 71,
+          "deadlock": 71,
+          "invariant_0": 71,
+          "invariant_1": 71,
+          "invariant_2": 71,
+          "invariant_3": 71,
+          "invariant_4": 71
+        },
+        "findings": [
+          [
+            "invariant_4",
+            "CONFIRMED"
+          ]
+        ],
+        "status": "CONFIRMED",
+        "target_before_after": [
+          false,
+          false
+        ]
+      }
+    },
+    "2b30ffdf7ebf324c": {
+      "V1": [
+        false,
+        true
+      ],
+      "intent": {
+        "checked": {
+          "ascending": 268,
+          "row_size_0": 268,
+          "row_size_1": 268,
+          "row_size_2": 268,
+          "row_size_3": 268
+        },
+        "findings": [
+          [
+            "ascending",
+            "CONFIRMED"
+          ]
+        ],
+        "status": "CONFIRMED",
+        "target_before_after": [
+          false,
+          false
+        ]
+      },
+      "reference": {
+        "checked": {
+          "permissions": 3969,
+          "states": 189
+        },
+        "findings": [
+          [
+            "permission",
+            "CONFIRMED"
+          ],
+          [
+            "permission",
+            "CONFIRMED"
+          ],
+          [
+            "permission",
+            "CONFIRMED"
+          ],
+          [
+            "permission",
+            "CONFIRMED"
+          ],
+          [
+            "permission",
+            "CONFIRMED"
+          ],
+          [
+            "permission",
+            "CONFIRMED"
+          ],
+          [
+            "state.third",
+            "NEEDS_INTENT"
+          ],
+          [
+            "state.second",
+            "NEEDS_INTENT"
+          ],
+          [
+            "state.card",
+            "NEEDS_INTENT"
+          ]
+        ],
+        "status": "CONFIRMED",
+        "target_before_after": [
+          true,
+          true
+        ]
+      },
+      "rules": {
+        "checked": {
+          "closed_cycle": 267,
+          "deadlock": 267,
+          "invariant_0": 268,
+          "invariant_1": 268,
+          "invariant_2": 268,
+          "invariant_3": 268,
+          "invariant_4": 268,
+          "invariant_5": 268,
+          "invariant_6": 268
+        },
+        "findings": [
+          [
+            "invariant_1",
+            "CONFIRMED"
+          ],
+          [
+            "invariant_0",
+            "CONFIRMED"
+          ],
+          [
+            "deadlock",
+            "POTENTIAL_RISK"
+          ]
+        ],
+        "status": "CONFIRMED",
+        "target_before_after": [
+          false,
+          false
+        ]
+      }
+    },
+    "e7d84946e7114370": {
+      "V1": [
+        false,
+        true
+      ],
+      "intent": {
+        "checked": {
+          "exclusive_result": 71,
+          "flat_length_bonus": 71
+        },
+        "findings": [
+          [
+            "flat_length_bonus",
+            "CONFIRMED"
+          ]
+        ],
+        "status": "CONFIRMED",
+        "target_before_after": [
+          false,
+          false
+        ]
+      },
+      "reference": {
+        "checked": {
+          "permissions": 923,
+          "states": 71
+        },
+        "findings": [
+          [
+            "state.length_bonus",
+            "NEEDS_INTENT"
+          ],
+          [
+            "state.ahead",
+            "NEEDS_INTENT"
+          ],
+          [
+            "state.behind",
+            "NEEDS_INTENT"
+          ],
+          [
+            "state.round_points",
+            "NEEDS_INTENT"
+          ]
+        ],
+        "status": "NEEDS_INTENT",
+        "target_before_after": [
+          false,
+          false
+        ]
+      },
+      "rules": {
+        "checked": {
+          "closed_cycle": 71,
+          "deadlock": 71,
+          "invariant_0": 71,
+          "invariant_1": 71,
+          "invariant_2": 71,
+          "invariant_3": 71,
+          "invariant_4": 71
+        },
+        "findings": [
+          [
+            "invariant_3",
+            "CONFIRMED"
+          ]
+        ],
+        "status": "CONFIRMED",
+        "target_before_after": [
+          false,
+          false
+        ]
+      }
+    }
+  },
+  "identical_v2_predictions_excluding_time_and_rss": 486,
+  "identical_v2_transitions": 866835,
+  "identical_visited_states": {
+    "V1": 18146,
+    "V2": 63672
+  },
+  "v1_non_target_warning_changes": {
+    "v1-dev/9166396d55c7f72a": 4,
+    "v1-final/040ce4ffe55cf331": -1,
+    "v1-final/2b30ffdf7ebf324c": 2,
+    "v1-final/e7d84946e7114370": -1
+  },
+  "v1_predictions": 182
+}
