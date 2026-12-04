@@ -1,0 +1,226 @@
+[
+  {
+    "case": "e8c38bd90da277",
+    "family": "removal",
+    "language": "ko",
+    "style": "direct",
+    "text": "혼자 하는 게임이다. 공동 더미에 돌 5개가 있다. 한 수에 돌 1개 또는 2개를 가져간다. 남은 수보다 많이 가져갈 수 없다. 마지막 돌을 가져가면 끝난다."
+  },
+  {
+    "case": "e68b73004136ce",
+    "family": "removal",
+    "language": "ko",
+    "style": "paraphrase",
+    "text": "혼자서 조약돌 다섯 개를 놓고 시작한다. 매번 하나나 둘을 집어 가되, 하나만 남았으면 둘을 집을 수 없다. 빈 더미가 되면 더 두지 않는다."
+  },
+  {
+    "case": "181a13dd3bd88b",
+    "family": "removal",
+    "language": "en",
+    "style": "direct",
+    "text": "This is solitaire. There are 5 stones in a common pile. On each turn take 1 or 2 stones, never more than remain. Taking the last stone ends play."
+  },
+  {
+    "case": "c826fc810b351c",
+    "family": "removal",
+    "language": "en",
+    "style": "paraphrase",
+    "text": "Set five pebbles in front of the lone player. Lift either a single pebble or a pair each move. A pair is unavailable with one left, and an empty pile ends the game."
+  },
+  {
+    "case": "8b3ed9753a1c09",
+    "family": "score",
+    "language": "ko",
+    "style": "direct",
+    "text": "혼자서 0점으로 시작한다. 깃발 하나를 꽂을 때마다 3점을 얻는다. 점수가 9점이 되면 게임을 종료하고 더는 깃발을 꽂지 않는다."
+  },
+  {
+    "case": "c6f2991f0467b7",
+    "family": "score",
+    "language": "ko",
+    "style": "paraphrase",
+    "text": "내 총점은 처음에 영 점이다. 둘 수 있는 수는 깃발 꽂기뿐이고 매번 삼 점을 더한다. 합계가 구 점에 이른 뒤에는 수를 두지 않는다."
+  },
+  {
+    "case": "4357cb73a054ea",
+    "family": "score",
+    "language": "en",
+    "style": "direct",
+    "text": "One player starts with 0 points. Planting a flag is the only move and awards 3 points. End the game immediately at 9 points."
+  },
+  {
+    "case": "02f852ffc7e866",
+    "family": "score",
+    "language": "en",
+    "style": "paraphrase",
+    "text": "Begin a solo round on zero. Score three for each flag planted. You may do nothing else, and you stop as soon as the tally reaches nine."
+  },
+  {
+    "case": "fdcc9e2baef8a1",
+    "family": "exchange",
+    "language": "ko",
+    "style": "direct",
+    "text": "한 사람이 동전 4개와 메달 0개를 갖고 시작한다. 한 수에는 동전 2개를 내고 메달 1개를 받는다. 동전이 두 개보다 적으면 거래할 수 없고 게임이 끝난다."
+  },
+  {
+    "case": "ece6d6e1ff5208",
+    "family": "exchange",
+    "language": "ko",
+    "style": "paraphrase",
+    "text": "처음 지갑에는 동전 넷, 메달은 없다. 유일한 수는 동전 두 닢을 메달 한 개로 바꾸는 것이다. 비용을 낼 수 없게 되면 판을 끝낸다."
+  },
+  {
+    "case": "b5df687a974aad",
+    "family": "exchange",
+    "language": "en",
+    "style": "direct",
+    "text": "In a solo game start with 4 coins and 0 medals. The only move trades 2 coins for 1 medal. When fewer than 2 coins remain no trade is legal and the game ends."
+  },
+  {
+    "case": "0fe9e6000d9d14",
+    "family": "exchange",
+    "language": "en",
+    "style": "paraphrase",
+    "text": "Give yourself four coins and an empty medal box. Pay two coins into the bank to gain one medal each turn. If the price cannot be paid, play is over."
+  },
+  {
+    "case": "13bd951469f1d8",
+    "family": "overshoot",
+    "language": "ko",
+    "style": "direct",
+    "text": "혼자서 0번 칸에서 시작한다. 한 수에 1, 2, 3 중 한 수를 골라 그만큼 전진한다. 4번 칸을 넘는 선택도 허용되지만 말은 제자리에 남는다. 정확히 4번 칸에 닿으면 게임이 끝난다."
+  },
+  {
+    "case": "241e3e07f266c6",
+    "family": "overshoot",
+    "language": "ko",
+    "style": "paraphrase",
+    "text": "말을 출발점 영에 놓는다. 한 사람은 매번 한 칸, 두 칸 또는 세 칸 이동을 고른다. 목표인 네 번째 칸 너머를 택하면 그 수를 소비하고 이동하지 않는다. 목표 칸에서 멈추면 종료한다."
+  },
+  {
+    "case": "ef5bee38bd179e",
+    "family": "overshoot",
+    "language": "en",
+    "style": "direct",
+    "text": "Start one pawn on square 0. Pick a stride of 1, 2 or 3 each turn. A stride past square 4 is a legal move that leaves the pawn still. Landing exactly on 4 ends the solo game."
+  },
+  {
+    "case": "060d132c4d4b22",
+    "family": "overshoot",
+    "language": "en",
+    "style": "paraphrase",
+    "text": "From zero, a lone runner chooses one, two, or three spaces at a time. If the runner would pass the fourth space, that turn is spent in place. Reaching space four completes the race."
+  },
+  {
+    "case": "d332ddbf075c9a",
+    "family": "alternating",
+    "language": "ko",
+    "style": "direct",
+    "text": "검정과 흰색 두 사람이 공용 더미의 돌 3개로 시작한다. 검정이 먼저 돌 1개를 뺀다. 이후 반드시 번갈아 하나씩 뺀다. 자기 차례가 아니면 뺄 수 없다. 돌이 없으면 종료한다."
+  },
+  {
+    "case": "386bb70f9acb9e",
+    "family": "alternating",
+    "language": "ko",
+    "style": "paraphrase",
+    "text": "검은 편이 선이고 흰 편이 후다. 가운데 놓인 세 돌 중 하나를 자기 차례에만 치운다. 양쪽이 한 번씩 교대로 행동하며, 마지막 돌을 치우면 끝난다."
+  },
+  {
+    "case": "397cab689bcb02",
+    "family": "alternating",
+    "language": "en",
+    "style": "direct",
+    "text": "Black and White share a pile of 3 stones. Black starts. Each player must remove 1 stone on their own turn, alternating strictly. An out-of-turn removal is illegal. Stop at zero."
+  },
+  {
+    "case": "c99330c1fdcaeb",
+    "family": "alternating",
+    "language": "en",
+    "style": "paraphrase",
+    "text": "Put three stones between two players. Black takes the first one, White the next, and so on, one per move. Nobody can play twice in succession. The empty pile ends play."
+  },
+  {
+    "case": "41381ad148dd98",
+    "family": "first_award",
+    "language": "ko",
+    "style": "direct",
+    "text": "혼자서 0점으로 시작한다. 종을 치는 것만 가능하다. 게임 전체에서 처음 한 번은 5점, 그 뒤에는 매번 2점을 얻는다. 9점이 되는 즉시 게임을 끝낸다."
+  },
+  {
+    "case": "e130bb906d37e8",
+    "family": "first_award",
+    "language": "ko",
+    "style": "paraphrase",
+    "text": "첫 타종에는 오 점, 두 번째부터는 두 점씩 준다. 시작 점수는 영이고 이 한 사람 게임에서 할 수 있는 수는 타종뿐이다. 총점 구 점에 도달하면 더 칠 수 없다."
+  },
+  {
+    "case": "121f8d89a6e2dc",
+    "family": "first_award",
+    "language": "en",
+    "style": "direct",
+    "text": "A solo player starts at 0 points. Ringing a bell is the only move. The first ring in the entire game scores 5; each later ring scores 2. Reaching 9 ends play immediately."
+  },
+  {
+    "case": "fb7526b0e77bef",
+    "family": "first_award",
+    "language": "en",
+    "style": "paraphrase",
+    "text": "Start your score at zero. Sound the bell for five points the first time and two on every subsequent turn. There is no other move. With nine points you must stop."
+  },
+  {
+    "case": "259d936507b146",
+    "family": "clarify_value",
+    "language": "ko",
+    "style": "direct",
+    "text": "혼자서 동전 2개를 갖고 시작한다. 매 차례 주황 카드를 내면 보너스를 받는다. 보너스 양은 아직 정하지 않았다. 동전 8개를 모으면 종료한다."
+  },
+  {
+    "case": "1029b47b68d703",
+    "family": "clarify_value",
+    "language": "ko",
+    "style": "paraphrase",
+    "text": "시작 자금은 두 닢이다. 혼자 주황 카드만 한 장씩 낸다. 카드당 늘어나는 동전 수는 나중에 정하자. 여덟 닢이면 판을 끝낸다."
+  },
+  {
+    "case": "736e6f381a3cdc",
+    "family": "clarify_value",
+    "language": "en",
+    "style": "direct",
+    "text": "A solo player starts with 2 coins. Playing an orange card earns a coin bonus, but the amount has not been decided. Reaching 8 coins ends the game."
+  },
+  {
+    "case": "910417c29d5d12",
+    "family": "clarify_value",
+    "language": "en",
+    "style": "paraphrase",
+    "text": "Start with two coins. Every orange card you play awards some more coins. Leave that number to be agreed later. The round stops at eight."
+  },
+  {
+    "case": "4cba3dd6f9e3f8",
+    "family": "clarify_external",
+    "language": "ko",
+    "style": "direct",
+    "text": "내 말은 0번 칸에서 시작하고 6번 칸에 이르면 게임이 끝난다. 한 수에 몇 칸 갈지는 심판이 아직 정해지지 않은 비밀 기준으로 결정한다."
+  },
+  {
+    "case": "979ffe5620e47d",
+    "family": "clarify_external",
+    "language": "ko",
+    "style": "paraphrase",
+    "text": "게임판의 출발은 영, 끝은 여섯이다. 매 차례 심판이 비공개 방식으로 이동 거리를 정한다. 어떤 거리들이 가능한지도 정하지 않았다."
+  },
+  {
+    "case": "fc21c5fe86eaac",
+    "family": "clarify_external",
+    "language": "en",
+    "style": "direct",
+    "text": "The pawn starts at 0 and the race ends at square 6. Each turn a referee chooses the movement distance by a private procedure that has not been specified."
+  },
+  {
+    "case": "3d4c50a5359b50",
+    "family": "clarify_external",
+    "language": "en",
+    "style": "paraphrase",
+    "text": "Begin at zero and finish at six. A judge decides the length of each move. Neither the possible distances nor the rule used by the judge is defined yet."
+  }
+]

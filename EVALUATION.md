@@ -189,3 +189,15 @@ Python 3.11.18: .venv/bin/pytest -q tests/test_examples.py tests/test_toolchain.
 수정 커밋 `76da36baa274ca14e113f38d2318392c6e3ee6fa`의 GitHub Linux 로그에서 Python 323개, Vitest 4개, 실제 Chromium 30개 통과를 확인했다. 타입 검사·빌드·외부 라이선스 원문·배포 고지·소스 ZIP 감사도 통과했다. 별도 macOS 디렉터리에서 해당 커밋의 ZIP을 풀고 새 가상환경과 `npm ci`로 설치했다. Python 323개, Vitest 4개, Chromium 30개(51.2초)가 통과했다. 호스트의 인터프리터·패키지 및 브라우저 다운로드 캐시를 재사용했다. 소스 ZIP은 Git 항목 1,032개와 일치했으며 감사 지적은 0건이었다. SHA-256은 `500e2a7b65cc58368c178c2058124e8b8d3f06bf9578519cd228a879fcee96cb`다. [성공한 Linux 실행](https://github.com/biabio0503/rulebreaker/actions/runs/47280974946)
 
 별도 설치의 sdist 검사에 앞선 커밋에서 빌드한 산출물을 주었을 때 README 불일치를 검출했다. 같은 ZIP 원본으로 wheel과 sdist를 새로 빌드해 MIT 메타데이터와 고지 원문이 모두 일치함을 확인했다. 프런트엔드 번들의 7개 패키지 및 2개 빌드 도구 고지도 통과했다. 새 게임의 봉인은 유지했다. 고정 100건의 탐지 상한과 미충족 지표는 [목표 및 근거](GOAL.md)를 따른다.
+
+## Round 21 · 자연어 일반화, 조건부 수정과 원인 진단
+
+새 개인 자원과 차례 문형은 실제 국면 계산에 성공했다. 고정 공개 원문 의미 성공은 이전과 같은 6/20이었고, 새 독립 32문장 중 설명이 충분한 24개는 후보 0개였다. 나머지 8개에서는 추측으로 생성한 후보는 없었지만 확인 질문도 0개였다. 한국어·영어 원문, 독립 기대 행동과 제품 응답은 제품 동결 뒤 공개했고 이후 회귀로만 사용한다. 새 게임 3종의 블라인드 최종 시험은 실행하지 않았다. [동결 증거](benchmarks/experiments/prose-paraphrases/README.md) · [공개 원문 재채점](benchmarks/reports/language-semantic-dbb731a.md)
+
+조건부 분기에서 자원 보존을 복구하는 대안을 실험하고, 정상 선택을 금지하거나 결과를 합치던 두 방법을 배제했다. 실행된 분기를 보존한 최종 `ffd8482`에서 고정 150건의 원인 재현 33/100·독립 정상 보존 수정 11/100, 전체 후보의 정상 경로 일치 98/115였다. 같은 조건의 합성 회귀에서는 기준에 부합하는 배송 후보만 남았다. 반례의 원인 위치는 실제 이전·이후 상태의 값 흐름을 추적한다. 진단 메타데이터와 필드명이 충돌하던 입력의 원래 부울값과 실행 사유가 모두 보존됨을 독립 확인했다. [제품 원본 출력과 엄격 점수](benchmarks/results/board-round21/reviewed/strict-summary.json) · [독립 검토 전후](benchmarks/results/board-review-ffd8482/observations.json)
+
+### 누락된 경계 규칙의 확인과 배포 검사
+
+`79ffe3e`의 새 설치에서 Python 361개·Vitest 4개·실제 Chromium 32개가 통과했다. 최초 독립 설치의 브라우저에서 확인된 favicon 404는 자체 SVG 표식을 등록해 해결했다. 첫 Linux 배포 고지 검사는 새 SVG 한 개가 허용 파일 집합에 없어서 실패했다. 수정한 검사는 HTML 참조, 원본 파일 바이트, 등록한 SHA-256이 모두 일치해야 통과한다. 변조된 아이콘과 임의의 추가 파일을 각각 거부했다. [첫 실패 로그](https://github.com/biabio0503/rulebreaker/actions/runs/47284684720) · [별도 설치와 화면 검토](benchmarks/reports/installation-board-round21.md)
+
+같은 제품에서 고정 150건의 집계 및 원문 20건을 재확인했다. 별도 신규 트랙은 초과 이동의 허용·거부·승리를 설계자 선택에 따라 실제로 재현했다. 선택에 앞서 임의 해석을 생성하지 않았다. 기존 24개 자유 서술 의미 재현은 공개 후 회귀에서도 0/24였다. 정성 3개 항목의 95점과 새 게임 80%는 여전히 검증되지 않았다. [동결 응답과 엄격 채점](benchmarks/results/board-round21/track-clarification/strict-summary.json) · [원문 20건](benchmarks/results/board-round21/track-clarification/language-summary.json) · [자유 서술과 별도 트랙](benchmarks/experiments/prose-paraphrases/README.md)

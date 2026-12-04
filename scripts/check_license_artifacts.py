@@ -26,7 +26,8 @@ PROJECT_FILES = ("LICENSE", "THIRD_PARTY_NOTICES.md", "REFERENCES.md")
 
 
 def browser_assets(directory: Path) -> None:
-    policy = read_json(DOCS / "policy.json")["browser"]
+    reviewed = read_json(DOCS / "policy.json")
+    policy = reviewed["browser"]
     lock = read_json(ROOT / "frontend/package-lock.json")["packages"]
     catalog = read_json(DOCS / "npm.json")
     generated = (directory / "THIRD_PARTY_LICENSES.md").read_text()
@@ -66,6 +67,19 @@ def browser_assets(directory: Path) -> None:
             "Missing browser entrypoint or stylesheet.",
         )
         required_files.update(match)
+    icons = re.findall(
+        r'<link[^>]+rel="icon"[^>]+href="/(assets/brand-[A-Za-z0-9_-]+\.svg)"',
+        html,
+    )
+    check(len(icons) == 1, "Missing or ambiguous RuleBreak browser icon.")
+    original_icon = "frontend/src/brand.svg"
+    icon = (directory / icons[0]).read_bytes()
+    check(
+        icon == (ROOT / original_icon).read_bytes()
+        and sha(icon) == reviewed["additional_assets"][original_icon]["sha256"],
+        "Browser icon differs from the reviewed project artwork.",
+    )
+    required_files.update(icons)
     for name in policy["modules"] + policy["helpers"]:
         version = lock["node_modules/" + name]["version"]
         record = catalog[name + "@" + version]

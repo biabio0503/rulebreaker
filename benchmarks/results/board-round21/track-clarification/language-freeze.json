@@ -1,0 +1,28 @@
+{
+  "cases": 20,
+  "input_hashes": {
+    "catan-1": "6081ecf99b51b84d6d25ede9e32f2a8bffc997d7c351a08dd0a5711294f7984a",
+    "catan-2": "251a106b176f1e06857a4943b2d38dd88e7846c4dbb0cfaa02278db51f19d6cb",
+    "connect-four-1": "382c4b0fbf54ff61aaceec41bab153aa3c466a6cfd73e9ca89d3548b2fe91011",
+    "connect-four-2": "92332e8c2eda77a775cec68704215b432a2fd57cb80e701aa2fbe182ec2bc940",
+    "coup-1": "c4e179b45e2e74a9d22f38536ad3b1f39bea219e61c56151b25164dfd8ae3705",
+    "coup-2": "c81e522217d76bcbcf8467219b66fe09f46b511ae78ac211b901b869dccb5082",
+    "lost-cities-1": "1f2ec2907d5711daafe6feed7bf0336ac36d28280d526ed3bb680196ee3a309e",
+    "lost-cities-2": "8f378e0c48fa276a080edec2ab8251b346659af4c0035b43ccb53dbf8635a63c",
+    "love-letter-1": "e7bbcceba8074812ba89c2400b2abf49be1b7c3e96f00aab554c857afb41b52d",
+    "love-letter-2": "ffa313e3e519cca290a2e1ff13498d8b685a3c44f262e5c1742b0928df8e73ad",
+    "monopoly-1": "590fc757c998ce0a59c34c2896a7cfb58a549e8543a24b6f7200384731162582",
+    "monopoly-2": "35bf2e0d2b0eb195d951638c4c46befcdc4ce89301b1242f16b7098a004c4d86",
+    "othello-1": "bc0dfbaf20f8f1f8c6808ed17135cf7cc2f5deb71af90df1ff6fefdb9e7b91e0",
+    "othello-2": "07a990d169a15e9498e787cd61e234ee061c7b92f1d38911124940ebe94246f6",
+    "six-nimmt-1": "be551f7fc7e45d1138d8de6c9ddd90a3fb05701b843498d51bad662821901eb8",
+    "six-nimmt-2": "b933cd3c2e11d29be839d616f3999edf358c0e00adea60bdfaebb4f06ceec8a4",
+    "splendor-1": "b0cbf71420d56c20c5202e5cbd996edbc24b29d27ab6fedcd3da750494356d59",
+    "splendor-2": "c9d003900d971c89f04cf5e3512712627d76d008cb00b05d93d2cd2b2f5f7100",
+    "uno-1": "f7a7ff5bd0f24f0015cabf5ccf23fd84dd5499f50f07072f8be900e96ea774ce",
+    "uno-2": "9a7938eeddb0155dfa88a2078ff46dcdf226a3e98e8b9a6a167c6f64c3bac1b3"
+  },
+  "backend_sha256": "0e98fc9b91375739432f3a0107d3ce957db586d5a9814588095ed478ec0d2d97",
+  "drafts_sha256": "bd95f4562c7614593af66332000abd9615b5dfa76e2ddf3576e87a4f6b623730",
+  "worker_sha256": "03ccdc0a9272bc0fed3487814e8367c7f0352d3cf0f5ec4ecd25ca8f3c5ef516"
+}

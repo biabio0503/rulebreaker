@@ -99,6 +99,18 @@
   },
   "review_source": "https://www.mozilla.org/en-US/MPL/2.0/FAQ/",
   "additional_assets": {
+    "docs/evidence/round-21/track-clarification-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium capture of the local draft clarification form",
+      "source": "docs/board-language.md",
+      "sha256": "0b599d832894583614ffc1025d82f5aa7d3620fa4ae8eebf8e1a9584b94fa628"
+    },
+    "docs/evidence/round-21/track-clarification-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium capture of the local draft clarification form",
+      "source": "docs/board-language.md",
+      "sha256": "184361eb5ee00a6432b177f83f2c8fa0d8e504ce93c52a88834ea1214cc7d869"
+    },
     "frontend/src/brand.svg": {
       "license": "MIT",
       "origin": "RuleBreak original drawing of the application's R/ mark",

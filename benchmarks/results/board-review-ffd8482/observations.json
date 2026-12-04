@@ -1,0 +1,138 @@
+{
+  "dbb731a42da173d75561933e4381b2dcb2d0b681": {
+    "shipment_model": "419974c22d6a0c75f6641549e38827d6d540cfe34fa2a013809c743928d5290a",
+    "intent_model": "c13ed5a3c61da8065c9578b17e9c1aa3dd8b8b1eef09e59e73c95a8503b2ebd9",
+    "search_status": "COMPLETE",
+    "repair_status": "CANDIDATES",
+    "repairs": [
+      {
+        "sha256": "9999e07254f3af4eed4707a5b1763a8a60197ac2043f203d4baeee541a8c4c2c",
+        "edit": [
+          "actions",
+          0,
+          "effects",
+          2
+        ],
+        "outcomes": [
+          {
+            "ship": false,
+            "allowed": true,
+            "state": {
+              "dock": 0,
+              "lamp": true,
+              "rack": 2
+            }
+          },
+          {
+            "ship": true,
+            "allowed": true,
+            "state": {
+              "dock": 1,
+              "lamp": true,
+              "rack": 1
+            }
+          }
+        ],
+        "collapsed": false
+      },
+      {
+        "sha256": "4a734108e37e52814c30428b563fb258a4903d02e8b609dd13ed9f9a46238879",
+        "edit": [
+          "actions",
+          0,
+          "effects",
+          0,
+          "value"
+        ],
+        "outcomes": [
+          {
+            "ship": false,
+            "allowed": true,
+            "state": {
+              "dock": 0,
+              "lamp": true,
+              "rack": 2
+            }
+          },
+          {
+            "ship": true,
+            "allowed": true,
+            "state": {
+              "dock": 0,
+              "lamp": true,
+              "rack": 2
+            }
+          }
+        ],
+        "collapsed": true
+      }
+    ],
+    "intent_status": "CONFIRMED",
+    "intent_observed": {
+      "step_reason": "ALLOWED"
+    },
+    "intent_moves": [
+      {
+        "actor": "pilot",
+        "action": "dispatch",
+        "params": {
+          "ship": false
+        }
+      }
+    ],
+    "witness_replayed": true
+  },
+  "ffd8482b99a39e62f72d5e3f2142380e172f4d21": {
+    "shipment_model": "419974c22d6a0c75f6641549e38827d6d540cfe34fa2a013809c743928d5290a",
+    "intent_model": "c13ed5a3c61da8065c9578b17e9c1aa3dd8b8b1eef09e59e73c95a8503b2ebd9",
+    "search_status": "COMPLETE",
+    "repair_status": "CANDIDATES",
+    "repairs": [
+      {
+        "sha256": "9999e07254f3af4eed4707a5b1763a8a60197ac2043f203d4baeee541a8c4c2c",
+        "edit": [
+          "actions",
+          0,
+          "effects",
+          2
+        ],
+        "outcomes": [
+          {
+            "ship": false,
+            "allowed": true,
+            "state": {
+              "dock": 0,
+              "lamp": true,
+              "rack": 2
+            }
+          },
+          {
+            "ship": true,
+            "allowed": true,
+            "state": {
+              "dock": 1,
+              "lamp": true,
+              "rack": 1
+            }
+          }
+        ],
+        "collapsed": false
+      }
+    ],
+    "intent_status": "CONFIRMED",
+    "intent_observed": {
+      "step_reason": false,
+      "$step_reason": "ALLOWED"
+    },
+    "intent_moves": [
+      {
+        "actor": "pilot",
+        "action": "dispatch",
+        "params": {
+          "ship": false
+        }
+      }
+    ],
+    "witness_replayed": true
+  }
+}

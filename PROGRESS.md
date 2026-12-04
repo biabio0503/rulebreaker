@@ -118,3 +118,9 @@ Round 1 gate: Python 3.11.18의 사례·스키마·설치 테스트 20 passed. n
 ## 보드게임 제출 후보 · 제품 76da36b
 
 저장 직후 화면 전환 회귀를 수정한 제품에서 GitHub Linux와 소스 ZIP을 새로 설치한 macOS 모두 Python 323개, Vitest 4개, Chromium 30개가 통과했다. 고정 탐지 성능과 개발 게이트는 앞의 판정대로 차단 상태다. 다음 세션의 재실행 명령과 조건은 [반복 기록](ITERATIONS.md)에 있다. [원격 CI](https://github.com/biabio0503/rulebreaker/actions/runs/47280974946) · [배포 파일 검사](EVALUATION.md)
+
+## 21차 체크포인트 · 보드게임 검증
+
+`ffd8482`에서 참가자별 잔량·차례·선공·조건부 이동의 동작, 설계 의도에서 읽은 값의 원인과 관측값을 검증했다. 이전 코드는 서로 다른 두 선택을 같은 결과로 돌려도 수정을 통과시킬 수 있었다. 이를 재현한 결함과 실제 상태값을 덮는 진단 결함을 모두 고치고 독립 재실행했다. Python 359개 통과. 누적 분기 992/1148(86.41%). 고정 목표는 여전히 차단 상태이며 분모와 봉인 게임은 유지했다. 다음 단계는 자유 서술의 누락 정보 확인 및 원문의 명사와 실행 매개변수 연결이다. [반복 및 재실행 명령](ITERATIONS.md) · [독립 자연어 시험](benchmarks/experiments/prose-paraphrases/README.md)
+
+이어진 `79ffe3e`에서 초과 이동 규칙에 관한 질문과 원문 편집을 실제 백엔드·브라우저에 연결했다. 독립 트랙에서 설계자가 택한 금지·정지 양쪽 결과를 저장과 재생까지 확인했다. 새 설치에서 Python 361개, Vitest 4개, 두 크기의 Chromium 32개가 통과했다. 공식 원문의 6/20 및 규칙 단독 33/100은 유지된다. [실제 화면](docs/evidence/round-21/track-clarification-1440.png) · [21차 평가](EVALUATION.md)

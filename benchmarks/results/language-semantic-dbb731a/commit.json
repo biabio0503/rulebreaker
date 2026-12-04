@@ -1,0 +1,17 @@
+{
+  "commit": "dbb731a42da173d75561933e4381b2dcb2d0b681",
+  "tree": "0738c92d80d7ce9717cce3652015415313119166",
+  "python": "3.11.18",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "frozen_code_import_verified": true,
+  "regrade_identical": true,
+  "same_original_input_sha256": 20,
+  "evaluator_files_sha256": {
+    "benchmarks/language_semantic.py": "bbc916d1b64b8c796e80be24de7d1c9120e4c6e27b67df171082f10992b97a7e",
+    "benchmarks/language_semantic_worker.py": "03ccdc0a9272bc0fed3487814e8367c7f0352d3cf0f5ec4ecd25ca8f3c5ef516",
+    "benchmarks/language_clause_checks.py": "8a5a091ca10512ccb801814c53f50e909a3a2186edaaadd7bdefb0a17e13e90e",
+    "benchmarks/oracle.py": "1eda914cb8a61ed833a125b76a3f835f37fb5f79c82cffc35f1881c126520835",
+    "benchmarks/worker.py": "a75de8de9f07f4ac3575e907b6c2be429eb24e5962f03b5d33b2adc0293375dc",
+    "benchmarks/results/language-semantic/clause-criteria.json": "df460ce21e581ee1d693942ec79dcf054b200e6c26a4b600d4c3663385cfa82f"
+  }
+}

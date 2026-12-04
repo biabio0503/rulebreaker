@@ -58,6 +58,8 @@ Rule Studio에서 **자연어 초안**을 열고 “공용 창고에는 돌 7개
 
 **자연어 변환**은 주평가 규칙 단일 절 20개 중 6개에서 독립 실행으로 의미를 확인했다. 2개는 사용자의 추가 대응 지정이 필요했고 12개는 미지원이었다. 별도 작성자가 처음 입력한 한국어 8문장에서는 모두 수동 검토로 돌아갔다. [원문 의미 검증](benchmarks/reports/language-semantic.md) · [독립 한국어 시험](benchmarks/reports/independent-prose.md)
 
+참가자별 자원, 선공, 수량 범위와 승리 조건을 명시한 국면을 한국어·영어로 작성할 수 있다. 설계 의도가 깨지면 Studio가 판정에 사용한 실제 값과 그 값을 만든 이전 행동을 보여준다. 별도로 동결한 자유 서술 시험에서는 명세가 충분한 24문장 모두 실행 후보를 만들지 못했다. 문형 예시와 독립 시험의 분모를 따로 공개한다. [참가자별 자원 예제](docs/board-language.md) · [32문장 독립 평가](benchmarks/experiments/prose-paraphrases/README.md)
+
 **정상 기준 비교**에서는 128개의 최단 행동 차이를 독립적으로 재생했다. 정상 50건 중 28건에도 차이가 있었다. 기준을 제공한 자동 수정은 92/100건이 성공했고, 그 후보에서 정상 경로 460/460개를 보존했다. **설계 의도 검증**에서 응답 기한을 조사한 독립 합성 국면의 판정과 최단 반례 길이는 30/30 일치했다. 새로운 실제 게임 3종은 최종 평가를 위해 봉인돼 있다. [기준 비교](benchmarks/reports/reference-mode.md) · [기준 제공 수정](benchmarks/reports/reference-repair.md) · [시간 의도](benchmarks/reports/intent-temporal.md) · [최종 평가 절차](benchmarks/reports/heldout-protocol.md)
 
 오델로에서 흰색의 유일한 패스가 턴을 넘기지 않는 변이를 입력하면 Hunter가 같은 국면으로 돌아오는 한 수를 찾아낸다. **상태 변화 재생**을 눌러 단계별 상태와 효과를 확인할 수 있다. 모노폴리에서는 세 부지에 집을 지은 뒤 호텔로 교환할 때 은행의 집 네 채가 사라지는 결함을 재현했다. [대표 사례와 화면](benchmarks/reports/boardgames.md) · [공식 판본](benchmarks/SOURCES.md) · [재실행 방법](benchmarks/README.md)

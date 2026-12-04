@@ -128,21 +128,23 @@ export default function DraftPanel({
             {!!result.clarification_clauses?.length && (
               <fieldset>
                 <legend>원문에 추가할 규칙 선택</legend>
-                {result.clarification_clauses.map((clause) => {
-                  const revised = result.text.trimEnd() + "\n" + clause;
-                  return (
-                    <button
-                      key={clause}
-                      disabled={busy || revised.length > 4000}
-                      onClick={() => {
-                        clear();
-                        setText(revised);
-                      }}
-                    >
-                      {clause}
-                    </button>
-                  );
-                })}
+                <div className="action-row">
+                  {result.clarification_clauses.map((clause) => {
+                    const revised = result.text.trimEnd() + "\n" + clause;
+                    return (
+                      <button
+                        key={clause}
+                        disabled={busy || revised.length > 4000}
+                        onClick={() => {
+                          clear();
+                          setText(revised);
+                        }}
+                      >
+                        {clause}
+                      </button>
+                    );
+                  })}
+                </div>
               </fieldset>
             )}
             {result.candidates.length > 0 && (

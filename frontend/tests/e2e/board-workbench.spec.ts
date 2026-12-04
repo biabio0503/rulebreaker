@@ -3,8 +3,13 @@ import { captureEvidence } from "./evidence";
 
 test("사용자가 초과 이동 규칙을 선택한 뒤에만 해당 해석을 편집할 수 있다", async ({
   page,
-}) => {
+}, info) => {
   await page.goto("/");
+  const icon = await page.locator('link[rel="icon"]').getAttribute("href");
+  expect(icon).toBeTruthy();
+  const iconResponse = await page.request.get(new URL(icon!, page.url()).href);
+  expect(iconResponse.ok()).toBe(true);
+  expect(iconResponse.headers()["content-type"]).toContain("image/svg+xml");
   await page.getByRole("button", { name: "새 프로젝트" }).click();
   await page.getByLabel("프로젝트 이름").fill("경계 선택 검증");
   await page.getByRole("button", { name: "만들기", exact: true }).click();
@@ -19,6 +24,10 @@ test("사용자가 초과 이동 규칙을 선택한 뒤에만 해당 해석을 
   ).toBeVisible();
   await expect(page.getByRole("radio")).toHaveCount(0);
   const answer = "도착점을 넘어가면 도착점에 멈춘다.";
+  await page
+    .getByRole("button", { name: answer, exact: true })
+    .scrollIntoViewIfNeeded();
+  await captureEvidence(page, info, 21, "track-clarification");
   await page.getByRole("button", { name: answer, exact: true }).click();
   await expect(original).toHaveValue(raw + "\n" + answer);
   await page.getByRole("button", { name: "초안 생성" }).click();

@@ -1,0 +1,8 @@
+{
+  "base": "말은 2번 칸에서 출발한다. 한 번에 4칸 또는 5칸 전진한다. 11번 칸이 도착점이다. 도착점에 도착한 사람이 승리한다.",
+  "unknown": "청록 깃발이 보이면 아직 공개되지 않은 심판표가 이동 거리를 바꾼다.",
+  "two_decisions": ["overshoot_denied", "stop_at_finish"],
+  "expected_exact": [2, 7, 11],
+  "expected_denied": [2, 7, 7, 11],
+  "expected_stop": [2, 7, 11, 11]
+}

@@ -1,0 +1,19 @@
+{
+  "n": 20,
+  "statuses": {
+    "VERIFIED": 6,
+    "CONDITIONAL_BINDING": 2,
+    "UNSUPPORTED": 12,
+    "INCONCLUSIVE": 0
+  },
+  "candidate_sentences": 8,
+  "semantic_with_explicit_assumed_bindings": 8,
+  "tests": 884,
+  "passed_tests": 884,
+  "backend_sha256": "0e98fc9b91375739432f3a0107d3ce957db586d5a9814588095ed478ec0d2d97",
+  "drafts_sha256": "bd95f4562c7614593af66332000abd9615b5dfa76e2ddf3576e87a4f6b623730",
+  "criteria_sha256": "df460ce21e581ee1d693942ec79dcf054b200e6c26a4b600d4c3663385cfa82f",
+  "scorer_sha256": "bbc916d1b64b8c796e80be24de7d1c9120e4c6e27b67df171082f10992b97a7e",
+  "probe_sha256": "8a5a091ca10512ccb801814c53f50e909a3a2186edaaadd7bdefb0a17e13e90e",
+  "grades_sha256": "6553633a5f32718e200d58ae4dc771c499007e59009b2d09a1bd31200cd91726"
+}

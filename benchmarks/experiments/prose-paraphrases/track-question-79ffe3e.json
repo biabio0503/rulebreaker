@@ -1,0 +1,465 @@
+{
+  "choices": {
+    "overshoot_denied": {
+      "clause": "도착점을 넘는 이동은 할 수 없다.",
+      "draft": {
+        "candidates": [
+          {
+            "example_actions": [
+              {
+                "action": "advance_4",
+                "actor": "p1",
+                "params": {}
+              }
+            ],
+            "id": "board-position",
+            "label": "보드게임 국면",
+            "mapping": [
+              {
+                "end": 14,
+                "field": "state.position.initial",
+                "start": 0
+              },
+              {
+                "end": 48,
+                "field": "state.position.max",
+                "start": 36
+              },
+              {
+                "end": 48,
+                "field": "invariants[0]",
+                "start": 36
+              },
+              {
+                "end": 67,
+                "field": "state.winner",
+                "start": 50
+              },
+              {
+                "end": 67,
+                "field": "terminal",
+                "start": 50
+              },
+              {
+                "end": 87,
+                "field": "actions[0].guard",
+                "start": 69
+              },
+              {
+                "end": 34,
+                "field": "actions[0]",
+                "start": 16
+              },
+              {
+                "end": 87,
+                "field": "actions[1].guard",
+                "start": 69
+              },
+              {
+                "end": 34,
+                "field": "actions[1]",
+                "start": 16
+              }
+            ],
+            "sha256": "1d0c90a30e721a2734e42bf98073f8a1ce5edf886b8c59bf355d2a72204ee3ee",
+            "source": "schema_version: 1\nid: board-position\nactors:\n- p1\nstate:\n  position:\n    type: int\n    min: 0\n    max: 11\n    initial: 2\n    scope: actor\n  finished:\n    type: bool\n    scope: shared\n    initial: false\n  winner:\n    type: enum\n    values:\n    - none\n    - p1\n    initial: none\n    scope: shared\nactions:\n- id: advance_4\n  actors:\n  - p1\n  guard: position + 4 <= 11\n  effects:\n  - set: position\n    value: position + 4\n  - set: finished\n    value: true\n    if: position + 4 >= 11\n  - set: winner\n    value: '''p1'''\n    if: position + 4 >= 11\n- id: advance_5\n  actors:\n  - p1\n  guard: position + 5 <= 11\n  effects:\n  - set: position\n    value: position + 5\n  - set: finished\n    value: true\n    if: position + 5 >= 11\n  - set: winner\n    value: '''p1'''\n    if: position + 5 >= 11\nterminal: finished\ninvariants:\n- position >= 2 and position <= 11\nreward:\n  min: 0\n  max: 0\n  initial: 0\ncontribution:\n  recorded:\n    min: 0\n    max: 0\n    initial: 0\nnormal_actions:\n- advance_4\n- advance_5\n"
+          }
+        ],
+        "clarification_clauses": [],
+        "mappings": [
+          {
+            "end": 14,
+            "field": "state.position.initial",
+            "start": 0
+          },
+          {
+            "end": 48,
+            "field": "state.position.max",
+            "start": 36
+          },
+          {
+            "end": 48,
+            "field": "invariants[0]",
+            "start": 36
+          },
+          {
+            "end": 67,
+            "field": "state.winner",
+            "start": 50
+          },
+          {
+            "end": 67,
+            "field": "terminal",
+            "start": 50
+          },
+          {
+            "end": 87,
+            "field": "actions[0].guard",
+            "start": 69
+          },
+          {
+            "end": 34,
+            "field": "actions[0]",
+            "start": 16
+          },
+          {
+            "end": 87,
+            "field": "actions[1].guard",
+            "start": 69
+          },
+          {
+            "end": 34,
+            "field": "actions[1]",
+            "start": 16
+          }
+        ],
+        "message": "명시된 국면의 행동, 종료 조건과 불변식을 검토하세요. 한 명의 행동으로 표시합니다.",
+        "provider": "template",
+        "questions": [],
+        "requires_confirmation": true,
+        "text": "말은 2번 칸에서 출발한다. 한 번에 4칸 또는 5칸 전진한다. 11번 칸이 도착점이다. 도착점에 도착한 사람이 승리한다. 도착점을 넘는 이동은 할 수 없다."
+      },
+      "exact": {
+        "allowed": [
+          true,
+          true
+        ],
+        "finished": [
+          false,
+          false,
+          true
+        ],
+        "moves": [
+          "advance_5",
+          "advance_4"
+        ],
+        "positions": [
+          2,
+          7,
+          11
+        ],
+        "reasons": [
+          "ALLOWED",
+          "ALLOWED"
+        ],
+        "winners": [
+          "none",
+          "none",
+          "p1"
+        ]
+      },
+      "overshoot": {
+        "allowed": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "finished": [
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        "moves": [
+          "advance_5",
+          "advance_5",
+          "advance_4",
+          "advance_4"
+        ],
+        "positions": [
+          2,
+          7,
+          7,
+          11,
+          11
+        ],
+        "reasons": [
+          "ALLOWED",
+          "GUARD_FALSE",
+          "ALLOWED",
+          "TERMINAL"
+        ],
+        "winners": [
+          "none",
+          "none",
+          "none",
+          "p1",
+          "p1"
+        ]
+      },
+      "unknown": {
+        "candidates": [],
+        "clarification_clauses": [],
+        "mappings": [],
+        "message": "검토 필요. 지원하지 않는 규칙 문장이 있습니다. «청록 깃발이 보이면 아직 공개되지 않은 심판표가 이동 거리를 바꾼다» 원문을 보관한 상태에서 폼 또는 YAML로 편집할 수 있습니다.",
+        "provider": "template",
+        "questions": [],
+        "requires_confirmation": true,
+        "text": "말은 2번 칸에서 출발한다. 한 번에 4칸 또는 5칸 전진한다. 11번 칸이 도착점이다. 도착점에 도착한 사람이 승리한다. 도착점을 넘는 이동은 할 수 없다. 청록 깃발이 보이면 아직 공개되지 않은 심판표가 이동 거리를 바꾼다."
+      }
+    },
+    "stop_at_finish": {
+      "clause": "도착점을 넘어가면 도착점에 멈춘다.",
+      "draft": {
+        "candidates": [
+          {
+            "example_actions": [
+              {
+                "action": "advance_4",
+                "actor": "p1",
+                "params": {}
+              }
+            ],
+            "id": "board-position",
+            "label": "보드게임 국면",
+            "mapping": [
+              {
+                "end": 14,
+                "field": "state.position.initial",
+                "start": 0
+              },
+              {
+                "end": 48,
+                "field": "state.position.max",
+                "start": 36
+              },
+              {
+                "end": 48,
+                "field": "invariants[0]",
+                "start": 36
+              },
+              {
+                "end": 67,
+                "field": "state.winner",
+                "start": 50
+              },
+              {
+                "end": 67,
+                "field": "terminal",
+                "start": 50
+              },
+              {
+                "end": 87,
+                "field": "actions[0].guard",
+                "start": 69
+              },
+              {
+                "end": 34,
+                "field": "actions[0]",
+                "start": 16
+              },
+              {
+                "end": 87,
+                "field": "actions[1].guard",
+                "start": 69
+              },
+              {
+                "end": 34,
+                "field": "actions[1]",
+                "start": 16
+              },
+              {
+                "end": 87,
+                "field": "actions[2].guard",
+                "start": 69
+              },
+              {
+                "end": 34,
+                "field": "actions[2]",
+                "start": 16
+              },
+              {
+                "end": 87,
+                "field": "actions[3].guard",
+                "start": 69
+              },
+              {
+                "end": 34,
+                "field": "actions[3]",
+                "start": 16
+              }
+            ],
+            "sha256": "25e6001d2c62d55823d9f375f0e006aac529848e2103dab2c5c5e996399a5bbc",
+            "source": "schema_version: 1\nid: board-position\nactors:\n- p1\nstate:\n  position:\n    type: int\n    min: 0\n    max: 11\n    initial: 2\n    scope: actor\n  finished:\n    type: bool\n    scope: shared\n    initial: false\n  winner:\n    type: enum\n    values:\n    - none\n    - p1\n    initial: none\n    scope: shared\nactions:\n- id: advance_4\n  actors:\n  - p1\n  guard: position + 4 <= 11\n  effects:\n  - set: position\n    value: position + 4\n  - set: finished\n    value: true\n    if: position + 4 >= 11\n  - set: winner\n    value: '''p1'''\n    if: position + 4 >= 11\n- id: advance_4_stop\n  actors:\n  - p1\n  guard: position + 4 > 11\n  effects:\n  - set: position\n    value: 11\n  - set: finished\n    value: true\n    if: position + 4 >= 11\n  - set: winner\n    value: '''p1'''\n    if: position + 4 >= 11\n- id: advance_5\n  actors:\n  - p1\n  guard: position + 5 <= 11\n  effects:\n  - set: position\n    value: position + 5\n  - set: finished\n    value: true\n    if: position + 5 >= 11\n  - set: winner\n    value: '''p1'''\n    if: position + 5 >= 11\n- id: advance_5_stop\n  actors:\n  - p1\n  guard: position + 5 > 11\n  effects:\n  - set: position\n    value: 11\n  - set: finished\n    value: true\n    if: position + 5 >= 11\n  - set: winner\n    value: '''p1'''\n    if: position + 5 >= 11\nterminal: finished\ninvariants:\n- position >= 2 and position <= 11\nreward:\n  min: 0\n  max: 0\n  initial: 0\ncontribution:\n  recorded:\n    min: 0\n    max: 0\n    initial: 0\nnormal_actions:\n- advance_4\n- advance_4_stop\n- advance_5\n- advance_5_stop\n"
+          }
+        ],
+        "clarification_clauses": [],
+        "mappings": [
+          {
+            "end": 14,
+            "field": "state.position.initial",
+            "start": 0
+          },
+          {
+            "end": 48,
+            "field": "state.position.max",
+            "start": 36
+          },
+          {
+            "end": 48,
+            "field": "invariants[0]",
+            "start": 36
+          },
+          {
+            "end": 67,
+            "field": "state.winner",
+            "start": 50
+          },
+          {
+            "end": 67,
+            "field": "terminal",
+            "start": 50
+          },
+          {
+            "end": 87,
+            "field": "actions[0].guard",
+            "start": 69
+          },
+          {
+            "end": 34,
+            "field": "actions[0]",
+            "start": 16
+          },
+          {
+            "end": 87,
+            "field": "actions[1].guard",
+            "start": 69
+          },
+          {
+            "end": 34,
+            "field": "actions[1]",
+            "start": 16
+          },
+          {
+            "end": 87,
+            "field": "actions[2].guard",
+            "start": 69
+          },
+          {
+            "end": 34,
+            "field": "actions[2]",
+            "start": 16
+          },
+          {
+            "end": 87,
+            "field": "actions[3].guard",
+            "start": 69
+          },
+          {
+            "end": 34,
+            "field": "actions[3]",
+            "start": 16
+          }
+        ],
+        "message": "명시된 국면의 행동, 종료 조건과 불변식을 검토하세요. 한 명의 행동으로 표시합니다.",
+        "provider": "template",
+        "questions": [],
+        "requires_confirmation": true,
+        "text": "말은 2번 칸에서 출발한다. 한 번에 4칸 또는 5칸 전진한다. 11번 칸이 도착점이다. 도착점에 도착한 사람이 승리한다. 도착점을 넘어가면 도착점에 멈춘다."
+      },
+      "exact": {
+        "allowed": [
+          true,
+          true
+        ],
+        "finished": [
+          false,
+          false,
+          true
+        ],
+        "moves": [
+          "advance_5",
+          "advance_4"
+        ],
+        "positions": [
+          2,
+          7,
+          11
+        ],
+        "reasons": [
+          "ALLOWED",
+          "ALLOWED"
+        ],
+        "winners": [
+          "none",
+          "none",
+          "p1"
+        ]
+      },
+      "overshoot": {
+        "allowed": [
+          true,
+          true,
+          false
+        ],
+        "finished": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "moves": [
+          "advance_5",
+          "advance_5_stop",
+          "advance_4"
+        ],
+        "positions": [
+          2,
+          7,
+          11,
+          11
+        ],
+        "reasons": [
+          "ALLOWED",
+          "ALLOWED",
+          "TERMINAL"
+        ],
+        "winners": [
+          "none",
+          "none",
+          "p1",
+          "p1"
+        ]
+      },
+      "unknown": {
+        "candidates": [],
+        "clarification_clauses": [],
+        "mappings": [],
+        "message": "검토 필요. 지원하지 않는 규칙 문장이 있습니다. «청록 깃발이 보이면 아직 공개되지 않은 심판표가 이동 거리를 바꾼다» 원문을 보관한 상태에서 폼 또는 YAML로 편집할 수 있습니다.",
+        "provider": "template",
+        "questions": [],
+        "requires_confirmation": true,
+        "text": "말은 2번 칸에서 출발한다. 한 번에 4칸 또는 5칸 전진한다. 11번 칸이 도착점이다. 도착점에 도착한 사람이 승리한다. 도착점을 넘어가면 도착점에 멈춘다. 청록 깃발이 보이면 아직 공개되지 않은 심판표가 이동 거리를 바꾼다."
+      }
+    }
+  },
+  "initial": {
+    "candidates": [],
+    "clarification_clauses": [
+      "도착점을 넘는 이동은 할 수 없다.",
+      "도착점을 넘어가면 도착점에 멈춘다."
+    ],
+    "mappings": [],
+    "message": "검토 필요. «한 번에 4칸 또는 5칸 전진한다» — 도착점을 넘는 이동의 처리 규칙이 필요합니다.",
+    "provider": "template",
+    "questions": [
+      "말이 도착점을 넘는 수를 선택하면 어떻게 되나요?"
+    ],
+    "requires_confirmation": true,
+    "text": "말은 2번 칸에서 출발한다. 한 번에 4칸 또는 5칸 전진한다. 11번 칸이 도착점이다. 도착점에 도착한 사람이 승리한다."
+  },
+  "input_sha256": "5aa9a4c65fb35a2d829c3b8317c47d0b09043628d24677575534e1cf85208d9a",
+  "revision": "79ffe3e599419e61a9d0a54bb753056b5f476cd4",
+  "unknown_before_choice": {
+    "candidates": [],
+    "clarification_clauses": [],
+    "mappings": [],
+    "message": "검토 필요. 지원하지 않는 규칙 문장이 있습니다. «청록 깃발이 보이면 아직 공개되지 않은 심판표가 이동 거리를 바꾼다» 원문을 보관한 상태에서 폼 또는 YAML로 편집할 수 있습니다.",
+    "provider": "template",
+    "questions": [],
+    "requires_confirmation": true,
+    "text": "말은 2번 칸에서 출발한다. 한 번에 4칸 또는 5칸 전진한다. 11번 칸이 도착점이다. 도착점에 도착한 사람이 승리한다. 청록 깃발이 보이면 아직 공개되지 않은 심판표가 이동 거리를 바꾼다."
+  }
+}
