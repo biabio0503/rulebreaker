@@ -9,7 +9,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Literal
 
-from rulebreak.dsl.expressions import Scalar
+from rulebreak.dsl.expressions import Expr, Scalar
 from rulebreak.engine import Engine, Move, State
 
 from .progress import ForcedEdge, ProgressFinding, forced_cycle
@@ -120,8 +120,20 @@ class Node:
     policy_prefix: tuple[str, ...] | None
     schedule: tuple[str, ...]
 
-    def key(self) -> tuple[State, bool, tuple[str, ...] | None, tuple[str, ...]]:
+    def key(
+        self, compare_rewards: bool
+    ) -> State | tuple[State, bool, tuple[str, ...] | None, tuple[str, ...]]:
+        if not compare_rewards:
+            return self.state
         return self.state, self.normal_only, self.policy_prefix, self.schedule
+
+
+def _may_be_true(predicate: Expr) -> bool:
+    """A variable or undefined predicate still requires evaluation during the hunt."""
+    try:
+        return bool(predicate.refs) or bool(predicate.evaluate({}))
+    except ValueError:
+        return True
 
 
 class Exploration:
@@ -135,17 +147,12 @@ class Exploration:
         self.prefixes = {p[:i] for p in self.paths for i in range(len(p) + 1)}
         root = Node(engine.initial, (), True, () if self.paths else None, ())
         self.queue = deque([root])
-        self.seen = {root.key()}
+        self.compare_rewards = _may_be_true(engine.compiled.expressions[("endpoint",)])
+        self.seen = {root.key(self.compare_rewards)}
         self.normal: dict[Signature, Witness] = {}
         self.other: dict[Signature, Witness] = {}
         self.violations: dict[str, tuple[Move, ...]] = {}
-        terminal = engine.compiled.expressions[("terminal",)]
-        # A state-independent false endpoint denotes an open-ended activity.
-        # Constant predicate errors must still surface through the bounded run.
-        try:
-            self.check_progress = bool(terminal.refs) or bool(terminal.evaluate({}))
-        except ValueError:
-            self.check_progress = True
+        self.check_progress = _may_be_true(engine.compiled.expressions[("terminal",)])
         self.forced: dict[State, ForcedEdge] = {}
         self.progress: dict[str, ProgressFinding] = {}
         self.depth = 0
@@ -155,6 +162,8 @@ class Exploration:
         self.depth = max(self.depth, len(node.moves))
         for rule in self.engine.invariants(node.state):
             self.violations.setdefault(rule, node.moves)
+        if not self.compare_rewards:
+            return
         normal = node.normal_only or node.policy_prefix in self.paths
         target = self.normal if normal else self.other
         for actor in self.engine.actors:
@@ -177,13 +186,14 @@ class Exploration:
         first: ForcedEdge | None = None
         branching = False
         accepted = False
-        incomplete = False
         for move in self.engine.moves:
             if self.interrupted():
                 return
             step = self.engine.step(node.state, move)
             if not step.allowed:
-                incomplete |= step.reason == "EVALUATION_ERROR"
+                if step.reason == "EVALUATION_ERROR":
+                    self.cutoff = "PREDICATE_ERROR"
+                    return
                 continue
             accepted = True
             if self.check_progress and not branching:
@@ -208,7 +218,7 @@ class Exploration:
                 prefix,
                 schedule,
             )
-            key = child.key()
+            key = child.key(self.compare_rewards)
             if key in self.seen:
                 continue
             if len(self.seen) >= self.bounds.max_states:
@@ -217,9 +227,6 @@ class Exploration:
             self.seen.add(key)
             self.queue.append(child)
 
-        if self.check_progress and incomplete:
-            self.cutoff = "PREDICATE_ERROR"
-            return
         if first is not None and not branching:
             self.forced.setdefault(node.state, first)
         if (
