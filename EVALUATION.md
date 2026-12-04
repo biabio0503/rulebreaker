@@ -65,3 +65,7 @@ Python 3.11.18: .venv/bin/pytest -q tests/test_examples.py tests/test_toolchain.
 - backend/rulebreak/dsl/{schema,source,expressions,compiler}.py. CPython 3.11.18, Ruff/mypy 및 예제·구조·표현식·컴파일러 테스트 87 passed. tests/test_dsl.py 구현 전 collection failure 및 수정 후 출력은 docs/evidence/round-2/에 보존.
 - 독립 리뷰에서 명시적 YAML 태그의 예외 누출, enum 순서에 따른 형식 비교, 음수 기여의 표현 방식별 처리, 오류 위치 손실을 발견했다. 태그 단계 검사, enum 도메인 정렬, 상수 기여 평가, 실제 원문 경로 매핑으로 수정했다. 동일 조건의 세 사례를 serialize→compile하여 SHA256 동일성 확인.
 - T-02 단계 수용 기준 통과. T-03/T-04를 진행한다. UI 왕복과 API 입력 보호는 해당 통합 단계에 남아 있다. 전체 필수 요구사항 0/24, 작업 2/15. 점수 평가 보류.
+
+## Round 3 · 결정론적 상태 전이
+- docs/evidence/round-3/engine.log: CPython 3.11.18, 엔진 테스트 25 passed, 문장 198/198 및 분기 64/64. 원자 적용 순서 120개, 독립 해석기와 418개 경로 1,672개 중간 상태 대조. T-03 및 ALG-001 VERIFIED. 핵심 누적 회귀 115 passed.
+- Round 2 추가 독립 검토 및 가변 모델 복제 격리: docs/evidence/round-2/review-regression.log, 116 passed. 세 작업과 한 필수 요구사항이 VERIFIED. FR-004 브라우저 검증은 대기.

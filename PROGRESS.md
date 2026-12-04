@@ -39,9 +39,9 @@
 |---|---|---|---|---|---|
 | T-01 | P0 | VERIFIED | pyproject.toml, uv.lock, frontend/package-lock.json, examples/, dsl/schema.py | round-1/bootstrap-tests.log · 20 passed, npm gates exit 0 | T-02 |
 | T-02 | P0 | VERIFIED | backend/rulebreak/dsl/ | round-2/compiler.log, 87 passed, mypy/Ruff | T-03/T-04 |
-| T-03 | P0 | IN_PROGRESS | engine/ | tests/test_engine.py | pure transitions |
+| T-03 | P0 | VERIFIED | backend/rulebreak/engine/ | round-3/engine.log, core-regression.log | T-05 |
 | T-04 | P0 | IN_PROGRESS | docs/api-v1.md | tests/test_versions.py | adapter and worker |
-| T-05 | P0 | TODO | — | — | T-03 |
+| T-05 | P0 | IN_PROGRESS | backend/rulebreak/search/ | tests/test_search.py | independent exhaustive comparison |
 | T-06 | P1 | TODO | — | — | T-05 |
 | T-07 | P0 | TODO | — | — | T-05 T-06 |
 | T-08 | P0 | TODO | — | — | T-07 |

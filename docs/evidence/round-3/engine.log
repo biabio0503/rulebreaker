@@ -1,0 +1,12 @@
+.........................                                                [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.18-final-0 _______________
+
+Name                                      Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------------
+backend/rulebreak/engine/__init__.py          3      0      0      0   100%
+backend/rulebreak/engine/transitions.py     147      0     62      0   100%
+backend/rulebreak/engine/types.py            48      0      2      0   100%
+-------------------------------------------------------------------------------------
+TOTAL                                       198      0     64      0   100%
+25 passed in 1.10s

@@ -1,0 +1,12 @@
+5a83df31ffa41e2596affe572d022b2023d7c16b
+Python 3.11.18
+ruff 0.17.6
+mypy 2.4.1 (compiled: yes)
+All checks passed!
+5 files already formatted
+Success: no issues found in 3 source files
+774a9f82a819286bdab58a03daba9aa189c3895afda57e07d24e908a735fa3b5  backend/rulebreak/engine/__init__.py
+1662deeddc3ad005038be504f9587bd58f931dc6c7d6b2a6d39234cab5d6e128  backend/rulebreak/engine/transitions.py
+ea963fad46aad436f26eb421a4be884913e63069b81c04d3b2ffff78a7ad2046  backend/rulebreak/engine/types.py
+abce60a4f5482f154dd8b1e6afe7ca6f7e22084a6e6c9a9d8e7a000e20461452  tests/test_engine.py
+c8c8d27bc9f21cd10b8b5d7ba8aa5c29ebfcb455372eb42069614cfd8ea27c2d  tests/test_engine_oracle.py
