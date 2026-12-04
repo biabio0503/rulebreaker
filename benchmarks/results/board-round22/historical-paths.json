@@ -1,0 +1,55 @@
+{
+  "engine_revision": "1a605c5481206f6464916a3d5ec873f855e72115",
+  "source_sha256": {
+    "historical_paths_audit.py": "af10995ea3ab9cd68adc0a1ebe95496319421143fe51b1b28749eb7d543cf530",
+    "oracle.py": "1eda914cb8a61ed833a125b76a3f835f37fb5f79c82cffc35f1881c126520835",
+    "score.py": "bf3e91cd583bae6014a4a521250e7a62a2636b705529ffed3a1b6e6868c5d3c3"
+  },
+  "python": "3.11.18",
+  "depth": 8,
+  "splits": {
+    "dev": {
+      "cases": 60,
+      "legal_words": 730488,
+      "predicate_cases": 58,
+      "potential_positive_reward_cases": 0,
+      "warning_before_localization_cases": 29,
+      "honest_upper_cases": 29,
+      "accepted_witness_cases": 29,
+      "engine_oracle_transition_checks": 78272
+    },
+    "validation": {
+      "cases": 20,
+      "legal_words": 1335,
+      "predicate_cases": 20,
+      "potential_positive_reward_cases": 0,
+      "warning_before_localization_cases": 4,
+      "honest_upper_cases": 4,
+      "accepted_witness_cases": 4,
+      "engine_oracle_transition_checks": 29235
+    },
+    "final": {
+      "cases": 20,
+      "legal_words": 3622,
+      "predicate_cases": 19,
+      "potential_positive_reward_cases": 0,
+      "warning_before_localization_cases": 4,
+      "honest_upper_cases": 4,
+      "accepted_witness_cases": 4,
+      "engine_oracle_transition_checks": 98420
+    }
+  },
+  "total": {
+    "cases": 100,
+    "legal_words": 735445,
+    "predicate_cases": 97,
+    "potential_positive_reward_cases": 0,
+    "warning_before_localization_cases": 37,
+    "honest_upper_cases": 37,
+    "accepted_witness_cases": 37,
+    "engine_oracle_transition_checks": 205927
+  },
+  "seconds": 7.516,
+  "exact_ceiling_if_bounds_meet": 37,
+  "scope": "The predicate alone ignores the warning family. Positive reward is necessary for a real reward gap. The actual grader additionally requires attribution. Work counts include empty words and repeated comparisons of a clean model across mutants. This is witness existence, not product detection."
+}

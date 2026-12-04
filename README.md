@@ -56,7 +56,7 @@ Rule Studio에서 **자연어 초안**을 열고 “공용 창고에는 돌 7개
 
 공식 규칙에서 모델링한 10게임·결함 100건·정상 50건의 **규칙 단독 분석**은 원인 재현 33/100, 경고 정밀도 38/52(73.1%), 사례 정밀도 33/38(86.8%), F1 47.8%, 정상 오탐 0/50이었다. 자동 수정은 11/100이다. 제안한 후보 전체의 정상 행동 검사는 98/115였고, 기준과 동작이 일치한 후보 11개는 55/55였다. 기존 최종 게임 2종은 후속 회귀에 편입했다. 고정 채점기의 네 경고와 깊이 8에서 원인 재현이 가능한 최대치는 37/100이다. [기준 측정](benchmarks/reports/iteration-baseline.md) · [독립 상한 감사](benchmarks/reports/historical-ceiling.md) · [규칙 단독 수정의 원본 측정](benchmarks/results/board-iteration3/strict-summary.json)
 
-**자연어 변환**은 주평가 규칙 단일 절 20개 중 6개에서 독립 실행으로 의미를 확인했다. 2개는 사용자의 추가 대응 지정이 필요했고 12개는 미지원이었다. 별도 작성자가 처음 입력한 한국어 8문장에서는 모두 수동 검토로 돌아갔다. [원문 의미 검증](benchmarks/reports/language-semantic.md) · [독립 한국어 시험](benchmarks/reports/independent-prose.md)
+**자연어 변환**은 주평가의 한국어·영어 단일 절 20개 중 8개에서 실행 의미가 일치했다. 12개는 미지원이다. 강제 버림에서는 원인과 대상의 원문 이름이 각각 실행 매개변수에 저장된다. Simulator와 보호 시나리오 편집기에서 해당 이름으로 선택할 수 있다. 별도로 동결한 자유 서술 24개의 의미 변환은 0/24였다. [원문 20건 채점](benchmarks/results/board-round22/original-language/summary.json) · [명사 대응과 사용 예](docs/board-language.md) · [독립 자유 서술 시험](benchmarks/experiments/prose-paraphrases/README.md)
 
 참가자별 자원, 선공, 수량 범위와 승리 조건을 명시한 국면을 한국어·영어로 작성할 수 있다. 설계 의도가 깨지면 Studio가 판정에 사용한 실제 값과 그 값을 만든 이전 행동을 보여준다. 별도로 동결한 자유 서술 시험에서는 명세가 충분한 24문장 모두 실행 후보를 만들지 못했다. 문형 예시와 독립 시험의 분모를 따로 공개한다. [참가자별 자원 예제](docs/board-language.md) · [32문장 독립 평가](benchmarks/experiments/prose-paraphrases/README.md)
 

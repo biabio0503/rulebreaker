@@ -1,0 +1,18 @@
+[
+  {
+    "case": "calibration-b3feebcc0edf",
+    "text": "눈보라의 지시로 유리단추를 버리면 이번 라운드에서 탈락한다."
+  },
+  {
+    "case": "calibration-abace6727100",
+    "text": "잔물결의 지시로 비늘쇠를 버리면 이번 라운드에서 탈락한다."
+  },
+  {
+    "case": "calibration-b43ce2eb4050",
+    "text": "If the HarborBell forces you to discard the JadeDisk, you are eliminated from the round."
+  },
+  {
+    "case": "calibration-87464eed6dde",
+    "text": "If the Northwind forces you to discard the GlassPearl, you are eliminated from the round."
+  }
+]

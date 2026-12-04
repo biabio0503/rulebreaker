@@ -50,6 +50,8 @@ CSS 및 HTML을 빌드하고 애플리케이션 JavaScript를 묶을 때 외부 
 
 ## 범용 보드게임 검증 확장
 
+22차의 경로 비병합 전수 검사, 원문 명사 대응 검증, 다중 교착 경고 실험은 프로젝트에서 직접 구현했다. 실험에 사용한 합성 규칙과 검증 코드의 출처는 각 폴더에 기록했다. 솔매·유리종 버림 예시 화면 두 장은 로컬 RuleBreak와 Chromium에서 직접 생성했다. 해당 이미지와 표본에는 외부 게임의 카드 도안이나 모델 가중치가 없다. [비병합 감사](benchmarks/historical_paths_audit.py) · [다중 경고 실험](benchmarks/experiments/board-progress-alternatives/README.md) · [화면·해시](docs/third-party/policy.json)
+
 상태쌍 전수 비교, 상태와 시간 의무의 곱 탐색, 종료 가능성의 역방향 도달 검사, 등식·선행조건에서의 수정 후보 구성 및 정상 전이 비교는 RuleBreak에서 직접 구현했다. 유한 모델의 불변조건과 진행 조건을 구별하고 탐색 한계가 무엇을 뜻하는지 검토하는 데 Leslie Lamport의 모델 검사 설명을 참고했다. 외부 구현을 복사하거나 새 실행 의존성을 추가한 부분은 없다. [Specifying Systems](https://lamport.azurewebsites.net/tla/book.html)
 
 `docs/evidence/round-18/board-repair-*.png` 및 `benchmarks/reports/independent-repair-*.png`는 직접 작성한 규칙으로 로컬 RuleBreak를 실행한 Chromium 캡처다. 세 분할의 익명 산출물 및 보조 검증 오라클도 자체 생성했다. 공식 게임의 모델링 근거는 기존 출처 표를 사용한다. [이미지별 경로와 해시](docs/third-party/policy.json) · [게임 판본](benchmarks/SOURCES.md) · [독립 검토](benchmarks/reports/independent-repair-review.md)

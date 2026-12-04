@@ -1,0 +1,22 @@
+[
+  {
+    "label": "도토리",
+    "lang": "ko",
+    "text": "공용 창고에는 도토리 9개가 있다. 한 번에 도토리를 1개 또는 3개 가져간다. 남은 도토리보다 많이 가져갈 수 없다. 마지막 도토리를 가져가면 게임이 끝난다."
+  },
+  {
+    "label": "구슬",
+    "lang": "ko",
+    "text": "공용 창고에는 구슬 9개가 있다. 한 번에 구슬을 1개 또는 3개 가져간다. 남은 구슬보다 많이 가져갈 수 없다. 마지막 구슬을 가져가면 게임이 끝난다."
+  },
+  {
+    "label": "acorn",
+    "lang": "en",
+    "text": "A shared pile contains 9 acorns. On a turn take 1 or 3 acorns. You cannot take more acorns than remain. Taking the last acorn ends the game."
+  },
+  {
+    "label": "thimble",
+    "lang": "en",
+    "text": "A shared pile contains 9 thimbles. On a turn take 1 or 3 thimbles. You cannot take more thimbles than remain. Taking the last thimble ends the game."
+  }
+]

@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "backend_sha256": "fa0cb4e5a8511393ab471e4030ff3712d4bed169f7b16f83cc4ee161e15008f2",
+  "corpus_sha256": "f0e2bd9b3e4b31294fd9ca5554e3c6d4af544ce77ad395e8267939f383900fbb",
+  "evidence_sha256": "bc58a10b59094f67db35b482da34cf11a7bf6997418f3a985f643f216c9431e5",
+  "grade_sha256": "068b939a2c9d20d1b5803a314d0ee625d6375464e09e791f903e131efdf7fddb",
+  "overall": {
+    "mutants": 100,
+    "controls": 50,
+    "mutants_with_proposal": 13,
+    "controls_with_proposal": 0,
+    "historical_mutants": 11,
+    "strict_mutants": 11,
+    "mutant_candidates": 23,
+    "historical_candidates": 11,
+    "strict_candidates": 11,
+    "condition_ceases_candidates": 17,
+    "all_goldens_candidates": 12,
+    "goldens_passed": 98,
+    "goldens_total": 115,
+    "historical_new_regressions": 0,
+    "terminal_inclusive_new_regressions": 0,
+    "inconclusive": 0,
+    "reference_status": {
+      "difference": 12,
+      "depth_limit": 9,
+      "closure": 2
+    }
+  },
+  "splits": {
+    "dev": {
+      "mutants": 60,
+      "controls": 30,
+      "mutants_with_proposal": 13,
+      "controls_with_proposal": 0,
+      "historical_mutants": 11,
+      "strict_mutants": 11,
+      "mutant_candidates": 23,
+      "historical_candidates": 11,
+      "strict_candidates": 11,
+      "condition_ceases_candidates": 17,
+      "all_goldens_candidates": 12,
+      "goldens_passed": 98,
+      "goldens_total": 115,
+      "historical_new_regressions": 0,
+      "terminal_inclusive_new_regressions": 0,
+      "inconclusive": 0,
+      "reference_status": {
+        "difference": 12,
+        "depth_limit": 9,
+        "closure": 2
+      }
+    },
+    "validation": {
+      "mutants": 20,
+      "controls": 10,
+      "mutants_with_proposal": 0,
+      "controls_with_proposal": 0,
+      "historical_mutants": 0,
+      "strict_mutants": 0,
+      "mutant_candidates": 0,
+      "historical_candidates": 0,
+      "strict_candidates": 0,
+      "condition_ceases_candidates": 0,
+      "all_goldens_candidates": 0,
+      "goldens_passed": 0,
+      "goldens_total": 0,
+      "historical_new_regressions": 0,
+      "terminal_inclusive_new_regressions": 0,
+      "inconclusive": 0,
+      "reference_status": {}
+    },
+    "final": {
+      "mutants": 20,
+      "controls": 10,
+      "mutants_with_proposal": 0,
+      "controls_with_proposal": 0,
+      "historical_mutants": 0,
+      "strict_mutants": 0,
+      "mutant_candidates": 0,
+      "historical_candidates": 0,
+      "strict_candidates": 0,
+      "condition_ceases_candidates": 0,
+      "all_goldens_candidates": 0,
+      "goldens_passed": 0,
+      "goldens_total": 0,
+      "historical_new_regressions": 0,
+      "terminal_inclusive_new_regressions": 0,
+      "inconclusive": 0,
+      "reference_status": {}
+    }
+  }
+}

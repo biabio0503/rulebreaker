@@ -1,0 +1,26 @@
+[
+  {
+    "cause": "눈보라",
+    "item": "유리단추",
+    "language": "ko",
+    "text": "눈보라의 지시로 유리단추를 버리면 이번 라운드에서 탈락한다."
+  },
+  {
+    "cause": "잔물결",
+    "item": "비늘쇠",
+    "language": "ko",
+    "text": "잔물결의 지시로 비늘쇠를 버리면 이번 라운드에서 탈락한다."
+  },
+  {
+    "cause": "HarborBell",
+    "item": "JadeDisk",
+    "language": "en",
+    "text": "If the HarborBell forces you to discard the JadeDisk, you are eliminated from the round."
+  },
+  {
+    "cause": "Northwind",
+    "item": "GlassPearl",
+    "language": "en",
+    "text": "If the Northwind forces you to discard the GlassPearl, you are eliminated from the round."
+  }
+]

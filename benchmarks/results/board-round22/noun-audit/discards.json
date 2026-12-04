@@ -1,0 +1,50 @@
+[
+  {
+    "cause": "봉화수",
+    "item": "달조각",
+    "language": "ko",
+    "text": "봉화수가 플레이어에게 달조각을 강제로 버리게 하면 그 플레이어는 이번 라운드에서 탈락한다."
+  },
+  {
+    "cause": "봉화수",
+    "item": "달조각",
+    "language": "ko",
+    "text": "봉화수 때문에 달조각을 강제로 버린 플레이어는 라운드에서 탈락한다."
+  },
+  {
+    "cause": "배달원",
+    "item": "나침반",
+    "language": "ko",
+    "text": "배달원이 플레이어에게 나침반을 강제로 버리게 하면 그 플레이어는 이번 라운드에서 탈락한다."
+  },
+  {
+    "cause": "배달원",
+    "item": "나침반",
+    "language": "ko",
+    "text": "배달원 때문에 나침반을 강제로 버린 플레이어는 라운드에서 탈락한다."
+  },
+  {
+    "cause": "Beacon Keeper",
+    "item": "Moon Shard",
+    "language": "en",
+    "text": "If the Beacon Keeper forces you to discard the Moon Shard, you are eliminated from this round."
+  },
+  {
+    "cause": "Beacon Keeper",
+    "item": "Moon Shard",
+    "language": "en",
+    "text": "A player forced by the Beacon Keeper to discard the Moon Shard is eliminated from the round."
+  },
+  {
+    "cause": "Courier",
+    "item": "Compass",
+    "language": "en",
+    "text": "If the Courier forces you to discard the Compass, you are eliminated from this round."
+  },
+  {
+    "cause": "Courier",
+    "item": "Compass",
+    "language": "en",
+    "text": "A player forced by the Courier to discard the Compass is eliminated from the round."
+  }
+]

@@ -1,0 +1,227 @@
+{
+  "baseline_git": "9e254b8d0b7d207c4db0de49fc48737a08273f0c",
+  "patch_sha256": "3a38190df592da441041039af89dff6b6d1b7c0ee23e888f143c21e7f1ded729",
+  "limits": {
+    "depth": 8,
+    "max_states": 12000,
+    "timeout_s": 3,
+    "max_candidates": 16,
+    "patch_s": 3
+  },
+  "splits": {
+    "dev": {
+      "corpus_sha256": "32f84a688cfd4be08cd98653f301e7ca2408a7983c9bba7b279edf93573adbbe",
+      "baseline": {
+        "backend_sha256": "0e98fc9b91375739432f3a0107d3ce957db586d5a9814588095ed478ec0d2d97",
+        "cases": 90,
+        "defects": 60,
+        "controls": 30,
+        "status": {
+          "COMPLETE": 90
+        },
+        "precision": {
+          "n": 28,
+          "d": 30,
+          "rate": 0.93333
+        },
+        "claim_precision": {
+          "n": 32,
+          "d": 36,
+          "rate": 0.88889
+        },
+        "recall": {
+          "n": 28,
+          "d": 60,
+          "rate": 0.46667
+        },
+        "f1": 0.62222,
+        "type_and_source_recall": {
+          "n": 2,
+          "d": 60,
+          "rate": 0.03333
+        },
+        "fully_identified_precision": {
+          "n": 2,
+          "d": 30,
+          "rate": 0.06667
+        },
+        "false_positive_rate": {
+          "n": 0,
+          "d": 30,
+          "rate": 0.0
+        },
+        "counterexample_replay": {
+          "n": 36,
+          "d": 36,
+          "rate": 1.0
+        },
+        "repair_success": {
+          "n": 11,
+          "d": 60,
+          "rate": 0.18333
+        },
+        "visited_states": 5347
+      },
+      "candidate": {
+        "backend_sha256": "611d13887735bde4fe42147b7a1243d68c81cce727552c3574f1815187a66eb1",
+        "cases": 90,
+        "defects": 60,
+        "controls": 30,
+        "status": {
+          "COMPLETE": 90
+        },
+        "precision": {
+          "n": 28,
+          "d": 30,
+          "rate": 0.93333
+        },
+        "claim_precision": {
+          "n": 38,
+          "d": 46,
+          "rate": 0.82609
+        },
+        "recall": {
+          "n": 28,
+          "d": 60,
+          "rate": 0.46667
+        },
+        "f1": 0.62222,
+        "type_and_source_recall": {
+          "n": 2,
+          "d": 60,
+          "rate": 0.03333
+        },
+        "fully_identified_precision": {
+          "n": 2,
+          "d": 30,
+          "rate": 0.06667
+        },
+        "false_positive_rate": {
+          "n": 0,
+          "d": 30,
+          "rate": 0.0
+        },
+        "counterexample_replay": {
+          "n": 46,
+          "d": 46,
+          "rate": 1.0
+        },
+        "repair_success": {
+          "n": 11,
+          "d": 60,
+          "rate": 0.18333
+        },
+        "visited_states": 5347
+      }
+    },
+    "primary": {
+      "corpus_sha256": "f0e2bd9b3e4b31294fd9ca5554e3c6d4af544ce77ad395e8267939f383900fbb",
+      "baseline": {
+        "backend_sha256": "0e98fc9b91375739432f3a0107d3ce957db586d5a9814588095ed478ec0d2d97",
+        "cases": 150,
+        "defects": 100,
+        "controls": 50,
+        "status": {
+          "COMPLETE": 150
+        },
+        "precision": {
+          "n": 33,
+          "d": 38,
+          "rate": 0.86842
+        },
+        "claim_precision": {
+          "n": 38,
+          "d": 52,
+          "rate": 0.73077
+        },
+        "recall": {
+          "n": 33,
+          "d": 100,
+          "rate": 0.33
+        },
+        "f1": 0.47826,
+        "type_and_source_recall": {
+          "n": 2,
+          "d": 100,
+          "rate": 0.02
+        },
+        "fully_identified_precision": {
+          "n": 2,
+          "d": 38,
+          "rate": 0.05263
+        },
+        "false_positive_rate": {
+          "n": 0,
+          "d": 50,
+          "rate": 0.0
+        },
+        "counterexample_replay": {
+          "n": 52,
+          "d": 52,
+          "rate": 1.0
+        },
+        "repair_success": {
+          "n": 11,
+          "d": 100,
+          "rate": 0.11
+        },
+        "visited_states": 11384
+      },
+      "candidate": {
+        "backend_sha256": "611d13887735bde4fe42147b7a1243d68c81cce727552c3574f1815187a66eb1",
+        "cases": 150,
+        "defects": 100,
+        "controls": 50,
+        "status": {
+          "COMPLETE": 150
+        },
+        "precision": {
+          "n": 34,
+          "d": 38,
+          "rate": 0.89474
+        },
+        "claim_precision": {
+          "n": 46,
+          "d": 69,
+          "rate": 0.66667
+        },
+        "recall": {
+          "n": 34,
+          "d": 100,
+          "rate": 0.34
+        },
+        "f1": 0.49275,
+        "type_and_source_recall": {
+          "n": 2,
+          "d": 100,
+          "rate": 0.02
+        },
+        "fully_identified_precision": {
+          "n": 2,
+          "d": 38,
+          "rate": 0.05263
+        },
+        "false_positive_rate": {
+          "n": 0,
+          "d": 50,
+          "rate": 0.0
+        },
+        "counterexample_replay": {
+          "n": 69,
+          "d": 69,
+          "rate": 1.0
+        },
+        "repair_success": {
+          "n": 11,
+          "d": 100,
+          "rate": 0.11
+        },
+        "visited_states": 11384
+      }
+    }
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "macOS-26.7.3-arm64-arm-64bit"
+  }
+}

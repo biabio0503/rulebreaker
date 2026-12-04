@@ -205,3 +205,28 @@ Python 3.11.18: .venv/bin/pytest -q tests/test_examples.py tests/test_toolchain.
 ### 프로젝트 전환 직후의 원격 브라우저 회귀
 
 `b5cd218`의 Ubuntu CI에서 32개 중 31개가 통과했다. 이전 프로젝트에서 Dashboard로 돌아와 다른 예제를 생성하는 동안 Hunter 버튼이 이전 버전에 대해 활성 상태였고, 그 화면에서 탐색을 시작하려는 순간 새 프로젝트가 선택돼 버튼이 DOM에서 사라졌다. 실제 POST를 지연한 로컬 회귀에서 잘못 활성화된 버튼을 먼저 확인했다. 예제 전환 중 탐색을 막고 화면에서 사용할 버전을 프로젝트와 head ID로 확인했다. 직접 탐색 시 해시와 React 상태를 같은 처리에서 갱신하고 뒤로·앞으로 이동에 대한 해시 구독은 유지했다. 실제 서버로 원래 실패, 저장 후 이동, 새 전환 회귀를 두 해상도에서 세 번씩 실행해 18/18 통과했다. [원격 실패](https://github.com/biabio0503/rulebreaker/actions/runs/47285411600) · [지연 회귀](frontend/tests/e2e/save-navigation.spec.ts)
+
+## 22차 평가 · 같은 실험 조건에서의 원문 대응과 탐색 증거
+
+제품 `6311a5f4632d1283bce12b0be49ef84d4768d533`을 고정했다. Linux와 소스 설치에 대한 검증은 연결된 CI 및 검증서에서 확인할 수 있다. [제품 커밋의 Linux CI](https://github.com/biabio0503/rulebreaker/actions/runs/47288442829)
+
+macOS에서 이 커밋의 소스 ZIP을 별도 디렉터리에 풀어 새 가상환경과 프런트엔드 의존성을 설치했다. 로컬 패키지·Chromium 다운로드 캐시를 재사용했다. Python 380개(9.72초), Vitest 4개, 실제 Chromium 36개(54.1초)가 통과했다. Ubuntu CI에서는 같은 380·4·36개가 통과했고 핵심 코드 분기 1,016/1,174(86.54%)를 확인했다. 두 해상도에서 원인·카드 선택, 자발적 버림과 강제 버림의 실제 결과를 확인했다. 외부 의존성 270건, Python 릴리스 59개·해시 118개·원본 131개, npm 아카이브 205개·원문 참조 328건 및 브라우저·wheel·sdist 배포 고지가 검사를 통과했다. 2026-12-04 취약점 조회에서 제3자 Python 57개와 두 npm 잠금 트리(178개·33개)의 알려진 취약점은 0건이었다. [1280 화면](docs/evidence/round-22/noun-binding-1280.png) · [1440 화면](docs/evidence/round-22/noun-binding-1440.png) · [원격 로그](https://github.com/biabio0503/rulebreaker/actions/runs/47288442829/job/144890727166)
+
+| 평가 | 실측 | 목표 및 판정 |
+|---|---|---|
+| 규칙 단독 개별 경고·사례 정밀도 | 38/52(73.08%) · 33/38(86.84%) | 각 95% 미달 |
+| 규칙 단독 결함 재현·사례 F1 | 33/100 · 47.83% | 90% · 92% 미달. 현 계약 상한 37% · 54.01% |
+| 기존 결함 유형 및 정확한 변경 위치 | 2/100 | 기존 정의·분모 유지. 단독 원인 식별 80% 미입증 |
+| 정상 오탐·반례 독립 재생 | 0/50 · 52/52 | ≤2% · 100% 충족 |
+| 규칙 단독 수정·정상 경로 | 11/100 · 전체 후보 98/115 · 엄격 검증 통과 후보 55/55 | 수정 ≥80%, 전체 보존 100% 미달 |
+| 설계 의도 직접 제공 | 시간 의무 30/30에서 독립 판정과 최단 길이 일치 | 해당 속성과 별도 표본에서 확인 |
+| 정상 기준 제공 | 최단 반례 128/128, 원인과 변경 위치 일치 72/100, 정상 판본 차이 28/50 | 정상 판본 차이와 취약점 판단 구분 |
+| 정상 기준 제공 후 수정 | 92/100, 보호 행동 460/460 | 기준을 제공한 92개 채택 후보에서 확인 |
+| 공식 원문 20개 의미 재현 | 8/20(40%), 동작 탐침 884/884 | 원문 성공률 ≥90% 미달 |
+| 독립적으로 작성한 자유 서술 | 기존 충분 명세 0/24, 신규 버림 0/8, 별도 자원 문장 2/4에서만 모델 생성 | 문장군별 측정. 두 자원 모델의 도달 상태·행동 40/40일치 |
+| 신규 실제 게임 | 봉인 3게임 45사례 실행 0회 | 재현율 80% 미검증. 개발 게이트 미달 |
+| 창의성·완성도·기술 난이도 | 3개 각 95점 미검증 | 기존 독립 점수와 과거 채점을 유지 |
+
+[규칙 단독 탐지](benchmarks/results/board-round22/primary/summary.json) · [규칙 단독 수정](benchmarks/results/board-round22/primary/strict-summary.json) · [기준 비교](benchmarks/results/board-round22/reference/summary.json) · [기준 수정](benchmarks/results/board-round22/reference-repair/summary.json) · [시간 의도](benchmarks/results/board-round22/intent-temporal.json) · [원문 채점](benchmarks/results/board-round22/original-language/summary.json) · [독립 명사 감사](benchmarks/results/board-round22/noun-audit/README.md)
+
+독립 심사자는 735,445개 경로를 합치지 않고 열거해 규칙 단독 재현율 상한을 세 번째로 확인했다. 추가 경고를 보내는 대안은 주평가 탐지에서 1건을 더 찾았고, 정확한 경고 비율이 6.41%p 떨어져 제품 반영을 기각했다. 같은 익명 규칙에 서로 다른 설계 의도가 대응할 수 있다는 별도 합성 실험도 재현했다. 기존 데이터·채점기를 유지하는 조건에서 90%를 달성할 수 없다. 추가 입력이나 경고 의미를 사용하는 다른 평가는 범위·분모를 별도 계약으로 정의해야 한다. [상한과 재실행 절차](benchmarks/reports/historical-ceiling.md) · [대안 실험](benchmarks/experiments/board-progress-alternatives/README.md) · [다음 작업 및 재개 조건](GOAL.md)

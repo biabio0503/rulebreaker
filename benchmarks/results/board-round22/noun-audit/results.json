@@ -1,0 +1,199 @@
+{
+  "renamed_comparisons": {
+    "en": {
+      "comparable": false,
+      "reason": "discard.cause.specified의 원문 대응이 다릅니다. 같은 대상을 가리키는지 확인하여 두 규칙의 표시 이름을 맞추세요."
+    },
+    "ko": {
+      "comparable": false,
+      "reason": "discard.cause.specified의 원문 대응이 다릅니다. 같은 대상을 가리키는지 확인하여 두 규칙의 표시 이름을 맞추세요."
+    }
+  },
+  "revision": "6311a5f4632d1283bce12b0be49ef84d4768d533",
+  "trials": {
+    "frozen_discards": [
+      {
+        "candidate_count": 0,
+        "language": "ko",
+        "text_sha256": "2c6477bf3096ff49bf052463adb497b3d9fccdbc513c968c3a52daad43ab841d",
+        "verified": []
+      },
+      {
+        "candidate_count": 0,
+        "language": "ko",
+        "text_sha256": "c9474ed0b529f77fa7bc8060cabc93b8588d60534ff74a1da5e458eb8b997b5d",
+        "verified": []
+      },
+      {
+        "candidate_count": 0,
+        "language": "ko",
+        "text_sha256": "db9a9de8dc3a3bb74e27b80b3f03eaf8e7ee71ce9797f1d42552725903d819d3",
+        "verified": []
+      },
+      {
+        "candidate_count": 0,
+        "language": "ko",
+        "text_sha256": "30c1a2e518c5ef3f331211452066ccc0f37da600a1efaee98e773773e1286c85",
+        "verified": []
+      },
+      {
+        "candidate_count": 0,
+        "language": "en",
+        "text_sha256": "8991c8e52f5dd9cf8a4b502368bec83a38d79f7f7f7b6441deeff0cb6dbc9095",
+        "verified": []
+      },
+      {
+        "candidate_count": 0,
+        "language": "en",
+        "text_sha256": "b66c6fcae38fac055a1545715aa64175f04c4f2b1a0a25ed2da21c12b5017284",
+        "verified": []
+      },
+      {
+        "candidate_count": 0,
+        "language": "en",
+        "text_sha256": "29093efb0a4098e8ea3bcf1c111cf98d383e69c744e7e91f1f8dd1844c151a1c",
+        "verified": []
+      },
+      {
+        "candidate_count": 0,
+        "language": "en",
+        "text_sha256": "f758466ebdf7a430f0a8c2e43d6586b026be7effa4676a52430da0db117f589b",
+        "verified": []
+      }
+    ],
+    "frozen_resources": [
+      {
+        "candidate_count": 1,
+        "language": "ko",
+        "text_sha256": "8c358a63b3bec4503967c3ed90ab69e9bc78588f2b54c16c12472ab426bc249d",
+        "verified": [
+          {
+            "action_checks": 20,
+            "nominal_parameter_label": false
+          }
+        ]
+      },
+      {
+        "candidate_count": 1,
+        "language": "ko",
+        "text_sha256": "ae89706cecf8e2883036ac2861bf52f608efe7b97b32b1f40003dc8da9fa8d63",
+        "verified": [
+          {
+            "action_checks": 20,
+            "nominal_parameter_label": false
+          }
+        ]
+      },
+      {
+        "candidate_count": 0,
+        "language": "en",
+        "text_sha256": "cf0bc38b64869bb0fc388fdd31a1abbe382eb39cc8025a9b5c1320054ae47597",
+        "verified": []
+      },
+      {
+        "candidate_count": 0,
+        "language": "en",
+        "text_sha256": "d6ed417293540e636f36f69da989519b2ef873ba9fb58cdabc4d06d9326bd80d",
+        "verified": []
+      }
+    ],
+    "supported_form_calibration": [
+      {
+        "candidate_count": 1,
+        "language": "ko",
+        "text_sha256": "b3feebcc0edf1f30cec73026ad6a2c4fbc3fc29b48e0f0c2baef2c5861c6a059",
+        "verified": [
+          {
+            "action_checks": 8,
+            "eliminated_outcomes": 1,
+            "labels": {
+              "cause": {
+                "label": "눈보라",
+                "param": "cause",
+                "raw": "specified"
+              },
+              "item": {
+                "label": "유리단추",
+                "param": "card",
+                "raw": "specified"
+              }
+            },
+            "source_spans": 2
+          }
+        ]
+      },
+      {
+        "candidate_count": 1,
+        "language": "ko",
+        "text_sha256": "abace672710073f483d79042e51c5d57734835599102ab9de5ddcaad008343c9",
+        "verified": [
+          {
+            "action_checks": 8,
+            "eliminated_outcomes": 1,
+            "labels": {
+              "cause": {
+                "label": "잔물결",
+                "param": "cause",
+                "raw": "specified"
+              },
+              "item": {
+                "label": "비늘쇠",
+                "param": "card",
+                "raw": "specified"
+              }
+            },
+            "source_spans": 2
+          }
+        ]
+      },
+      {
+        "candidate_count": 1,
+        "language": "en",
+        "text_sha256": "b43ce2eb4050529b676762070a6973111aa375d7c1faaff10bc544e4c6fbe8c4",
+        "verified": [
+          {
+            "action_checks": 8,
+            "eliminated_outcomes": 1,
+            "labels": {
+              "cause": {
+                "label": "HarborBell",
+                "param": "cause",
+                "raw": "specified"
+              },
+              "item": {
+                "label": "JadeDisk",
+                "param": "card",
+                "raw": "specified"
+              }
+            },
+            "source_spans": 2
+          }
+        ]
+      },
+      {
+        "candidate_count": 1,
+        "language": "en",
+        "text_sha256": "87464eed6dde72da74f8ce907d20a7da77aae0114968c39af09a1a3dc5e7137a",
+        "verified": [
+          {
+            "action_checks": 8,
+            "eliminated_outcomes": 1,
+            "labels": {
+              "cause": {
+                "label": "Northwind",
+                "param": "cause",
+                "raw": "specified"
+              },
+              "item": {
+                "label": "GlassPearl",
+                "param": "card",
+                "raw": "specified"
+              }
+            },
+            "source_spans": 2
+          }
+        ]
+      }
+    ]
+  }
+}

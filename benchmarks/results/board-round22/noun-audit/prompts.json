@@ -1,0 +1,50 @@
+[
+  {
+    "case": "resource-8c358a63b3be",
+    "text": "공용 창고에는 도토리 9개가 있다. 한 번에 도토리를 1개 또는 3개 가져간다. 남은 도토리보다 많이 가져갈 수 없다. 마지막 도토리를 가져가면 게임이 끝난다."
+  },
+  {
+    "case": "resource-ae89706cecf8",
+    "text": "공용 창고에는 구슬 9개가 있다. 한 번에 구슬을 1개 또는 3개 가져간다. 남은 구슬보다 많이 가져갈 수 없다. 마지막 구슬을 가져가면 게임이 끝난다."
+  },
+  {
+    "case": "resource-cf0bc38b6486",
+    "text": "A shared pile contains 9 acorns. On a turn take 1 or 3 acorns. You cannot take more acorns than remain. Taking the last acorn ends the game."
+  },
+  {
+    "case": "resource-d6ed41729354",
+    "text": "A shared pile contains 9 thimbles. On a turn take 1 or 3 thimbles. You cannot take more thimbles than remain. Taking the last thimble ends the game."
+  },
+  {
+    "case": "discard-2c6477bf3096",
+    "text": "봉화수가 플레이어에게 달조각을 강제로 버리게 하면 그 플레이어는 이번 라운드에서 탈락한다."
+  },
+  {
+    "case": "discard-c9474ed0b529",
+    "text": "봉화수 때문에 달조각을 강제로 버린 플레이어는 라운드에서 탈락한다."
+  },
+  {
+    "case": "discard-db9a9de8dc3a",
+    "text": "배달원이 플레이어에게 나침반을 강제로 버리게 하면 그 플레이어는 이번 라운드에서 탈락한다."
+  },
+  {
+    "case": "discard-30c1a2e518c5",
+    "text": "배달원 때문에 나침반을 강제로 버린 플레이어는 라운드에서 탈락한다."
+  },
+  {
+    "case": "discard-8991c8e52f5d",
+    "text": "If the Beacon Keeper forces you to discard the Moon Shard, you are eliminated from this round."
+  },
+  {
+    "case": "discard-b66c6fcae38f",
+    "text": "A player forced by the Beacon Keeper to discard the Moon Shard is eliminated from the round."
+  },
+  {
+    "case": "discard-29093efb0a40",
+    "text": "If the Courier forces you to discard the Compass, you are eliminated from this round."
+  },
+  {
+    "case": "discard-f758466ebdf7",
+    "text": "A player forced by the Courier to discard the Compass is eliminated from the round."
+  }
+]

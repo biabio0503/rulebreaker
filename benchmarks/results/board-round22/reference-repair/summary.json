@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "python": "3.11.18",
+  "platform": "Darwin",
+  "machine": "arm64",
+  "python_backend_sha256": "fa0cb4e5a8511393ab471e4030ff3712d4bed169f7b16f83cc4ee161e15008f2",
+  "baseline_outputs_sha256": "360a993942f57fb4647b9fab9c5f3b26884cf886f0adcef38f182841159f4f32",
+  "input_pair_set_sha256": "4585451a29b366dae25413368bac5ceb161c4a85935010bbde62182ea7dd7861",
+  "outputs_sha256": "3ecade169ece20b2539f32c391c6fa0465b620516a66721c8572580a933ae7dd",
+  "grades_sha256": "4ad2c1671771b00dcc73bc5fdf7506aed2ee822617af16753a33fa4c70eca386",
+  "files_sha256": {
+    "benchmarks/reference_repair_run.py": "2feaa32b0ce131772ca185297570c54890172fd7a254507afb9eed528bc978ee",
+    "benchmarks/reference_repair_worker.py": "70e2b2e8e63673b6800c60dafb3bef784a31de11dfc1cec1c43a1a4fbf6c887c",
+    "benchmarks/reference_score.py": "d1c486bb1811a07ab1461e583770848ffed4a77224069ec0a473f6ea78c86949",
+    "benchmarks/score.py": "bf3e91cd583bae6014a4a521250e7a62a2636b705529ffed3a1b6e6868c5d3c3",
+    "benchmarks/worker.py": "a75de8de9f07f4ac3575e907b6c2be429eb24e5962f03b5d33b2adc0293375dc",
+    "benchmarks/oracle.py": "1eda914cb8a61ed833a125b76a3f835f37fb5f79c82cffc35f1881c126520835",
+    "benchmarks/build.py": "183f535a845b5975843dd3ae3f7986a485a3fa737462ddad67f73ef6dd8f42b8",
+    "benchmarks/reference_run.py": "86d83c94cd573b43f792c32055fca9eeb13a2cfb590c9052b3603dd9b9619484"
+  },
+  "overall": {
+    "mutants": 100,
+    "controls": 50,
+    "baseline_reproduced": 150,
+    "mutants_with_proposal": 92,
+    "historical_verified_mutants": 92,
+    "strict_verified_mutants": 92,
+    "normal_with_proposal": 0,
+    "normal_rules_changed": 0,
+    "normal_sealed_trace_changed": 0,
+    "normal_sealed_assertion_lost": 0,
+    "initial_difference_mutants": 1,
+    "candidate_count": 92,
+    "new_reference_regression": 0,
+    "incomplete_assessment": 0,
+    "verified_protective_paths": 460,
+    "protective_paths": 460,
+    "statuses": {
+      "CANDIDATES": 92,
+      "BUDGET_LIMIT": 15,
+      "NO_VERIFIED_CANDIDATE": 21,
+      "NO_WITNESS": 13,
+      "BOUNDED_NO_FINDING": 9
+    }
+  },
+  "by_split": {
+    "dev": {
+      "mutants": 60,
+      "controls": 30,
+      "baseline_reproduced": 90,
+      "mutants_with_proposal": 60,
+      "historical_verified_mutants": 60,
+      "strict_verified_mutants": 60,
+      "normal_with_proposal": 0,
+      "normal_rules_changed": 0,
+      "normal_sealed_trace_changed": 0,
+      "normal_sealed_assertion_lost": 0,
+      "initial_difference_mutants": 0,
+      "candidate_count": 60,
+      "new_reference_regression": 0,
+      "incomplete_assessment": 0,
+      "verified_protective_paths": 300,
+      "protective_paths": 300,
+      "statuses": {
+        "CANDIDATES": 60,
+        "NO_WITNESS": 6,
+        "NO_VERIFIED_CANDIDATE": 13,
+        "BOUNDED_NO_FINDING": 7,
+        "BUDGET_LIMIT": 4
+      }
+    },
+    "validation": {
+      "mutants": 20,
+      "controls": 10,
+      "baseline_reproduced": 30,
+      "mutants_with_proposal": 20,
+      "historical_verified_mutants": 20,
+      "strict_verified_mutants": 20,
+      "normal_with_proposal": 0,
+      "normal_rules_changed": 0,
+      "normal_sealed_trace_changed": 0,
+      "normal_sealed_assertion_lost": 0,
+      "initial_difference_mutants": 0,
+      "candidate_count": 20,
+      "new_reference_regression": 0,
+      "incomplete_assessment": 0,
+      "verified_protective_paths": 100,
+      "protective_paths": 100,
+      "statuses": {
+        "CANDIDATES": 20,
+        "NO_VERIFIED_CANDIDATE": 5,
+        "NO_WITNESS": 4,
+        "BOUNDED_NO_FINDING": 1
+      }
+    },
+    "final": {
+      "mutants": 20,
+      "controls": 10,
+      "baseline_reproduced": 30,
+      "mutants_with_proposal": 12,
+      "historical_verified_mutants": 12,
+      "strict_verified_mutants": 12,
+      "normal_with_proposal": 0,
+      "normal_rules_changed": 0,
+      "normal_sealed_trace_changed": 0,
+      "normal_sealed_assertion_lost": 0,
+      "initial_difference_mutants": 1,
+      "candidate_count": 12,
+      "new_reference_regression": 0,
+      "incomplete_assessment": 0,
+      "verified_protective_paths": 60,
+      "protective_paths": 60,
+      "statuses": {
+        "CANDIDATES": 12,
+        "BUDGET_LIMIT": 11,
+        "NO_VERIFIED_CANDIDATE": 3,
+        "NO_WITNESS": 3,
+        "BOUNDED_NO_FINDING": 1
+      }
+    }
+  }
+}

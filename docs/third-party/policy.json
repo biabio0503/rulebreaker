@@ -99,6 +99,18 @@
   },
   "review_source": "https://www.mozilla.org/en-US/MPL/2.0/FAQ/",
   "additional_assets": {
+    "docs/evidence/round-22/noun-binding-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium capture of a voluntary tabletop discard with Korean choice names",
+      "source": "docs/board-language.md",
+      "sha256": "70864db326d186fe949044c36e73f487271b740512be850ede94a5238d316d8c"
+    },
+    "docs/evidence/round-22/noun-binding-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium capture of a forced tabletop discard with Korean choice names",
+      "source": "docs/board-language.md",
+      "sha256": "fd177f104194a2a95d3eb7709d1c57d7dd9ba36175f654c80d9d276ce0a5f3cb"
+    },
     "docs/evidence/round-21/track-clarification-1440.png": {
       "license": "MIT",
       "origin": "RuleBreak original Chromium capture of the local draft clarification form",

@@ -1,0 +1,172 @@
+--- a/backend/rulebreak/search/hunt.py
++++ b/backend/rulebreak/search/hunt.py
+@@ -12,7 +12,7 @@
+ from rulebreak.dsl.expressions import Scalar
+ from rulebreak.engine import Engine, Move, State
+ 
+-from .progress import ForcedEdge, ProgressFinding, forced_cycle
++from .progress import MAX_PROGRESS_PER_KIND, ForcedEdge, ProgressFinding, forced_cycles
+ 
+ 
+ @dataclass(frozen=True, slots=True)
+@@ -110,6 +110,7 @@
+     violations: dict[str, tuple[Move, ...]]
+     baselines: dict[Signature, Witness] = field(repr=False)
+     progress_findings: tuple[ProgressFinding, ...] = ()
++    progress_truncated: bool = False
+ 
+ 
+ @dataclass(frozen=True, slots=True)
+@@ -147,7 +148,8 @@
+         except ValueError:
+             self.check_progress = True
+         self.forced: dict[State, ForcedEdge] = {}
+-        self.progress: dict[str, ProgressFinding] = {}
++        self.deadlocks: dict[State, ProgressFinding] = {}
++        self.progress_truncated = False
+         self.depth = 0
+         self.cutoff: str | None = None
+ 
+@@ -225,11 +227,15 @@
+         if (
+             self.check_progress
+             and not accepted
+-            and "deadlock" not in self.progress
++            and node.state not in self.deadlocks
+             # Some actors may have no declared moves. Check every actor view.
+             and not all(self.engine.terminal(node.state, a) for a in self.engine.actors)
+         ):
+-            self.progress["deadlock"] = ProgressFinding(
++            # FIFO exploration with lexical moves visits the shortest witness first.
++            if len(self.deadlocks) == MAX_PROGRESS_PER_KIND:
++                self.progress_truncated = True
++                return
++            self.deadlocks[node.state] = ProgressFinding(
+                 "deadlock", "terminal", node.moves, ("terminal",)
+             )
+ 
+@@ -243,10 +249,15 @@
+             except ValueError:
+                 self.cutoff = "PREDICATE_ERROR"
+                 break
++        cycles: tuple[ProgressFinding, ...] = ()
+         if self.forced and not self.interrupted():
+-            cycle = forced_cycle(self.forced, self.bounds.depth, self.interrupted)
+-            if cycle:
+-                self.progress["closed_cycle"] = cycle
++            cycles, extra_cycles = forced_cycles(
++                self.forced, self.bounds.depth, self.interrupted
++            )
++            self.progress_truncated |= extra_cycles
++        deadlocks = tuple(self.deadlocks.values())
++        # Existing consumers see the original shortest observation of each kind first.
++        progress = (*deadlocks[:1], *cycles[:1], *deadlocks[1:], *cycles[1:])
+         comparable = self.normal.keys() & self.other.keys()
+         pairs = []
+         for key in comparable:
+@@ -278,7 +289,8 @@
+             tuple(pairs),
+             self.violations,
+             self.normal,
+-            tuple(self.progress.values()),
++            progress,
++            self.progress_truncated,
+         )
+ 
+ 
+--- a/backend/rulebreak/search/progress.py
++++ b/backend/rulebreak/search/progress.py
+@@ -3,6 +3,8 @@
+ from collections.abc import Callable
+ from dataclasses import dataclass
+ from typing import Literal
++
++MAX_PROGRESS_PER_KIND = 8
+ 
+ from rulebreak.engine import Move, State
+ 
+@@ -23,44 +25,55 @@
+     prefix: tuple[Move, ...]
+ 
+ 
+-def forced_cycle(
++def forced_cycles(
+     edges: dict[State, ForcedEdge], depth: int, interrupted: Callable[[], bool]
+-) -> ProgressFinding | None:
+-    """Find a replayable closed cycle in the fully examined, single-successor graph.
++) -> tuple[tuple[ProgressFinding, ...], bool]:
++    """Keep the shortest closed lap per distinct ring, within the witness horizon.
+ 
+-    Multiple moves can realize the same successor. Any possible exit makes that
+-    state ineligible. The prefix must fit together with one lap in the requested
+-    depth. A horizon or an unexamined state can never close a cycle.
++    Every edge has a unique, fully examined successor. A chain feeding a
++    previously visited component cannot rediscover its ring.
+     """
+-    done: set[State] = set()
+-    best: ProgressFinding | None = None
++    visited: set[State] = set()
++    results: list[ProgressFinding] = []
++    truncated = False
+     for start in edges:
+         if interrupted():
+             break
++        if start in visited:
++            continue
+         path: dict[State, int] = {}
+         state = start
+-        while state in edges and state not in done and state not in path:
++        while state in edges and state not in visited:
+             if interrupted():
+-                return best
++                return tuple(results), truncated
+             path[state] = len(path)
++            visited.add(state)
+             state = edges[state].after
+-        if state in path:
+-            ring = list(path)[path[state] :]
+-            first = min(
+-                range(len(ring)),
+-                key=lambda i: (len(edges[ring[i]].prefix), edges[ring[i]].prefix),
++        if state not in path:
++            continue
++        length = len(path) - path[state]
++        if length > depth:
++            continue
++        ring = []
++        for _ in range(length):
++            ring.append(edges[state])
++            state = edges[state].after
++        first = min(range(length), key=lambda i: (len(ring[i].prefix), ring[i].prefix))
++        entry = ring[first].prefix
++        if len(entry) + length > depth:
++            continue
++        lap = tuple(e.move for e in ring[first:] + ring[:first])
++        results.append(
++            ProgressFinding(
++                "closed_cycle",
++                "terminal",
++                (*entry, *lap),
++                tuple(sorted({f"actions.{m.action}.effects" for m in lap})),
++                len(entry),
+             )
+-            entry = edges[ring[first]].prefix
+-            if len(entry) + len(ring) <= depth:
+-                lap = tuple(edges[s].move for s in ring[first:] + ring[:first])
+-                word = (*entry, *lap)
+-                if best is None or (len(word), word) < (len(best.moves), best.moves):
+-                    best = ProgressFinding(
+-                        "closed_cycle",
+-                        "terminal",
+-                        word,
+-                        tuple(sorted({f"actions.{m.action}.effects" for m in lap})),
+-                        len(entry),
+-                    )
+-        done.update(path)
+-    return best
++        )
++        results.sort(key=lambda f: (len(f.moves), f.moves))
++        if len(results) > MAX_PROGRESS_PER_KIND:
++            results.pop()
++            truncated = True
++    return tuple(results), truncated
