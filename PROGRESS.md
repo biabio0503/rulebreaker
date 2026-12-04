@@ -43,8 +43,8 @@
 | T-04 | P0 | VERIFIED | backend/rulebreak/{api,storage,worker}/ | round-4/api.md, versions-jobs.log | T-09 |
 | T-05 | P0 | VERIFIED | backend/rulebreak/search/ | round-5/differential.log, perf-smoke.log | T-06 |
 | T-06 | P1 | VERIFIED | backend/rulebreak/{blame,graph}/ | round-6/acceptance.log | T-07 |
-| T-07 | P0 | IN_PROGRESS | tests/test_patch.py | independent metrics pending | synthesize and compare |
-| T-08 | P0 | TODO | — | — | T-07 |
+| T-07 | P0 | VERIFIED | backend/rulebreak/patch/ | tests/test_patch.py, tests/test_pareto.py, round-7/ | T-08 |
+| T-08 | P0 | IN_PROGRESS | tests/test_verify.py | verification verdict | fresh search |
 | T-09 | P1 | VERIFIED | frontend/src/screens/{Studio,RuleForm}.tsx | frontend/tests/e2e/, round-9/ | T-10/T-11 |
 | T-10 | P1 | IN_PROGRESS | draft and compare | round-10 pending | offline drafting |
 | T-11 | P1 | IN_PROGRESS | api/analysis.py | tests/test_analysis_api.py | Simulator/Hunter/Replay E2E |

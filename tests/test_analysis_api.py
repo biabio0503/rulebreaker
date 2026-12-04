@@ -79,3 +79,33 @@ def test_saved_pair_graph_and_failure_response(lab):
     graph = client.get(f"/api/v1/revisions/{revision}/graph").json()
     assert any(n["id"] == "attend.effects.1" and n["line"] > 0 for n in graph["nodes"])
     assert graph["cycles"] and not graph["truncated"]
+
+
+def test_patch_results_from_same_revision_only(lab):
+    client, project = lab
+    base = project["head_id"]
+    hunt = wait_job(
+        client, client.post("/api/v1/runs/hunt", json={"revision_id": base})
+    )
+    assert client.get(f"/api/v1/runs/{hunt['id']}/hunt-evidence").status_code == 200
+    job = wait_job(
+        client,
+        client.post(
+            "/api/v1/runs/patch", json={"revision_id": base, "hunt_id": hunt["id"]}
+        ),
+    )
+    assert job["status"] == "COMPLETE", job
+    evidence = client.get(f"/api/v1/runs/{job['id']}/patch-evidence")
+    assert evidence.status_code == 200, evidence.text
+    data = evidence.json()
+    assert len(data["frontier"]) == 1
+    row = next(c for c in data["candidates"] if c["sha256"] in data["frontier"])
+    assert (row["residual_gap"], row["failed_goldens"], row["reward_loss"]) == (0, 0, 0)
+    assert (
+        client.post(
+            "/api/v1/runs/patch",
+            json={"revision_id": "different", "hunt_id": hunt["id"]},
+        ).status_code
+        == 409
+    )
+    assert client.get(f"/api/v1/projects/{project['id']}").json()["head_id"] == base

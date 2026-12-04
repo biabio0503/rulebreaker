@@ -217,6 +217,15 @@ class Compiler:
                     ("patch_allowlist", i, "rewards"),
                     "Change reward constants only on reward effects.",
                 )
+            if edit.once_per_actor:
+                if not isinstance(action.effects[edit.effect], RewardEffect):
+                    self.error(
+                        ("patch_allowlist", i, "once_per_actor"),
+                        "Apply a payment cap only to a reward effect.",
+                    )
+            else:
+                # Omitted and explicit false mean the same thing; preserve v1 fingerprints.
+                self.tree["patch_allowlist"][i].pop("once_per_actor", None)
             symbols = self.symbols | {
                 k: field_type(v) for k, v in action.params.items()
             }

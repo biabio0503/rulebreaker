@@ -86,3 +86,7 @@ Python 3.11.18: .venv/bin/pytest -q tests/test_examples.py tests/test_toolchain.
 ## Round 9 · Rule Studio
 - 실제 Chromium 1280×800, 1440×900에서 Vite와 FastAPI, 임시 SQLite 사용. 폼 ↔ YAML, 잘못된 guard·문법 진단 및 저장 차단, 원문 jump/focus, 저장과 reload 경로 통과. 시각 점검물 docs/evidence/round-9/{dashboard,studio,invalid}-{1280,1440}.png.
 - Golden 응답 스키마가 뒤처져 유효한 revision을 표시하지 못했던 문제를 발견, OpenAPI 생성 타입과 실제 응답 검사를 동기화 후 두 viewport 성공. T-09, FR-002 VERIFIED. 5/24 필수 요구사항, 7/15 작업. T-10, T-11 진행.
+
+## Round 7 · Pareto Patch
+- 독립 재계산으로 후보별 지표와 동률을 포함한 frontier를 확인했다. 동아리 예제의 lifetime 보너스 변경 한 건은 잔여 격차 0, 정상 실패 0, 보상 손실 0이다. 정수 변경과 actor별 1회 cap, 불변식 실패, 기존 hash 호환 및 제한 도달을 포함해 12개 수용 테스트가 통과했다. 후보가 실제 원본 revision을 변경하지 않는 HTTP 테스트도 통과했다. docs/evidence/round-7/{acceptance.log,http-patch.log}.
+- T-07/ALG-004 VERIFIED. 생성된 후보는 별도 검증과 명시적 적용을 거쳐야 프로젝트가 변경된다.

@@ -1,5 +1,6 @@
 """Run bounded analyses for local synthetic reward policies."""
 
+from dataclasses import asdict
 from typing import Any
 
 from fastapi import APIRouter, Request
@@ -7,7 +8,10 @@ from fastapi import APIRouter, Request
 from rulebreak.api.models import Error, GoldenStep, Job, Revision
 from rulebreak.api.wire import (
     GraphDTO,
+    HuntEvidence,
     HuntRequest,
+    PatchEvidence,
+    PatchRequest,
     ReplayDTO,
     Settings,
     Simulation,
@@ -20,6 +24,7 @@ from rulebreak.blame.replay import BlameEntry, replay_pair
 from rulebreak.dsl.compiler import compile_model
 from rulebreak.engine import Engine
 from rulebreak.graph.dependencies import build_graph
+from rulebreak.patch import GoldenCase, synthesize
 from rulebreak.search import Hunt, Pair, Witness, run_hunt, signature
 from rulebreak.storage.store import Store
 from rulebreak.worker.manager import JobOutcome, Manager
@@ -168,4 +173,80 @@ def replay(ident: str, index: int, request: Request) -> dict[str, Any]:
 def graph(ident: str, request: Request) -> GraphDTO:
     return GraphDTO.model_validate(
         build_graph(compile_model(store(request).get_revision(ident).source))
+    )
+
+
+@router.get("/runs/{ident}/hunt-evidence")
+def hunt_evidence(ident: str, request: Request) -> HuntEvidence:
+    return HuntEvidence.model_validate(
+        checked_job(request, ident, "hunt", partial=True).result
+    )
+
+
+def saved_hunt(engine: Engine, data: dict[str, Any]) -> Hunt:
+    if data["revision_hash"] != engine.compiled.digest:
+        raise Error(409, "STALE_REVISION", "Re-run the search for this revision.")
+    pairs = tuple(restore_pair(engine, p) for p in data["pairs"])
+    return Hunt(
+        engine.compiled.digest,
+        Settings.model_validate(data["bounds"]).bounds(),
+        "COMPLETE" if data["status"] == "COMPLETE" else "PARTIAL",
+        data["cutoff"],
+        data["visited"],
+        data["depth_reached"],
+        data["comparable"],
+        data["missing_baseline"],
+        pairs,
+        {
+            v["rule_id"]: tuple(
+                to_move(GoldenStep.model_validate(m)) for m in v["moves"]
+            )
+            for v in data["violations"]
+        },
+        {p.signature: Witness(p.normal, p.normal_reward) for p in pairs},
+    )
+
+
+def cases_for(revision: Revision) -> tuple[GoldenCase, ...]:
+    return tuple(
+        GoldenCase.from_data(g.model_dump(), revision.ast.actors[0])
+        for g in revision.goldens
+    )
+
+
+def patch_work(revision: Revision, payload: dict[str, Any]) -> JobOutcome:
+    engine = revision_engine(revision)
+    prior = saved_hunt(engine, payload["baseline"])
+    result = synthesize(
+        engine.compiled,
+        prior,
+        cases_for(revision),
+        max_candidates=payload["max_candidates"],
+        edit_budget=payload["edit_budget"],
+    )
+    data = asdict(result) | {
+        "hunt_id": payload["hunt_id"],
+        "revision_hash": revision.sha256,
+        "bounds": asdict(prior.bounds),
+        "max_candidates": payload["max_candidates"],
+        "edit_budget": payload["edit_budget"],
+    }
+    return JobOutcome(
+        data, "PARTIAL" if result.status == "PARTIAL" else "COMPLETE", result.cutoff
+    )
+
+
+@router.post("/runs/patch", status_code=202)
+def patch(body: PatchRequest, request: Request) -> Job:
+    parent = checked_job(request, body.hunt_id, "hunt", body.revision_id)
+    payload = body.model_dump() | {"baseline": parent.result}
+    return manager(request).submit(
+        "patch", body.revision_id, parent.bounds, payload, patch_work, 31
+    )
+
+
+@router.get("/runs/{ident}/patch-evidence")
+def patch_evidence(ident: str, request: Request) -> PatchEvidence:
+    return PatchEvidence.model_validate(
+        checked_job(request, ident, "patch", partial=True).result
     )

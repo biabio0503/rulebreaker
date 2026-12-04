@@ -113,6 +113,7 @@ class Mutation(Record):
     effect: int = Field(ge=0, lt=64)
     guards: list[Expression] = Field(default_factory=list, max_length=16)
     rewards: list[Integer] = Field(default_factory=list, max_length=16)
+    once_per_actor: bool = False
 
 
 class Model(Record):

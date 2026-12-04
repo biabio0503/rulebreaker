@@ -224,3 +224,126 @@ class GraphDTO(DTO):
     edges: list[GraphEdge]
     cycles: list[list[str]]
     truncated: bool
+
+
+class SignatureDTO(DTO):
+    initial_revision: str
+    actor: str
+    schedule: list[str]
+    contribution: dict[str, dict[str, int]]
+    shared: dict[str, Scalar]
+    context: dict[str, dict[str, Scalar]]
+
+
+class PairDTO(DTO):
+    actor: str
+    normal: list[GoldenStep]
+    alternative: list[GoldenStep]
+    normal_reward: int
+    alternative_reward: int
+    gap: int
+    score: int
+    ratio: float
+    signature: SignatureDTO
+
+
+class ViolationDTO(DTO):
+    rule_id: str
+    moves: list[GoldenStep]
+
+
+class HuntEvidence(DTO):
+    status: str
+    cutoff: str | None
+    engine_version: str
+    revision_hash: str
+    bounds: Settings
+    visited: int
+    depth_reached: int
+    comparable: int
+    missing_baseline: int
+    pairs: list[PairDTO]
+    violations: list[ViolationDTO]
+
+
+class EditDTO(DTO):
+    path: list[str | int]
+    before: Any
+    after: Any
+    cost: int
+
+
+class GoldenEvidence(DTO):
+    id: str
+    passed: bool
+    reward_loss: int
+    actual: dict[str, Any]
+    expected: dict[str, Any]
+
+
+class CandidateDTO(DTO):
+    sha256: str
+    source: str
+    edits: list[EditDTO]
+    edit_cost: int
+    residual_gap: int | None
+    failed_goldens: int
+    reward_loss: int
+    search_status: str
+    cutoff: str | None
+    eligible: bool
+    golden_results: list[GoldenEvidence]
+    violations: list[str]
+    new_violations: list[str]
+    old_witnesses_blocked: int
+    new_pairs: int
+    comparable: int
+
+
+class RejectedDTO(DTO):
+    edits: list[EditDTO]
+    reason: str
+
+
+class PatchEvidence(DTO):
+    status: str
+    cutoff: str | None
+    hunt_id: str
+    revision_hash: str
+    bounds: Settings
+    frontier: list[str]
+    candidates: list[CandidateDTO]
+    rejected: list[RejectedDTO]
+    edit_budget: int
+    max_candidates: int
+
+
+class VerifyRequest(DTO):
+    revision_id: Identifier
+    patch_run_id: Identifier
+    candidate_hash: Identifier
+
+
+class ApplyRequest(DTO):
+    parent_id: Identifier
+    verification_id: Identifier
+
+
+class OldPairDTO(DTO):
+    index: int
+    blocked: bool
+    gap: int | None
+    reason: str
+
+
+class VerificationEvidence(DTO):
+    verdict: str
+    reasons: list[str]
+    candidate_hash: str
+    revision_hash: str
+    patch_run_id: str
+    hunt_id: str
+    goldens: list[GoldenEvidence]
+    old_pairs: list[OldPairDTO]
+    fresh: HuntEvidence
+    bounds: Settings
