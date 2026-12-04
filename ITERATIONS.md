@@ -34,3 +34,7 @@ benchmarks/run_benchmark --split primary --out /tmp/rulebreak-board-iteration1
 초기에 없던 보드 API는 HTTP 404, UI는 브라우저 시간 초과로 재현했다. 독립 검토가 발견한 깊이 한도·보호 시나리오 누락을 교정해 2턴에 남는 오류를 원위치에서 다시 확인했다. 두 크기의 실제 브라우저에서 원문 입력 → 기준 규칙과의 차이 확인 → 재생 → 후보 적용 → 재검증 → 저장을 실행했다. 최종 제품 및 배포 확인은 [EVALUATION](EVALUATION.md), [설치 증거](benchmarks/reports/installation-board.md)를 따른다.
 
 재개 시 `.venv/bin/pytest -q`, `benchmarks/run_benchmark --split primary --out /tmp/rulebreak-recheck`, `.venv/bin/python benchmarks/historical_ceiling_audit.py`와 `npm run e2e --prefix frontend`를 사용한다. 새 최종 세트의 입력을 열거나 그 점수로 구현을 조정하지 않는다. 기존 계약의 90/100 목표는 차단 근거를 유지하며, 새 설계 정보를 제공하는 모드의 추가 개선은 별도 측정한다.
+
+## 6 · GitHub Linux 브라우저 회귀
+
+저장 직후 Simulator가 열리지 않은 원격 실패 1건을 조사했다. 이미 받은 규칙 버전을 브라우저가 다시 읽는 동작을 새 실패 테스트로 고정하고, 같은 프로젝트의 저장 응답을 재사용하도록 App을 수정했다. npm의 타입·lint·포맷·빌드 및 로컬 Chromium 반복 검사 18/18개를 통과했다. [실패 근거와 수정](EVALUATION.md)

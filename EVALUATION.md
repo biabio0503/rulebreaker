@@ -181,3 +181,7 @@ Python 3.11.18: .venv/bin/pytest -q tests/test_examples.py tests/test_toolchain.
 | 새 게임과 정성 기준 | 3게임·결함 30·정상 15를 봉인. 개발 게이트 미충족으로 제품 최종 실행 0회. 독립 검토는 영역별 95점을 인정할 근거 부족으로 판정했다. 외부 사용자 실험 미실시. |
 
 기존 기준과 새 모드를 구분한 보고서, 원시 응답, 채점 행과 재실행 명령을 보존했다. 이전 라운드의 점수는 그 시점의 제품에 해당한다. [단독 수정](benchmarks/reports/rules-repair.md) · [기준 수정](benchmarks/reports/reference-repair.md) · [자연어](benchmarks/reports/language-semantic.md) · [상한 감사](benchmarks/reports/historical-ceiling.md) · [독립 제품 검토](benchmarks/reports/independent-repair-review.md)
+
+## Round 20 · 저장 직후 Simulator 이동
+
+커밋 `7c5ff18`의 첫 GitHub Linux 실행은 Python·빌드·라이선스 검사를 통과했고 브라우저 27/28개가 통과했다. 1440px 오델로 시나리오에서 저장 직후 Simulator의 행동 선택기를 찾지 못해 45초에 실패했다. 동일 버전의 저장 응답 뒤 별도 GET이 발생하는 회귀를 로컬 Chromium에서 재현했다. 응답으로 이미 받은 불변 revision을 프로젝트·revision ID로 확인해 재사용하고 저장 직후 탐색 버튼이 다시 비활성화되는 구간을 없앴다. 시간 한도와 기존 시나리오는 유지했다. 새 네트워크 회귀와 두 보드게임 시나리오를 1280·1440에서 3회씩 실행한 18/18개가 통과했다. [첫 Linux 실행](https://github.com/biabio0503/rulebreaker/actions/runs/47279955152) · [회귀 테스트](frontend/tests/e2e/save-navigation.spec.ts)

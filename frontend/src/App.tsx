@@ -48,6 +48,7 @@ export default function App() {
     [sourceLine, setSourceLine] = useState<number | null>(null);
   const project = projects.find((p) => p.id === route.project) ?? null;
   const loaded = useRef(project?.id);
+  const savedRevision = useRef<Revision | null>(null);
   const currentHash = useRef(location.hash);
   const content = useRef<HTMLDivElement>(null);
   const dirtyRef = useRef(dirty);
@@ -111,7 +112,13 @@ export default function App() {
   );
   useEffect(() => {
     const ctl = new AbortController();
-    setRevision(null);
+    const known =
+      project &&
+      savedRevision.current?.project_id === project.id &&
+      savedRevision.current.id === project.head_id
+        ? savedRevision.current
+        : null;
+    setRevision(known);
     setRuns([]);
     setSelection(emptySelection);
     setDirty(false);
@@ -119,11 +126,13 @@ export default function App() {
       setLoading(false);
       return;
     }
-    setLoading(true);
+    setLoading(!known);
     Promise.all([
-      project.head_id
-        ? api.revision(project.head_id, ctl.signal)
-        : Promise.resolve(null),
+      known
+        ? Promise.resolve(known)
+        : project.head_id
+          ? api.revision(project.head_id, ctl.signal)
+          : Promise.resolve(null),
       api.runs(project.id, ctl.signal),
     ])
       .then(([r, history]) => {
@@ -154,8 +163,12 @@ export default function App() {
     }
   };
   const saved = (r: Revision) => {
-    setDirty(false);
-    if (loaded.current === r.project_id) setRevision(r);
+    if (loaded.current === r.project_id) {
+      savedRevision.current = r;
+      dirtyRef.current = false;
+      setDirty(false);
+      setRevision(r);
+    }
     setProjects((p) =>
       p.map((v) => (v.id === r.project_id ? { ...v, head_id: r.id } : v)),
     );
