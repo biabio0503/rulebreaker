@@ -619,6 +619,11 @@ def verify_semantic(
                     reference_context[key] = context
 
         save(initial, 0)
+        choices = (
+            machine.choices
+            if machine.edition
+            else machine.checks.search_choices(check_time)
+        )
         # Discovery order is BFS order. The world/depth arrays also serve as the queue.
         while cursor < nstates:
             check_time()
@@ -638,7 +643,7 @@ def verify_semantic(
                 horizon = True
                 continue
             legal = False
-            for choice in machine.choices:
+            for choice in choices:
                 check_time()
                 if attempts >= bounds.transitions:
                     raise _Cutoff("transition_limit")

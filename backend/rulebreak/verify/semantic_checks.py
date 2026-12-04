@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import cast
 
 from rulebreak.dsl.expressions import Expr, Scalar
 from rulebreak.dsl.properties import PropertyBinder, PropertyError
+from rulebreak.dsl.schema import SetEffect
 from rulebreak.dsl.source import Path
 from rulebreak.engine import Engine, Move, State, Step
 
@@ -192,6 +194,53 @@ class Checks:
         )
         self.initial_slots = tuple(slots)
         self.choices = tuple(choices[k] for k in sorted(choices))
+
+    def search_choices(self, check_time: Callable[[], None]) -> tuple[Choice, ...]:
+        """Omit parameter bindings whose guard is false in every reachable position."""
+        model = self.c.model
+        if (
+            not any(a.params for a in model.actions)
+            or model.terminal is not False
+            or model.outcomes
+            or self.graph
+            or any(b.spec.kind == "permission" for b in self.checks)
+        ):
+            # A denial may be evidence, and finish evaluation precedes the guard.
+            return self.choices
+        written = {
+            effect.set
+            for action in model.actions
+            for effect in action.effects
+            if isinstance(effect, SetEffect)
+        }
+        fixed = {
+            actor: {
+                k: v
+                for k, v in self.c.snapshot(self.c.initial, actor)["state"].items()
+                if k not in written
+            }
+            for actor in self.c.actors
+        }
+        guards = {
+            a.id: self.c.compiled.expressions[("actions", i, "guard")]
+            for i, a in enumerate(model.actions)
+            if a.params
+        }
+        choices = []
+        for choice in self.choices:
+            check_time()
+            move = choice.candidate
+            guard = guards.get(move.action)
+            if guard is not None:
+                # Use the interpreter's evaluation order. If a mutable value is
+                # needed, or an arithmetic error occurs, keep the runtime check.
+                try:
+                    if not guard.evaluate(fixed[move.actor] | dict(move.params)):
+                        continue
+                except ValueError:
+                    pass
+            choices.append(choice)
+        return tuple(choices)
 
     def state(
         self, state: State, slots: list[int], move: Move | None
