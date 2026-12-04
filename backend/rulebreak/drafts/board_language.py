@@ -258,6 +258,17 @@ class Review(ValueError):
         super().__init__(f"«{clause.text}» — {reason}")
 
 
+class Clarification(Review):
+    """A missing designer decision with explicit, independently compilable alternatives."""
+
+    def __init__(
+        self, clause: Clause, missing: str, question: str, choices: tuple[str, ...]
+    ):
+        super().__init__(clause, missing)
+        self.question = question
+        self.choices = choices
+
+
 def parse_count(value: str) -> int:
     if value.isascii() and value.isdigit():
         return int(value)

@@ -8,7 +8,7 @@ from typing import Any
 
 from rulebreak.engine import Move
 
-from .board_language import OPS, Clause, Review
+from .board_language import OPS, Clarification, Clause, Review
 
 TRACK = {"start", "goal", "advance", "exact", "clamp", "finish", "finish_wins"}
 PILE = {
@@ -164,8 +164,25 @@ def build_track(board: Board, clauses: list[Clause]) -> None:
         clauses,
         {"exact", "clamp"},
         "도착점을 넘는 이동을 거부할지 멈출지 명시하세요.",
-        required=max(amounts) > 1,
+        required=False,
     )
+    if boundary is None and max(amounts) > 1:
+        if movement.text.isascii():
+            raise Clarification(
+                movement,
+                "The overshoot rule is missing.",
+                "What happens when a move would pass the finish?",
+                (
+                    "A move past the finish is illegal.",
+                    "Stop at the finish on an overshoot.",
+                ),
+            )
+        raise Clarification(
+            movement,
+            "도착점을 넘는 이동의 처리 규칙이 필요합니다.",
+            "말이 도착점을 넘는 수를 선택하면 어떻게 되나요?",
+            ("도착점을 넘는 이동은 할 수 없다.", "도착점을 넘어가면 도착점에 멈춘다."),
+        )
     board.state["position"] = integer(start.count(), goal.count(), shared=False)
     board.state["finished"] = {"type": "bool", "scope": "shared", "initial": False}
     board.map(start, "state.position.initial")

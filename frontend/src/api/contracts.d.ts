@@ -1662,6 +1662,8 @@ export interface components {
         Suggestions: {
             /** Candidates */
             candidates: components["schemas"]["DraftCandidate"][];
+            /** Clarification Clauses */
+            clarification_clauses?: string[];
             /** Mappings */
             mappings: components["schemas"]["Origin"][];
             /** Message */

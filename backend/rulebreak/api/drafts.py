@@ -43,6 +43,7 @@ class Suggestions(DTO):
     text: str
     candidates: list[DraftCandidate]
     questions: list[str]
+    clarification_clauses: list[str] = Field(default_factory=list)
     mappings: list[Origin]
     provider: Literal["template", "ollama"]
     requires_confirmation: bool
@@ -94,6 +95,7 @@ async def draft(data: DraftRequest) -> Suggestions:
         text=data.text,
         candidates=candidates,
         questions=result.questions,
+        clarification_clauses=list(result.clarification_clauses),
         mappings=list(mappings.values()),
         provider=data.provider,
         requires_confirmation=True,

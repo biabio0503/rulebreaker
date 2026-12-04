@@ -47,6 +47,56 @@ def test_original_removal_prose_has_exact_legal_moves_and_terminal():
     assert not engine.invariants(trace.final)
 
 
+@pytest.mark.parametrize(
+    "source",
+    [
+        "말은 0번 칸에서 출발한다. 3번 칸이 도착점이다. 한 번에 2칸 전진한다. 도착점에 도달하면 게임이 끝난다.",
+        "The piece starts on space zero. Space three is the finish. Advance two spaces per turn. The game ends when a piece reaches the finish.",
+    ],
+)
+def test_user_can_resolve_missing_overshoot_policy_in_either_language(lab, source):
+    client, _ = lab
+
+    def request(text):
+        return client.post("/api/v1/draft", json={"text": text}).json()
+
+    incomplete = request(source)
+    assert incomplete["text"] == source and not incomplete["candidates"]
+    assert incomplete["questions"] and len(incomplete["clarification_clauses"]) == 2
+    endings = []
+    for clarification in incomplete["clarification_clauses"]:
+        text = source + "\n" + clarification
+        complete = request(text)
+        assert len(complete["candidates"]) == 1
+        assert not complete["clarification_clauses"]
+        candidate = complete["candidates"][0]
+        assert any(
+            text[m["start"] : m["end"]] == clarification.rstrip(".")
+            for m in candidate["mapping"]
+        )
+        engine = Engine(compile_model(candidate["source"]))
+        first = engine.step(engine.initial, Move("p1", "advance_2"))
+        assert (
+            first.allowed
+            and engine.snapshot(first.after, "p1")["state"]["position"] == 2
+        )
+        available = [
+            s for m in engine.moves if (s := engine.step(first.after, m)).allowed
+        ]
+        endings.append(
+            [
+                (
+                    engine.snapshot(s.after, "p1")["state"]["position"],
+                    engine.terminal(s.after, "p1"),
+                )
+                for s in available
+            ]
+        )
+    assert [] in endings and [(3, True)] in endings
+    unsupported = request(source + " An unknown game master may override the goal.")
+    assert not unsupported["candidates"] and not unsupported["clarification_clauses"]
+
+
 def test_transfers_compile_independent_upper_bound_as_a_check():
     engine = translated(TRANSFER)
     trace = engine.replay([Move("p1", "move_1_2_2")] * 2)

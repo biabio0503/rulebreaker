@@ -3726,6 +3726,13 @@
             "type": "array",
             "title": "Questions"
           },
+          "clarification_clauses": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Clarification Clauses"
+          },
           "mappings": {
             "items": {
               "$ref": "#/components/schemas/Origin"

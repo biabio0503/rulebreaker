@@ -1,6 +1,34 @@
 import { test, expect } from "@playwright/test";
 import { captureEvidence } from "./evidence";
 
+test("사용자가 초과 이동 규칙을 선택한 뒤에만 해당 해석을 편집할 수 있다", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "새 프로젝트" }).click();
+  await page.getByLabel("프로젝트 이름").fill("경계 선택 검증");
+  await page.getByRole("button", { name: "만들기", exact: true }).click();
+  await page.getByRole("button", { name: "자연어 초안", exact: true }).click();
+  const raw =
+    "말은 0번 칸에서 출발한다. 3번 칸이 도착점이다. 한 번에 2칸 전진한다. 도착점에 도달하면 게임이 끝난다.";
+  const original = page.getByLabel("규칙 문장");
+  await original.fill(raw);
+  await page.getByRole("button", { name: "초안 생성" }).click();
+  await expect(
+    page.getByText("말이 도착점을 넘는 수를 선택하면 어떻게 되나요?"),
+  ).toBeVisible();
+  await expect(page.getByRole("radio")).toHaveCount(0);
+  const answer = "도착점을 넘어가면 도착점에 멈춘다.";
+  await page.getByRole("button", { name: answer, exact: true }).click();
+  await expect(original).toHaveValue(raw + "\n" + answer);
+  await page.getByRole("button", { name: "초안 생성" }).click();
+  await page.getByRole("radio").check();
+  await page
+    .getByRole("button", { name: "선택한 초안을 편집기에 반영" })
+    .click();
+  await expect(page.getByLabel("YAML 소스")).toHaveValue(/advance_2_stop/);
+});
+
 test("자연어로 시작한 국면의 기준 행동과 변경된 규칙을 재생한다", async ({
   page,
 }, info) => {

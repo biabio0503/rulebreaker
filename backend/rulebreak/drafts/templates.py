@@ -12,6 +12,7 @@ from rulebreak.dsl.compiler import CompileError, compile_model
 from rulebreak.engine import Engine, Move
 
 from .board import from_prose
+from .board_language import Clarification
 
 POINT = r"(?P<points>[0-9]{1,4})"
 BONUS = r"(?P<bonus>[0-9]{1,4})"
@@ -64,6 +65,7 @@ class Draft:
     candidates: list[Suggestion]
     questions: list[str]
     message: str
+    clarification_clauses: tuple[str, ...] = ()
 
 
 def manual(message: str) -> Draft:
@@ -256,6 +258,13 @@ def draft_text(text: str) -> Draft:
             [Mapping(*m) for m in board.mappings],
             [],
             tuple(board.example_moves),
+        )
+    except Clarification as exc:
+        return Draft(
+            [],
+            [exc.question],
+            f"검토 필요. {exc}",
+            exc.choices,
         )
     except (ValueError, CompileError) as exc:
         return manual(f"검토 필요. {exc}")

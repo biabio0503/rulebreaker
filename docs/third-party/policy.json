@@ -99,6 +99,12 @@
   },
   "review_source": "https://www.mozilla.org/en-US/MPL/2.0/FAQ/",
   "additional_assets": {
+    "frontend/src/brand.svg": {
+      "license": "MIT",
+      "origin": "RuleBreak original drawing of the application's R/ mark",
+      "source": "REFERENCES.md",
+      "sha256": "bff89e9349e8d67b3249d5bfa3f3a1c677cd23819c4bdb7ddbcb15f49ff6948f"
+    },
     "docs/third-party/mit-badge.svg": {
       "license": "MIT",
       "origin": "RuleBreak original",

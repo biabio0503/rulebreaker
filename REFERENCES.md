@@ -6,6 +6,7 @@ RuleBreak의 가상 규칙 언어, 상태 전이, 같은 기여의 보상 비교
 
 | 대상 | 출처와 프로젝트에서의 사용 |
 | --- | --- |
+| 브라우저 탭 아이콘 | 기존 RuleBreak의 R/ 표식을 SVG 경로로 직접 그렸다. 외부 글꼴 파일을 사용하지 않는다. [원본](frontend/src/brand.svg) · [검증 지문](docs/third-party/policy.json) |
 | 규칙 언어와 분석 | `backend/rulebreak/{dsl,engine,search,blame,graph,patch,verify,report}`에서 표현식 허용 목록, 유한 타입, 이전 상태 기준의 원자적 전이, 기여별 탐색, 삭제 기반 재현 축소, 보상 귀속, 후보 평가와 회귀 판정을 구현했다. |
 | 저장과 연동 | `backend/rulebreak/{api,storage,worker,drafts}`의 라우트·SQLite 쿼리·예산 제어·한국어와 영어 문형 및 로컬 모델 어댑터를 작성했다. YAML 읽기와 구조 검증, HTTP, 직렬화, 웹 서버는 각각의 외부 라이브러리가 제공한다. |
 | 화면과 그림 | `frontend/src`의 React 화면과 CSS, `components/UI.tsx`의 인라인 아이콘 경로, `ReviewGraph.tsx`의 SVG, `ReviewPlot.tsx`의 분포 시각화를 프로젝트에서 작성했다. CSS의 글꼴 목록은 설치된 시스템 글꼴을 참조한다. MIT 배지는 저장소의 텍스트와 도형을 사용한다. [직접 작성한 배지](docs/third-party/mit-badge.svg) |

@@ -125,6 +125,26 @@ export default function DraftPanel({
             {result.questions.map((q, i) => (
               <p key={i}>{q}</p>
             ))}
+            {!!result.clarification_clauses?.length && (
+              <fieldset>
+                <legend>원문에 추가할 규칙 선택</legend>
+                {result.clarification_clauses.map((clause) => {
+                  const revised = result.text.trimEnd() + "\n" + clause;
+                  return (
+                    <button
+                      key={clause}
+                      disabled={busy || revised.length > 4000}
+                      onClick={() => {
+                        clear();
+                        setText(revised);
+                      }}
+                    >
+                      {clause}
+                    </button>
+                  );
+                })}
+              </fieldset>
+            )}
             {result.candidates.length > 0 && (
               <fieldset>
                 <legend>적용할 해석 선택</legend>
