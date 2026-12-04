@@ -167,3 +167,60 @@ def test_state_budget_keeps_already_attempted_split_edge():
     result = compare(c, r, bounds={"states": 1, "transitions": 1, "depth": 1})
     assert (result.states, result.transitions) == (1, 1)
     assert result.state_observations[0].candidate_after == 1
+
+
+def test_outcome_and_terminal_reads_at_divergence_use_the_same_recorded_word():
+    def model(value):
+        return game(
+            [assign("move", "position", value)],
+            {"position": 0},
+            terminal="position == 5",
+            outcomes=[
+                {"id": "crossing", "when": "position == 2", "result": "win"},
+            ],
+        )
+
+    result = compare(model(2), model(1))
+    (item,) = result.state_observations
+    assert item.read_by == ["outcome", "terminal"]
+    assert (
+        item.moves
+        == item.reference_moves
+        == item.read_moves
+        == item.reference_read_moves
+    )
+    assert [move.action for move in item.moves] == ["move"]
+
+
+@pytest.mark.parametrize(
+    "cap,tag", [("REPORT_LIMIT", "report_limit"), ("SITE_LIMIT", "site_limit")]
+)
+def test_optional_truncation_is_separate_from_contract_extent(monkeypatch, cap, tag):
+    from rulebreak.verify import state_observations
+
+    def pair(value):
+        return game(
+            [
+                {
+                    "id": "play",
+                    "effects": [
+                        {"set": "count", "value": value},
+                        {"set": "stock", "value": value},
+                    ],
+                }
+            ],
+            {"count": 0, "stock": 0},
+        )
+
+    c, r = pair(2), pair(1)
+    baseline = compare(c, r, "off")
+    monkeypatch.setattr(state_observations, cap, 1)
+    result = compare(c, r)
+    assert len(result.state_observations) == 1
+    assert result.state_observation_limits == [tag]
+    assert result.findings == baseline.findings
+    assert (result.status, result.reason, result.search_extent) == (
+        baseline.status,
+        baseline.reason,
+        baseline.search_extent,
+    )
