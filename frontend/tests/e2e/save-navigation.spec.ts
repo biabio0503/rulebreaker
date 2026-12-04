@@ -1,5 +1,44 @@
 import { test, expect } from "@playwright/test";
 
+test("예제 전환 중 이전 프로젝트의 분석 화면을 열지 않는다", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "퀘스트 보상 열기" }).click();
+  const hunter = page.getByRole("button", {
+    name: "Exploit Hunter",
+    exact: true,
+  });
+  await expect(hunter).toBeEnabled();
+  await page.getByRole("button", { name: "Dashboard", exact: true }).click();
+  let release!: () => void;
+  const barrier = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let entered!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    entered = resolve;
+  });
+  // Only delay the flight of the actual create request. Its response comes from the backend.
+  await page.route("**/api/v1/projects", async (route) => {
+    if (route.request().method() === "POST") {
+      entered();
+      await barrier;
+    }
+    await route.continue();
+  });
+  await page.getByRole("button", { name: "봉사 포인트 열기" }).click();
+  await pending;
+  try {
+    expect(await hunter.isDisabled()).toBe(true);
+  } finally {
+    release();
+  }
+  await hunter.click();
+  await expect(page.getByRole("button", { name: "탐색 시작" })).toBeVisible();
+  await expect(page.locator(".topbar")).toContainText("봉사 포인트");
+});
+
 test("저장 응답으로 받은 버전은 다시 불러오지 않고 시뮬레이터에서 연다", async ({
   page,
 }) => {

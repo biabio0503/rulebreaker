@@ -36,7 +36,7 @@ export default function App() {
   const [route, setRoute] = useState(locationState),
     [projects, setProjects] = useState<Project[]>([]),
     [examples, setExamples] = useState<Example[]>([]),
-    [revision, setRevision] = useState<Revision | null>(null),
+    [loadedRevision, setRevision] = useState<Revision | null>(null),
     [runs, setRuns] = useState<Schemas["JobSummary"][]>([]),
     [error, setError] = useState<unknown>(null),
     [connected, setConnected] = useState(false),
@@ -47,6 +47,12 @@ export default function App() {
   const [selection, setSelection] = useState(emptySelection),
     [sourceLine, setSourceLine] = useState<number | null>(null);
   const project = projects.find((p) => p.id === route.project) ?? null;
+  const revision =
+    project &&
+    loadedRevision?.project_id === project.id &&
+    loadedRevision.id === project.head_id
+      ? loadedRevision
+      : null;
   const loaded = useRef(project?.id);
   const savedRevision = useRef<Revision | null>(null);
   const currentHash = useRef(location.hash);
@@ -107,6 +113,8 @@ export default function App() {
       setError(null);
       setSourceLine(null);
       location.hash = "/" + key + "/" + page;
+      currentHash.current = location.hash;
+      setRoute(locationState());
     },
     [dirty, route.page, route.project],
   );
@@ -243,6 +251,7 @@ export default function App() {
           <Icon name="folder" />
           <select
             aria-label="활성 프로젝트"
+            disabled={busy}
             value={project?.id || ""}
             onChange={(e) =>
               navigate(e.target.value ? "studio" : "dashboard", e.target.value)
@@ -267,6 +276,7 @@ export default function App() {
                 aria-current={page === id ? "page" : undefined}
                 className={"nav-item " + (page === id ? "active" : "")}
                 disabled={
+                  busy ||
                   (!project && id !== "dashboard") ||
                   (!revision && id !== "dashboard" && id !== "studio")
                 }
