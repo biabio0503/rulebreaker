@@ -1,4 +1,5 @@
 .venv*/
+.bootstrap/
 .uv-cache/
 .python-interpreters/
 .npm-cache/

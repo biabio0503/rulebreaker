@@ -1,0 +1,408 @@
+[
+  {
+    "scope": "membership",
+    "depth": 8,
+    "words": 9841,
+    "legal": 88,
+    "joined_endpoints": 54,
+    "rows": [
+      {
+        "attended": 0,
+        "normal": {
+          "attended": 0,
+          "reward": 0,
+          "normal": true,
+          "path": [
+            "join"
+          ]
+        },
+        "alternative": {
+          "attended": 0,
+          "reward": 0,
+          "normal": false,
+          "path": [
+            "join",
+            "leave",
+            "join"
+          ]
+        }
+      },
+      {
+        "attended": 1,
+        "normal": {
+          "attended": 1,
+          "reward": 30,
+          "normal": true,
+          "path": [
+            "join",
+            "attend"
+          ]
+        },
+        "alternative": {
+          "attended": 1,
+          "reward": 30,
+          "normal": false,
+          "path": [
+            "join",
+            "attend",
+            "leave",
+            "join"
+          ]
+        }
+      },
+      {
+        "attended": 2,
+        "normal": {
+          "attended": 2,
+          "reward": 40,
+          "normal": true,
+          "path": [
+            "join",
+            "attend",
+            "attend"
+          ]
+        },
+        "alternative": {
+          "attended": 2,
+          "reward": 60,
+          "normal": false,
+          "path": [
+            "join",
+            "attend",
+            "leave",
+            "join",
+            "attend"
+          ]
+        }
+      },
+      {
+        "attended": 3,
+        "normal": {
+          "attended": 3,
+          "reward": 50,
+          "normal": true,
+          "path": [
+            "join",
+            "attend",
+            "attend",
+            "attend"
+          ]
+        },
+        "alternative": {
+          "attended": 3,
+          "reward": 90,
+          "normal": false,
+          "path": [
+            "join",
+            "attend",
+            "leave",
+            "join",
+            "attend",
+            "leave",
+            "join",
+            "attend"
+          ]
+        }
+      },
+      {
+        "attended": 4,
+        "normal": {
+          "attended": 4,
+          "reward": 60,
+          "normal": true,
+          "path": [
+            "join",
+            "attend",
+            "attend",
+            "attend",
+            "attend"
+          ]
+        },
+        "alternative": {
+          "attended": 4,
+          "reward": 80,
+          "normal": false,
+          "path": [
+            "join",
+            "attend",
+            "attend",
+            "attend",
+            "leave",
+            "join",
+            "attend"
+          ]
+        }
+      },
+      {
+        "attended": 5,
+        "normal": {
+          "attended": 5,
+          "reward": 70,
+          "normal": true,
+          "path": [
+            "join",
+            "attend",
+            "attend",
+            "attend",
+            "attend",
+            "attend"
+          ]
+        },
+        "alternative": {
+          "attended": 5,
+          "reward": 90,
+          "normal": false,
+          "path": [
+            "join",
+            "attend",
+            "attend",
+            "attend",
+            "attend",
+            "leave",
+            "join",
+            "attend"
+          ]
+        }
+      },
+      {
+        "attended": 6,
+        "normal": {
+          "attended": 6,
+          "reward": 80,
+          "normal": true,
+          "path": [
+            "join",
+            "attend",
+            "attend",
+            "attend",
+            "attend",
+            "attend",
+            "attend"
+          ]
+        },
+        "alternative": null
+      },
+      {
+        "attended": 7,
+        "normal": {
+          "attended": 7,
+          "reward": 90,
+          "normal": true,
+          "path": [
+            "join",
+            "attend",
+            "attend",
+            "attend",
+            "attend",
+            "attend",
+            "attend",
+            "attend"
+          ]
+        },
+        "alternative": null
+      }
+    ]
+  },
+  {
+    "scope": "lifetime",
+    "depth": 8,
+    "words": 9841,
+    "legal": 88,
+    "joined_endpoints": 54,
+    "rows": [
+      {
+        "attended": 0,
+        "normal": {
+          "attended": 0,
+          "reward": 0,
+          "normal": true,
+          "path": [
+            "join"
+          ]
+        },
+        "alternative": {
+          "attended": 0,
+          "reward": 0,
+          "normal": false,
+          "path": [
+            "join",
+            "leave",
+            "join"
+          ]
+        }
+      },
+      {
+        "attended": 1,
+        "normal": {
+          "attended": 1,
+          "reward": 30,
+          "normal": true,
+          "path": [
+            "join",
+            "attend"
+          ]
+        },
+        "alternative": {
+          "attended": 1,
+          "reward": 30,
+          "normal": false,
+          "path": [
+            "join",
+            "attend",
+            "leave",
+            "join"
+          ]
+        }
+      },
+      {
+        "attended": 2,
+        "normal": {
+          "attended": 2,
+          "reward": 40,
+          "normal": true,
+          "path": [
+            "join",
+            "attend",
+            "attend"
+          ]
+        },
+        "alternative": {
+          "attended": 2,
+          "reward": 40,
+          "normal": false,
+          "path": [
+            "join",
+            "attend",
+            "attend",
+            "leave",
+            "join"
+          ]
+        }
+      },
+      {
+        "attended": 3,
+        "normal": {
+          "attended": 3,
+          "reward": 50,
+          "normal": true,
+          "path": [
+            "join",
+            "attend",
+            "attend",
+            "attend"
+          ]
+        },
+        "alternative": {
+          "attended": 3,
+          "reward": 50,
+          "normal": false,
+          "path": [
+            "join",
+            "attend",
+            "attend",
+            "attend",
+            "leave",
+            "join"
+          ]
+        }
+      },
+      {
+        "attended": 4,
+        "normal": {
+          "attended": 4,
+          "reward": 60,
+          "normal": true,
+          "path": [
+            "join",
+            "attend",
+            "attend",
+            "attend",
+            "attend"
+          ]
+        },
+        "alternative": {
+          "attended": 4,
+          "reward": 60,
+          "normal": false,
+          "path": [
+            "join",
+            "attend",
+            "attend",
+            "attend",
+            "attend",
+            "leave",
+            "join"
+          ]
+        }
+      },
+      {
+        "attended": 5,
+        "normal": {
+          "attended": 5,
+          "reward": 70,
+          "normal": true,
+          "path": [
+            "join",
+            "attend",
+            "attend",
+            "attend",
+            "attend",
+            "attend"
+          ]
+        },
+        "alternative": {
+          "attended": 5,
+          "reward": 70,
+          "normal": false,
+          "path": [
+            "join",
+            "attend",
+            "attend",
+            "attend",
+            "attend",
+            "attend",
+            "leave",
+            "join"
+          ]
+        }
+      },
+      {
+        "attended": 6,
+        "normal": {
+          "attended": 6,
+          "reward": 80,
+          "normal": true,
+          "path": [
+            "join",
+            "attend",
+            "attend",
+            "attend",
+            "attend",
+            "attend",
+            "attend"
+          ]
+        },
+        "alternative": null
+      },
+      {
+        "attended": 7,
+        "normal": {
+          "attended": 7,
+          "reward": 90,
+          "normal": true,
+          "path": [
+            "join",
+            "attend",
+            "attend",
+            "attend",
+            "attend",
+            "attend",
+            "attend",
+            "attend"
+          ]
+        },
+        "alternative": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+test_all_contribution_signatures (__main__.ClubReferenceChecks.test_all_contribution_signatures) ... ok
+test_depth_bound (__main__.ClubReferenceChecks.test_depth_bound) ... ok
+test_lifetime_ledger (__main__.ClubReferenceChecks.test_lifetime_ledger) ... ok
+test_paths_and_endpoints (__main__.ClubReferenceChecks.test_paths_and_endpoints) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.023s
+
+OK

@@ -1,0 +1,21 @@
+59a3ee9
+Python 3.11.18
+...................                                                      [100%]
+19 passed in 0.15s
+All checks passed!
+1 file already formatted
+club-attendance, depth=8, goldens=5
+  original rewards=[50, 90] maximum_gap=40 comparable_signatures=6
+  reference edit rewards=[50, 50] maximum_gap=0 comparable_signatures=6
+  0b7163f7cc1b8f9f7e4945ba0b075e244ac94c3ba4f91a96c96dce83736de503 examples/club-attendance/model.yaml
+  a7a5f854fcd372e150f28fc74a2be9d3099bb9bd840d0cc32445e2457a0d3cdf examples/club-attendance/contract.json
+quest-receipt, depth=8, goldens=3
+  original rewards=[15, 105] maximum_gap=90 comparable_signatures=1
+  reference edit rewards=[15, 15] maximum_gap=0 comparable_signatures=1
+  6b4e63593a0daf1fe0d7decaf9e428bce87d182aebf5d7955afb4fb324305804 examples/quest-receipt/model.yaml
+  3b61ee81dc8eaf4a2dd09e62e3f09f99275321a4d592fd497ce54fff4be98191 examples/quest-receipt/contract.json
+volunteer-points, depth=8, goldens=3
+  original rewards=[13, 13] maximum_gap=0 comparable_signatures=28
+  unmodified control rewards=[13, 13] maximum_gap=0 comparable_signatures=28
+  d340242f854a96add3b68102421a78fc0cd6a02a8ce590f8918725428df6a4c2 examples/volunteer-points/model.yaml
+  53bb1c0132b7d456fa2d7f154455ea4c7fc08adc84a9083ebfc810ee59fd1edf examples/volunteer-points/contract.json

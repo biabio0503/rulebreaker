@@ -10,5 +10,7 @@ export default defineConfig({
     proxy: { "/api": "http://127.0.0.1:8000" },
   },
   preview: { host: "127.0.0.1", port: 4173, strictPort: true },
-  test: { include: ["src/**/*.test.{ts,tsx}", "tests/unit/**/*.test.{ts,tsx}"] },
+  test: {
+    include: ["src/**/*.test.{ts,tsx}", "tests/unit/**/*.test.{ts,tsx}"],
+  },
 });

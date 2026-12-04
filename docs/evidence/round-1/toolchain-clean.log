@@ -1,0 +1,130 @@
++zsh:12> cd <CLEAN_TMP>
++zsh:13> UV_CACHE_DIR='<WORKTREE>/.uv-cache' '<WORKTREE>/.venv-bootstrap/bin/uv' sync --offline --locked --extra dev --python '<WORKTREE>/.python-interpreters/bin/python3.11'
+Using CPython 3.11.18 interpreter at: <WORKTREE>/.python-interpreters/bin/python3.11
+Creating virtual environment at: .venv
+Resolved 59 packages in 1ms
+   Building rulebreak @ file://<CLEAN_TMP>
+      Built rulebreak @ file://<CLEAN_TMP>
+Prepared 1 package in 321ms
+Installed 58 packages in 88ms
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + ast-serialize==0.13.1
+ + boolean-py==5.0
+ + cachecontrol==0.15.0
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + coverage==7.18.0
+ + cyclonedx-python-lib==11.14.0
+ + defusedxml==0.7.1
+ + fastapi==0.165.1
+ + filelock==4.3.2
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.29.0
+ + hypothesis==6.170.28
+ + idna==3.21
+ + iniconfig==2.3.1
+ + librt==0.17.0
+ + license-expression==30.4.4
+ + markdown-it-py==4.3.0
+ + mdurl==0.1.2
+ + msgpack==1.2.4
+ + mypy==2.4.1
+ + mypy-extensions==1.2.0
+ + opentelemetry-api==1.45.3
+ + packageurl-python==0.17.6
+ + packaging==26.4
+ + pathspec==1.1.1
+ + pip==26.3
+ + pip-api==0.0.35
+ + pip-audit==2.10.1
+ + pip-requirements-parser==32.0.1
+ + platformdirs==4.14.9
+ + pluggy==1.7.0
+ + py-serializable==2.2.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pyparsing==3.3.3
+ + pytest==9.2.0
+ + pytest-cov==7.1.0
+ + pyyaml==6.0.4
+ + requests==2.34.2
+ + rich==15.0.0
+ + ruff==0.17.6
+ + rulebreak==0.1.0 (from file://<CLEAN_TMP>)
+ + sortedcontainers==2.4.0
+ + starlette==1.10.0
+ + tomli==2.5.0
+ + tomli-w==1.2.0
+ + types-pyyaml==6.0.12.20261122
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
+ + uvicorn==0.55.0
++zsh:14> .venv/bin/python --version
+Python 3.11.18
++zsh:15> .venv/bin/python -m pip check
+WARNING: The directory '<HOME>/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+No broken requirements found.
++zsh:16> .venv/bin/python -m pytest -q
+.                                                                        [100%]
+1 passed in 0.48s
++zsh:17> .venv/bin/ruff check backend tests
+All checks passed!
++zsh:18> .venv/bin/ruff format --check backend tests
+2 files already formatted
++zsh:19> .venv/bin/mypy backend/rulebreak
+Success: no issues found in 1 source file
++zsh:20> cd frontend
++zsh:21> node --version
+v24.22.0
++zsh:22> npm --version
+11.19.1
++zsh:23> npm ci --offline --cache '<WORKTREE>/.npm-cache' --no-audit --no-fund
+
+added 144 packages in 727ms
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++zsh:24> npm run lint
+
+> rulebreak-ide@0.1.0 lint
+> eslint .
+
++zsh:25> npm run typecheck
+
+> rulebreak-ide@0.1.0 typecheck
+> tsc --noEmit
+
++zsh:26> npm test -- --run
+
+> rulebreak-ide@0.1.0 test
+> vitest --run
+
+
+ RUN  v5.0.3 <CLEAN_TMP>/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  11:48:39
+   Duration  167ms (import 73%, transform 21%, worker 4%, tests 1%)
+
++zsh:27> npm run build
+
+> rulebreak-ide@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.3 building client environment for production...
+transforming...
+✓ 2 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html  0.24 kB │ gzip: 0.17 kB
+
+✓ built in 14ms

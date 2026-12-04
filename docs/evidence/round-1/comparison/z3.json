@@ -1,0 +1,116 @@
+{
+  "z3_solver_package": "4.15.4.0",
+  "z3_engine": "4.15.4",
+  "depth": 8,
+  "checked_optimization_problems": 36,
+  "rows": [
+    {
+      "scope": "membership",
+      "attended": 0,
+      "normal": 0,
+      "alternative": 0
+    },
+    {
+      "scope": "membership",
+      "attended": 1,
+      "normal": 30,
+      "alternative": 30
+    },
+    {
+      "scope": "membership",
+      "attended": 2,
+      "normal": 40,
+      "alternative": 60
+    },
+    {
+      "scope": "membership",
+      "attended": 3,
+      "normal": 50,
+      "alternative": 90
+    },
+    {
+      "scope": "membership",
+      "attended": 4,
+      "normal": 60,
+      "alternative": 80
+    },
+    {
+      "scope": "membership",
+      "attended": 5,
+      "normal": 70,
+      "alternative": 90
+    },
+    {
+      "scope": "membership",
+      "attended": 6,
+      "normal": 80,
+      "alternative": null
+    },
+    {
+      "scope": "membership",
+      "attended": 7,
+      "normal": 90,
+      "alternative": null
+    },
+    {
+      "scope": "membership",
+      "attended": 8,
+      "normal": null,
+      "alternative": null
+    },
+    {
+      "scope": "lifetime",
+      "attended": 0,
+      "normal": 0,
+      "alternative": 0
+    },
+    {
+      "scope": "lifetime",
+      "attended": 1,
+      "normal": 30,
+      "alternative": 30
+    },
+    {
+      "scope": "lifetime",
+      "attended": 2,
+      "normal": 40,
+      "alternative": 40
+    },
+    {
+      "scope": "lifetime",
+      "attended": 3,
+      "normal": 50,
+      "alternative": 50
+    },
+    {
+      "scope": "lifetime",
+      "attended": 4,
+      "normal": 60,
+      "alternative": 60
+    },
+    {
+      "scope": "lifetime",
+      "attended": 5,
+      "normal": 70,
+      "alternative": 70
+    },
+    {
+      "scope": "lifetime",
+      "attended": 6,
+      "normal": 80,
+      "alternative": null
+    },
+    {
+      "scope": "lifetime",
+      "attended": 7,
+      "normal": 90,
+      "alternative": null
+    },
+    {
+      "scope": "lifetime",
+      "attended": 8,
+      "normal": null,
+      "alternative": null
+    }
+  ]
+}
