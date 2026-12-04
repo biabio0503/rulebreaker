@@ -207,6 +207,7 @@ class _Machine:
         self.choices = self.edition.choices if self.edition else self.checks.choices
         self.coverage = self.edition.coverage if self.edition else self.checks.coverage
         self.permission_return = False
+        self.denial_site: str | int | None = None
         self.unaligned = False
         self.remaining_evidence = MAX_EVIDENCE_CELLS
         self.count_execution = False
@@ -257,6 +258,13 @@ class _Machine:
                     diff, world[0], world[1], cs, rs
                 ):
                     diff = None
+                self.denial_site = None
+                if diff and diff.observed.get("edition_requirement"):
+                    self.denial_site = (
+                        self.edition.r.rejection_site(rs)
+                        if cs.allowed
+                        else self.c.rejection_site(cs)
+                    )
                 admitted = cs if cs.allowed else rs
                 initial = self.c.initial if cs.allowed else self.edition.r.initial
                 self.permission_return = (
@@ -457,6 +465,8 @@ def verify_semantic(
     # Keep only a lightweight BFS endpoint for each supplemental proof. Attach it
     # after primary findings, so optional frames never displace another obligation.
     alternatives: dict[str, tuple[SemanticWitness, int, Choice]] = {}
+    first_denials: dict[str, str | int] = {}
+    other_denials: dict[str, tuple[SemanticWitness, int, Choice]] = {}
 
     def check_time() -> None:
         if cancelled and cancelled():
@@ -467,8 +477,13 @@ def verify_semantic(
     def finish(
         status: Status, reason: str, extent: SearchExtent = "partial"
     ) -> SemanticResult:
-        for key, (w, node, choice) in alternatives.items():
+        retained = {
+            (w.property_id, node, choice) for w, node, choice in alternatives.values()
+        }
+        for key, (w, node, choice) in (alternatives | other_denials).items():
             try:
+                if key in other_denials and (w.property_id, node, choice) in retained:
+                    continue
                 check_time()
                 history = _path(parents, node) + [choice]
                 # The independent-writers option can already have kept this path.
@@ -569,6 +584,12 @@ def verify_semantic(
                 if machine.edition and w.kind == "permission" and extra is not None:
                     move = extra.candidate
                     key = f"{key}:{move.action}:{move.actor}:{w.actual}"
+                    # The same forbidden choice may fail at a different guard
+                    # conjunct. Keep its first distinct explanation after the
+                    # existing primary and supplemental evidence.
+                    site = machine.denial_site
+                    if site is not None and first_denials.setdefault(key, site) != site:
+                        other_denials.setdefault("denial:" + key, (w, node, extra))
                 if machine.edition and w.kind == "outcome":
                     key = f"{key}:{w.actor}"
                 first = found.get(key)
