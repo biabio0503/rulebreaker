@@ -78,3 +78,7 @@ Python 3.11.18: .venv/bin/pytest -q tests/test_examples.py tests/test_toolchain.
 ## Round 4 · API 및 worker 통합 gate
 - 실제 Uvicorn loopback에서 3개 사례 생성/재조회와 AST/YAML/SHA256 일치 확인. SQLite 충돌·롤백·재시작, 취소·작업자 종료, 불완전 결과 상태 처리에 관한 8개 테스트 통과. 설치된 wheel에 담긴 사례를 새 환경에서 읽었다. docs/evidence/round-4/{api.md,versions-jobs.log}.
 - 자식 프로세스 완료 기록 직전에도 deadline을 확인하도록 수정한 후 회귀했다. T-04 및 FR-001 VERIFIED. 라이선스 결정 보류. 전체 3/24 필수 요구사항, 5/15 작업 VERIFIED.
+
+## Round 6 · 재현, 축소 및 규칙 관계
+- 정확한 원본 경로와 최고 정상 보상을 재검증하고, 같은 기여도에서 한 번의 행동 삭제로 더 줄일 수 없는 경로를 계산했다. 동아리 예제에서는 8단계/40점 격차에서 6단계/20점 격차로 줄었다. 정상·대안 경로별 보상 효과 합계와 순차 삭제 조건을 검사했다.
+- graph/replay 수용 테스트: docs/evidence/round-6/acceptance.log. 원본 해시 불일치, partial baseline, AST edge/source 위치 포함. T-06, ALG-003 VERIFIED. 전체 4/24 필수 요구사항, 6/15 작업 VERIFIED.

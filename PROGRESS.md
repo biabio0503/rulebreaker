@@ -42,8 +42,8 @@
 | T-03 | P0 | VERIFIED | backend/rulebreak/engine/ | round-3/engine.log, core-regression.log | T-05 |
 | T-04 | P0 | VERIFIED | backend/rulebreak/{api,storage,worker}/ | round-4/api.md, versions-jobs.log | T-09 |
 | T-05 | P0 | VERIFIED | backend/rulebreak/search/ | round-5/differential.log, perf-smoke.log | T-06 |
-| T-06 | P1 | IN_PROGRESS | replay and graph contract | tests/test_search_oracle.py | reduction and blame |
-| T-07 | P0 | TODO | — | — | T-05 T-06 |
+| T-06 | P1 | VERIFIED | backend/rulebreak/{blame,graph}/ | round-6/acceptance.log | T-07 |
+| T-07 | P0 | IN_PROGRESS | tests/test_patch.py | independent metrics pending | synthesize and compare |
 | T-08 | P0 | TODO | — | — | T-07 |
 | T-09 | P1 | IN_PROGRESS | frontend/src | frontend/tests/e2e | 실제 브라우저 |
 | T-10 | P1 | TODO | — | — | T-02 T-03 T-09 |
