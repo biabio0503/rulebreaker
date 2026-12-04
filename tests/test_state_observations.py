@@ -224,3 +224,59 @@ def test_optional_truncation_is_separate_from_contract_extent(monkeypatch, cap, 
         baseline.reason,
         baseline.search_extent,
     )
+
+
+def test_search_releases_prior_steps_before_the_first_required_difference(monkeypatch):
+    import weakref
+
+    from rulebreak.engine import Engine, Step
+
+    class TrackedStep(Step):
+        pass
+
+    # A row of admitted no-ops precedes the only required permission split.
+    # Sample live candidate steps at that split, before its proof or optional reads.
+    actions = [assign(f"keep{i}", "x", "x") for i in range(8)]
+    c = game([*actions, assign("split", "x", 1)], {"x": 0})
+    r = game([*actions, assign("split", "x", 1, guard=False)], {"x": 0})
+    original = Engine.step
+    earlier = []
+    live_at_split = []
+
+    def track(engine, state, move):
+        step = original(engine, state, move)
+        if engine.compiled is c and not live_at_split:
+            if move.action == "split":
+                live_at_split.append(sum(ref() is not None for ref in earlier))
+            else:
+                step = TrackedStep(
+                    step.before,
+                    step.after,
+                    step.move,
+                    step.allowed,
+                    step.reason,
+                    step.detail,
+                    step.guard,
+                    step.effects,
+                )
+                earlier.append(weakref.ref(step))
+        return step
+
+    monkeypatch.setattr(Engine, "step", track)
+    result = compare(c, r, reference_policy={"required": ["permission"]})
+    assert result.witness.property_id == "permission"
+    assert len(earlier) == 8 and live_at_split == [0]
+    assert [o.field for o in result.state_observations] == ["x"]
+
+
+@pytest.mark.parametrize("limit, expected", [(1, []), (2, ["n"])])
+def test_observations_stop_at_the_last_completed_choice(limit, expected):
+    actions = [assign("a", "n", 0), assign("b", "n", 2), assign("c", "z", 2)]
+    r = game(
+        [assign(k, f, 0) for k, f in [("a", "n"), ("b", "n"), ("c", "z")]],
+        {"n": 0, "z": 0},
+    )
+    c = game(actions, {"n": 0, "z": 0})
+    result = compare(c, r, bounds={"transitions": limit})
+    assert result.transitions == limit and result.reason == "transition_limit"
+    assert [item.field for item in result.state_observations] == expected

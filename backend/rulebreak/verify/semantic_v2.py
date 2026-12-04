@@ -196,8 +196,6 @@ class _Machine:
             if reference
             else None
         )
-        self.steps: tuple[Step, Step] | None = None
-        self.keep_steps = request.state_observation_mode != "off"
         self.attribution: EditionAttribution | None = None
         self.like_named = not any(
             k != v
@@ -245,8 +243,6 @@ class _Machine:
             rs = self.edition.r.step(world[1], ch.reference)
             if rs.reason == "EVALUATION_ERROR":
                 raise ValueError("Reference transition evaluation failed: " + rs.detail)
-            if self.keep_steps:
-                self.steps = cs, rs
             self.coverage["permissions"] += 1
             if cs.allowed != rs.allowed:
                 diff = self.edition.difference(
@@ -518,9 +514,14 @@ def verify_semantic(
                 observer = StateObserver(
                     machine.edition, request.state_observation_mode
                 )
-                for edge in observed_edges:
-                    check_time()
-                    observer.inspect(*edge)
+                observer.inspect_prefix(
+                    worlds,
+                    parents,
+                    completed,
+                    machine.snapshot_cells,
+                    MAX_EVIDENCE_CELLS,
+                    check_time,
+                )
                 check_time()
             except _Cutoff as stop:
                 observation_limits.add(str(stop))
@@ -556,10 +557,8 @@ def verify_semantic(
             else [],
         )
 
-    # Buffer already executed, admitted edges. Field selection runs after all
-    # contract proofs, with only the original deadline's remaining time.
-    observed_edges: list[tuple[int, Choice, Step, Step, int | None]] = []
-    diagnostic_cells = MAX_EVIDENCE_CELLS
+    # Count only choices whose contract check and primary save both completed.
+    completed = 0
     observation_limits: set[str] = set()
     inputs_bound = False
     try:
@@ -687,26 +686,11 @@ def verify_semantic(
                 attempts += 1
                 after, matches = machine.step(world, choice)
                 save(matches, node, choice)
-                dest = ids.get(after) if after is not None else None
-                if machine.steps and "retention_limit" not in observation_limits:
-                    cs, rs = machine.steps
-                    if cs.allowed or rs.allowed:
-                        cost = (
-                            machine.snapshot_cells
-                            + 8 * (len(cs.effects) + len(rs.effects))
-                            + 8
-                        )
-                        if cost > diagnostic_cells:
-                            observation_limits.add("retention_limit")
-                        else:
-                            diagnostic_cells -= cost
-                            new_node = (
-                                nstates if dest is None and after is not None else None
-                            )
-                            observed_edges.append((node, choice, cs, rs, new_node))
+                completed = attempts
                 if after is None:
                     continue
                 legal = True
+                dest = ids.get(after)
                 if dest is None:
                     if nstates >= bounds.states:
                         raise _Cutoff("state_limit")

@@ -10,7 +10,7 @@ from rulebreak.dsl.expressions import Expr, Scalar
 from rulebreak.dsl.schema import ContributionEffect, RewardEffect
 from rulebreak.engine import Engine, State, Step
 
-from .board_types import BoardMove, Choice, precise
+from .board_types import BoardMove, Choice, World, precise
 from .semantic_reference import EditionCheck
 from .semantic_types import StateObservation
 
@@ -145,6 +145,45 @@ class StateObserver:
         self.seen_difference: set[int] = set()
         if not self.focused:
             self.inspect(0, None, None, None)
+
+    def inspect_prefix(
+        self,
+        worlds: list[World],
+        parents: list[tuple[int, Choice] | None],
+        completed: int,
+        snapshot_cells: int,
+        remaining_cells: int,
+        check_time: Callable[[], None],
+    ) -> None:
+        """Recreate only completed edition steps, after retaining contract evidence."""
+        # BFS expands the same choices in order at every edition node. Nodes at
+        # the depth horizon are last and have no attempts. The queue, its parent
+        # edges and one prefix length therefore identify every completed choice,
+        # including a partial last row. No successors are enqueued here.
+        choices = self.e.choices
+        next_child = 1
+        for index in range(completed):
+            check_time()
+            node, slot = divmod(index, len(choices))
+            choice = choices[slot]
+            candidate, reference, _ = worlds[node]
+            assert reference is not None and choice.reference is not None
+            cs = self.e.c.step(candidate, choice.candidate)
+            rs = self.e.r.step(reference, choice.reference)
+            if not (cs.allowed or rs.allowed):
+                continue
+            remaining_cells -= (
+                snapshot_cells + 8 * (len(cs.effects) + len(rs.effects)) + 8
+            )
+            if remaining_cells < 0:
+                self.limits.add("retention_limit")
+                break
+            child = None
+            if next_child < len(parents) and parents[next_child] == (node, choice):
+                child = next_child
+                next_child += 1
+            check_time()
+            self.inspect(node, choice, cs, rs, child)
 
     def inspect(
         self,
