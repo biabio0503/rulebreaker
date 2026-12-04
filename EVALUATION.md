@@ -185,3 +185,7 @@ Python 3.11.18: .venv/bin/pytest -q tests/test_examples.py tests/test_toolchain.
 ## Round 20 · 저장 직후 Simulator 이동
 
 커밋 `7c5ff18`의 첫 GitHub Linux 실행은 Python·빌드·라이선스 검사를 통과했고 브라우저 27/28개가 통과했다. 1440px 오델로 시나리오에서 저장 직후 Simulator의 행동 선택기를 찾지 못해 45초에 실패했다. 동일 버전의 저장 응답 뒤 별도 GET이 발생하는 회귀를 로컬 Chromium에서 재현했다. 응답으로 이미 받은 불변 revision을 프로젝트·revision ID로 확인해 재사용하고 저장 직후 탐색 버튼이 다시 비활성화되는 구간을 없앴다. 시간 한도와 기존 시나리오는 유지했다. 새 네트워크 회귀와 두 보드게임 시나리오를 1280·1440에서 3회씩 실행한 18/18개가 통과했다. [첫 Linux 실행](https://github.com/biabio0503/rulebreaker/actions/runs/47279955152) · [회귀 테스트](frontend/tests/e2e/save-navigation.spec.ts)
+
+수정 커밋 `76da36baa274ca14e113f38d2318392c6e3ee6fa`의 GitHub Linux 로그에서 Python 323개, Vitest 4개, 실제 Chromium 30개 통과를 확인했다. 타입 검사·빌드·외부 라이선스 원문·배포 고지·소스 ZIP 감사도 통과했다. 별도 macOS 디렉터리에서 해당 커밋의 ZIP을 풀고 새 가상환경과 `npm ci`로 설치했다. Python 323개, Vitest 4개, Chromium 30개(51.2초)가 통과했다. 호스트의 인터프리터·패키지 및 브라우저 다운로드 캐시를 재사용했다. 소스 ZIP은 Git 항목 1,032개와 일치했으며 감사 지적은 0건이었다. SHA-256은 `500e2a7b65cc58368c178c2058124e8b8d3f06bf9578519cd228a879fcee96cb`다. [성공한 Linux 실행](https://github.com/biabio0503/rulebreaker/actions/runs/47280974946)
+
+별도 설치의 sdist 검사에 앞선 커밋에서 빌드한 산출물을 주었을 때 README 불일치를 검출했다. 같은 ZIP 원본으로 wheel과 sdist를 새로 빌드해 MIT 메타데이터와 고지 원문이 모두 일치함을 확인했다. 프런트엔드 번들의 7개 패키지 및 2개 빌드 도구 고지도 통과했다. 새 게임의 봉인은 유지했다. 고정 100건의 탐지 상한과 미충족 지표는 [목표 및 근거](GOAL.md)를 따른다.

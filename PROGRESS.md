@@ -114,3 +114,7 @@ Round 1 gate: Python 3.11.18의 사례·스키마·설치 테스트 20 passed. n
 ## 최신 체크포인트 · 제품 9e6c796
 
 자연어 단일 절 6/20, 보드게임 기준 제공 수정 92/100, 단독 수정 11/100을 별도 재현했다. 기존 채점기와 네 경고가 인정하는 원인 재현은 최대 37/100이다. 정상 변형을 결함으로 단정하는 비교 모드의 위험과 정상 경로 미보존 후보의 증거도 저장했다. 사용자 흐름·라이선스·새 설치를 확인했고 개발 게이트 미달로 봉인 세트는 열지 않았다. 다음 실행과 증거는 [ITERATIONS](ITERATIONS.md) 및 [Round 19](EVALUATION.md)에 있다.
+
+## 보드게임 제출 후보 · 제품 76da36b
+
+저장 직후 화면 전환 회귀를 수정한 제품에서 GitHub Linux와 소스 ZIP을 새로 설치한 macOS 모두 Python 323개, Vitest 4개, Chromium 30개가 통과했다. 고정 탐지 성능과 개발 게이트는 앞의 판정대로 차단 상태다. 다음 세션의 재실행 명령과 조건은 [반복 기록](ITERATIONS.md)에 있다. [원격 CI](https://github.com/biabio0503/rulebreaker/actions/runs/47280974946) · [배포 파일 검사](EVALUATION.md)
