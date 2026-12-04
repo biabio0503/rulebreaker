@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from pydantic import Field
 
@@ -170,6 +170,16 @@ def hunt_wire(hunt: Hunt, engine: Engine) -> dict[str, Any]:
         "comparable": hunt.comparable,
         "missing_baseline": hunt.missing_baseline,
         "pairs": pairs,
+        "progress_findings": [
+            {
+                "kind": f.kind,
+                "rule": f.rule,
+                "locations": list(f.locations),
+                "loop_start": f.loop_start,
+                "moves": [wire_move(m).model_dump() for m in f.moves],
+            }
+            for f in hunt.progress_findings
+        ],
         "violations": [
             {"rule_id": key, "moves": [wire_move(m).model_dump() for m in moves]}
             for key, moves in hunt.violations.items()
@@ -252,6 +262,14 @@ class ViolationDTO(DTO):
     moves: list[GoldenStep]
 
 
+class ProgressDTO(DTO):
+    kind: Literal["deadlock", "closed_cycle"]
+    rule: str
+    moves: list[GoldenStep]
+    locations: list[str]
+    loop_start: int | None
+
+
 class HuntEvidence(DTO):
     status: str
     cutoff: str | None
@@ -264,6 +282,7 @@ class HuntEvidence(DTO):
     missing_baseline: int
     pairs: list[PairDTO]
     violations: list[ViolationDTO]
+    progress_findings: list[ProgressDTO] = Field(default_factory=list)
 
 
 class EditDTO(DTO):

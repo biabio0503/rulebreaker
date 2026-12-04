@@ -12,6 +12,8 @@ from typing import Literal
 from rulebreak.dsl.expressions import Scalar
 from rulebreak.engine import Engine, Move, State
 
+from .progress import ForcedEdge, ProgressFinding, forced_cycle
+
 
 @dataclass(frozen=True, slots=True)
 class Bounds:
@@ -107,6 +109,7 @@ class Hunt:
     pairs: tuple[Pair, ...]
     violations: dict[str, tuple[Move, ...]]
     baselines: dict[Signature, Witness] = field(repr=False)
+    progress_findings: tuple[ProgressFinding, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -136,6 +139,15 @@ class Exploration:
         self.normal: dict[Signature, Witness] = {}
         self.other: dict[Signature, Witness] = {}
         self.violations: dict[str, tuple[Move, ...]] = {}
+        terminal = engine.compiled.expressions[("terminal",)]
+        # A state-independent false endpoint denotes an open-ended activity.
+        # Constant predicate errors must still surface through the bounded run.
+        try:
+            self.check_progress = bool(terminal.refs) or bool(terminal.evaluate({}))
+        except ValueError:
+            self.check_progress = True
+        self.forced: dict[State, ForcedEdge] = {}
+        self.progress: dict[str, ProgressFinding] = {}
         self.depth = 0
         self.cutoff: str | None = None
 
@@ -162,12 +174,23 @@ class Exploration:
         return self.cutoff is not None
 
     def expand(self, node: Node) -> None:
+        first: ForcedEdge | None = None
+        branching = False
+        accepted = False
+        incomplete = False
         for move in self.engine.moves:
             if self.interrupted():
                 return
             step = self.engine.step(node.state, move)
             if not step.allowed:
+                incomplete |= step.reason == "EVALUATION_ERROR"
                 continue
+            accepted = True
+            if self.check_progress and not branching:
+                if first is None:
+                    first = ForcedEdge(step.after, move, node.moves)
+                elif first.after != step.after:
+                    branching = True
             prefix = (
                 None
                 if node.policy_prefix is None
@@ -194,16 +217,36 @@ class Exploration:
             self.seen.add(key)
             self.queue.append(child)
 
+        if self.check_progress and incomplete:
+            self.cutoff = "PREDICATE_ERROR"
+            return
+        if first is not None and not branching:
+            self.forced.setdefault(node.state, first)
+        if (
+            self.check_progress
+            and not accepted
+            and "deadlock" not in self.progress
+            # Some actors may have no declared moves. Check every actor view.
+            and not all(self.engine.terminal(node.state, a) for a in self.engine.actors)
+        ):
+            self.progress["deadlock"] = ProgressFinding(
+                "deadlock", "terminal", node.moves, ("terminal",)
+            )
+
     def run(self) -> Hunt:
         while self.queue and not self.interrupted():
             node = self.queue.popleft()
             try:
                 self.observe(node)
+                if len(node.moves) < self.bounds.depth:
+                    self.expand(node)
             except ValueError:
                 self.cutoff = "PREDICATE_ERROR"
                 break
-            if len(node.moves) < self.bounds.depth:
-                self.expand(node)
+        if self.forced and not self.interrupted():
+            cycle = forced_cycle(self.forced, self.bounds.depth, self.interrupted)
+            if cycle:
+                self.progress["closed_cycle"] = cycle
         comparable = self.normal.keys() & self.other.keys()
         pairs = []
         for key in comparable:
@@ -235,6 +278,7 @@ class Exploration:
             tuple(pairs),
             self.violations,
             self.normal,
+            tuple(self.progress.values()),
         )
 
 

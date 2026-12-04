@@ -38,12 +38,21 @@ class RepairSummary(Record):
     on_frontier: bool
 
 
+class ProgressSummary(Record):
+    kind: Literal["deadlock", "closed_cycle"]
+    rule: str
+    locations: list[str]
+    moves: list[RecordedMove]
+    loop_start: int | None
+
+
 class Summary(Record):
     visited: int | None = None
     comparable: int | None = None
     pair_count: int | None = None
     max_gap: int | None = None
     violation_count: int | None = None
+    progress_findings: list[ProgressSummary] = Field(default_factory=list)
     verdict: str | None = None
     golden_passes: int | None = None
     golden_total: int | None = None

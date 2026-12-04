@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api, one, type Job } from "../api/client";
 import { isRunning, readHunt } from "../api/hunt";
+import { FindingReplay } from "../components/FindingReplay";
 import { ledger } from "../components/Trace";
 import {
   Badge,
@@ -235,15 +236,51 @@ export default function Hunter({
           >
             {data.violations.length ? (
               data.violations.map((v) => (
-                <p className="inset" key={v.rule_id}>
-                  {v.rule_id} · {v.moves.map((m) => m.action).join(" → ")}
-                </p>
+                <div className="inset" key={job?.id + v.rule_id}>
+                  <strong>{v.rule_id}</strong>
+                  <p>
+                    <code>
+                      {String(
+                        revision.ast.invariants?.[
+                          Number(v.rule_id.split(".").at(-1))
+                        ] ?? "",
+                      )}
+                    </code>
+                  </p>
+                  <p>
+                    {v.moves.map((m) => m.action).join(" → ") || "초기 상태"}
+                  </p>
+                  <FindingReplay revisionId={revision.id} moves={v.moves} />
+                </div>
               ))
             ) : (
               <p className="inset muted">
                 조사한 상태에서 위반이 발견되지 않았습니다.
               </p>
             )}
+          </Panel>
+        )}
+        {!!data?.progress_findings?.length && (
+          <Panel title="게임 진행 경고">
+            {data.progress_findings.map((f) => (
+              <div className="inset" key={job?.id + f.kind}>
+                <strong>
+                  {f.kind === "deadlock" ? "교착 상태" : "탈출할 수 없는 순환"}
+                </strong>
+                <p>
+                  {f.kind === "deadlock"
+                    ? "종료 조건을 충족하지 않은 상태에서 실행 가능한 행동이 없습니다."
+                    : "표시된 순환에서 가능한 모든 행동은 같은 다음 상태로 이어집니다."}
+                </p>
+                <p>
+                  {f.moves
+                    .map((m, i) => (i === f.loop_start ? "↻ " : "") + m.action)
+                    .join(" → ") || "초기 상태"}
+                </p>
+                <code>{f.locations.join(", ")}</code>
+                <FindingReplay revisionId={revision.id} moves={f.moves} />
+              </div>
+            ))}
           </Panel>
         )}
       </main>

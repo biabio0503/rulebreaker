@@ -116,6 +116,11 @@ class Engine:
         env = self._env(self.snapshot(state, actor))
         return bool(self.compiled.expressions[("endpoint",)].evaluate(env))
 
+    def terminal(self, state: State, actor: str) -> bool:
+        """Evaluate the declared terminal condition for one actor."""
+        env = self._env(self.snapshot(state, actor))
+        return bool(self.compiled.expressions[("terminal",)].evaluate(env))
+
     def invariants(self, state: State) -> tuple[str, ...]:
         """List violated stable actor/constraint IDs; evaluation errors propagate."""
         violations = []

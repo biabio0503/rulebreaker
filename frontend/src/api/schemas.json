@@ -1248,6 +1248,13 @@
             },
             "type": "array",
             "title": "Violations"
+          },
+          "progress_findings": {
+            "items": {
+              "$ref": "#/components/schemas/ProgressDTO"
+            },
+            "type": "array",
+            "title": "Progress Findings"
           }
         },
         "additionalProperties": false,
@@ -2120,6 +2127,108 @@
           "hunt_id"
         ],
         "title": "PatchRequest"
+      },
+      "ProgressDTO": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "deadlock",
+              "closed_cycle"
+            ],
+            "title": "Kind"
+          },
+          "rule": {
+            "type": "string",
+            "title": "Rule"
+          },
+          "moves": {
+            "items": {
+              "$ref": "#/components/schemas/GoldenStep"
+            },
+            "type": "array",
+            "title": "Moves"
+          },
+          "locations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Locations"
+          },
+          "loop_start": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loop Start"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "rule",
+          "moves",
+          "locations",
+          "loop_start"
+        ],
+        "title": "ProgressDTO"
+      },
+      "ProgressSummary": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "deadlock",
+              "closed_cycle"
+            ],
+            "title": "Kind"
+          },
+          "rule": {
+            "type": "string",
+            "title": "Rule"
+          },
+          "locations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Locations"
+          },
+          "moves": {
+            "items": {
+              "$ref": "#/components/schemas/RecordedMove"
+            },
+            "type": "array",
+            "title": "Moves"
+          },
+          "loop_start": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loop Start"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "rule",
+          "locations",
+          "moves",
+          "loop_start"
+        ],
+        "title": "ProgressSummary"
       },
       "Project": {
         "properties": {
@@ -3171,6 +3280,13 @@
               }
             ],
             "title": "Violation Count"
+          },
+          "progress_findings": {
+            "items": {
+              "$ref": "#/components/schemas/ProgressSummary"
+            },
+            "type": "array",
+            "title": "Progress Findings"
           },
           "verdict": {
             "anyOf": [

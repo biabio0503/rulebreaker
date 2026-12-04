@@ -124,6 +124,8 @@ def verify(
     if fresh.violations:
         failures.append("INVARIANT_VIOLATION")
     unknown = []
+    if fresh.progress_findings:
+        unknown.append("TERMINATION_REQUIRES_REVIEW")
     if fresh.status != "COMPLETE":
         unknown.append(fresh.cutoff or "INCOMPLETE_SEARCH")
     if not fresh.comparable or not baseline.comparable or fresh.missing_baseline:

@@ -32,6 +32,7 @@ def summarize(kind: str, data: dict[str, Any] | None) -> Summary:
             pair_count=len(pairs),
             max_gap=gap,
             violation_count=len(data["violations"]),
+            progress_findings=data.get("progress_findings", []),
             search_status=data["status"],
             witnesses=[
                 WitnessSummary(
@@ -157,6 +158,9 @@ def _summary_lines(summary: Summary) -> list[str]:
         value = getattr(summary, key)
         if value is not None:
             lines.append(f"- {label} · {value}")
+    for finding in summary.progress_findings:
+        path = " → ".join(m.action for m in finding.moves) or "initial"
+        lines.append(f"- {finding.kind} · {path} · {', '.join(finding.locations)}")
     for w in summary.witnesses:
         lines.extend(
             [

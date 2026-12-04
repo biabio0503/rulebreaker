@@ -816,6 +816,8 @@ export interface components {
             missing_baseline: number;
             /** Pairs */
             pairs: components["schemas"]["PairDTO"][];
+            /** Progress Findings */
+            progress_findings?: components["schemas"]["ProgressDTO"][];
             /** Revision Hash */
             revision_hash: string;
             /** Status */
@@ -1076,6 +1078,38 @@ export interface components {
             max_candidates: number;
             /** Revision Id */
             revision_id: string;
+        };
+        /** ProgressDTO */
+        ProgressDTO: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "deadlock" | "closed_cycle";
+            /** Locations */
+            locations: string[];
+            /** Loop Start */
+            loop_start: number | null;
+            /** Moves */
+            moves: components["schemas"]["GoldenStep"][];
+            /** Rule */
+            rule: string;
+        };
+        /** ProgressSummary */
+        ProgressSummary: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "deadlock" | "closed_cycle";
+            /** Locations */
+            locations: string[];
+            /** Loop Start */
+            loop_start: number | null;
+            /** Moves */
+            moves: components["schemas"]["RecordedMove"][];
+            /** Rule */
+            rule: string;
         };
         /** Project */
         Project: {
@@ -1406,6 +1440,8 @@ export interface components {
             max_gap?: number | null;
             /** Pair Count */
             pair_count?: number | null;
+            /** Progress Findings */
+            progress_findings?: components["schemas"]["ProgressSummary"][];
             /** Reasons */
             reasons?: string[];
             /** Search Status */
