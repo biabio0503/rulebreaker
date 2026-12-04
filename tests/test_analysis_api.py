@@ -4,7 +4,6 @@ import time
 
 import pytest
 from fastapi.testclient import TestClient
-
 from rulebreak.api.main import create_app
 
 

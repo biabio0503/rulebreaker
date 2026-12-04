@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 
 import pytest
-
 from rulebreak.dsl.compiler import compile_model
 from rulebreak.engine import Engine
 from rulebreak.search import Bounds, run_hunt

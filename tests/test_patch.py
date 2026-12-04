@@ -5,7 +5,6 @@ from pathlib import Path
 
 import pytest
 import yaml
-
 from rulebreak.dsl.compiler import compile_model
 from rulebreak.engine import Engine
 from rulebreak.patch import GoldenCase, synthesize

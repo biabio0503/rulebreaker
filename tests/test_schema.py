@@ -2,7 +2,6 @@
 
 import pytest
 from pydantic import ValidationError
-
 from rulebreak.dsl.schema import Action, EnumField, IntField, Range
 
 
@@ -38,7 +37,6 @@ def test_shipped_yaml_conforms_to_model_schema(case):
     from pathlib import Path
 
     import yaml
-
     from rulebreak.dsl.schema import Model
 
     path = Path(__file__).resolve().parents[1] / "examples" / case / "model.yaml"

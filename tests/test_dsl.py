@@ -6,7 +6,6 @@ import pytest
 import yaml
 from hypothesis import given
 from hypothesis import strategies as st
-
 from rulebreak.dsl.compiler import CompileError, compile_model
 
 SOURCE = (Path(__file__).parents[1] / "examples/club-attendance/model.yaml").read_text()

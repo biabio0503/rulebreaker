@@ -3,7 +3,6 @@
 from dataclasses import replace
 
 import yaml
-
 from rulebreak.dsl.compiler import compile_model
 from rulebreak.engine import Engine
 from rulebreak.search import Bounds, run_hunt

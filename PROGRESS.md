@@ -1,37 +1,35 @@
 # PROGRESS.md — 현재 상태 (2026-12-04 KST)
-## Baseline / 다음 작업
-대상: https://github.com/biabio0503/rulebreaker (public, push 허용). 분석한 main commit `1b87a91499bc25d311129ee84b4f4f388872f46c` (Initial commit), root README.md만 존재. 다른 branch 없음 확인. 이 시점에 제품 코드, lock, CI, test, fixture, LICENSE, 배포, screenshot 없음. 기존 README는 제목만. 이번 문서 작성은 제품 개발 상태와 별도. 이 문단은 원격 초기 조사 기록이다. 현재 상태는 아래 세션 기록과 추적표에 반영한다.
-다음 작업: **T-01** — 새 작업 브랜치 생성/현재 git 확인, tooling 및 synthetic fixture/golden 계약, 첫 실행. T-02 이후 T-03/T-04 병렬 가능. 실제 로컬 git/worktree와 환경은 아직 확인 불가.
-상태: TODO(시작 전), IN_PROGRESS, IMPLEMENTED(코드는 있으나 미검증), VERIFIED(acceptance 전부 검증), BLOCKED(외부 차단), FAILED(구현/검증 실패). 상태 변경은 코드/실행 evidence 기반. 상태만 바꿔 완료 금지.
-- 필수 기능 구현율 = (IMPLEMENTED + VERIFIED 상태 필수 ID) / 24 = 0/24=0%. 검증률 = VERIFIED / 24 = 0%. Required tasks verified = 0/15=0%. Optional separately. BLOCKED/FAILED는 verified에서 제외; 구현 파일 일부 존재해도 acceptance 미충족이면 IN_PROGRESS/FAILED.
-- 테스트 실행: 없음 (코드·환경 없음). 제품 평가 A/B/C NE. 문서 검토는 제품 점수에 미포함. 
-## 요구사항 상태 / 추적 (실제 code/test 경로는 구현 후 채움)
+## 현재 상태
+로컬 codex/dev의 관리 기준은 main 59a3ee9에서 시작했다. 엔진·탐색·패치·검증과 저장 API, Studio/Simulator/Hunter/Replay의 실제 브라우저 검증을 마쳤다. 현재 VERIFIED는 필수 요구사항 10/24, 필수 작업 10/15다. T-10, T-12 진행 중. SEC-002의 프로젝트 라이선스는 소유자가 보류했다. 확인한 세부 근거는 각 행과 EVALUATION.md에 있다.
+
+## 요구사항 상태 / 추적
+코어 경로는 backend/rulebreak/, 테스트는 tests/와 frontend/tests/e2e/, round 경로는 docs/evidence/ 기준.
 | ID | Priority | Tasks | State | Code | Test executed | Evidence |
 |---|---|---|---|---|---|---|
-| FR-001 | P0 | T-04 | TODO | — | — | — |
-| FR-002 | P0 | T-02 T-09 | TODO | — | — | — |
-| FR-003 | P1 | T-10 | TODO | — | — | — |
+| FR-001 | P0 | T-04 | VERIFIED | api/main.py, storage/store.py | tests/test_versions.py | round-4/api.md |
+| FR-002 | P0 | T-02 T-09 | VERIFIED | frontend/src/screens/Studio.tsx, dsl/ | tests/test_dsl.py, studio.spec.ts | round-2, round-9 |
+| FR-003 | P1 | T-10 | IN_PROGRESS | drafts/, Studio DraftPanel | test_draft.py, draft.spec.ts | round-10 |
 | FR-004 | P0 | T-03 T-11 | VERIFIED | engine · round-3, round-11 | core + integration | docs/evidence/ |
 | FR-005 | P0 | T-05 T-11 | VERIFIED | search · round-5, round-11 | core + integration | docs/evidence/ |
 | FR-006 | P0 | T-06 T-11 | VERIFIED | blame · round-6, round-11 | core + integration | docs/evidence/ |
-| FR-007 | P1 | T-06 T-12 | TODO | — | — | — |
-| FR-008 | P0 | T-07 T-12 | TODO | — | — | — |
-| FR-009 | P0 | T-08 T-12 | TODO | — | — | — |
-| FR-010 | P1 | T-04 T-12 | TODO | — | — | — |
+| FR-007 | P1 | T-06 T-12 | IN_PROGRESS | graph/, api/analysis.py | test_graph.py | round-6 |
+| FR-008 | P0 | T-07 T-12 | IN_PROGRESS | patch/, api/analysis.py | test_patch.py, test_pareto.py | round-7 |
+| FR-009 | P0 | T-08 T-12 | IN_PROGRESS | verify/, api/analysis.py | test_verify.py | round-8 |
+| FR-010 | P1 | T-04 T-12 | IN_PROGRESS | storage/, api/analysis.py | test_versions.py, test_analysis_api.py | round-4, round-8 |
 | FR-011 | P1 | T-13 | TODO | — | — | — |
-| FR-012 | P1 | T-10 | TODO | — | — | — |
-| FR-013 | P0 | T-01 T-14 | TODO | — | — | — |
-| ALG-001 | P0 | T-02 T-03 | TODO | — | — | — |
-| ALG-002 | P0 | T-05 | TODO | — | — | — |
-| ALG-003 | P1 | T-06 | TODO | — | — | — |
-| ALG-004 | P0 | T-07 | TODO | — | — | — |
-| ALG-005 | P0 | T-08 | VERIFIED | verify/regression.py · round-8 | core + integration | docs/evidence/ |
-| UI-001 | P1 | T-09 T-11 T-12 T-13 T-14 | TODO | — | — | — |
-| NFR-001 | P1 | T-01 T-15 | TODO | — | — | — |
-| NFR-002 | P1 | T-05 T-07 T-14 | TODO | — | — | — |
-| NFR-003 | P1 | T-14 T-15 | TODO | — | — | — |
-| SEC-001 | P0 | T-02 T-04 T-14 | TODO | — | — | — |
-| SEC-002 | P1 | T-10 T-14 T-15 | TODO | — | — | — |
+| FR-012 | P1 | T-10 | IN_PROGRESS | drafts/, screens/DraftPanel.tsx | test_interpretations.py, draft.spec.ts | round-10 |
+| FR-013 | P0 | T-01 T-14 | IN_PROGRESS | examples/ | test_examples.py, test_search.py | round-1, round-5 |
+| ALG-001 | P0 | T-02 T-03 | VERIFIED | dsl/, engine/ | test_dsl.py, test_engine*.py | round-2, round-3 |
+| ALG-002 | P0 | T-05 | VERIFIED | search/hunt.py | test_search.py, test_search_oracle.py | round-5 |
+| ALG-003 | P1 | T-06 | VERIFIED | blame/replay.py | test_blame.py | round-6 |
+| ALG-004 | P0 | T-07 | VERIFIED | patch/synthesis.py | test_pareto.py, test_patch.py | round-7 |
+| ALG-005 | P0 | T-08 | VERIFIED | verify/regression.py | test_verify.py, test_analysis_api.py | round-8 |
+| UI-001 | P1 | T-09 T-11 T-12 T-13 T-14 | IN_PROGRESS | frontend/src/ | studio.spec.ts, analysis.spec.ts | round-9, round-11 |
+| NFR-001 | P1 | T-01 T-15 | IN_PROGRESS | pyproject.toml, uv.lock, frontend/package-lock.json | clean bootstrap and installed wheel | round-1, round-4 |
+| NFR-002 | P1 | T-05 T-07 T-14 | IN_PROGRESS | search/, patch/, worker/ | test_search.py, test_jobs.py | round-4, round-5, round-7 |
+| NFR-003 | P1 | T-14 T-15 | IN_PROGRESS | .github/workflows/ci.yml, README.md | checkpoint suites and branch counts | release checkout pending |
+| SEC-001 | P0 | T-02 T-04 T-14 | IN_PROGRESS | dsl/source.py, api/security.py, worker/ | test_compiler_review.py, test_versions.py | round-2, round-4 |
+| SEC-002 | P1 | T-10 T-14 T-15 | BLOCKED | THIRD_PARTY_NOTICES.md, docs/third-party/ | inventory + advisory audit | 프로젝트 라이선스 결정 보류 |
 | ALG-006 | P2 | T-16 | TODO | — | — | — |
 | FR-014 | P3 | T-17 | TODO | — | — | — |
 ## 작업 현황
@@ -54,7 +52,7 @@
 | T-15 | P1 | TODO | — | — | T-14 |
 | T-16 | P2 | TODO | — | — | T-08 |
 | T-17 | P3 | TODO | — | — | T-13 |
-완료 작업(제품): 없음. 진행 중: 없음. 예정: 위 표. 발견된 버그: 실행 전이므로 미검증(버그 없음 의미 아님). 기술 부채: 구현 전이라 미측정.
+진행 중인 작업과 잔여 gate는 위 표에서 추적한다.
 ## 결정 / 위험 / blocker
 - D-01: 최신 RuleBreak 논의와 새 repo로 대상 선택. 원본 전체 와이어프레임/기획 전문 미확보; 요약으로 복원한 10화면 및 핵심 기능. 원본 확보 후 차이 검토.
 - D-02: Python deterministic bounded engine + FastAPI + React TS, SQLite; 대안 solver-first/hosted DB 보류. 검증 환경, package versions 미확정.
