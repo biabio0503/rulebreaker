@@ -1,0 +1,34 @@
+# A quest pays 15 points once. Reissuing the receipt should only deliver a copy.
+schema_version: 1
+id: quest-receipt
+actors: [player]
+state:
+  quest_done: {type: bool, initial: false}
+  reward_paid: {type: bool, initial: false}
+reward: {min: 0, max: 1000, initial: 0}
+contribution:
+  quests: {min: 0, max: 1, initial: 0}
+actions:
+  - id: complete
+    guard: "not quest_done"
+    effects:
+      - {set: quest_done, value: true}
+      - {add_contribution: quests, value: 1}
+  - id: claim
+    guard: "quest_done and not reward_paid"
+    effects:
+      - {add_reward: 15}
+      - {set: reward_paid, value: true}
+  - id: reissue_receipt
+    guard: "reward_paid"
+    effects:
+      - {if: "quest_done", add_reward: 15}
+normal_actions: [complete, claim]
+context: [reward_paid]
+endpoint: "reward_paid"
+invariants: ["reward >= 0"]
+patch_allowlist:
+  - action: reissue_receipt
+    effect: 0
+    guards: ["not reward_paid"]
+    rewards: [0, 5]

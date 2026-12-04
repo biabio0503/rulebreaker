@@ -1,6 +1,6 @@
 # PROGRESS.md — 현재 상태 (2026-12-04 KST)
 ## Baseline / 다음 작업
-대상: https://github.com/biabio0503/rulebreaker (public, push 허용). 분석한 main commit `1b87a91499bc25d311129ee84b4f4f388872f46c` (Initial commit), root README.md만 존재. 다른 branch 없음 확인. 이 시점에 제품 코드, lock, CI, test, fixture, LICENSE, 배포, screenshot 없음. 기존 README는 제목만. 이번 문서 작성은 제품 개발 상태와 별도. 현재 단계 0(bootstrap 이전).
+대상: https://github.com/biabio0503/rulebreaker (public, push 허용). 분석한 main commit `1b87a91499bc25d311129ee84b4f4f388872f46c` (Initial commit), root README.md만 존재. 다른 branch 없음 확인. 이 시점에 제품 코드, lock, CI, test, fixture, LICENSE, 배포, screenshot 없음. 기존 README는 제목만. 이번 문서 작성은 제품 개발 상태와 별도. 이 문단은 원격 초기 조사 기록이다. 현재 상태는 아래 세션 기록과 추적표에 반영한다.
 다음 작업: **T-01** — 새 작업 브랜치 생성/현재 git 확인, tooling 및 synthetic fixture/golden 계약, 첫 실행. T-02 이후 T-03/T-04 병렬 가능. 실제 로컬 git/worktree와 환경은 아직 확인 불가.
 상태: TODO(시작 전), IN_PROGRESS, IMPLEMENTED(코드는 있으나 미검증), VERIFIED(acceptance 전부 검증), BLOCKED(외부 차단), FAILED(구현/검증 실패). 상태 변경은 코드/실행 evidence 기반. 상태만 바꿔 완료 금지.
 - 필수 기능 구현율 = (IMPLEMENTED + VERIFIED 상태 필수 ID) / 24 = 0/24=0%. 검증률 = VERIFIED / 24 = 0%. Required tasks verified = 0/15=0%. Optional separately. BLOCKED/FAILED는 verified에서 제외; 구현 파일 일부 존재해도 acceptance 미충족이면 IN_PROGRESS/FAILED.
@@ -37,8 +37,8 @@
 ## 작업 현황
 | ID | Priority | State | Commit/code | Test/evidence | Next |
 |---|---|---|---|---|---|
-| T-01 | P0 | TODO | — | — | start |
-| T-02 | P0 | TODO | — | — | T-01 |
+| T-01 | P0 | VERIFIED | pyproject.toml, uv.lock, frontend/package-lock.json, examples/, dsl/schema.py | round-1/bootstrap-tests.log · 20 passed, npm gates exit 0 | T-02 |
+| T-02 | P0 | IN_PROGRESS | backend/rulebreak/dsl/ | tests/test_dsl.py | compiler negatives and properties |
 | T-03 | P0 | TODO | — | — | T-02 |
 | T-04 | P0 | TODO | — | — | T-02 |
 | T-05 | P0 | TODO | — | — | T-03 |
@@ -75,3 +75,11 @@
 - Next unblocked task:
 
 2026-12-04: management commit `04add98919767026e0a2894ba7876a9a6e58754c` read back from main; only 7 markdown files changed. Clarified search baseline and Pareto semantics, added rubric scoring evidence subdivisions within original weights; product statuses unchanged. See EVALUATION Round 0 document check.
+
+## 작업 사본 부트스트랩 · 2026-12-04
+- 기준 커밋 59a3ee9, codex/dev. 원본 7개 문서와 Git 상태 확인. 현재 작업은 T-01.
+- D-07. 지정 작업 공간에 원본 Git 기록을 포함해 복제했다. 도메인 fixture의 유한 타입 선언을 backend/rulebreak/dsl/schema.py에 둔다. 파서와 폼이 같은 구조 계약을 재사용할 수 있다.
+- D-08. 소유자가 라이선스 결정을 보류했다. 최종 SEC-002/T-15의 LICENSE 조건은 미충족이다.
+- 증거: docs/evidence/round-1/bootstrap.md. 제품 테스트 실행 전이며 VERIFIED 개수는 0/24, 0/15다.
+
+Round 1 gate: Python 3.11.18의 사례·스키마·설치 테스트 20 passed. npm lint/typecheck/unit(1)/build 성공. T-01 VERIFIED (1/15). FR-013/NFR-001 실제 제품 검증 대기.

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools==83.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rulebreak"
+version = "0.1.0"
+description = "Bounded simulation and repair of modeled reward rules"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "fastapi>=0.119,<1",
+    "pydantic>=2.12,<3",
+    "PyYAML>=6.0.3,<7",
+    "uvicorn>=0.38,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.28,<1",
+    "hypothesis>=6.140,<7",
+    "mypy>=1.18,<3",
+    "pip-audit>=2.9,<3",
+    "pytest>=9,<10",
+    "pytest-cov>=7,<8",
+    "ruff>=0.14,<1",
+    "types-PyYAML>=6.0.12,<7",
+]
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = [".python-interpreters", ".uv-cache", ".npm-cache", ".venv-bootstrap", "frontend/node_modules"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "backend"
+
+[tool.coverage.run]
+branch = true
+source = ["rulebreak"]

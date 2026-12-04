@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "model_id": "quest-receipt",
+  "model_sha256": "6b4e63593a0daf1fe0d7decaf9e428bce87d182aebf5d7955afb4fb324305804",
+  "actor": "player",
+  "depth": 8,
+  "goldens": [
+    {
+      "id": "complete-unpaid",
+      "intent": "퀘스트 완료는 기여 1건을 기록한다. 수령 전 점수는 0점이다.",
+      "actions": ["complete"],
+      "expected": {"allowed": [true], "reward": 0, "contribution": {"quests": 1}, "state": {"quest_done": true, "reward_paid": false}}
+    },
+    {
+      "id": "claim-once",
+      "intent": "완료한 퀘스트 보상을 처음 수령하면 15점이 지급된다.",
+      "actions": ["complete", "claim"],
+      "expected": {"allowed": [true, true], "reward": 15, "contribution": {"quests": 1}, "state": {"quest_done": true, "reward_paid": true}}
+    },
+    {
+      "id": "refuse-second-claim",
+      "intent": "일반 수령 버튼을 다시 눌러도 추가 지급되지 않는다.",
+      "actions": ["complete", "claim", "claim"],
+      "expected": {"allowed": [true, true, false], "reward": 15, "contribution": {"quests": 1}, "state": {"quest_done": true, "reward_paid": true}}
+    }
+  ],
+  "witness": {
+    "normal": ["complete", "claim"],
+    "alternative": ["complete", "claim", "reissue_receipt", "reissue_receipt", "reissue_receipt", "reissue_receipt", "reissue_receipt", "reissue_receipt"],
+    "normal_reward": 15, "alternative_reward": 105,
+    "contribution": {"quests": 1}, "context": {"reward_paid": true}
+  },
+  "patch": {"path": ["actions", 2, "effects", 0, "if"], "before": "quest_done", "after": "not reward_paid"},
+  "expected_max_gap": 90,
+  "expected_patched_max_gap": 0
+}

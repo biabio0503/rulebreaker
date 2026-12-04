@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "model_id": "volunteer-points",
+  "model_sha256": "d340242f854a96add3b68102421a78fc0cd6a02a8ce590f8918725428df6a4c2",
+  "actor": "volunteer",
+  "depth": 8,
+  "goldens": [
+    {
+      "id": "shelving",
+      "intent": "도서 정리 1건은 4점이다.",
+      "actions": ["clock_in", "shelve"],
+      "expected": {"allowed": [true, true], "reward": 4, "contribution": {"books": 1, "sessions": 0}, "state": {"on_duty": true, "reviewed": false}}
+    },
+    {
+      "id": "mentoring",
+      "intent": "멘토링 1건은 9점이다. 종류별로 보상이 다르다.",
+      "actions": ["clock_in", "mentor"],
+      "expected": {"allowed": [true, true], "reward": 9, "contribution": {"books": 0, "sessions": 1}, "state": {"on_duty": true, "reviewed": false}}
+    },
+    {
+      "id": "service-log",
+      "intent": "봉사 내역을 조회해도 기여와 보상은 그대로 유지된다.",
+      "actions": ["clock_in", "shelve", "review_log", "mentor"],
+      "expected": {"allowed": [true, true, true, true], "reward": 13, "contribution": {"books": 1, "sessions": 1}, "state": {"on_duty": true, "reviewed": true}}
+    }
+  ],
+  "witness": {
+    "normal": ["clock_in", "shelve", "mentor"],
+    "alternative": ["clock_in", "shelve", "review_log", "mentor"],
+    "normal_reward": 13, "alternative_reward": 13,
+    "contribution": {"books": 1, "sessions": 1}, "context": {"on_duty": true}
+  },
+  "patch": null,
+  "expected_max_gap": 0,
+  "expected_patched_max_gap": 0
+}

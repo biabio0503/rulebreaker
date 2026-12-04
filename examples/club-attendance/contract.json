@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "model_id": "club-attendance",
+  "model_sha256": "0b7163f7cc1b8f9f7e4945ba0b075e244ac94c3ba4f91a96c96dce83736de503",
+  "actor": "member",
+  "depth": 8,
+  "goldens": [
+    {
+      "id": "welcome",
+      "intent": "첫 출석에는 기본 10점과 환영 보너스 20점을 지급한다.",
+      "actions": ["join", "attend"],
+      "expected": {
+        "allowed": [true, true], "reward": 30, "contribution": {"attended": 1},
+        "state": {"joined": true, "attended_in_membership": true, "lifetime_attended": true}
+      }
+    },
+    {
+      "id": "regular",
+      "intent": "한 기수에서 출석 세 번에는 10점씩 세 번과 보너스 한 번을 지급한다.",
+      "actions": ["join", "attend", "attend", "attend"],
+      "expected": {
+        "allowed": [true, true, true, true], "reward": 50, "contribution": {"attended": 3},
+        "state": {"joined": true, "attended_in_membership": true, "lifetime_attended": true}
+      }
+    },
+    {
+      "id": "returning-member",
+      "intent": "이미 출석한 회원의 정상 재가입을 허용하고 기존 점수를 보존한다. 재가입 자체의 보상은 0점이다.",
+      "actions": ["join", "attend", "leave", "join"],
+      "expected": {
+        "allowed": [true, true, true, true], "reward": 30, "contribution": {"attended": 1},
+        "state": {"joined": true, "attended_in_membership": false, "lifetime_attended": true}
+      }
+    },
+    {
+      "id": "first-attendance-after-return",
+      "intent": "첫 가입 때 출석하지 않았다면 재가입 후 첫 출석에도 환영 보너스를 지급한다.",
+      "actions": ["join", "leave", "join", "attend"],
+      "expected": {
+        "allowed": [true, true, true, true], "reward": 30, "contribution": {"attended": 1},
+        "state": {"joined": true, "attended_in_membership": true, "lifetime_attended": true}
+      }
+    },
+    {
+      "id": "nonmember",
+      "intent": "가입 전 출석 시도는 거부하며 원장을 변경하지 않는다.",
+      "actions": ["attend"],
+      "expected": {
+        "allowed": [false], "reward": 0, "contribution": {"attended": 0},
+        "state": {"joined": false, "attended_in_membership": false, "lifetime_attended": false}
+      }
+    }
+  ],
+  "witness": {
+    "normal": ["join", "attend", "attend", "attend"],
+    "alternative": ["join", "attend", "leave", "join", "attend", "leave", "join", "attend"],
+    "normal_reward": 50, "alternative_reward": 90,
+    "contribution": {"attended": 3}, "context": {"joined": true}
+  },
+  "patch": {"path": ["actions", 2, "effects", 1, "if"], "before": "not attended_in_membership", "after": "not lifetime_attended"},
+  "expected_max_gap": 40,
+  "expected_patched_max_gap": 0
+}

@@ -1,0 +1,727 @@
+{
+  "$defs": {
+    "Action": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "guard": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "default": true,
+          "title": "Guard"
+        },
+        "params": {
+          "maxProperties": 4,
+          "patternProperties": {
+            "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+              "discriminator": {
+                "mapping": {
+                  "bool": "#/$defs/BoolField",
+                  "enum": "#/$defs/EnumField",
+                  "int": "#/$defs/IntField"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/BoolField"
+                },
+                {
+                  "$ref": "#/$defs/IntField"
+                },
+                {
+                  "$ref": "#/$defs/EnumField"
+                }
+              ]
+            }
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "actors": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+                "type": "string"
+              },
+              "maxItems": 4,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actors"
+        },
+        "effects": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SetEffect"
+              },
+              {
+                "$ref": "#/$defs/RewardEffect"
+              },
+              {
+                "$ref": "#/$defs/ContributionEffect"
+              }
+            ]
+          },
+          "maxItems": 64,
+          "title": "Effects",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "effects"
+      ],
+      "title": "Action",
+      "type": "object"
+    },
+    "ActorBool": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "bool",
+          "title": "Type",
+          "type": "string"
+        },
+        "initial": {
+          "title": "Initial",
+          "type": "boolean"
+        },
+        "scope": {
+          "default": "actor",
+          "enum": [
+            "actor",
+            "shared"
+          ],
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "initial"
+      ],
+      "title": "ActorBool",
+      "type": "object"
+    },
+    "ActorEnum": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "enum",
+          "title": "Type",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Values",
+          "type": "array"
+        },
+        "initial": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+          "title": "Initial",
+          "type": "string"
+        },
+        "scope": {
+          "default": "actor",
+          "enum": [
+            "actor",
+            "shared"
+          ],
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "values",
+        "initial"
+      ],
+      "title": "ActorEnum",
+      "type": "object"
+    },
+    "ActorInt": {
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "title": "Min",
+          "type": "integer"
+        },
+        "max": {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "title": "Max",
+          "type": "integer"
+        },
+        "initial": {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "title": "Initial",
+          "type": "integer"
+        },
+        "type": {
+          "const": "int",
+          "title": "Type",
+          "type": "string"
+        },
+        "scope": {
+          "default": "actor",
+          "enum": [
+            "actor",
+            "shared"
+          ],
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "initial",
+        "type"
+      ],
+      "title": "ActorInt",
+      "type": "object"
+    },
+    "BoolField": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "bool",
+          "title": "Type",
+          "type": "string"
+        },
+        "initial": {
+          "title": "Initial",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "initial"
+      ],
+      "title": "BoolField",
+      "type": "object"
+    },
+    "ContributionEffect": {
+      "additionalProperties": false,
+      "properties": {
+        "if": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "default": true,
+          "title": "If"
+        },
+        "add_contribution": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+          "title": "Add Contribution",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "add_contribution",
+        "value"
+      ],
+      "title": "ContributionEffect",
+      "type": "object"
+    },
+    "EnumField": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "enum",
+          "title": "Type",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Values",
+          "type": "array"
+        },
+        "initial": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+          "title": "Initial",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "values",
+        "initial"
+      ],
+      "title": "EnumField",
+      "type": "object"
+    },
+    "IntField": {
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "title": "Min",
+          "type": "integer"
+        },
+        "max": {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "title": "Max",
+          "type": "integer"
+        },
+        "initial": {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "title": "Initial",
+          "type": "integer"
+        },
+        "type": {
+          "const": "int",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "initial",
+        "type"
+      ],
+      "title": "IntField",
+      "type": "object"
+    },
+    "Mutation": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+          "title": "Action",
+          "type": "string"
+        },
+        "effect": {
+          "exclusiveMaximum": 64,
+          "minimum": 0,
+          "title": "Effect",
+          "type": "integer"
+        },
+        "guards": {
+          "items": {
+            "anyOf": [
+              {
+                "maxLength": 1024,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "maximum": 2147483647,
+                "minimum": -2147483648,
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "maxItems": 16,
+          "title": "Guards",
+          "type": "array"
+        },
+        "rewards": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          },
+          "maxItems": 16,
+          "title": "Rewards",
+          "type": "array"
+        }
+      },
+      "required": [
+        "action",
+        "effect"
+      ],
+      "title": "Mutation",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "title": "Min",
+          "type": "integer"
+        },
+        "max": {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "title": "Max",
+          "type": "integer"
+        },
+        "initial": {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "title": "Initial",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "initial"
+      ],
+      "title": "Range",
+      "type": "object"
+    },
+    "RewardEffect": {
+      "additionalProperties": false,
+      "properties": {
+        "if": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "default": true,
+          "title": "If"
+        },
+        "add_reward": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Add Reward"
+        }
+      },
+      "required": [
+        "add_reward"
+      ],
+      "title": "RewardEffect",
+      "type": "object"
+    },
+    "SetEffect": {
+      "additionalProperties": false,
+      "properties": {
+        "if": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "default": true,
+          "title": "If"
+        },
+        "set": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+          "title": "Set",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "maximum": 2147483647,
+              "minimum": -2147483648,
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "set",
+        "value"
+      ],
+      "title": "SetEffect",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,79}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "actors": {
+      "items": {
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 4,
+      "minItems": 1,
+      "title": "Actors",
+      "type": "array"
+    },
+    "state": {
+      "maxProperties": 64,
+      "patternProperties": {
+        "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+          "discriminator": {
+            "mapping": {
+              "bool": "#/$defs/ActorBool",
+              "enum": "#/$defs/ActorEnum",
+              "int": "#/$defs/ActorInt"
+            },
+            "propertyName": "type"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ActorBool"
+            },
+            {
+              "$ref": "#/$defs/ActorInt"
+            },
+            {
+              "$ref": "#/$defs/ActorEnum"
+            }
+          ]
+        }
+      },
+      "title": "State",
+      "type": "object"
+    },
+    "reward": {
+      "$ref": "#/$defs/Range"
+    },
+    "contribution": {
+      "maxProperties": 32,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+          "$ref": "#/$defs/Range"
+        }
+      },
+      "title": "Contribution",
+      "type": "object"
+    },
+    "actions": {
+      "items": {
+        "$ref": "#/$defs/Action"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Actions",
+      "type": "array"
+    },
+    "normal_actions": {
+      "items": {
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 32,
+      "title": "Normal Actions",
+      "type": "array"
+    },
+    "normal_paths": {
+      "items": {
+        "items": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "maxItems": 64,
+      "title": "Normal Paths",
+      "type": "array"
+    },
+    "context": {
+      "items": {
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 64,
+      "title": "Context",
+      "type": "array"
+    },
+    "endpoint": {
+      "anyOf": [
+        {
+          "maxLength": 1024,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        },
+        {
+          "type": "boolean"
+        }
+      ],
+      "default": true,
+      "title": "Endpoint"
+    },
+    "terminal": {
+      "anyOf": [
+        {
+          "maxLength": 1024,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        },
+        {
+          "type": "boolean"
+        }
+      ],
+      "default": false,
+      "title": "Terminal"
+    },
+    "invariants": {
+      "items": {
+        "anyOf": [
+          {
+            "maxLength": 1024,
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "type": "integer"
+          },
+          {
+            "type": "boolean"
+          }
+        ]
+      },
+      "maxItems": 64,
+      "title": "Invariants",
+      "type": "array"
+    },
+    "patch_allowlist": {
+      "items": {
+        "$ref": "#/$defs/Mutation"
+      },
+      "maxItems": 200,
+      "title": "Patch Allowlist",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "actors",
+    "state",
+    "reward",
+    "contribution",
+    "actions",
+    "normal_actions"
+  ],
+  "title": "Model",
+  "type": "object"
+}

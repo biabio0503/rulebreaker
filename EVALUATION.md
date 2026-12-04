@@ -52,3 +52,11 @@ Product scores per [RUBRIC](RUBRIC.md); current latest round 0. Do not overwrite
 ### Remote readback and consistency review (2026-12-04)
 - First management commit `04add98919767026e0a2894ba7876a9a6e58754c`: main ref, exact 7 root files, all 7 text bodies fetched, diff confirms 6 added and README modified only. Readback parsed 26 requirement headings / 17 task headings; all forward links resolve to known task IDs, all IDs present in PROGRESS, no orphan requirements/tasks. This is static document verification, not program verification.
 - Review refinements: remove ambiguity around highest normal baseline vs non-normal reward, final context signature and missing comparisons; define exact collateral ordering; add per-evidence point allocations within existing rubric weights; clarify README current root. No product feature implemented or scored. Source design file not available; final fidelity review remains open.
+
+## Round 1 · 작업 사본 확인 (2026-12-04 KST)
+- git status, git log, git ls-files로 main 59a3ee9의 추적 대상 7개와 원본의 clean 상태를 확인했다. codex/dev에서 T-01 착수. docs/evidence/round-1/bootstrap.md 참조.
+- E0-03 소유자 결정 보류. 프로젝트 라이선스 게이트 OPEN.
+- Round 0 대비 제품 점수 갱신 전. T-01의 설치 및 예제 검증 결과는 별도로 추가한다.
+
+### T-01 설치 및 계약 gate
+Python 3.11.18: .venv/bin/pytest -q tests/test_examples.py tests/test_toolchain.py tests/test_schema.py → exit 0, 20 passed (round-1/bootstrap-tests.log). npm run lint, typecheck, test -- --run, build → 각각 exit 0, 도구 단위 테스트 1 passed. 세 모델 및 설계자 기대값 구문 검사. 엔진 검증, 화면 검증 및 성능 점수는 아직 NE.

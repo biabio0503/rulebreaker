@@ -1,0 +1,35 @@
+# Shelving books and mentoring visitors count as different kinds of service.
+schema_version: 1
+id: volunteer-points
+actors: [volunteer]
+state:
+  on_duty: {type: bool, initial: false}
+  reviewed: {type: bool, initial: false}
+reward: {min: 0, max: 1000, initial: 0}
+contribution:
+  books: {min: 0, max: 10, initial: 0}
+  sessions: {min: 0, max: 10, initial: 0}
+actions:
+  - id: clock_in
+    guard: "not on_duty"
+    effects:
+      - {set: on_duty, value: true}
+  - id: shelve
+    guard: "on_duty"
+    effects:
+      - {add_contribution: books, value: 1}
+      - {add_reward: 4}
+  - id: mentor
+    guard: "on_duty"
+    effects:
+      - {add_contribution: sessions, value: 1}
+      - {add_reward: 9}
+  - id: review_log
+    guard: "on_duty"
+    effects:
+      - {set: reviewed, value: true}
+normal_actions: [clock_in, shelve, mentor]
+context: [on_duty]
+endpoint: "on_duty"
+invariants: ["reward >= 0"]
+patch_allowlist: []

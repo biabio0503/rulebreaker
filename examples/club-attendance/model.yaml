@@ -1,0 +1,38 @@
+# Club designers award 10 per attendance and a single 20-point welcome bonus.
+schema_version: 1
+id: club-attendance
+actors: [member]
+state:
+  joined: {type: bool, initial: false}
+  attended_in_membership: {type: bool, initial: false}
+  lifetime_attended: {type: bool, initial: false}
+reward: {min: 0, max: 1000, initial: 0}
+contribution:
+  attended: {min: 0, max: 10, initial: 0}
+actions:
+  - id: join
+    guard: "not joined"
+    effects:
+      - {set: joined, value: true}
+      - {set: attended_in_membership, value: false}
+  - id: leave
+    guard: "joined"
+    effects:
+      - {set: joined, value: false}
+  - id: attend
+    guard: "joined"
+    effects:
+      - {add_reward: 10}
+      - {if: "not attended_in_membership", add_reward: 20}
+      - {set: attended_in_membership, value: true}
+      - {set: lifetime_attended, value: true}
+      - {add_contribution: attended, value: 1}
+normal_actions: [join, attend]
+context: [joined]
+endpoint: "joined"
+invariants: ["reward >= 0"]
+patch_allowlist:
+  - action: attend
+    effect: 1
+    guards: ["not lifetime_attended"]
+    rewards: [0, 10]
