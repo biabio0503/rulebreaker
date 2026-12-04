@@ -14,6 +14,7 @@ from rulebreak.drafts import local
 from rulebreak.drafts.templates import draft_text
 from rulebreak.dsl.compiler import CompileError, compile_model
 from rulebreak.engine import Engine
+from rulebreak.verify.board_reference import check_choice_labels
 
 router = APIRouter(prefix="/api/v1")
 
@@ -120,6 +121,10 @@ def compare(data: CompareRequest) -> Comparison:
         return incomparable(
             f"규칙을 검증할 수 없습니다 ({exc.code}, {exc.span[0]}행 {exc.span[1]}열)."
         )
+    try:
+        check_choice_labels(left_engine.model, right_engine.model)
+    except ValueError as exc:
+        return incomparable(str(exc))
     if left_engine.compiled.digest == right_engine.compiled.digest:
         return incomparable("서로 다른 두 해석을 선택하세요.")
     if not data.moves:

@@ -52,6 +52,56 @@ function Words({
     />
   );
 }
+function EnumEditor({
+  name,
+  domain,
+  onChange,
+}: {
+  name: string;
+  domain: Schemas["EnumField"];
+  onChange: (next: Schemas["EnumField"]) => void;
+}) {
+  return (
+    <>
+      <Words
+        label={name + " 가능한 값"}
+        values={domain.values}
+        onChange={(values) => {
+          const labels = Object.fromEntries(
+            Object.entries(domain.labels || {}).filter(([key]) =>
+              values.includes(key),
+            ),
+          );
+          onChange({ ...domain, values, labels });
+        }}
+      />
+      <Line
+        label={name + " 초기값"}
+        value={domain.initial}
+        onChange={(initial) => onChange({ ...domain, initial })}
+      />
+      <details>
+        <summary>{name} 표시 이름</summary>
+        {domain.values.map((key) => (
+          <Line
+            key={key}
+            label={name + " · " + key + " 표시 이름"}
+            value={
+              domain.labels && Object.hasOwn(domain.labels, key)
+                ? (domain.labels[key] ?? "")
+                : ""
+            }
+            onChange={(label) => {
+              const labels = { ...domain.labels, [key]: label };
+              if (!label) delete labels[key];
+              onChange({ ...domain, labels });
+            }}
+          />
+        ))}
+      </details>
+    </>
+  );
+}
 function Domain({
   name,
   range,
@@ -260,26 +310,15 @@ export default function RuleForm({
                   }
                 />
               ) : (
-                <>
-                  <Words
-                    label={key + " 가능한 값"}
-                    values={v.values}
-                    onChange={(vals) =>
-                      edit((m) => {
-                        m.state[key] = { ...v, values: vals };
-                      })
-                    }
-                  />
-                  <Line
-                    label={key + " 초기값"}
-                    value={v.initial}
-                    onChange={(s) =>
-                      edit((m) => {
-                        m.state[key] = { ...v, initial: s };
-                      })
-                    }
-                  />
-                </>
+                <EnumEditor
+                  name={key}
+                  domain={v}
+                  onChange={(domain) =>
+                    edit((m) => {
+                      m.state[key] = { ...v, ...domain };
+                    })
+                  }
+                />
               )}
               <button
                 className="text-btn"
@@ -429,18 +468,7 @@ export default function RuleForm({
                         onChange={(r) => update({ ...field, ...r })}
                       />
                     ) : field.type === "enum" ? (
-                      <>
-                        <Words
-                          label={key + " 가능한 값"}
-                          values={field.values}
-                          onChange={(v) => update({ ...field, values: v })}
-                        />
-                        <Line
-                          label={key + " 초기값"}
-                          value={field.initial}
-                          onChange={(v) => update({ ...field, initial: v })}
-                        />
-                      </>
+                      <EnumEditor name={key} domain={field} onChange={update} />
                     ) : (
                       <label className="check">
                         <input

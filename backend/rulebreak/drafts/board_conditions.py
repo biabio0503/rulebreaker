@@ -47,17 +47,15 @@ EFFECTS = {
 }
 
 
-def atoms(text: str, table: dict[str, list[str]]) -> tuple[str, dict[str, str]] | None:
+def atoms(text: str, table: dict[str, list[str]]) -> tuple[str, re.Match[str]] | None:
     for kind, forms in table.items():
         for form in forms:
-            if match := re.fullmatch(form, text):
-                return kind, {
-                    k: v for k, v in match.groupdict().items() if v is not None
-                }
+            if match := re.fullmatch(form, text, re.IGNORECASE):
+                return kind, match
     return None
 
 
-def parse_conditional(sentence: str) -> dict[str, str] | None:
+def parse_conditional(sentence: str, start: int) -> Clause | None:
     """Match both sides in full. An unknown condition or effect disqualifies the rule."""
     divisions = [
         r"(?:if|when) (?P<c>[^,]+), (?P<e>.+)",
@@ -65,22 +63,52 @@ def parse_conditional(sentence: str) -> dict[str, str] | None:
         r"(?P<c>.+?)면,? (?P<e>.+)",
         r"(?P<c>(?:a|an|the) .+?) (?P<e>(?:earns|gains|is eliminated) .+)",
     ]
+    surface = " ".join(sentence.split())
     for division in divisions:
-        if match := re.fullmatch(division, sentence):
+        if match := re.fullmatch(division, surface, re.IGNORECASE):
             condition = atoms(match["c"], CONDITIONS)
             effect = atoms(match["e"], EFFECTS)
             if condition and effect:
-                return {
-                    "event": condition[0],
-                    **condition[1],
-                    "effect": effect[0],
-                    **effect[1],
-                }
+                values = {"event": condition[0], "effect": effect[0]}
+                for part in (condition[1], effect[1]):
+                    values.update(
+                        {
+                            k: v.lower()
+                            for k, v in part.groupdict().items()
+                            if v is not None
+                        }
+                    )
+                noun_spans: dict[str, tuple[int, int]] = {}
+                if condition[0] == "discard":
+                    # Each normalized character corresponds to one nonspace
+                    # character or one whitespace run in the original clause.
+                    chars = list(re.finditer(r"\S|\s+", sentence))
+                    for name in ("subject", "object"):
+                        lo, hi = condition[1].span(name)
+                        left = chars[match.start("c") + lo].start()
+                        right = chars[match.start("c") + hi - 1].end()
+                        values[name] = sentence[left:right]
+                        noun_spans[name] = (start + left, start + right)
+                return Clause(
+                    "conditional",
+                    values,
+                    sentence,
+                    start,
+                    start + len(sentence),
+                    noun_spans,
+                )
     return None
 
 
-def category(*choices: str) -> dict[str, Any]:
-    return {"type": "enum", "values": list(choices), "initial": choices[0]}
+def category(*choices: str, labels: dict[str, str] | None = None) -> dict[str, Any]:
+    result: dict[str, Any] = {
+        "type": "enum",
+        "values": list(choices),
+        "initial": choices[0],
+    }
+    if labels:
+        result["labels"] = labels
+    return result
 
 
 def number(low: int, high: int, initial: int = 0) -> dict[str, Any]:
@@ -129,8 +157,8 @@ def event(c: Clause) -> Event:
         "discard",
         {
             "forced": flag(),
-            "cause": category("specified", "other"),
-            "card": category("specified", "other"),
+            "cause": category("specified", "other", labels={"specified": subject}),
+            "card": category("specified", "other", labels={"specified": obj}),
         },
         "forced and cause == 'specified' and card == 'specified'",
         {"forced": True, "cause": "specified", "card": "specified"},
@@ -199,6 +227,11 @@ def conditional_contract(c: Clause) -> Board:
         effects.append(write("obs_" + key, key))
     board.action(c, e.ident, "p1", "not resolved", effects)
     board.actions[0]["params"] = e.params
+    if e.ident == "discard":
+        for param, noun in (("cause", "subject"), ("card", "object")):
+            board.mappings.append(
+                (*c.noun_spans[noun], f"actions[0].params.{param}.labels.specified")
+            )
     observed = re.sub(
         r"\b[a-z_]+\b",
         lambda m: "obs_" + m[0] if m[0] in e.params else m[0],

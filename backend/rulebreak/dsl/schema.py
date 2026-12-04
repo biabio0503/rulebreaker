@@ -43,11 +43,20 @@ class EnumField(Record):
     type: Literal["enum"]
     values: list[Name] = Field(min_length=1, max_length=16)
     initial: Name
+    labels: dict[Name, Annotated[str, Field(min_length=1, max_length=80)]] = Field(
+        default_factory=dict, max_length=16, exclude_if=lambda labels: not labels
+    )
 
     @model_validator(mode="after")
     def members(self) -> EnumField:
         if len(set(self.values)) != len(self.values) or self.initial not in self.values:
             raise ValueError("provide unique enum values including initial")
+        if self.labels.keys() - set(self.values):
+            raise ValueError("display labels must refer to declared enum values")
+        if any(
+            not text.isprintable() or not text.strip() for text in self.labels.values()
+        ):
+            raise ValueError("provide printable, nonblank enum display labels")
         return self
 
 

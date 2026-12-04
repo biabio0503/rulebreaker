@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from rulebreak.dsl.expressions import Scalar
+from rulebreak.dsl.schema import Domain, EnumField, Model, StateField
 from rulebreak.engine import Engine, Move, Step
 
 from .board_types import (
@@ -38,6 +39,39 @@ def _names(
     return mapped
 
 
+def check_choice_labels(
+    reference: Model,
+    candidate: Model,
+    actions: dict[str, str] | None = None,
+    fields: dict[str, str] | None = None,
+) -> None:
+    """Require a shared meaning for named inputs before comparing the same raw choice."""
+
+    def check(path: str, left: Domain | StateField, right: Domain | StateField) -> None:
+        if not isinstance(left, EnumField) or not isinstance(right, EnumField):
+            return
+        for value in left.values:
+            if value in right.values and left.labels.get(value) != right.labels.get(
+                value
+            ):
+                raise ValueError(
+                    f"{path}.{value}의 원문 대응이 다릅니다. "
+                    "같은 대상을 가리키는지 확인하여 두 규칙의 표시 이름을 맞추세요."
+                )
+
+    candidate_actions = {action.id: action for action in candidate.actions}
+    for action in reference.actions:
+        other = candidate_actions.get((actions or {}).get(action.id, action.id))
+        if other is not None:
+            for name, domain in action.params.items():
+                if name in other.params:
+                    check(f"{action.id}.{name}", domain, other.params[name])
+    for field, domain in reference.state.items():
+        candidate_name = (fields or {}).get(field, field)
+        if candidate_name in candidate.state:
+            check(f"state.{field}", domain, candidate.state[candidate_name])
+
+
 class ReferenceCheck:
     def __init__(self, candidate: Engine, reference: Engine, alignment: Alignment):
         self.c = candidate
@@ -70,6 +104,7 @@ class ReferenceCheck:
             },
             True,
         )
+        check_choice_labels(reference.model, candidate.model, actions, self.fields)
         ra = {v: k for k, v in self.actors.items()}
         rx = {v: k for k, v in actions.items()}
         choices = {}

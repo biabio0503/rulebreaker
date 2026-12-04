@@ -535,6 +535,10 @@ export interface components {
         ActorEnum: {
             /** Initial */
             initial: string;
+            /** Labels */
+            labels?: {
+                [key: string]: string;
+            };
             /**
              * Scope
              * @default actor
@@ -925,6 +929,10 @@ export interface components {
         EnumField: {
             /** Initial */
             initial: string;
+            /** Labels */
+            labels?: {
+                [key: string]: string;
+            };
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}

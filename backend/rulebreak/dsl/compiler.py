@@ -66,7 +66,15 @@ class Compiler:
         self.model, self.spans = model, spans
         self.symbols = {name: field_type(field) for name, field in model.state.items()}
         self.expressions: dict[Path, Expr] = {}
-        self.tree = model.model_dump(by_alias=True)
+        # Enum display names survive on the editable model. The canonical tree
+        # uses only executable values so a renamed label preserves existing traces.
+        self.tree = model.model_dump(
+            by_alias=True,
+            exclude={
+                "state": {"__all__": {"labels"}},
+                "actions": {"__all__": {"params": {"__all__": {"labels"}}}},
+            },
+        )
         self.action_indices = {action.id: i for i, action in enumerate(model.actions)}
 
     def error(self, path: Path, message: str) -> NoReturn:

@@ -155,6 +155,18 @@
             "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
             "title": "Initial"
           },
+          "labels": {
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1
+              }
+            },
+            "type": "object",
+            "maxProperties": 16,
+            "title": "Labels"
+          },
           "scope": {
             "type": "string",
             "enum": [
@@ -1389,6 +1401,18 @@
             "type": "string",
             "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
             "title": "Initial"
+          },
+          "labels": {
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]{0,63}$": {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1
+              }
+            },
+            "type": "object",
+            "maxProperties": 16,
+            "title": "Labels"
           }
         },
         "additionalProperties": false,

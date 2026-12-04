@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 WORD = r"[가-힣A-Za-z][가-힣A-Za-z0-9_-]{0,30}?"
 N = r"[0-9]{1,3}"
@@ -228,6 +228,7 @@ class Clause:
     text: str
     start: int
     end: int
+    noun_spans: dict[str, tuple[int, int]] = field(default_factory=dict)
 
     def count(self, key: str = "n") -> int:
         return parse_count(self.values[key])
@@ -282,7 +283,7 @@ def parse_count(value: str) -> int:
 
 
 def read_clauses(
-    text: str, conditional: Callable[[str], dict[str, str] | None]
+    text: str, conditional: Callable[[str, int], Clause | None]
 ) -> list[Clause]:
     if len(text) > 4000:
         raise ValueError("규칙 문서는 4,000자 이하로 입력하세요.")
@@ -308,13 +309,11 @@ def read_clauses(
                 )
                 break
         else:
-            rule = conditional(normalized)
+            rule = conditional(value, start)
             if rule is None:
                 errors.append(f"«{value}»")
             else:
-                clauses.append(
-                    Clause("conditional", rule, value, start, start + len(value))
-                )
+                clauses.append(rule)
     if errors:
         raise ValueError("지원하지 않는 규칙 문장이 있습니다. " + " / ".join(errors))
     if not clauses:

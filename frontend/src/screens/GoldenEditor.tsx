@@ -1,54 +1,10 @@
 import { useState } from "react";
 import type { RuleModel, Schemas } from "../api/client";
 import { Empty, Icon, Panel } from "../components/UI";
+import { DomainInput } from "../components/DomainInput";
 import type { Move } from "../workspace";
 
 type Golden = Schemas["Golden"];
-type Domain = Schemas["BoolField"] | Schemas["EnumField"] | Schemas["IntField"];
-type Scalar = string | number | boolean;
-function TypedValue({
-  name,
-  domain,
-  value,
-  onChange,
-}: {
-  name: string;
-  domain: Domain;
-  value: Scalar;
-  onChange: (v: Scalar) => void;
-}) {
-  return (
-    <label className="field">
-      {name}
-      {domain.type === "int" ? (
-        <input
-          type="number"
-          value={Number(value)}
-          min={domain.min}
-          max={domain.max}
-          onChange={(e) => onChange(Number(e.target.value))}
-        />
-      ) : (
-        <select
-          value={String(value)}
-          onChange={(e) =>
-            onChange(
-              domain.type === "bool"
-                ? e.target.value === "true"
-                : e.target.value,
-            )
-          }
-        >
-          {(domain.type === "bool" ? ["true", "false"] : domain.values).map(
-            (v) => (
-              <option key={v}>{v}</option>
-            ),
-          )}
-        </select>
-      )}
-    </label>
-  );
-}
 function makeMove(
   model: RuleModel,
   actor: string,
@@ -267,7 +223,7 @@ export default function GoldenEditor({
                   </label>
                 </div>
                 {Object.entries(domain?.params || {}).map(([k, field]) => (
-                  <TypedValue
+                  <DomainInput
                     key={k}
                     name={i + 1 + "단계 " + k}
                     domain={field}
@@ -372,7 +328,7 @@ export default function GoldenEditor({
                   {k} 보호
                 </label>
                 {included && (
-                  <TypedValue
+                  <DomainInput
                     name={k + " 기대 상태"}
                     domain={field}
                     value={selectedRow.expected.state?.[k] ?? field.initial}

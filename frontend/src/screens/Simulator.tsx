@@ -8,6 +8,7 @@ import {
   Metric,
   Panel,
 } from "../components/UI";
+import { DomainInput } from "../components/DomainInput";
 import { ledger, StepDetail, Timeline } from "../components/Trace";
 import type { Move, ScreenProps } from "../workspace";
 
@@ -99,39 +100,15 @@ export default function Simulator({
               </label>
             </div>
             {Object.entries(action?.params || {}).map(([k, p]) => (
-              <label className="field" key={k}>
-                {k}
-                {p.type === "int" ? (
-                  <input
-                    type="number"
-                    min={p.min}
-                    max={p.max}
-                    value={Number(params[k] ?? p.initial)}
-                    onChange={(e) =>
-                      setParams((v) => ({ ...v, [k]: Number(e.target.value) }))
-                    }
-                  />
-                ) : (
-                  <select
-                    value={String(params[k] ?? p.initial)}
-                    onChange={(e) =>
-                      setParams((v) => ({
-                        ...v,
-                        [k]:
-                          p.type === "bool"
-                            ? e.target.value === "true"
-                            : e.target.value,
-                      }))
-                    }
-                  >
-                    {(p.type === "bool" ? ["false", "true"] : p.values).map(
-                      (v) => (
-                        <option key={v}>{v}</option>
-                      ),
-                    )}
-                  </select>
-                )}
-              </label>
+              <DomainInput
+                key={k}
+                name={k}
+                domain={p}
+                value={params[k] ?? p.initial}
+                onChange={(value) =>
+                  setParams((previous) => ({ ...previous, [k]: value }))
+                }
+              />
             ))}
             <div className="action-row">
               <button
