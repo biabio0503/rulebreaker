@@ -45,9 +45,9 @@
 | T-06 | P1 | VERIFIED | backend/rulebreak/{blame,graph}/ | round-6/acceptance.log | T-07 |
 | T-07 | P0 | IN_PROGRESS | tests/test_patch.py | independent metrics pending | synthesize and compare |
 | T-08 | P0 | TODO | — | — | T-07 |
-| T-09 | P1 | IN_PROGRESS | frontend/src | frontend/tests/e2e | 실제 브라우저 |
-| T-10 | P1 | TODO | — | — | T-02 T-03 T-09 |
-| T-11 | P1 | TODO | — | — | T-04 T-05 T-06 T-09 |
+| T-09 | P1 | VERIFIED | frontend/src/screens/{Studio,RuleForm}.tsx | frontend/tests/e2e/, round-9/ | T-10/T-11 |
+| T-10 | P1 | IN_PROGRESS | draft and compare | round-10 pending | offline drafting |
+| T-11 | P1 | IN_PROGRESS | api/analysis.py | tests/test_analysis_api.py | Simulator/Hunter/Replay E2E |
 | T-12 | P1 | TODO | — | — | T-04 T-06 T-08 T-09 |
 | T-13 | P1 | TODO | — | — | T-11 T-12 |
 | T-14 | P1 | TODO | — | — | T-10 T-13 |

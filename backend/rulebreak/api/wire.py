@@ -70,7 +70,7 @@ class PatchRequest(DTO):
     revision_id: Identifier
     hunt_id: Identifier
     max_candidates: Annotated[int, Field(ge=1, le=200)] = 200
-    edit_budget: Annotated[int, Field(ge=1, le=4)] = 1
+    edit_budget: Annotated[int, Field(ge=1, le=32)] = 4
 
 
 def wire_move(move: Move) -> GoldenStep:
@@ -175,3 +175,52 @@ def hunt_wire(hunt: Hunt, engine: Engine) -> dict[str, Any]:
             for key, moves in hunt.violations.items()
         ],
     }
+
+
+class TracePair(DTO):
+    normal: Simulation
+    alternative: Simulation
+
+
+class Credit(DTO):
+    rule_id: str
+    line: int
+    path: list[str | int]
+    normal: int
+    alternative: int
+    delta: int
+
+
+class ReplayDTO(DTO):
+    original: TracePair
+    minimal: TracePair
+    blame: list[Credit]
+    minimal_blame: list[Credit]
+    one_minimal: bool
+    status: str
+    detail: str
+    revision_hash: str
+
+
+class GraphNode(DTO):
+    id: str
+    label: str
+    kind: str
+    line: int
+    column: int
+    path: list[str | int]
+    highlighted: bool
+
+
+class GraphEdge(DTO):
+    source: str
+    target: str
+    kind: str
+    highlighted: bool
+
+
+class GraphDTO(DTO):
+    nodes: list[GraphNode]
+    edges: list[GraphEdge]
+    cycles: list[list[str]]
+    truncated: bool

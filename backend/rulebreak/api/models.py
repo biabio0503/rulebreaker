@@ -42,6 +42,7 @@ class Expected(DTO):
 
 class Golden(DTO):
     id: Identifier
+    actor: Identifier | None = None
     intent: Name
     actions: list[str | GoldenStep] = Field(max_length=128)
     expected: Expected

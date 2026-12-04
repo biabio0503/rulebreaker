@@ -61,3 +61,21 @@ def test_serialized_golden_and_persisted_hunt(lab):
         ),
     )
     assert partial["status"] == "PARTIAL" and partial["cutoff"] == "STATE_LIMIT"
+
+
+def test_saved_pair_graph_and_failure_response(lab):
+    client, project = lab
+    revision = project["head_id"]
+    job = wait_job(
+        client, client.post("/api/v1/runs/hunt", json={"revision_id": revision})
+    )
+    url = "/api/v1/runs/" + job["id"] + "/pairs/"
+    proof = client.get(url + "0")
+    assert proof.status_code == 200, proof.text
+    data = proof.json()
+    assert data["one_minimal"] and sum(x["delta"] for x in data["blame"]) == 40
+    assert data["minimal"]["alternative"]["final"]["member"]["reward"] == 70
+    assert client.get(url + "8").status_code == 404
+    graph = client.get(f"/api/v1/revisions/{revision}/graph").json()
+    assert any(n["id"] == "attend.effects.1" and n["line"] > 0 for n in graph["nodes"])
+    assert graph["cycles"] and not graph["truncated"]

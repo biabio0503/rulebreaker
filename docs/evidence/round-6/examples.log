@@ -1,0 +1,12 @@
+club-attendance b46528aa4e8c81f83da585719b3d8c0f2166f069a22e480e85b0aa153d686b04 depth 8
+original path lengths 4 8 rewards 50 90 attribution [('attend.effects.0', 0), ('attend.effects.1', 40)]
+reduced path lengths 4 6 rewards 50 70 attribution [('attend.effects.0', 0), ('attend.effects.1', 20)]
+one_minimal True
+graph 18 nodes 22 edges 1 SCCs with cycles; truncated False
+quest-receipt 242bc555e882c738e9c8a1b6b3b99f3313096a7be60765f6f19f04ad38ed5117 depth 8
+original path lengths 2 8 rewards 15 105 attribution [('claim.effects.0', 0), ('reissue_receipt.effects.0', 90)]
+reduced path lengths 2 3 rewards 15 30 attribution [('claim.effects.0', 0), ('reissue_receipt.effects.0', 15)]
+one_minimal True
+graph 14 nodes 17 edges 2 SCCs with cycles; truncated False
+volunteer-points 22f80087d3f43e5f3a0f31327603681de73ec5bebb018960b34607307f59dd4d depth 8
+graph 17 nodes 18 edges 1 SCCs with cycles; truncated False

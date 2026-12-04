@@ -82,3 +82,7 @@ Python 3.11.18: .venv/bin/pytest -q tests/test_examples.py tests/test_toolchain.
 ## Round 6 · 재현, 축소 및 규칙 관계
 - 정확한 원본 경로와 최고 정상 보상을 재검증하고, 같은 기여도에서 한 번의 행동 삭제로 더 줄일 수 없는 경로를 계산했다. 동아리 예제에서는 8단계/40점 격차에서 6단계/20점 격차로 줄었다. 정상·대안 경로별 보상 효과 합계와 순차 삭제 조건을 검사했다.
 - graph/replay 수용 테스트: docs/evidence/round-6/acceptance.log. 원본 해시 불일치, partial baseline, AST edge/source 위치 포함. T-06, ALG-003 VERIFIED. 전체 4/24 필수 요구사항, 6/15 작업 VERIFIED.
+
+## Round 9 · Rule Studio
+- 실제 Chromium 1280×800, 1440×900에서 Vite와 FastAPI, 임시 SQLite 사용. 폼 ↔ YAML, 잘못된 guard·문법 진단 및 저장 차단, 원문 jump/focus, 저장과 reload 경로 통과. 시각 점검물 docs/evidence/round-9/{dashboard,studio,invalid}-{1280,1440}.png.
+- Golden 응답 스키마가 뒤처져 유효한 revision을 표시하지 못했던 문제를 발견, OpenAPI 생성 타입과 실제 응답 검사를 동기화 후 두 viewport 성공. T-09, FR-002 VERIFIED. 5/24 필수 요구사항, 7/15 작업. T-10, T-11 진행.
