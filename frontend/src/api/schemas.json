@@ -221,6 +221,29 @@
         ],
         "title": "ActorInt"
       },
+      "ApplyRequest": {
+        "properties": {
+          "parent_id": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Parent Id"
+          },
+          "verification_id": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Verification Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "parent_id",
+          "verification_id"
+        ],
+        "title": "ApplyRequest"
+      },
       "BoolField": {
         "properties": {
           "type": {
@@ -242,6 +265,202 @@
           "initial"
         ],
         "title": "BoolField"
+      },
+      "CandidateDTO": {
+        "properties": {
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "edits": {
+            "items": {
+              "$ref": "#/components/schemas/EditDTO"
+            },
+            "type": "array",
+            "title": "Edits"
+          },
+          "edit_cost": {
+            "type": "integer",
+            "title": "Edit Cost"
+          },
+          "residual_gap": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Residual Gap"
+          },
+          "failed_goldens": {
+            "type": "integer",
+            "title": "Failed Goldens"
+          },
+          "reward_loss": {
+            "type": "integer",
+            "title": "Reward Loss"
+          },
+          "search_status": {
+            "type": "string",
+            "title": "Search Status"
+          },
+          "cutoff": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cutoff"
+          },
+          "eligible": {
+            "type": "boolean",
+            "title": "Eligible"
+          },
+          "golden_results": {
+            "items": {
+              "$ref": "#/components/schemas/GoldenEvidence"
+            },
+            "type": "array",
+            "title": "Golden Results"
+          },
+          "violations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Violations"
+          },
+          "new_violations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "New Violations"
+          },
+          "old_witnesses_blocked": {
+            "type": "integer",
+            "title": "Old Witnesses Blocked"
+          },
+          "new_pairs": {
+            "type": "integer",
+            "title": "New Pairs"
+          },
+          "comparable": {
+            "type": "integer",
+            "title": "Comparable"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sha256",
+          "source",
+          "edits",
+          "edit_cost",
+          "residual_gap",
+          "failed_goldens",
+          "reward_loss",
+          "search_status",
+          "cutoff",
+          "eligible",
+          "golden_results",
+          "violations",
+          "new_violations",
+          "old_witnesses_blocked",
+          "new_pairs",
+          "comparable"
+        ],
+        "title": "CandidateDTO"
+      },
+      "CompareRequest": {
+        "properties": {
+          "left": {
+            "type": "string",
+            "title": "Left"
+          },
+          "right": {
+            "type": "string",
+            "title": "Right"
+          },
+          "moves": {
+            "items": {
+              "$ref": "#/components/schemas/GoldenStep"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Moves"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "left",
+          "right",
+          "moves"
+        ],
+        "title": "CompareRequest"
+      },
+      "Comparison": {
+        "properties": {
+          "comparable": {
+            "type": "boolean",
+            "title": "Comparable"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "first_divergence": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Divergence"
+          },
+          "left": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Simulation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "right": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Simulation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "comparable",
+          "reason",
+          "first_divergence",
+          "left",
+          "right"
+        ],
+        "title": "Comparison"
       },
       "ContributionEffect": {
         "properties": {
@@ -348,6 +567,167 @@
           "name"
         ],
         "title": "Create"
+      },
+      "Credit": {
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "path": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Path"
+          },
+          "normal": {
+            "type": "integer",
+            "title": "Normal"
+          },
+          "alternative": {
+            "type": "integer",
+            "title": "Alternative"
+          },
+          "delta": {
+            "type": "integer",
+            "title": "Delta"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rule_id",
+          "line",
+          "path",
+          "normal",
+          "alternative",
+          "delta"
+        ],
+        "title": "Credit"
+      },
+      "DraftCandidate": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "mapping": {
+            "items": {
+              "$ref": "#/components/schemas/Origin"
+            },
+            "type": "array",
+            "title": "Mapping"
+          },
+          "example_actions": {
+            "items": {
+              "$ref": "#/components/schemas/GoldenStep"
+            },
+            "type": "array",
+            "title": "Example Actions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "source",
+          "sha256",
+          "mapping",
+          "example_actions"
+        ],
+        "title": "DraftCandidate"
+      },
+      "DraftRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "template",
+              "ollama"
+            ],
+            "title": "Provider",
+            "default": "template"
+          },
+          "allow_local_model": {
+            "type": "boolean",
+            "title": "Allow Local Model",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "DraftRequest"
+      },
+      "EditDTO": {
+        "properties": {
+          "path": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Path"
+          },
+          "before": {
+            "title": "Before"
+          },
+          "after": {
+            "title": "After"
+          },
+          "cost": {
+            "type": "integer",
+            "title": "Cost"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "path",
+          "before",
+          "after",
+          "cost"
+        ],
+        "title": "EditDTO"
       },
       "EffectDTO": {
         "properties": {
@@ -590,6 +970,42 @@
         ],
         "title": "Golden"
       },
+      "GoldenEvidence": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "reward_loss": {
+            "type": "integer",
+            "title": "Reward Loss"
+          },
+          "actual": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Actual"
+          },
+          "expected": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Expected"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "passed",
+          "reward_loss",
+          "actual",
+          "expected"
+        ],
+        "title": "GoldenEvidence"
+      },
       "GoldenStep": {
         "properties": {
           "action": {
@@ -631,6 +1047,130 @@
         ],
         "title": "GoldenStep"
       },
+      "GraphDTO": {
+        "properties": {
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/GraphNode"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/GraphEdge"
+            },
+            "type": "array",
+            "title": "Edges"
+          },
+          "cycles": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Cycles"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nodes",
+          "edges",
+          "cycles",
+          "truncated"
+        ],
+        "title": "GraphDTO"
+      },
+      "GraphEdge": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "highlighted": {
+            "type": "boolean",
+            "title": "Highlighted"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "target",
+          "kind",
+          "highlighted"
+        ],
+        "title": "GraphEdge"
+      },
+      "GraphNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "column": {
+            "type": "integer",
+            "title": "Column"
+          },
+          "path": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Path"
+          },
+          "highlighted": {
+            "type": "boolean",
+            "title": "Highlighted"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "kind",
+          "line",
+          "column",
+          "path",
+          "highlighted"
+        ],
+        "title": "GraphNode"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -643,6 +1183,82 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "HuntEvidence": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "cutoff": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cutoff"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "revision_hash": {
+            "type": "string",
+            "title": "Revision Hash"
+          },
+          "bounds": {
+            "$ref": "#/components/schemas/Settings"
+          },
+          "visited": {
+            "type": "integer",
+            "title": "Visited"
+          },
+          "depth_reached": {
+            "type": "integer",
+            "title": "Depth Reached"
+          },
+          "comparable": {
+            "type": "integer",
+            "title": "Comparable"
+          },
+          "missing_baseline": {
+            "type": "integer",
+            "title": "Missing Baseline"
+          },
+          "pairs": {
+            "items": {
+              "$ref": "#/components/schemas/PairDTO"
+            },
+            "type": "array",
+            "title": "Pairs"
+          },
+          "violations": {
+            "items": {
+              "$ref": "#/components/schemas/ViolationDTO"
+            },
+            "type": "array",
+            "title": "Violations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "cutoff",
+          "engine_version",
+          "revision_hash",
+          "bounds",
+          "visited",
+          "depth_reached",
+          "comparable",
+          "missing_baseline",
+          "pairs",
+          "violations"
+        ],
+        "title": "HuntEvidence"
       },
       "HuntRequest": {
         "properties": {
@@ -1190,6 +1806,11 @@
             "type": "array",
             "maxItems": 16,
             "title": "Rewards"
+          },
+          "once_per_actor": {
+            "type": "boolean",
+            "title": "Once Per Actor",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -1199,6 +1820,125 @@
           "effect"
         ],
         "title": "Mutation"
+      },
+      "OldPairDTO": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "blocked": {
+            "type": "boolean",
+            "title": "Blocked"
+          },
+          "gap": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gap"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "index",
+          "blocked",
+          "gap",
+          "reason"
+        ],
+        "title": "OldPairDTO"
+      },
+      "Origin": {
+        "properties": {
+          "start": {
+            "type": "integer",
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "title": "End"
+          },
+          "field": {
+            "type": "string",
+            "title": "Field"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "field"
+        ],
+        "title": "Origin"
+      },
+      "PairDTO": {
+        "properties": {
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "normal": {
+            "items": {
+              "$ref": "#/components/schemas/GoldenStep"
+            },
+            "type": "array",
+            "title": "Normal"
+          },
+          "alternative": {
+            "items": {
+              "$ref": "#/components/schemas/GoldenStep"
+            },
+            "type": "array",
+            "title": "Alternative"
+          },
+          "normal_reward": {
+            "type": "integer",
+            "title": "Normal Reward"
+          },
+          "alternative_reward": {
+            "type": "integer",
+            "title": "Alternative Reward"
+          },
+          "gap": {
+            "type": "integer",
+            "title": "Gap"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "ratio": {
+            "type": "number",
+            "title": "Ratio"
+          },
+          "signature": {
+            "$ref": "#/components/schemas/SignatureDTO"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "actor",
+          "normal",
+          "alternative",
+          "normal_reward",
+          "alternative_reward",
+          "gap",
+          "score",
+          "ratio",
+          "signature"
+        ],
+        "title": "PairDTO"
       },
       "Parent": {
         "properties": {
@@ -1222,6 +1962,117 @@
           "parent_id"
         ],
         "title": "Parent"
+      },
+      "PatchEvidence": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "cutoff": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cutoff"
+          },
+          "hunt_id": {
+            "type": "string",
+            "title": "Hunt Id"
+          },
+          "revision_hash": {
+            "type": "string",
+            "title": "Revision Hash"
+          },
+          "bounds": {
+            "$ref": "#/components/schemas/Settings"
+          },
+          "frontier": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Frontier"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateDTO"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "rejected": {
+            "items": {
+              "$ref": "#/components/schemas/RejectedDTO"
+            },
+            "type": "array",
+            "title": "Rejected"
+          },
+          "edit_budget": {
+            "type": "integer",
+            "title": "Edit Budget"
+          },
+          "max_candidates": {
+            "type": "integer",
+            "title": "Max Candidates"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "cutoff",
+          "hunt_id",
+          "revision_hash",
+          "bounds",
+          "frontier",
+          "candidates",
+          "rejected",
+          "edit_budget",
+          "max_candidates"
+        ],
+        "title": "PatchEvidence"
+      },
+      "PatchRequest": {
+        "properties": {
+          "revision_id": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Revision Id"
+          },
+          "hunt_id": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Hunt Id"
+          },
+          "max_candidates": {
+            "type": "integer",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Max Candidates",
+            "default": 200
+          },
+          "edit_budget": {
+            "type": "integer",
+            "maximum": 32,
+            "minimum": 1,
+            "title": "Edit Budget",
+            "default": 4
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "revision_id",
+          "hunt_id"
+        ],
+        "title": "PatchRequest"
       },
       "Project": {
         "properties": {
@@ -1289,6 +2140,28 @@
         ],
         "title": "Range"
       },
+      "RejectedDTO": {
+        "properties": {
+          "edits": {
+            "items": {
+              "$ref": "#/components/schemas/EditDTO"
+            },
+            "type": "array",
+            "title": "Edits"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "edits",
+          "reason"
+        ],
+        "title": "RejectedDTO"
+      },
       "Render": {
         "properties": {
           "ast": {
@@ -1301,6 +2174,59 @@
           "ast"
         ],
         "title": "Render"
+      },
+      "ReplayDTO": {
+        "properties": {
+          "original": {
+            "$ref": "#/components/schemas/TracePair"
+          },
+          "minimal": {
+            "$ref": "#/components/schemas/TracePair"
+          },
+          "blame": {
+            "items": {
+              "$ref": "#/components/schemas/Credit"
+            },
+            "type": "array",
+            "title": "Blame"
+          },
+          "minimal_blame": {
+            "items": {
+              "$ref": "#/components/schemas/Credit"
+            },
+            "type": "array",
+            "title": "Minimal Blame"
+          },
+          "one_minimal": {
+            "type": "boolean",
+            "title": "One Minimal"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "revision_hash": {
+            "type": "string",
+            "title": "Revision Hash"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "original",
+          "minimal",
+          "blame",
+          "minimal_blame",
+          "one_minimal",
+          "status",
+          "detail",
+          "revision_hash"
+        ],
+        "title": "ReplayDTO"
       },
       "Revision": {
         "properties": {
@@ -1588,6 +2514,83 @@
         "type": "object",
         "title": "Settings"
       },
+      "SignatureDTO": {
+        "properties": {
+          "initial_revision": {
+            "type": "string",
+            "title": "Initial Revision"
+          },
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "schedule": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Schedule"
+          },
+          "contribution": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Contribution"
+          },
+          "shared": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Shared"
+          },
+          "context": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "initial_revision",
+          "actor",
+          "schedule",
+          "contribution",
+          "shared",
+          "context"
+        ],
+        "title": "SignatureDTO"
+      },
       "Simulation": {
         "properties": {
           "revision_hash": {
@@ -1775,6 +2778,80 @@
         ],
         "title": "StepDTO"
       },
+      "Suggestions": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/DraftCandidate"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "questions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Questions"
+          },
+          "mappings": {
+            "items": {
+              "$ref": "#/components/schemas/Origin"
+            },
+            "type": "array",
+            "title": "Mappings"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "template",
+              "ollama"
+            ],
+            "title": "Provider"
+          },
+          "requires_confirmation": {
+            "type": "boolean",
+            "title": "Requires Confirmation"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "candidates",
+          "questions",
+          "mappings",
+          "provider",
+          "requires_confirmation",
+          "message"
+        ],
+        "title": "Suggestions"
+      },
+      "TracePair": {
+        "properties": {
+          "normal": {
+            "$ref": "#/components/schemas/Simulation"
+          },
+          "alternative": {
+            "$ref": "#/components/schemas/Simulation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "normal",
+          "alternative"
+        ],
+        "title": "TracePair"
+      },
       "Validated": {
         "properties": {
           "source": {
@@ -1845,6 +2922,131 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "VerificationEvidence": {
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "title": "Verdict"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "candidate_hash": {
+            "type": "string",
+            "title": "Candidate Hash"
+          },
+          "revision_hash": {
+            "type": "string",
+            "title": "Revision Hash"
+          },
+          "patch_run_id": {
+            "type": "string",
+            "title": "Patch Run Id"
+          },
+          "hunt_id": {
+            "type": "string",
+            "title": "Hunt Id"
+          },
+          "goldens": {
+            "items": {
+              "$ref": "#/components/schemas/GoldenEvidence"
+            },
+            "type": "array",
+            "title": "Goldens"
+          },
+          "old_pairs": {
+            "items": {
+              "$ref": "#/components/schemas/OldPairDTO"
+            },
+            "type": "array",
+            "title": "Old Pairs"
+          },
+          "fresh": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HuntEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bounds": {
+            "$ref": "#/components/schemas/Settings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "verdict",
+          "reasons",
+          "candidate_hash",
+          "revision_hash",
+          "patch_run_id",
+          "hunt_id",
+          "goldens",
+          "old_pairs",
+          "fresh",
+          "bounds"
+        ],
+        "title": "VerificationEvidence"
+      },
+      "VerifyRequest": {
+        "properties": {
+          "revision_id": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Revision Id"
+          },
+          "patch_run_id": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Patch Run Id"
+          },
+          "candidate_hash": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Candidate Hash"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "revision_id",
+          "patch_run_id",
+          "candidate_hash"
+        ],
+        "title": "VerifyRequest"
+      },
+      "ViolationDTO": {
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "moves": {
+            "items": {
+              "$ref": "#/components/schemas/GoldenStep"
+            },
+            "type": "array",
+            "title": "Moves"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rule_id",
+          "moves"
+        ],
+        "title": "ViolationDTO"
       }
     }
   }
