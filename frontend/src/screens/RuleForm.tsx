@@ -384,6 +384,99 @@ export default function RuleForm({
                   })
                 }
               />
+              <h3>행동 매개변수</h3>
+              {Object.entries(action.params || {}).map(([key, field]) => {
+                const update = (
+                  domain:
+                    | Schemas["BoolField"]
+                    | Schemas["IntField"]
+                    | Schemas["EnumField"],
+                ) =>
+                  actionEdit((a) => {
+                    a.params = { ...a.params, [key]: domain };
+                  });
+                return (
+                  <fieldset key={key}>
+                    <legend>{key}</legend>
+                    <label className="field">
+                      {key} 타입
+                      <select
+                        value={field.type}
+                        onChange={(e) => {
+                          const t = e.target.value;
+                          update(
+                            t === "int"
+                              ? { type: "int", initial: 0, min: 0, max: 10 }
+                              : t === "enum"
+                                ? {
+                                    type: "enum",
+                                    values: ["idle", "ready"],
+                                    initial: "idle",
+                                  }
+                                : { type: "bool", initial: false },
+                          );
+                        }}
+                      >
+                        <option>bool</option>
+                        <option>int</option>
+                        <option>enum</option>
+                      </select>
+                    </label>
+                    {field.type === "int" ? (
+                      <Domain
+                        name={key}
+                        range={field}
+                        onChange={(r) => update({ ...field, ...r })}
+                      />
+                    ) : field.type === "enum" ? (
+                      <>
+                        <Words
+                          label={key + " 가능한 값"}
+                          values={field.values}
+                          onChange={(v) => update({ ...field, values: v })}
+                        />
+                        <Line
+                          label={key + " 초기값"}
+                          value={field.initial}
+                          onChange={(v) => update({ ...field, initial: v })}
+                        />
+                      </>
+                    ) : (
+                      <label className="check">
+                        <input
+                          type="checkbox"
+                          checked={field.initial}
+                          onChange={(e) =>
+                            update({ ...field, initial: e.target.checked })
+                          }
+                        />
+                        {key} 초기값 true
+                      </label>
+                    )}
+                    <button
+                      onClick={() =>
+                        actionEdit((a) => {
+                          if (a.params) delete a.params[key];
+                        })
+                      }
+                    >
+                      매개변수 제거
+                    </button>
+                  </fieldset>
+                );
+              })}
+              <NameAdd
+                title="매개변수"
+                exists={(s) => Object.hasOwn(action.params || {}, s)}
+                add={(s) =>
+                  actionEdit((a) => {
+                    a.params = {
+                      ...a.params,
+                      [s]: { type: "bool", initial: false },
+                    };
+                  })
+                }
+              />
               <h3>효과</h3>
               {action.effects.map((ef, j) => {
                 const kind =

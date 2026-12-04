@@ -280,6 +280,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{ident}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Report */
+        get: operations["report_api_v1_runs__ident__report_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{ident}/verify-evidence": {
         parameters: {
             query?: never;
@@ -530,7 +547,7 @@ export interface components {
             /** New Violations */
             new_violations: string[];
             /** Old Witnesses Blocked */
-            old_witnesses_blocked: number;
+            old_witnesses_blocked: number | null;
             /** Residual Gap */
             residual_gap: number | null;
             /** Reward Loss */
@@ -896,6 +913,18 @@ export interface components {
              */
             status: "QUEUED" | "RUNNING" | "COMPLETE" | "FAILED" | "CANCELLED" | "PARTIAL";
         };
+        /** LinkedRun */
+        LinkedRun: {
+            /** Operation */
+            operation: string;
+            /** Result Hash */
+            result_hash: string | null;
+            /** Run Id */
+            run_id: string;
+            /** Status */
+            status: string;
+            summary: components["schemas"]["Summary"];
+        };
         /** Location */
         Location: {
             /** Column */
@@ -1068,6 +1097,17 @@ export interface components {
             /** Min */
             min: number;
         };
+        /** RecordedMove */
+        RecordedMove: {
+            /** Action */
+            action: string;
+            /** Actor */
+            actor: string;
+            /** Params */
+            params: {
+                [key: string]: number | boolean | string;
+            };
+        };
         /** RejectedDTO */
         RejectedDTO: {
             /** Edits */
@@ -1078,6 +1118,21 @@ export interface components {
         /** Render */
         Render: {
             ast: components["schemas"]["Model"];
+        };
+        /** RepairSummary */
+        RepairSummary: {
+            /** Edit Cost */
+            edit_cost: number;
+            /** Failed Goldens */
+            failed_goldens: number;
+            /** On Frontier */
+            on_frontier: boolean;
+            /** Residual Gap */
+            residual_gap: number | null;
+            /** Reward Loss */
+            reward_loss: number;
+            /** Sha256 */
+            sha256: string;
         };
         /** ReplayDTO */
         ReplayDTO: {
@@ -1144,6 +1199,50 @@ export interface components {
              * @default true
              */
             if: string | number | boolean;
+        };
+        /** RunReport */
+        RunReport: {
+            /** Bounds */
+            bounds: {
+                [key: string]: number;
+            };
+            /** Cutoff */
+            cutoff: string | null;
+            /** Engine Version */
+            engine_version: string;
+            /** Finished At */
+            finished_at: string | null;
+            /** Limitations */
+            limitations: string[];
+            /** Operation */
+            operation: string;
+            /** Project Id */
+            project_id: string;
+            /** Related */
+            related: components["schemas"]["LinkedRun"][];
+            /** Result Hash */
+            result_hash: string | null;
+            /** Revision Hash */
+            revision_hash: string;
+            /** Revision Id */
+            revision_id: string;
+            /** Run Id */
+            run_id: string;
+            /** Runtime Ms */
+            runtime_ms: number | null;
+            /**
+             * Schema Version
+             * @default 1
+             * @constant
+             */
+            schema_version: 1;
+            /** Seed */
+            seed: number;
+            /** Started At */
+            started_at: string | null;
+            /** Status */
+            status: string;
+            summary: components["schemas"]["Summary"];
         };
         /** Save */
         Save: {
@@ -1285,6 +1384,41 @@ export interface components {
             /** Text */
             text: string;
         };
+        /** Summary */
+        Summary: {
+            /** Candidate Hash */
+            candidate_hash?: string | null;
+            /** Candidate Limit */
+            candidate_limit?: number | null;
+            /** Candidates */
+            candidates?: components["schemas"]["RepairSummary"][];
+            /** Checked Old Pairs */
+            checked_old_pairs?: number | null;
+            /** Comparable */
+            comparable?: number | null;
+            /** Edit Budget */
+            edit_budget?: number | null;
+            /** Golden Passes */
+            golden_passes?: number | null;
+            /** Golden Total */
+            golden_total?: number | null;
+            /** Max Gap */
+            max_gap?: number | null;
+            /** Pair Count */
+            pair_count?: number | null;
+            /** Reasons */
+            reasons?: string[];
+            /** Search Status */
+            search_status?: string | null;
+            /** Verdict */
+            verdict?: string | null;
+            /** Violation Count */
+            violation_count?: number | null;
+            /** Visited */
+            visited?: number | null;
+            /** Witnesses */
+            witnesses?: components["schemas"]["WitnessSummary"][];
+        };
         /** TracePair */
         TracePair: {
             alternative: components["schemas"]["Simulation"];
@@ -1349,6 +1483,43 @@ export interface components {
             moves: components["schemas"]["GoldenStep"][];
             /** Rule Id */
             rule_id: string;
+        };
+        /** WitnessSummary */
+        WitnessSummary: {
+            /** Actor */
+            actor: string;
+            /** Actor Ledgers */
+            actor_ledgers: {
+                [key: string]: {
+                    [key: string]: number;
+                };
+            };
+            /** Actor Schedule */
+            actor_schedule: string[];
+            /** Alternative */
+            alternative: components["schemas"]["RecordedMove"][];
+            /** Alternative Reward */
+            alternative_reward: number;
+            /** Context */
+            context: {
+                [key: string]: {
+                    [key: string]: number | boolean | string;
+                };
+            };
+            /** Contribution */
+            contribution: {
+                [key: string]: number;
+            };
+            /** Gap */
+            gap: number;
+            /** Normal */
+            normal: components["schemas"]["RecordedMove"][];
+            /** Normal Reward */
+            normal_reward: number;
+            /** Shared */
+            shared: {
+                [key: string]: number | boolean | string;
+            };
         };
     };
     responses: never;
@@ -1894,6 +2065,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PatchEvidence"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    report_api_v1_runs__ident__report_get: {
+        parameters: {
+            query?: {
+                format?: "json" | "md";
+            };
+            header?: never;
+            path: {
+                ident: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunReport"];
+                    "text/markdown": unknown;
                 };
             };
             /** @description Validation Error */

@@ -60,8 +60,10 @@ def sig(engine, path, final, actor):
         name for name, field in engine.model.state.items() if field.scope == "shared"
     }
     schedule = tuple(m.actor for m in path)
-    if len(set(schedule)) <= 1:
+    if not schedule:
         schedule = (actor,)
+    elif len(set(schedule)) == 1:
+        schedule = (schedule[0],)
     return (
         actor,
         schedule,
@@ -85,7 +87,8 @@ def compare_every_path(source, depth):
                 all(n in source["normal_actions"] for n in names)
                 or names in source["normal_paths"]
             )
-            for actor in [path[-1].actor] if path else source["actors"]:
+            # The closing action can be performed by a different actor than the beneficiary.
+            for actor in source["actors"]:
                 if engine.endpoint(trace.final, actor):
                     key = sig(engine, path, trace.final, actor)
                     reward = engine.snapshot(trace.final, actor)["reward"]
@@ -113,6 +116,7 @@ def compare_every_path(source, depth):
         key = sig(
             engine, witness.moves, engine.replay(witness.moves).final, raw_key.actor
         )
+        assert raw_key.schedule == key[1]
         assert key not in observed_normal
         observed_normal[key] = (-witness.reward, len(witness.moves), witness.moves)
     assert observed_normal == expected_normal
@@ -122,6 +126,7 @@ def compare_every_path(source, depth):
         alternative_key = sig(
             engine, pair.alternative, engine.replay(pair.alternative).final, pair.actor
         )
+        assert pair.signature.schedule == key[1]
         assert key == alternative_key and key not in observed
         observed[key] = (
             pair.normal,
@@ -257,3 +262,22 @@ def test_generated_small_ledgers(base, high, other, book, depth):
         explicit=[("skip", "extra")],
     )
     compare_every_path(source, depth)
+
+
+def test_observer_baseline_records_actual_sole_actor_schedule():
+    source = model(
+        [
+            {
+                "id": "open",
+                "actors": ["clerk"],
+                "effects": [{"set": "opened", "value": True}],
+            }
+        ],
+        ["open"],
+        actors=["clerk", "observer"],
+        endpoint="opened",
+        state={"opened": {"type": "bool", "initial": False, "scope": "shared"}},
+    )
+    result = compare_every_path(source, 2)
+    keys = {(key.actor, key.schedule) for key in result.baselines}
+    assert keys == {("clerk", ("clerk",)), ("observer", ("clerk",))}

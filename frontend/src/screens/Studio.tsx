@@ -14,9 +14,10 @@ import {
   Inspector,
   Intro,
   Metric,
-  Panel,
 } from "../components/UI";
 import RuleForm from "./RuleForm";
+import DraftPanel from "./DraftPanel";
+import GoldenEditor from "./GoldenEditor";
 
 const newPolicy: RuleModel = {
   schema_version: 1,
@@ -35,12 +36,21 @@ export default function Studio({
   revision,
   onSave,
   onDirty,
+  sourceLine,
 }: {
   project: Project;
   revision: Revision | null;
   onSave: (r: Revision) => void;
   onDirty: (v: boolean) => void;
+  sourceLine: number | null;
 }) {
+  const [goldens, setGoldens] = useState(revision?.goldens || []);
+  const changedGoldens =
+    JSON.stringify(goldens) !== JSON.stringify(revision?.goldens || []);
+  const completeGoldens =
+    goldens.every((g) => g.id.trim() && g.intent.trim()) &&
+    new Set(goldens.map((g) => g.id)).size === goldens.length;
+  const [draftOpen, setDraftOpen] = useState(false);
   const [source, setSource] = useState(revision?.source || ""),
     [validated, setValidated] = useState<Validation | null>(null),
     [tab, setTab] = useState<"YAML" | "폼">(revision ? "YAML" : "폼"),
@@ -52,12 +62,14 @@ export default function Studio({
   const editor = useRef<HTMLTextAreaElement>(null),
     gutter = useRef<HTMLDivElement>(null),
     seq = useRef(0);
+  const acceptedSource = useRef<string | null>(null);
   const validate = useCallback(async (value: string, signal?: AbortSignal) => {
     const n = ++seq.current;
     setChecking(true);
     try {
       const v = await api.validate(value, signal);
       if (seq.current === n && !signal?.aborted) {
+        acceptedSource.current = value;
         setValidated(v);
         setForm(v.ast);
         setError(null);
@@ -72,7 +84,7 @@ export default function Studio({
     }
   }, []);
   useEffect(() => {
-    if (!source) return;
+    if (!source || acceptedSource.current === source) return;
     const ctl = new AbortController();
     const id = window.setTimeout(() => void validate(source, ctl.signal), 240);
     return () => {
@@ -81,12 +93,13 @@ export default function Studio({
     };
   }, [source, validate]);
   useEffect(() => {
-    onDirty(formDirty || source !== (revision?.source || ""));
-  }, [source, formDirty, revision, onDirty]);
+    onDirty(formDirty || changedGoldens || source !== (revision?.source || ""));
+  }, [source, formDirty, changedGoldens, revision, onDirty]);
   const renderForm = async () => {
     setBusy(true);
     try {
       const v = await api.render(form);
+      acceptedSource.current = v.source;
       setSource(v.source);
       setValidated(v);
       setForm(v.ast);
@@ -106,6 +119,7 @@ export default function Studio({
       const r = await api.save(project.id, {
         source,
         parent_id: revision?.id ?? null,
+        goldens,
       });
       onSave(r);
     } catch (e) {
@@ -132,6 +146,9 @@ export default function Studio({
       box.scrollTop = Math.max(0, (line - 3) * 22);
     }, 0);
   };
+  useEffect(() => {
+    if (sourceLine) jump(sourceLine);
+  }, [sourceLine]);
   const current = validated?.source === source && !formDirty,
     model = current ? validated.ast : null;
   return (
@@ -142,16 +159,48 @@ export default function Studio({
           title="Rule Studio"
           description="상태, 행동, 보상을 편집하고 저장할 버전을 검증합니다."
           actions={
-            <button
-              className="primary"
-              disabled={!current || busy || source === revision?.source}
-              onClick={() => void save()}
-            >
-              <Icon name="branch" size={16} />
-              버전 저장
-            </button>
+            <div className="action-row">
+              <button
+                onClick={() => setDraftOpen((s) => !s)}
+                aria-expanded={draftOpen}
+              >
+                자연어 초안
+              </button>
+              <button
+                className="primary"
+                disabled={
+                  !current ||
+                  busy ||
+                  !completeGoldens ||
+                  (source === revision?.source && !changedGoldens)
+                }
+                onClick={() => void save()}
+              >
+                <Icon name="branch" size={16} />
+                버전 저장
+              </button>
+            </div>
           }
         />
+        <div hidden={!draftOpen}>
+          <DraftPanel
+            revision={revision}
+            onCancel={() => setDraftOpen(false)}
+            onApply={(raw) => {
+              if (
+                (formDirty || source !== (revision?.source || "")) &&
+                !window.confirm("현재 편집을 선택한 초안으로 바꿀까요?")
+              )
+                return;
+              setFormDirty(false);
+              setSource(raw);
+              setValidated(null);
+              setError(null);
+              setTab("YAML");
+              setDraftOpen(false);
+            }}
+          />
+        </div>
         <section className="editor-panel">
           <div className="editor-head">
             <span className="file-label">
@@ -185,6 +234,7 @@ export default function Studio({
                 ref={editor}
                 aria-label="YAML 소스"
                 value={source}
+                readOnly={busy}
                 wrap="off"
                 spellCheck={false}
                 onScroll={(e) => {
@@ -193,6 +243,8 @@ export default function Studio({
                 }}
                 onChange={(e) => {
                   seq.current++;
+                  acceptedSource.current = null;
+                  setChecking(false);
                   setSource(e.target.value);
                   setValidated(null);
                   setError(null);
@@ -200,14 +252,18 @@ export default function Studio({
               />
             </div>
           ) : (
-            <RuleForm
-              model={form}
-              onChange={(m) => {
-                setForm(m);
-                setFormDirty(true);
-                setError(null);
-              }}
-            />
+            <fieldset className="form-busy" disabled={busy}>
+              <RuleForm
+                model={form}
+                onChange={(m) => {
+                  seq.current++;
+                  setChecking(false);
+                  setForm(m);
+                  setFormDirty(true);
+                  setError(null);
+                }}
+              />
+            </fieldset>
           )}
           <footer className="editor-foot">
             <span>
@@ -255,24 +311,12 @@ export default function Studio({
             )}
           </div>
         )}
-        <Panel
-          title="보호 시나리오"
-          trail={<span className="count">{revision?.goldens.length || 0}</span>}
-        >
-          {revision?.goldens.length ? (
-            revision.goldens.map((g) => (
-              <div className="scenario" key={g.id}>
-                <Icon name="verify" size={15} />
-                <div>
-                  <strong>{g.id}</strong>
-                  <small>{g.intent}</small>
-                </div>
-              </div>
-            ))
-          ) : (
-            <p className="inset muted">보호 시나리오가 없습니다.</p>
-          )}
-        </Panel>
+        <GoldenEditor
+          rows={goldens}
+          model={model}
+          disabled={busy || !current}
+          onChange={setGoldens}
+        />
       </main>
       <Inspector>
         <h3>모델 검증</h3>

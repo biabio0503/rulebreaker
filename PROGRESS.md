@@ -1,6 +1,6 @@
 # PROGRESS.md — 현재 상태 (2026-12-04 KST)
 ## 현재 상태
-로컬 codex/dev의 관리 기준은 main 59a3ee9에서 시작했다. 엔진·탐색·패치·검증과 저장 API, Studio/Simulator/Hunter/Replay의 실제 브라우저 검증을 마쳤다. 현재 VERIFIED는 필수 요구사항 12/24, 필수 작업 11/15다. T-12 진행 중. SEC-002의 프로젝트 라이선스는 소유자가 보류했다. 확인한 세부 근거는 각 행과 EVALUATION.md에 있다.
+로컬 codex/dev의 관리 기준은 main 59a3ee9에서 시작했다. 엔진·탐색·패치·검증과 저장 API, Studio/Simulator/Hunter/Replay의 실제 브라우저 검증을 마쳤다. 현재 VERIFIED는 필수 요구사항 17/24, 필수 작업 13/15다. T-14 전체 회귀 및 T-15 준비 중. SEC-002의 프로젝트 라이선스는 소유자가 보류했다. 확인한 세부 근거는 각 행과 EVALUATION.md에 있다.
 
 ## 요구사항 상태 / 추적
 코어 경로는 backend/rulebreak/, 테스트는 tests/와 frontend/tests/e2e/, round 경로는 docs/evidence/ 기준.
@@ -12,11 +12,11 @@
 | FR-004 | P0 | T-03 T-11 | VERIFIED | engine · round-3, round-11 | core + integration | docs/evidence/ |
 | FR-005 | P0 | T-05 T-11 | VERIFIED | search · round-5, round-11 | core + integration | docs/evidence/ |
 | FR-006 | P0 | T-06 T-11 | VERIFIED | blame · round-6, round-11 | core + integration | docs/evidence/ |
-| FR-007 | P1 | T-06 T-12 | IN_PROGRESS | graph/, api/analysis.py | test_graph.py | round-6 |
-| FR-008 | P0 | T-07 T-12 | IN_PROGRESS | patch/, api/analysis.py | test_patch.py, test_pareto.py | round-7 |
-| FR-009 | P0 | T-08 T-12 | IN_PROGRESS | verify/, api/analysis.py | test_verify.py | round-8 |
-| FR-010 | P1 | T-04 T-12 | IN_PROGRESS | storage/, api/analysis.py | test_versions.py, test_analysis_api.py | round-4, round-8 |
-| FR-011 | P1 | T-13 | TODO | — | — | — |
+| FR-007 | P1 | T-06 T-12 | VERIFIED | graph/, api/analysis.py | test_graph.py | round-12, round-13 |
+| FR-008 | P0 | T-07 T-12 | VERIFIED | patch/, api/analysis.py | test_patch.py, test_pareto.py | round-12, round-13 |
+| FR-009 | P0 | T-08 T-12 | VERIFIED | verify/, api/analysis.py | test_verify.py | round-12, round-13 |
+| FR-010 | P1 | T-04 T-12 | VERIFIED | storage/, api/analysis.py | test_versions.py, test_analysis_api.py | round-12, round-13 |
+| FR-011 | P1 | T-13 | VERIFIED | report/export.py, ReportScreen.tsx | test_report.py, report.spec.ts | round-12, round-13 |
 | FR-012 | P1 | T-10 | VERIFIED | drafts/, screens/DraftPanel.tsx | test_interpretations.py, draft.spec.ts | round-10 |
 | FR-013 | P0 | T-01 T-14 | IN_PROGRESS | examples/ | test_examples.py, test_search.py | round-1, round-5 |
 | ALG-001 | P0 | T-02 T-03 | VERIFIED | dsl/, engine/ | test_dsl.py, test_engine*.py | round-2, round-3 |
@@ -46,9 +46,9 @@
 | T-09 | P1 | VERIFIED | frontend/src/screens/{Studio,RuleForm}.tsx | frontend/tests/e2e/, round-9/ | T-10/T-11 |
 | T-10 | P1 | VERIFIED | draft and compare | round-10/backend.log, browser.md | offline drafting |
 | T-11 | P1 | VERIFIED | api/analysis.py | tests/test_analysis_api.py | T-13 |
-| T-12 | P1 | IN_PROGRESS | frontend/src/screens/ | round-12 pending | graph, patch, verify, history |
-| T-13 | P1 | TODO | — | — | T-11 T-12 |
-| T-14 | P1 | TODO | — | — | T-10 T-13 |
+| T-12 | P1 | VERIFIED | frontend/src/screens/ | round-12/review.md, review-playwright.log | T-13 |
+| T-13 | P1 | VERIFIED | report/, api/reports.py, ReportScreen.tsx | round-13/report-tests.log, report.spec.ts | T-14 |
+| T-14 | P1 | IN_PROGRESS | — | — | T-10 T-13 |
 | T-15 | P1 | TODO | — | — | T-14 |
 | T-16 | P2 | TODO | — | — | T-08 |
 | T-17 | P3 | TODO | — | — | T-13 |

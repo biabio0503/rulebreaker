@@ -104,6 +104,21 @@ h3 {
 a {
   color: var(--accent);
 }
+.skip-workspace {
+  position: fixed;
+  left: 12px;
+  top: 10px;
+  z-index: 10;
+  padding: 8px 14px;
+  border-radius: 5px;
+  transform: translateY(-160%);
+  background: var(--accent);
+  color: #0a2927;
+  font-weight: 650;
+}
+.skip-workspace:focus {
+  transform: translateY(0);
+}
 .app {
   display: grid;
   min-height: 100vh;
@@ -885,4 +900,234 @@ a {
     height: 38px;
     width: 38px;
   }
+}
+.table-scroll {
+  overflow: auto;
+}
+.table-scroll table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  line-height: 1.55;
+  text-align: left;
+}
+.table-scroll th {
+  color: #a5b3bf;
+  background: #1b222a;
+  font-size: 11px;
+  font-weight: 600;
+}
+.table-scroll td,
+.table-scroll th {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--line);
+}
+.table-scroll td small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.table-scroll .gap {
+  color: #f1bb7d;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+.table-scroll button {
+  font-size: 11px;
+  padding: 3px 8px;
+}
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.compare > * {
+  min-width: 0;
+}
+.queue {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.queue p {
+  font: 12px/1.8 var(--mono);
+  overflow-wrap: anywhere;
+  margin-bottom: 8px;
+}
+.queue button {
+  margin-right: 6px;
+}
+.trace-step {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  padding: 10px 12px;
+}
+.trace-step > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.trace-step strong {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.trace-step small {
+  color: var(--muted);
+  display: block;
+  font: 10px/1.6 var(--mono);
+}
+.trace-step.selected {
+  background: #18312d;
+}
+.step-detail .kv {
+  align-items: baseline;
+  font-size: 11px;
+}
+.step-detail .kv span,
+.step-detail .source-link {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.step-detail .source-link {
+  padding: 5px 0;
+  font-size: 11px;
+}
+.step-detail small {
+  color: var(--muted);
+}
+.step-detail .kv strong {
+  font-size: 11px;
+}
+.action-row {
+  flex-wrap: wrap;
+}
+.timeline h3 {
+  padding: 12px 14px;
+}
+.workarea p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 750px) {
+  .compare {
+    grid-template-columns: 1fr;
+  }
+}
+.draft-form {
+  font-size: 13px;
+}
+.draft-form p {
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 10px 0;
+}
+.draft-form .action-row,
+.draft-form fieldset,
+.draft-form details,
+.comparison-result {
+  margin: 13px 0;
+}
+.draft-form fieldset {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 10px 12px;
+}
+.draft-form legend {
+  color: #b7c7ce;
+  font-size: 12px;
+}
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 9px 0;
+}
+.pick strong {
+  flex: 1;
+}
+.pick small,
+.mono,
+.mapping code {
+  font: 11px/1.5 var(--mono);
+  color: #a8c2c7;
+}
+.comparison-result {
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 7px;
+}
+.code-view {
+  max-height: 230px;
+  overflow: auto;
+  background: #10151a;
+  border: 1px solid var(--line);
+  padding: 10px;
+  line-height: 1.6;
+  font: 12px/1.6 var(--mono);
+}
+.mapping {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 0;
+}
+.draft-form summary {
+  cursor: pointer;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.golden-form {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  margin: 12px;
+  padding: 13px;
+  font-size: 12px;
+}
+.golden-form legend {
+  color: var(--accent);
+}
+.golden-form h3 {
+  margin: 10px 0;
+}
+.golden-step {
+  border-left: 2px solid #46675f;
+  padding: 0 10px 6px;
+  margin: 7px 0;
+}
+.scenario button {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+.golden-form > .action-row {
+  margin: 10px 0;
+}
+.clone {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  margin: 8px 0;
+  font-size: 12px;
+}
+.clone summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+.clone select,
+.clone input {
+  width: 100%;
+}
+.form-busy {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }

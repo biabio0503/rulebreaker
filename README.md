@@ -1,22 +1,79 @@
 # RuleBreak
 
-동아리 출석, 퀘스트, 봉사 포인트처럼 사용자가 정의한 가상 보상 제도를 로컬에서 검토하는 프로젝트다. 동일한 기여를 한 행동 경로 사이의 보상 차이를 찾고, 정상 행동을 보존하는 규칙 수정을 검증하는 것이 목표다.
+동아리 운영자나 게임 디자이너가 자신이 설계한 규칙에서 **같은 기여에 서로 다른 보상이 지급되는 행동 경로**를 찾아 재생하고, 정상 보상을 지키는 수정을 검증하는 로컬 IDE다. 샘플 3개와 기본 분석 전체가 네트워크 연결이나 API 키 없이 동작한다. 첫 설치에는 의존성 다운로드가 필요하다.
 
-## 개발 사본 실행
+![RuleBreak의 동아리·퀘스트·봉사 예제가 표시된 워크스페이스](docs/evidence/round-9/dashboard-1280.png)
 
-현재 확인한 환경은 macOS arm64, Python 3.11.18, Node 24다. 저장소 루트에서 다음 명령으로 Python 의존성을 설치하고 예제 모델의 구조 계약을 검사한다. uv와 Node/npm이 필요하다.
+## 설치 및 실행
+
+소스 ZIP을 풀거나 개발 브랜치의 사본을 연 뒤, `pyproject.toml`이 있는 폴더에서 시작한다. Python 3.11과 Node.js 24, npm이 필요하다. 아래는 macOS 또는 Linux용 명령이다. 이미 uv가 있다면 처음 두 줄을 건너뛰고 `.bootstrap/bin/uv` 대신 `uv`를 사용할 수 있다.
 
 ```sh
-uv sync --locked --extra dev --python 3.11
-uv run --no-sync pytest -q tests/test_schema.py
-cd frontend
-npm ci
+python3.11 -m venv .bootstrap
+.bootstrap/bin/python -m pip install uv==0.13.12
+.bootstrap/bin/uv sync --locked --extra dev --python python3.11
+npm ci --prefix frontend
 ```
 
-세 사례의 모델은 `examples/<사례>/model.yaml`에 있다. 같은 디렉터리의 `contract.json`은 설계자가 고정한 기대 행동과 보상을 담는다. 동아리 예제에서는 출석 3회에 50점을 기대한다. 재가입으로 보너스를 두 번 더 받으면 같은 출석 3회에 90점이 된다. 실제 엔진 및 브라우저 검증은 개발 기록에서 확인할 수 있다.
+두 터미널을 같은 저장소 루트에 열어 각각 실행한다.
+
+```sh
+.venv/bin/uvicorn rulebreak.api.main:app --host 127.0.0.1 --port 8000
+```
+
+```sh
+npm run dev --prefix frontend
+```
+
+브라우저에서 [로컬 워크스페이스](http://127.0.0.1:5173)를 연다. [API 상태](http://127.0.0.1:8000/api/v1/health)에서 서버 상태를 확인할 수 있다. 기본 데이터 파일은 루트의 `rulebreak.sqlite3`이다. 다른 위치에 저장하려면 서버를 시작할 때 `RULEBREAK_DB_PATH`를 지정한다. 두 서버는 각 터미널에서 Ctrl+C로 종료한다.
+
+## 첫 분석
+
+1. Dashboard에서 **동아리 출석** 예제를 연다. Rule Studio에서 가입, 탈퇴, 출석 행동 및 보호 시나리오를 확인한다. 변경한 초안은 명시적으로 저장해야 새 버전이 된다.
+2. Simulator에서 가입 후 출석을 세 번 실행한다. 출석 점수 30과 보너스 20을 합해 50점이 된다.
+3. Exploit Hunter에서 기본 깊이 8로 탐색한다. 출석 횟수 3회와 최종 가입 상태가 같은 경로에서 정상 50점, 재가입을 포함한 경로 90점이 나온다. Replay에서 한 번의 행동 삭제로 더 줄일 수 없는 경로와 지급 규칙별 차액을 확인한다.
+
+4. Rule Graph에서 보상을 지급하는 규칙과 상태 변수를 선택해 원문으로 이동한다. Patch Lab에서 후보별 잔여 격차, 정상 실패, 보상 손실, 편집 비용을 비교한다. 동아리 예제의 평생 1회 조건은 3회 출석 50점을 보존한다.
+5. Verification에서 고정 시나리오와 기존 반례 재생, 같은 범위의 새 탐색 결과를 확인한다. PASS 후보에서 명시적으로 적용하면 새 revision이 생긴다. Version History에서 이전 버전과 비교하거나 복원할 수 있다.
+6. Report에서 실행을 선택해 JSON이나 Markdown을 다운로드한다. 규칙·결과 해시, 엔진 버전, 탐색 범위와 연결된 검증 기록이 포함된다.
+
+![실제 탐색에서 관측된 보상 격차와 경로](docs/evidence/round-11/hunter-1440.png)
+
+| 합성 모델 | 정상 / 대안 보상 | 같은 기여를 고정하는 기준 | 설계자가 검토할 수정 |
+| --- | --- | --- | --- |
+| 동아리 출석 | 50 / 90 | 출석 3회 | 환영 보너스를 평생 1회로 제한 |
+| 퀘스트 영수증 | 15 / 105 | 퀘스트 1회 완료 | 영수증 재발급 시 중복 지급 제거 |
+| 봉사 포인트 | 13 / 13인 대표 경로, 범위 내 최대 차이 0 | 서가 정리와 멘토링을 별도 집계 | 28개 비교 가능한 기여 조합에서 격차 없음 |
+
+기본값은 깊이 8, 고유 상태 50,000개, 탐색 시간 10초다. 범위 안에서도 최고 정상 보상을 계산할 비교군이 없거나 예산에 도달하면 미확인으로 남는다. PASS는 명시한 규칙·정상 시나리오·탐색 범위에만 적용된다. [세 예제의 기대값](examples/README.md)과 [독립 전수 열거·Z3 대조](docs/evidence/round-1/comparison/README.md)를 함께 볼 수 있다.
+
+## 구성과 테스트
+
+`backend/rulebreak/dsl`은 YAML을 타입이 있는 유한 모델로 변환한다. `engine`은 한 행동의 조건과 효과를 동일한 이전 상태에서 평가한다. `search`, `blame`, `patch`, `verify`, `graph`가 도메인 알고리즘을 구현한다. FastAPI, SQLite, 별도 worker 프로세스는 이 코어를 호출한다. React/TypeScript 화면은 로컬 API를 사용한다.
+
+```sh
+.venv/bin/ruff check .
+.venv/bin/ruff format --check .
+.venv/bin/mypy backend/rulebreak
+.venv/bin/pytest -q --cov=rulebreak --cov-branch --cov-report=json:/tmp/rulebreak-coverage.json
+.venv/bin/python scripts/check_core_coverage.py /tmp/rulebreak-coverage.json
+cd frontend
+npm run lint
+npm run typecheck
+npm test -- --run
+npm run build
+npx playwright install chromium
+npx playwright test
+```
+
+OpenAPI 계약을 수정한 경우 `frontend`에서 `npm ci --prefix scripts/contracts` 후 `npm run api:generate`를 실행한다. `npm run api:check`는 생성물의 동기화를 검사한다. 구조·보안 점검을 재현하려면 루트에서 `.venv/bin/python scripts/benchmark.py` 및 `.venv/bin/python scripts/audit_tree.py`를 실행한다. 상세 측정은 [검증 기록](EVALUATION.md)에 있다.
+
+브라우저 테스트는 별도의 임시 데이터베이스와 8011/4173 포트를 사용한다. CI용 Linux에서는 Chromium 설치 명령에 `--with-deps`를 추가한다.
 
 [요구사항](SPEC.md) · [작업 계획](PLAN.md) · [품질 기준](RUBRIC.md) · [개발 현황](PROGRESS.md) · [검증 기록](EVALUATION.md) · [기여 지침](AGENTS.md)
 
-## 라이선스
+## 출처 및 배포 상태
 
-소유자가 프로젝트 라이선스 결정을 보류했다. 공개 배포와 제출용 ZIP 검증은 대기 중이다.
+직접 구현한 부분은 규칙 언어의 의미, 기여도 비교 탐색, 재현 축소, 후보 생성과 보존 검증이다. 외부 라이브러리의 버전, 출처, 라이선스와 사용 범위는 [의존성 고지](THIRD_PARTY_NOTICES.md)에 있다. 소유자가 프로젝트 자체의 라이선스 선택을 보류했다. 공개 릴리스와 제출 상태는 [검증 기록](EVALUATION.md)에서 추적한다.
+
+설계 기록의 공개 원격은 [biabio0503/rulebreaker](https://github.com/biabio0503/rulebreaker)이다. 로컬 개발 브랜치와 공개 저장소의 반영 여부는 별개다. 자연어 문형과 선택적 로컬 모델 설정은 [초안 작성 안내](docs/drafting.md)에 있다.

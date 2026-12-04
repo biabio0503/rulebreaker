@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   api,
   type Example,
@@ -10,17 +10,28 @@ import { ErrorBox, Icon, type IconName } from "./components/UI";
 import Dashboard from "./screens/Dashboard";
 import Studio from "./screens/Studio";
 
-import { pages, type Page } from "./workspace";
+import Hunter from "./screens/Hunter";
+import Replay from "./screens/Replay";
+import ReportScreen from "./screens/ReportScreen";
+import ReviewScreens from "./screens/ReviewScreens";
+import Simulator from "./screens/Simulator";
+import {
+  emptySelection,
+  pages,
+  type Page,
+  type ScreenProps,
+} from "./workspace";
 function locationState() {
   const [project = "", view = "dashboard"] = location.hash
     .replace(/^#\/?/, "")
     .split("/");
   return {
     project,
-    page: pages.find((p) => p[0] === view)?.[0] ?? ("dashboard" as Page),
+    page:
+      pages.find((p) => p[0] === view.split("?")[0])?.[0] ??
+      ("dashboard" as Page),
   };
 }
-const livePages: Page[] = ["dashboard", "studio"];
 export default function App() {
   const [route, setRoute] = useState(locationState),
     [projects, setProjects] = useState<Project[]>([]),
@@ -33,12 +44,42 @@ export default function App() {
     [loading, setLoading] = useState(false),
     [attempt, setAttempt] = useState(0),
     [dirty, setDirty] = useState(false);
+  const [selection, setSelection] = useState(emptySelection),
+    [sourceLine, setSourceLine] = useState<number | null>(null);
   const project = projects.find((p) => p.id === route.project) ?? null;
+  const loaded = useRef(project?.id);
+  const currentHash = useRef(location.hash);
+  const content = useRef<HTMLDivElement>(null);
+  const dirtyRef = useRef(dirty);
+  dirtyRef.current = dirty;
+  loaded.current = project?.id;
   useEffect(() => {
-    const handler = () => setRoute(locationState());
+    const handler = () => {
+      if (location.hash === currentHash.current) return;
+      if (
+        dirtyRef.current &&
+        !window.confirm("저장하지 않은 편집을 닫을까요?")
+      ) {
+        history.pushState(
+          null,
+          "",
+          location.pathname + location.search + currentHash.current,
+        );
+        return;
+      }
+      currentHash.current = location.hash;
+      setDirty(false);
+      setRoute(locationState());
+    };
     window.addEventListener("hashchange", handler);
     return () => window.removeEventListener("hashchange", handler);
   }, []);
+  useEffect(() => {
+    if (!dirty) return;
+    const protect = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", protect);
+    return () => window.removeEventListener("beforeunload", protect);
+  }, [dirty]);
   useEffect(() => {
     const ctl = new AbortController();
     Promise.all([api.projects(ctl.signal), api.examples(ctl.signal)])
@@ -58,17 +99,21 @@ export default function App() {
   }, [attempt]);
   const navigate = useCallback(
     (page: Page, key = route.project) => {
+      if (page === route.page && key === route.project) return;
       if (dirty && !window.confirm("저장하지 않은 편집을 닫을까요?")) return;
+      dirtyRef.current = false;
       setDirty(false);
       setError(null);
+      setSourceLine(null);
       location.hash = "/" + key + "/" + page;
     },
-    [dirty, route.project],
+    [dirty, route.page, route.project],
   );
   useEffect(() => {
     const ctl = new AbortController();
     setRevision(null);
     setRuns([]);
+    setSelection(emptySelection);
     setDirty(false);
     if (!project) {
       setLoading(false);
@@ -110,20 +155,70 @@ export default function App() {
   };
   const saved = (r: Revision) => {
     setDirty(false);
-    setRevision(r);
+    if (loaded.current === r.project_id) setRevision(r);
     setProjects((p) =>
       p.map((v) => (v.id === r.project_id ? { ...v, head_id: r.id } : v)),
     );
   };
-  const page =
-    project && livePages.includes(route.page) ? route.page : "dashboard";
+  const page = project ? route.page : "dashboard";
+  const projectId = project?.id;
+  useEffect(() => {
+    if (page !== "dashboard" || !projectId) return;
+    const controller = new AbortController();
+    api
+      .runs(projectId, controller.signal)
+      .then((rows) => {
+        if (!controller.signal.aborted) setRuns(rows);
+      })
+      .catch((cause) => {
+        if (!controller.signal.aborted) setError(cause);
+      });
+    return () => controller.abort();
+  }, [page, projectId]);
+  const refreshRuns = async () => {
+    if (!project) return;
+    const rows = await api.runs(project.id);
+    if (loaded.current === project.id) setRuns(rows);
+  };
+  const screen: ScreenProps | null =
+    revision && project
+      ? {
+          page,
+          project,
+          revision,
+          runs,
+          selection,
+          setSelection,
+          navigate,
+          onSave: saved,
+          refreshRuns,
+          jumpToSource: (line) => {
+            navigate("studio");
+            setSourceLine(line);
+          },
+        }
+      : null;
   const title = pages.find((p) => p[0] === page)?.[1];
   return (
     <div className="app">
+      <a
+        className="skip-workspace"
+        href="#workspace-content"
+        onClick={(event) => {
+          event.preventDefault();
+          content.current?.focus();
+        }}
+      >
+        작업 영역으로 이동
+      </a>
       <aside className="sidebar">
         <a
           className="brand"
           href="#//dashboard"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate("dashboard", "");
+          }}
           aria-label="RuleBreak 워크스페이스"
         >
           <span className="brand-mark">
@@ -159,7 +254,8 @@ export default function App() {
                 aria-current={page === id ? "page" : undefined}
                 className={"nav-item " + (page === id ? "active" : "")}
                 disabled={
-                  !livePages.includes(id) || (!project && id !== "dashboard")
+                  (!project && id !== "dashboard") ||
+                  (!revision && id !== "dashboard" && id !== "studio")
                 }
                 onClick={() => navigate(id)}
               >
@@ -174,7 +270,7 @@ export default function App() {
           로컬 워크스페이스
         </div>
       </aside>
-      <div className="body">
+      <div className="body" ref={content} id="workspace-content" tabIndex={-1}>
         <header className="topbar">
           <span>
             <Icon name="folder" size={15} />
@@ -211,6 +307,20 @@ export default function App() {
             revision={revision}
             onSave={saved}
             onDirty={setDirty}
+            sourceLine={sourceLine}
+          />
+        ) : screen && page === "simulator" ? (
+          <Simulator {...screen} />
+        ) : screen && page === "hunter" ? (
+          <Hunter {...screen} />
+        ) : screen && page === "replay" ? (
+          <Replay {...screen} />
+        ) : screen && page === "report" ? (
+          <ReportScreen key={screen.project.id} {...screen} />
+        ) : screen && ["graph", "patch", "verify", "history"].includes(page) ? (
+          <ReviewScreens
+            key={screen.project.id + screen.revision.id + page}
+            {...screen}
           />
         ) : (
           <Dashboard

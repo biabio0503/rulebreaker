@@ -204,3 +204,7 @@ Do not begin dependent work before prerequisite VERIFIED unless documented inter
 - Benchmark script to create at T-14: 3 fixtures×5 runs, report runtime, state counts, cutoff, hardware; failure/cancel paths. Security malformed YAML and API cases.
 - Clean checkout from exact release commit (no untracked files), execute README install/run/tests; `git archive --format=zip --output=rulebreaker-source.zip <verified-commit>` outside repo; unzip test and verify source/locks/README/LICENSE/NOTICE, no secret/local DB; record sha256 and commit in release report. Do not submit e-Class automatically. Public repo URL + source ZIP due 2026-12-06 23:59 KST.
 Final: every mandatory requirement and required task VERIFIED; all hard gates in RUBRIC, A/B/C each≥90 with evidence; no unresolved Critical/High; README matches code; optional gaps explicit. Failure does not become success because time runs out.
+## 실행 명령 확정 · 2026-12-04
+- T-01/T-15의 재현 가능한 기본 설치는 README의 Python 3.11 + uv locked sync 및 Node 24 + npm ci 절차로 확정했다. editable 설치 단계에서 transitive 버전도 고정하기 위해 uv.lock을 사용한다.
+- T-14 CI는 pytest coverage JSON의 실제 분기 수를 scripts/check_core_coverage.py로 검사한다. npm 생성기 하위 잠금 파일 설치 후 api:check로 OpenAPI의 실제 응답 계약을 확인한다. Ruff, mypy, ESLint, TypeScript, Vitest 및 Playwright gate는 원래 기준을 유지한다.
+- 제출 ZIP의 커밋, 바이트 해시와 포함 파일은 scripts/audit_tree.py --ref COMMIT --zip ARCHIVE --release로 검사한다. 라이선스 미결정 상태에서 얻은 실패는 차단 조건으로 남긴다. 선택 기능 T-16 solver adapter 및 T-17 제품 CLI는 보류하며 별도 독립 Z3 비교는 제품 내장 기능으로 계산하지 않는다.

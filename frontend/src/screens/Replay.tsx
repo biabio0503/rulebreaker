@@ -14,6 +14,7 @@ import type { ScreenProps } from "../workspace";
 
 export default function Replay({
   selection,
+  setSelection,
   revision,
   jumpToSource,
   navigate,
@@ -81,6 +82,14 @@ export default function Replay({
                   최소 재현
                 </button>
               </div>
+              <button
+                onClick={() => {
+                  setSelection((s) => ({ ...s, simulation: pair.alternative }));
+                  navigate("graph");
+                }}
+              >
+                대안 경로 그래프
+              </button>
               {minimal && (
                 <Badge tone={proof.one_minimal ? "good" : "warn"}>
                   {proof.one_minimal ? "단일 삭제 최소" : "축소 미확인"}

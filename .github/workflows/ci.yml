@@ -31,10 +31,14 @@ jobs:
           mypy backend/rulebreak
           pytest -q --cov=rulebreak --cov-branch --cov-report=term-missing --cov-report=json:/tmp/rulebreak-coverage.json
           python scripts/check_core_coverage.py /tmp/rulebreak-coverage.json
+          python scripts/audit_tree.py
       - name: Check and build frontend
         working-directory: frontend
         run: |
           npm ci
+          npm ci --prefix scripts/contracts
+          npm run api:check
+          npm run format:check
           npm run lint
           npm run typecheck
           npm test -- --run

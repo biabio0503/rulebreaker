@@ -56,6 +56,10 @@ test("오프라인 초안의 두 해석을 비교하고 선택한 뒤에만 저�
   await expect(page.getByRole("radio")).toHaveCount(0);
   await page.getByRole("button", { name: "수동 편집으로 돌아가기" }).click();
   await expect(page.getByLabel("YAML 소스")).toBeVisible();
+  await page.getByRole("button", { name: "자연어 초안", exact: true }).click();
+  await expect(page.getByLabel("규칙 문장")).toHaveValue(
+    "지원하지 않는 가상 문장",
+  );
   expect([...hosts]).toEqual(["127.0.0.1"]);
   expect(errors).toEqual([]);
 });

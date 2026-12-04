@@ -1,0 +1,31 @@
+Warning: truncated output (original token count: 1012)
+Total output lines: 61
+
+
+> rulebreak-ide@0.1.0 e2e
+> playwright test review.spec.ts --grep 그래프 원본 --project desktop-1280 --max-failures=1
+
+[WebServer] INFO:     Started server process [17268]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+[WebServer] (node:17296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:17297) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop-1280] › tests/e2e/review.spec.ts:32:1 › 그래프 원본, 실패 후보, 정상 보존 패치 적용과 원본 복원 (8.8s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) [desktop-1280] › tests/e2e/review.spec.ts:32:1 › 그래프 원본, 실패 후보, 정상 보존 패치 적용과 원본 복원 ────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('cell', { name: '격차 해소', exact: true })
+    Expected: 4
+    Received: 0
+    Timeout:  5000ms
+Exit code 1. Excerpt ends at the assertion. Full test was stopped after this first reproducible failure.

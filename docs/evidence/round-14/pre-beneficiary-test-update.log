@@ -1,0 +1,63 @@
+.........F.............................................................. [ 31%]
+........................................................................ [ 62%]
+........................................................................ [ 94%]
+.............                                                            [100%]
+=================================== FAILURES ===================================
+______________ test_named_actor_blame_and_highest_normal_baseline ______________
+
+    def test_named_actor_blame_and_highest_normal_baseline():
+        model = {
+            "schema_version": 1,
+            "id": "study",
+            "actors": ["a", "b"],
+            "state": {},
+            "reward": {"min": -10, "max": 100, "initial": -1},
+            "contribution": {"done": {"min": 0, "max": 5, "initial": 0}},
+            "actions": [
+                {
+                    "id": name,
+                    "effects": [
+                        {"add_reward": credit},
+                        {"add_contribution": "done", "value": 1},
+                    ],
+                }
+                for name, credit in (("low", 1), ("high", 3), ("extra", 5))
+            ],
+            "normal_actions": ["low", "high"],
+        }
+        engine = Engine(compile_model(yaml.safe_dump(model)))
+        bounds = Bounds(depth=2)
+        hunt = run_hunt(engine, bounds)
+        target = next(p for p in hunt.pairs if p.signature.schedule == ("a", "b"))
+        pair = replace(
+            target,
+            normal=(Move("a", "high"), Move("b", "high")),
+            alternative=(Move("a", "extra"), Move("b", "extra")),
+        )
+        proof = replay_pair(engine, pair, bounds)
+        assert proof.one_minimal
+        assert sum(entry.delta for entry in proof.blame) == pair.gap == 2
+        assert sum(entry.normal_reward for entry in proof.blame) == 3
+        assert sum(entry.alternative_reward for entry in proof.blame) == 5
+        weaker = replace(
+            pair, normal=(Move("a", "high"), Move("b", "low")), normal_reward=0
+        )
+>       with pytest.raises(ValueError, match="highest normal"):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'highest normal'
+E         Actual message: 'Stored paths, rewards or contribution signature do not match replay.'
+
+tests/test_blame.py:119: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  <checkout>/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.18-final-0 _______________
+
+Coverage JSON written to file /private/tmp/rulebreak-product-coverage.json
+=========================== short test summary info ============================
+FAILED tests/test_blame.py::test_named_actor_blame_and_highest_normal_baseline
+1 failed, 228 passed, 1 warning in 10.48s

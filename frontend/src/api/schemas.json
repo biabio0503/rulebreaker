@@ -347,7 +347,14 @@
             "title": "New Violations"
           },
           "old_witnesses_blocked": {
-            "type": "integer",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Old Witnesses Blocked"
           },
           "new_pairs": {
@@ -1542,6 +1549,46 @@
         ],
         "title": "JobSummary"
       },
+      "LinkedRun": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "operation": {
+            "type": "string",
+            "title": "Operation"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "result_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Hash"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/Summary"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "operation",
+          "status",
+          "result_hash",
+          "summary"
+        ],
+        "title": "LinkedRun"
+      },
       "Location": {
         "properties": {
           "path": {
@@ -2140,6 +2187,43 @@
         ],
         "title": "Range"
       },
+      "RecordedMove": {
+        "properties": {
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "params": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Params"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "actor",
+          "action",
+          "params"
+        ],
+        "title": "RecordedMove"
+      },
       "RejectedDTO": {
         "properties": {
           "edits": {
@@ -2174,6 +2258,52 @@
           "ast"
         ],
         "title": "Render"
+      },
+      "RepairSummary": {
+        "properties": {
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "edit_cost": {
+            "type": "integer",
+            "title": "Edit Cost"
+          },
+          "residual_gap": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Residual Gap"
+          },
+          "failed_goldens": {
+            "type": "integer",
+            "title": "Failed Goldens"
+          },
+          "reward_loss": {
+            "type": "integer",
+            "title": "Reward Loss"
+          },
+          "on_frontier": {
+            "type": "boolean",
+            "title": "On Frontier"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sha256",
+          "edit_cost",
+          "residual_gap",
+          "failed_goldens",
+          "reward_loss",
+          "on_frontier"
+        ],
+        "title": "RepairSummary"
       },
       "ReplayDTO": {
         "properties": {
@@ -2389,6 +2519,156 @@
           "add_reward"
         ],
         "title": "RewardEffect"
+      },
+      "RunReport": {
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "const": 1,
+            "title": "Schema Version",
+            "default": 1
+          },
+          "project_id": {
+            "type": "string",
+            "title": "Project Id"
+          },
+          "revision_id": {
+            "type": "string",
+            "title": "Revision Id"
+          },
+          "revision_hash": {
+            "type": "string",
+            "title": "Revision Hash"
+          },
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "operation": {
+            "type": "string",
+            "title": "Operation"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "cutoff": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cutoff"
+          },
+          "result_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Hash"
+          },
+          "bounds": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Bounds"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "runtime_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Runtime Ms"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/Summary"
+          },
+          "related": {
+            "items": {
+              "$ref": "#/components/schemas/LinkedRun"
+            },
+            "type": "array",
+            "title": "Related"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "project_id",
+          "revision_id",
+          "revision_hash",
+          "run_id",
+          "operation",
+          "status",
+          "cutoff",
+          "result_hash",
+          "bounds",
+          "engine_version",
+          "seed",
+          "started_at",
+          "finished_at",
+          "runtime_ms",
+          "summary",
+          "related",
+          "limitations"
+        ],
+        "title": "RunReport"
       },
       "Save": {
         "properties": {
@@ -2835,6 +3115,177 @@
         ],
         "title": "Suggestions"
       },
+      "Summary": {
+        "properties": {
+          "visited": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visited"
+          },
+          "comparable": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comparable"
+          },
+          "pair_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pair Count"
+          },
+          "max_gap": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Gap"
+          },
+          "violation_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Violation Count"
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verdict"
+          },
+          "golden_passes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Golden Passes"
+          },
+          "golden_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Golden Total"
+          },
+          "checked_old_pairs": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checked Old Pairs"
+          },
+          "candidate_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Hash"
+          },
+          "search_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Search Status"
+          },
+          "edit_budget": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edit Budget"
+          },
+          "candidate_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Limit"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/RepairSummary"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "witnesses": {
+            "items": {
+              "$ref": "#/components/schemas/WitnessSummary"
+            },
+            "type": "array",
+            "title": "Witnesses"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Summary"
+      },
       "TracePair": {
         "properties": {
           "normal": {
@@ -3047,6 +3498,117 @@
           "moves"
         ],
         "title": "ViolationDTO"
+      },
+      "WitnessSummary": {
+        "properties": {
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "normal_reward": {
+            "type": "integer",
+            "title": "Normal Reward"
+          },
+          "alternative_reward": {
+            "type": "integer",
+            "title": "Alternative Reward"
+          },
+          "gap": {
+            "type": "integer",
+            "title": "Gap"
+          },
+          "normal": {
+            "items": {
+              "$ref": "#/components/schemas/RecordedMove"
+            },
+            "type": "array",
+            "title": "Normal"
+          },
+          "alternative": {
+            "items": {
+              "$ref": "#/components/schemas/RecordedMove"
+            },
+            "type": "array",
+            "title": "Alternative"
+          },
+          "contribution": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Contribution"
+          },
+          "actor_ledgers": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Actor Ledgers"
+          },
+          "context": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Context"
+          },
+          "shared": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Shared"
+          },
+          "actor_schedule": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Actor Schedule"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "actor",
+          "normal_reward",
+          "alternative_reward",
+          "gap",
+          "normal",
+          "alternative",
+          "contribution",
+          "actor_ledgers",
+          "context",
+          "shared",
+          "actor_schedule"
+        ],
+        "title": "WitnessSummary"
       }
     }
   }

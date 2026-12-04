@@ -1,3 +1,4 @@
+import { ClonePanel } from "../components/ClonePanel";
 import { useState } from "react";
 import type { Example, Project, Revision, Schemas } from "../api/client";
 import {
@@ -146,6 +147,49 @@ export default function Dashboard({
             ))
           )}
         </Panel>
+        {selected && (
+          <Panel
+            title="최근 분석"
+            trail={<span className="count">{runs.length}</span>}
+          >
+            {runs.length ? (
+              runs.slice(0, 5).map((run) => (
+                <div className="scenario" key={run.id}>
+                  <Icon name="history" size={16} />
+                  <div className="grow">
+                    <strong>
+                      {(
+                        {
+                          hunt: "동일 기여 탐색",
+                          patch: "패치 탐색",
+                          verify: "패치 검증",
+                        } as Record<string, string>
+                      )[run.kind] || run.kind}
+                    </strong>
+                    <small>
+                      {formatDate(run.created_at)} ·{" "}
+                      {run.revision_id === selected.head_id
+                        ? "현재 버전"
+                        : "이전 버전"}{" "}
+                      {run.revision_id.slice(0, 8)}
+                    </small>
+                  </div>
+                  <Badge tone={run.status === "COMPLETE" ? "good" : "warn"}>
+                    {run.status}
+                  </Badge>
+                  <a
+                    href={`#/${selected.id}/report?run=${encodeURIComponent(run.id)}`}
+                    aria-label={`${run.kind} ${run.id.slice(0, 8)} 보고서 열기`}
+                  >
+                    보고서 <Icon name="arrow" size={13} />
+                  </a>
+                </div>
+              ))
+            ) : (
+              <Empty title="저장된 분석 기록이 없습니다" />
+            )}
+          </Panel>
+        )}
       </main>
       <Inspector>
         <h3>선택한 프로젝트</h3>
@@ -157,6 +201,14 @@ export default function Dashboard({
               value={selected.head_id?.slice(0, 8) || "없음"}
             />
             <Metric name="최근 실행" value={runs.length} />
+            {selected.head_id && (
+              <ClonePanel
+                key={selected.id + selected.head_id}
+                project={selected}
+                busy={busy}
+                create={create}
+              />
+            )}
             {revision && (
               <Metric name="보호 시나리오" value={revision.goldens.length} />
             )}

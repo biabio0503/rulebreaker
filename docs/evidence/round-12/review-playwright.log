@@ -1,0 +1,21 @@
+RULEBREAK_UPDATE_EVIDENCE=1 npm run e2e -- review.spec.ts --max-failures=1
+[WebServer] INFO:     Started server process [99391]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+[WebServer] (node:99419) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:99420) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-1280] › tests/e2e/review.spec.ts:32:1 › 그래프 원본, 실패 후보, 정상 보존 패치 적용과 원본 복원 (4.3s)
+  ✓  2 [desktop-1280] › tests/e2e/review.spec.ts:103:1 › 기준 버전이 변경된 뒤 이전 PASS 적용은 충돌로 표시한다 (2.6s)
+(node:257) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [desktop-1440] › tests/e2e/review.spec.ts:32:1 › 그래프 원본, 실패 후보, 정상 보존 패치 적용과 원본 복원 (4.4s)
+  ✓  4 [desktop-1440] › tests/e2e/review.spec.ts:103:1 › 기준 버전이 변경된 뒤 이전 PASS 적용은 충돌로 표시한다 (2.6s)
+
+  4 passed (15.3s)
+Exit code: 0

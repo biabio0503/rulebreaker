@@ -102,7 +102,12 @@ def test_named_actor_blame_and_highest_normal_baseline():
     engine = Engine(compile_model(yaml.safe_dump(model)))
     bounds = Bounds(depth=2)
     hunt = run_hunt(engine, bounds)
-    target = next(p for p in hunt.pairs if p.signature.schedule == ("a", "b"))
+    scheduled = [p for p in hunt.pairs if p.signature.schedule == ("a", "b")]
+    assert {p.actor for p in scheduled} == {"a", "b"}
+    target = next(p for p in scheduled if p.actor == "b")
+    assert (target.normal_reward, target.alternative_reward, target.gap) == (2, 4, 2)
+    assert tuple(m.actor for m in target.normal) == target.signature.schedule
+    assert tuple(m.actor for m in target.alternative) == target.signature.schedule
     pair = replace(
         target,
         normal=(Move("a", "high"), Move("b", "high")),
