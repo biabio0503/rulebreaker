@@ -82,10 +82,10 @@ Python 회귀는 854개 모두 통과했고 코어 분기 커버리지는 2,561/
 
 ## 재현
 
-실험 브랜치 루트에서 프로젝트 의존성이 설치된 Python 3.11을 쓴다. 아래 기본값은 이 작업공간의 제출판 가상환경이며, 독립 설치에서는 `PYTHON=.venv/bin/python`로 지정할 수 있다. 결과 경로는 새 디렉터리여야 한다.
+실험 브랜치 루트에서 프로젝트 의존성이 설치된 Python 3.11을 쓴다. 기본값은 README에 따라 현재 복제본에 설치한 가상환경이다. 결과 경로는 새 디렉터리여야 한다.
 
 ```sh
-export PYTHON="${PYTHON:-../rulebreaker/.venv/bin/python}"
+export PYTHON="${PYTHON:-$PWD/.venv/bin/python}"
 e=docs/evidence/public-recall
 out=$(mktemp -d)
 git worktree add --detach "$out/submission" 7a8c6d6

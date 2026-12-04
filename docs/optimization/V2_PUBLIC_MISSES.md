@@ -93,7 +93,7 @@ V2의 방문 상태 63,672개와 시도한 전이 866,835개가 전후 동일했
 실험 브랜치 루트에서 잠금 의존성이 설치된 Python 3.11을 사용한다. 아래 명령은 Git에 보존한 두 제품을 각각 두 번 실행한다. 수집기는 새 출력 디렉터리를 사용한다. 진단 스크립트는 제품과 별도 프로세스에서 공개 개발 자료만 읽는다.
 
 ```sh
-export PYTHON="${PYTHON:-../rulebreaker/.venv/bin/python}"
+export PYTHON="${PYTHON:-$PWD/.venv/bin/python}"
 ev=docs/evidence/v2-public
 runner=docs/evidence/public-recall
 out=$(mktemp -d)

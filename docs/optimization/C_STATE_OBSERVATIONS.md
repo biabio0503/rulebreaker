@@ -94,24 +94,25 @@
 저장소 루트에서 프로젝트 Python의 절대 경로를 `PYTHON`에 지정한다. 수집 명령은 새 출력 폴더를 만든다. `collect`는 익명 입력과 시간·상태 한도만 사용하고 `grade`는 동결한 출력에 등록 조건을 대조한다. V2는 깊이 24, 12,000상태, 전이 시도 100만 회, 탐색 3초이며 프로세스 상한은 18초·512MiB다. V1은 깊이 8, 12,000상태, 탐색 3초다. 결정적 BFS에는 난수 시드가 없고 각 수집은 단일 worker로 수행했다. 신규 게임 3종의 봉인을 유지했다.
 
 ```sh
-export PYTHON="$(pwd)/../rulebreaker/.venv/bin/python"
+export PYTHON="$PWD/.venv/bin/python"
 E=docs/evidence/c-observations
-"$PYTHON" docs/evidence/v2-public/policy-ablation.py collect /tmp/rb-expanded
-"$PYTHON" docs/evidence/v2-public/policy-ablation.py grade /tmp/rb-expanded docs/evidence/v2-public/before-1
-"$PYTHON" "$E/losses.py" > /tmp/rb-losses.json
+out=$(mktemp -d)
+"$PYTHON" docs/evidence/v2-public/policy-ablation.py collect "$out/expanded"
+"$PYTHON" docs/evidence/v2-public/policy-ablation.py grade "$out/expanded" docs/evidence/v2-public/before-1
+"$PYTHON" "$E/losses.py" > "$out/losses.json"
 
-"$PYTHON" "$E/experiment.py" collect /tmp/rb-c-dev --revision 7011a80
-"$PYTHON" "$E/experiment.py" grade /tmp/rb-c-dev
-"$PYTHON" "$E/experiment.py" collect /tmp/rb-c-public --scope public --revision 7011a80
-"$PYTHON" "$E/experiment.py" grade /tmp/rb-c-public
-"$PYTHON" "$E/experiment.py" collect /tmp/rb-c-repeat --scope public --revision 7011a80 --reverse
-"$PYTHON" "$E/experiment.py" grade /tmp/rb-c-repeat
-"$PYTHON" "$E/experiment.py" repeat /tmp/rb-c-public /tmp/rb-c-repeat /tmp/rb-repeat.json
+"$PYTHON" "$E/experiment.py" collect "$out/c-dev" --revision 7011a80
+"$PYTHON" "$E/experiment.py" grade "$out/c-dev"
+"$PYTHON" "$E/experiment.py" collect "$out/c-public" --scope public --revision 7011a80
+"$PYTHON" "$E/experiment.py" grade "$out/c-public"
+"$PYTHON" "$E/experiment.py" collect "$out/c-repeat" --scope public --revision 7011a80 --reverse
+"$PYTHON" "$E/experiment.py" grade "$out/c-repeat"
+"$PYTHON" "$E/experiment.py" repeat "$out/c-public" "$out/c-repeat" "$out/repeat.json"
 
-sh docs/evidence/public-recall/run.sh 7a8c6d6 /tmp/rb-submission
-"$PYTHON" docs/evidence/public-recall/compare.py docs/evidence/public-recall/base /tmp/rb-submission
-sh docs/evidence/public-recall/run.sh 7011a80 /tmp/rb-official
-"$PYTHON" docs/evidence/public-recall/compare.py docs/evidence/v2-public/before-1 /tmp/rb-official
-"$PYTHON" "$E/timing/measure.py" collect /tmp/rb-timing-repeat
+sh docs/evidence/public-recall/run.sh 7a8c6d6 "$out/submission"
+"$PYTHON" docs/evidence/public-recall/compare.py docs/evidence/public-recall/base "$out/submission"
+sh docs/evidence/public-recall/run.sh 7011a80 "$out/official"
+"$PYTHON" docs/evidence/public-recall/compare.py docs/evidence/v2-public/before-1 "$out/official"
+"$PYTHON" "$E/timing/measure.py" collect "$out/timing-repeat"
 PYTHONPATH=backend "$PYTHON" -m pytest -q tests/test_state_observations.py
 ```

@@ -101,6 +101,12 @@
   },
   "review_source": "https://www.mozilla.org/en-US/MPL/2.0/FAQ/",
   "additional_assets": {
+    "docs/evidence/c-observations/example/monopoly.png": {
+      "license": "MIT",
+      "origin": "RuleBreak Studio screenshot of the public Monopoly example, showing the replay of an additional state observation",
+      "source": "docs/optimization/C_STATE_OBSERVATIONS.md",
+      "sha256": "391aa5d3cff3ab3f90920f1f2e4de797cc1304f830cdb3b492b7f4c8e96e1bd4"
+    },
     "docs/evidence/explanation-result/checks/frontend-verified-cause-1280.png": {
       "license": "MIT",
       "origin": "RuleBreak original 1280 × 800 Chromium capture of the Studio cause explanation and YAML source location",

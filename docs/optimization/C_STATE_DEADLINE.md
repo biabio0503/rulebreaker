@@ -87,7 +87,7 @@
 
 ```sh
 set -eu
-P=../rulebreaker/.venv/bin/python
+P="$PWD/.venv/bin/python"
 D=docs/evidence/c-deadline
 E=docs/evidence/c-observations
 O="$(mktemp -d)"

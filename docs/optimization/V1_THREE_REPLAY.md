@@ -71,7 +71,7 @@ V1 전체 182건에서 방문 상태는 전후 각각 18,146개였다. V2 486건
 브랜치 루트에서 Python 3.11과 프로젝트 잠금 의존성을 사용한다. 수집기는 패널당 worker 한 개로 실행한다. 탐색은 결정적이며 난수 시드 옵션이 없다. 아래에서 기준과 수정 실행은 순차적으로 수행한다.
 
 ```sh
-export PYTHON="${PYTHON:-../rulebreaker/.venv/bin/python}"
+export PYTHON="${PYTHON:-$PWD/.venv/bin/python}"
 ev=docs/evidence/v1-three
 runner=docs/evidence/public-recall
 out=$(mktemp -d)
