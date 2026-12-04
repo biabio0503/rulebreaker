@@ -295,7 +295,7 @@ class CandidateDTO(DTO):
     golden_results: list[GoldenEvidence]
     violations: list[str]
     new_violations: list[str]
-    old_witnesses_blocked: int
+    old_witnesses_blocked: int | None
     new_pairs: int
     comparable: int
 

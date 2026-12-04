@@ -31,7 +31,7 @@ from rulebreak.patch import GoldenCase, synthesize
 from rulebreak.search import Hunt, Pair, Witness, run_hunt, signature
 from rulebreak.storage.store import Store
 from rulebreak.verify import verify
-from rulebreak.worker.manager import JobOutcome, Manager
+from rulebreak.worker.manager import ENGINE_VERSION, JobOutcome, Manager
 
 router = APIRouter(prefix="/api/v1")
 
@@ -85,6 +85,12 @@ def checked_job(
 ) -> Job:
     """Require stored results for a particular operation and revision."""
     job = store(request).get_job(ident)
+    if job.engine_version != ENGINE_VERSION:
+        raise Error(
+            409,
+            "ENGINE_CHANGED",
+            "Run the analysis again with the current engine before using its result.",
+        )
     states = {"COMPLETE", "PARTIAL"} if partial else {"COMPLETE"}
     if (
         job.kind != kind

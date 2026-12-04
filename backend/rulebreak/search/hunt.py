@@ -45,12 +45,14 @@ class Signature:
 def signature(
     engine: Engine, state: State, moves: tuple[Move, ...], actor: str
 ) -> Signature | None:
-    """Compare the last actor at eligible endpoints, holding all actor ledgers fixed."""
+    """Compare one beneficiary at an eligible endpoint, holding actor ledgers fixed."""
     if not engine.endpoint(state, actor):
         return None
     schedule = tuple(m.actor for m in moves)
-    if not schedule or len(set(schedule)) == 1:
+    if not schedule:
         schedule = (actor,)
+    elif len(set(schedule)) == 1:
+        schedule = schedule[:1]
     context = tuple(
         tuple(snap["state"][name] for name in engine.model.context)
         for snap in (engine.snapshot(state, a) for a in engine.actors)
@@ -141,10 +143,9 @@ class Exploration:
         self.depth = max(self.depth, len(node.moves))
         for rule in self.engine.invariants(node.state):
             self.violations.setdefault(rule, node.moves)
-        endpoints = (node.moves[-1].actor,) if node.moves else self.engine.actors
         normal = node.normal_only or node.policy_prefix in self.paths
         target = self.normal if normal else self.other
-        for actor in endpoints:
+        for actor in self.engine.actors:
             key = signature(self.engine, node.state, node.moves, actor)
             if key is None:
                 continue

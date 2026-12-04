@@ -12,6 +12,7 @@ from rulebreak.dsl.compiler import Compiled, CompileError, compile_model
 from rulebreak.engine import Engine
 from rulebreak.search import Hunt, Pair, run_hunt, signature
 
+from .invariants import new_violations
 from .mutations import Choice, materialize, mutation_groups, plans
 from .scenarios import GoldenCase, GoldenResult, evaluate_goldens
 
@@ -86,10 +87,13 @@ def _blocked(engine: Engine, pair: Pair) -> bool:
         return True
     normal_key = signature(engine, left.final, pair.normal, pair.actor)
     alt_key = signature(engine, right.final, pair.alternative, pair.actor)
-    return normal_key is not None and (
-        normal_key != alt_key
-        or engine.snapshot(right.final, pair.actor)["reward"]
-        <= engine.snapshot(left.final, pair.actor)["reward"]
+    return (
+        normal_key is not None
+        and normal_key == alt_key
+        and (
+            engine.snapshot(right.final, pair.actor)["reward"]
+            <= engine.snapshot(left.final, pair.actor)["reward"]
+        )
     )
 
 
@@ -116,15 +120,15 @@ def _evaluate(
         if complete and search.comparable
         else None
     )
-    extra = []
-    for rule, moves in search.violations.items():
-        if expired():
-            raise TimeoutError
-        previous = base_engine.replay(moves)
-        if not all(
-            s.allowed for s in previous.steps
-        ) or rule not in base_engine.invariants(previous.final):
-            extra.append(rule)
+    extra, invariant_cutoff = (
+        new_violations(base_engine, engine, baseline, search, expired)
+        if complete
+        else (set(), None)
+    )
+    if invariant_cutoff:
+        complete = False
+        cutoff = invariant_cutoff
+        gap = None
     blocked = 0
     for pair in baseline.pairs if complete else ():
         if expired():
@@ -139,7 +143,7 @@ def _evaluate(
         gap,
         sum(not g.passed for g in goldens),
         sum(g.reward_loss for g in goldens),
-        search.status,
+        "COMPLETE" if complete else "PARTIAL",
         cutoff,
         gap is not None and not extra,
         tuple(goldens),

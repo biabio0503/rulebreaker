@@ -1,0 +1,75 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_incomparable_old_pair_does_not_count_as_blocked _____________
+
+    def test_incomparable_old_pair_does_not_count_as_blocked() -> None:
+        # Original benchmark: 1 contribution from either action; one pays 5, the other 10.
+        # Guarding the alternative's contribution changes its class but does not reject its path.
+        contents = """
+    schema_version: 1
+    id: changed-class
+    actors: [member]
+    state: {}
+    reward: {min: 0, max: 100, initial: 0}
+    contribution: {work: {min: 0, max: 10, initial: 0}}
+    actions:
+      - id: basic
+        effects: [{add_reward: 5}, {add_contribution: work, value: 1}]
+      - id: bonus
+        effects: [{add_reward: 10}, {add_contribution: work, value: 1}]
+    normal_actions: [basic]
+    patch_allowlist: [{action: bonus, effect: 1, guards: [false]}]
+    """
+        base = compile_model(contents)
+        old = run_hunt(Engine(base), Bounds(depth=1))
+        assert len(old.pairs) == 1 and old.pairs[0].gap == 5
+        (row,) = synthesize(base, old, case()).candidates
+        fixed = compile_model(row.source)
+        alt = Engine(fixed).replay(old.pairs[0].alternative)
+        assert all(s.allowed for s in alt.steps)
+        proof = verify(base, fixed, old, case())
+        assert proof.old_pairs[0].reason == "NO_LONGER_COMPARABLE"
+>       assert row.old_witnesses_blocked == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = Candidate(sha256='4fe94360e310b25cef830bc49415b1217f7f6bff5526aac515533452e61c51b5', source='schema_version: 1\nid: ch...n': {'work': 0}, 'state': {}}),), violations=(), new_violations=(), old_witnesses_blocked=1, new_pairs=1, comparable=1).old_witnesses_blocked
+
+tests/test_quality_review.py:41: AssertionError
+___ test_additional_violation_of_an_existing_invariant_cannot_enter_frontier ___
+
+    def test_additional_violation_of_an_existing_invariant_cannot_enter_frontier() -> None:
+        # The existing short "award" trace is enumerated first in both policies.
+        # The candidate independently creates a second violation on "bonus".
+        contents = """
+    schema_version: 1
+    id: protected-limit
+    actors: [member]
+    state: {}
+    reward: {min: 0, max: 100, initial: 0}
+    contribution: {work: {min: 0, max: 10, initial: 0}}
+    actions:
+      - {id: award, effects: [{add_reward: 20}]}
+      - {id: bonus, effects: [{add_reward: 5}]}
+      - {id: receipt, effects: []}
+    normal_actions: [award, bonus]
+    invariants: ["reward <= 10"]
+    patch_allowlist: [{action: bonus, effect: 0, rewards: [30]}]
+    """
+        base = compile_model(contents)
+        engine = Engine(base)
+        bounds = Bounds(depth=1)
+        old = run_hunt(engine, bounds)
+        patch = synthesize(base, old, case())
+        (row,) = patch.candidates
+        new = Engine(compile_model(row.source))
+        moves = (Move("member", "bonus"),)
+        assert not engine.invariants(engine.replay(moves).final)
+        assert new.invariants(new.replay(moves).final)
+>       assert not row.eligible and row.sha256 not in patch.frontier
+E       AssertionError: assert (not True)
+E        +  where True = Candidate(sha256='ac6223d27858802fae542039e2700ed03acd136d051846e832137af64684dc16', source='schema_version: 1\nid: pr...e': {}}),), violations=('member.invariants.0',), new_violations=(), old_witnesses_blocked=0, new_pairs=0, comparable=1).eligible
+
+tests/test_quality_review.py:72: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_quality_review.py::test_incomparable_old_pair_does_not_count_as_blocked
+FAILED tests/test_quality_review.py::test_additional_violation_of_an_existing_invariant_cannot_enter_frontier
+2 failed in 0.30s

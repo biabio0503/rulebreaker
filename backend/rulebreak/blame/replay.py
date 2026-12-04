@@ -84,9 +84,7 @@ class _Predicate:
         self.explicit = {tuple(p) for p in engine.model.normal_paths}
 
     def check(self, path: Moves, normal: bool) -> Trace | None:
-        if len(path) > self.bounds.depth or (
-            path and path[-1].actor != self.pair.actor
-        ):
+        if len(path) > self.bounds.depth:
             return None
         names = tuple(m.action for m in path)
         if (

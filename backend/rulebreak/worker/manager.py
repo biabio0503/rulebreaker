@@ -16,7 +16,7 @@ from typing import Any, Literal
 from rulebreak.api.models import Error, Job, Revision
 from rulebreak.storage.store import Store
 
-ENGINE_VERSION = "0.1.0"
+ENGINE_VERSION = "0.1.1"
 
 
 @dataclass(frozen=True)
