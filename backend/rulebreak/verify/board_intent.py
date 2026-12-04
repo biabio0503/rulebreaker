@@ -162,7 +162,8 @@ class IntentCheck:
         kind = prop.source.kind
         observed = {k: after[k] for k in sorted(prop.expect.refs)}
         if step is not None:
-            observed["step_reason"] = step.reason
+            key = "$step_reason" if "step_reason" in observed else "step_reason"
+            observed[key] = step.reason
         # Value provenance needs the complete accepted prefix, known only after BFS
         # reconstructs this witness. Permission/terminal diagnostics point to a rule.
         responsible = (

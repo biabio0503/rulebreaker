@@ -10,7 +10,7 @@ from dataclasses import dataclass, replace
 from rulebreak.dsl.compiler import Compiled, CompileError, compile_model
 from rulebreak.dsl.expressions import Expr
 from rulebreak.dsl.schema import SetEffect
-from rulebreak.engine import Engine, Move
+from rulebreak.engine import Engine, Move, State
 from rulebreak.search import Hunt, run_hunt
 from rulebreak.verify.finish import check_finish
 
@@ -184,6 +184,7 @@ def _check_play(
         if depth >= baseline.bounds.depth:
             continue
         original = replace(state, revision_hash=base.compiled.digest)
+        parameter_outcomes: dict[tuple[str, str, State], State] = {}
         for move in fixed.moves:
             if expired():
                 raise TimeoutError
@@ -201,6 +202,12 @@ def _check_play(
                 return None
             if not new.allowed:
                 continue
+            if move.params:
+                # At this position two parameter choices with distinct original
+                # outcomes must still give the player distinct outcomes.
+                key = (move.actor, move.action, new.after)
+                if parameter_outcomes.setdefault(key, old.after) != old.after:
+                    return None
             same = replace(old.after, revision_hash=fixed.compiled.digest) == new.after
             if not base.invariants(old.after):
                 if not same:

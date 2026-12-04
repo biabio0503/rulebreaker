@@ -109,3 +109,26 @@ def test_partial_repair_exposes_bound_and_deeper_remaining_failure(lab):
         json={**call, "source": patch["source"], "bounds": {"depth": 2}},
     ).json()
     assert after["status"] == "CONFIRMED"
+
+
+def test_witness_keeps_value_of_a_state_field_named_step_reason(lab):
+    client, _ = lab
+    model = exchange()
+    model["state"]["step_reason"] = {"type": "bool", "initial": False}
+    result = client.post(
+        "/api/v1/board/analyze",
+        json={
+            "mode": "intent",
+            "source": yaml.safe_dump(model),
+            "properties": [
+                {
+                    "kind": "transition",
+                    "id": "flag",
+                    "action": "take",
+                    "expect": "step_reason",
+                }
+            ],
+        },
+    ).json()
+    assert result["findings"][0]["observed"]["step_reason"] is False
+    assert result["findings"][0]["simulation"]["steps"][0]["reason"] == "ALLOWED"

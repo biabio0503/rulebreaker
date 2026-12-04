@@ -110,10 +110,12 @@ def test_conditional_patch_keeps_the_players_choice_when_another_move_can_finish
     assert proposals
     for patch in proposals:
         engine = Engine(compile_model(patch.source))
+        outcomes = set()
         for send in (False, True):
-            assert engine.step(
-                engine.initial, Move("p", "take", (("send", send),))
-            ).allowed
+            step = engine.step(engine.initial, Move("p", "take", (("send", send),)))
+            assert step.allowed
+            outcomes.add(step.after)
+        assert len(outcomes) == 2
 
 
 def test_missing_transfer_repaired_without_denial_or_erasing_the_invariant():
