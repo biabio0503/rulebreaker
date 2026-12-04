@@ -46,3 +46,9 @@ CSS 및 HTML을 빌드하고 애플리케이션 JavaScript를 묶을 때 외부 
 ## 실제 보드게임 규칙과 검증 화면
 
 공식 규칙의 판본·출처를 [게임별 자료](benchmarks/SOURCES.md)에 정리했다. 상태 전이, 정상·변이 YAML, 독립 실행기와 서술은 이 프로젝트에서 새로 작성했다. 링크한 제작사·협회의 규칙서 및 도안은 재배포하지 않는다. `benchmarks/reports/hunter-1280.png`와 `hunter-1440.png`는 로컬 RuleBreak UI에서 자체 작성한 오델로 규칙을 실행한 Chromium 캡처다. 두 파일의 SHA-256과 출처는 [에셋 기록](docs/third-party/policy.json)에 있다.
+
+## 범용 보드게임 검증 확장
+
+상태쌍 전수 비교, 상태와 시간 의무의 곱 탐색, 종료 가능성의 역방향 도달 검사, 등식·선행조건에서의 수정 후보 구성 및 정상 전이 비교는 RuleBreak에서 직접 구현했다. 유한 모델의 불변조건과 진행 조건을 구별하고 탐색 한계가 무엇을 뜻하는지 검토하는 데 Leslie Lamport의 모델 검사 설명을 참고했다. 외부 구현을 복사하거나 새 실행 의존성을 추가한 부분은 없다. [Specifying Systems](https://lamport.azurewebsites.net/tla/book.html)
+
+`docs/evidence/round-18/board-repair-*.png` 및 `benchmarks/reports/independent-repair-*.png`는 직접 작성한 규칙으로 로컬 RuleBreak를 실행한 Chromium 캡처다. 세 분할의 익명 산출물 및 보조 검증 오라클도 자체 생성했다. 공식 게임의 모델링 근거는 기존 출처 표를 사용한다. [이미지별 경로와 해시](docs/third-party/policy.json) · [게임 판본](benchmarks/SOURCES.md) · [독립 검토](benchmarks/reports/independent-repair-review.md)
