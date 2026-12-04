@@ -6,6 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "rulebreak"
 version = "0.1.0"
 description = "Bounded simulation and repair of modeled reward rules"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "REFERENCES.md"]
 requires-python = ">=3.11,<3.15"
 dependencies = [
     "fastapi>=0.119,<1",

@@ -39,7 +39,7 @@ RuleBreak(저장소 이름 rulebreaker)는 동아리·게임·포인트 제도 �
 - UI: 10개 화면, IDE 좌측 탐색/중앙 편집·분석/우측 inspector; 실제 API로 연결, 키보드/명암/라벨, loading/error/empty/cancel/partial 상태, destructive action 확인 및 undo/restore. 위험 표시는 색+문자. 1280/1440 desktop 우선; 모바일 별도 제품 범위 제외.
 - 오류: typed code + actionable message + field path/source span; stack/secret 노출 금지; invalid patch/draft는 저장된 버전을 손상하지 않음. TIMEOUT/CANCELLED/PARTIAL/INCONCLUSIVE를 PASS로 변환 금지.
 - 보안: safe YAML with size/depth/alias/duplicate limits, AST whitelist, no eval/exec, shell injection·path traversal 방지, worker budgets; loopback default, explicit CORS, local storage, 최소 로그. AI adapter 선택/명시 opt-in, 사용자 원문·비밀 외부 전송 금지. 인증·다중 사용자·외부 배포는 승인 필요.
-- OSS: dependency pin/lock, 공식 URL/버전/라이선스 및 재사용 범위/수정 내역을 README/THIRD_PARTY_NOTICES 또는 REFERENCES에 기록. 코드/모델/폰트/asset도 포함. 출처 불명 또는 비호환 라이선스 사용 금지. 직접 개발 vs 라이브러리 구분. 프로젝트 LICENSE 선택은 기존/사용자 승인 확인 후 확정. 공개 전 license/secret audit 필수.
+- OSS: dependency pin/lock, 공식 URL/버전/라이선스 및 재사용 범위/수정 내역을 README/THIRD_PARTY_NOTICES 또는 REFERENCES에 기록. 코드/모델/폰트/asset도 포함. 출처 불명 또는 비호환 라이선스 사용 금지. 직접 개발 vs 라이브러리 구분. 프로젝트 MIT 적용과 외부 구성 요소별 검토에는 §6을 적용한다. 공개 전 license/secret audit 필수.
 
 ## 4. Git / 테스트 / 검토
 - main 안정 상태 유지; feature/<task-id>-name 또는 codex/dev 작업 브랜치. git diff 확인, 사용자 작업 덮어쓰기 금지. 작은 의미 있는 커밋 `feat(T-05): ...`, `test(T-05): ...`, docs; force push/reset --hard/무단 삭제 금지. 원격 main 병합/공개 범위 확대/유료 배포/제출은 사용자 확인. 로컬 개발·테스트·작은 의존성 추가는 자율.
@@ -51,3 +51,11 @@ RuleBreak(저장소 이름 rulebreaker)는 동아리·게임·포인트 제도 �
 ## 5. 기록/완료
 PROGRESS: 작업 단위·세션 종료마다 상태, 실제 파일/테스트, verified count, 다음 작업, blocker 업데이트. EVALUATION: 매 품질 gate 및 수정-재검증 주기 append-only; 기존 round 덮어쓰기 금지(오류는 정정 추가). SPEC/PLAN 변경은 changelog와 downstream 영향 기록; RUBRIC은 사용자 승인 없이는 변경 금지. README는 실제 실행 가능 내용만.
 완료는 RUBRIC 모든 hard gate, 필수 요구사항 및 P0/P1 작업 VERIFIED, 세 영역 각각 ≥90의 증거 기반 점수, clean clone 실행, 회귀/E2E/보안/라이선스/제출 ZIP 검증 충족 시. 선택 기능은 미구현이면 명시. 미충족 또는 blocker면 DONE 금지, checkpoint 남김. 제출 예정 2026-12-06 23:59 KST; 제출 행위 자체는 하지 않는다.
+## 6. 외부 구성 요소와 라이선스
+
+- 프로젝트 소유자가 정한 자체 저작물의 라이선스는 MIT, 저작권 표기는 `Copyright (c) 2026 Junsuk Lee`다. 루트 LICENSE 및 패키지별 사본을 유지한다. 외부 코드, 파일에 포함된 하위 구성 요소, 모델, 데이터, 폰트, 이미지, 원본 고지에는 각 권리자의 조건을 유지한다.
+- 라이브러리 추가·갱신 전 직접/간접 관계, 사용 위치, 공식 저장소와 정확한 릴리스, 권리자 원문, SPDX 식, 배포 파일, 수정을 확인한다. npm 무결성 또는 공식 Python 배포본의 해시를 확인하고 실제 배포 원본 안의 LICENSE·COPYING·NOTICE·파일 헤더까지 읽는다. 메타데이터와 원문이 다르면 차이와 판정 근거를 남긴다. 작성자·유지보수자를 근거 없이 권리자로 기재하지 않는다.
+- 의존성 증거는 `docs/third-party/{python,npm}.json`, 도구·Actions·모델·에셋은 `docs/third-party/tools.json`, 원문은 `LICENSES/`에 기록한다. `REFERENCES.md`에서 의존성 사용, 복사·변경, 알고리즘 참고, 문서 참고, 직접 작성 범위를 구분한다. 외부 파일을 복사·수정했다면 원위치·버전·해시·변경 부분·기존 고지·재배포 의무를 함께 기록한다.
+- MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, ISC 등 정책에 명시된 허용적 조건을 우선한다. GPL·AGPL·LGPL·MPL·SSPL·비상업적 조건·독자 라이선스·미확인 권리는 자동 채택하지 않는다. 기존 검토는 기록한 버전, 아카이브, 사용 위치 및 산출물에만 적용한다. 서로 다른 SPDX 선택지, 추가 약관, 예외 또는 배포 형태가 바뀌면 다시 검토한다. 권한 확인이나 조건 변경이 필요한 경우 소유자의 결정을 기록한 뒤 진행한다.
+- Ollama 실행 파일과 각 모델 가중치는 별도 구성 요소다. 배포될 모델이 생기면 실제 모델 이름·태그·digest·원본 모델 카드·라이선스·재배포/사용 제한·추가 고지를 별도로 확인한다. 외부 모델을 새 의존성처럼 검증하지 않은 채 다운로드하거나 번들에 넣지 않는다.
+- 변경 후 `scripts/oss_inventory.py`로 표를 갱신하고 `--check`로 검증한다. 릴리스에서는 실제 브라우저 빌드, Python wheel/sdist, 해당 커밋의 소스 ZIP을 검사한다. 새 버전의 원본과 일치하지 않는 고지, 미심사 조건, 원저작자 표시 유실 또는 ZIP 누락이 있으면 릴리스를 차단하고 근거를 PROGRESS/EVALUATION에 기록한다.

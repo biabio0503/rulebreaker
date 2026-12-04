@@ -1,0 +1,6 @@
+# These files are compared byte-for-byte with upstream distributions.
+LICENSES/** -text -whitespace conflict-marker-size=256
+LICENSE -text
+frontend/LICENSE -text
+frontend/scripts/contracts/LICENSE -text
+docs/third-party/dependencies.csv text eol=lf

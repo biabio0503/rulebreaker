@@ -1,0 +1,900 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-04",
+  "software_distribution_scope": "redistributed indicates executable/source/data payload in source ZIP, wheel or built web bundle. Copies of notices alone do not set this flag. Package lock entries are catalogued separately.",
+  "tools": [
+    {
+      "id": "cpython-3.11.18",
+      "name": "CPython",
+      "version": "3.11.18",
+      "scope": "Backend, release verification",
+      "source_url": "https://github.com/python/cpython/tree/v3.11.18",
+      "license_expression": "Python-2.0.1",
+      "copyright": "Python Software Foundation, BeOpen.com, CNRI, Stichting Mathematisch Centrum and contributors as listed in the distribution.",
+      "license_urls": [
+        "https://github.com/python/cpython/blob/v3.11.18/LICENSE",
+        "https://docs.python.org/3.11/license.html",
+        "https://spdx.org/licenses/Python-2.0.1.html"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/cpython-3.11.18.txt",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+        }
+      ],
+      "usage": "Backend, release verification. Runtime interpreter/standard library supplied separately.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "Preserve the PSF and historical notices and license text, and include a summary of changes when distributing a derivative. Component-specific notices also apply.",
+      "mit_compatibility": "Separate executable or build tool. The source release references the tool, ships no tool code or binary, and does not relicense it.",
+      "evidence": "Recorded Python -VV, sqlite3.sqlite_version and installed stdlib LICENSE.txt"
+    },
+    {
+      "id": "cpython-3.12.12",
+      "name": "CPython",
+      "version": "3.12.12",
+      "scope": "Historic uv bootstrap interpreter",
+      "source_url": "https://github.com/python/cpython/tree/v3.12.12",
+      "license_expression": "Python-2.0.1",
+      "copyright": "Python Software Foundation, BeOpen.com, CNRI, Stichting Mathematisch Centrum and contributors as listed in the distribution.",
+      "license_urls": [
+        "https://github.com/python/cpython/blob/v3.12.12/LICENSE",
+        "https://docs.python.org/3.12/license.html",
+        "https://spdx.org/licenses/Python-2.0.1.html"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/cpython-3.12.12.txt",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+        }
+      ],
+      "usage": "Historic uv bootstrap interpreter. Runtime interpreter/standard library supplied separately.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "Preserve the PSF and historical notices and license text, and include a summary of changes when distributing a derivative. Component-specific notices also apply.",
+      "mit_compatibility": "Separate executable or build tool. The source release references the tool, ships no tool code or binary, and does not relicense it.",
+      "evidence": "Development bootstrap pyvenv.cfg and interpreter -VV"
+    },
+    {
+      "id": "cpython-3.14.7",
+      "name": "CPython",
+      "version": "3.14.7",
+      "scope": "Independent solver-comparison interpreter",
+      "source_url": "https://github.com/python/cpython/tree/v3.14.7",
+      "license_expression": "Python-2.0.1",
+      "copyright": "Python Software Foundation, BeOpen.com, CNRI, Stichting Mathematisch Centrum and contributors as listed in the distribution.",
+      "license_urls": [
+        "https://github.com/python/cpython/blob/v3.14.7/LICENSE",
+        "https://docs.python.org/3.14/license.html",
+        "https://spdx.org/licenses/Python-2.0.1.html"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/cpython-3.14.7.txt",
+          "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
+        }
+      ],
+      "usage": "Independent solver-comparison interpreter. Runtime interpreter/standard library supplied separately.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "Preserve the PSF and historical notices and license text, and include a summary of changes when distributing a derivative. Component-specific notices also apply.",
+      "mit_compatibility": "Separate executable or build tool. The source release references the tool, ships no tool code or binary, and does not relicense it.",
+      "evidence": "Round-1 solver venv interpreter -VV and installed stdlib LICENSE.txt"
+    },
+    {
+      "id": "python-build-standalone",
+      "name": "python-build-standalone",
+      "version": "20261201",
+      "scope": "CPython binary provenance",
+      "source_url": "https://github.com/astral-sh/python-build-standalone/releases/tag/20261201",
+      "license_expression": "MPL-2.0",
+      "copyright": "python-build-standalone contributors. The supplied MPL text is a standard license and names no individual project holder.",
+      "license_urls": [
+        "https://github.com/astral-sh/python-build-standalone/blob/f629dd15aab2fc16cfaf0ac089b620702e08d379/LICENSE",
+        "https://github.com/astral-sh/python-build-standalone/tree/f629dd15aab2fc16cfaf0ac089b620702e08d379"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/python-build-standalone-20261201.txt",
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+        }
+      ],
+      "usage": "uv-managed macOS arm64 CPython build. MPL applies to the build project. The interpreter and linked libraries retain their own terms.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "When distributing covered source or binaries containing covered files, retain notices and make the covered source and modifications available under MPL. Reassess the actual interpreter bundle separately.",
+      "mit_compatibility": "Separate executable or build tool. The source release references the tool, ships no tool code or binary, and does not relicense it.",
+      "evidence": "Local install BUILD marker 20261201 and CPython -VV. GitHub release tag resolved via API.",
+      "commit": "f629dd15aab2fc16cfaf0ac089b620702e08d379"
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite core",
+      "version": "3.54.1",
+      "scope": "Backend persistence via CPython sqlite3",
+      "source_url": "https://www.sqlite.org/index.html",
+      "license_expression": "LicenseRef-SQLite-Public-Domain",
+      "copyright": "SQLite contributors dedicate the deliverable code to the public domain.",
+      "license_urls": [
+        "https://www.sqlite.org/copyright.html",
+        "https://github.com/astral-sh/python-build-standalone/blob/f629dd15aab2fc16cfaf0ac089b620702e08d379/LICENSE.sqlite.txt"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/sqlite-public-domain.txt",
+          "sha256": "38bef3d28b24f145ea293bd3b6eb4b20396982abc8303128fb493986ea5bc719"
+        }
+      ],
+      "usage": "CPython links SQLite. Database files are local user data.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "SQLite core dedication permits use and redistribution; this is not an SPDX license identifier or a blanket claim about build scripts.",
+      "mit_compatibility": "Separate runtime; no conflicting restriction identified for source-only use.",
+      "evidence": "Python sqlite3.sqlite_version returned 3.54.1 in the backend interpreter."
+    },
+    {
+      "id": "pip-bootstrap",
+      "name": "pip (bootstrap)",
+      "version": "25.3",
+      "scope": "Historic environment bootstrap",
+      "source_url": "https://pypi.org/project/pip/25.3/",
+      "license_expression": "MIT",
+      "copyright": "Copyright (c) 2008-present The pip developers. Vendored libraries have individual holders.",
+      "license_urls": [
+        "https://github.com/pypa/pip/blob/25.3/LICENSE.txt"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/pip-25.3-bootstrap.txt",
+          "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104"
+        }
+      ],
+      "usage": "Bootstrapped uv in a separate venv. The project dev-lock pip version has its own package inventory row.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "Keep the actual holder notice and permission text with copies or substantial portions. Preserve vendored component notices if its wheel is distributed.",
+      "mit_compatibility": "Separate executable or build tool. The source release references the tool, ships no tool code or binary, and does not relicense it.",
+      "evidence": "Bootstrap interpreter reported pip 25.3; notice copied from pip-25.3.dist-info/licenses/LICENSE.txt."
+    },
+    {
+      "id": "uv",
+      "name": "uv",
+      "version": "0.13.12",
+      "scope": "Installer and lock manager",
+      "source_url": "https://github.com/astral-sh/uv/releases/tag/0.13.12",
+      "license_expression": "Apache-2.0 OR MIT",
+      "copyright": "Copyright (c) 2025 Astral Software Inc.",
+      "license_urls": [
+        "https://github.com/astral-sh/uv/blob/0.13.12/LICENSE-APACHE",
+        "https://github.com/astral-sh/uv/blob/0.13.12/LICENSE-MIT"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/uv-MIT.txt",
+          "sha256": "860e3d7a86b84e6a7012c7a635fc64df475cebc6cce34dfeb73a5982ec58176c"
+        },
+        {
+          "path": "LICENSES/tools/uv-Apache-2.0.txt",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "usage": "Resolve/install locked Python dependencies. No uv library is included in RuleBreak.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "Either offered license applies; under MIT retain copyright/permission text. Under Apache retain license, applicable notices and mark modified files.",
+      "mit_compatibility": "Separate executable or build tool. The source release references the tool, ships no tool code or binary, and does not relicense it.",
+      "evidence": "uv --version: 0.13.12 (093e301bd); both files copied from the installed wheel."
+    },
+    {
+      "id": "setuptools-build",
+      "name": "setuptools build backend",
+      "version": "83.0.0",
+      "scope": "Isolated Python build hook",
+      "source_url": "https://pypi.org/project/setuptools/83.0.0/",
+      "license_expression": "MIT",
+      "copyright": "Wheel METADATA names Python Packaging Authority. Its MIT license file contains no separate holder/year statement.",
+      "license_urls": [
+        "https://github.com/pypa/setuptools/blob/v83.0.0/LICENSE"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/setuptools-83.0.0.txt",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        }
+      ],
+      "usage": "pyproject build-system invokes setuptools.build_meta to package the RuleBreak sources.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "Keep the actual holder notice and permission text with copies or substantial portions. Inspect bundled components when redistributing setuptools.",
+      "mit_compatibility": "Separate executable or build tool. The source release references the tool, ships no tool code or binary, and does not relicense it.",
+      "evidence": "pyproject.toml build-system pin; matching cached wheel METADATA and licenses/LICENSE."
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "version": "24.22.0",
+      "scope": "Build, typecheck and browser-test runtime",
+      "source_url": "https://github.com/nodejs/node/tree/v24.22.0",
+      "license_expression": "MIT AND LicenseRef-Node-Bundled-Components",
+      "copyright": "Node.js contributors and holders listed for each bundled component.",
+      "license_urls": [
+        "https://github.com/nodejs/node/blob/v24.22.0/LICENSE"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/node-24.22.0.txt",
+          "sha256": "5888dbb9a1d2b18f2c3e6c5f6af1b39de658372b402a0577b002777f14c62ace"
+        }
+      ],
+      "usage": "Executes npm, Vite, TypeScript and Playwright; the Node executable is external.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "Keep the actual holder notice and permission text with copies or substantial portions. A Node binary includes additional components; preserve the complete distribution LICENSE and follow those component terms.",
+      "mit_compatibility": "Separate executable or build tool. The source release references the tool, ships no tool code or binary, and does not relicense it.",
+      "evidence": "node -v and installed release LICENSE."
+    },
+    {
+      "id": "npm",
+      "name": "npm CLI",
+      "version": "11.19.1",
+      "scope": "Frontend install and scripts",
+      "source_url": "https://github.com/npm/cli/tree/v11.19.1",
+      "license_expression": "Artistic-2.0 AND LicenseRef-Npm-Bundled-Components",
+      "copyright": "Copyright (c) npm, Inc. and Contributors; bundled modules have respective owners.",
+      "license_urls": [
+        "https://github.com/npm/cli/blob/v11.19.1/LICENSE"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/npm-11.19.1.txt",
+          "sha256": "7610d223851f421d315df5e77974f1c68a04b97e02060e5bbbcf13d95e3ca257"
+        }
+      ],
+      "usage": "Install packages by lock; runs project-authored commands.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "Retain the license and notices for the standard version. Follow Artistic-2.0 provisions for any modified distribution, plus terms for every bundled dependency.",
+      "mit_compatibility": "Separate executable or build tool. The source release references the tool, ships no tool code or binary, and does not relicense it.",
+      "evidence": "npm -v and release LICENSE."
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "version": "2.50.1",
+      "scope": "Source control and reproducible source archive",
+      "source_url": "https://github.com/git/git/tree/v2.50.1",
+      "license_expression": "GPL-2.0-only",
+      "copyright": "Git authors and contributors; COPYING includes the FSF copyright on the GNU GPL text.",
+      "license_urls": [
+        "https://github.com/git/git/blob/v2.50.1/COPYING"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/git-2.50.1-COPYING.txt",
+          "sha256": "5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e"
+        }
+      ],
+      "usage": "SCM executable used for Git history, clean checks and git archive. The archive contains project files.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "If distributing a covered Git executable meet GPLv2 terms, including corresponding-source obligations. Respect file-specific exceptions and compatible terms in Git.",
+      "mit_compatibility": "Separate executable or build tool. The source release references the tool, ships no tool code or binary, and does not relicense it.",
+      "evidence": "git --version and Homebrew 2.50.1 COPYING, whose prefatory note limits Git to GPL version 2."
+    },
+    {
+      "id": "z3",
+      "name": "Z3 / z3-solver",
+      "version": "4.15.4.0",
+      "scope": "Optional independent numerical oracle",
+      "source_url": "https://pypi.org/project/z3-solver/4.15.4.0/",
+      "license_expression": "MIT",
+      "copyright": "Copyright (c) Microsoft Corporation.",
+      "license_urls": [
+        "https://github.com/Z3Prover/z3/blob/z3-4.15.4/LICENSE.txt"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/z3-4.15.4.txt",
+          "sha256": "e617cad2ab9347e3129c2b171e87909332174e17961c5c3412d0799469111337"
+        }
+      ],
+      "usage": "The project-authored reference script formulates integer/boolean constraints. The wheel is installed only in the separate comparison environment.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "Keep the actual holder notice and permission text with copies or substantial portions.",
+      "mit_compatibility": "Separate executable or build tool. The source release references the tool, ships no tool code or binary, and does not relicense it.",
+      "evidence": "Round-1 comparison checked 36 bounded optimizations, 4.15.4 library and wheel 4.15.4.0. Tag notice from the official repository.",
+      "library_version": "4.15.4",
+      "evidence_file": "docs/evidence/round-1/comparison/README.md"
+    },
+    {
+      "id": "chromium-shell",
+      "name": "Chrome Headless Shell / Chromium",
+      "version": "156.0.8078.4",
+      "scope": "Actual Playwright Chromium E2E engine",
+      "source_url": "https://developer.chrome.com/blog/chrome-headless-shell",
+      "license_expression": "BSD-3-Clause AND LicenseRef-Chromium-Bundled-Components",
+      "copyright": "Copyright 2015 The Chromium Authors; each embedded component keeps its own holder and terms.",
+      "license_urls": [
+        "https://chromium.googlesource.com/chromium/src/+/main/LICENSE",
+        "https://github.com/microsoft/playwright/blob/v1.64.1/packages/playwright-core/browsers.json"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/chrome-headless-shell-156.0.8078.4.txt",
+          "sha256": "a2196c2e406ebe900cd6403a033935ecc641a971b7f2a57bd8c24afa9574e492"
+        }
+      ],
+      "usage": "Playwright launches the revision 1248 shell for headless UI tests and PNG captures.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "Chromium BSD source and binary redistributions require notices/disclaimer and prohibit unauthorized endorsement. Follow all additional component terms when redistributing a browser.",
+      "mit_compatibility": "Separate executable or build tool. The source release references the tool, ships no tool code or binary, and does not relicense it.",
+      "evidence": "Installed browsers.json and byte-exact 2,151,339-byte LICENSE.headless_shell from the mac-arm64 cached shell.",
+      "playwright_revision": "1248",
+      "official_archive_url": "https://storage.googleapis.com/chrome-for-testing-public/156.0.8078.4/mac-arm64/chrome-headless-shell-mac-arm64.zip",
+      "notice_member": "chrome-headless-shell-mac-arm64/LICENSE.headless_shell"
+    },
+    {
+      "id": "chrome-for-testing-cache",
+      "name": "Google Chrome for Testing",
+      "version": "156.0.8078.4",
+      "scope": "Separate full browser downloaded by Playwright installer",
+      "source_url": "https://developer.chrome.com/blog/chrome-for-testing",
+      "license_expression": "LicenseRef-Chrome-Terms AND LicenseRef-Chrome-Third-Parties",
+      "copyright": "Copyright 2026 Google LLC, Chromium and component contributors, including Google for Widevine.",
+      "license_urls": [
+        "https://www.google.com/chrome/terms/",
+        "https://github.com/microsoft/playwright/blob/v1.64.1/packages/playwright-core/browsers.json"
+      ],
+      "license_files": [],
+      "usage": "Full headed browser accompanies shell installation. This binary was not used to capture the headless screenshots.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "About points to chrome://terms and chrome://credits; Widevine license restricts redistribution. Obtain independent rights and inspect exact terms before a different binary distribution.",
+      "mit_compatibility": "Not a dependency incorporated into the MIT sources or application bundle; this browser is excluded from the released artifacts.",
+      "evidence": "Installed Playwright revision 1248 ABOUT and Widevine LICENSE. Separate headless shell artifacts were used by tests.",
+      "playwright_revision": "1248",
+      "external_notices": [
+        {
+          "member": "chrome-mac-arm64/ABOUT",
+          "sha256": "34d078ce3003087a8374e7c6156fda374769b8047d6ddaf419d66414aa48edfb",
+          "source_url": "https://storage.googleapis.com/chrome-for-testing-public/156.0.8078.4/mac-arm64/chrome-mac-arm64.zip"
+        },
+        {
+          "member": "chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/156.0.8078.4/Libraries/WidevineCdm/LICENSE",
+          "sha256": "20de375707692099b3132084695377ce5fec0aec05813dedcce094b8eda44386",
+          "source_url": "https://storage.googleapis.com/chrome-for-testing-public/156.0.8078.4/mac-arm64/chrome-mac-arm64.zip"
+        }
+      ],
+      "notice_handling": "No redistribution right established for these Google-specific documents; keep the official full artifact URL, internal paths and byte hashes instead of copying them. Google Chrome terms and credits are available inside the full browser."
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg (Playwright build)",
+      "version": "n7.0.1-playwright-build-1013",
+      "scope": "Optional browser video helper",
+      "source_url": "https://ffmpeg.org/",
+      "license_expression": "LGPL-2.1-or-later AND LicenseRef-FFmpeg-Build-Components",
+      "copyright": "Copyright (c) 2000-2024 the FFmpeg developers. Included libvpx and zlib have their own authors.",
+      "license_urls": [
+        "https://ffmpeg.org/legal.html",
+        "https://github.com/microsoft/playwright/blob/v1.64.1/packages/playwright-core/browsers.json"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/ffmpeg-1013-LGPL-2.1.txt",
+          "sha256": "b634ab5640e258563c536e658cad87080553df6f34f62269a21d554844e58bfe"
+        }
+      ],
+      "usage": "Local Playwright media helper. The project captures still PNGs; release contains no FFmpeg library, binary, or video.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "For redistribution, retain LGPL notice, corresponding FFmpeg sources and applicable link/relink rights. Respect component options. This build enables libvpx and zlib; no --enable-gpl in binary configuration.",
+      "mit_compatibility": "Separate executable or build tool. The source release references the tool, ships no tool code or binary, and does not relicense it.",
+      "evidence": "ffmpeg-mac -version and -L; cache label revision 1013 and adjacent COPYING.LGPLv2.1.",
+      "playwright_revision": "1013"
+    },
+    {
+      "id": "actions-checkout",
+      "name": "actions/checkout",
+      "version": "v4.4.0",
+      "scope": "GitHub Actions workflow reference",
+      "source_url": "https://github.com/actions/checkout/tree/11d5960a326750d5838078e36cf38b85af677262",
+      "license_expression": "MIT",
+      "copyright": "Copyright (c) 2018 GitHub, Inc. and contributors.",
+      "license_urls": [
+        "https://github.com/actions/checkout/blob/11d5960a326750d5838078e36cf38b85af677262/LICENSE"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/checkout-v4.4.0.txt",
+          "sha256": "3e855ffa704114a51628ef8f0bf3aeb41728adf9d9070e263bf58aa5640b0eb5"
+        }
+      ],
+      "usage": "Check out exact source on the hosted runner.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "Keep the actual holder notice and permission text with copies or substantial portions. Runner downloads this action and its distribution dependencies itself.",
+      "mit_compatibility": "Separate executable or build tool. The source release references the tool, ships no tool code or binary, and does not relicense it.",
+      "evidence": "Matched git ls-remote major ref and exact release tag to commit. Verified .github/workflows/ci.yml reference. No hosted run asserted.",
+      "commit": "11d5960a326750d5838078e36cf38b85af677262"
+    },
+    {
+      "id": "actions-setup-python",
+      "name": "actions/setup-python",
+      "version": "v5.6.0",
+      "scope": "GitHub Actions workflow reference",
+      "source_url": "https://github.com/actions/setup-python/tree/a26af69be951a213d495a4c3e4e4022e16d87065",
+      "license_expression": "MIT",
+      "copyright": "Copyright (c) 2018 GitHub, Inc. and contributors.",
+      "license_urls": [
+        "https://github.com/actions/setup-python/blob/a26af69be951a213d495a4c3e4e4022e16d87065/LICENSE"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/setup-python-v5.6.0.txt",
+          "sha256": "7d070f6b64d9bcc530fe99cc21eaaa4b3c364e0b2d367d7735671fa202a03b32"
+        }
+      ],
+      "usage": "Provision CPython on the hosted runner.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "Keep the actual holder notice and permission text with copies or substantial portions. Runner downloads this action and its distribution dependencies itself.",
+      "mit_compatibility": "Separate executable or build tool. The source release references the tool, ships no tool code or binary, and does not relicense it.",
+      "evidence": "Matched git ls-remote major ref and exact release tag to commit. Verified .github/workflows/ci.yml reference. No hosted run asserted.",
+      "commit": "a26af69be951a213d495a4c3e4e4022e16d87065"
+    },
+    {
+      "id": "actions-setup-node",
+      "name": "actions/setup-node",
+      "version": "v4.4.0",
+      "scope": "GitHub Actions workflow reference",
+      "source_url": "https://github.com/actions/setup-node/tree/49933ea5288caeca8642d1e84afbd3f7d6820020",
+      "license_expression": "MIT",
+      "copyright": "Copyright (c) 2018 GitHub, Inc. and contributors.",
+      "license_urls": [
+        "https://github.com/actions/setup-node/blob/49933ea5288caeca8642d1e84afbd3f7d6820020/LICENSE"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/setup-node-v4.4.0.txt",
+          "sha256": "7d070f6b64d9bcc530fe99cc21eaaa4b3c364e0b2d367d7735671fa202a03b32"
+        }
+      ],
+      "usage": "Provision Node and npm cache on the hosted runner.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "Keep the actual holder notice and permission text with copies or substantial portions. Runner downloads this action and its distribution dependencies itself.",
+      "mit_compatibility": "Separate executable or build tool. The source release references the tool, ships no tool code or binary, and does not relicense it.",
+      "evidence": "Matched git ls-remote major ref and exact release tag to commit. Verified .github/workflows/ci.yml reference. No hosted run asserted.",
+      "commit": "49933ea5288caeca8642d1e84afbd3f7d6820020"
+    },
+    {
+      "id": "ollama-server",
+      "name": "Ollama server",
+      "version": null,
+      "scope": "Optional user-provided loopback service",
+      "source_url": "https://github.com/ollama/ollama",
+      "license_expression": "MIT",
+      "copyright": "Copyright (c) Ollama; component terms may differ in a separately installed binary.",
+      "license_urls": [
+        "https://github.com/ollama/ollama/blob/e0e730131950d51c7a75b4381237212d9d1652e1/LICENSE",
+        "https://docs.ollama.com/api/generate"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/ollama-source-MIT.txt",
+          "sha256": "5934ed2ce0d15154bcdb9c85203210abac0da4314af34081e36df4599f90b226"
+        }
+      ],
+      "usage": "Optional explicitly consented local HTTP integration. No binary version selected, pinned, embedded or downloaded by RuleBreak.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "Keep the actual holder notice and permission text with copies or substantial portions. Review exact user-installed build and its engines before any redistribution.",
+      "mit_compatibility": "Process-level local HTTP use. Source license for the referenced project does not grant rights to model weights.",
+      "evidence": "CLI not on validation PATH. Tests use offline templates and a local protocol fixture. Source license cited at the inspected commit, not a claimed installed version.",
+      "license_reference_commit": "e0e730131950d51c7a75b4381237212d9d1652e1",
+      "selection_status": "unselected_external"
+    },
+    {
+      "id": "ollama-model-weights",
+      "name": "Ollama model weights",
+      "version": null,
+      "scope": "Optional user-selected model, no artifact",
+      "source_url": "https://docs.ollama.com/modelfile",
+      "license_expression": "NOASSERTION",
+      "copyright": "No selected model or holder: model-specific metadata and file terms apply.",
+      "license_urls": [
+        "https://docs.ollama.com/modelfile#license",
+        "https://docs.ollama.com/api/show"
+      ],
+      "license_files": [],
+      "usage": "The user may set RULEBREAK_OLLAMA_MODEL to an already installed local model. No named default, model file, reference weight digest, or training dataset is distributed.",
+      "redistributed": false,
+      "modified": false,
+      "obligations": "For any later selection record name, version/digest, supplier, model card/terms, and that model’s use and distribution conditions.",
+      "mit_compatibility": "Not applicable to current artifacts. No automatic MIT grant for future user selections.",
+      "evidence": "Reviewed .env.example, docs/drafting.md, project source and tracked filenames. No test depended on installed weights.",
+      "selection_status": "unselected_external"
+    },
+    {
+      "id": "json-schema-metas",
+      "name": "JSON Schema meta-schemas",
+      "version": "2020-12",
+      "scope": "Data embedded in built browser JavaScript via AJV",
+      "source_url": "https://github.com/json-schema-org/json-schema-spec/tree/601a66c8b0f25246bf0e1fb488c5b5f030a79b72",
+      "license_expression": "BSD-3-Clause OR AFL-3.0",
+      "copyright": "Copyright (c) 2022 JSON Schema Specification Authors (copyright statement from the cited LICENSE).",
+      "license_urls": [
+        "https://github.com/json-schema-org/json-schema-spec/blob/601a66c8b0f25246bf0e1fb488c5b5f030a79b72/README.md#license",
+        "https://github.com/json-schema-org/json-schema-spec/blob/6c537d36f4781f48c27015e7f2bddaf7bcac0308/LICENSE",
+        "https://json-schema.org/draft/2020-12"
+      ],
+      "license_files": [
+        {
+          "path": "LICENSES/tools/json-schema-upstream.txt",
+          "sha256": "909b25a80d4945b21d3adb2fb17f90bf592e0274bdf117c069c088a8e44dc7b6"
+        }
+      ],
+      "usage": "AJV 8.20.0 includes root schema and seven vocabularies; each gets translated into JavaScript by the bundler. Source ZIP carries dependency lock and notices.",
+      "redistributed": true,
+      "modified": false,
+      "obligations": "For the BSD option reproduce the actual notice, conditions and disclaimer in source/binary documentation; observe the non-endorsement clause.",
+      "mit_compatibility": "Selected BSD option permits inclusion with MIT-authored code while preserving original schema notices.",
+      "evidence": "Parsed JSON comparison against tag 2020-12: root equal, seven vocabularies differ only at $vocabulary. Local dist contains meta-schema IDs and vocabulary payload.",
+      "upstream_source_commit": "601a66c8b0f25246bf0e1fb488c5b5f030a79b72",
+      "upstream_license_commit": "6c537d36f4781f48c27015e7f2bddaf7bcac0308",
+      "upstream_changes": "AJV package has the seven $vocabulary differences; RuleBreak did not edit those JSON assets.",
+      "selected_license": "BSD-3-Clause"
+    }
+  ],
+  "reviewed_source_tree": {
+    "reference_commit": "6dcb727eac922dea55f557c16e3d1d83c584f7b3",
+    "tracked_files": 265,
+    "groups": {
+      "project_configuration": [
+        ".env.example",
+        ".github/workflows/ci.yml",
+        ".gitignore",
+        "frontend/.prettierignore",
+        "frontend/eslint.config.js",
+        "frontend/index.html",
+        "frontend/package.json",
+        "frontend/playwright.config.ts",
+        "frontend/tsconfig.json",
+        "frontend/vite.config.ts",
+        "pyproject.toml"
+      ],
+      "project_planning_and_documentation": [
+        "AGENTS.md",
+        "EVALUATION.md",
+        "PLAN.md",
+        "PROGRESS.md",
+        "README.md",
+        "RUBRIC.md",
+        "SPEC.md",
+        "THIRD_PARTY_NOTICES.md",
+        "docs/algorithms.md",
+        "docs/analysis-api.md",
+        "docs/api-v1.md",
+        "docs/drafting.md",
+        "docs/evidence/round-1/bootstrap.md",
+        "docs/evidence/round-1/comparison/README.md",
+        "docs/evidence/round-1/toolchain.md",
+        "docs/evidence/round-10/browser.md",
+        "docs/evidence/round-10/draft-backend.md",
+        "docs/evidence/round-11/browser.md",
+        "docs/evidence/round-12/review.md",
+        "docs/evidence/round-14/browser-review.md",
+        "docs/evidence/round-14/custom-project.md",
+        "docs/evidence/round-14/dependency-audit.md",
+        "docs/evidence/round-14/independent-review.md",
+        "docs/evidence/round-14/rubric-review.md",
+        "docs/evidence/round-15/clean-checkout.md",
+        "docs/evidence/round-2/compiler-review.md",
+        "docs/evidence/round-4/api.md",
+        "docs/evidence/round-9/studio.md"
+      ],
+      "application_and_test_source_or_tool_configuration": [
+        "backend/rulebreak/__init__.py",
+        "backend/rulebreak/api/__init__.py",
+        "backend/rulebreak/api/analysis.py",
+        "backend/rulebreak/api/drafts.py",
+        "backend/rulebreak/api/examples.py",
+        "backend/rulebreak/api/main.py",
+        "backend/rulebreak/api/models.py",
+        "backend/rulebreak/api/reports.py",
+        "backend/rulebreak/api/security.py",
+        "backend/rulebreak/api/wire.py",
+        "backend/rulebreak/blame/__init__.py",
+        "backend/rulebreak/blame/replay.py",
+        "backend/rulebreak/drafts/__init__.py",
+        "backend/rulebreak/drafts/local.py",
+        "backend/rulebreak/drafts/templates.py",
+        "backend/rulebreak/dsl/__init__.py",
+        "backend/rulebreak/dsl/compiler.py",
+        "backend/rulebreak/dsl/expressions.py",
+        "backend/rulebreak/dsl/schema.py",
+        "backend/rulebreak/dsl/source.py",
+        "backend/rulebreak/engine/__init__.py",
+        "backend/rulebreak/engine/transitions.py",
+        "backend/rulebreak/engine/types.py",
+        "backend/rulebreak/graph/__init__.py",
+        "backend/rulebreak/graph/dependencies.py",
+        "backend/rulebreak/patch/__init__.py",
+        "backend/rulebreak/patch/invariants.py",
+        "backend/rulebreak/patch/mutations.py",
+        "backend/rulebreak/patch/scenarios.py",
+        "backend/rulebreak/patch/synthesis.py",
+        "backend/rulebreak/report/__init__.py",
+        "backend/rulebreak/report/contract.py",
+        "backend/rulebreak/report/export.py",
+        "backend/rulebreak/search/__init__.py",
+        "backend/rulebreak/search/hunt.py",
+        "backend/rulebreak/storage/__init__.py",
+        "backend/rulebreak/storage/store.py",
+        "backend/rulebreak/verify/__init__.py",
+        "backend/rulebreak/verify/regression.py",
+        "backend/rulebreak/worker/__init__.py",
+        "backend/rulebreak/worker/manager.py",
+        "docs/evidence/round-1/comparison/check_club.py",
+        "docs/evidence/round-1/comparison/club_oracle.py",
+        "docs/evidence/round-1/comparison/club_z3.py",
+        "frontend/scripts/contracts/generate.mjs",
+        "frontend/scripts/contracts/package.json",
+        "frontend/scripts/e2e_server.py",
+        "frontend/src/App.tsx",
+        "frontend/src/api/client.ts",
+        "frontend/src/api/hunt.ts",
+        "frontend/src/api/review.ts",
+        "frontend/src/api/transport.ts",
+        "frontend/src/components/ClonePanel.tsx",
+        "frontend/src/components/Trace.tsx",
+        "frontend/src/components/UI.tsx",
+        "frontend/src/main.tsx",
+        "frontend/src/screens/Dashboard.tsx",
+        "frontend/src/screens/DraftPanel.tsx",
+        "frontend/src/screens/GoldenEditor.tsx",
+        "frontend/src/screens/Hunter.tsx",
+        "frontend/src/screens/Replay.tsx",
+        "frontend/src/screens/ReportScreen.tsx",
+        "frontend/src/screens/ReviewCommon.tsx",
+        "frontend/src/screens/ReviewGraph.tsx",
+        "frontend/src/screens/ReviewHistory.tsx",
+        "frontend/src/screens/ReviewPatch.tsx",
+        "frontend/src/screens/ReviewPlot.tsx",
+        "frontend/src/screens/ReviewScreens.tsx",
+        "frontend/src/screens/RuleForm.tsx",
+        "frontend/src/screens/Simulator.tsx",
+        "frontend/src/screens/Studio.tsx",
+        "frontend/src/screens/report.css",
+        "frontend/src/screens/review.css",
+        "frontend/src/style.css",
+        "frontend/src/workspace.ts",
+        "frontend/tests/e2e/analysis.spec.ts",
+        "frontend/tests/e2e/custom-project.spec.ts",
+        "frontend/tests/e2e/draft.spec.ts",
+        "frontend/tests/e2e/evidence.ts",
+        "frontend/tests/e2e/fixtures.spec.ts",
+        "frontend/tests/e2e/navigation.spec.ts",
+        "frontend/tests/e2e/report.spec.ts",
+        "frontend/tests/e2e/review.spec.ts",
+        "frontend/tests/e2e/studio.spec.ts",
+        "frontend/tests/unit/api.test.ts",
+        "frontend/tests/unit/server.test.ts",
+        "scripts/audit_tree.py",
+        "scripts/benchmark.py",
+        "scripts/check_core_coverage.py",
+        "scripts/oss_inventory.py",
+        "tests/conftest.py",
+        "tests/job_client.py",
+        "tests/smoke_api.py",
+        "tests/smoke_local_model.py",
+        "tests/test_analysis_api.py",
+        "tests/test_blame.py",
+        "tests/test_compiler_review.py",
+        "tests/test_draft.py",
+        "tests/test_dsl.py",
+        "tests/test_engine.py",
+        "tests/test_engine_oracle.py",
+        "tests/test_examples.py",
+        "tests/test_expressions.py",
+        "tests/test_graph.py",
+        "tests/test_interpretations.py",
+        "tests/test_jobs.py",
+        "tests/test_local_model.py",
+        "tests/test_pareto.py",
+        "tests/test_patch.py",
+        "tests/test_quality_review.py",
+        "tests/test_report.py",
+        "tests/test_schema.py",
+        "tests/test_search.py",
+        "tests/test_search_oracle.py",
+        "tests/test_toolchain.py",
+        "tests/test_verify.py",
+        "tests/test_versions.py"
+      ],
+      "generated_run_evidence": [
+        "docs/evidence/round-1/bootstrap-tests.log",
+        "docs/evidence/round-1/comparison/check.log",
+        "docs/evidence/round-1/comparison/enumerated.json",
+        "docs/evidence/round-1/comparison/z3.json",
+        "docs/evidence/round-1/examples.log",
+        "docs/evidence/round-1/model-schema.json",
+        "docs/evidence/round-1/schema.log",
+        "docs/evidence/round-1/toolchain-clean.log",
+        "docs/evidence/round-10/backend.log",
+        "docs/evidence/round-10/before.log",
+        "docs/evidence/round-10/full-python.log",
+        "docs/evidence/round-10/single-interpretation-before.log",
+        "docs/evidence/round-12/review-playwright.log",
+        "docs/evidence/round-13/club-verification.json",
+        "docs/evidence/round-13/club-verification.md",
+        "docs/evidence/round-13/pre-report.log",
+        "docs/evidence/round-13/report-tests.log",
+        "docs/evidence/round-14/beneficiary-fixes.log",
+        "docs/evidence/round-14/beneficiary-oracle-check.log",
+        "docs/evidence/round-14/beneficiary-oracle-final.log",
+        "docs/evidence/round-14/independent-after.log",
+        "docs/evidence/round-14/independent-before.log",
+        "docs/evidence/round-14/independent-benchmark-before-engine-update.json",
+        "docs/evidence/round-14/independent-benchmark.json",
+        "docs/evidence/round-14/independent-beneficiary-after.log",
+        "docs/evidence/round-14/independent-beneficiary-before.log",
+        "docs/evidence/round-14/independent-beneficiary-transition.log",
+        "docs/evidence/round-14/independent-release-check.json",
+        "docs/evidence/round-14/independent-tree-check.json",
+        "docs/evidence/round-14/patch-fixes.log",
+        "docs/evidence/round-14/pre-beneficiary-test-update.log",
+        "docs/evidence/round-14/verification-ui-before.log",
+        "docs/evidence/round-15/candidate-release.json",
+        "docs/evidence/round-15/candidate-tree.json",
+        "docs/evidence/round-15/clean-branches.log",
+        "docs/evidence/round-15/clean-browser.log",
+        "docs/evidence/round-15/clean-pytest.log",
+        "docs/evidence/round-15/zip-branches.log",
+        "docs/evidence/round-15/zip-browser.log",
+        "docs/evidence/round-15/zip-pytest.log",
+        "docs/evidence/round-15/zip-readme.log",
+        "docs/evidence/round-2/compiler.log",
+        "docs/evidence/round-2/pre-compiler.log",
+        "docs/evidence/round-2/review-regression.log",
+        "docs/evidence/round-3/core-regression.log",
+        "docs/evidence/round-3/engine-build.log",
+        "docs/evidence/round-3/engine.log",
+        "docs/evidence/round-3/pre-engine.log",
+        "docs/evidence/round-4/before-api.log",
+        "docs/evidence/round-4/versions-jobs.log",
+        "docs/evidence/round-5/differential.log",
+        "docs/evidence/round-5/perf-smoke.log",
+        "docs/evidence/round-5/regression.log",
+        "docs/evidence/round-6/acceptance.log",
+        "docs/evidence/round-6/core-regression.log",
+        "docs/evidence/round-6/examples.log",
+        "docs/evidence/round-6/http-replay.log",
+        "docs/evidence/round-6/pre-implementation.log",
+        "docs/evidence/round-6/replay-graph.log",
+        "docs/evidence/round-7/acceptance.log",
+        "docs/evidence/round-7/candidates.log",
+        "docs/evidence/round-7/http-patch.log",
+        "docs/evidence/round-7/pareto.log",
+        "docs/evidence/round-7/pre-patch.log",
+        "docs/evidence/round-7/pre-synthesis.log",
+        "docs/evidence/round-7/regression.log",
+        "docs/evidence/round-8/pre-verify.log",
+        "docs/evidence/round-8/regression.log"
+      ],
+      "original_browser_capture": [
+        "docs/evidence/round-10/interpretations-1280.png",
+        "docs/evidence/round-10/interpretations-1440.png",
+        "docs/evidence/round-11/hunter-1280.png",
+        "docs/evidence/round-11/hunter-1440.png",
+        "docs/evidence/round-11/replay-1280.png",
+        "docs/evidence/round-11/replay-1440.png",
+        "docs/evidence/round-11/simulator-1280.png",
+        "docs/evidence/round-11/simulator-1440.png",
+        "docs/evidence/round-12/graph-1280.png",
+        "docs/evidence/round-12/graph-1440.png",
+        "docs/evidence/round-12/history-1280.png",
+        "docs/evidence/round-12/history-1440.png",
+        "docs/evidence/round-12/patch-1280.png",
+        "docs/evidence/round-12/patch-1440.png",
+        "docs/evidence/round-12/verify-1280.png",
+        "docs/evidence/round-12/verify-1440.png",
+        "docs/evidence/round-13/report-1280.png",
+        "docs/evidence/round-13/report-1440.png",
+        "docs/evidence/round-14/custom-golden-1280.png",
+        "docs/evidence/round-14/custom-golden-1440.png",
+        "docs/evidence/round-14/volunteer-1280.png",
+        "docs/evidence/round-14/volunteer-1440.png",
+        "docs/evidence/round-9/dashboard-1280.png",
+        "docs/evidence/round-9/dashboard-1440.png",
+        "docs/evidence/round-9/invalid-1280.png",
+        "docs/evidence/round-9/invalid-1440.png",
+        "docs/evidence/round-9/studio-1280.png",
+        "docs/evidence/round-9/studio-1440.png"
+      ],
+      "generated_lock_or_inventory": [
+        "docs/third-party/dependencies.csv",
+        "frontend/package-lock.json",
+        "frontend/scripts/contracts/package-lock.json",
+        "uv.lock"
+      ],
+      "original_synthetic_fixture_or_guide": [
+        "examples/README.md",
+        "examples/club-attendance/contract.json",
+        "examples/club-attendance/model.yaml",
+        "examples/quest-receipt/contract.json",
+        "examples/quest-receipt/model.yaml",
+        "examples/volunteer-points/contract.json",
+        "examples/volunteer-points/model.yaml"
+      ],
+      "generated_application_contract": [
+        "frontend/src/api/contracts.d.ts",
+        "frontend/src/api/schemas.json"
+      ]
+    },
+    "after_reference": "New license-only release changes are covered by the current license/documentation inventory, the source distribution and preserved notices. The list below describes the historical review base, not a self-referential file manifest.",
+    "exact_copy_check": {
+      "minimum_bytes": 100,
+      "source_suffixes": [
+        ".py",
+        ".ts",
+        ".tsx",
+        ".js",
+        ".mjs",
+        ".css"
+      ],
+      "excluded_generated_declarations": "frontend/src/api/contracts.d.ts",
+      "review_base_blobs": 112,
+      "installed_comparison_files": 7119,
+      "same_length_candidates": 66,
+      "exact_git_blob_matches": 0,
+      "comparison_roots": [
+        ".venv/lib/python3.11/site-packages",
+        "frontend/node_modules",
+        "frontend/scripts/contracts/node_modules"
+      ],
+      "limit": "Exact file identity only. This is not a global search for fragments or a proof of authorship."
+    }
+  },
+  "derived_assets": [
+    {
+      "path": "frontend/src/api/contracts.d.ts",
+      "type": "generated declarations",
+      "source": "RuleBreak FastAPI OpenAPI plus openapi-typescript 7.13.0 and its TypeScript AST printer; includes framework-standard response shapes and template structural declarations.",
+      "license_handling": "MIT RuleBreak contract and tooling sources; author attribution to generators and original MIT notices in dependency catalog."
+    },
+    {
+      "path": "frontend/src/api/schemas.json",
+      "type": "generated schema",
+      "source": "RuleBreak FastAPI app.openapi().components including framework-provided HTTPValidationError / ValidationError schemas; serialized by frontend/scripts/contracts/generate.mjs.",
+      "license_handling": "RuleBreak schema and FastAPI/Pydantic MIT notices. Distinct from the AJV reference meta-schemas."
+    },
+    {
+      "path": "frontend/dist/assets/*.js",
+      "type": "locally produced bundle, excluded from source archive",
+      "source": "RuleBreak UI, React, React DOM, scheduler, AJV, fast-deep-equal, fast-uri and json-schema-traverse, AJV meta-schemas, Vite modulePreload and Rolldown runtime helpers.",
+      "license_handling": "Carry full dist notices with a standalone web distribution. Upstream source and third-party rights are retained."
+    },
+    {
+      "path": "frontend/dist/assets/*.css",
+      "type": "locally generated stylesheet",
+      "source": "RuleBreak authored style rules processed by Vite and its CSS toolchain. All fonts are resolved by the local OS.",
+      "license_handling": "No downloaded font or stylesheet files identified."
+    },
+    {
+      "path": "docs/evidence/**/*.png",
+      "type": "original screenshots",
+      "source": "Real local Chromium headless runs render RuleBreak synthetic data and application UI.",
+      "license_handling": "No external photo, icon set, or font software was embedded as a standalone asset."
+    },
+    {
+      "path": "docs/third-party/mit-badge.svg",
+      "type": "authored release graphic",
+      "source": "Static SVG text and shapes for RuleBreak’s MIT badge.",
+      "license_handling": "Project MIT; no external image or fonts shipped."
+    }
+  ]
+}

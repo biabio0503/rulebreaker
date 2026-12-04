@@ -1,0 +1,9 @@
+/**
+	* Copyright (c) 2015-present, Facebook, Inc.
+	*
+	* This source code is licensed under the MIT license found in the
+	* LICENSE file at
+	* https://github.com/facebookincubator/create-react-app/blob/master/LICENSE
+	*
+	* Modified by Yuxi Evan You
+	*/

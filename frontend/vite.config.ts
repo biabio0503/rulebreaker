@@ -1,8 +1,10 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
+import { buildNotices } from "./scripts/build-notices.ts";
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), buildNotices()],
   build: { license: { fileName: "THIRD_PARTY_LICENSES.md" } },
   server: {
     host: "127.0.0.1",

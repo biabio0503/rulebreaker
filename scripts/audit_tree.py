@@ -39,6 +39,12 @@ PATH_PARTS = {
 }
 REQUIRED = {
     "README.md",
+    "REFERENCES.md",
+    "docs/third-party/dependencies.csv",
+    "docs/third-party/policy.json",
+    "docs/third-party/python.json",
+    "docs/third-party/npm.json",
+    "docs/third-party/tools.json",
     "THIRD_PARTY_NOTICES.md",
     "uv.lock",
     "pyproject.toml",
@@ -163,9 +169,19 @@ def audit(ref: str, archive: Path | None, release: bool) -> dict[str, object]:
     ).strip()
     patterns = {kind: re.compile(expr) for kind, expr in SIGNATURES.items()}
     issues = []
+    catalogs = {}
+    review_assets = set()
     expected = {}
     for name, mode, body in contents(commit):
         issues.extend(inspect_path(name))
+        if release and name == "docs/third-party/policy.json":
+            review_assets.update(json.loads(body).get("additional_assets", {}))
+        if release and name in {
+            "docs/third-party/python.json",
+            "docs/third-party/npm.json",
+            "docs/third-party/tools.json",
+        }:
+            catalogs[name] = json.loads(body)
         if mode not in ("100644", "100755"):
             issues.append(Finding(name, "symlink_or_nonregular_git_entry"))
         expected[name] = (len(body), hashlib.sha256(body).hexdigest())
@@ -180,6 +196,52 @@ def audit(ref: str, archive: Path | None, release: bool) -> dict[str, object]:
                 issues.append(Finding(name, rule, line))
     if release:
         required = REQUIRED | {"LICENSE"}
+        for catalog, records in catalogs.items():
+            if catalog.endswith("/tools.json"):
+                groups = records["reviewed_source_tree"]["groups"]
+                review_assets.update(
+                    path for group in groups.values() for path in group
+                )
+                required.update(
+                    entry["path"]
+                    for tool in records["tools"]
+                    for entry in tool["license_files"]
+                )
+            else:
+                required.update(
+                    path for row in records.values() for path in row["texts"]
+                )
+        for name in sorted(expected):
+            if (
+                PurePosixPath(name).suffix.lower()
+                in {
+                    ".png",
+                    ".svg",
+                    ".jpg",
+                    ".jpeg",
+                    ".gif",
+                    ".webp",
+                    ".ttf",
+                    ".woff",
+                    ".woff2",
+                    ".otf",
+                    ".safetensors",
+                    ".gguf",
+                    ".onnx",
+                    ".pt",
+                    ".bin",
+                    ".wasm",
+                    ".parquet",
+                }
+                and name not in review_assets
+            ):
+                issues.append(Finding(name, "unreviewed_asset"))
+        if (
+            "LICENSE" in expected
+            and expected["LICENSE"][1]
+            != "4c6ffa9d8dc3e92629671f1918e20a4255536dfc2909ab13ba2247863197d3d0"
+        ):
+            issues.append(Finding("LICENSE", "incorrect_project_license"))
         issues.extend(
             Finding(name, "missing_release_file")
             for name in sorted(required - expected.keys())

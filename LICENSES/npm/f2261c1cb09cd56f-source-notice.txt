@@ -1,0 +1,1 @@
+// Copyright the Browserify authors. MIT License.

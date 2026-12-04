@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "permitted_expressions": [
+    "MIT",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Apache-2.0",
+    "ISC",
+    "0BSD",
+    "Apache-2.0 OR BSD-2-Clause",
+    "MIT OR CC0-1.0"
+  ],
+  "reviewed_uses": [
+    {
+      "license": "MPL-2.0",
+      "scope": "Python runtime",
+      "components": [
+        "certifi@2026.11.20"
+      ],
+      "reason": "The installer obtains the unchanged upstream certificate bundle separately. The submitted source ZIP, RuleBreak wheel and browser distribution contain no certifi code or certificate data. A vendor wheel, combined binary, modified CA bundle or installer shipping it needs a new source-availability and notice review."
+    },
+    {
+      "license": "MPL-2.0",
+      "scope": "Python dev",
+      "components": [
+        "hypothesis@6.170.28",
+        "pathspec@1.1.1"
+      ],
+      "reason": "Unmodified existing test/development dependencies installed separately. No covered program files are included in the project deliverables. Reassess MPL file-level source and notice duties before bundling or modifying them."
+    },
+    {
+      "license": "MPL-2.0",
+      "scope": "Frontend dev",
+      "components": [
+        "lightningcss@1.33.0",
+        "lightningcss-android-arm64@1.33.0",
+        "lightningcss-darwin-arm64@1.33.0",
+        "lightningcss-darwin-x64@1.33.0",
+        "lightningcss-freebsd-x64@1.33.0",
+        "lightningcss-linux-arm-gnueabihf@1.33.0",
+        "lightningcss-linux-arm64-gnu@1.33.0",
+        "lightningcss-linux-arm64-musl@1.33.0",
+        "lightningcss-linux-x64-gnu@1.33.0",
+        "lightningcss-linux-x64-musl@1.33.0",
+        "lightningcss-win32-arm64-msvc@1.33.0",
+        "lightningcss-win32-x64-msvc@1.33.0"
+      ],
+      "reason": "Existing build-time CSS compiler and platform alternatives, installed separately and unmodified. The current browser artifact contains compiled project CSS. Distributing the compiler, native bindings or modified covered source needs separate review."
+    },
+    {
+      "license": "BlueOak-1.0.0",
+      "scope": "Frontend dev",
+      "components": [
+        "@isaacs/nonrecursive-glob-match@1.1.0",
+        "minimatch@11.0.10"
+      ],
+      "reason": "Existing separate lint tools. Retain the published copyright notice and license terms if copies are distributed; browser and Python packages omit their code."
+    },
+    {
+      "license": "PSF-2.0",
+      "scope": "Python runtime",
+      "components": [
+        "typing-extensions@4.16.0"
+      ],
+      "reason": "Separate, unmodified Python typing dependency. Preserve PSF and accompanying historical notices; describe substantive changes if distributing a derivative."
+    },
+    {
+      "license": "PSF-2.0",
+      "scope": "Python dev",
+      "components": [
+        "defusedxml@0.7.1"
+      ],
+      "reason": "Unmodified separate audit tool dependency. Retain the original notices and PSF terms; document substantive changes before redistributing a modified derivative."
+    },
+    {
+      "license": "Python-2.0",
+      "scope": "OpenAPI code generator",
+      "components": [
+        "argparse@2.0.1"
+      ],
+      "reason": "Existing separate generator dependency. Preserve the Python license and its preceding notices and change-summary requirements for derivatives. No argparse code is incorporated in the emitted RuleBreak contracts."
+    }
+  ],
+  "browser": {
+    "modules": [
+      "ajv",
+      "fast-deep-equal",
+      "fast-uri",
+      "json-schema-traverse",
+      "react",
+      "react-dom",
+      "scheduler"
+    ],
+    "helpers": [
+      "vite",
+      "rolldown"
+    ],
+    "schema_notice": "LICENSES/tools/json-schema-upstream.txt"
+  },
+  "review_source": "https://www.mozilla.org/en-US/MPL/2.0/FAQ/",
+  "additional_assets": {
+    "docs/third-party/mit-badge.svg": {
+      "license": "MIT",
+      "origin": "RuleBreak original",
+      "source": "REFERENCES.md"
+    }
+  },
+  "supplemental_review": {
+    "charset-normalizer@3.5.3": {
+      "scopes": [
+        "Python dev"
+      ],
+      "terms": [
+        "LicenseRef-CC-BY-SA-version-unspecified",
+        "LicenseRef-Public-Domain"
+      ],
+      "integrity": "sha256:a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff",
+      "reason": "Identified upstream test data with CC-BY-SA version unspecified or public-domain dedications. Keep that data excluded, do not copy/modify/license it as RuleBreak, and obtain separate review before distributing it."
+    },
+    "librt@0.17.0": {
+      "scopes": [
+        "Python dev"
+      ],
+      "terms": [
+        "PSF-2.0"
+      ],
+      "integrity": "sha256:fd18d1f708f78577556a7d76505048b9e3ad6ff61b8d9c91616a5a3f1e6c770b",
+      "reason": "Existing mypy runtime tool carries PSF-licensed material. No runtime from this package is bundled. Retain historical notices and meet derivative change-summary terms before distribution."
+    },
+    "license-expression@30.4.4": {
+      "scopes": [
+        "Python dev"
+      ],
+      "terms": [
+        "CC-BY-4.0",
+        "LicenseRef-Public-Domain"
+      ],
+      "integrity": "sha256:73448f0aacd8d0808895bdc4b2c8e01a8d67646e4188f887375398c761f340fd",
+      "reason": "Separate audit dependency carries CC-BY-4.0 licensed data and public-domain material. If distributed, preserve author attribution, source, license link and change indications. The project ships the legal notices only."
+    },
+    "mypy@2.4.1": {
+      "scopes": [
+        "Python dev"
+      ],
+      "terms": [
+        "PSF-2.0"
+      ],
+      "integrity": "sha256:63b590965691e540a335fa74dadf31a7069142f6b72e234689bbd244edf55623",
+      "reason": "Existing static analyzer, installed separately. The compiler's vendored PSF files retain their terms and notices; no analyzer or generated runtime is shipped."
+    },
+    "pip@26.3": {
+      "scopes": [
+        "Python dev"
+      ],
+      "terms": [
+        "MPL-2.0",
+        "PSF-2.0"
+      ],
+      "integrity": "sha256:6c36ae7da8695be67e3cd9f7d87919667ced53f57ce2ede75d89b5912ed2bc4c",
+      "reason": "Existing separate audit/installer dependency bundles certifi under MPL-2.0 and PSF material. The project does not ship this pip distribution. Reassess source provision and notices for a bundled installer."
+    },
+    "ruff@0.17.6": {
+      "scopes": [
+        "Python dev"
+      ],
+      "terms": [
+        "Unicode-DFS-2016"
+      ],
+      "integrity": "sha256:2b04276561331300325040bdca21460770029ec574d4c479099e39e8ad1ed43c",
+      "reason": "Separate checker includes Unicode data. Keep its Unicode license, attribution and notice with any copy of covered data; the checker and data are not distributed."
+    },
+    "setuptools@83.0.0": {
+      "scopes": [
+        "Python build"
+      ],
+      "terms": [
+        "LGPL-3.0-or-later",
+        "MPL-2.0"
+      ],
+      "integrity": "sha256:025bccbbf0fa05b6192bc64ae1e7b16e001fd6d6d4d5de03c97b1c1ade523bef",
+      "reason": "Build-only backend includes LGPL-3.0-or-later autocommand and MPL-2.0 validate-pyproject-derived files. No backend code is shipped in wheel/sdist/ZIP. Bundling that backend or a modified version requires a new review of source, notices, LGPL relinking and other applicable terms."
+    },
+    "typing-extensions@4.16.0": {
+      "scopes": [
+        "Python runtime"
+      ],
+      "terms": [
+        "BeOpen",
+        "CNRI-Python"
+      ],
+      "integrity": "sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5",
+      "reason": "The separate unmodified runtime uses PSF and historical BeOpen/CNRI licensing plus 0BSD components. Preserve all historical terms and change summaries under the relevant clauses."
+    },
+    "playwright-core@1.64.1": {
+      "scopes": [
+        "Frontend dev"
+      ],
+      "terms": [
+        "BlueOak-1.0.0"
+      ],
+      "integrity": "sha512-BC4s8y6SEVA6Q1rSxZTto8hI1KUI3xXlHGZgvGqP4IqPdI/a6FX9H29IDNz7vKo9l21b6LfYosScPL6M3xxyDQ==",
+      "reason": "Separate browser driver. Original notices cover embedded Blue Oak and other works; the browser, driver and media tools are excluded from the shipping artifacts."
+    },
+    "playwright@1.64.1": {
+      "scopes": [
+        "Frontend dev"
+      ],
+      "terms": [
+        "BlueOak-1.0.0"
+      ],
+      "integrity": "sha512-HCrVhHr5QQuwYoswEUGTb7gGp522yflbv/ST8nF4sFWGuLjQCt17Q/EubpGGSNKYn1tsTCPZxqHhHCfVURu7UA==",
+      "reason": "Separate browser test runner; preserve Blue Oak and other bundled notices. The runner and its binary dependencies are excluded from distributed artifacts."
+    },
+    "prettier@3.9.10": {
+      "scopes": [
+        "Frontend dev"
+      ],
+      "terms": [
+        "BlueOak-1.0.0"
+      ],
+      "integrity": "sha512-skGHTH1Yb9QvaTC4hWnRTzEYtCpApF0UMBPz+t/0ZPzP8ihefo/btKd+QA7pUE0fEwA1SbS/NmhyEcstdXOIdA==",
+      "reason": "Separate formatter. Preserve the Blue Oak and other component notices if ever redistributed. No formatter code is shipped."
+    },
+    "typescript@5.9.3": {
+      "scopes": [
+        "OpenAPI code generator"
+      ],
+      "terms": [
+        "CC-BY-4.0",
+        "Unicode-DFS-2016"
+      ],
+      "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
+      "reason": "Separate generator compiler. Includes Unicode data and attributed WHATWG DOM inputs with CC-BY-4.0, W3C and Khronos notices. Do not redistribute those sources or types as project-original work."
+    },
+    "typescript@6.0.3": {
+      "scopes": [
+        "Frontend dev"
+      ],
+      "terms": [
+        "CC-BY-4.0",
+        "Unicode-DFS-2016"
+      ],
+      "integrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
+      "reason": "Separate TypeScript compiler. Unicode, WHATWG CC-BY-4.0, W3C and Khronos material retains its attribution, original terms and derivative conditions. No compiler or upstream library declarations are shipped."
+    }
+  }
+}

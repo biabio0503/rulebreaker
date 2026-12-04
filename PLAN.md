@@ -208,3 +208,9 @@ Final: every mandatory requirement and required task VERIFIED; all hard gates in
 - T-01/T-15의 재현 가능한 기본 설치는 README의 Python 3.11 + uv locked sync 및 Node 24 + npm ci 절차로 확정했다. editable 설치 단계에서 transitive 버전도 고정하기 위해 uv.lock을 사용한다.
 - T-14 CI는 pytest coverage JSON의 실제 분기 수를 scripts/check_core_coverage.py로 검사한다. npm 생성기 하위 잠금 파일 설치 후 api:check로 OpenAPI의 실제 응답 계약을 확인한다. Ruff, mypy, ESLint, TypeScript, Vitest 및 Playwright gate는 원래 기준을 유지한다.
 - 제출 ZIP의 커밋, 바이트 해시와 포함 파일은 scripts/audit_tree.py --ref COMMIT --zip ARCHIVE --release로 검사한다. 라이선스 미결정 상태에서 얻은 실패는 차단 조건으로 남긴다. 선택 기능 T-16 solver adapter 및 T-17 제품 CLI는 보류하며 별도 독립 Z3 비교는 제품 내장 기능으로 계산하지 않는다.
+
+## 2026-12-04 · T-15 라이선스 관리 확정
+
+소유자가 MIT와 Junsuk Lee(2026)를 지정했다. NFR-003, SEC-002, T-15는 전체 잠금 의존성·플랫폼 선택 항목, 빌드 도구, 복사/생성 코드, 데이터·에셋, 선택 모델의 원본 근거까지 추적한다. npm/Python SHA와 원문, 개별 검토 범위, 소스 ZIP·wheel·sdist·프런트엔드 정적 배포물의 실제 고지를 함께 확인한다. 기존 기능·점수 문턱과 T-16/T-17의 우선순위는 유지한다.
+
+루트에서 `.venv/bin/python scripts/oss_inventory.py --check`, `npm run build --prefix frontend`, `uv build --out-dir <빈-출력-폴더>`, `.venv/bin/python scripts/check_license_artifacts.py --frontend frontend/dist --python-dist <출력-폴더>`를 실행한다. 커밋 후 `git archive`와 `scripts/audit_tree.py --ref HEAD --zip <ZIP> --release`로 원본 고지·메타데이터·소스 일치를 검사한다. 신규 조건/버전의 거부, 원본 고지 변경 및 누락의 음성 회귀는 tests/test_license_policy.py에서 유지한다.

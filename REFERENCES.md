@@ -1,0 +1,44 @@
+# RuleBreak 출처와 재사용 내역
+
+RuleBreak의 가상 규칙 언어, 상태 전이, 같은 기여의 보상 비교, 수정 후보 평가, 예시와 사용자 인터페이스는 이 프로젝트에서 구현했다. 프로젝트에 적용되는 MIT 허락과 저작권 표시는 [LICENSE](LICENSE)에 있다. 외부 소프트웨어에는 각각의 원 권리자와 사용 조건이 있다. [전체 의존성 고지](THIRD_PARTY_NOTICES.md) · [실행·개발 도구 및 자산 목록](docs/third-party/tools.json) · [도구 원문 고지](LICENSES/tools/)
+
+## 소스, 데이터, 자산
+
+| 대상 | 출처와 프로젝트에서의 사용 |
+| --- | --- |
+| 규칙 언어와 분석 | `backend/rulebreak/{dsl,engine,search,blame,graph,patch,verify,report}`에서 표현식 허용 목록, 유한 타입, 이전 상태 기준의 원자적 전이, 기여별 탐색, 삭제 기반 재현 축소, 보상 귀속, 후보 평가와 회귀 판정을 구현했다. |
+| 저장과 연동 | `backend/rulebreak/{api,storage,worker,drafts}`의 라우트·SQLite 쿼리·예산 제어·한국어와 영어 문형 및 로컬 모델 어댑터를 작성했다. YAML 읽기와 구조 검증, HTTP, 직렬화, 웹 서버는 각각의 외부 라이브러리가 제공한다. |
+| 화면과 그림 | `frontend/src`의 React 화면과 CSS, `components/UI.tsx`의 인라인 아이콘 경로, `ReviewGraph.tsx`의 SVG, `ReviewPlot.tsx`의 분포 시각화를 프로젝트에서 작성했다. CSS의 글꼴 목록은 설치된 시스템 글꼴을 참조한다. MIT 배지는 저장소의 텍스트와 도형을 사용한다. [직접 작성한 배지](docs/third-party/mit-badge.svg) |
+| API 타입·스키마 | `frontend/scripts/contracts/generate.mjs`가 FastAPI의 실제 OpenAPI에서 `contracts.d.ts`와 `schemas.json`을 생성한다. openapi-typescript 7.13.0과 TypeScript 5.9.3이 선언을 출력한다. 도메인 모델은 프로젝트 정의이고, 표준 오류와 응답 구조의 일부는 FastAPI/Pydantic에서 유래한다. 이 선언과 직렬화 결과는 저장소에 포함한다. [생성 코드](frontend/scripts/contracts/generate.mjs) · [openapi-typescript](https://github.com/openapi-ts/openapi-typescript) · [FastAPI](https://github.com/fastapi/fastapi) |
+| 합성 예제·테스트 | `examples/`의 동아리·퀘스트·봉사 규칙과 보호 시나리오, Python 및 Playwright 테스트, 독립 전수 열거기, Z3 비교식은 프로젝트용으로 작성했다. 운영기관의 실제 데이터, 계정이나 별도 학습 데이터는 사용하지 않는다. [예제 계약](examples/README.md) · [독립 계산](docs/evidence/round-1/comparison/README.md) |
+| 설계·문서·증거 | 최초 관리 문서의 출처는 제품 기획 논의와 사용자 제공 요구사항이다. 설계 요약, 구현·검증 문서, 실행 기록을 저장했다. `docs/evidence/`의 PNG 28개는 실제 로컬 브라우저 실행 화면이다. JSON, Markdown 보고서와 로그는 프로젝트 테스트 또는 도구의 실행 결과를 포함한다. 외부 논문을 참조한 종이·표·이미지를 복제하지 않았다. |
+| 패키지·CI | 두 npm 잠금 파일과 uv.lock은 패키지 관리자의 생성물이다. 프로젝트의 워크플로가 GitHub에서 실행 시 액션을 받는다. 각 액션의 태그·커밋·원문 고지와 wheel·tarball별 저작권은 별도 목록에서 확인할 수 있다. [워크플로](.github/workflows/ci.yml) · [도구 목록](docs/third-party/tools.json) · [패키지 목록](docs/third-party/dependencies.csv) |
+| 저작권 자료 | `LICENSES/`에 보존한 외부 라이선스와 저작권 문구에는 각 문서의 원저작자와 원문 조건이 적용된다. 생성된 목록은 패키지 배포자 메타데이터, 원본 고지 및 잠금 파일을 바탕으로 한다. |
+
+### 브라우저 빌드의 구성
+
+CSS 및 HTML을 빌드하고 애플리케이션 JavaScript를 묶을 때 외부 코드와 데이터가 포함된다. 다음 내역은 소스 ZIP과 구분하여 빌드 결과를 독립적으로 배포할 때도 확인해야 한다.
+
+- Vite가 실제로 생성한 고지의 패키지 항목은 **ajv 8.20.0, fast-deep-equal 3.1.3, fast-uri 3.1.9, json-schema-traverse 1.0.0, react 19.3.1, react-dom 19.3.1, scheduler 0.28.0**이다. fast-uri의 BSD-3-Clause에는 Gary Court와 Fastify 팀이 함께 명시돼 있다. 나머지 여섯 패키지의 고지는 MIT다. 도구가 삽입하는 Vite의 `modulePreload` 폴리필과 Rolldown 런타임 헬퍼에도 배포자 고지가 적용된다. 독립 웹 배포에서는 생성된 `dist/THIRD_PARTY_LICENSES.md`를 함께 제공한다. [Vite 빌드 고지 설정](frontend/vite.config.ts) · [Vite 라이선스](https://github.com/vitejs/vite/blob/v8.3.3/LICENSE.md) · [Rolldown](https://github.com/rolldown/rolldown)
+- AJV 2020은 JSON Schema 2020-12 참조 메타스키마를 JavaScript에 포함한다. 고정된 공식 태그와 설치된 AJV 파일을 JSON으로 읽어 비교했다. 루트 `schema.json`은 같고 applicator, content, core, format-annotation, meta-data, unevaluated, validation 일곱 하위 파일은 `$vocabulary`에서만 달랐다. 이는 AJV 배포본에 이미 존재하는 차이다. 원 태그의 README에는 AFL 또는 BSD 선택이 표시돼 있다. 배포자 고지의 BSD-3-Clause 선택지에 따라 저작권·조건·면책 문구를 함께 보존한다. [2020-12 원본과 허락](https://github.com/json-schema-org/json-schema-spec/tree/601a66c8b0f25246bf0e1fb488c5b5f030a79b72#license) · [배포자 원문](https://github.com/json-schema-org/json-schema-spec/blob/6c537d36f4781f48c27015e7f2bddaf7bcac0308/LICENSE) · [로컬 사본](LICENSES/tools/json-schema-upstream.txt)
+- `node_modules`, Python 가상환경, 도구 캐시, 브라우저 바이너리, 모델 가중치, OS 글꼴, 빌드한 `dist`는 소스 트리에서 제외한다. Python wheel에는 프로젝트 코드와 그 배포에 적용되는 고지를 담고 FastAPI·PyYAML 등은 설치 시 의존성으로 받는다. [제외 설정](.gitignore) · [패키지 설정](pyproject.toml)
+
+## 알고리즘과 비교 도구
+
+| 출처 | RuleBreak와의 관계 |
+| --- | --- |
+| [Sedgewick와 Wayne, 그래프 탐색](https://algs4.cs.princeton.edu/41graph/) | 유한 그래프의 너비 우선 탐색은 표준 알고리즘이다. RuleBreak는 상태·기여 원장 및 정상 경로 여부를 보존하는 키와 자원 한도를 갖는 Python 탐색을 작성했다. 해당 교재의 코드를 가져오지 않았다. |
+| [Sharir, A strong-connectivity algorithm and its applications in data flow analysis](https://doi.org/10.1016/0898-1221(81)90008-0) | 규칙 그래프에 사용하는 반복형 Kosaraju 계열의 두 번 순회는 강한 연결 요소를 구하는 기존 기법이다. 읽기·쓰기·트리거 간선 구성과 소스 연결은 RuleBreak 구현이다. |
+| [Zeller 연구팀, Delta Debugging](https://www.st.cs.uni-saarland.de/dd/) | 입력 축소와 1-minimal 개념의 배경이다. RuleBreak는 고정된 비교군에서 양쪽 행동열의 단일 삭제를 다시 실행해 보상 격차 보존을 검사한다. 도구나 예제 코드를 포함하지 않았다. |
+| [Microsoft Z3 최적화](https://microsoft.github.io/z3guide/docs/optimization/combiningobjectives/) | 목표 최적화와 Pareto의 비교 기준이다. 독립 Z3 실험만 외부 솔버를 사용했다. 동아리 예제에서 36회 최적화 결과를 전수 열거와 대조했다. RuleBreak의 후보 비교·보호 행동 재탐색은 자체 코드다. [식·버전·결과](docs/evidence/round-1/comparison/README.md) |
+| [Alloy 언어 명세](https://alloytools.org/spec.html#commands), [TLA+ 도구](https://lamport.azurewebsites.net/tla/tools.html), [OPA 정책 테스트](https://www.openpolicyagent.org/docs/policy-testing) | 유한 반례 탐색, 명시 상태 모델 검사, 정책 테스트를 비교했다. 세 도구의 실행 파일이나 소스를 포함하지 않았으며 해당 비교는 문서 기준이다. |
+| [Chatzieleftheriou 외, Abstract Model Repair](https://cs.uwaterloo.ca/~bbonakda/Publications/NFM12/NFM12.pdf), [Rupp와 Eckert, GEEvo](https://github.com/FlorianRupp/GEEvo-game-economies) | 모델 수리 및 게임 경제 균형 설계에 대한 선행 연구다. RuleBreak는 고정 기여 조건에서 관찰한 보상 차이와 보호 행동의 회귀를 평가한다. 두 연구의 구현·그림·모델을 포함하지 않았다. |
+
+## 설치 도구, 선택적 서비스, 검토 근거
+
+실제 버전, 승인된 액션의 전체 SHA, 저작권, 라이선스 식, 원문 해시와 의무를 기계 판독 가능한 [도구 목록](docs/third-party/tools.json)에 기록했다. `LicenseRef`는 배포본 안에 여러 소프트웨어의 조건이 공존하거나 SPDX 표준 식 하나로 정확히 나타낼 수 없는 조건을 가리킨다.
+
+- Python 백엔드는 CPython 3.11.18, SQLite 3.54.1을 사용해 검증했다. CPython의 역사적 고지, SQLite 저작자의 public domain 헌정, Python 빌드 프로젝트 자체의 MPL-2.0을 각각 추적한다. 별도 초기 설치 환경은 Python 3.12.12와 pip 25.3, 독립 Z3 실행 환경은 Python 3.14.7이었다. [Python 라이선스 설명](https://docs.python.org/3.11/license.html) · [SQLite 저작권](https://www.sqlite.org/copyright.html) · [검증에 사용한 Python 빌드](https://github.com/astral-sh/python-build-standalone/releases/tag/20261201)
+- 브라우저 테스트는 Playwright revision 1248의 Chrome Headless Shell 156.0.8078.4를 사용했다. 캐시에 함께 설치된 **전체 Chrome for Testing**에는 Google의 조건과 Widevine 별도 고지가 있다. FFmpeg는 `n7.0.1-playwright-build-1013`으로 식별됐고, 이 빌드는 libvpx와 zlib를 사용한다. Git·FFmpeg·브라우저 실행 파일은 소스 ZIP에서 제외한다. 전체 브라우저의 ABOUT과 Widevine 약관은 원문 재배포 허락을 확인하지 못해 공식 배포본 내부 경로와 파일 SHA-256만 목록에 보존했다. [헤드리스 셸 고지](LICENSES/tools/chrome-headless-shell-156.0.8078.4.txt) · [전체 브라우저의 원본 ABOUT·Widevine 약관을 담은 배포본](https://storage.googleapis.com/chrome-for-testing-public/156.0.8078.4/mac-arm64/chrome-mac-arm64.zip) · [Google Chrome 약관](https://www.google.com/chrome/terms/) · [FFmpeg 라이선스](https://ffmpeg.org/legal.html)
+- Ollama는 별도로 설치한 로컬 서버에 HTTP로 연결하는 선택 기능이다. 본 검증·배포에서 선택한 서버 바이너리 버전과 모델 이름·버전·다이제스트는 없다. Ollama 소스의 MIT와 모델 저작자의 개별 조건은 독립적으로 적용된다. 별도 모델을 선정할 경우 해당 모델 카드와 사용·재배포 조건을 확인할 수 있다. [Ollama 소스 고지](https://github.com/ollama/ollama/blob/e0e730131950d51c7a75b4381237212d9d1652e1/LICENSE) · [모델 라이선스 필드](https://docs.ollama.com/modelfile#license) · [프로젝트의 연동 범위](docs/drafting.md)
+- 2026-12-04 검토 기준 커밋 `6dcb727eac922dea55f557c16e3d1d83c584f7b3`의 추적 파일 265개를 성격별로 분류했다. 생성 선언을 제외하고 100바이트 이상인 코드·CSS 112개를 검토 환경에 설치된 해당 확장자의 의존성 파일 7,119개와 바이트 단위로 비교했다. 길이가 같은 후보 66개를 Git blob 해시로 검사해 일치 파일 0개를 확인했다. Git 이력, 외부 import, 고지 표기, 패키지 잠금, 자산 확장자와 실제 빌드 결과도 대조했다. 이 검토가 입증하는 범위는 해당 스냅샷과 조사한 배포본이며, 외부 전체 소스와의 부분 일치 여부까지 판정한 것은 아니다. [분류 및 도구 근거](docs/third-party/tools.json)
