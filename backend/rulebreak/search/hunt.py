@@ -15,7 +15,6 @@ from rulebreak.engine import Engine, Move, State, Step
 
 from .progress import ForcedEdge, ProgressFinding, forced_cycle
 
-
 # Bound supplemental evidence separately from the search frontier.
 MAX_DEADLOCK_WITNESSES = 16
 
