@@ -9,7 +9,7 @@ test("퀘스트는 재발행 격차 90점을 재현하고 봉사 사례는 비�
   page.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text());
   });
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await page.getByRole("button", { name: "퀘스트 보상 열기" }).click();
   await page
     .getByRole("button", { name: "Exploit Hunter", exact: true })

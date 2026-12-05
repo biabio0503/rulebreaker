@@ -20,7 +20,7 @@ actions:
 normal_actions: [discard]
 `;
 
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await page.getByRole("button", { name: "새 프로젝트" }).click();
   await page.getByLabel("프로젝트 이름").fill("버림 사건의 원문 역할");
   await page.getByRole("button", { name: "만들기", exact: true }).click();

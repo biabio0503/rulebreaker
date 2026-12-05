@@ -20,7 +20,7 @@ test("독립 설계 의도의 문자열을 보존하고 버전 저장 후 같은
 }, info) => {
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await button("새 프로젝트").click();
   await page.getByLabel("프로젝트 이름").fill("지역 창고");
   await button("만들기").click();
@@ -137,7 +137,7 @@ terminal: finished
 normal_actions: [award]
 invariants: ["not (cyan and gold)"]
 `;
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await button("새 프로젝트").click();
   await page.getByLabel("프로젝트 이름").fill("두 가지 지급 정책");
   await button("만들기").click();
@@ -209,7 +209,7 @@ test("복원·과거 판본 복제·프로젝트 전환마다 해당 소스와 �
   const old = await seedRevision(first, "old-edition", null);
   const recent = await seedRevision(first, "recent-edition", old);
   await seedRevision(second, "another-game", null);
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   const projects = page.getByLabel("활성 프로젝트");
   const editor = page.getByLabel("YAML 소스");
   const check = async (id: string) => {

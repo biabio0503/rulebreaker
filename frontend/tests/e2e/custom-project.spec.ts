@@ -28,7 +28,7 @@ test("빈 프로젝트의 매개변수와 실행 시나리오를 저장하고 �
     endpoint: "has_work",
     patch_allowlist: [{ action: "bonus", effect: 0, rewards: [0] }],
   });
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await page.getByRole("button", { name: "새 프로젝트" }).click();
   await page.getByLabel("프로젝트 이름").fill("사용자 정의 활동");
   await page.getByRole("button", { name: "만들기", exact: true }).click();

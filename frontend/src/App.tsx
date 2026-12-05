@@ -7,6 +7,9 @@ import {
   type Schemas,
 } from "./api/client";
 import { ErrorBox, Icon, type IconName } from "./components/UI";
+import Shell from "./workbench/Shell";
+import { WorkspaceSlot, type WorkspaceSeed } from "./workbench/context";
+import { Welcome } from "./workbench/onboarding/Welcome";
 import Dashboard from "./screens/Dashboard";
 import Studio from "./screens/Studio";
 
@@ -22,14 +25,16 @@ import {
   type ScreenProps,
 } from "./workspace";
 function locationState() {
-  const [project = "", view = "dashboard"] = location.hash
+  const [project = "", view = "welcome"] = location.hash
     .replace(/^#\/?/, "")
     .split("/");
   return {
     project,
     page:
-      pages.find((p) => p[0] === view.split("?")[0])?.[0] ??
-      ("dashboard" as Page),
+      view === "workspace" || view === "welcome"
+        ? (view as Page)
+        : (pages.find((p) => p[0] === view.split("?")[0])?.[0] ??
+          ("dashboard" as Page)),
   };
 }
 export default function App() {
@@ -44,6 +49,8 @@ export default function App() {
     [loading, setLoading] = useState(false),
     [attempt, setAttempt] = useState(0),
     [dirty, setDirty] = useState(false);
+  const [intentDirty, setIntentDirty] = useState(false);
+  const seeds = useRef(new Map<string, WorkspaceSeed>());
   const [selection, setSelection] = useState(emptySelection),
     [sourceLine, setSourceLine] = useState<number | null>(null);
   const project = projects.find((p) => p.id === route.project) ?? null;
@@ -69,14 +76,16 @@ export default function App() {
   const currentHash = useRef(location.hash);
   const content = useRef<HTMLDivElement>(null);
   const dirtyRef = useRef(dirty);
-  dirtyRef.current = dirty;
+  dirtyRef.current = dirty || intentDirty;
   loaded.current = project?.id;
   useEffect(() => {
     const handler = () => {
       if (location.hash === currentHash.current) return;
       if (
         dirtyRef.current &&
-        !window.confirm("저장하지 않은 편집을 닫을까요?")
+        !window.confirm(
+          "저장하지 않은 규칙 또는 내보내지 않은 설계 의도가 있습니다. 변경 내용을 닫을까요?",
+        )
       ) {
         history.pushState(
           null,
@@ -87,17 +96,18 @@ export default function App() {
       }
       currentHash.current = location.hash;
       setDirty(false);
+      setIntentDirty(false);
       setRoute(locationState());
     };
     window.addEventListener("hashchange", handler);
     return () => window.removeEventListener("hashchange", handler);
   }, []);
   useEffect(() => {
-    if (!dirty) return;
+    if (!dirty && !intentDirty) return;
     const protect = (event: BeforeUnloadEvent) => event.preventDefault();
     window.addEventListener("beforeunload", protect);
     return () => window.removeEventListener("beforeunload", protect);
-  }, [dirty]);
+  }, [dirty, intentDirty]);
   useEffect(() => {
     const ctl = new AbortController();
     Promise.all([api.projects(ctl.signal), api.examples(ctl.signal)])
@@ -118,13 +128,20 @@ export default function App() {
   const navigate = useCallback(
     (page: Page, key = route.project) => {
       if (page === route.page && key === route.project) return;
-      if (dirty && !window.confirm("저장하지 않은 편집을 닫을까요?")) return;
+      if (
+        dirtyRef.current &&
+        !window.confirm(
+          "저장하지 않은 규칙 또는 내보내지 않은 설계 의도가 있습니다. 변경 내용을 닫을까요?",
+        )
+      )
+        return;
       dirtyRef.current = false;
       setDirty(false);
       setError(null);
       setSourceLine(null);
       location.hash = "/" + key + "/" + page;
       currentHash.current = location.hash;
+      setIntentDirty(false);
       setRoute(locationState());
     },
     [dirty, route.page, route.project],
@@ -168,6 +185,15 @@ export default function App() {
       });
     return () => ctl.abort();
   }, [project?.id, project?.head_id, attempt]);
+  const createWorkspace = async (
+    body: Schemas["Create"],
+    seed?: WorkspaceSeed,
+  ) => {
+    const result = await api.create(body);
+    if (seed) seeds.current.set(result.id, seed);
+    setProjects((p) => [result, ...p]);
+    navigate("workspace", result.id);
+  };
   const create = async (body: Schemas["Create"]) => {
     setBusy(true);
     setError(null);
@@ -192,7 +218,10 @@ export default function App() {
       p.map((v) => (v.id === r.project_id ? { ...v, head_id: r.id } : v)),
     );
   };
-  const page = project ? route.page : "dashboard";
+  const page =
+    project || route.page === "welcome" || route.page === "workspace"
+      ? route.page
+      : "dashboard";
   const projectId = project?.id;
   useEffect(() => {
     if (page !== "dashboard" || !projectId) return;
@@ -230,6 +259,118 @@ export default function App() {
           },
         }
       : null;
+  const studio = project && (
+    <Studio
+      key={studioKey}
+      project={project}
+      revision={revision}
+      onSave={(next) => {
+        // A save acknowledged by this editor keeps its in-progress analysis inputs.
+        // A restored revision, clone or another project still opens its own editor.
+        if (
+          next.project_id === project.id &&
+          (page === "workspace" || next.parent_id === (revision?.id ?? null))
+        ) {
+          studioSave.current = {
+            revisionId: next.id,
+            projectId: next.project_id,
+            key: studioKey,
+          };
+        }
+        saved(next);
+      }}
+      onDirty={setDirty}
+      sourceLine={sourceLine}
+      onSimulate={() => navigate("simulator")}
+    />
+  );
+  const skip = (
+    <a
+      className="skip-workspace"
+      href="#workspace-content"
+      onClick={(event) => {
+        event.preventDefault();
+        document.getElementById("workspace-content")?.focus();
+      }}
+    >
+      작업 영역으로 이동
+    </a>
+  );
+  if (page === "welcome")
+    return (
+      <>
+        {skip}
+        <Welcome
+          projects={projects}
+          examples={examples}
+          connected={connected}
+          error={error}
+          retry={() => setAttempt((a) => a + 1)}
+          create={createWorkspace}
+          open={(id) => navigate("workspace", id)}
+          library={() => navigate("dashboard", "")}
+        />
+      </>
+    );
+  if (page === "workspace") {
+    if (!project || loading || (project.head_id && !revision))
+      return (
+        <main className="rb-loading" aria-live="polite">
+          {error ? (
+            <>
+              <ErrorBox error={error} />
+              <button onClick={() => setAttempt((a) => a + 1)}>
+                다시 시도
+              </button>
+            </>
+          ) : (
+            <p>
+              {connected && !project
+                ? "프로젝트를 찾을 수 없습니다."
+                : "프로젝트를 불러오는 중…"}
+            </p>
+          )}
+          <button onClick={() => navigate("welcome", "")}>시작 화면</button>
+        </main>
+      );
+    return (
+      <>
+        {skip}
+        <Shell
+          key={studioKey}
+          project={project.name}
+          seed={seeds.current.get(project.id)}
+          home={() => navigate("welcome", "")}
+          intentDirty={setIntentDirty}
+        >
+          {studio}
+          <WorkspaceSlot name="tools">
+            <section className="rb-saved-tools">
+              <h3>저장 판본 도구</h3>
+              <p>저장된 버전에서 시뮬레이션, 보상 비교와 보고서를 엽니다.</p>
+              {pages
+                .filter(
+                  ([id]) =>
+                    id !== "dashboard" && id !== "studio" && id !== "graph",
+                )
+                .map(([id, label]) => (
+                  <button
+                    key={id}
+                    disabled={!revision}
+                    onClick={() => navigate(id)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              <button onClick={() => navigate("dashboard")}>
+                프로젝트 관리
+              </button>
+            </section>
+          </WorkspaceSlot>
+        </Shell>
+      </>
+    );
+  }
   const title = pages.find((p) => p[0] === page)?.[1];
   return (
     <div className="app">
@@ -312,6 +453,13 @@ export default function App() {
             <i>/</i>
             <strong>{title}</strong>
           </span>
+          <button
+            onClick={() =>
+              navigate(project ? "workspace" : "welcome", project?.id ?? "")
+            }
+          >
+            {project ? "규칙 디버거 열기" : "시작 화면"}
+          </button>
           <span className={"connection " + (connected ? "online" : "")}>
             <b />
             {connected ? "API 연결됨" : "연결 확인 중"}
@@ -335,29 +483,7 @@ export default function App() {
             </button>
           </main>
         ) : page === "studio" && project ? (
-          <Studio
-            key={studioKey}
-            project={project}
-            revision={revision}
-            onSave={(next) => {
-              // A save acknowledged by this editor keeps its in-progress analysis inputs.
-              // A restored revision, clone or another project still opens its own editor.
-              if (
-                next.project_id === project.id &&
-                next.parent_id === (revision?.id ?? null)
-              ) {
-                studioSave.current = {
-                  revisionId: next.id,
-                  projectId: next.project_id,
-                  key: studioKey,
-                };
-              }
-              saved(next);
-            }}
-            onDirty={setDirty}
-            sourceLine={sourceLine}
-            onSimulate={() => navigate("simulator")}
-          />
+          studio
         ) : screen && page === "simulator" ? (
           <Simulator {...screen} />
         ) : screen && page === "hunter" ? (

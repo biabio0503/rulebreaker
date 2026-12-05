@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { captureEvidence } from "./evidence";
 
 async function searchClub(page: Page) {
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await page.getByRole("button", { name: "동아리 출석 열기" }).click();
   await page
     .getByRole("button", { name: "Exploit Hunter", exact: true })
@@ -81,7 +81,7 @@ test("다른 편집 창에서 버전이 바뀌면 기존 편집의 저장을 거
   page,
   request,
 }) => {
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await page.getByRole("button", { name: "동아리 출석 열기" }).click();
   const editor = page.getByLabel("YAML 소스");
   await expect(editor).toHaveValue(/club-attendance/);

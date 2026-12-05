@@ -11,7 +11,7 @@ test("로컬 규칙 편집기는 외부 호스트 요청 없이 원본 YAML을 �
   page.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text());
   });
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await page.getByRole("button", { name: "동아리 출석 열기" }).click();
   const icon = await page.locator('link[rel="icon"]').getAttribute("href");
   const iconResponse = await request.get(new URL(icon!, page.url()).href);

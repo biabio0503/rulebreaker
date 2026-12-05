@@ -22,7 +22,7 @@ test("입력 규칙만으로 유사 행동의 허용 차이를 찾아 다시 재
     reward: { min: 0, max: 1, initial: 0 },
     contribution: { score: { min: 0, max: 1, initial: 0 } },
   };
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await button("새 프로젝트").click();
   await page.getByLabel("프로젝트 이름").fill("대칭성 검증");
   await button("만들기").click();

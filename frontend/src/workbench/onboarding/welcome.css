@@ -1,0 +1,153 @@
+.rb-welcome {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 50px 1fr 26px;
+}
+.rb-welcome .rb-toolbar > button {
+  margin-left: auto;
+}
+.rb-welcome main {
+  width: min(1040px, calc(100% - 56px));
+  margin: 0 auto;
+  padding: 36px 0 38px;
+}
+.rb-w-intro {
+  margin-bottom: 24px;
+}
+.rb-w-intro h1 {
+  font-size: clamp(30px, 3.4vw, 46px);
+  margin: 14px 0 8px;
+}
+.rb-welcome p {
+  color: var(--rb-soft);
+}
+.rb-crumb,
+.rb-kicker,
+.rb-open-actions,
+.rb-new,
+.rb-open-actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rb-crumb,
+.rb-contract-preview small {
+  color: var(--rb-muted);
+  font: 12px var(--rb-mono);
+}
+.rb-feature {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  border: 1px solid var(--rb-border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.rb-feature > div {
+  padding: 24px 30px;
+  background: var(--rb-surface);
+}
+.rb-feature h2 {
+  font-size: 26px;
+  margin: 14px 0 6px;
+}
+.rb-feature p {
+  max-width: 40ch;
+}
+.rb-feature .primary {
+  margin-top: 16px;
+}
+.rb-kicker {
+  font-size: 12px;
+  color: var(--rb-accent);
+}
+.rb-feature > .rb-contract-preview {
+  background: #17221f;
+  border-left: 1px solid var(--rb-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+.rb-contract-preview code {
+  color: var(--rb-accent);
+  font: clamp(15px, 1.55vw, 23px) var(--rb-mono);
+}
+.rb-contract-preview span {
+  color: var(--rb-muted);
+  font-size: 12px;
+}
+.rb-contract-preview b {
+  color: var(--rb-soft);
+  font-family: var(--rb-mono);
+}
+.rb-open-actions,
+.rb-new {
+  margin: 12px 0 20px;
+}
+.rb-new input {
+  margin-left: 8px;
+}
+.rb-library h2 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+.rb-library button {
+  display: grid;
+  grid-template-columns: 24px minmax(130px, 30%) 1fr 18px;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  padding: 10px 12px;
+}
+.rb-library button svg {
+  color: var(--rb-accent);
+}
+.rb-library button span {
+  color: var(--rb-muted);
+  font-weight: 400;
+}
+.rb-w-details {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.rb-w-details summary {
+  cursor: pointer;
+}
+.rb-w-details button {
+  margin: 6px 4px 0 0;
+}
+.rb-w-error {
+  padding: 12px;
+  border-left: 3px solid var(--rb-bad);
+  margin-bottom: 12px;
+}
+.rb-welcome .rb-status {
+  position: sticky;
+  bottom: 0;
+}
+@media (max-width: 700px) {
+  .rb-feature {
+    grid-template-columns: 1fr;
+  }
+  .rb-feature > .rb-contract-preview {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .rb-feature > div {
+    padding: 18px;
+  }
+  .rb-library button {
+    grid-template-columns: 20px 1fr auto;
+  }
+  .rb-library button span {
+    display: none;
+  }
+  .rb-welcome main {
+    width: calc(100% - 32px);
+  }
+}

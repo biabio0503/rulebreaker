@@ -13,7 +13,7 @@ for (const [example, maxGap, pairCount] of [
       page.on("console", (e) => {
         if (e.type() === "error") errors.push(e.text());
       });
-      await page.goto("/");
+      await page.goto("/#//dashboard");
       await page.getByRole("button", { name: example + " 열기" }).click();
       await page.getByRole("button", { name: "Report", exact: true }).click();
       await expect(page.getByText("저장된 실행이 없습니다")).toBeVisible();

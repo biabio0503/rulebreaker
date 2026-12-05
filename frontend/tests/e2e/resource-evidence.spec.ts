@@ -25,7 +25,7 @@ test("같은 갱신을 지목한 두 분석 근거와 원시 경고를 보존한
       ],
     })),
   });
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await button("새 프로젝트").click();
   await page.getByLabel("프로젝트 이름").fill("근거 대조");
   await button("만들기").click();

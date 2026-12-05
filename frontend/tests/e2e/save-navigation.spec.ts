@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("예제 전환 중 이전 프로젝트의 분석 화면을 열지 않는다", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await page.getByRole("button", { name: "퀘스트 보상 열기" }).click();
   const hunter = page.getByRole("button", {
     name: "Exploit Hunter",
@@ -42,7 +42,7 @@ test("예제 전환 중 이전 프로젝트의 분석 화면을 열지 않는다
 test("저장 응답으로 받은 버전은 다시 불러오지 않고 시뮬레이터에서 연다", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await page.getByRole("button", { name: "새 프로젝트" }).click();
   await page.getByLabel("프로젝트 이름").fill("저장 직후 이동");
   await page.getByRole("button", { name: "만들기", exact: true }).click();

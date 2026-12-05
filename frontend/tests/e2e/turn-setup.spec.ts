@@ -5,7 +5,7 @@ test("차례·라운드 틀을 되돌리고 복구한 뒤 두 라운드의 모�
 }) => {
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await button("새 프로젝트").click();
   await page.getByLabel("프로젝트 이름").fill("두 라운드");
   await button("만들기").click();

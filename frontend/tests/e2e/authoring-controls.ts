@@ -3,7 +3,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 export const button = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true });
 export async function openBlank(page: Page, id: string, actors: string[]) {
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await button(page, "새 프로젝트").click();
   await page.getByLabel("프로젝트 이름").fill(id);
   await button(page, "만들기").click();

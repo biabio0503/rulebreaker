@@ -36,7 +36,7 @@ test("계약 제안을 내보내고 명시적으로 채택한 뒤 반례를 검�
       },
     ],
   };
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await button("새 프로젝트").click();
   await page.getByLabel("프로젝트 이름").fill("계약 보강");
   await button("만들기").click();

@@ -24,7 +24,7 @@ test("가중 자원 위반을 재생하고 동일 보고서를 내보낸다", as
       ],
     })),
   };
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await button("새 프로젝트").click();
   await page.getByLabel("프로젝트 이름").fill("자원 검사");
   await button("만들기").click();

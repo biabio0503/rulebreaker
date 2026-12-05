@@ -12,7 +12,7 @@ test("오델로 후반 규칙을 입력하고 강제 패스 뒤의 돌 개수 �
   );
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await page.getByRole("button", { name: "새 프로젝트" }).click();
   await page.getByLabel("프로젝트 이름").fill("오델로 후반 규칙 검토");
   await page.getByRole("button", { name: "만들기", exact: true }).click();
@@ -89,7 +89,7 @@ test("커넥트 포에서 차례를 잃은 경로를 Hunter 경고에서 직접 
     resolve(root, "mutations/8f36c02d1cf94f34.yaml"),
     "utf8",
   );
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await page.getByRole("button", { name: "새 프로젝트" }).click();
   await page.getByLabel("프로젝트 이름").fill("커넥트 포 차례");
   await page.getByRole("button", { name: "만들기", exact: true }).click();

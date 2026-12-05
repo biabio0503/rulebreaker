@@ -29,7 +29,7 @@ terminal: stock == 0
 `;
 
 async function blank(page: Page) {
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await page.getByRole("button", { name: "새 프로젝트" }).click();
   await page.getByLabel("프로젝트 이름").fill("입력 보존 검사");
   await page.getByRole("button", { name: "만들기", exact: true }).click();

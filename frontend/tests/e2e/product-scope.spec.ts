@@ -6,7 +6,7 @@ test("보드게임을 분석하고 사용자가 직접 고친 규칙을 다시 �
 }, info) => {
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await expect(
     page.getByRole("navigation", { name: "주 탐색" }),
   ).not.toContainText("Patch Lab");

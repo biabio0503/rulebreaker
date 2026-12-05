@@ -5,7 +5,7 @@ test("그래프에서 미관측과 완전 탐색의 부재 증명을 구분하�
 }) => {
   const click = (name: string) =>
     page.getByRole("button", { name, exact: true }).click();
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await click("새 프로젝트");
   await page.getByLabel("프로젝트 이름").fill("그래프 증거");
   await click("만들기");

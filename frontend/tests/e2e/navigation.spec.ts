@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 test("키보드로 최근 분석의 이전 버전 보고서와 실제 내보내기 수치를 확인한다", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   const example = page.getByRole("button", { name: "동아리 출석 열기" });
   await expect(example).toBeVisible();
   await page.keyboard.press("Tab");

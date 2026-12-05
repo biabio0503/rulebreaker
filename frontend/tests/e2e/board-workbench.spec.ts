@@ -4,7 +4,7 @@ import { test, expect } from "@playwright/test";
 test("YAML로 작성한 국면의 수량 계약과 위반 수순을 재생한다", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await page.getByRole("button", { name: "새 프로젝트" }).click();
   await page.getByLabel("프로젝트 이름").fill("돌 가져가기 검증");
   await page.getByRole("button", { name: "만들기", exact: true }).click();

@@ -17,7 +17,7 @@ test("동아리 예제를 열고 폼과 YAML을 왕복한 뒤 유효한 revision
     )
       consoleErrors.push(msg.text());
   });
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await expect(
     page.getByRole("button", { name: "동아리 출석 열기" }),
   ).toBeVisible();

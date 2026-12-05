@@ -6,7 +6,7 @@ test("커넥트 포의 반례와 확인 근거를 보고서로 내보낸다", as
 }, info) => {
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await button("커넥트 포 · 마지막 네 칸 열기").click();
   await page.getByText("규칙 검증 V2", { exact: true }).click();
   await button("현재 규칙 검사").click();

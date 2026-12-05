@@ -9,7 +9,7 @@ test("실제 출석 시뮬레이션과 탐색, 재생, 귀속을 대조한다", 
   page.on("console", (e) => {
     if (e.type() === "error") errors.push(e.text());
   });
-  await page.goto("/");
+  await page.goto("/#//dashboard");
   await page.getByRole("button", { name: "동아리 출석 열기" }).click();
   await page.getByRole("button", { name: "Simulator", exact: true }).click();
   await page.getByLabel("실행 시나리오 불러오기").selectOption("regular");

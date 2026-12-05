@@ -11,7 +11,7 @@ export const pages = [
   ["report", "Report", "분석 기록"],
   ["history", "Version History", "분석 기록"],
 ] as const;
-export type Page = (typeof pages)[number][0];
+export type Page = (typeof pages)[number][0] | "welcome" | "workspace";
 export type Simulation = Schemas["Simulation"];
 export type Move = Schemas["GoldenStep"];
 export type AnalysisSelection = {
