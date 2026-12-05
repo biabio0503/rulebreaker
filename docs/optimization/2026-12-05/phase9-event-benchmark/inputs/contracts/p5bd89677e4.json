@@ -1,0 +1,15 @@
+[
+  {
+    "id": "reverse_points",
+    "kind": "transition",
+    "action": "return_order",
+    "expect": "post_reward == pre_reward - 3",
+    "source": "Reverse exactly the three points of settled cashback."
+  },
+  {
+    "id": "refund_path",
+    "kind": "reachability",
+    "source": "A shipped order can complete its return.",
+    "expect": "receipt"
+  }
+]

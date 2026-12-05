@@ -1,0 +1,8 @@
+[
+  {
+    "id": "podium_finish",
+    "kind": "reachability",
+    "source": "A final podium must be possible.",
+    "expect": "medal"
+  }
+]

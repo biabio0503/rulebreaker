@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "issued": {
+      "type": "bool",
+      "initial": false
+    },
+    "expired": {
+      "type": "bool",
+      "initial": false
+    },
+    "confirmed": {
+      "type": "bool",
+      "initial": false
+    },
+    "replacement": {
+      "type": "bool",
+      "initial": false
+    },
+    "reactivated": {
+      "type": "bool",
+      "initial": false
+    },
+    "spent": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "initial": 0
+    },
+    "closed": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "issue",
+      "guard": "not issued",
+      "effects": [
+        {
+          "set": "issued",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "expire",
+      "guard": "issued and not expired and spent == 0",
+      "effects": [
+        {
+          "set": "expired",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "guard": "expired and not confirmed",
+      "effects": [
+        {
+          "set": "confirmed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "replace",
+      "guard": "confirmed and not replacement",
+      "effects": [
+        {
+          "set": "replacement",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "original_use",
+      "guard": "issued and ((not expired and spent == 0) or reactivated)",
+      "effects": [
+        {
+          "set": "spent",
+          "value": "spent + 1"
+        }
+      ]
+    },
+    {
+      "id": "new_use",
+      "guard": "replacement and spent == 0",
+      "effects": [
+        {
+          "set": "spent",
+          "value": "spent + 1"
+        },
+        {
+          "set": "reactivated",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "guard": "spent > 0",
+      "effects": [
+        {
+          "set": "closed",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "closed",
+  "invariants": [],
+  "obligations": []
+}

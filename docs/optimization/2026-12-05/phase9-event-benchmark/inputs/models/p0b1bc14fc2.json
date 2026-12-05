@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "arrived": {
+      "type": "bool",
+      "initial": false
+    },
+    "badge": {
+      "type": "bool",
+      "initial": false
+    },
+    "team": {
+      "type": "bool",
+      "initial": false
+    },
+    "track": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "initial": 0
+    },
+    "locked": {
+      "type": "bool",
+      "initial": false
+    },
+    "submitted": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "arrive",
+      "guard": "not arrived",
+      "effects": [
+        {
+          "set": "arrived",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "check_in",
+      "guard": "arrived and not badge",
+      "effects": [
+        {
+          "set": "badge",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "form",
+      "guard": "arrived and not team",
+      "effects": [
+        {
+          "set": "team",
+          "value": true
+        },
+        {
+          "set": "track",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "change_track",
+      "guard": "team and not locked",
+      "effects": [
+        {
+          "set": "track",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "lock",
+      "guard": "team and not locked",
+      "effects": [
+        {
+          "set": "locked",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "submit",
+      "guard": "locked",
+      "effects": [
+        {
+          "set": "submitted",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "submitted",
+  "invariants": [],
+  "obligations": []
+}

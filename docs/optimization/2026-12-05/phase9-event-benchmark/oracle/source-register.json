@@ -1,0 +1,22 @@
+{
+  "MLH-guide": {
+    "publisher": "Major League Hacking",
+    "title": "High School Administrator Guide",
+    "edition": "v1.1.6, p. 8",
+    "url": "https://static.mlh.io/docs/guides/high-school-administrator-text.pdf#page=8",
+    "modeled": "On-site student check-in and opportunity to form a team.",
+    "invented": "Credential linkage, two tracks, track locking, submitting, and every mutation.",
+    "omitted": "Actual identity, parental paperwork, supervision, venue, schedules and team membership lists."
+  },
+  "parkrun-results": {
+    "publisher": "parkrun",
+    "title": "4.1 Results",
+    "edition": "page dated 2026-06-16, consulted 2026-12-05",
+    "url": "https://support.parkrun.com/hc/en-us/articles/200565343-4-1-Results",
+    "companion_title": "3.2 Volunteer Roles, Barcode Scanner",
+    "companion_url": "https://support.parkrun.com/hc/en-us/articles/20047334957842-3-2-Volunteer-Roles",
+    "modeled": "Course completion and pairing a personal barcode with the finish token for an identified result.",
+    "invented": "Single entrant, bounded binary scan and return workflow; every mutation.",
+    "omitted": "Finishing before the Tail Walker, course length, real timing, participant identity, results publication and corrections."
+  }
+}

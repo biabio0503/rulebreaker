@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "started": {
+      "type": "bool",
+      "initial": false
+    },
+    "crossed": {
+      "type": "bool",
+      "initial": false
+    },
+    "token": {
+      "type": "bool",
+      "initial": false
+    },
+    "barcode": {
+      "type": "bool",
+      "initial": false
+    },
+    "recorded": {
+      "type": "bool",
+      "initial": false
+    },
+    "returned": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "start",
+      "guard": "not started",
+      "effects": [
+        {
+          "set": "started",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "guard": "started and not crossed",
+      "effects": [
+        {
+          "set": "crossed",
+          "value": true
+        },
+        {
+          "set": "token",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "show_code",
+      "guard": "not barcode",
+      "effects": [
+        {
+          "set": "barcode",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "guard": "crossed and token and not recorded",
+      "effects": [
+        {
+          "set": "recorded",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "return_token",
+      "guard": "crossed and token",
+      "effects": [
+        {
+          "set": "token",
+          "value": false
+        },
+        {
+          "set": "returned",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "returned",
+  "invariants": [
+    "not recorded or crossed"
+  ],
+  "obligations": []
+}

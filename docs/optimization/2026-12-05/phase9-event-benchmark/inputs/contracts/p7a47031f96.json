@@ -1,0 +1,16 @@
+[
+  {
+    "id": "escrow_total",
+    "kind": "invariant",
+    "expect": "wallet + locker == 1",
+    "source": "One paid token exists across the wristband and reserve locker."
+  },
+  {
+    "id": "pack_first",
+    "kind": "permission",
+    "action": "collect",
+    "expect": "packaged",
+    "criterion": "precondition",
+    "source": "Hand over only a wrapped prize."
+  }
+]

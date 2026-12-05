@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "qualified": {
+      "type": "bool",
+      "initial": false
+    },
+    "list": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "initial": 0
+    },
+    "checked": {
+      "type": "bool",
+      "initial": false
+    },
+    "starts": {
+      "type": "int",
+      "min": 0,
+      "max": 3,
+      "initial": 0
+    },
+    "posted": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "qualify",
+      "guard": "not qualified",
+      "effects": [
+        {
+          "set": "qualified",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "open_lane",
+      "guard": "qualified and list == 0",
+      "effects": [
+        {
+          "set": "list",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "amend",
+      "guard": "list == 1 and not checked",
+      "effects": [
+        {
+          "set": "list",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "guard": "list > 0 and not checked",
+      "effects": [
+        {
+          "set": "checked",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "guard": "checked and starts == 0",
+      "effects": [
+        {
+          "set": "starts",
+          "value": "starts + 1"
+        }
+      ]
+    },
+    {
+      "id": "post",
+      "guard": "starts > 0",
+      "effects": [
+        {
+          "set": "posted",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "posted",
+  "invariants": [
+    "starts <= 1"
+  ],
+  "obligations": []
+}

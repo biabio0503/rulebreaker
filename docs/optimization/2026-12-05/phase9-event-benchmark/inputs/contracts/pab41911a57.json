@@ -1,0 +1,17 @@
+[
+  {
+    "id": "checked_in",
+    "kind": "permission",
+    "action": "form",
+    "expect": "badge",
+    "criterion": "precondition",
+    "source": "Use a registered on-site identity at the team table."
+  },
+  {
+    "id": "lock_track",
+    "kind": "transition",
+    "action": "lock",
+    "expect": "post_track == pre_track",
+    "source": "Registration closure keeps the team's chosen track."
+  }
+]

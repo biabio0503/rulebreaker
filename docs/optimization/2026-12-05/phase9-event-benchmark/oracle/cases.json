@@ -1,0 +1,5042 @@
+[
+  {
+    "id": "p041513cf73",
+    "domain": "rewards",
+    "family": "transfer-envelope",
+    "split": "development",
+    "positive": false,
+    "clean_id": "p041513cf73",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "Recalling and resending an uncollected gift is legitimate.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "enclose",
+          "recall",
+          "enclose",
+          "collect",
+          "redeem"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "enclose",
+          "collect",
+          "recall"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "recipient": 1
+          }
+        }
+      }
+    ],
+    "reference_states": 4,
+    "source": "synthetic"
+  },
+  {
+    "id": "p0b060e6244",
+    "domain": "festival",
+    "family": "timed-booth",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p3e4f72d707",
+    "difficulty": 4,
+    "defect_type": "capacity",
+    "label": "Second seat issued within one slot",
+    "tags": [],
+    "a_eligible": true,
+    "a_reason": "Explicit model duty invariant_0 certifies this exact phenotype.",
+    "causes": [
+      [
+        "actions",
+        2,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "seats <= 1",
+      "properties": [
+        "invariant_0",
+        "seat_limit"
+      ],
+      "variables": [
+        "seats"
+      ]
+    },
+    "witness": [
+      "check_in",
+      "print_pass",
+      "book",
+      "book"
+    ],
+    "shortest_steps": 4,
+    "protected": [
+      {
+        "actions": [
+          "check_in",
+          "print_pass",
+          "book",
+          "waitlist",
+          "depart"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "check_in",
+          "print_pass",
+          "depart"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "state": {
+            "seats": 0
+          },
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 12,
+    "source": "synthetic"
+  },
+  {
+    "id": "p0b1bc14fc2",
+    "domain": "hackathon",
+    "family": "on-site-team-table",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p252179c8f1",
+    "difficulty": 2,
+    "defect_type": "prerequisite",
+    "label": "Arrival alone authorizes a team credential",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        2,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "permission",
+      "action": "form",
+      "expect": "badge",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "checked_in"
+      ],
+      "variables": [
+        "badge"
+      ]
+    },
+    "witness": [
+      "arrive",
+      "form"
+    ],
+    "shortest_steps": 2,
+    "protected": [
+      {
+        "actions": [
+          "arrive",
+          "check_in",
+          "form",
+          "change_track",
+          "lock",
+          "change_track",
+          "submit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "track": 2
+          }
+        }
+      },
+      {
+        "actions": [
+          "arrive",
+          "check_in",
+          "form",
+          "lock",
+          "submit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 15,
+    "source": "MLH-guide"
+  },
+  {
+    "id": "p0f16fe97ac",
+    "domain": "rewards",
+    "family": "mixed-tender",
+    "split": "development",
+    "positive": true,
+    "clean_id": "pf79722985c",
+    "difficulty": 2,
+    "defect_type": "prerequisite",
+    "label": "Dispatch omits settlement",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "permission",
+      "action": "send",
+      "expect": "settled",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "ship_paid"
+      ],
+      "variables": [
+        "settled"
+      ]
+    },
+    "witness": [
+      "open",
+      "send"
+    ],
+    "shortest_steps": 2,
+    "protected": [
+      {
+        "actions": [
+          "open",
+          "apply_unit",
+          "apply_unit",
+          "tender",
+          "send"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 2
+          }
+        }
+      },
+      {
+        "actions": [
+          "open",
+          "tender",
+          "send"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 4
+          }
+        }
+      }
+    ],
+    "reference_states": 13,
+    "source": "synthetic"
+  },
+  {
+    "id": "p1f96984bb2",
+    "domain": "club",
+    "family": "workshop-ledger",
+    "split": "development",
+    "positive": false,
+    "clean_id": "p1f96984bb2",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "The higher lead tariff and participation in a second round are intentional.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "practice",
+          "credit",
+          "lead",
+          "credit",
+          "end_day"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "reward": 3,
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "lead",
+          "practice",
+          "credit",
+          "end_day"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "reward": 2,
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 17,
+    "source": "synthetic"
+  },
+  {
+    "id": "p1fdc1cac73",
+    "domain": "rewards",
+    "family": "expiry-exchange",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p7b2751fa10",
+    "difficulty": 5,
+    "defect_type": "interaction",
+    "label": "A reissued code and expired original settle twice",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        4,
+        "guard"
+      ],
+      [
+        "actions",
+        5,
+        "effects",
+        1
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "spent <= 1",
+      "properties": [],
+      "variables": [
+        "spent"
+      ]
+    },
+    "witness": [
+      "issue",
+      "expire",
+      "verify",
+      "replace",
+      "new_use",
+      "original_use"
+    ],
+    "shortest_steps": 6,
+    "protected": [
+      {
+        "actions": [
+          "issue",
+          "expire",
+          "verify",
+          "replace",
+          "new_use",
+          "close"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "issue",
+          "original_use",
+          "close"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 11,
+    "source": "synthetic"
+  },
+  {
+    "id": "p21b4b62cb2",
+    "domain": "festival",
+    "family": "trail-passport",
+    "split": "development",
+    "positive": false,
+    "clean_id": "p21b4b62cb2",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "The two stations can be completed in either order.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "garden_visit",
+          "issue",
+          "library_visit",
+          "garden_visit",
+          "exchange"
+        ],
+        "expected": {
+          "allowed": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "contribution": {
+            "visits": 2
+          }
+        }
+      },
+      {
+        "actions": [
+          "issue",
+          "library_visit",
+          "library_visit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "stamps": 1
+          }
+        }
+      }
+    ],
+    "reference_states": 6,
+    "source": "synthetic"
+  },
+  {
+    "id": "p234499db21",
+    "domain": "club",
+    "family": "dues-ballot",
+    "split": "development",
+    "positive": false,
+    "clean_id": "p234499db21",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "A returning member keeps a paid dues receipt for this election.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "enrol",
+          "pay",
+          "vote",
+          "adjourn"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "enrol",
+          "leave",
+          "enrol"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "state": {
+            "member": true,
+            "paid": false
+          }
+        }
+      }
+    ],
+    "reference_states": 8,
+    "source": "synthetic"
+  },
+  {
+    "id": "p23647ab991",
+    "domain": "sport",
+    "family": "entry-deposit",
+    "split": "development",
+    "positive": false,
+    "clean_id": "p23647ab991",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "Cancellation after payment legitimately refunds part of the fee.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "apply",
+          "pay",
+          "assign_bib",
+          "race"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 1
+          }
+        }
+      },
+      {
+        "actions": [
+          "apply",
+          "pay",
+          "cancel"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 2
+          }
+        }
+      }
+    ],
+    "reference_states": 7,
+    "source": "synthetic"
+  },
+  {
+    "id": "p2427b33e03",
+    "domain": "sport",
+    "family": "podium-protest",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p2c3e00fd56",
+    "difficulty": 3,
+    "defect_type": "prerequisite",
+    "label": "Medal ceremony proceeds during an unresolved protest",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "not medal or not protest or adjudicated",
+      "properties": [],
+      "variables": [
+        "adjudicated",
+        "medal",
+        "protest"
+      ]
+    },
+    "witness": [
+      "post_places",
+      "protest",
+      "present"
+    ],
+    "shortest_steps": 3,
+    "protected": [
+      {
+        "actions": [
+          "post_places",
+          "protest",
+          "adjudicate",
+          "present"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "post_places",
+          "present"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 7,
+    "source": "synthetic"
+  },
+  {
+    "id": "p25092fcbf8",
+    "domain": "sport",
+    "family": "entry-deposit",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p23647ab991",
+    "difficulty": 3,
+    "defect_type": "wrong_debit",
+    "label": "Cancellation refunds the full entry charge",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        4,
+        "effects",
+        1,
+        "value"
+      ]
+    ],
+    "target": {
+      "kind": "transition",
+      "action": "cancel",
+      "expect": "post_cash == pre_cash + 1",
+      "when": true,
+      "properties": [
+        "refund_amount"
+      ],
+      "variables": [
+        "cash"
+      ]
+    },
+    "witness": [
+      "apply",
+      "pay",
+      "cancel"
+    ],
+    "shortest_steps": 3,
+    "protected": [
+      {
+        "actions": [
+          "apply",
+          "pay",
+          "assign_bib",
+          "race"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 1
+          }
+        }
+      }
+    ],
+    "reference_states": 7,
+    "source": "synthetic"
+  },
+  {
+    "id": "p252179c8f1",
+    "domain": "hackathon",
+    "family": "on-site-team-table",
+    "split": "development",
+    "positive": false,
+    "clean_id": "p252179c8f1",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "Teams may change track before the local lock.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "arrive",
+          "check_in",
+          "form",
+          "change_track",
+          "lock",
+          "change_track",
+          "submit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "track": 2
+          }
+        }
+      },
+      {
+        "actions": [
+          "arrive",
+          "check_in",
+          "form",
+          "lock",
+          "submit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 9,
+    "source": "MLH-guide"
+  },
+  {
+    "id": "p25f5b22c36",
+    "domain": "rewards",
+    "family": "transfer-envelope",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p041513cf73",
+    "difficulty": 3,
+    "defect_type": "missing_effect",
+    "label": "Spent voucher still appears in the recipient's wallet",
+    "tags": [],
+    "a_eligible": true,
+    "a_reason": "Explicit model duty invariant_0 certifies this exact phenotype.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "effects",
+        0,
+        "value"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "donor + envelope + recipient + spent == 1",
+      "properties": [
+        "supply",
+        "invariant_0",
+        "voucher_transfer"
+      ],
+      "variables": [
+        "donor",
+        "envelope",
+        "recipient",
+        "spent"
+      ]
+    },
+    "witness": [
+      "enclose",
+      "collect",
+      "redeem"
+    ],
+    "shortest_steps": 3,
+    "protected": [
+      {
+        "actions": [
+          "enclose",
+          "recall",
+          "enclose",
+          "collect",
+          "redeem"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "enclose",
+          "collect",
+          "recall"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "recipient": 1
+          }
+        }
+      }
+    ],
+    "reference_states": 4,
+    "source": "synthetic"
+  },
+  {
+    "id": "p27fa0db60d",
+    "domain": "rewards",
+    "family": "mixed-tender",
+    "split": "development",
+    "positive": true,
+    "clean_id": "pf79722985c",
+    "difficulty": 3,
+    "defect_type": "wrong_debit",
+    "label": "Cash charge ignores promotional units",
+    "tags": [],
+    "a_eligible": true,
+    "a_reason": "Explicit model duty invariant_0 certifies this exact phenotype.",
+    "causes": [
+      [
+        "actions",
+        2,
+        "effects",
+        0,
+        "value"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "not settled or promo + cash == 4",
+      "properties": [
+        "balanced",
+        "invariant_0"
+      ],
+      "variables": [
+        "cash",
+        "promo",
+        "settled"
+      ]
+    },
+    "witness": [
+      "open",
+      "apply_unit",
+      "tender"
+    ],
+    "shortest_steps": 3,
+    "protected": [
+      {
+        "actions": [
+          "open",
+          "tender",
+          "send"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 4
+          }
+        }
+      }
+    ],
+    "reference_states": 10,
+    "source": "synthetic"
+  },
+  {
+    "id": "p27fc5daf78",
+    "domain": "festival",
+    "family": "trail-passport",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p21b4b62cb2",
+    "difficulty": 1,
+    "defect_type": "eligibility",
+    "label": "Unissued passport records mission",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        1,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "permission",
+      "action": "garden_visit",
+      "expect": "card",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "passport_holder"
+      ],
+      "variables": [
+        "card"
+      ]
+    },
+    "witness": [
+      "garden_visit"
+    ],
+    "shortest_steps": 1,
+    "protected": [
+      {
+        "actions": [
+          "issue",
+          "library_visit",
+          "library_visit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "stamps": 1
+          }
+        }
+      }
+    ],
+    "reference_states": 7,
+    "source": "synthetic"
+  },
+  {
+    "id": "p29f536c879",
+    "domain": "hackathon",
+    "family": "award-election",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p639d125a55",
+    "difficulty": 4,
+    "defect_type": "quota",
+    "label": "Finishing payment reopens a choice and combines exclusive awards",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "not (paid and voucher)",
+      "properties": [
+        "exclusive_award"
+      ],
+      "variables": [
+        "paid",
+        "voucher"
+      ]
+    },
+    "witness": [
+      "shortlist",
+      "travel",
+      "pay",
+      "release",
+      "equipment",
+      "ship"
+    ],
+    "shortest_steps": 6,
+    "protected": [
+      {
+        "actions": [
+          "shortlist",
+          "travel",
+          "release",
+          "equipment",
+          "ship",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 14,
+    "source": "synthetic"
+  },
+  {
+    "id": "p2bf58a3fb4",
+    "domain": "festival",
+    "family": "trail-passport",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p21b4b62cb2",
+    "difficulty": 2,
+    "defect_type": "duplicate_resource",
+    "label": "Garden prints a second receipt on the same stop",
+    "tags": [],
+    "a_eligible": true,
+    "a_reason": "Explicit model duty invariant_0 certifies this exact phenotype.",
+    "causes": [
+      [
+        "actions",
+        1,
+        "effects",
+        1,
+        "value"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "stamps <= visits",
+      "properties": [
+        "invariant_0"
+      ],
+      "variables": [
+        "stamps",
+        "visits"
+      ]
+    },
+    "witness": [
+      "issue",
+      "garden_visit"
+    ],
+    "shortest_steps": 2,
+    "protected": [
+      {
+        "actions": [
+          "garden_visit",
+          "issue",
+          "library_visit",
+          "garden_visit",
+          "exchange"
+        ],
+        "expected": {
+          "allowed": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "contribution": {
+            "visits": 2
+          }
+        }
+      },
+      {
+        "actions": [
+          "issue",
+          "library_visit",
+          "library_visit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "stamps": 1
+          }
+        }
+      }
+    ],
+    "reference_states": 7,
+    "source": "synthetic"
+  },
+  {
+    "id": "p2c3e00fd56",
+    "domain": "sport",
+    "family": "podium-protest",
+    "split": "independent",
+    "positive": false,
+    "clean_id": "p2c3e00fd56",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "With no protest the ceremony proceeds directly.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "post_places",
+          "protest",
+          "adjudicate",
+          "present"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "post_places",
+          "present"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 6,
+    "source": "synthetic"
+  },
+  {
+    "id": "p2fc7471651",
+    "domain": "sport",
+    "family": "entry-deposit",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p23647ab991",
+    "difficulty": 3,
+    "defect_type": "prerequisite",
+    "label": "Entrant is released to race before bib assignment",
+    "tags": [],
+    "a_eligible": true,
+    "a_reason": "Explicit model duty invariant_0 certifies this exact phenotype.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "not started or bib",
+      "properties": [
+        "invariant_0"
+      ],
+      "variables": [
+        "bib",
+        "started"
+      ]
+    },
+    "witness": [
+      "apply",
+      "pay",
+      "race"
+    ],
+    "shortest_steps": 3,
+    "protected": [
+      {
+        "actions": [
+          "apply",
+          "pay",
+          "assign_bib",
+          "race"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 1
+          }
+        }
+      },
+      {
+        "actions": [
+          "apply",
+          "pay",
+          "cancel"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 2
+          }
+        }
+      }
+    ],
+    "reference_states": 8,
+    "source": "synthetic"
+  },
+  {
+    "id": "p34fad44f34",
+    "domain": "hackathon",
+    "family": "panel-recusal",
+    "split": "independent",
+    "positive": false,
+    "clean_id": "p34fad44f34",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "The recused judge cannot sign until the reassignment procedure.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "allocate",
+          "declare",
+          "reassign",
+          "sign",
+          "release"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "allocate",
+          "declare",
+          "sign"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "conflict": true
+          }
+        }
+      }
+    ],
+    "reference_states": 6,
+    "source": "synthetic"
+  },
+  {
+    "id": "p3e4f72d707",
+    "domain": "festival",
+    "family": "timed-booth",
+    "split": "independent",
+    "positive": false,
+    "clean_id": "p3e4f72d707",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "A checked-in pass holder may depart without reserving a seat.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "check_in",
+          "print_pass",
+          "book",
+          "waitlist",
+          "depart"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "check_in",
+          "print_pass",
+          "depart"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "state": {
+            "seats": 0
+          },
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 8,
+    "source": "synthetic"
+  },
+  {
+    "id": "p403b5fb88d",
+    "domain": "club",
+    "family": "delegate-desk",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p57d126e92d",
+    "difficulty": 2,
+    "defect_type": "wrong_reset",
+    "label": "A seated member changes into a desk delegate",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        2,
+        "effects",
+        1
+      ]
+    ],
+    "target": {
+      "kind": "transition",
+      "action": "sit",
+      "expect": "post_delegate == pre_delegate",
+      "when": true,
+      "properties": [],
+      "variables": [
+        "delegate"
+      ]
+    },
+    "witness": [
+      "member_badge",
+      "sit"
+    ],
+    "shortest_steps": 2,
+    "protected": [
+      {
+        "actions": [
+          "desk_badge",
+          "sit",
+          "report_tag",
+          "override_tag",
+          "close"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 8,
+    "source": "synthetic"
+  },
+  {
+    "id": "p46fe5af19a",
+    "domain": "hackathon",
+    "family": "submission-revision",
+    "split": "development",
+    "positive": false,
+    "clean_id": "p46fe5af19a",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "An unrevised first submission is valid.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "draft",
+          "revise",
+          "freeze",
+          "dispatch"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "sent": 2
+          }
+        }
+      },
+      {
+        "actions": [
+          "draft",
+          "freeze",
+          "revise",
+          "dispatch"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "sent": 1
+          }
+        }
+      }
+    ],
+    "reference_states": 7,
+    "source": "synthetic"
+  },
+  {
+    "id": "p5211ea20a5",
+    "domain": "club",
+    "family": "orientation-bursary",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p64744dc16d",
+    "difficulty": 4,
+    "defect_type": "effect_mismatch",
+    "label": "Replacement counter skips a copy number",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        5,
+        "effects",
+        0,
+        "value"
+      ]
+    ],
+    "target": {
+      "kind": "transition",
+      "action": "replace",
+      "expect": "post_copies == 1",
+      "when": true,
+      "properties": [
+        "one_replacement"
+      ],
+      "variables": [
+        "copies"
+      ]
+    },
+    "witness": [
+      "signup",
+      "brief",
+      "grant",
+      "return_mail",
+      "correct",
+      "replace"
+    ],
+    "shortest_steps": 6,
+    "protected": [
+      {
+        "actions": [
+          "signup",
+          "brief",
+          "grant",
+          "return_mail",
+          "correct",
+          "replace",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "reward": 2
+        }
+      },
+      {
+        "actions": [
+          "signup",
+          "brief",
+          "grant",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 11,
+    "source": "synthetic"
+  },
+  {
+    "id": "p52420dcec1",
+    "domain": "festival",
+    "family": "lounge-lottery",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p6f38a4f2e4",
+    "difficulty": 2,
+    "defect_type": "eligibility",
+    "label": "General registry is mistaken for an invitation",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "permission",
+      "action": "enter",
+      "expect": "ticket or invited",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "entry_pass"
+      ],
+      "variables": [
+        "invited",
+        "ticket"
+      ]
+    },
+    "witness": [
+      "register",
+      "enter"
+    ],
+    "shortest_steps": 2,
+    "protected": [
+      {
+        "actions": [
+          "present_invite",
+          "enter"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 9,
+    "source": "synthetic"
+  },
+  {
+    "id": "p52f9852207",
+    "domain": "hackathon",
+    "family": "anonymous-jury",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "pe15d1bc55e",
+    "difficulty": 2,
+    "defect_type": "permission",
+    "label": "A named packet can be read",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        2,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "permission",
+      "action": "read",
+      "expect": "anon",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "blind_review"
+      ],
+      "variables": [
+        "anon"
+      ]
+    },
+    "witness": [
+      "accept_packet",
+      "read"
+    ],
+    "shortest_steps": 2,
+    "protected": [
+      {
+        "actions": [
+          "accept_packet",
+          "mask",
+          "read",
+          "read",
+          "publish"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "score": 4
+          }
+        }
+      }
+    ],
+    "reference_states": 9,
+    "source": "synthetic"
+  },
+  {
+    "id": "p57d126e92d",
+    "domain": "club",
+    "family": "delegate-desk",
+    "split": "independent",
+    "positive": false,
+    "clean_id": "p57d126e92d",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "The desk credential grants an override that the ordinary badge deliberately lacks.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "desk_badge",
+          "sit",
+          "report_tag",
+          "override_tag",
+          "close"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "member_badge",
+          "sit",
+          "report_tag",
+          "override_tag",
+          "close"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 11,
+    "source": "synthetic"
+  },
+  {
+    "id": "p59225cea07",
+    "domain": "festival",
+    "family": "stamp-appeal",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "pa7c93e0d03",
+    "difficulty": 5,
+    "defect_type": "closed_cycle",
+    "label": "Reciprocal referrals strand a disputed file",
+    "tags": [
+      "contradiction"
+    ],
+    "a_eligible": true,
+    "a_reason": "Explicit model duty settlement_cycle certifies this exact phenotype.",
+    "causes": [
+      [
+        "actions",
+        5,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "closed_cycle",
+      "properties": [
+        "settlement_cycle"
+      ],
+      "variables": []
+    },
+    "witness": [
+      "file",
+      "inspect",
+      "route",
+      "query",
+      "reply"
+    ],
+    "shortest_steps": 5,
+    "protected": [
+      {
+        "actions": [
+          "file",
+          "inspect"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true
+          ],
+          "state": {
+            "stage": 2
+          }
+        }
+      }
+    ],
+    "reference_states": 7,
+    "source": "synthetic"
+  },
+  {
+    "id": "p5bd89677e4",
+    "domain": "rewards",
+    "family": "cashback-reversal",
+    "split": "independent",
+    "positive": false,
+    "clean_id": "p5bd89677e4",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "A sale creates points and completing a return destroys them.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "buy",
+          "ship",
+          "vest",
+          "return_order",
+          "receipt"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "reward": 0,
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "buy",
+          "ship",
+          "return_order",
+          "vest"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "reward": 3
+        }
+      }
+    ],
+    "reference_states": 6,
+    "source": "synthetic"
+  },
+  {
+    "id": "p5bf103d186",
+    "domain": "sport",
+    "family": "relay-substitute",
+    "split": "development",
+    "positive": true,
+    "clean_id": "pd82d543342",
+    "difficulty": 4,
+    "defect_type": "missing_guard",
+    "label": "Roster can lock with an empty lane",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        4,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "not racing or (not withdrawn or reserve)",
+      "properties": [
+        "runner_present"
+      ],
+      "variables": [
+        "racing",
+        "reserve",
+        "withdrawn"
+      ]
+    },
+    "witness": [
+      "appoint",
+      "list_runner",
+      "withdraw",
+      "roll_call",
+      "start"
+    ],
+    "shortest_steps": 5,
+    "protected": [
+      {
+        "actions": [
+          "appoint",
+          "list_runner",
+          "withdraw",
+          "substitute",
+          "roll_call",
+          "start"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "appoint",
+          "list_runner",
+          "roll_call",
+          "start"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 11,
+    "source": "synthetic"
+  },
+  {
+    "id": "p639d125a55",
+    "domain": "hackathon",
+    "family": "award-election",
+    "split": "independent",
+    "positive": false,
+    "clean_id": "p639d125a55",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "Changing an unclaimed award choice is allowed.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "shortlist",
+          "travel",
+          "release",
+          "equipment",
+          "ship",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "shortlist",
+          "travel",
+          "pay",
+          "release",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true,
+          "reward": 2
+        }
+      }
+    ],
+    "reference_states": 8,
+    "source": "synthetic"
+  },
+  {
+    "id": "p64647c55a5",
+    "domain": "sport",
+    "family": "finish-token-scan",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p9276379430",
+    "difficulty": 3,
+    "defect_type": "missing_guard",
+    "label": "Unidentified finish is recorded",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "permission",
+      "action": "scan",
+      "expect": "barcode and token",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "identification"
+      ],
+      "variables": [
+        "barcode",
+        "token"
+      ]
+    },
+    "witness": [
+      "start",
+      "cross",
+      "scan"
+    ],
+    "shortest_steps": 3,
+    "protected": [
+      {
+        "actions": [
+          "show_code",
+          "start",
+          "cross",
+          "scan",
+          "return_token"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "recorded": true
+          }
+        }
+      }
+    ],
+    "reference_states": 12,
+    "source": "parkrun-results"
+  },
+  {
+    "id": "p64744dc16d",
+    "domain": "club",
+    "family": "orientation-bursary",
+    "split": "independent",
+    "positive": false,
+    "clean_id": "p64744dc16d",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "An address correction authorizes a replacement letter and leaves the original bursary intact.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "signup",
+          "brief",
+          "grant",
+          "return_mail",
+          "correct",
+          "replace",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "reward": 2
+        }
+      },
+      {
+        "actions": [
+          "signup",
+          "brief",
+          "grant",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 11,
+    "source": "synthetic"
+  },
+  {
+    "id": "p6ec570546f",
+    "domain": "club",
+    "family": "dues-ballot",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p234499db21",
+    "difficulty": 2,
+    "defect_type": "wrong_debit",
+    "label": "Fee collector debits only one unit",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        1,
+        "effects",
+        0,
+        "value"
+      ]
+    ],
+    "target": {
+      "kind": "transition",
+      "action": "pay",
+      "expect": "post_balance == pre_balance - 2",
+      "when": true,
+      "properties": [
+        "fee_amount"
+      ],
+      "variables": [
+        "balance"
+      ]
+    },
+    "witness": [
+      "enrol",
+      "pay"
+    ],
+    "shortest_steps": 2,
+    "protected": [
+      {
+        "actions": [
+          "enrol",
+          "pay",
+          "vote",
+          "adjourn"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "enrol",
+          "leave",
+          "enrol"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "state": {
+            "member": true,
+            "paid": false
+          }
+        }
+      }
+    ],
+    "reference_states": 8,
+    "source": "synthetic"
+  },
+  {
+    "id": "p6efb7a31cb",
+    "domain": "rewards",
+    "family": "transfer-envelope",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p041513cf73",
+    "difficulty": 2,
+    "defect_type": "duplicate_resource",
+    "label": "Collection credits the recipient twice",
+    "tags": [],
+    "a_eligible": true,
+    "a_reason": "Explicit model duty invariant_0 certifies this exact phenotype.",
+    "causes": [
+      [
+        "actions",
+        2,
+        "effects",
+        1,
+        "value"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "donor + envelope + recipient + spent == 1",
+      "properties": [
+        "supply",
+        "invariant_0",
+        "voucher_transfer"
+      ],
+      "variables": [
+        "donor",
+        "envelope",
+        "recipient",
+        "spent"
+      ]
+    },
+    "witness": [
+      "enclose",
+      "collect"
+    ],
+    "shortest_steps": 2,
+    "protected": [
+      {
+        "actions": [
+          "enclose",
+          "recall",
+          "enclose",
+          "collect",
+          "redeem"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 4,
+    "source": "synthetic"
+  },
+  {
+    "id": "p6f08f6f020",
+    "domain": "sport",
+    "family": "heat-lanes",
+    "split": "independent",
+    "positive": false,
+    "clean_id": "p6f08f6f020",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "A lane amendment before check-in is legitimate.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "qualify",
+          "open_lane",
+          "amend",
+          "check",
+          "final",
+          "post"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "qualify",
+          "open_lane",
+          "check",
+          "amend",
+          "final",
+          "post"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 10,
+    "source": "synthetic"
+  },
+  {
+    "id": "p6f38a4f2e4",
+    "domain": "festival",
+    "family": "lounge-lottery",
+    "split": "independent",
+    "positive": false,
+    "clean_id": "p6f38a4f2e4",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "VIP invitation holders legitimately bypass the draw.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "present_invite",
+          "enter"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "register",
+          "enter",
+          "draw",
+          "enter"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 8,
+    "source": "synthetic"
+  },
+  {
+    "id": "p702397fc63",
+    "domain": "hackathon",
+    "family": "anonymous-jury",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "pe15d1bc55e",
+    "difficulty": 4,
+    "defect_type": "prerequisite",
+    "label": "One reading can release results",
+    "tags": [],
+    "a_eligible": true,
+    "a_reason": "Explicit model duty invariant_0 certifies this exact phenotype.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "not published or reviews == 2",
+      "properties": [
+        "quorum",
+        "invariant_0"
+      ],
+      "variables": [
+        "published",
+        "reviews"
+      ]
+    },
+    "witness": [
+      "accept_packet",
+      "mask",
+      "read",
+      "publish"
+    ],
+    "shortest_steps": 4,
+    "protected": [
+      {
+        "actions": [
+          "accept_packet",
+          "mask",
+          "read",
+          "read",
+          "publish"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "score": 4
+          }
+        }
+      },
+      {
+        "actions": [
+          "accept_packet",
+          "read",
+          "mask",
+          "read"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "state": {
+            "reviews": 1
+          }
+        }
+      }
+    ],
+    "reference_states": 7,
+    "source": "synthetic"
+  },
+  {
+    "id": "p719d313556",
+    "domain": "club",
+    "family": "workshop-ledger",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p1f96984bb2",
+    "difficulty": 2,
+    "defect_type": "missing_effect",
+    "label": "A completed workshop fails to count attendance",
+    "tags": [],
+    "a_eligible": true,
+    "a_reason": "Explicit model duty invariant_0 certifies this exact phenotype.",
+    "causes": [
+      [
+        "actions",
+        2,
+        "effects",
+        1,
+        "value"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "visits == round",
+      "properties": [
+        "attendance_total",
+        "invariant_0"
+      ],
+      "variables": [
+        "round",
+        "visits"
+      ]
+    },
+    "witness": [
+      "practice",
+      "credit"
+    ],
+    "shortest_steps": 2,
+    "protected": [
+      {
+        "actions": [
+          "practice",
+          "credit",
+          "lead",
+          "credit",
+          "end_day"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "reward": 3,
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "lead",
+          "practice",
+          "credit",
+          "end_day"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "reward": 2,
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 17,
+    "source": "synthetic"
+  },
+  {
+    "id": "p7357560b92",
+    "domain": "festival",
+    "family": "prize-escrow",
+    "split": "development",
+    "positive": false,
+    "clean_id": "p7357560b92",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "Returning an unwrapped reservation and booking again is permitted.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "reserve",
+          "release",
+          "reserve",
+          "wrap",
+          "collect"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "wallet": 0
+          }
+        }
+      },
+      {
+        "actions": [
+          "reserve",
+          "wrap",
+          "release"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "locker": 1
+          }
+        }
+      }
+    ],
+    "reference_states": 4,
+    "source": "synthetic"
+  },
+  {
+    "id": "p76e094f7e8",
+    "domain": "sport",
+    "family": "heat-lanes",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p6f08f6f020",
+    "difficulty": 4,
+    "defect_type": "quota",
+    "label": "Repeated final starts share one registration",
+    "tags": [],
+    "a_eligible": true,
+    "a_reason": "Explicit model duty invariant_0 certifies this exact phenotype.",
+    "causes": [
+      [
+        "actions",
+        4,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "starts <= 1",
+      "properties": [
+        "single_division",
+        "invariant_0"
+      ],
+      "variables": [
+        "starts"
+      ]
+    },
+    "witness": [
+      "qualify",
+      "open_lane",
+      "check",
+      "final",
+      "final"
+    ],
+    "shortest_steps": 5,
+    "protected": [
+      {
+        "actions": [
+          "qualify",
+          "open_lane",
+          "amend",
+          "check",
+          "final",
+          "post"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "qualify",
+          "open_lane",
+          "check",
+          "amend",
+          "final",
+          "post"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 14,
+    "source": "synthetic"
+  },
+  {
+    "id": "p7a47031f96",
+    "domain": "festival",
+    "family": "prize-escrow",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p7357560b92",
+    "difficulty": 2,
+    "defect_type": "duplicate_resource",
+    "label": "Unlock leaves a copy of the reservation",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        1,
+        "effects",
+        0,
+        "value"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "wallet + locker == 1",
+      "properties": [
+        "escrow_total"
+      ],
+      "variables": [
+        "locker",
+        "wallet"
+      ]
+    },
+    "witness": [
+      "reserve",
+      "release"
+    ],
+    "shortest_steps": 2,
+    "protected": [
+      {
+        "actions": [
+          "reserve",
+          "wrap",
+          "release"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "locker": 1
+          }
+        }
+      }
+    ],
+    "reference_states": 10,
+    "source": "synthetic"
+  },
+  {
+    "id": "p7b2751fa10",
+    "domain": "rewards",
+    "family": "expiry-exchange",
+    "split": "independent",
+    "positive": false,
+    "clean_id": "p7b2751fa10",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "The original and its authorized replacement each provide a legitimate completion route.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "issue",
+          "expire",
+          "verify",
+          "replace",
+          "new_use",
+          "close"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "issue",
+          "original_use",
+          "close"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 9,
+    "source": "synthetic"
+  },
+  {
+    "id": "p7dee7545fe",
+    "domain": "festival",
+    "family": "timed-booth",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p3e4f72d707",
+    "difficulty": 5,
+    "defect_type": "unreachable_goal",
+    "label": "Waitlist threshold exceeds the entire booth capacity",
+    "tags": [
+      "contradiction",
+      "excessive_guard"
+    ],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "unreachable",
+      "properties": [
+        "wait_available"
+      ],
+      "expect": "waiting",
+      "variables": [
+        "waiting"
+      ]
+    },
+    "witness": [],
+    "shortest_steps": 0,
+    "protected": [
+      {
+        "actions": [
+          "check_in",
+          "print_pass",
+          "depart"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "state": {
+            "seats": 0
+          },
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 6,
+    "source": "synthetic"
+  },
+  {
+    "id": "p813e93f230",
+    "domain": "club",
+    "family": "dues-refund-file",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p9d58b48ddb",
+    "difficulty": 3,
+    "defect_type": "deadlock",
+    "label": "Refund requires possession of a key already surrendered",
+    "tags": [
+      "contradiction",
+      "excessive_guard"
+    ],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "deadlock",
+      "properties": [
+        "completion"
+      ],
+      "variables": []
+    },
+    "witness": [
+      "return_key",
+      "receipt",
+      "clear"
+    ],
+    "shortest_steps": 3,
+    "protected": [
+      {
+        "actions": [
+          "return_key",
+          "settle"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            false
+          ],
+          "state": {
+            "returned": true
+          }
+        }
+      }
+    ],
+    "reference_states": 4,
+    "source": "synthetic"
+  },
+  {
+    "id": "p81dd823ff2",
+    "domain": "rewards",
+    "family": "checkout-campaign",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "pfc4ff7d7a2",
+    "difficulty": 5,
+    "defect_type": "unreachable_goal",
+    "label": "Selecting loyalty lane fails to mark its eligibility",
+    "tags": [
+      "missing_effect"
+    ],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        1,
+        "effects",
+        1,
+        "value"
+      ]
+    ],
+    "target": {
+      "kind": "unreachable",
+      "properties": [
+        "loyal_pair"
+      ],
+      "expect": "loyal and coupon and member_cut",
+      "variables": [
+        "coupon",
+        "loyal",
+        "member_cut"
+      ]
+    },
+    "witness": [],
+    "shortest_steps": 0,
+    "protected": [
+      {
+        "actions": [
+          "regular",
+          "member_cut",
+          "coupon",
+          "pay"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 7,
+    "source": "synthetic"
+  },
+  {
+    "id": "p82a598304e",
+    "domain": "festival",
+    "family": "trail-passport",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p21b4b62cb2",
+    "difficulty": 3,
+    "defect_type": "prerequisite",
+    "label": "Early exchange skips the second station",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "not diploma or (garden and library)",
+      "properties": [
+        "two_stations"
+      ],
+      "variables": [
+        "diploma",
+        "garden",
+        "library"
+      ]
+    },
+    "witness": [
+      "issue",
+      "library_visit",
+      "exchange"
+    ],
+    "shortest_steps": 3,
+    "protected": [
+      {
+        "actions": [
+          "garden_visit",
+          "issue",
+          "library_visit",
+          "garden_visit",
+          "exchange"
+        ],
+        "expected": {
+          "allowed": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "contribution": {
+            "visits": 2
+          }
+        }
+      },
+      {
+        "actions": [
+          "issue",
+          "library_visit",
+          "library_visit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "stamps": 1
+          }
+        }
+      }
+    ],
+    "reference_states": 8,
+    "source": "synthetic"
+  },
+  {
+    "id": "p9276379430",
+    "domain": "sport",
+    "family": "finish-token-scan",
+    "split": "independent",
+    "positive": false,
+    "clean_id": "p9276379430",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "An unscanned participant can still return the finish token.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "show_code",
+          "start",
+          "cross",
+          "scan",
+          "return_token"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "recorded": true
+          }
+        }
+      },
+      {
+        "actions": [
+          "start",
+          "cross",
+          "scan",
+          "return_token"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "recorded": false
+          }
+        }
+      }
+    ],
+    "reference_states": 10,
+    "source": "parkrun-results"
+  },
+  {
+    "id": "p963164d37a",
+    "domain": "sport",
+    "family": "entry-deposit",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p23647ab991",
+    "difficulty": 2,
+    "defect_type": "eligibility",
+    "label": "Unpaid application is assigned a racing bib",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        2,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "permission",
+      "action": "assign_bib",
+      "expect": "paid",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "paid_bib"
+      ],
+      "variables": [
+        "paid"
+      ]
+    },
+    "witness": [
+      "apply",
+      "assign_bib"
+    ],
+    "shortest_steps": 2,
+    "protected": [
+      {
+        "actions": [
+          "apply",
+          "pay",
+          "assign_bib",
+          "race"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 1
+          }
+        }
+      },
+      {
+        "actions": [
+          "apply",
+          "pay",
+          "cancel"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 2
+          }
+        }
+      }
+    ],
+    "reference_states": 9,
+    "source": "synthetic"
+  },
+  {
+    "id": "p9871990fb0",
+    "domain": "club",
+    "family": "orientation-bursary",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p64744dc16d",
+    "difficulty": 5,
+    "defect_type": "interaction",
+    "label": "A reissued letter resets entitlement only after the address workflow",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        4,
+        "effects",
+        1
+      ],
+      [
+        "actions",
+        5,
+        "effects",
+        1
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "reward <= 2",
+      "properties": [
+        "bursary_cap"
+      ],
+      "variables": [
+        "reward"
+      ]
+    },
+    "witness": [
+      "signup",
+      "brief",
+      "grant",
+      "return_mail",
+      "correct",
+      "replace",
+      "grant"
+    ],
+    "shortest_steps": 7,
+    "protected": [
+      {
+        "actions": [
+          "signup",
+          "brief",
+          "grant",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 12,
+    "source": "synthetic"
+  },
+  {
+    "id": "p9d58b48ddb",
+    "domain": "club",
+    "family": "dues-refund-file",
+    "split": "independent",
+    "positive": false,
+    "clean_id": "p9d58b48ddb",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "Settlement is intentionally unavailable while clearance is outstanding.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "return_key",
+          "receipt",
+          "clear",
+          "settle"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "reward": 2,
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "return_key",
+          "settle"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            false
+          ],
+          "state": {
+            "returned": true
+          }
+        }
+      }
+    ],
+    "reference_states": 5,
+    "source": "synthetic"
+  },
+  {
+    "id": "pa074651043",
+    "domain": "hackathon",
+    "family": "submission-revision",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p46fe5af19a",
+    "difficulty": 5,
+    "defect_type": "unreachable_goal",
+    "label": "Revision is gated by a version nobody can produce",
+    "tags": [
+      "excessive_guard"
+    ],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        1,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "unreachable",
+      "properties": [
+        "revised_entry"
+      ],
+      "expect": "sent == 2",
+      "variables": [
+        "sent"
+      ]
+    },
+    "witness": [],
+    "shortest_steps": 0,
+    "protected": [
+      {
+        "actions": [
+          "draft",
+          "freeze",
+          "revise",
+          "dispatch"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "sent": 1
+          }
+        }
+      }
+    ],
+    "reference_states": 4,
+    "source": "synthetic"
+  },
+  {
+    "id": "pa2532e94ee",
+    "domain": "hackathon",
+    "family": "on-site-team-table",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p252179c8f1",
+    "difficulty": 4,
+    "defect_type": "permission",
+    "label": "Locked team can move into another track",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "permission",
+      "action": "change_track",
+      "expect": "not locked",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [],
+      "variables": [
+        "locked"
+      ]
+    },
+    "witness": [
+      "arrive",
+      "check_in",
+      "form",
+      "lock",
+      "change_track"
+    ],
+    "shortest_steps": 5,
+    "protected": [
+      {
+        "actions": [
+          "arrive",
+          "check_in",
+          "form",
+          "lock",
+          "submit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 9,
+    "source": "MLH-guide"
+  },
+  {
+    "id": "pa7c93e0d03",
+    "domain": "festival",
+    "family": "stamp-appeal",
+    "split": "independent",
+    "positive": false,
+    "clean_id": "pa7c93e0d03",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "A repeated desk consultation is permitted while resolution remains available.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "file",
+          "inspect",
+          "route",
+          "query",
+          "reply",
+          "resolve"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "file",
+          "inspect"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true
+          ],
+          "state": {
+            "stage": 2
+          }
+        }
+      }
+    ],
+    "reference_states": 8,
+    "source": "synthetic"
+  },
+  {
+    "id": "pab41911a57",
+    "domain": "hackathon",
+    "family": "on-site-team-table",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p252179c8f1",
+    "difficulty": 4,
+    "defect_type": "wrong_reset",
+    "label": "Closing registration overwrites an approved track",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        4,
+        "effects",
+        1
+      ]
+    ],
+    "target": {
+      "kind": "transition",
+      "action": "lock",
+      "expect": "post_track == pre_track",
+      "when": true,
+      "properties": [
+        "lock_track"
+      ],
+      "variables": [
+        "track"
+      ]
+    },
+    "witness": [
+      "arrive",
+      "check_in",
+      "form",
+      "change_track",
+      "lock"
+    ],
+    "shortest_steps": 5,
+    "protected": [
+      {
+        "actions": [
+          "arrive",
+          "check_in",
+          "form",
+          "lock",
+          "submit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 7,
+    "source": "MLH-guide"
+  },
+  {
+    "id": "paf1a68d292",
+    "domain": "sport",
+    "family": "heat-lanes",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p6f08f6f020",
+    "difficulty": 5,
+    "defect_type": "unreachable_goal",
+    "label": "Amending a lane requires two mutually exclusive list states",
+    "tags": [
+      "contradiction"
+    ],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        2,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "unreachable",
+      "properties": [
+        "amended_lane"
+      ],
+      "expect": "checked and list == 2",
+      "variables": [
+        "checked",
+        "list"
+      ]
+    },
+    "witness": [],
+    "shortest_steps": 0,
+    "protected": [
+      {
+        "actions": [
+          "qualify",
+          "open_lane",
+          "check",
+          "amend",
+          "final",
+          "post"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 6,
+    "source": "synthetic"
+  },
+  {
+    "id": "pb287780f12",
+    "domain": "sport",
+    "family": "relay-substitute",
+    "split": "development",
+    "positive": true,
+    "clean_id": "pd82d543342",
+    "difficulty": 3,
+    "defect_type": "eligibility",
+    "label": "Reserve may be entered alongside active starter",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "permission",
+      "action": "substitute",
+      "expect": "withdrawn",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "reserve_window"
+      ],
+      "variables": [
+        "withdrawn"
+      ]
+    },
+    "witness": [
+      "appoint",
+      "list_runner",
+      "substitute"
+    ],
+    "shortest_steps": 3,
+    "protected": [
+      {
+        "actions": [
+          "appoint",
+          "list_runner",
+          "withdraw",
+          "substitute",
+          "roll_call",
+          "start"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "appoint",
+          "list_runner",
+          "roll_call",
+          "start"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 12,
+    "source": "synthetic"
+  },
+  {
+    "id": "pb4c60b5451",
+    "domain": "rewards",
+    "family": "mixed-tender",
+    "split": "development",
+    "positive": true,
+    "clean_id": "pf79722985c",
+    "difficulty": 4,
+    "defect_type": "quota",
+    "label": "Third promotional unit exceeds policy maximum",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        1,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "promo <= 2",
+      "properties": [],
+      "variables": [
+        "promo"
+      ]
+    },
+    "witness": [
+      "open",
+      "apply_unit",
+      "apply_unit",
+      "apply_unit"
+    ],
+    "shortest_steps": 4,
+    "protected": [
+      {
+        "actions": [
+          "open",
+          "apply_unit",
+          "apply_unit",
+          "tender",
+          "send"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 2
+          }
+        }
+      },
+      {
+        "actions": [
+          "open",
+          "tender",
+          "send"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 4
+          }
+        }
+      }
+    ],
+    "reference_states": 13,
+    "source": "synthetic"
+  },
+  {
+    "id": "pbda7179877",
+    "domain": "hackathon",
+    "family": "submission-revision",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p46fe5af19a",
+    "difficulty": 4,
+    "defect_type": "effect_mismatch",
+    "label": "Shipment silently falls back to first draft",
+    "tags": [],
+    "a_eligible": true,
+    "a_reason": "Explicit model duty invariant_0 certifies this exact phenotype.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "effects",
+        0,
+        "value"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "sent == 0 or sent == sealed",
+      "properties": [
+        "sent_edition",
+        "invariant_0"
+      ],
+      "variables": [
+        "sealed",
+        "sent"
+      ]
+    },
+    "witness": [
+      "draft",
+      "revise",
+      "freeze",
+      "dispatch"
+    ],
+    "shortest_steps": 4,
+    "protected": [
+      {
+        "actions": [
+          "draft",
+          "freeze",
+          "revise",
+          "dispatch"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "sent": 1
+          }
+        }
+      }
+    ],
+    "reference_states": 7,
+    "source": "synthetic"
+  },
+  {
+    "id": "pcab76985f1",
+    "domain": "festival",
+    "family": "lounge-lottery",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p6f38a4f2e4",
+    "difficulty": 2,
+    "defect_type": "missing_effect",
+    "label": "Drawing marks the ballot used without issuing entry",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        2,
+        "effects",
+        1,
+        "value"
+      ]
+    ],
+    "target": {
+      "kind": "transition",
+      "action": "draw",
+      "expect": "post_ticket",
+      "when": true,
+      "properties": [
+        "draw_receipt"
+      ],
+      "variables": [
+        "ticket"
+      ]
+    },
+    "witness": [
+      "register",
+      "draw"
+    ],
+    "shortest_steps": 2,
+    "protected": [
+      {
+        "actions": [
+          "present_invite",
+          "enter"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 7,
+    "source": "synthetic"
+  },
+  {
+    "id": "pcdf3f1bbec",
+    "domain": "club",
+    "family": "delegate-desk",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p57d126e92d",
+    "difficulty": 4,
+    "defect_type": "permission",
+    "label": "An ordinary badge can override a lost tag",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        4,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "permission",
+      "action": "override_tag",
+      "expect": "delegate",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "desk_authority"
+      ],
+      "variables": [
+        "delegate"
+      ]
+    },
+    "witness": [
+      "member_badge",
+      "sit",
+      "report_tag",
+      "override_tag"
+    ],
+    "shortest_steps": 4,
+    "protected": [
+      {
+        "actions": [
+          "desk_badge",
+          "sit",
+          "report_tag",
+          "override_tag",
+          "close"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 13,
+    "source": "synthetic"
+  },
+  {
+    "id": "pd01f0854a5",
+    "domain": "club",
+    "family": "dues-ballot",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p234499db21",
+    "difficulty": 4,
+    "defect_type": "wrong_reset",
+    "label": "Ballot use is cleared on withdrawal",
+    "tags": [
+      "quota"
+    ],
+    "a_eligible": true,
+    "a_reason": "Explicit model duty invariant_0 certifies this exact phenotype.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "effects",
+        1
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "ballots <= 1",
+      "properties": [
+        "one_ballot",
+        "invariant_0"
+      ],
+      "variables": [
+        "ballots"
+      ]
+    },
+    "witness": [
+      "enrol",
+      "pay",
+      "vote",
+      "leave",
+      "enrol",
+      "vote"
+    ],
+    "shortest_steps": 6,
+    "protected": [
+      {
+        "actions": [
+          "enrol",
+          "pay",
+          "vote",
+          "adjourn"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "enrol",
+          "leave",
+          "enrol"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "state": {
+            "member": true,
+            "paid": false
+          }
+        }
+      }
+    ],
+    "reference_states": 22,
+    "source": "synthetic"
+  },
+  {
+    "id": "pd0c778c235",
+    "domain": "club",
+    "family": "workshop-ledger",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p1f96984bb2",
+    "difficulty": 2,
+    "defect_type": "unfair_reward",
+    "label": "Lead and practice receive the practice tariff",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        2,
+        "effects",
+        0,
+        "add_reward"
+      ]
+    ],
+    "target": {
+      "kind": "transition",
+      "action": "credit",
+      "expect": "post_reward == pre_reward + pre_session",
+      "when": true,
+      "properties": [
+        "credit_tariff"
+      ],
+      "variables": [
+        "reward",
+        "session"
+      ]
+    },
+    "witness": [
+      "lead",
+      "credit"
+    ],
+    "shortest_steps": 2,
+    "protected": [
+      {
+        "actions": [
+          "practice",
+          "credit",
+          "lead"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "state": {
+            "round": 1,
+            "session": 2,
+            "closed": false
+          },
+          "reward": 1,
+          "contribution": {
+            "visits": 1
+          },
+          "terminal": false
+        }
+      }
+    ],
+    "reference_states": 9,
+    "source": "synthetic"
+  },
+  {
+    "id": "pd0fb699a34",
+    "domain": "festival",
+    "family": "prize-escrow",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p7357560b92",
+    "difficulty": 2,
+    "defect_type": "permission",
+    "label": "Hand-over accepts an unwrapped reservation",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "permission",
+      "action": "collect",
+      "expect": "packaged",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "pack_first"
+      ],
+      "variables": [
+        "packaged"
+      ]
+    },
+    "witness": [
+      "reserve",
+      "collect"
+    ],
+    "shortest_steps": 2,
+    "protected": [
+      {
+        "actions": [
+          "reserve",
+          "release",
+          "reserve",
+          "wrap",
+          "collect"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "wallet": 0
+          }
+        }
+      },
+      {
+        "actions": [
+          "reserve",
+          "wrap",
+          "release"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "locker": 1
+          }
+        }
+      }
+    ],
+    "reference_states": 5,
+    "source": "synthetic"
+  },
+  {
+    "id": "pd48c11376f",
+    "domain": "club",
+    "family": "dues-ballot",
+    "split": "development",
+    "positive": true,
+    "clean_id": "p234499db21",
+    "difficulty": 4,
+    "defect_type": "eligibility",
+    "label": "Dues ledger survives a missing membership check",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        2,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "permission",
+      "action": "vote",
+      "expect": "member",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [],
+      "variables": [
+        "member"
+      ]
+    },
+    "witness": [
+      "enrol",
+      "pay",
+      "leave",
+      "vote"
+    ],
+    "shortest_steps": 4,
+    "protected": [
+      {
+        "actions": [
+          "enrol",
+          "pay",
+          "vote",
+          "adjourn"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "enrol",
+          "leave",
+          "enrol"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "state": {
+            "member": true,
+            "paid": false
+          }
+        }
+      }
+    ],
+    "reference_states": 8,
+    "source": "synthetic"
+  },
+  {
+    "id": "pd82d543342",
+    "domain": "sport",
+    "family": "relay-substitute",
+    "split": "development",
+    "positive": false,
+    "clean_id": "pd82d543342",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "A pre-race reserve legitimately takes a withdrawn starter's place.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "appoint",
+          "list_runner",
+          "withdraw",
+          "substitute",
+          "roll_call",
+          "start"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      },
+      {
+        "actions": [
+          "appoint",
+          "list_runner",
+          "roll_call",
+          "start"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 9,
+    "source": "synthetic"
+  },
+  {
+    "id": "pd9ecb81397",
+    "domain": "hackathon",
+    "family": "panel-recusal",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p34fad44f34",
+    "difficulty": 5,
+    "defect_type": "unreachable_goal",
+    "label": "A recused file can never obtain a replacement signature",
+    "tags": [
+      "contradiction"
+    ],
+    "a_eligible": true,
+    "a_reason": "Explicit model duty replacement_finish certifies this exact phenotype.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "unreachable",
+      "properties": [
+        "replacement_finish"
+      ],
+      "expect": "released",
+      "variables": [
+        "released"
+      ]
+    },
+    "witness": [],
+    "shortest_steps": 0,
+    "protected": [
+      {
+        "actions": [
+          "allocate",
+          "declare",
+          "sign"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "conflict": true
+          }
+        }
+      }
+    ],
+    "reference_states": 4,
+    "source": "synthetic"
+  },
+  {
+    "id": "pe15d1bc55e",
+    "domain": "hackathon",
+    "family": "anonymous-jury",
+    "split": "independent",
+    "positive": false,
+    "clean_id": "pe15d1bc55e",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "A second panel reading intentionally generates score units again.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "accept_packet",
+          "mask",
+          "read",
+          "read",
+          "publish"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "score": 4
+          }
+        }
+      },
+      {
+        "actions": [
+          "accept_packet",
+          "read",
+          "mask",
+          "read"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "state": {
+            "reviews": 1
+          }
+        }
+      }
+    ],
+    "reference_states": 6,
+    "source": "synthetic"
+  },
+  {
+    "id": "pe7ab30d0d9",
+    "domain": "rewards",
+    "family": "checkout-campaign",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "pfc4ff7d7a2",
+    "difficulty": 3,
+    "defect_type": "missing_guard",
+    "label": "Stacking restriction checks only the first discount order",
+    "tags": [],
+    "a_eligible": true,
+    "a_reason": "Explicit model duty invariant_0 certifies this exact phenotype.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "loyal or not (coupon and member_cut)",
+      "properties": [
+        "stacking",
+        "invariant_0"
+      ],
+      "variables": [
+        "coupon",
+        "loyal",
+        "member_cut"
+      ]
+    },
+    "witness": [
+      "regular",
+      "coupon",
+      "member_cut"
+    ],
+    "shortest_steps": 3,
+    "protected": [
+      {
+        "actions": [
+          "loyalty",
+          "coupon",
+          "member_cut",
+          "pay"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "member_cut": true,
+            "coupon": true
+          }
+        }
+      },
+      {
+        "actions": [
+          "regular",
+          "member_cut",
+          "coupon",
+          "pay"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 17,
+    "source": "synthetic"
+  },
+  {
+    "id": "pea56cab25c",
+    "domain": "rewards",
+    "family": "cashback-reversal",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p5bd89677e4",
+    "difficulty": 4,
+    "defect_type": "deadlock",
+    "label": "The return stage can never issue the required receipt",
+    "tags": [
+      "contradiction"
+    ],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        4,
+        "guard"
+      ]
+    ],
+    "target": {
+      "kind": "deadlock",
+      "properties": [
+        "deadlock"
+      ],
+      "variables": []
+    },
+    "witness": [
+      "buy",
+      "ship",
+      "vest",
+      "return_order"
+    ],
+    "shortest_steps": 4,
+    "protected": [
+      {
+        "actions": [
+          "buy",
+          "ship",
+          "return_order",
+          "vest"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "reward": 3
+        }
+      }
+    ],
+    "reference_states": 5,
+    "source": "synthetic"
+  },
+  {
+    "id": "peb0f67dad0",
+    "domain": "rewards",
+    "family": "cashback-reversal",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p5bd89677e4",
+    "difficulty": 4,
+    "defect_type": "wrong_debit",
+    "label": "Returning the order cancels only one of three points",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        3,
+        "effects",
+        1,
+        "add_reward"
+      ]
+    ],
+    "target": {
+      "kind": "transition",
+      "action": "return_order",
+      "expect": "post_reward == pre_reward - 3",
+      "when": true,
+      "properties": [
+        "reverse_points"
+      ],
+      "variables": [
+        "reward"
+      ]
+    },
+    "witness": [
+      "buy",
+      "ship",
+      "vest",
+      "return_order"
+    ],
+    "shortest_steps": 4,
+    "protected": [
+      {
+        "actions": [
+          "buy",
+          "ship",
+          "return_order",
+          "vest"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "reward": 3
+        }
+      }
+    ],
+    "reference_states": 6,
+    "source": "synthetic"
+  },
+  {
+    "id": "pf3da756b8e",
+    "domain": "hackathon",
+    "family": "award-election",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p639d125a55",
+    "difficulty": 3,
+    "defect_type": "wrong_debit",
+    "label": "A travel stipend uses the wrong tariff",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "The common edition's external design intent is needed for this target.",
+    "causes": [
+      [
+        "actions",
+        4,
+        "effects",
+        1,
+        "add_reward"
+      ]
+    ],
+    "target": {
+      "kind": "transition",
+      "action": "pay",
+      "expect": "post_reward == pre_reward + 2",
+      "when": true,
+      "properties": [
+        "stipend_tariff"
+      ],
+      "variables": [
+        "reward"
+      ]
+    },
+    "witness": [
+      "shortlist",
+      "travel",
+      "pay"
+    ],
+    "shortest_steps": 3,
+    "protected": [
+      {
+        "actions": [
+          "shortlist",
+          "travel",
+          "release",
+          "equipment",
+          "ship",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 8,
+    "source": "synthetic"
+  },
+  {
+    "id": "pf79722985c",
+    "domain": "rewards",
+    "family": "mixed-tender",
+    "split": "development",
+    "positive": false,
+    "clean_id": "pf79722985c",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "Cash-only payment or cash plus one or two promotional units are legitimate alternatives.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "open",
+          "apply_unit",
+          "apply_unit",
+          "tender",
+          "send"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 2
+          }
+        }
+      },
+      {
+        "actions": [
+          "open",
+          "tender",
+          "send"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 4
+          }
+        }
+      }
+    ],
+    "reference_states": 10,
+    "source": "synthetic"
+  },
+  {
+    "id": "pfaab2a97ae",
+    "domain": "sport",
+    "family": "finish-token-scan",
+    "split": "independent",
+    "positive": true,
+    "clean_id": "p9276379430",
+    "difficulty": 1,
+    "defect_type": "effect_mismatch",
+    "label": "Checking a barcode can mark a finish before the line",
+    "tags": [],
+    "a_eligible": true,
+    "a_reason": "Explicit model duty invariant_0 certifies this exact phenotype.",
+    "causes": [
+      [
+        "actions",
+        2,
+        "effects",
+        1
+      ]
+    ],
+    "target": {
+      "kind": "state",
+      "expect": "not recorded or crossed",
+      "properties": [
+        "finish_line",
+        "invariant_0"
+      ],
+      "variables": [
+        "crossed",
+        "recorded"
+      ]
+    },
+    "witness": [
+      "show_code"
+    ],
+    "shortest_steps": 1,
+    "protected": [
+      {
+        "actions": [
+          "start",
+          "cross",
+          "scan",
+          "return_token"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "recorded": false
+          }
+        }
+      }
+    ],
+    "reference_states": 8,
+    "source": "parkrun-results"
+  },
+  {
+    "id": "pfc4ff7d7a2",
+    "domain": "rewards",
+    "family": "checkout-campaign",
+    "split": "independent",
+    "positive": false,
+    "clean_id": "pfc4ff7d7a2",
+    "difficulty": 0,
+    "defect_type": "control",
+    "label": "The same two discounts may be stacked by loyalty accounts.",
+    "tags": [],
+    "a_eligible": false,
+    "a_reason": "Normal control.",
+    "causes": [],
+    "target": null,
+    "witness": [],
+    "shortest_steps": null,
+    "protected": [
+      {
+        "actions": [
+          "loyalty",
+          "coupon",
+          "member_cut",
+          "pay"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "member_cut": true,
+            "coupon": true
+          }
+        }
+      },
+      {
+        "actions": [
+          "regular",
+          "member_cut",
+          "coupon",
+          "pay"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true
+        }
+      }
+    ],
+    "reference_states": 15,
+    "source": "synthetic"
+  }
+]

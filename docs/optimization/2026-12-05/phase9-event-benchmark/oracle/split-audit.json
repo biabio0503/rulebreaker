@@ -1,0 +1,629 @@
+{
+  "positive_certificates": [
+    {
+      "id": "p0b060e6244",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [
+          "invariant_0"
+        ],
+        "B": [
+          "seat_limit"
+        ]
+      },
+      "minimal_prefix_length": 4,
+      "difficulty": 4
+    },
+    {
+      "id": "p0b1bc14fc2",
+      "target_kind": "permission",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "checked_in"
+        ]
+      },
+      "minimal_prefix_length": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "p0f16fe97ac",
+      "target_kind": "permission",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "ship_paid"
+        ]
+      },
+      "minimal_prefix_length": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "p1fdc1cac73",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": []
+      },
+      "minimal_prefix_length": 6,
+      "difficulty": 5
+    },
+    {
+      "id": "p2427b33e03",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": []
+      },
+      "minimal_prefix_length": 3,
+      "difficulty": 3
+    },
+    {
+      "id": "p25092fcbf8",
+      "target_kind": "transition",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "refund_amount"
+        ]
+      },
+      "minimal_prefix_length": 3,
+      "difficulty": 3
+    },
+    {
+      "id": "p25f5b22c36",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [
+          "invariant_0"
+        ],
+        "B": [
+          "supply",
+          "voucher_transfer"
+        ]
+      },
+      "minimal_prefix_length": 3,
+      "difficulty": 3
+    },
+    {
+      "id": "p27fa0db60d",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [
+          "invariant_0"
+        ],
+        "B": [
+          "balanced"
+        ]
+      },
+      "minimal_prefix_length": 3,
+      "difficulty": 3
+    },
+    {
+      "id": "p27fc5daf78",
+      "target_kind": "permission",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "passport_holder"
+        ]
+      },
+      "minimal_prefix_length": 1,
+      "difficulty": 1
+    },
+    {
+      "id": "p29f536c879",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "exclusive_award"
+        ]
+      },
+      "minimal_prefix_length": 6,
+      "difficulty": 4
+    },
+    {
+      "id": "p2bf58a3fb4",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [
+          "invariant_0"
+        ],
+        "B": []
+      },
+      "minimal_prefix_length": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "p2fc7471651",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [
+          "invariant_0"
+        ],
+        "B": []
+      },
+      "minimal_prefix_length": 3,
+      "difficulty": 3
+    },
+    {
+      "id": "p403b5fb88d",
+      "target_kind": "transition",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": []
+      },
+      "minimal_prefix_length": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "p5211ea20a5",
+      "target_kind": "transition",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "one_replacement"
+        ]
+      },
+      "minimal_prefix_length": 6,
+      "difficulty": 4
+    },
+    {
+      "id": "p52420dcec1",
+      "target_kind": "permission",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "entry_pass"
+        ]
+      },
+      "minimal_prefix_length": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "p52f9852207",
+      "target_kind": "permission",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "blind_review"
+        ]
+      },
+      "minimal_prefix_length": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "p59225cea07",
+      "target_kind": "closed_cycle",
+      "named_duty_proves_registered_word": {
+        "A": [
+          "settlement_cycle"
+        ],
+        "B": [
+          "settlement_cycle"
+        ]
+      },
+      "minimal_prefix_length": 5,
+      "difficulty": 5
+    },
+    {
+      "id": "p5bf103d186",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "runner_present"
+        ]
+      },
+      "minimal_prefix_length": 5,
+      "difficulty": 4
+    },
+    {
+      "id": "p64647c55a5",
+      "target_kind": "permission",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "identification"
+        ]
+      },
+      "minimal_prefix_length": 3,
+      "difficulty": 3
+    },
+    {
+      "id": "p6ec570546f",
+      "target_kind": "transition",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "fee_amount"
+        ]
+      },
+      "minimal_prefix_length": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "p6efb7a31cb",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [
+          "invariant_0"
+        ],
+        "B": [
+          "supply",
+          "voucher_transfer"
+        ]
+      },
+      "minimal_prefix_length": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "p702397fc63",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [
+          "invariant_0"
+        ],
+        "B": [
+          "quorum"
+        ]
+      },
+      "minimal_prefix_length": 4,
+      "difficulty": 4
+    },
+    {
+      "id": "p719d313556",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [
+          "invariant_0"
+        ],
+        "B": [
+          "attendance_total"
+        ]
+      },
+      "minimal_prefix_length": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "p76e094f7e8",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [
+          "invariant_0"
+        ],
+        "B": [
+          "single_division"
+        ]
+      },
+      "minimal_prefix_length": 5,
+      "difficulty": 4
+    },
+    {
+      "id": "p7a47031f96",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "escrow_total"
+        ]
+      },
+      "minimal_prefix_length": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "p7dee7545fe",
+      "target_kind": "unreachable",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "wait_available"
+        ]
+      },
+      "minimal_prefix_length": 0,
+      "difficulty": 5
+    },
+    {
+      "id": "p813e93f230",
+      "target_kind": "deadlock",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "completion"
+        ]
+      },
+      "minimal_prefix_length": 3,
+      "difficulty": 3
+    },
+    {
+      "id": "p81dd823ff2",
+      "target_kind": "unreachable",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "loyal_pair"
+        ]
+      },
+      "minimal_prefix_length": 0,
+      "difficulty": 5
+    },
+    {
+      "id": "p82a598304e",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "two_stations"
+        ]
+      },
+      "minimal_prefix_length": 3,
+      "difficulty": 3
+    },
+    {
+      "id": "p963164d37a",
+      "target_kind": "permission",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "paid_bib"
+        ]
+      },
+      "minimal_prefix_length": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "p9871990fb0",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "bursary_cap"
+        ]
+      },
+      "minimal_prefix_length": 7,
+      "difficulty": 5
+    },
+    {
+      "id": "pa074651043",
+      "target_kind": "unreachable",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "revised_entry"
+        ]
+      },
+      "minimal_prefix_length": 0,
+      "difficulty": 5
+    },
+    {
+      "id": "pa2532e94ee",
+      "target_kind": "permission",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": []
+      },
+      "minimal_prefix_length": 5,
+      "difficulty": 4
+    },
+    {
+      "id": "pab41911a57",
+      "target_kind": "transition",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "lock_track"
+        ]
+      },
+      "minimal_prefix_length": 5,
+      "difficulty": 4
+    },
+    {
+      "id": "paf1a68d292",
+      "target_kind": "unreachable",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "amended_lane"
+        ]
+      },
+      "minimal_prefix_length": 0,
+      "difficulty": 5
+    },
+    {
+      "id": "pb287780f12",
+      "target_kind": "permission",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "reserve_window"
+        ]
+      },
+      "minimal_prefix_length": 3,
+      "difficulty": 3
+    },
+    {
+      "id": "pb4c60b5451",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": []
+      },
+      "minimal_prefix_length": 4,
+      "difficulty": 4
+    },
+    {
+      "id": "pbda7179877",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [
+          "invariant_0"
+        ],
+        "B": [
+          "sent_edition"
+        ]
+      },
+      "minimal_prefix_length": 4,
+      "difficulty": 4
+    },
+    {
+      "id": "pcab76985f1",
+      "target_kind": "transition",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "draw_receipt"
+        ]
+      },
+      "minimal_prefix_length": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "pcdf3f1bbec",
+      "target_kind": "permission",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "desk_authority"
+        ]
+      },
+      "minimal_prefix_length": 4,
+      "difficulty": 4
+    },
+    {
+      "id": "pd01f0854a5",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [
+          "invariant_0"
+        ],
+        "B": [
+          "one_ballot"
+        ]
+      },
+      "minimal_prefix_length": 6,
+      "difficulty": 4
+    },
+    {
+      "id": "pd0c778c235",
+      "target_kind": "transition",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "credit_tariff"
+        ]
+      },
+      "minimal_prefix_length": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "pd0fb699a34",
+      "target_kind": "permission",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "pack_first"
+        ]
+      },
+      "minimal_prefix_length": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "pd48c11376f",
+      "target_kind": "permission",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": []
+      },
+      "minimal_prefix_length": 4,
+      "difficulty": 4
+    },
+    {
+      "id": "pd9ecb81397",
+      "target_kind": "unreachable",
+      "named_duty_proves_registered_word": {
+        "A": [
+          "replacement_finish"
+        ],
+        "B": [
+          "replacement_finish"
+        ]
+      },
+      "minimal_prefix_length": 0,
+      "difficulty": 5
+    },
+    {
+      "id": "pe7ab30d0d9",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [
+          "invariant_0"
+        ],
+        "B": [
+          "stacking"
+        ]
+      },
+      "minimal_prefix_length": 3,
+      "difficulty": 3
+    },
+    {
+      "id": "pea56cab25c",
+      "target_kind": "deadlock",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": []
+      },
+      "minimal_prefix_length": 4,
+      "difficulty": 4
+    },
+    {
+      "id": "peb0f67dad0",
+      "target_kind": "transition",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "reverse_points"
+        ]
+      },
+      "minimal_prefix_length": 4,
+      "difficulty": 4
+    },
+    {
+      "id": "pf3da756b8e",
+      "target_kind": "transition",
+      "named_duty_proves_registered_word": {
+        "A": [],
+        "B": [
+          "stipend_tariff"
+        ]
+      },
+      "minimal_prefix_length": 3,
+      "difficulty": 3
+    },
+    {
+      "id": "pfaab2a97ae",
+      "target_kind": "state",
+      "named_duty_proves_registered_word": {
+        "A": [
+          "invariant_0"
+        ],
+        "B": [
+          "finish_line"
+        ]
+      },
+      "minimal_prefix_length": 1,
+      "difficulty": 1
+    }
+  ],
+  "meaning": "Witness-time observation by an explicitly registered property ID. An unlisted alternative duty can still prove the same target. Not an empirical engine score or a recall ceiling.",
+  "cross_split_clean_topology_candidates": [],
+  "difficulty_counts": {
+    "4": 15,
+    "2": 14,
+    "5": 8,
+    "3": 11,
+    "1": 2
+  },
+  "families": 25,
+  "distinct_normal_graph_fingerprints": 23
+}

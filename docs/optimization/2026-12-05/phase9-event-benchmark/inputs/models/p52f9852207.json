@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "packet": {
+      "type": "bool",
+      "initial": false
+    },
+    "anon": {
+      "type": "bool",
+      "initial": false
+    },
+    "reviews": {
+      "type": "int",
+      "min": 0,
+      "max": 3,
+      "initial": 0
+    },
+    "score": {
+      "type": "int",
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    },
+    "published": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "accept_packet",
+      "guard": "not packet",
+      "effects": [
+        {
+          "set": "packet",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "mask",
+      "guard": "packet and not anon",
+      "effects": [
+        {
+          "set": "anon",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "guard": "packet and reviews < 2",
+      "effects": [
+        {
+          "set": "reviews",
+          "value": "reviews + 1"
+        },
+        {
+          "set": "score",
+          "value": "score + 2"
+        }
+      ]
+    },
+    {
+      "id": "publish",
+      "guard": "reviews == 2",
+      "effects": [
+        {
+          "set": "published",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "published",
+  "invariants": [
+    "not published or reviews == 2"
+  ],
+  "obligations": []
+}

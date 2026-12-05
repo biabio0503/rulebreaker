@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "card": {
+      "type": "bool",
+      "initial": false
+    },
+    "garden": {
+      "type": "bool",
+      "initial": false
+    },
+    "library": {
+      "type": "bool",
+      "initial": false
+    },
+    "stamps": {
+      "type": "int",
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    },
+    "diploma": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "issue",
+      "guard": "not card",
+      "effects": [
+        {
+          "set": "card",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "garden_visit",
+      "guard": "card and not garden",
+      "effects": [
+        {
+          "set": "garden",
+          "value": true
+        },
+        {
+          "set": "stamps",
+          "value": "stamps + 2"
+        },
+        {
+          "add_contribution": "visits",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "library_visit",
+      "guard": "card and not library",
+      "effects": [
+        {
+          "set": "library",
+          "value": true
+        },
+        {
+          "set": "stamps",
+          "value": "stamps + 1"
+        },
+        {
+          "add_contribution": "visits",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "exchange",
+      "guard": "card and stamps >= 2",
+      "effects": [
+        {
+          "set": "diploma",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "diploma",
+  "invariants": [
+    "stamps <= visits"
+  ],
+  "obligations": []
+}

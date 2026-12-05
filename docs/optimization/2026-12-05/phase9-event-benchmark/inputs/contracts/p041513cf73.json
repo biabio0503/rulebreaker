@@ -1,0 +1,26 @@
+[
+  {
+    "id": "supply",
+    "kind": "invariant",
+    "expect": "donor + envelope + recipient + spent == 1",
+    "source": "Track one voucher through transfer, recall, collection and redemption."
+  },
+  {
+    "id": "voucher_transfer",
+    "kind": "resource_conservation",
+    "fields": [
+      "donor",
+      "envelope",
+      "recipient",
+      "spent"
+    ],
+    "balance": 0,
+    "source": "Transfers must leave voucher supply unchanged across all four ledgers."
+  },
+  {
+    "id": "can_give",
+    "kind": "reachability",
+    "source": "The recipient can receive a voucher.",
+    "expect": "recipient > 0"
+  }
+]

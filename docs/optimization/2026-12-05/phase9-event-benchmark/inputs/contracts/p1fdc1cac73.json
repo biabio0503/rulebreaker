@@ -1,0 +1,8 @@
+[
+  {
+    "id": "replacement_use",
+    "kind": "reachability",
+    "source": "An approved replacement can be redeemed.",
+    "expect": "replacement and spent > 0"
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "exclusive_award",
+    "kind": "invariant",
+    "expect": "not (paid and voucher)",
+    "source": "Travel payment and equipment delivery are mutually exclusive."
+  },
+  {
+    "id": "stipend_tariff",
+    "kind": "transition",
+    "action": "pay",
+    "expect": "post_reward == pre_reward + 2",
+    "source": "The fixed travel stipend is two units."
+  }
+]

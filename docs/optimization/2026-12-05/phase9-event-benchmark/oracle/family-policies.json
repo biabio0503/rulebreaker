@@ -1,0 +1,583 @@
+[
+  {
+    "family": "trail-passport",
+    "domain": "festival",
+    "clean_id": "p21b4b62cb2",
+    "policy": "An issued passport records the two different campus missions before a stamped diploma can be exchanged.",
+    "exception": "The two stations can be completed in either order.",
+    "source": null,
+    "contract": [
+      {
+        "id": "passport_holder",
+        "kind": "permission",
+        "action": "garden_visit",
+        "expect": "card",
+        "criterion": "precondition",
+        "source": "Only an issued passport collects garden stamps."
+      },
+      {
+        "id": "two_stations",
+        "kind": "invariant",
+        "expect": "not diploma or (garden and library)",
+        "source": "The diploma represents both stations."
+      },
+      {
+        "id": "can_finish",
+        "kind": "reachability",
+        "source": "There is a way to earn a diploma.",
+        "expect": "diploma"
+      }
+    ]
+  },
+  {
+    "family": "prize-escrow",
+    "domain": "festival",
+    "clean_id": "p7357560b92",
+    "policy": "A prepaid prize token moves between a wristband and a reserve locker before collection.",
+    "exception": "Returning an unwrapped reservation and booking again is permitted.",
+    "source": null,
+    "contract": [
+      {
+        "id": "escrow_total",
+        "kind": "invariant",
+        "expect": "wallet + locker == 1",
+        "source": "One paid token exists across the wristband and reserve locker."
+      },
+      {
+        "id": "pack_first",
+        "kind": "permission",
+        "action": "collect",
+        "expect": "packaged",
+        "criterion": "precondition",
+        "source": "Hand over only a wrapped prize."
+      }
+    ]
+  },
+  {
+    "family": "lounge-lottery",
+    "domain": "festival",
+    "clean_id": "p6f38a4f2e4",
+    "policy": "Guests may enter a draw, or present a VIP invitation for immediate lounge access.",
+    "exception": "VIP invitation holders legitimately bypass the draw.",
+    "source": null,
+    "contract": [
+      {
+        "id": "entry_pass",
+        "kind": "permission",
+        "action": "enter",
+        "expect": "ticket or invited",
+        "criterion": "precondition",
+        "source": "Admit holders of a drawn ticket or VIP invitation."
+      },
+      {
+        "id": "draw_receipt",
+        "kind": "transition",
+        "action": "draw",
+        "expect": "post_ticket",
+        "source": "A drawn guest receives their entrance ticket."
+      }
+    ]
+  },
+  {
+    "family": "timed-booth",
+    "domain": "festival",
+    "clean_id": "p3e4f72d707",
+    "policy": "A booth releases a timed pass after check-in, then may allot one shared demonstration seat and one waiting slip.",
+    "exception": "A checked-in pass holder may depart without reserving a seat.",
+    "source": null,
+    "contract": [
+      {
+        "id": "seat_limit",
+        "kind": "invariant",
+        "expect": "seats <= 1",
+        "source": "Only one demonstration seat is released per timeslot."
+      },
+      {
+        "id": "wait_available",
+        "kind": "reachability",
+        "source": "It must be possible to join the waiting list once the seat is taken.",
+        "expect": "waiting"
+      }
+    ]
+  },
+  {
+    "family": "stamp-appeal",
+    "domain": "festival",
+    "clean_id": "pa7c93e0d03",
+    "policy": "After a disputed stamp, the booth and information desk exchange a correction file before the duty manager closes it.",
+    "exception": "A repeated desk consultation is permitted while resolution remains available.",
+    "source": null,
+    "contract": [
+      {
+        "id": "reachable_desk",
+        "kind": "reachability",
+        "source": "The case can reach the information desk.",
+        "expect": "stage == 3"
+      }
+    ]
+  },
+  {
+    "family": "dues-ballot",
+    "domain": "club",
+    "clean_id": "p234499db21",
+    "policy": "Ballot credentials are issued after enrolment and collection of two fee units; withdrawal restores the seat without undoing ballot use.",
+    "exception": "A returning member keeps a paid dues receipt for this election.",
+    "source": null,
+    "contract": [
+      {
+        "id": "fee_amount",
+        "kind": "transition",
+        "action": "pay",
+        "expect": "post_balance == pre_balance - 2",
+        "source": "Collect two dues units in one payment."
+      },
+      {
+        "id": "one_ballot",
+        "kind": "invariant",
+        "expect": "ballots <= 1",
+        "source": "Each election credential carries one lifetime ballot."
+      }
+    ]
+  },
+  {
+    "family": "workshop-ledger",
+    "domain": "club",
+    "clean_id": "p1f96984bb2",
+    "policy": "A member may attend successive rounds; a lead workshop cycle earns two units and a practice cycle one.",
+    "exception": "The higher lead tariff and participation in a second round are intentional.",
+    "source": null,
+    "contract": [
+      {
+        "id": "credit_tariff",
+        "kind": "transition",
+        "action": "credit",
+        "expect": "post_reward == pre_reward + pre_session",
+        "source": "Practice earns one and leading earns two."
+      },
+      {
+        "id": "attendance_total",
+        "kind": "invariant",
+        "expect": "visits == round",
+        "source": "One completed round records one attendance."
+      }
+    ]
+  },
+  {
+    "family": "delegate-desk",
+    "domain": "club",
+    "clean_id": "p57d126e92d",
+    "policy": "At a club social a participant may choose an ordinary badge or verify a desk credential; only a seated desk delegate can override a lost tag.",
+    "exception": "The desk credential grants an override that the ordinary badge deliberately lacks.",
+    "source": null,
+    "contract": [
+      {
+        "id": "desk_authority",
+        "kind": "permission",
+        "action": "override_tag",
+        "expect": "delegate",
+        "criterion": "precondition",
+        "source": "Override access is reserved for verified desk delegates."
+      },
+      {
+        "id": "close_possible",
+        "kind": "reachability",
+        "source": "A tag report can be closed.",
+        "expect": "closed"
+      }
+    ]
+  },
+  {
+    "family": "orientation-bursary",
+    "domain": "club",
+    "clean_id": "p64744dc16d",
+    "policy": "An orientation bursary is issued once after signup and a briefing. Correcting the address and replacing a letter can reopen delivery.",
+    "exception": "An address correction authorizes a replacement letter and leaves the original bursary intact.",
+    "source": null,
+    "contract": [
+      {
+        "id": "bursary_cap",
+        "kind": "invariant",
+        "expect": "reward <= 2",
+        "source": "Replacement letters do not authorize another bursary."
+      },
+      {
+        "id": "one_replacement",
+        "kind": "transition",
+        "action": "replace",
+        "expect": "post_copies == 1",
+        "source": "A replacement request releases one new letter."
+      }
+    ]
+  },
+  {
+    "family": "dues-refund-file",
+    "domain": "club",
+    "clean_id": "p9d58b48ddb",
+    "policy": "A treasurer needs a returned key and clearance stamp before settling a membership deposit.",
+    "exception": "Settlement is intentionally unavailable while clearance is outstanding.",
+    "source": null,
+    "contract": [
+      {
+        "id": "completion",
+        "kind": "deadlock",
+        "source": "The mandatory refund desk must have a next step until settlement."
+      }
+    ]
+  },
+  {
+    "family": "on-site-team-table",
+    "domain": "hackathon",
+    "clean_id": "p252179c8f1",
+    "policy": "At on-site registration, a student checks in, then may form a team and change its track before registration is locked.",
+    "exception": "Teams may change track before the local lock.",
+    "source": "MLH-guide",
+    "contract": [
+      {
+        "id": "checked_in",
+        "kind": "permission",
+        "action": "form",
+        "expect": "badge",
+        "criterion": "precondition",
+        "source": "Use a registered on-site identity at the team table."
+      },
+      {
+        "id": "lock_track",
+        "kind": "transition",
+        "action": "lock",
+        "expect": "post_track == pre_track",
+        "source": "Registration closure keeps the team's chosen track."
+      }
+    ]
+  },
+  {
+    "family": "submission-revision",
+    "domain": "hackathon",
+    "clean_id": "p46fe5af19a",
+    "policy": "A project deposits a draft, may replace it once, freezes a version, and sends that edition to the judges.",
+    "exception": "An unrevised first submission is valid.",
+    "source": null,
+    "contract": [
+      {
+        "id": "sent_edition",
+        "kind": "invariant",
+        "expect": "sent == 0 or sent == sealed",
+        "source": "The panel receives exactly the frozen edition."
+      },
+      {
+        "id": "revised_entry",
+        "kind": "reachability",
+        "source": "A corrected submission can reach the panel.",
+        "expect": "sent == 2"
+      }
+    ]
+  },
+  {
+    "family": "anonymous-jury",
+    "domain": "hackathon",
+    "clean_id": "pe15d1bc55e",
+    "policy": "Entry packets are anonymized before review; a recorded panel score must have two readings before publication.",
+    "exception": "A second panel reading intentionally generates score units again.",
+    "source": null,
+    "contract": [
+      {
+        "id": "quorum",
+        "kind": "invariant",
+        "expect": "not published or reviews == 2",
+        "source": "Release results after both panel readings."
+      },
+      {
+        "id": "blind_review",
+        "kind": "permission",
+        "action": "read",
+        "expect": "anon",
+        "criterion": "precondition",
+        "source": "Each reading requires an anonymous packet."
+      },
+      {
+        "id": "supplemental_read",
+        "kind": "transition",
+        "action": "read",
+        "when": "reviews >= 2",
+        "expect": "post_score >= pre_score",
+        "source": "An authorized supplemental reading preserves existing score."
+      }
+    ]
+  },
+  {
+    "family": "award-election",
+    "domain": "hackathon",
+    "clean_id": "p639d125a55",
+    "policy": "A finalist chooses a travel stipend or equipment voucher; an unclaimed selection can be released and reselected.",
+    "exception": "Changing an unclaimed award choice is allowed.",
+    "source": null,
+    "contract": [
+      {
+        "id": "exclusive_award",
+        "kind": "invariant",
+        "expect": "not (paid and voucher)",
+        "source": "Travel payment and equipment delivery are mutually exclusive."
+      },
+      {
+        "id": "stipend_tariff",
+        "kind": "transition",
+        "action": "pay",
+        "expect": "post_reward == pre_reward + 2",
+        "source": "The fixed travel stipend is two units."
+      }
+    ]
+  },
+  {
+    "family": "panel-recusal",
+    "domain": "hackathon",
+    "clean_id": "p34fad44f34",
+    "policy": "A judge declares a conflict; a clerk reassigns the packet and a replacement may sign an adjudication.",
+    "exception": "The recused judge cannot sign until the reassignment procedure.",
+    "source": null,
+    "contract": [
+      {
+        "id": "decision_signed",
+        "kind": "invariant",
+        "expect": "not released or signed",
+        "source": "Publishing a recused file requires a signed decision."
+      }
+    ]
+  },
+  {
+    "family": "entry-deposit",
+    "domain": "sport",
+    "clean_id": "p23647ab991",
+    "policy": "A registration desk takes a three-unit entry fee, issues a bib and returns a one-unit administration-adjusted refund for an unused entry.",
+    "exception": "Cancellation after payment legitimately refunds part of the fee.",
+    "source": null,
+    "contract": [
+      {
+        "id": "refund_amount",
+        "kind": "transition",
+        "action": "cancel",
+        "expect": "post_cash == pre_cash + 1",
+        "source": "A cancellation returns one unit after administration."
+      },
+      {
+        "id": "paid_bib",
+        "kind": "permission",
+        "action": "assign_bib",
+        "expect": "paid",
+        "criterion": "precondition",
+        "source": "Only paid applications receive a bib."
+      },
+      {
+        "id": "large_bib_deposit",
+        "kind": "transition",
+        "action": "assign_bib",
+        "when": "cash >= 5",
+        "expect": "post_cash == pre_cash",
+        "source": "Large reserve balances are held intact when printing a bib."
+      }
+    ]
+  },
+  {
+    "family": "relay-substitute",
+    "domain": "sport",
+    "clean_id": "pd82d543342",
+    "policy": "A captain lists a starter; if withdrawn, a reserve may be named before roll call locks the active roster.",
+    "exception": "A pre-race reserve legitimately takes a withdrawn starter's place.",
+    "source": null,
+    "contract": [
+      {
+        "id": "runner_present",
+        "kind": "invariant",
+        "expect": "not racing or (not withdrawn or reserve)",
+        "source": "A withdrawn starter needs a reserve before racing."
+      },
+      {
+        "id": "reserve_window",
+        "kind": "permission",
+        "action": "substitute",
+        "expect": "withdrawn",
+        "criterion": "precondition",
+        "source": "Only a recorded withdrawal opens substitution."
+      }
+    ]
+  },
+  {
+    "family": "finish-token-scan",
+    "domain": "sport",
+    "clean_id": "p9276379430",
+    "policy": "At a timed community run, a finisher crosses the line and presents a personal barcode and finish token for a recorded result.",
+    "exception": "An unscanned participant can still return the finish token.",
+    "source": "parkrun-results",
+    "contract": [
+      {
+        "id": "identification",
+        "kind": "permission",
+        "action": "scan",
+        "expect": "barcode and token",
+        "criterion": "precondition",
+        "source": "Pair a personal barcode and finish token to record the result."
+      },
+      {
+        "id": "finish_line",
+        "kind": "invariant",
+        "expect": "not recorded or crossed",
+        "source": "A recorded finisher completed the course."
+      }
+    ]
+  },
+  {
+    "family": "heat-lanes",
+    "domain": "sport",
+    "clean_id": "p6f08f6f020",
+    "policy": "One athlete qualifies through a heat and may enter one final division. A posted lane list can be amended before check-in.",
+    "exception": "A lane amendment before check-in is legitimate.",
+    "source": null,
+    "contract": [
+      {
+        "id": "single_division",
+        "kind": "invariant",
+        "expect": "starts <= 1",
+        "source": "This registration can start one final."
+      },
+      {
+        "id": "amended_lane",
+        "kind": "reachability",
+        "source": "The amended division must be available to a checked athlete.",
+        "expect": "checked and list == 2"
+      }
+    ]
+  },
+  {
+    "family": "podium-protest",
+    "domain": "sport",
+    "clean_id": "p2c3e00fd56",
+    "policy": "An official posts provisional places, a protest holds the podium, and adjudication lifts the hold before medals are presented.",
+    "exception": "With no protest the ceremony proceeds directly.",
+    "source": null,
+    "contract": [
+      {
+        "id": "podium_finish",
+        "kind": "reachability",
+        "source": "A final podium must be possible.",
+        "expect": "medal"
+      }
+    ]
+  },
+  {
+    "family": "mixed-tender",
+    "domain": "rewards",
+    "clean_id": "pf79722985c",
+    "policy": "A four-unit basket may use up to two promotional units; cash tender covers the remaining balance before dispatch.",
+    "exception": "Cash-only payment or cash plus one or two promotional units are legitimate alternatives.",
+    "source": null,
+    "contract": [
+      {
+        "id": "balanced",
+        "kind": "invariant",
+        "expect": "not settled or promo + cash == 4",
+        "source": "Every settled basket has four units of combined tender."
+      },
+      {
+        "id": "ship_paid",
+        "kind": "permission",
+        "action": "send",
+        "expect": "settled",
+        "criterion": "precondition",
+        "source": "Dispatch follows settlement."
+      }
+    ]
+  },
+  {
+    "family": "transfer-envelope",
+    "domain": "rewards",
+    "clean_id": "p041513cf73",
+    "policy": "A donor moves a voucher into a gift envelope; collection moves it into the recipient's wallet; an uncollected gift may be recalled.",
+    "exception": "Recalling and resending an uncollected gift is legitimate.",
+    "source": null,
+    "contract": [
+      {
+        "id": "supply",
+        "kind": "invariant",
+        "expect": "donor + envelope + recipient + spent == 1",
+        "source": "Track one voucher through transfer, recall, collection and redemption."
+      },
+      {
+        "id": "voucher_transfer",
+        "kind": "resource_conservation",
+        "fields": [
+          "donor",
+          "envelope",
+          "recipient",
+          "spent"
+        ],
+        "balance": 0,
+        "source": "Transfers must leave voucher supply unchanged across all four ledgers."
+      },
+      {
+        "id": "can_give",
+        "kind": "reachability",
+        "source": "The recipient can receive a voucher.",
+        "expect": "recipient > 0"
+      }
+    ]
+  },
+  {
+    "family": "cashback-reversal",
+    "domain": "rewards",
+    "clean_id": "p5bd89677e4",
+    "policy": "A card purchase vests cashback after shipment. Reversal after vesting returns both the merchandise and its earned points.",
+    "exception": "A sale creates points and completing a return destroys them.",
+    "source": null,
+    "contract": [
+      {
+        "id": "reverse_points",
+        "kind": "transition",
+        "action": "return_order",
+        "expect": "post_reward == pre_reward - 3",
+        "source": "Reverse exactly the three points of settled cashback."
+      },
+      {
+        "id": "refund_path",
+        "kind": "reachability",
+        "source": "A shipped order can complete its return.",
+        "expect": "receipt"
+      }
+    ]
+  },
+  {
+    "family": "checkout-campaign",
+    "domain": "rewards",
+    "clean_id": "pfc4ff7d7a2",
+    "policy": "Regular and loyalty checkout lanes choose a coupon or member discount; an explicitly eligible loyalty basket may combine the reductions.",
+    "exception": "The same two discounts may be stacked by loyalty accounts.",
+    "source": null,
+    "contract": [
+      {
+        "id": "stacking",
+        "kind": "invariant",
+        "expect": "loyal or not (coupon and member_cut)",
+        "source": "Only loyalty baskets may combine the two campaign discounts."
+      },
+      {
+        "id": "loyal_pair",
+        "kind": "reachability",
+        "source": "An eligible loyalty basket can take both reductions.",
+        "expect": "loyal and coupon and member_cut"
+      }
+    ]
+  },
+  {
+    "family": "expiry-exchange",
+    "domain": "rewards",
+    "clean_id": "p7b2751fa10",
+    "policy": "A limited voucher may expire and an operator can issue a replacement after confirming the expired code; exactly one redemption is allowed.",
+    "exception": "The original and its authorized replacement each provide a legitimate completion route.",
+    "source": null,
+    "contract": [
+      {
+        "id": "replacement_use",
+        "kind": "reachability",
+        "source": "An approved replacement can be redeemed.",
+        "expect": "replacement and spent > 0"
+      }
+    ]
+  }
+]

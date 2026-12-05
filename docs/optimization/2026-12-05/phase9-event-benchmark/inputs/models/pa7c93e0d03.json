@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "stage": {
+      "type": "int",
+      "min": 0,
+      "max": 5,
+      "initial": 0
+    },
+    "ack": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "file",
+      "guard": "stage == 0",
+      "effects": [
+        {
+          "set": "stage",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "inspect",
+      "guard": "stage == 1",
+      "effects": [
+        {
+          "set": "stage",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "guard": "stage == 2",
+      "effects": [
+        {
+          "set": "stage",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "query",
+      "guard": "stage == 3",
+      "effects": [
+        {
+          "set": "stage",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "guard": "stage == 4",
+      "effects": [
+        {
+          "set": "stage",
+          "value": 3
+        },
+        {
+          "set": "ack",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "resolve",
+      "guard": "stage == 3 and ack",
+      "effects": [
+        {
+          "set": "stage",
+          "value": 5
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "stage == 5",
+  "invariants": [],
+  "obligations": [
+    {
+      "id": "settlement_cycle",
+      "kind": "closed_cycle",
+      "source": "Every mandatory appeal route must retain a way out of a recurring referral."
+    }
+  ]
+}

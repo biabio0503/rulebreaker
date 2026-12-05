@@ -1,0 +1,15 @@
+[
+  {
+    "id": "fee_amount",
+    "kind": "transition",
+    "action": "pay",
+    "expect": "post_balance == pre_balance - 2",
+    "source": "Collect two dues units in one payment."
+  },
+  {
+    "id": "one_ballot",
+    "kind": "invariant",
+    "expect": "ballots <= 1",
+    "source": "Each election credential carries one lifetime ballot."
+  }
+]

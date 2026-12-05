@@ -1,0 +1,24 @@
+[
+  {
+    "id": "quorum",
+    "kind": "invariant",
+    "expect": "not published or reviews == 2",
+    "source": "Release results after both panel readings."
+  },
+  {
+    "id": "blind_review",
+    "kind": "permission",
+    "action": "read",
+    "expect": "anon",
+    "criterion": "precondition",
+    "source": "Each reading requires an anonymous packet."
+  },
+  {
+    "id": "supplemental_read",
+    "kind": "transition",
+    "action": "read",
+    "when": "reviews >= 2",
+    "expect": "post_score >= pre_score",
+    "source": "An authorized supplemental reading preserves existing score."
+  }
+]

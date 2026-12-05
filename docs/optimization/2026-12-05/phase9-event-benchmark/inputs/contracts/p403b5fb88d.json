@@ -1,0 +1,16 @@
+[
+  {
+    "id": "desk_authority",
+    "kind": "permission",
+    "action": "override_tag",
+    "expect": "delegate",
+    "criterion": "precondition",
+    "source": "Override access is reserved for verified desk delegates."
+  },
+  {
+    "id": "close_possible",
+    "kind": "reachability",
+    "source": "A tag report can be closed.",
+    "expect": "closed"
+  }
+]

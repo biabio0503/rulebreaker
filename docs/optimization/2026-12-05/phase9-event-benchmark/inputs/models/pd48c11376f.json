@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "member": {
+      "type": "bool",
+      "initial": false
+    },
+    "paid": {
+      "type": "bool",
+      "initial": false
+    },
+    "balance": {
+      "type": "int",
+      "min": 0,
+      "max": 5,
+      "initial": 3
+    },
+    "voted": {
+      "type": "bool",
+      "initial": false
+    },
+    "ballots": {
+      "type": "int",
+      "min": 0,
+      "max": 3,
+      "initial": 0
+    },
+    "closed": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "enrol",
+      "guard": "not member",
+      "effects": [
+        {
+          "set": "member",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "pay",
+      "guard": "member and not paid and balance >= 2",
+      "effects": [
+        {
+          "set": "balance",
+          "value": "balance - 2"
+        },
+        {
+          "set": "paid",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "vote",
+      "guard": "paid and not voted",
+      "effects": [
+        {
+          "set": "voted",
+          "value": true
+        },
+        {
+          "set": "ballots",
+          "value": "ballots + 1"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "guard": "member",
+      "effects": [
+        {
+          "set": "member",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "adjourn",
+      "guard": "ballots > 0",
+      "effects": [
+        {
+          "set": "closed",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "closed",
+  "invariants": [
+    "ballots <= 1"
+  ],
+  "obligations": []
+}

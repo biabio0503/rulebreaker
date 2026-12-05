@@ -1,0 +1,14 @@
+[
+  {
+    "id": "stacking",
+    "kind": "invariant",
+    "expect": "loyal or not (coupon and member_cut)",
+    "source": "Only loyalty baskets may combine the two campaign discounts."
+  },
+  {
+    "id": "loyal_pair",
+    "kind": "reachability",
+    "source": "An eligible loyalty basket can take both reductions.",
+    "expect": "loyal and coupon and member_cut"
+  }
+]

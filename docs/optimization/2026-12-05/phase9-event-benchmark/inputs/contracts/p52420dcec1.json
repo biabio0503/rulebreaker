@@ -1,0 +1,17 @@
+[
+  {
+    "id": "entry_pass",
+    "kind": "permission",
+    "action": "enter",
+    "expect": "ticket or invited",
+    "criterion": "precondition",
+    "source": "Admit holders of a drawn ticket or VIP invitation."
+  },
+  {
+    "id": "draw_receipt",
+    "kind": "transition",
+    "action": "draw",
+    "expect": "post_ticket",
+    "source": "A drawn guest receives their entrance ticket."
+  }
+]

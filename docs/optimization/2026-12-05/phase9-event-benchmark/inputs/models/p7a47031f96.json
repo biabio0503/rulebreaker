@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "wallet": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "initial": 1
+    },
+    "locker": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "initial": 0
+    },
+    "packaged": {
+      "type": "bool",
+      "initial": false
+    },
+    "delivered": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "reserve",
+      "guard": "wallet > 0 and locker == 0",
+      "effects": [
+        {
+          "set": "wallet",
+          "value": "wallet - 1"
+        },
+        {
+          "set": "locker",
+          "value": "locker + 1"
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "guard": "locker > 0 and not packaged",
+      "effects": [
+        {
+          "set": "locker",
+          "value": "locker"
+        },
+        {
+          "set": "wallet",
+          "value": "wallet + 1"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "guard": "locker > 0 and not packaged",
+      "effects": [
+        {
+          "set": "packaged",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "collect",
+      "guard": "packaged",
+      "effects": [
+        {
+          "set": "delivered",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "delivered",
+  "invariants": [],
+  "obligations": []
+}

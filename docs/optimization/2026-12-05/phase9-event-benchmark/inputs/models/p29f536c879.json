@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "finalist": {
+      "type": "bool",
+      "initial": false
+    },
+    "award": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "initial": 0
+    },
+    "paid": {
+      "type": "bool",
+      "initial": false
+    },
+    "voucher": {
+      "type": "bool",
+      "initial": false
+    },
+    "archived": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "shortlist",
+      "guard": "not finalist",
+      "effects": [
+        {
+          "set": "finalist",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "guard": "finalist and award == 0",
+      "effects": [
+        {
+          "set": "award",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "equipment",
+      "guard": "finalist and award == 0",
+      "effects": [
+        {
+          "set": "award",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "guard": "award > 0 and not voucher",
+      "effects": [
+        {
+          "set": "award",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "pay",
+      "guard": "award == 1 and not paid",
+      "effects": [
+        {
+          "set": "paid",
+          "value": true
+        },
+        {
+          "add_reward": 2
+        }
+      ]
+    },
+    {
+      "id": "ship",
+      "guard": "award == 2 and not voucher",
+      "effects": [
+        {
+          "set": "voucher",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "archive",
+      "guard": "paid or voucher",
+      "effects": [
+        {
+          "set": "archived",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "archived",
+  "invariants": [],
+  "obligations": []
+}

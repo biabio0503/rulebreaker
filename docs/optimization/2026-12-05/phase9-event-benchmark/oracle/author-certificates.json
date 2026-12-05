@@ -1,0 +1,1420 @@
+[
+  {
+    "id": "p27fc5daf78",
+    "target": {
+      "kind": "permission",
+      "action": "garden_visit",
+      "expect": "card",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "passport_holder"
+      ],
+      "variables": [
+        "card"
+      ]
+    },
+    "shortest_path": [
+      "garden_visit"
+    ],
+    "declared_witness": [
+      "garden_visit"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 7,
+    "reference_edges": 8
+  },
+  {
+    "id": "p2bf58a3fb4",
+    "target": {
+      "kind": "state",
+      "expect": "stamps <= visits",
+      "properties": [
+        "invariant_0"
+      ],
+      "variables": [
+        "stamps",
+        "visits"
+      ]
+    },
+    "shortest_path": [
+      "issue",
+      "garden_visit"
+    ],
+    "declared_witness": [
+      "issue",
+      "garden_visit"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 7,
+    "reference_edges": 7
+  },
+  {
+    "id": "p82a598304e",
+    "target": {
+      "kind": "state",
+      "expect": "not diploma or (garden and library)",
+      "properties": [
+        "two_stations"
+      ],
+      "variables": [
+        "diploma",
+        "garden",
+        "library"
+      ]
+    },
+    "shortest_path": [
+      "issue",
+      "garden_visit",
+      "exchange"
+    ],
+    "declared_witness": [
+      "issue",
+      "library_visit",
+      "exchange"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 8,
+    "reference_edges": 8
+  },
+  {
+    "id": "p7a47031f96",
+    "target": {
+      "kind": "state",
+      "expect": "wallet + locker == 1",
+      "properties": [
+        "escrow_total"
+      ],
+      "variables": [
+        "locker",
+        "wallet"
+      ]
+    },
+    "shortest_path": [
+      "reserve",
+      "release"
+    ],
+    "declared_witness": [
+      "reserve",
+      "release"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 10,
+    "reference_edges": 9
+  },
+  {
+    "id": "pd0fb699a34",
+    "target": {
+      "kind": "permission",
+      "action": "collect",
+      "expect": "packaged",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "pack_first"
+      ],
+      "variables": [
+        "packaged"
+      ]
+    },
+    "shortest_path": [
+      "reserve",
+      "collect"
+    ],
+    "declared_witness": [
+      "reserve",
+      "collect"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 5,
+    "reference_edges": 5
+  },
+  {
+    "id": "p52420dcec1",
+    "target": {
+      "kind": "permission",
+      "action": "enter",
+      "expect": "ticket or invited",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "entry_pass"
+      ],
+      "variables": [
+        "invited",
+        "ticket"
+      ]
+    },
+    "shortest_path": [
+      "register",
+      "enter"
+    ],
+    "declared_witness": [
+      "register",
+      "enter"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 9,
+    "reference_edges": 8
+  },
+  {
+    "id": "pcab76985f1",
+    "target": {
+      "kind": "transition",
+      "action": "draw",
+      "expect": "post_ticket",
+      "when": true,
+      "properties": [
+        "draw_receipt"
+      ],
+      "variables": [
+        "ticket"
+      ]
+    },
+    "shortest_path": [
+      "register",
+      "draw"
+    ],
+    "declared_witness": [
+      "register",
+      "draw"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 7,
+    "reference_edges": 6
+  },
+  {
+    "id": "p0b060e6244",
+    "target": {
+      "kind": "state",
+      "expect": "seats <= 1",
+      "properties": [
+        "invariant_0",
+        "seat_limit"
+      ],
+      "variables": [
+        "seats"
+      ]
+    },
+    "shortest_path": [
+      "check_in",
+      "print_pass",
+      "book",
+      "book"
+    ],
+    "declared_witness": [
+      "check_in",
+      "print_pass",
+      "book",
+      "book"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 12,
+    "reference_edges": 11
+  },
+  {
+    "id": "p7dee7545fe",
+    "target": {
+      "kind": "unreachable",
+      "properties": [
+        "wait_available"
+      ],
+      "expect": "waiting",
+      "variables": [
+        "waiting"
+      ]
+    },
+    "shortest_path": [],
+    "declared_witness": [],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 6,
+    "reference_edges": 5
+  },
+  {
+    "id": "p59225cea07",
+    "target": {
+      "kind": "closed_cycle",
+      "properties": [
+        "settlement_cycle"
+      ],
+      "variables": []
+    },
+    "shortest_path": [
+      "file",
+      "inspect",
+      "route",
+      "query",
+      "reply"
+    ],
+    "declared_witness": [
+      "file",
+      "inspect",
+      "route",
+      "query",
+      "reply"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 7,
+    "reference_edges": 7
+  },
+  {
+    "id": "p6ec570546f",
+    "target": {
+      "kind": "transition",
+      "action": "pay",
+      "expect": "post_balance == pre_balance - 2",
+      "when": true,
+      "properties": [
+        "fee_amount"
+      ],
+      "variables": [
+        "balance"
+      ]
+    },
+    "shortest_path": [
+      "enrol",
+      "pay"
+    ],
+    "declared_witness": [
+      "enrol",
+      "pay"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 8,
+    "reference_edges": 10
+  },
+  {
+    "id": "pd48c11376f",
+    "target": {
+      "kind": "permission",
+      "action": "vote",
+      "expect": "member",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [],
+      "variables": [
+        "member"
+      ]
+    },
+    "shortest_path": [
+      "enrol",
+      "pay",
+      "leave",
+      "vote"
+    ],
+    "declared_witness": [
+      "enrol",
+      "pay",
+      "leave",
+      "vote"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 8,
+    "reference_edges": 11
+  },
+  {
+    "id": "pd01f0854a5",
+    "target": {
+      "kind": "state",
+      "expect": "ballots <= 1",
+      "properties": [
+        "one_ballot",
+        "invariant_0"
+      ],
+      "variables": [
+        "ballots"
+      ]
+    },
+    "shortest_path": [
+      "enrol",
+      "pay",
+      "vote",
+      "leave",
+      "enrol",
+      "vote"
+    ],
+    "declared_witness": [
+      "enrol",
+      "pay",
+      "vote",
+      "leave",
+      "enrol",
+      "vote"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 22,
+    "reference_edges": 26
+  },
+  {
+    "id": "pd0c778c235",
+    "target": {
+      "kind": "transition",
+      "action": "credit",
+      "expect": "post_reward == pre_reward + pre_session",
+      "when": true,
+      "properties": [
+        "credit_tariff"
+      ],
+      "variables": [
+        "reward",
+        "session"
+      ]
+    },
+    "shortest_path": [
+      "lead",
+      "credit"
+    ],
+    "declared_witness": [
+      "lead",
+      "credit"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 9,
+    "reference_edges": 10
+  },
+  {
+    "id": "p719d313556",
+    "target": {
+      "kind": "state",
+      "expect": "visits == round",
+      "properties": [
+        "attendance_total",
+        "invariant_0"
+      ],
+      "variables": [
+        "round",
+        "visits"
+      ]
+    },
+    "shortest_path": [
+      "practice",
+      "credit"
+    ],
+    "declared_witness": [
+      "practice",
+      "credit"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 17,
+    "reference_edges": 17
+  },
+  {
+    "id": "pcdf3f1bbec",
+    "target": {
+      "kind": "permission",
+      "action": "override_tag",
+      "expect": "delegate",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "desk_authority"
+      ],
+      "variables": [
+        "delegate"
+      ]
+    },
+    "shortest_path": [
+      "member_badge",
+      "sit",
+      "report_tag",
+      "override_tag"
+    ],
+    "declared_witness": [
+      "member_badge",
+      "sit",
+      "report_tag",
+      "override_tag"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 13,
+    "reference_edges": 14
+  },
+  {
+    "id": "p403b5fb88d",
+    "target": {
+      "kind": "transition",
+      "action": "sit",
+      "expect": "post_delegate == pre_delegate",
+      "when": true,
+      "properties": [],
+      "variables": [
+        "delegate"
+      ]
+    },
+    "shortest_path": [
+      "member_badge",
+      "sit"
+    ],
+    "declared_witness": [
+      "member_badge",
+      "sit"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 8,
+    "reference_edges": 9
+  },
+  {
+    "id": "p9871990fb0",
+    "target": {
+      "kind": "state",
+      "expect": "reward <= 2",
+      "properties": [
+        "bursary_cap"
+      ],
+      "variables": [
+        "reward"
+      ]
+    },
+    "shortest_path": [
+      "signup",
+      "brief",
+      "grant",
+      "return_mail",
+      "correct",
+      "replace",
+      "grant"
+    ],
+    "declared_witness": [
+      "signup",
+      "brief",
+      "grant",
+      "return_mail",
+      "correct",
+      "replace",
+      "grant"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 12,
+    "reference_edges": 11
+  },
+  {
+    "id": "p5211ea20a5",
+    "target": {
+      "kind": "transition",
+      "action": "replace",
+      "expect": "post_copies == 1",
+      "when": true,
+      "properties": [
+        "one_replacement"
+      ],
+      "variables": [
+        "copies"
+      ]
+    },
+    "shortest_path": [
+      "signup",
+      "brief",
+      "grant",
+      "return_mail",
+      "correct",
+      "replace"
+    ],
+    "declared_witness": [
+      "signup",
+      "brief",
+      "grant",
+      "return_mail",
+      "correct",
+      "replace"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 11,
+    "reference_edges": 10
+  },
+  {
+    "id": "p813e93f230",
+    "target": {
+      "kind": "deadlock",
+      "properties": [
+        "completion"
+      ],
+      "variables": []
+    },
+    "shortest_path": [
+      "return_key",
+      "receipt",
+      "clear"
+    ],
+    "declared_witness": [
+      "return_key",
+      "receipt",
+      "clear"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 4,
+    "reference_edges": 3
+  },
+  {
+    "id": "p0b1bc14fc2",
+    "target": {
+      "kind": "permission",
+      "action": "form",
+      "expect": "badge",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "checked_in"
+      ],
+      "variables": [
+        "badge"
+      ]
+    },
+    "shortest_path": [
+      "arrive",
+      "form"
+    ],
+    "declared_witness": [
+      "arrive",
+      "form"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 15,
+    "reference_edges": 20
+  },
+  {
+    "id": "pa2532e94ee",
+    "target": {
+      "kind": "permission",
+      "action": "change_track",
+      "expect": "not locked",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [],
+      "variables": [
+        "locked"
+      ]
+    },
+    "shortest_path": [
+      "arrive",
+      "check_in",
+      "form",
+      "lock",
+      "change_track"
+    ],
+    "declared_witness": [
+      "arrive",
+      "check_in",
+      "form",
+      "lock",
+      "change_track"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 9,
+    "reference_edges": 11
+  },
+  {
+    "id": "pab41911a57",
+    "target": {
+      "kind": "transition",
+      "action": "lock",
+      "expect": "post_track == pre_track",
+      "when": true,
+      "properties": [
+        "lock_track"
+      ],
+      "variables": [
+        "track"
+      ]
+    },
+    "shortest_path": [
+      "arrive",
+      "check_in",
+      "form",
+      "change_track",
+      "lock"
+    ],
+    "declared_witness": [
+      "arrive",
+      "check_in",
+      "form",
+      "change_track",
+      "lock"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 7,
+    "reference_edges": 8
+  },
+  {
+    "id": "pbda7179877",
+    "target": {
+      "kind": "state",
+      "expect": "sent == 0 or sent == sealed",
+      "properties": [
+        "sent_edition",
+        "invariant_0"
+      ],
+      "variables": [
+        "sealed",
+        "sent"
+      ]
+    },
+    "shortest_path": [
+      "draft",
+      "revise",
+      "freeze",
+      "dispatch"
+    ],
+    "declared_witness": [
+      "draft",
+      "revise",
+      "freeze",
+      "dispatch"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 7,
+    "reference_edges": 6
+  },
+  {
+    "id": "pa074651043",
+    "target": {
+      "kind": "unreachable",
+      "properties": [
+        "revised_entry"
+      ],
+      "expect": "sent == 2",
+      "variables": [
+        "sent"
+      ]
+    },
+    "shortest_path": [],
+    "declared_witness": [],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 4,
+    "reference_edges": 3
+  },
+  {
+    "id": "p52f9852207",
+    "target": {
+      "kind": "permission",
+      "action": "read",
+      "expect": "anon",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "blind_review"
+      ],
+      "variables": [
+        "anon"
+      ]
+    },
+    "shortest_path": [
+      "accept_packet",
+      "read"
+    ],
+    "declared_witness": [
+      "accept_packet",
+      "read"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 9,
+    "reference_edges": 10
+  },
+  {
+    "id": "p702397fc63",
+    "target": {
+      "kind": "state",
+      "expect": "not published or reviews == 2",
+      "properties": [
+        "quorum",
+        "invariant_0"
+      ],
+      "variables": [
+        "published",
+        "reviews"
+      ]
+    },
+    "shortest_path": [
+      "accept_packet",
+      "mask",
+      "read",
+      "publish"
+    ],
+    "declared_witness": [
+      "accept_packet",
+      "mask",
+      "read",
+      "publish"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 7,
+    "reference_edges": 6
+  },
+  {
+    "id": "p29f536c879",
+    "target": {
+      "kind": "state",
+      "expect": "not (paid and voucher)",
+      "properties": [
+        "exclusive_award"
+      ],
+      "variables": [
+        "paid",
+        "voucher"
+      ]
+    },
+    "shortest_path": [
+      "shortlist",
+      "travel",
+      "pay",
+      "release",
+      "equipment",
+      "ship"
+    ],
+    "declared_witness": [
+      "shortlist",
+      "travel",
+      "pay",
+      "release",
+      "equipment",
+      "ship"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 14,
+    "reference_edges": 17
+  },
+  {
+    "id": "pf3da756b8e",
+    "target": {
+      "kind": "transition",
+      "action": "pay",
+      "expect": "post_reward == pre_reward + 2",
+      "when": true,
+      "properties": [
+        "stipend_tariff"
+      ],
+      "variables": [
+        "reward"
+      ]
+    },
+    "shortest_path": [
+      "shortlist",
+      "travel",
+      "pay"
+    ],
+    "declared_witness": [
+      "shortlist",
+      "travel",
+      "pay"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 8,
+    "reference_edges": 9
+  },
+  {
+    "id": "pd9ecb81397",
+    "target": {
+      "kind": "unreachable",
+      "properties": [
+        "replacement_finish"
+      ],
+      "expect": "released",
+      "variables": [
+        "released"
+      ]
+    },
+    "shortest_path": [],
+    "declared_witness": [],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 4,
+    "reference_edges": 3
+  },
+  {
+    "id": "p25092fcbf8",
+    "target": {
+      "kind": "transition",
+      "action": "cancel",
+      "expect": "post_cash == pre_cash + 1",
+      "when": true,
+      "properties": [
+        "refund_amount"
+      ],
+      "variables": [
+        "cash"
+      ]
+    },
+    "shortest_path": [
+      "apply",
+      "pay",
+      "cancel"
+    ],
+    "declared_witness": [
+      "apply",
+      "pay",
+      "cancel"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 7,
+    "reference_edges": 6
+  },
+  {
+    "id": "p963164d37a",
+    "target": {
+      "kind": "permission",
+      "action": "assign_bib",
+      "expect": "paid",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "paid_bib"
+      ],
+      "variables": [
+        "paid"
+      ]
+    },
+    "shortest_path": [
+      "apply",
+      "assign_bib"
+    ],
+    "declared_witness": [
+      "apply",
+      "assign_bib"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 9,
+    "reference_edges": 9
+  },
+  {
+    "id": "p2fc7471651",
+    "target": {
+      "kind": "state",
+      "expect": "not started or bib",
+      "properties": [
+        "invariant_0"
+      ],
+      "variables": [
+        "bib",
+        "started"
+      ]
+    },
+    "shortest_path": [
+      "apply",
+      "pay",
+      "race"
+    ],
+    "declared_witness": [
+      "apply",
+      "pay",
+      "race"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 8,
+    "reference_edges": 7
+  },
+  {
+    "id": "p5bf103d186",
+    "target": {
+      "kind": "state",
+      "expect": "not racing or (not withdrawn or reserve)",
+      "properties": [
+        "runner_present"
+      ],
+      "variables": [
+        "racing",
+        "reserve",
+        "withdrawn"
+      ]
+    },
+    "shortest_path": [
+      "appoint",
+      "list_runner",
+      "withdraw",
+      "roll_call",
+      "start"
+    ],
+    "declared_witness": [
+      "appoint",
+      "list_runner",
+      "withdraw",
+      "roll_call",
+      "start"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 11,
+    "reference_edges": 14
+  },
+  {
+    "id": "pb287780f12",
+    "target": {
+      "kind": "permission",
+      "action": "substitute",
+      "expect": "withdrawn",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "reserve_window"
+      ],
+      "variables": [
+        "withdrawn"
+      ]
+    },
+    "shortest_path": [
+      "appoint",
+      "list_runner",
+      "substitute"
+    ],
+    "declared_witness": [
+      "appoint",
+      "list_runner",
+      "substitute"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 12,
+    "reference_edges": 17
+  },
+  {
+    "id": "p64647c55a5",
+    "target": {
+      "kind": "permission",
+      "action": "scan",
+      "expect": "barcode and token",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "identification"
+      ],
+      "variables": [
+        "barcode",
+        "token"
+      ]
+    },
+    "shortest_path": [
+      "start",
+      "cross",
+      "scan"
+    ],
+    "declared_witness": [
+      "start",
+      "cross",
+      "scan"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 12,
+    "reference_edges": 14
+  },
+  {
+    "id": "pfaab2a97ae",
+    "target": {
+      "kind": "state",
+      "expect": "not recorded or crossed",
+      "properties": [
+        "finish_line",
+        "invariant_0"
+      ],
+      "variables": [
+        "crossed",
+        "recorded"
+      ]
+    },
+    "shortest_path": [
+      "show_code"
+    ],
+    "declared_witness": [
+      "show_code"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 8,
+    "reference_edges": 9
+  },
+  {
+    "id": "p76e094f7e8",
+    "target": {
+      "kind": "state",
+      "expect": "starts <= 1",
+      "properties": [
+        "single_division",
+        "invariant_0"
+      ],
+      "variables": [
+        "starts"
+      ]
+    },
+    "shortest_path": [
+      "qualify",
+      "open_lane",
+      "check",
+      "final",
+      "final"
+    ],
+    "declared_witness": [
+      "qualify",
+      "open_lane",
+      "check",
+      "final",
+      "final"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 14,
+    "reference_edges": 13
+  },
+  {
+    "id": "paf1a68d292",
+    "target": {
+      "kind": "unreachable",
+      "properties": [
+        "amended_lane"
+      ],
+      "expect": "checked and list == 2",
+      "variables": [
+        "checked",
+        "list"
+      ]
+    },
+    "shortest_path": [],
+    "declared_witness": [],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 6,
+    "reference_edges": 5
+  },
+  {
+    "id": "p2427b33e03",
+    "target": {
+      "kind": "state",
+      "expect": "not medal or not protest or adjudicated",
+      "properties": [],
+      "variables": [
+        "adjudicated",
+        "medal",
+        "protest"
+      ]
+    },
+    "shortest_path": [
+      "post_places",
+      "protest",
+      "present"
+    ],
+    "declared_witness": [
+      "post_places",
+      "protest",
+      "present"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 7,
+    "reference_edges": 6
+  },
+  {
+    "id": "p27fa0db60d",
+    "target": {
+      "kind": "state",
+      "expect": "not settled or promo + cash == 4",
+      "properties": [
+        "balanced",
+        "invariant_0"
+      ],
+      "variables": [
+        "cash",
+        "promo",
+        "settled"
+      ]
+    },
+    "shortest_path": [
+      "open",
+      "apply_unit",
+      "tender"
+    ],
+    "declared_witness": [
+      "open",
+      "apply_unit",
+      "tender"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 10,
+    "reference_edges": 9
+  },
+  {
+    "id": "pb4c60b5451",
+    "target": {
+      "kind": "state",
+      "expect": "promo <= 2",
+      "properties": [],
+      "variables": [
+        "promo"
+      ]
+    },
+    "shortest_path": [
+      "open",
+      "apply_unit",
+      "apply_unit",
+      "apply_unit"
+    ],
+    "declared_witness": [
+      "open",
+      "apply_unit",
+      "apply_unit",
+      "apply_unit"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 13,
+    "reference_edges": 12
+  },
+  {
+    "id": "p0f16fe97ac",
+    "target": {
+      "kind": "permission",
+      "action": "send",
+      "expect": "settled",
+      "when": true,
+      "criterion": "precondition",
+      "properties": [
+        "ship_paid"
+      ],
+      "variables": [
+        "settled"
+      ]
+    },
+    "shortest_path": [
+      "open",
+      "send"
+    ],
+    "declared_witness": [
+      "open",
+      "send"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 13,
+    "reference_edges": 12
+  },
+  {
+    "id": "p6efb7a31cb",
+    "target": {
+      "kind": "state",
+      "expect": "donor + envelope + recipient + spent == 1",
+      "properties": [
+        "supply",
+        "invariant_0",
+        "voucher_transfer"
+      ],
+      "variables": [
+        "donor",
+        "envelope",
+        "recipient",
+        "spent"
+      ]
+    },
+    "shortest_path": [
+      "enclose",
+      "collect"
+    ],
+    "declared_witness": [
+      "enclose",
+      "collect"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 4,
+    "reference_edges": 4
+  },
+  {
+    "id": "p25f5b22c36",
+    "target": {
+      "kind": "state",
+      "expect": "donor + envelope + recipient + spent == 1",
+      "properties": [
+        "supply",
+        "invariant_0",
+        "voucher_transfer"
+      ],
+      "variables": [
+        "donor",
+        "envelope",
+        "recipient",
+        "spent"
+      ]
+    },
+    "shortest_path": [
+      "enclose",
+      "collect",
+      "redeem"
+    ],
+    "declared_witness": [
+      "enclose",
+      "collect",
+      "redeem"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 4,
+    "reference_edges": 4
+  },
+  {
+    "id": "peb0f67dad0",
+    "target": {
+      "kind": "transition",
+      "action": "return_order",
+      "expect": "post_reward == pre_reward - 3",
+      "when": true,
+      "properties": [
+        "reverse_points"
+      ],
+      "variables": [
+        "reward"
+      ]
+    },
+    "shortest_path": [
+      "buy",
+      "ship",
+      "vest",
+      "return_order"
+    ],
+    "declared_witness": [
+      "buy",
+      "ship",
+      "vest",
+      "return_order"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 6,
+    "reference_edges": 5
+  },
+  {
+    "id": "pea56cab25c",
+    "target": {
+      "kind": "deadlock",
+      "properties": [
+        "deadlock"
+      ],
+      "variables": []
+    },
+    "shortest_path": [
+      "buy",
+      "ship",
+      "vest",
+      "return_order"
+    ],
+    "declared_witness": [
+      "buy",
+      "ship",
+      "vest",
+      "return_order"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 5,
+    "reference_edges": 4
+  },
+  {
+    "id": "pe7ab30d0d9",
+    "target": {
+      "kind": "state",
+      "expect": "loyal or not (coupon and member_cut)",
+      "properties": [
+        "stacking",
+        "invariant_0"
+      ],
+      "variables": [
+        "coupon",
+        "loyal",
+        "member_cut"
+      ]
+    },
+    "shortest_path": [
+      "regular",
+      "coupon",
+      "member_cut"
+    ],
+    "declared_witness": [
+      "regular",
+      "coupon",
+      "member_cut"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 17,
+    "reference_edges": 17
+  },
+  {
+    "id": "p81dd823ff2",
+    "target": {
+      "kind": "unreachable",
+      "properties": [
+        "loyal_pair"
+      ],
+      "expect": "loyal and coupon and member_cut",
+      "variables": [
+        "coupon",
+        "loyal",
+        "member_cut"
+      ]
+    },
+    "shortest_path": [],
+    "declared_witness": [],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 7,
+    "reference_edges": 7
+  },
+  {
+    "id": "p1fdc1cac73",
+    "target": {
+      "kind": "state",
+      "expect": "spent <= 1",
+      "properties": [],
+      "variables": [
+        "spent"
+      ]
+    },
+    "shortest_path": [
+      "issue",
+      "expire",
+      "verify",
+      "replace",
+      "new_use",
+      "original_use"
+    ],
+    "declared_witness": [
+      "issue",
+      "expire",
+      "verify",
+      "replace",
+      "new_use",
+      "original_use"
+    ],
+    "all_single_clause_reversions_remove_target": true,
+    "clean_counterpart_clear": true,
+    "reference_states": 11,
+    "reference_edges": 10
+  }
+]

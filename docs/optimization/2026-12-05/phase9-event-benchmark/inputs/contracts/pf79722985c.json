@@ -1,0 +1,16 @@
+[
+  {
+    "id": "balanced",
+    "kind": "invariant",
+    "expect": "not settled or promo + cash == 4",
+    "source": "Every settled basket has four units of combined tender."
+  },
+  {
+    "id": "ship_paid",
+    "kind": "permission",
+    "action": "send",
+    "expect": "settled",
+    "criterion": "precondition",
+    "source": "Dispatch follows settlement."
+  }
+]

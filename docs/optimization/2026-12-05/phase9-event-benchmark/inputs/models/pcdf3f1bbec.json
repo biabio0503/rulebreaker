@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "badge": {
+      "type": "bool",
+      "initial": false
+    },
+    "delegate": {
+      "type": "bool",
+      "initial": false
+    },
+    "seated": {
+      "type": "bool",
+      "initial": false
+    },
+    "lost": {
+      "type": "bool",
+      "initial": false
+    },
+    "override": {
+      "type": "bool",
+      "initial": false
+    },
+    "closed": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "member_badge",
+      "guard": "not badge",
+      "effects": [
+        {
+          "set": "badge",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "desk_badge",
+      "guard": "not badge",
+      "effects": [
+        {
+          "set": "badge",
+          "value": true
+        },
+        {
+          "set": "delegate",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "sit",
+      "guard": "badge and not seated",
+      "effects": [
+        {
+          "set": "seated",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "report_tag",
+      "guard": "seated and not lost",
+      "effects": [
+        {
+          "set": "lost",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "override_tag",
+      "guard": "seated and lost",
+      "effects": [
+        {
+          "set": "override",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "guard": "lost",
+      "effects": [
+        {
+          "set": "closed",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "closed",
+  "invariants": [],
+  "obligations": []
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "bursary_cap",
+    "kind": "invariant",
+    "expect": "reward <= 2",
+    "source": "Replacement letters do not authorize another bursary."
+  },
+  {
+    "id": "one_replacement",
+    "kind": "transition",
+    "action": "replace",
+    "expect": "post_copies == 1",
+    "source": "A replacement request releases one new letter."
+  }
+]

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "captain": {
+      "type": "bool",
+      "initial": false
+    },
+    "starter": {
+      "type": "bool",
+      "initial": false
+    },
+    "withdrawn": {
+      "type": "bool",
+      "initial": false
+    },
+    "reserve": {
+      "type": "bool",
+      "initial": false
+    },
+    "locked": {
+      "type": "bool",
+      "initial": false
+    },
+    "racing": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "appoint",
+      "guard": "not captain",
+      "effects": [
+        {
+          "set": "captain",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "list_runner",
+      "guard": "captain and not starter",
+      "effects": [
+        {
+          "set": "starter",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "withdraw",
+      "guard": "starter and not locked and not withdrawn",
+      "effects": [
+        {
+          "set": "withdrawn",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "substitute",
+      "guard": "starter and not locked",
+      "effects": [
+        {
+          "set": "reserve",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "roll_call",
+      "guard": "starter and (not withdrawn or reserve)",
+      "effects": [
+        {
+          "set": "locked",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "guard": "locked",
+      "effects": [
+        {
+          "set": "racing",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "racing",
+  "invariants": [],
+  "obligations": []
+}

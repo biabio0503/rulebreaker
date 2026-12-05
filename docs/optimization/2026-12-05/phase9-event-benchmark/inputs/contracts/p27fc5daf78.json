@@ -1,0 +1,22 @@
+[
+  {
+    "id": "passport_holder",
+    "kind": "permission",
+    "action": "garden_visit",
+    "expect": "card",
+    "criterion": "precondition",
+    "source": "Only an issued passport collects garden stamps."
+  },
+  {
+    "id": "two_stations",
+    "kind": "invariant",
+    "expect": "not diploma or (garden and library)",
+    "source": "The diploma represents both stations."
+  },
+  {
+    "id": "can_finish",
+    "kind": "reachability",
+    "source": "There is a way to earn a diploma.",
+    "expect": "diploma"
+  }
+]

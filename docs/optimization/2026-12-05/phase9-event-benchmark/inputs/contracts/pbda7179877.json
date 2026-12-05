@@ -1,0 +1,14 @@
+[
+  {
+    "id": "sent_edition",
+    "kind": "invariant",
+    "expect": "sent == 0 or sent == sealed",
+    "source": "The panel receives exactly the frozen edition."
+  },
+  {
+    "id": "revised_entry",
+    "kind": "reachability",
+    "source": "A corrected submission can reach the panel.",
+    "expect": "sent == 2"
+  }
+]

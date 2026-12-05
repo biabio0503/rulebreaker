@@ -1,0 +1,15 @@
+[
+  {
+    "id": "credit_tariff",
+    "kind": "transition",
+    "action": "credit",
+    "expect": "post_reward == pre_reward + pre_session",
+    "source": "Practice earns one and leading earns two."
+  },
+  {
+    "id": "attendance_total",
+    "kind": "invariant",
+    "expect": "visits == round",
+    "source": "One completed round records one attendance."
+  }
+]

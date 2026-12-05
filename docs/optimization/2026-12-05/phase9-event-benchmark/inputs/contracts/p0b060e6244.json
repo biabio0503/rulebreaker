@@ -1,0 +1,14 @@
+[
+  {
+    "id": "seat_limit",
+    "kind": "invariant",
+    "expect": "seats <= 1",
+    "source": "Only one demonstration seat is released per timeslot."
+  },
+  {
+    "id": "wait_available",
+    "kind": "reachability",
+    "source": "It must be possible to join the waiting list once the seat is taken.",
+    "expect": "waiting"
+  }
+]

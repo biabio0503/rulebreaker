@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "provisional": {
+      "type": "bool",
+      "initial": false
+    },
+    "protest": {
+      "type": "bool",
+      "initial": false
+    },
+    "adjudicated": {
+      "type": "bool",
+      "initial": false
+    },
+    "medal": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "post_places",
+      "guard": "not provisional",
+      "effects": [
+        {
+          "set": "provisional",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "protest",
+      "guard": "provisional and not protest",
+      "effects": [
+        {
+          "set": "protest",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "adjudicate",
+      "guard": "protest and not adjudicated",
+      "effects": [
+        {
+          "set": "adjudicated",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "present",
+      "guard": "provisional",
+      "effects": [
+        {
+          "set": "medal",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "medal",
+  "invariants": [],
+  "obligations": []
+}

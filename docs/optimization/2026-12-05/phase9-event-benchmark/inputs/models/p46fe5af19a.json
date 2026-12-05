@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "version": {
+      "type": "int",
+      "min": 0,
+      "max": 3,
+      "initial": 0
+    },
+    "sealed": {
+      "type": "int",
+      "min": 0,
+      "max": 3,
+      "initial": 0
+    },
+    "sent": {
+      "type": "int",
+      "min": 0,
+      "max": 3,
+      "initial": 0
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "draft",
+      "guard": "version == 0",
+      "effects": [
+        {
+          "set": "version",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "revise",
+      "guard": "version == 1 and sealed == 0",
+      "effects": [
+        {
+          "set": "version",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "freeze",
+      "guard": "version > 0 and sealed == 0",
+      "effects": [
+        {
+          "set": "sealed",
+          "value": "version"
+        }
+      ]
+    },
+    {
+      "id": "dispatch",
+      "guard": "sealed > 0",
+      "effects": [
+        {
+          "set": "sent",
+          "value": "sealed"
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "sent > 0",
+  "invariants": [
+    "sent == 0 or sent == sealed"
+  ],
+  "obligations": []
+}

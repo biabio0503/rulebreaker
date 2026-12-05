@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "ordered": {
+      "type": "bool",
+      "initial": false
+    },
+    "sent": {
+      "type": "bool",
+      "initial": false
+    },
+    "vested": {
+      "type": "bool",
+      "initial": false
+    },
+    "returned": {
+      "type": "bool",
+      "initial": false
+    },
+    "receipt": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "buy",
+      "guard": "not ordered",
+      "effects": [
+        {
+          "set": "ordered",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "ship",
+      "guard": "ordered and not sent",
+      "effects": [
+        {
+          "set": "sent",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "vest",
+      "guard": "sent and not vested",
+      "effects": [
+        {
+          "set": "vested",
+          "value": true
+        },
+        {
+          "add_reward": 3
+        }
+      ]
+    },
+    {
+      "id": "return_order",
+      "guard": "vested and not returned",
+      "effects": [
+        {
+          "set": "returned",
+          "value": true
+        },
+        {
+          "add_reward": -1
+        }
+      ]
+    },
+    {
+      "id": "receipt",
+      "guard": "returned",
+      "effects": [
+        {
+          "set": "receipt",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "receipt",
+  "invariants": [],
+  "obligations": []
+}

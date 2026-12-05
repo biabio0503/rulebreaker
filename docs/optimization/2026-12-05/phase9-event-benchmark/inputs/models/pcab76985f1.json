@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "registered": {
+      "type": "bool",
+      "initial": false
+    },
+    "invited": {
+      "type": "bool",
+      "initial": false
+    },
+    "drawn": {
+      "type": "bool",
+      "initial": false
+    },
+    "ticket": {
+      "type": "bool",
+      "initial": false
+    },
+    "inside": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "register",
+      "guard": "not registered",
+      "effects": [
+        {
+          "set": "registered",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "present_invite",
+      "guard": "not registered",
+      "effects": [
+        {
+          "set": "registered",
+          "value": true
+        },
+        {
+          "set": "invited",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "draw",
+      "guard": "registered and not drawn",
+      "effects": [
+        {
+          "set": "drawn",
+          "value": true
+        },
+        {
+          "set": "ticket",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "enter",
+      "guard": "registered and (ticket or invited)",
+      "effects": [
+        {
+          "set": "inside",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "inside",
+  "invariants": [],
+  "obligations": []
+}

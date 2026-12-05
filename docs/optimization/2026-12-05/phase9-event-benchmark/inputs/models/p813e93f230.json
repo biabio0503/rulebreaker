@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "key": {
+      "type": "bool",
+      "initial": true
+    },
+    "returned": {
+      "type": "bool",
+      "initial": false
+    },
+    "receipt": {
+      "type": "bool",
+      "initial": false
+    },
+    "cleared": {
+      "type": "bool",
+      "initial": false
+    },
+    "settled": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "return_key",
+      "guard": "key",
+      "effects": [
+        {
+          "set": "key",
+          "value": false
+        },
+        {
+          "set": "returned",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "receipt",
+      "guard": "returned and not receipt",
+      "effects": [
+        {
+          "set": "receipt",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "guard": "receipt and not cleared",
+      "effects": [
+        {
+          "set": "cleared",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "settle",
+      "guard": "cleared and key",
+      "effects": [
+        {
+          "set": "settled",
+          "value": true
+        },
+        {
+          "add_reward": 2
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "settled",
+  "invariants": [],
+  "obligations": []
+}

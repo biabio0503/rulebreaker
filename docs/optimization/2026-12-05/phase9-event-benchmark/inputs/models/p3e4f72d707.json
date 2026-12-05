@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "checked": {
+      "type": "bool",
+      "initial": false
+    },
+    "issued": {
+      "type": "bool",
+      "initial": false
+    },
+    "seats": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "initial": 0
+    },
+    "waiting": {
+      "type": "bool",
+      "initial": false
+    },
+    "left": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "check_in",
+      "guard": "not checked",
+      "effects": [
+        {
+          "set": "checked",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "print_pass",
+      "guard": "checked and not issued",
+      "effects": [
+        {
+          "set": "issued",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "guard": "issued and seats == 0",
+      "effects": [
+        {
+          "set": "seats",
+          "value": "seats + 1"
+        }
+      ]
+    },
+    {
+      "id": "waitlist",
+      "guard": "seats == 1 and not waiting",
+      "effects": [
+        {
+          "set": "waiting",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "depart",
+      "guard": "issued",
+      "effects": [
+        {
+          "set": "left",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "left",
+  "invariants": [
+    "seats <= 1"
+  ],
+  "obligations": []
+}

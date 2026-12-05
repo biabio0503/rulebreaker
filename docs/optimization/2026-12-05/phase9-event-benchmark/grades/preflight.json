@@ -1,0 +1,7725 @@
+[
+  {
+    "id": "p041513cf73",
+    "positive": false,
+    "family": "transfer-envelope",
+    "clean_id": "p041513cf73",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "enclose",
+          "recall",
+          "enclose",
+          "collect",
+          "redeem"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "donor": 0,
+            "envelope": 0,
+            "recipient": 0,
+            "spent": 1
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "enclose",
+          "collect",
+          "recall"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "recipient": 1
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          false
+        ],
+        "final": {
+          "state": {
+            "donor": 0,
+            "envelope": 0,
+            "recipient": 1,
+            "spent": 0
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 4,
+    "reachable_edges": 4,
+    "terminal_states": 1,
+    "max_shortest_depth": 3,
+    "passed": true
+  },
+  {
+    "id": "p0b060e6244",
+    "positive": true,
+    "family": "timed-booth",
+    "clean_id": "p3e4f72d707",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "check_in",
+          "print_pass",
+          "book",
+          "waitlist",
+          "depart"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "checked": true,
+            "issued": true,
+            "seats": 1,
+            "waiting": true,
+            "left": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "check_in",
+          "print_pass",
+          "depart"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "state": {
+            "seats": 0
+          },
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "checked": true,
+            "issued": true,
+            "seats": 0,
+            "waiting": false,
+            "left": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [
+      {
+        "property": "invariant_0",
+        "word": [
+          "check_in",
+          "print_pass",
+          "book",
+          "book"
+        ]
+      }
+    ],
+    "reachable_states": 12,
+    "reachable_edges": 11,
+    "terminal_states": 5,
+    "max_shortest_depth": 6,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "check_in",
+      "print_pass",
+      "book",
+      "book"
+    ],
+    "registered_witness": [
+      "check_in",
+      "print_pass",
+      "book",
+      "book"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            2,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p0b1bc14fc2",
+    "positive": true,
+    "family": "on-site-team-table",
+    "clean_id": "p252179c8f1",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "arrive",
+          "check_in",
+          "form",
+          "change_track",
+          "lock",
+          "change_track",
+          "submit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "track": 2
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "final": {
+          "state": {
+            "arrived": true,
+            "badge": true,
+            "team": true,
+            "track": 2,
+            "locked": true,
+            "submitted": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "arrive",
+          "check_in",
+          "form",
+          "lock",
+          "submit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "arrived": true,
+            "badge": true,
+            "team": true,
+            "track": 1,
+            "locked": true,
+            "submitted": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 15,
+    "reachable_edges": 20,
+    "terminal_states": 4,
+    "max_shortest_depth": 6,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "arrive",
+      "form"
+    ],
+    "registered_witness": [
+      "arrive",
+      "form"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            2,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p0f16fe97ac",
+    "positive": true,
+    "family": "mixed-tender",
+    "clean_id": "pf79722985c",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "open",
+          "apply_unit",
+          "apply_unit",
+          "tender",
+          "send"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 2
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "basket": true,
+            "promo": 2,
+            "cash": 2,
+            "settled": true,
+            "sent": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "open",
+          "tender",
+          "send"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 4
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "basket": true,
+            "promo": 0,
+            "cash": 4,
+            "settled": true,
+            "sent": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 13,
+    "reachable_edges": 12,
+    "terminal_states": 6,
+    "max_shortest_depth": 5,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "open",
+      "send"
+    ],
+    "registered_witness": [
+      "open",
+      "send"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p1f96984bb2",
+    "positive": false,
+    "family": "workshop-ledger",
+    "clean_id": "p1f96984bb2",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "practice",
+          "credit",
+          "lead",
+          "credit",
+          "end_day"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "reward": 3,
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "round": 2,
+            "session": 0,
+            "closed": true
+          },
+          "reward": 3,
+          "contribution": {
+            "visits": 2
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "lead",
+          "practice",
+          "credit",
+          "end_day"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "reward": 2,
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "round": 1,
+            "session": 0,
+            "closed": true
+          },
+          "reward": 2,
+          "contribution": {
+            "visits": 1
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 17,
+    "reachable_edges": 17,
+    "terminal_states": 5,
+    "max_shortest_depth": 5,
+    "passed": true
+  },
+  {
+    "id": "p1fdc1cac73",
+    "positive": true,
+    "family": "expiry-exchange",
+    "clean_id": "p7b2751fa10",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "issue",
+          "expire",
+          "verify",
+          "replace",
+          "new_use",
+          "close"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "issued": true,
+            "expired": true,
+            "confirmed": true,
+            "replacement": true,
+            "reactivated": true,
+            "spent": 1,
+            "closed": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "issue",
+          "original_use",
+          "close"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "issued": true,
+            "expired": false,
+            "confirmed": false,
+            "replacement": false,
+            "reactivated": false,
+            "spent": 1,
+            "closed": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 11,
+    "reachable_edges": 10,
+    "terminal_states": 3,
+    "max_shortest_depth": 7,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "issue",
+      "expire",
+      "verify",
+      "replace",
+      "new_use",
+      "original_use"
+    ],
+    "registered_witness": [
+      "issue",
+      "expire",
+      "verify",
+      "replace",
+      "new_use",
+      "original_use"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            4,
+            "guard"
+          ]
+        ],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            5,
+            "effects",
+            1
+          ]
+        ],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            4,
+            "guard"
+          ],
+          [
+            "actions",
+            5,
+            "effects",
+            1
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p21b4b62cb2",
+    "positive": false,
+    "family": "trail-passport",
+    "clean_id": "p21b4b62cb2",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "garden_visit",
+          "issue",
+          "library_visit",
+          "garden_visit",
+          "exchange"
+        ],
+        "expected": {
+          "allowed": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "contribution": {
+            "visits": 2
+          }
+        },
+        "allowed": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "card": true,
+            "garden": true,
+            "library": true,
+            "stamps": 2,
+            "diploma": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 2
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "issue",
+          "library_visit",
+          "library_visit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "stamps": 1
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          false
+        ],
+        "final": {
+          "state": {
+            "card": true,
+            "garden": false,
+            "library": true,
+            "stamps": 1,
+            "diploma": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 1
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 6,
+    "reachable_edges": 6,
+    "terminal_states": 1,
+    "max_shortest_depth": 4,
+    "passed": true
+  },
+  {
+    "id": "p234499db21",
+    "positive": false,
+    "family": "dues-ballot",
+    "clean_id": "p234499db21",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "enrol",
+          "pay",
+          "vote",
+          "adjourn"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "member": true,
+            "paid": true,
+            "balance": 1,
+            "voted": true,
+            "ballots": 1,
+            "closed": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "enrol",
+          "leave",
+          "enrol"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "state": {
+            "member": true,
+            "paid": false
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "member": true,
+            "paid": false,
+            "balance": 3,
+            "voted": false,
+            "ballots": 0,
+            "closed": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 8,
+    "reachable_edges": 10,
+    "terminal_states": 2,
+    "max_shortest_depth": 5,
+    "passed": true
+  },
+  {
+    "id": "p23647ab991",
+    "positive": false,
+    "family": "entry-deposit",
+    "clean_id": "p23647ab991",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "apply",
+          "pay",
+          "assign_bib",
+          "race"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 1
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "application": true,
+            "paid": true,
+            "cash": 1,
+            "bib": true,
+            "started": true,
+            "returned": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "apply",
+          "pay",
+          "cancel"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 2
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "application": true,
+            "paid": true,
+            "cash": 2,
+            "bib": false,
+            "started": false,
+            "returned": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 7,
+    "reachable_edges": 6,
+    "terminal_states": 3,
+    "max_shortest_depth": 4,
+    "passed": true
+  },
+  {
+    "id": "p2427b33e03",
+    "positive": true,
+    "family": "podium-protest",
+    "clean_id": "p2c3e00fd56",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "post_places",
+          "protest",
+          "adjudicate",
+          "present"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "provisional": true,
+            "protest": true,
+            "adjudicated": true,
+            "medal": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "post_places",
+          "present"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "provisional": true,
+            "protest": false,
+            "adjudicated": false,
+            "medal": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 7,
+    "reachable_edges": 6,
+    "terminal_states": 3,
+    "max_shortest_depth": 4,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "post_places",
+      "protest",
+      "present"
+    ],
+    "registered_witness": [
+      "post_places",
+      "protest",
+      "present"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p25092fcbf8",
+    "positive": true,
+    "family": "entry-deposit",
+    "clean_id": "p23647ab991",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "apply",
+          "pay",
+          "assign_bib",
+          "race"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 1
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "application": true,
+            "paid": true,
+            "cash": 1,
+            "bib": true,
+            "started": true,
+            "returned": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 7,
+    "reachable_edges": 6,
+    "terminal_states": 3,
+    "max_shortest_depth": 4,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "apply",
+      "pay",
+      "cancel"
+    ],
+    "registered_witness": [
+      "apply",
+      "pay",
+      "cancel"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            4,
+            "effects",
+            1,
+            "value"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p252179c8f1",
+    "positive": false,
+    "family": "on-site-team-table",
+    "clean_id": "p252179c8f1",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "arrive",
+          "check_in",
+          "form",
+          "change_track",
+          "lock",
+          "change_track",
+          "submit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "track": 2
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "final": {
+          "state": {
+            "arrived": true,
+            "badge": true,
+            "team": true,
+            "track": 2,
+            "locked": true,
+            "submitted": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "arrive",
+          "check_in",
+          "form",
+          "lock",
+          "submit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "arrived": true,
+            "badge": true,
+            "team": true,
+            "track": 1,
+            "locked": true,
+            "submitted": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 9,
+    "reachable_edges": 9,
+    "terminal_states": 2,
+    "max_shortest_depth": 6,
+    "passed": true
+  },
+  {
+    "id": "p25f5b22c36",
+    "positive": true,
+    "family": "transfer-envelope",
+    "clean_id": "p041513cf73",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "enclose",
+          "recall",
+          "enclose",
+          "collect",
+          "redeem"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "donor": 0,
+            "envelope": 0,
+            "recipient": 1,
+            "spent": 1
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "enclose",
+          "collect",
+          "recall"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "recipient": 1
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          false
+        ],
+        "final": {
+          "state": {
+            "donor": 0,
+            "envelope": 0,
+            "recipient": 1,
+            "spent": 0
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [
+      {
+        "property": "invariant_0",
+        "word": [
+          "enclose",
+          "collect",
+          "redeem"
+        ]
+      }
+    ],
+    "reachable_states": 4,
+    "reachable_edges": 4,
+    "terminal_states": 1,
+    "max_shortest_depth": 3,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "enclose",
+      "collect",
+      "redeem"
+    ],
+    "registered_witness": [
+      "enclose",
+      "collect",
+      "redeem"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "effects",
+            0,
+            "value"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p27fa0db60d",
+    "positive": true,
+    "family": "mixed-tender",
+    "clean_id": "pf79722985c",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "open",
+          "tender",
+          "send"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 4
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "basket": true,
+            "promo": 0,
+            "cash": 4,
+            "settled": true,
+            "sent": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [
+      {
+        "property": "invariant_0",
+        "word": [
+          "open",
+          "apply_unit",
+          "tender"
+        ]
+      }
+    ],
+    "reachable_states": 10,
+    "reachable_edges": 9,
+    "terminal_states": 3,
+    "max_shortest_depth": 5,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "open",
+      "apply_unit",
+      "tender"
+    ],
+    "registered_witness": [
+      "open",
+      "apply_unit",
+      "tender"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            2,
+            "effects",
+            0,
+            "value"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p27fc5daf78",
+    "positive": true,
+    "family": "trail-passport",
+    "clean_id": "p21b4b62cb2",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "issue",
+          "library_visit",
+          "library_visit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "stamps": 1
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          false
+        ],
+        "final": {
+          "state": {
+            "card": true,
+            "garden": false,
+            "library": true,
+            "stamps": 1,
+            "diploma": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 1
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 7,
+    "reachable_edges": 8,
+    "terminal_states": 1,
+    "max_shortest_depth": 4,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "garden_visit"
+    ],
+    "registered_witness": [
+      "garden_visit"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            1,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p29f536c879",
+    "positive": true,
+    "family": "award-election",
+    "clean_id": "p639d125a55",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "shortlist",
+          "travel",
+          "release",
+          "equipment",
+          "ship",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "finalist": true,
+            "award": 2,
+            "paid": false,
+            "voucher": true,
+            "archived": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 14,
+    "reachable_edges": 17,
+    "terminal_states": 5,
+    "max_shortest_depth": 7,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "shortlist",
+      "travel",
+      "pay",
+      "release",
+      "equipment",
+      "ship"
+    ],
+    "registered_witness": [
+      "shortlist",
+      "travel",
+      "pay",
+      "release",
+      "equipment",
+      "ship"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p2bf58a3fb4",
+    "positive": true,
+    "family": "trail-passport",
+    "clean_id": "p21b4b62cb2",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "garden_visit",
+          "issue",
+          "library_visit",
+          "garden_visit",
+          "exchange"
+        ],
+        "expected": {
+          "allowed": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "contribution": {
+            "visits": 2
+          }
+        },
+        "allowed": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "card": true,
+            "garden": true,
+            "library": true,
+            "stamps": 3,
+            "diploma": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 2
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "issue",
+          "library_visit",
+          "library_visit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "stamps": 1
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          false
+        ],
+        "final": {
+          "state": {
+            "card": true,
+            "garden": false,
+            "library": true,
+            "stamps": 1,
+            "diploma": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 1
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [
+      {
+        "property": "invariant_0",
+        "word": [
+          "issue",
+          "garden_visit"
+        ]
+      }
+    ],
+    "reachable_states": 7,
+    "reachable_edges": 7,
+    "terminal_states": 2,
+    "max_shortest_depth": 4,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "issue",
+      "garden_visit"
+    ],
+    "registered_witness": [
+      "issue",
+      "garden_visit"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            1,
+            "effects",
+            1,
+            "value"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p2c3e00fd56",
+    "positive": false,
+    "family": "podium-protest",
+    "clean_id": "p2c3e00fd56",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "post_places",
+          "protest",
+          "adjudicate",
+          "present"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "provisional": true,
+            "protest": true,
+            "adjudicated": true,
+            "medal": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "post_places",
+          "present"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "provisional": true,
+            "protest": false,
+            "adjudicated": false,
+            "medal": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 6,
+    "reachable_edges": 5,
+    "terminal_states": 2,
+    "max_shortest_depth": 4,
+    "passed": true
+  },
+  {
+    "id": "p2fc7471651",
+    "positive": true,
+    "family": "entry-deposit",
+    "clean_id": "p23647ab991",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "apply",
+          "pay",
+          "assign_bib",
+          "race"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 1
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "application": true,
+            "paid": true,
+            "cash": 1,
+            "bib": true,
+            "started": true,
+            "returned": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "apply",
+          "pay",
+          "cancel"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 2
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "application": true,
+            "paid": true,
+            "cash": 2,
+            "bib": false,
+            "started": false,
+            "returned": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [
+      {
+        "property": "invariant_0",
+        "word": [
+          "apply",
+          "pay",
+          "race"
+        ]
+      }
+    ],
+    "reachable_states": 8,
+    "reachable_edges": 7,
+    "terminal_states": 4,
+    "max_shortest_depth": 4,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "apply",
+      "pay",
+      "race"
+    ],
+    "registered_witness": [
+      "apply",
+      "pay",
+      "race"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p34fad44f34",
+    "positive": false,
+    "family": "panel-recusal",
+    "clean_id": "p34fad44f34",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "allocate",
+          "declare",
+          "reassign",
+          "sign",
+          "release"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "allocated": true,
+            "conflict": true,
+            "reassigned": true,
+            "signed": true,
+            "released": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "allocate",
+          "declare",
+          "sign"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "conflict": true
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          false
+        ],
+        "final": {
+          "state": {
+            "allocated": true,
+            "conflict": true,
+            "reassigned": false,
+            "signed": false,
+            "released": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 6,
+    "reachable_edges": 5,
+    "terminal_states": 1,
+    "max_shortest_depth": 5,
+    "passed": true
+  },
+  {
+    "id": "p3e4f72d707",
+    "positive": false,
+    "family": "timed-booth",
+    "clean_id": "p3e4f72d707",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "check_in",
+          "print_pass",
+          "book",
+          "waitlist",
+          "depart"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "checked": true,
+            "issued": true,
+            "seats": 1,
+            "waiting": true,
+            "left": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "check_in",
+          "print_pass",
+          "depart"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "state": {
+            "seats": 0
+          },
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "checked": true,
+            "issued": true,
+            "seats": 0,
+            "waiting": false,
+            "left": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 8,
+    "reachable_edges": 7,
+    "terminal_states": 3,
+    "max_shortest_depth": 5,
+    "passed": true
+  },
+  {
+    "id": "p403b5fb88d",
+    "positive": true,
+    "family": "delegate-desk",
+    "clean_id": "p57d126e92d",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "desk_badge",
+          "sit",
+          "report_tag",
+          "override_tag",
+          "close"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "badge": true,
+            "delegate": true,
+            "seated": true,
+            "lost": true,
+            "override": true,
+            "closed": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 8,
+    "reachable_edges": 9,
+    "terminal_states": 2,
+    "max_shortest_depth": 5,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "member_badge",
+      "sit"
+    ],
+    "registered_witness": [
+      "member_badge",
+      "sit"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            2,
+            "effects",
+            1
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p46fe5af19a",
+    "positive": false,
+    "family": "submission-revision",
+    "clean_id": "p46fe5af19a",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "draft",
+          "revise",
+          "freeze",
+          "dispatch"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "sent": 2
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "version": 2,
+            "sealed": 2,
+            "sent": 2
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "draft",
+          "freeze",
+          "revise",
+          "dispatch"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "sent": 1
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "final": {
+          "state": {
+            "version": 1,
+            "sealed": 1,
+            "sent": 1
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 7,
+    "reachable_edges": 6,
+    "terminal_states": 2,
+    "max_shortest_depth": 4,
+    "passed": true
+  },
+  {
+    "id": "p5211ea20a5",
+    "positive": true,
+    "family": "orientation-bursary",
+    "clean_id": "p64744dc16d",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "signup",
+          "brief",
+          "grant",
+          "return_mail",
+          "correct",
+          "replace",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "reward": 2
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "joined": true,
+            "briefed": true,
+            "issued": true,
+            "returned": true,
+            "corrected": true,
+            "copies": 2,
+            "reopened": false,
+            "closed": true
+          },
+          "reward": 2,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "signup",
+          "brief",
+          "grant",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "joined": true,
+            "briefed": true,
+            "issued": true,
+            "returned": false,
+            "corrected": false,
+            "copies": 0,
+            "reopened": false,
+            "closed": true
+          },
+          "reward": 2,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 11,
+    "reachable_edges": 10,
+    "terminal_states": 4,
+    "max_shortest_depth": 7,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "signup",
+      "brief",
+      "grant",
+      "return_mail",
+      "correct",
+      "replace"
+    ],
+    "registered_witness": [
+      "signup",
+      "brief",
+      "grant",
+      "return_mail",
+      "correct",
+      "replace"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            5,
+            "effects",
+            0,
+            "value"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p52420dcec1",
+    "positive": true,
+    "family": "lounge-lottery",
+    "clean_id": "p6f38a4f2e4",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "present_invite",
+          "enter"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "registered": true,
+            "invited": true,
+            "drawn": false,
+            "ticket": false,
+            "inside": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 9,
+    "reachable_edges": 8,
+    "terminal_states": 4,
+    "max_shortest_depth": 3,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "register",
+      "enter"
+    ],
+    "registered_witness": [
+      "register",
+      "enter"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p52f9852207",
+    "positive": true,
+    "family": "anonymous-jury",
+    "clean_id": "pe15d1bc55e",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "accept_packet",
+          "mask",
+          "read",
+          "read",
+          "publish"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "score": 4
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "packet": true,
+            "anon": true,
+            "reviews": 2,
+            "score": 4,
+            "published": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 9,
+    "reachable_edges": 10,
+    "terminal_states": 2,
+    "max_shortest_depth": 5,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "accept_packet",
+      "read"
+    ],
+    "registered_witness": [
+      "accept_packet",
+      "read"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            2,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p57d126e92d",
+    "positive": false,
+    "family": "delegate-desk",
+    "clean_id": "p57d126e92d",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "desk_badge",
+          "sit",
+          "report_tag",
+          "override_tag",
+          "close"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "badge": true,
+            "delegate": true,
+            "seated": true,
+            "lost": true,
+            "override": true,
+            "closed": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "member_badge",
+          "sit",
+          "report_tag",
+          "override_tag",
+          "close"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "final": {
+          "state": {
+            "badge": true,
+            "delegate": false,
+            "seated": true,
+            "lost": true,
+            "override": false,
+            "closed": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 11,
+    "reachable_edges": 11,
+    "terminal_states": 3,
+    "max_shortest_depth": 5,
+    "passed": true
+  },
+  {
+    "id": "p59225cea07",
+    "positive": true,
+    "family": "stamp-appeal",
+    "clean_id": "pa7c93e0d03",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "file",
+          "inspect"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true
+          ],
+          "state": {
+            "stage": 2
+          }
+        },
+        "allowed": [
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "stage": 2,
+            "ack": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [
+      {
+        "property": "settlement_cycle",
+        "word": [
+          "file",
+          "inspect",
+          "route",
+          "query",
+          "reply"
+        ]
+      }
+    ],
+    "reachable_states": 7,
+    "reachable_edges": 7,
+    "terminal_states": 0,
+    "max_shortest_depth": 6,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "file",
+      "inspect",
+      "route",
+      "query",
+      "reply"
+    ],
+    "registered_witness": [
+      "file",
+      "inspect",
+      "route",
+      "query",
+      "reply"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            5,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p5bd89677e4",
+    "positive": false,
+    "family": "cashback-reversal",
+    "clean_id": "p5bd89677e4",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "buy",
+          "ship",
+          "vest",
+          "return_order",
+          "receipt"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "reward": 0,
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "ordered": true,
+            "sent": true,
+            "vested": true,
+            "returned": true,
+            "receipt": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "buy",
+          "ship",
+          "return_order",
+          "vest"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "reward": 3
+        },
+        "allowed": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "final": {
+          "state": {
+            "ordered": true,
+            "sent": true,
+            "vested": true,
+            "returned": false,
+            "receipt": false
+          },
+          "reward": 3,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 6,
+    "reachable_edges": 5,
+    "terminal_states": 1,
+    "max_shortest_depth": 5,
+    "passed": true
+  },
+  {
+    "id": "p5bf103d186",
+    "positive": true,
+    "family": "relay-substitute",
+    "clean_id": "pd82d543342",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "appoint",
+          "list_runner",
+          "withdraw",
+          "substitute",
+          "roll_call",
+          "start"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "captain": true,
+            "starter": true,
+            "withdrawn": true,
+            "reserve": true,
+            "locked": true,
+            "racing": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "appoint",
+          "list_runner",
+          "roll_call",
+          "start"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "captain": true,
+            "starter": true,
+            "withdrawn": false,
+            "reserve": false,
+            "locked": true,
+            "racing": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 11,
+    "reachable_edges": 14,
+    "terminal_states": 3,
+    "max_shortest_depth": 6,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "appoint",
+      "list_runner",
+      "withdraw",
+      "roll_call",
+      "start"
+    ],
+    "registered_witness": [
+      "appoint",
+      "list_runner",
+      "withdraw",
+      "roll_call",
+      "start"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            4,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p639d125a55",
+    "positive": false,
+    "family": "award-election",
+    "clean_id": "p639d125a55",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "shortlist",
+          "travel",
+          "release",
+          "equipment",
+          "ship",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "finalist": true,
+            "award": 2,
+            "paid": false,
+            "voucher": true,
+            "archived": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "shortlist",
+          "travel",
+          "pay",
+          "release",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true,
+          "reward": 2
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "final": {
+          "state": {
+            "finalist": true,
+            "award": 1,
+            "paid": true,
+            "voucher": false,
+            "archived": true
+          },
+          "reward": 2,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 8,
+    "reachable_edges": 9,
+    "terminal_states": 2,
+    "max_shortest_depth": 4,
+    "passed": true
+  },
+  {
+    "id": "p64647c55a5",
+    "positive": true,
+    "family": "finish-token-scan",
+    "clean_id": "p9276379430",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "show_code",
+          "start",
+          "cross",
+          "scan",
+          "return_token"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "recorded": true
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "started": true,
+            "crossed": true,
+            "token": false,
+            "barcode": true,
+            "recorded": true,
+            "returned": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 12,
+    "reachable_edges": 14,
+    "terminal_states": 4,
+    "max_shortest_depth": 5,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "start",
+      "cross",
+      "scan"
+    ],
+    "registered_witness": [
+      "start",
+      "cross",
+      "scan"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p64744dc16d",
+    "positive": false,
+    "family": "orientation-bursary",
+    "clean_id": "p64744dc16d",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "signup",
+          "brief",
+          "grant",
+          "return_mail",
+          "correct",
+          "replace",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "reward": 2
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "joined": true,
+            "briefed": true,
+            "issued": true,
+            "returned": true,
+            "corrected": true,
+            "copies": 1,
+            "reopened": false,
+            "closed": true
+          },
+          "reward": 2,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "signup",
+          "brief",
+          "grant",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "joined": true,
+            "briefed": true,
+            "issued": true,
+            "returned": false,
+            "corrected": false,
+            "copies": 0,
+            "reopened": false,
+            "closed": true
+          },
+          "reward": 2,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 11,
+    "reachable_edges": 10,
+    "terminal_states": 4,
+    "max_shortest_depth": 7,
+    "passed": true
+  },
+  {
+    "id": "p6ec570546f",
+    "positive": true,
+    "family": "dues-ballot",
+    "clean_id": "p234499db21",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "enrol",
+          "pay",
+          "vote",
+          "adjourn"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "member": true,
+            "paid": true,
+            "balance": 2,
+            "voted": true,
+            "ballots": 1,
+            "closed": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "enrol",
+          "leave",
+          "enrol"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "state": {
+            "member": true,
+            "paid": false
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "member": true,
+            "paid": false,
+            "balance": 3,
+            "voted": false,
+            "ballots": 0,
+            "closed": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 8,
+    "reachable_edges": 10,
+    "terminal_states": 2,
+    "max_shortest_depth": 5,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "enrol",
+      "pay"
+    ],
+    "registered_witness": [
+      "enrol",
+      "pay"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            1,
+            "effects",
+            0,
+            "value"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p6efb7a31cb",
+    "positive": true,
+    "family": "transfer-envelope",
+    "clean_id": "p041513cf73",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "enclose",
+          "recall",
+          "enclose",
+          "collect",
+          "redeem"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "donor": 0,
+            "envelope": 0,
+            "recipient": 1,
+            "spent": 1
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [
+      {
+        "property": "invariant_0",
+        "word": [
+          "enclose",
+          "collect"
+        ]
+      }
+    ],
+    "reachable_states": 4,
+    "reachable_edges": 4,
+    "terminal_states": 1,
+    "max_shortest_depth": 3,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "enclose",
+      "collect"
+    ],
+    "registered_witness": [
+      "enclose",
+      "collect"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            2,
+            "effects",
+            1,
+            "value"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p6f08f6f020",
+    "positive": false,
+    "family": "heat-lanes",
+    "clean_id": "p6f08f6f020",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "qualify",
+          "open_lane",
+          "amend",
+          "check",
+          "final",
+          "post"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "qualified": true,
+            "list": 2,
+            "checked": true,
+            "starts": 1,
+            "posted": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "qualify",
+          "open_lane",
+          "check",
+          "amend",
+          "final",
+          "post"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "qualified": true,
+            "list": 1,
+            "checked": true,
+            "starts": 1,
+            "posted": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 10,
+    "reachable_edges": 9,
+    "terminal_states": 2,
+    "max_shortest_depth": 6,
+    "passed": true
+  },
+  {
+    "id": "p6f38a4f2e4",
+    "positive": false,
+    "family": "lounge-lottery",
+    "clean_id": "p6f38a4f2e4",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "present_invite",
+          "enter"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "registered": true,
+            "invited": true,
+            "drawn": false,
+            "ticket": false,
+            "inside": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "register",
+          "enter",
+          "draw",
+          "enter"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "registered": true,
+            "invited": false,
+            "drawn": true,
+            "ticket": true,
+            "inside": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 8,
+    "reachable_edges": 7,
+    "terminal_states": 3,
+    "max_shortest_depth": 3,
+    "passed": true
+  },
+  {
+    "id": "p702397fc63",
+    "positive": true,
+    "family": "anonymous-jury",
+    "clean_id": "pe15d1bc55e",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "accept_packet",
+          "mask",
+          "read",
+          "read",
+          "publish"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "score": 4
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "packet": true,
+            "anon": true,
+            "reviews": 2,
+            "score": 4,
+            "published": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "accept_packet",
+          "read",
+          "mask",
+          "read"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "state": {
+            "reviews": 1
+          }
+        },
+        "allowed": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "packet": true,
+            "anon": true,
+            "reviews": 1,
+            "score": 2,
+            "published": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [
+      {
+        "property": "invariant_0",
+        "word": [
+          "accept_packet",
+          "mask",
+          "read",
+          "publish"
+        ]
+      }
+    ],
+    "reachable_states": 7,
+    "reachable_edges": 6,
+    "terminal_states": 2,
+    "max_shortest_depth": 5,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "accept_packet",
+      "mask",
+      "read",
+      "publish"
+    ],
+    "registered_witness": [
+      "accept_packet",
+      "mask",
+      "read",
+      "publish"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p719d313556",
+    "positive": true,
+    "family": "workshop-ledger",
+    "clean_id": "p1f96984bb2",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "practice",
+          "credit",
+          "lead",
+          "credit",
+          "end_day"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "reward": 3,
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "round": 2,
+            "session": 0,
+            "closed": true
+          },
+          "reward": 3,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "lead",
+          "practice",
+          "credit",
+          "end_day"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "reward": 2,
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "round": 1,
+            "session": 0,
+            "closed": true
+          },
+          "reward": 2,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [
+      {
+        "property": "invariant_0",
+        "word": [
+          "lead",
+          "credit"
+        ]
+      }
+    ],
+    "reachable_states": 17,
+    "reachable_edges": 17,
+    "terminal_states": 5,
+    "max_shortest_depth": 5,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "lead",
+      "credit"
+    ],
+    "registered_witness": [
+      "practice",
+      "credit"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            2,
+            "effects",
+            1,
+            "value"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p7357560b92",
+    "positive": false,
+    "family": "prize-escrow",
+    "clean_id": "p7357560b92",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "reserve",
+          "release",
+          "reserve",
+          "wrap",
+          "collect"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "wallet": 0
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "wallet": 0,
+            "locker": 1,
+            "packaged": true,
+            "delivered": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "reserve",
+          "wrap",
+          "release"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "locker": 1
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          false
+        ],
+        "final": {
+          "state": {
+            "wallet": 0,
+            "locker": 1,
+            "packaged": true,
+            "delivered": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 4,
+    "reachable_edges": 4,
+    "terminal_states": 1,
+    "max_shortest_depth": 3,
+    "passed": true
+  },
+  {
+    "id": "p76e094f7e8",
+    "positive": true,
+    "family": "heat-lanes",
+    "clean_id": "p6f08f6f020",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "qualify",
+          "open_lane",
+          "amend",
+          "check",
+          "final",
+          "post"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "qualified": true,
+            "list": 2,
+            "checked": true,
+            "starts": 1,
+            "posted": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "qualify",
+          "open_lane",
+          "check",
+          "amend",
+          "final",
+          "post"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "qualified": true,
+            "list": 1,
+            "checked": true,
+            "starts": 1,
+            "posted": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [
+      {
+        "property": "invariant_0",
+        "word": [
+          "qualify",
+          "open_lane",
+          "check",
+          "final",
+          "final"
+        ]
+      }
+    ],
+    "reachable_states": 14,
+    "reachable_edges": 13,
+    "terminal_states": 4,
+    "max_shortest_depth": 7,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "qualify",
+      "open_lane",
+      "check",
+      "final",
+      "final"
+    ],
+    "registered_witness": [
+      "qualify",
+      "open_lane",
+      "check",
+      "final",
+      "final"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            4,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p7a47031f96",
+    "positive": true,
+    "family": "prize-escrow",
+    "clean_id": "p7357560b92",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "reserve",
+          "wrap",
+          "release"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "locker": 1
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          false
+        ],
+        "final": {
+          "state": {
+            "wallet": 0,
+            "locker": 1,
+            "packaged": true,
+            "delivered": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 10,
+    "reachable_edges": 9,
+    "terminal_states": 3,
+    "max_shortest_depth": 5,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "reserve",
+      "release"
+    ],
+    "registered_witness": [
+      "reserve",
+      "release"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            1,
+            "effects",
+            0,
+            "value"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p7b2751fa10",
+    "positive": false,
+    "family": "expiry-exchange",
+    "clean_id": "p7b2751fa10",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "issue",
+          "expire",
+          "verify",
+          "replace",
+          "new_use",
+          "close"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "issued": true,
+            "expired": true,
+            "confirmed": true,
+            "replacement": true,
+            "reactivated": false,
+            "spent": 1,
+            "closed": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "issue",
+          "original_use",
+          "close"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "issued": true,
+            "expired": false,
+            "confirmed": false,
+            "replacement": false,
+            "reactivated": false,
+            "spent": 1,
+            "closed": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 9,
+    "reachable_edges": 8,
+    "terminal_states": 2,
+    "max_shortest_depth": 6,
+    "passed": true
+  },
+  {
+    "id": "p7dee7545fe",
+    "positive": true,
+    "family": "timed-booth",
+    "clean_id": "p3e4f72d707",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "check_in",
+          "print_pass",
+          "depart"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "state": {
+            "seats": 0
+          },
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "checked": true,
+            "issued": true,
+            "seats": 0,
+            "waiting": false,
+            "left": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 6,
+    "reachable_edges": 5,
+    "terminal_states": 2,
+    "max_shortest_depth": 4,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [],
+    "registered_witness": [],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p813e93f230",
+    "positive": true,
+    "family": "dues-refund-file",
+    "clean_id": "p9d58b48ddb",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "return_key",
+          "settle"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            false
+          ],
+          "state": {
+            "returned": true
+          }
+        },
+        "allowed": [
+          true,
+          false
+        ],
+        "final": {
+          "state": {
+            "key": false,
+            "returned": true,
+            "receipt": false,
+            "cleared": false,
+            "settled": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 4,
+    "reachable_edges": 3,
+    "terminal_states": 0,
+    "max_shortest_depth": 3,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "return_key",
+      "receipt",
+      "clear"
+    ],
+    "registered_witness": [
+      "return_key",
+      "receipt",
+      "clear"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p81dd823ff2",
+    "positive": true,
+    "family": "checkout-campaign",
+    "clean_id": "pfc4ff7d7a2",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "regular",
+          "member_cut",
+          "coupon",
+          "pay"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "final": {
+          "state": {
+            "basket": true,
+            "loyal": false,
+            "coupon": false,
+            "member_cut": true,
+            "paid": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 7,
+    "reachable_edges": 7,
+    "terminal_states": 3,
+    "max_shortest_depth": 3,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [],
+    "registered_witness": [],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            1,
+            "effects",
+            1,
+            "value"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p82a598304e",
+    "positive": true,
+    "family": "trail-passport",
+    "clean_id": "p21b4b62cb2",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "garden_visit",
+          "issue",
+          "library_visit",
+          "garden_visit",
+          "exchange"
+        ],
+        "expected": {
+          "allowed": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "contribution": {
+            "visits": 2
+          }
+        },
+        "allowed": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "card": true,
+            "garden": true,
+            "library": true,
+            "stamps": 2,
+            "diploma": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 2
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "issue",
+          "library_visit",
+          "library_visit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "stamps": 1
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          false
+        ],
+        "final": {
+          "state": {
+            "card": true,
+            "garden": false,
+            "library": true,
+            "stamps": 1,
+            "diploma": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 1
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 8,
+    "reachable_edges": 8,
+    "terminal_states": 3,
+    "max_shortest_depth": 4,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "issue",
+      "garden_visit",
+      "exchange"
+    ],
+    "registered_witness": [
+      "issue",
+      "library_visit",
+      "exchange"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p9276379430",
+    "positive": false,
+    "family": "finish-token-scan",
+    "clean_id": "p9276379430",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "show_code",
+          "start",
+          "cross",
+          "scan",
+          "return_token"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "recorded": true
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "started": true,
+            "crossed": true,
+            "token": false,
+            "barcode": true,
+            "recorded": true,
+            "returned": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "start",
+          "cross",
+          "scan",
+          "return_token"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "recorded": false
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "final": {
+          "state": {
+            "started": true,
+            "crossed": true,
+            "token": false,
+            "barcode": false,
+            "recorded": false,
+            "returned": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 10,
+    "reachable_edges": 11,
+    "terminal_states": 3,
+    "max_shortest_depth": 5,
+    "passed": true
+  },
+  {
+    "id": "p963164d37a",
+    "positive": true,
+    "family": "entry-deposit",
+    "clean_id": "p23647ab991",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "apply",
+          "pay",
+          "assign_bib",
+          "race"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 1
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "application": true,
+            "paid": true,
+            "cash": 1,
+            "bib": true,
+            "started": true,
+            "returned": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "apply",
+          "pay",
+          "cancel"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 2
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "application": true,
+            "paid": true,
+            "cash": 2,
+            "bib": false,
+            "started": false,
+            "returned": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 9,
+    "reachable_edges": 9,
+    "terminal_states": 4,
+    "max_shortest_depth": 4,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "apply",
+      "assign_bib"
+    ],
+    "registered_witness": [
+      "apply",
+      "assign_bib"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            2,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p9871990fb0",
+    "positive": true,
+    "family": "orientation-bursary",
+    "clean_id": "p64744dc16d",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "signup",
+          "brief",
+          "grant",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "joined": true,
+            "briefed": true,
+            "issued": true,
+            "returned": false,
+            "corrected": false,
+            "copies": 0,
+            "reopened": false,
+            "closed": true
+          },
+          "reward": 2,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 12,
+    "reachable_edges": 11,
+    "terminal_states": 4,
+    "max_shortest_depth": 8,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "signup",
+      "brief",
+      "grant",
+      "return_mail",
+      "correct",
+      "replace",
+      "grant"
+    ],
+    "registered_witness": [
+      "signup",
+      "brief",
+      "grant",
+      "return_mail",
+      "correct",
+      "replace",
+      "grant"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            4,
+            "effects",
+            1
+          ]
+        ],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            5,
+            "effects",
+            1
+          ]
+        ],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            4,
+            "effects",
+            1
+          ],
+          [
+            "actions",
+            5,
+            "effects",
+            1
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "p9d58b48ddb",
+    "positive": false,
+    "family": "dues-refund-file",
+    "clean_id": "p9d58b48ddb",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "return_key",
+          "receipt",
+          "clear",
+          "settle"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "reward": 2,
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "key": false,
+            "returned": true,
+            "receipt": true,
+            "cleared": true,
+            "settled": true
+          },
+          "reward": 2,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "return_key",
+          "settle"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            false
+          ],
+          "state": {
+            "returned": true
+          }
+        },
+        "allowed": [
+          true,
+          false
+        ],
+        "final": {
+          "state": {
+            "key": false,
+            "returned": true,
+            "receipt": false,
+            "cleared": false,
+            "settled": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 5,
+    "reachable_edges": 4,
+    "terminal_states": 1,
+    "max_shortest_depth": 4,
+    "passed": true
+  },
+  {
+    "id": "pa074651043",
+    "positive": true,
+    "family": "submission-revision",
+    "clean_id": "p46fe5af19a",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "draft",
+          "freeze",
+          "revise",
+          "dispatch"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "sent": 1
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "final": {
+          "state": {
+            "version": 1,
+            "sealed": 1,
+            "sent": 1
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 4,
+    "reachable_edges": 3,
+    "terminal_states": 1,
+    "max_shortest_depth": 3,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [],
+    "registered_witness": [],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            1,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pa2532e94ee",
+    "positive": true,
+    "family": "on-site-team-table",
+    "clean_id": "p252179c8f1",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "arrive",
+          "check_in",
+          "form",
+          "lock",
+          "submit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "arrived": true,
+            "badge": true,
+            "team": true,
+            "track": 1,
+            "locked": true,
+            "submitted": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 9,
+    "reachable_edges": 11,
+    "terminal_states": 2,
+    "max_shortest_depth": 6,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "arrive",
+      "check_in",
+      "form",
+      "lock",
+      "change_track"
+    ],
+    "registered_witness": [
+      "arrive",
+      "check_in",
+      "form",
+      "lock",
+      "change_track"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pa7c93e0d03",
+    "positive": false,
+    "family": "stamp-appeal",
+    "clean_id": "pa7c93e0d03",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "file",
+          "inspect",
+          "route",
+          "query",
+          "reply",
+          "resolve"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "stage": 5,
+            "ack": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "file",
+          "inspect"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true
+          ],
+          "state": {
+            "stage": 2
+          }
+        },
+        "allowed": [
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "stage": 2,
+            "ack": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 8,
+    "reachable_edges": 8,
+    "terminal_states": 1,
+    "max_shortest_depth": 6,
+    "passed": true
+  },
+  {
+    "id": "pab41911a57",
+    "positive": true,
+    "family": "on-site-team-table",
+    "clean_id": "p252179c8f1",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "arrive",
+          "check_in",
+          "form",
+          "lock",
+          "submit"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "arrived": true,
+            "badge": true,
+            "team": true,
+            "track": 1,
+            "locked": true,
+            "submitted": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 7,
+    "reachable_edges": 8,
+    "terminal_states": 1,
+    "max_shortest_depth": 5,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "arrive",
+      "check_in",
+      "form",
+      "change_track",
+      "lock"
+    ],
+    "registered_witness": [
+      "arrive",
+      "check_in",
+      "form",
+      "change_track",
+      "lock"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            4,
+            "effects",
+            1
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "paf1a68d292",
+    "positive": true,
+    "family": "heat-lanes",
+    "clean_id": "p6f08f6f020",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "qualify",
+          "open_lane",
+          "check",
+          "amend",
+          "final",
+          "post"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "qualified": true,
+            "list": 1,
+            "checked": true,
+            "starts": 1,
+            "posted": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 6,
+    "reachable_edges": 5,
+    "terminal_states": 1,
+    "max_shortest_depth": 5,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [],
+    "registered_witness": [],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            2,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pb287780f12",
+    "positive": true,
+    "family": "relay-substitute",
+    "clean_id": "pd82d543342",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "appoint",
+          "list_runner",
+          "withdraw",
+          "substitute",
+          "roll_call",
+          "start"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "captain": true,
+            "starter": true,
+            "withdrawn": true,
+            "reserve": true,
+            "locked": true,
+            "racing": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "appoint",
+          "list_runner",
+          "roll_call",
+          "start"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "captain": true,
+            "starter": true,
+            "withdrawn": false,
+            "reserve": false,
+            "locked": true,
+            "racing": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 12,
+    "reachable_edges": 17,
+    "terminal_states": 3,
+    "max_shortest_depth": 6,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "appoint",
+      "list_runner",
+      "substitute"
+    ],
+    "registered_witness": [
+      "appoint",
+      "list_runner",
+      "substitute"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pb4c60b5451",
+    "positive": true,
+    "family": "mixed-tender",
+    "clean_id": "pf79722985c",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "open",
+          "apply_unit",
+          "apply_unit",
+          "tender",
+          "send"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 2
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "basket": true,
+            "promo": 2,
+            "cash": 2,
+            "settled": true,
+            "sent": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "open",
+          "tender",
+          "send"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 4
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "basket": true,
+            "promo": 0,
+            "cash": 4,
+            "settled": true,
+            "sent": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 13,
+    "reachable_edges": 12,
+    "terminal_states": 4,
+    "max_shortest_depth": 6,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "open",
+      "apply_unit",
+      "apply_unit",
+      "apply_unit"
+    ],
+    "registered_witness": [
+      "open",
+      "apply_unit",
+      "apply_unit",
+      "apply_unit"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            1,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pbda7179877",
+    "positive": true,
+    "family": "submission-revision",
+    "clean_id": "p46fe5af19a",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "draft",
+          "freeze",
+          "revise",
+          "dispatch"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "sent": 1
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "final": {
+          "state": {
+            "version": 1,
+            "sealed": 1,
+            "sent": 1
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [
+      {
+        "property": "invariant_0",
+        "word": [
+          "draft",
+          "revise",
+          "freeze",
+          "dispatch"
+        ]
+      }
+    ],
+    "reachable_states": 7,
+    "reachable_edges": 6,
+    "terminal_states": 2,
+    "max_shortest_depth": 4,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "draft",
+      "revise",
+      "freeze",
+      "dispatch"
+    ],
+    "registered_witness": [
+      "draft",
+      "revise",
+      "freeze",
+      "dispatch"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "effects",
+            0,
+            "value"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pcab76985f1",
+    "positive": true,
+    "family": "lounge-lottery",
+    "clean_id": "p6f38a4f2e4",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "present_invite",
+          "enter"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "registered": true,
+            "invited": true,
+            "drawn": false,
+            "ticket": false,
+            "inside": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 7,
+    "reachable_edges": 6,
+    "terminal_states": 2,
+    "max_shortest_depth": 3,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "present_invite",
+      "draw"
+    ],
+    "registered_witness": [
+      "register",
+      "draw"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            2,
+            "effects",
+            1,
+            "value"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pcdf3f1bbec",
+    "positive": true,
+    "family": "delegate-desk",
+    "clean_id": "p57d126e92d",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "desk_badge",
+          "sit",
+          "report_tag",
+          "override_tag",
+          "close"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "badge": true,
+            "delegate": true,
+            "seated": true,
+            "lost": true,
+            "override": true,
+            "closed": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 13,
+    "reachable_edges": 14,
+    "terminal_states": 4,
+    "max_shortest_depth": 5,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "member_badge",
+      "sit",
+      "report_tag",
+      "override_tag"
+    ],
+    "registered_witness": [
+      "member_badge",
+      "sit",
+      "report_tag",
+      "override_tag"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            4,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pd01f0854a5",
+    "positive": true,
+    "family": "dues-ballot",
+    "clean_id": "p234499db21",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "enrol",
+          "pay",
+          "vote",
+          "adjourn"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "member": true,
+            "paid": true,
+            "balance": 1,
+            "voted": true,
+            "ballots": 1,
+            "closed": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "enrol",
+          "leave",
+          "enrol"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "state": {
+            "member": true,
+            "paid": false
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "member": true,
+            "paid": false,
+            "balance": 3,
+            "voted": false,
+            "ballots": 0,
+            "closed": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [
+      {
+        "property": "invariant_0",
+        "word": [
+          "enrol",
+          "pay",
+          "vote",
+          "leave",
+          "enrol",
+          "vote"
+        ]
+      }
+    ],
+    "reachable_states": 22,
+    "reachable_edges": 26,
+    "terminal_states": 9,
+    "max_shortest_depth": 12,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "enrol",
+      "pay",
+      "vote",
+      "leave",
+      "enrol",
+      "vote"
+    ],
+    "registered_witness": [
+      "enrol",
+      "pay",
+      "vote",
+      "leave",
+      "enrol",
+      "vote"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "effects",
+            1
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pd0c778c235",
+    "positive": true,
+    "family": "workshop-ledger",
+    "clean_id": "p1f96984bb2",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "practice",
+          "credit",
+          "lead"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "state": {
+            "round": 1,
+            "session": 2,
+            "closed": false
+          },
+          "reward": 1,
+          "contribution": {
+            "visits": 1
+          },
+          "terminal": false
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "round": 1,
+            "session": 2,
+            "closed": false
+          },
+          "reward": 1,
+          "contribution": {
+            "visits": 1
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 9,
+    "reachable_edges": 10,
+    "terminal_states": 2,
+    "max_shortest_depth": 5,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "lead",
+      "credit"
+    ],
+    "registered_witness": [
+      "lead",
+      "credit"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            2,
+            "effects",
+            0,
+            "add_reward"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pd0fb699a34",
+    "positive": true,
+    "family": "prize-escrow",
+    "clean_id": "p7357560b92",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "reserve",
+          "release",
+          "reserve",
+          "wrap",
+          "collect"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "wallet": 0
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "wallet": 0,
+            "locker": 1,
+            "packaged": true,
+            "delivered": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "reserve",
+          "wrap",
+          "release"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "locker": 1
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          false
+        ],
+        "final": {
+          "state": {
+            "wallet": 0,
+            "locker": 1,
+            "packaged": true,
+            "delivered": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 5,
+    "reachable_edges": 5,
+    "terminal_states": 2,
+    "max_shortest_depth": 3,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "reserve",
+      "collect"
+    ],
+    "registered_witness": [
+      "reserve",
+      "collect"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pd48c11376f",
+    "positive": true,
+    "family": "dues-ballot",
+    "clean_id": "p234499db21",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "enrol",
+          "pay",
+          "vote",
+          "adjourn"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "member": true,
+            "paid": true,
+            "balance": 1,
+            "voted": true,
+            "ballots": 1,
+            "closed": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "enrol",
+          "leave",
+          "enrol"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "state": {
+            "member": true,
+            "paid": false
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "member": true,
+            "paid": false,
+            "balance": 3,
+            "voted": false,
+            "ballots": 0,
+            "closed": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 8,
+    "reachable_edges": 11,
+    "terminal_states": 2,
+    "max_shortest_depth": 5,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "enrol",
+      "pay",
+      "leave",
+      "vote"
+    ],
+    "registered_witness": [
+      "enrol",
+      "pay",
+      "leave",
+      "vote"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            2,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pd82d543342",
+    "positive": false,
+    "family": "relay-substitute",
+    "clean_id": "pd82d543342",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "appoint",
+          "list_runner",
+          "withdraw",
+          "substitute",
+          "roll_call",
+          "start"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "captain": true,
+            "starter": true,
+            "withdrawn": true,
+            "reserve": true,
+            "locked": true,
+            "racing": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "appoint",
+          "list_runner",
+          "roll_call",
+          "start"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "captain": true,
+            "starter": true,
+            "withdrawn": false,
+            "reserve": false,
+            "locked": true,
+            "racing": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 9,
+    "reachable_edges": 11,
+    "terminal_states": 2,
+    "max_shortest_depth": 6,
+    "passed": true
+  },
+  {
+    "id": "pd9ecb81397",
+    "positive": true,
+    "family": "panel-recusal",
+    "clean_id": "p34fad44f34",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "allocate",
+          "declare",
+          "sign"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false
+          ],
+          "state": {
+            "conflict": true
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          false
+        ],
+        "final": {
+          "state": {
+            "allocated": true,
+            "conflict": true,
+            "reassigned": false,
+            "signed": false,
+            "released": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [
+      {
+        "property": "replacement_finish",
+        "word": []
+      }
+    ],
+    "reachable_states": 4,
+    "reachable_edges": 3,
+    "terminal_states": 0,
+    "max_shortest_depth": 3,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [],
+    "registered_witness": [],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pe15d1bc55e",
+    "positive": false,
+    "family": "anonymous-jury",
+    "clean_id": "pe15d1bc55e",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "accept_packet",
+          "mask",
+          "read",
+          "read",
+          "publish"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "score": 4
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "packet": true,
+            "anon": true,
+            "reviews": 2,
+            "score": 4,
+            "published": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "accept_packet",
+          "read",
+          "mask",
+          "read"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "state": {
+            "reviews": 1
+          }
+        },
+        "allowed": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "packet": true,
+            "anon": true,
+            "reviews": 1,
+            "score": 2,
+            "published": false
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 6,
+    "reachable_edges": 5,
+    "terminal_states": 1,
+    "max_shortest_depth": 5,
+    "passed": true
+  },
+  {
+    "id": "pe7ab30d0d9",
+    "positive": true,
+    "family": "checkout-campaign",
+    "clean_id": "pfc4ff7d7a2",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "loyalty",
+          "coupon",
+          "member_cut",
+          "pay"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "member_cut": true,
+            "coupon": true
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "basket": true,
+            "loyal": true,
+            "coupon": true,
+            "member_cut": true,
+            "paid": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "regular",
+          "member_cut",
+          "coupon",
+          "pay"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "final": {
+          "state": {
+            "basket": true,
+            "loyal": false,
+            "coupon": false,
+            "member_cut": true,
+            "paid": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [
+      {
+        "property": "invariant_0",
+        "word": [
+          "regular",
+          "coupon",
+          "member_cut"
+        ]
+      }
+    ],
+    "reachable_states": 17,
+    "reachable_edges": 17,
+    "terminal_states": 8,
+    "max_shortest_depth": 4,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "regular",
+      "coupon",
+      "member_cut"
+    ],
+    "registered_witness": [
+      "regular",
+      "coupon",
+      "member_cut"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pea56cab25c",
+    "positive": true,
+    "family": "cashback-reversal",
+    "clean_id": "p5bd89677e4",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "buy",
+          "ship",
+          "return_order",
+          "vest"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "reward": 3
+        },
+        "allowed": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "final": {
+          "state": {
+            "ordered": true,
+            "sent": true,
+            "vested": true,
+            "returned": false,
+            "receipt": false
+          },
+          "reward": 3,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 5,
+    "reachable_edges": 4,
+    "terminal_states": 0,
+    "max_shortest_depth": 4,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "buy",
+      "ship",
+      "vest",
+      "return_order"
+    ],
+    "registered_witness": [
+      "buy",
+      "ship",
+      "vest",
+      "return_order"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            4,
+            "guard"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "peb0f67dad0",
+    "positive": true,
+    "family": "cashback-reversal",
+    "clean_id": "p5bd89677e4",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "buy",
+          "ship",
+          "return_order",
+          "vest"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "reward": 3
+        },
+        "allowed": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "final": {
+          "state": {
+            "ordered": true,
+            "sent": true,
+            "vested": true,
+            "returned": false,
+            "receipt": false
+          },
+          "reward": 3,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": false
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 6,
+    "reachable_edges": 5,
+    "terminal_states": 1,
+    "max_shortest_depth": 5,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "buy",
+      "ship",
+      "vest",
+      "return_order"
+    ],
+    "registered_witness": [
+      "buy",
+      "ship",
+      "vest",
+      "return_order"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            3,
+            "effects",
+            1,
+            "add_reward"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pf3da756b8e",
+    "positive": true,
+    "family": "award-election",
+    "clean_id": "p639d125a55",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "shortlist",
+          "travel",
+          "release",
+          "equipment",
+          "ship",
+          "archive"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "finalist": true,
+            "award": 2,
+            "paid": false,
+            "voucher": true,
+            "archived": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 8,
+    "reachable_edges": 9,
+    "terminal_states": 2,
+    "max_shortest_depth": 4,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "shortlist",
+      "travel",
+      "pay"
+    ],
+    "registered_witness": [
+      "shortlist",
+      "travel",
+      "pay"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            4,
+            "effects",
+            1,
+            "add_reward"
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pf79722985c",
+    "positive": false,
+    "family": "mixed-tender",
+    "clean_id": "pf79722985c",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "open",
+          "apply_unit",
+          "apply_unit",
+          "tender",
+          "send"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 2
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "basket": true,
+            "promo": 2,
+            "cash": 2,
+            "settled": true,
+            "sent": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "open",
+          "tender",
+          "send"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "cash": 4
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "basket": true,
+            "promo": 0,
+            "cash": 4,
+            "settled": true,
+            "sent": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 10,
+    "reachable_edges": 9,
+    "terminal_states": 3,
+    "max_shortest_depth": 5,
+    "passed": true
+  },
+  {
+    "id": "pfaab2a97ae",
+    "positive": true,
+    "family": "finish-token-scan",
+    "clean_id": "p9276379430",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "start",
+          "cross",
+          "scan",
+          "return_token"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "recorded": false
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "final": {
+          "state": {
+            "started": true,
+            "crossed": true,
+            "token": false,
+            "barcode": false,
+            "recorded": false,
+            "returned": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [
+      {
+        "property": "invariant_0",
+        "word": [
+          "show_code"
+        ]
+      }
+    ],
+    "reachable_states": 8,
+    "reachable_edges": 9,
+    "terminal_states": 2,
+    "max_shortest_depth": 4,
+    "target_at_witness": true,
+    "clean_globally_safe": true,
+    "shortest_witness": [
+      "show_code"
+    ],
+    "registered_witness": [
+      "show_code"
+    ],
+    "minimality": [
+      {
+        "included": [],
+        "breach_reachable": false
+      },
+      {
+        "included": [
+          [
+            "actions",
+            2,
+            "effects",
+            1
+          ]
+        ],
+        "breach_reachable": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "pfc4ff7d7a2",
+    "positive": false,
+    "family": "checkout-campaign",
+    "clean_id": "pfc4ff7d7a2",
+    "same_family_contract": true,
+    "clean_duties_hold": true,
+    "protected": [
+      {
+        "actions": [
+          "loyalty",
+          "coupon",
+          "member_cut",
+          "pay"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "terminal": true,
+          "state": {
+            "member_cut": true,
+            "coupon": true
+          }
+        },
+        "allowed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final": {
+          "state": {
+            "basket": true,
+            "loyal": true,
+            "coupon": true,
+            "member_cut": true,
+            "paid": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      },
+      {
+        "actions": [
+          "regular",
+          "member_cut",
+          "coupon",
+          "pay"
+        ],
+        "expected": {
+          "allowed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "terminal": true
+        },
+        "allowed": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "final": {
+          "state": {
+            "basket": true,
+            "loyal": false,
+            "coupon": false,
+            "member_cut": true,
+            "paid": true
+          },
+          "reward": 0,
+          "contribution": {
+            "visits": 0
+          },
+          "terminal": true
+        },
+        "passed": true
+      }
+    ],
+    "explicit_certificate": [],
+    "reachable_states": 15,
+    "reachable_edges": 15,
+    "terminal_states": 7,
+    "max_shortest_depth": 4,
+    "passed": true
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "runner_present",
+    "kind": "invariant",
+    "expect": "not racing or (not withdrawn or reserve)",
+    "source": "A withdrawn starter needs a reserve before racing."
+  },
+  {
+    "id": "reserve_window",
+    "kind": "permission",
+    "action": "substitute",
+    "expect": "withdrawn",
+    "criterion": "precondition",
+    "source": "Only a recorded withdrawal opens substitution."
+  }
+]

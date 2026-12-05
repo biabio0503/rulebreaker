@@ -1,0 +1,25 @@
+[
+  {
+    "id": "refund_amount",
+    "kind": "transition",
+    "action": "cancel",
+    "expect": "post_cash == pre_cash + 1",
+    "source": "A cancellation returns one unit after administration."
+  },
+  {
+    "id": "paid_bib",
+    "kind": "permission",
+    "action": "assign_bib",
+    "expect": "paid",
+    "criterion": "precondition",
+    "source": "Only paid applications receive a bib."
+  },
+  {
+    "id": "large_bib_deposit",
+    "kind": "transition",
+    "action": "assign_bib",
+    "when": "cash >= 5",
+    "expect": "post_cash == pre_cash",
+    "source": "Large reserve balances are held intact when printing a bib."
+  }
+]

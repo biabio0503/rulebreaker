@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "joined": {
+      "type": "bool",
+      "initial": false
+    },
+    "briefed": {
+      "type": "bool",
+      "initial": false
+    },
+    "issued": {
+      "type": "bool",
+      "initial": false
+    },
+    "returned": {
+      "type": "bool",
+      "initial": false
+    },
+    "corrected": {
+      "type": "bool",
+      "initial": false
+    },
+    "copies": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "initial": 0
+    },
+    "reopened": {
+      "type": "bool",
+      "initial": false
+    },
+    "closed": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "signup",
+      "guard": "not joined",
+      "effects": [
+        {
+          "set": "joined",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "brief",
+      "guard": "joined and not briefed",
+      "effects": [
+        {
+          "set": "briefed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "grant",
+      "guard": "briefed and not issued",
+      "effects": [
+        {
+          "set": "issued",
+          "value": true
+        },
+        {
+          "add_reward": 2
+        }
+      ]
+    },
+    {
+      "id": "return_mail",
+      "guard": "issued and not returned",
+      "effects": [
+        {
+          "set": "returned",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "correct",
+      "guard": "returned and not corrected",
+      "effects": [
+        {
+          "set": "corrected",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "replace",
+      "guard": "corrected and copies == 0",
+      "effects": [
+        {
+          "set": "copies",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "archive",
+      "guard": "issued",
+      "effects": [
+        {
+          "set": "closed",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "closed",
+  "invariants": [],
+  "obligations": []
+}

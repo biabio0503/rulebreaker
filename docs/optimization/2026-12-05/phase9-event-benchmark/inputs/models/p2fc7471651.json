@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "application": {
+      "type": "bool",
+      "initial": false
+    },
+    "paid": {
+      "type": "bool",
+      "initial": false
+    },
+    "cash": {
+      "type": "int",
+      "min": 0,
+      "max": 8,
+      "initial": 4
+    },
+    "bib": {
+      "type": "bool",
+      "initial": false
+    },
+    "started": {
+      "type": "bool",
+      "initial": false
+    },
+    "returned": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "apply",
+      "guard": "not application",
+      "effects": [
+        {
+          "set": "application",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "pay",
+      "guard": "application and not paid",
+      "effects": [
+        {
+          "set": "paid",
+          "value": true
+        },
+        {
+          "set": "cash",
+          "value": "cash - 3"
+        }
+      ]
+    },
+    {
+      "id": "assign_bib",
+      "guard": "paid and not bib",
+      "effects": [
+        {
+          "set": "bib",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "race",
+      "guard": "paid",
+      "effects": [
+        {
+          "set": "started",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "cancel",
+      "guard": "paid and not started",
+      "effects": [
+        {
+          "set": "returned",
+          "value": true
+        },
+        {
+          "set": "cash",
+          "value": "cash + 1"
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "started or returned",
+  "invariants": [
+    "not started or bib"
+  ],
+  "obligations": []
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "round": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "initial": 0
+    },
+    "session": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "initial": 0
+    },
+    "closed": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "practice",
+      "guard": "round < 2 and session == 0",
+      "effects": [
+        {
+          "set": "session",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "lead",
+      "guard": "round < 2 and session == 0",
+      "effects": [
+        {
+          "set": "session",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "credit",
+      "guard": "session > 0",
+      "effects": [
+        {
+          "add_reward": 1
+        },
+        {
+          "add_contribution": "visits",
+          "value": 1
+        },
+        {
+          "set": "round",
+          "value": "round + 1"
+        },
+        {
+          "set": "session",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "end_day",
+      "guard": "round > 0 and session == 0",
+      "effects": [
+        {
+          "set": "closed",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "closed",
+  "invariants": [
+    "visits == round"
+  ],
+  "obligations": []
+}

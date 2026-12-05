@@ -1,0 +1,16 @@
+[
+  {
+    "id": "identification",
+    "kind": "permission",
+    "action": "scan",
+    "expect": "barcode and token",
+    "criterion": "precondition",
+    "source": "Pair a personal barcode and finish token to record the result."
+  },
+  {
+    "id": "finish_line",
+    "kind": "invariant",
+    "expect": "not recorded or crossed",
+    "source": "A recorded finisher completed the course."
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "basket": {
+      "type": "bool",
+      "initial": false
+    },
+    "loyal": {
+      "type": "bool",
+      "initial": false
+    },
+    "coupon": {
+      "type": "bool",
+      "initial": false
+    },
+    "member_cut": {
+      "type": "bool",
+      "initial": false
+    },
+    "paid": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "regular",
+      "guard": "not basket",
+      "effects": [
+        {
+          "set": "basket",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "loyalty",
+      "guard": "not basket",
+      "effects": [
+        {
+          "set": "basket",
+          "value": true
+        },
+        {
+          "set": "loyal",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "coupon",
+      "guard": "basket and not coupon and (not member_cut or loyal)",
+      "effects": [
+        {
+          "set": "coupon",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "member_cut",
+      "guard": "basket and not member_cut and (not coupon or loyal)",
+      "effects": [
+        {
+          "set": "member_cut",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "pay",
+      "guard": "basket",
+      "effects": [
+        {
+          "set": "paid",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "paid",
+  "invariants": [
+    "loyal or not (coupon and member_cut)"
+  ],
+  "obligations": []
+}

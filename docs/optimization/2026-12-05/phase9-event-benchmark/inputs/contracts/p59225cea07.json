@@ -1,0 +1,8 @@
+[
+  {
+    "id": "reachable_desk",
+    "kind": "reachability",
+    "source": "The case can reach the information desk.",
+    "expect": "stage == 3"
+  }
+]

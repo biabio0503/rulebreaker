@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "donor": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "initial": 1
+    },
+    "envelope": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "initial": 0
+    },
+    "recipient": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "initial": 0
+    },
+    "spent": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "initial": 0
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "enclose",
+      "guard": "donor > 0 and envelope == 0",
+      "effects": [
+        {
+          "set": "donor",
+          "value": "donor - 1"
+        },
+        {
+          "set": "envelope",
+          "value": "envelope + 1"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "guard": "envelope > 0",
+      "effects": [
+        {
+          "set": "envelope",
+          "value": "envelope - 1"
+        },
+        {
+          "set": "donor",
+          "value": "donor + 1"
+        }
+      ]
+    },
+    {
+      "id": "collect",
+      "guard": "envelope > 0",
+      "effects": [
+        {
+          "set": "envelope",
+          "value": "envelope - 1"
+        },
+        {
+          "set": "recipient",
+          "value": "recipient + 1"
+        }
+      ]
+    },
+    {
+      "id": "redeem",
+      "guard": "recipient > 0",
+      "effects": [
+        {
+          "set": "recipient",
+          "value": "recipient"
+        },
+        {
+          "set": "spent",
+          "value": "spent + 1"
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "spent > 0",
+  "invariants": [
+    "donor + envelope + recipient + spent == 1"
+  ],
+  "obligations": []
+}

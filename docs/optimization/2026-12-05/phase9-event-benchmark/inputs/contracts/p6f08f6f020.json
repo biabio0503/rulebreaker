@@ -1,0 +1,14 @@
+[
+  {
+    "id": "single_division",
+    "kind": "invariant",
+    "expect": "starts <= 1",
+    "source": "This registration can start one final."
+  },
+  {
+    "id": "amended_lane",
+    "kind": "reachability",
+    "source": "The amended division must be available to a checked athlete.",
+    "expect": "checked and list == 2"
+  }
+]

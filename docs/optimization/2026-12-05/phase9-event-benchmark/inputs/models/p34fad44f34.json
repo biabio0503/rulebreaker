@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "event_edition",
+  "actors": [
+    "visitor"
+  ],
+  "state": {
+    "allocated": {
+      "type": "bool",
+      "initial": false
+    },
+    "conflict": {
+      "type": "bool",
+      "initial": false
+    },
+    "reassigned": {
+      "type": "bool",
+      "initial": false
+    },
+    "signed": {
+      "type": "bool",
+      "initial": false
+    },
+    "released": {
+      "type": "bool",
+      "initial": false
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 12,
+    "initial": 0
+  },
+  "contribution": {
+    "visits": {
+      "min": 0,
+      "max": 4,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "allocate",
+      "guard": "not allocated",
+      "effects": [
+        {
+          "set": "allocated",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "declare",
+      "guard": "allocated and not conflict",
+      "effects": [
+        {
+          "set": "conflict",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "reassign",
+      "guard": "conflict and not reassigned",
+      "effects": [
+        {
+          "set": "reassigned",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "sign",
+      "guard": "reassigned and not signed",
+      "effects": [
+        {
+          "set": "signed",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "guard": "signed",
+      "effects": [
+        {
+          "set": "released",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "normal_actions": [],
+  "terminal": "released",
+  "invariants": [],
+  "obligations": [
+    {
+      "id": "replacement_finish",
+      "kind": "reachability",
+      "source": "A signature and final release must be attainable after recusal.",
+      "expect": "released"
+    }
+  ]
+}
