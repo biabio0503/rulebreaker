@@ -16,6 +16,16 @@ import {
 } from "./evidence";
 import { buildRules, traceDependencies } from "./dependencies";
 
+import {
+  areaRows,
+  coverageStatuses,
+  observationRows,
+  relationRows,
+  staticRows,
+  type Coverage,
+  type CoverageRow,
+} from "./coverage";
+
 function code(v: unknown) {
   const text = String(v ?? unknownValue).replaceAll(/\s*\n\s*/g, " ");
   const width =
@@ -23,6 +33,32 @@ function code(v: unknown) {
     fence = "`".repeat(width);
   return fence + " " + text + " " + fence;
 }
+function coverageSection(c: Coverage): string[] {
+  const bullets = (rows: CoverageRow[]) =>
+    rows.map(([label, text]) => "- " + label + " · " + code(text));
+  const out = [
+    "",
+    "## 설계 계약 커버리지",
+    "",
+    c.scope_note,
+    "",
+    ...bullets(areaRows(c)),
+    "",
+    ...bullets(staticRows(c.static)),
+  ];
+  for (const [id, duty] of Object.entries(c.dynamic)) {
+    out.push(
+      "",
+      "### " + code(id) + " · " + coverageStatuses[duty.status],
+      "",
+      ...bullets(observationRows(duty)),
+    );
+    const relation = c.static.duties[id];
+    if (relation) out.push("", ...bullets(relationRows(relation)));
+  }
+  return out;
+}
+
 export function markdown(
   e: Evidence,
   model?: RuleModel,
@@ -63,7 +99,39 @@ export function markdown(
     ...(model
       ? ["- 명시된 검증 조건 · " + code(value(model.obligations ?? []))]
       : []),
-    "- 조건별 검사 횟수 · " + code(value(a.coverage)),
+    ...(a.symmetry
+      ? [
+          "",
+          "## 행동 대칭성",
+          "",
+          "- 추정 속성 " +
+            a.symmetry.candidates.length +
+            "개 · " +
+            (a.symmetry.complete ? "검사 완료" : "검사 일부 완료") +
+            " · " +
+            code(a.symmetry.reason),
+          ...(a.symmetry.contract_status
+            ? ["- 계약 단독 판정 · " + code(a.symmetry.contract_status)]
+            : []),
+          ...a.symmetry.candidates.map(
+            (p) =>
+              "- " +
+              code(p.id) +
+              " · " +
+              code(p.action) +
+              " · " +
+              code(p.kind) +
+              " · " +
+              code(p.expect) +
+              " · 검사 " +
+              (a.symmetry?.observations[p.id] ?? 0) +
+              "회",
+          ),
+        ]
+      : []),
+    ...(a.contract_coverage
+      ? coverageSection(a.contract_coverage)
+      : ["- 조건별 검사 횟수 · " + code(value(a.coverage))]),
     "",
     "## 발견 결과",
     "",

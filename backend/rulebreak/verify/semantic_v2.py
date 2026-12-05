@@ -23,6 +23,8 @@ from .board_types import (
     move_key,
     rule_locations,
 )
+from .contract_coverage import build_contract_coverage
+from .coverage_monitor import fired_outputs
 from .semantic_causes import (
     diagnostic_reads,
     direct_causes,
@@ -211,10 +213,15 @@ class _Machine:
         if cs.reason == "EVALUATION_ERROR":
             raise ValueError("Candidate transition evaluation failed: " + cs.detail)
         slots = list(world[1])
-        out = self.checks.edge(cs, slots)
+        outputs: frozenset[str] | set[str] = (
+            fired_outputs(cs)
+            if self.checks.observations is not None and cs.allowed
+            else frozenset()
+        )
+        out = self.checks.edge(cs, slots, outputs)
         if not cs.allowed:
             return None, out
-        out.extend(self.checks.state(cs.after, slots, cs.move))
+        out.extend(self.checks.state(cs.after, slots, cs.move, outputs))
         return (cs.after, tuple(slots)), out
 
     def attach(
@@ -402,13 +409,23 @@ def verify_semantic(
             except _Cutoff as stop:
                 reason, extent = str(stop), "partial"
                 break
+        ordering = {"CONFIRMED": 0, "NEEDS_INTENT": 1, "POTENTIAL_RISK": 2}
+        primary_status = status
+        if request.symmetry_inference and request.mode == "intent" and found:
+            primary_status = min(
+                found.values(), key=lambda w: ordering[w.certainty]
+            ).certainty
         summary = None
         if request.symmetry_inference:
             nonlocal symmetry
             complete = extent == "exhaustive"
             detail = reason
             try:
-                if not inputs_bound:
+                if (
+                    not inputs_bound
+                    or not worlds
+                    or extent in {"invalid_input", "evaluation_error"}
+                ):
                     raise _Cutoff(reason)
                 if symmetry is None:
                     check_time()
@@ -439,14 +456,30 @@ def verify_semantic(
                 complete=complete,
                 reason=detail,
             )
-        ordering = {"CONFIRMED": 0, "NEEDS_INTENT": 1, "POTENTIAL_RISK": 2}
         keys = sorted(
             found, key=lambda k: (ordering[found[k].certainty], len(found[k].moves))
         )
         ordered = [found[k] for k in keys]
         if ordered:
             status = ordered[0].certainty
+        report = None
+        if observations is not None:
+            report = build_contract_coverage(
+                machine.c,
+                [b for b in machine.checks.checks if b.basis != "inferred"],
+                observations,
+                extent,
+                reason,
+            )
+            if any(row.status != "exercised" for row in report.dynamic.values()):
+                if status == "PROVEN":
+                    status, reason = "INCONCLUSIVE", "unexercised_property"
+                if primary_status == "PROVEN":
+                    primary_status = "INCONCLUSIVE"
+            if summary is not None:
+                summary.contract_status = primary_status
         return SemanticResult(
+            contract_coverage=report,
             mode=request.mode,
             symmetry=summary,
             status=status,
@@ -462,13 +495,25 @@ def verify_semantic(
         )
 
     inputs_bound = False
+    observations = None
     try:
-        check_time()
+        if request.mode != "intent":
+            check_time()
         machine = _Machine(candidate, request)
         machine.count_execution = count_execution
         inputs_bound = True
         coverage = machine.coverage
+        if request.mode == "intent":
+            observations = machine.checks.observe_search()
+            check_time()
         start, initial = machine.initial()
+        if observations is not None:
+            for duty in machine.checks.graph:
+                if duty.spec.kind == "closed_cycle":
+                    row = observations[duty.spec.id]
+                    row.scope(True)
+                    row.applications += 1
+                    row.related_state_reached = True
         worlds = [start]
         depths = [0]
         ids = {start: 0}
@@ -592,12 +637,31 @@ def verify_semantic(
                 world[1][i] >= 0 for i in machine.checks.response_slots
             ):
                 pending_dead_end = True
+                if observations is not None:
+                    for duty in machine.checks.checks:
+                        if duty.spec.kind == "response" and any(
+                            age >= 0
+                            for age in world[1][
+                                duty.offset : duty.offset + len(duty.players)
+                            ]
+                        ):
+                            observations[duty.spec.id].incomplete = True
             for b in machine.checks.graph:
                 if b.spec.kind == "deadlock":
                     coverage[b.spec.id] += 1
-                    if not legal and not all(
+                    nonterminal_dead_end = not legal and not all(
                         machine.c.terminal(world[0], a) for a in machine.c.actors
-                    ):
+                    )
+                    if observations is not None:
+                        row = observations[b.spec.id]
+                        applicable = legal or nonterminal_dead_end
+                        row.scope(applicable)
+                        if applicable:
+                            row.applications += 1
+                            row.checks += 1
+                            row.related_state_reached = True
+                            row.violations += nonterminal_dead_end
+                    if nonterminal_dead_end:
                         w = fact(
                             b,
                             machine.c.actors[0],
@@ -642,6 +706,8 @@ def verify_semantic(
                         w.certificate = certificate(
                             worlds, edges, range(nstates), check_time
                         )
+                        if observations is not None:
+                            observations[p.id].violations += 1
                         save([w], 0)
                         break
             if p.kind == "closed_cycle":
@@ -658,6 +724,8 @@ def verify_semantic(
                         for k in group
                     )
                 ]
+                if observations is not None:
+                    observations[p.id].checks += 1
                 if not groups:
                     continue
                 route = shortest_lasso(edges, groups, depths, bounds.depth, check_time)
@@ -678,6 +746,8 @@ def verify_semantic(
                 if len(found) >= MAX_FINDINGS:
                     raise _Cutoff("evidence_limit")
                 found[p.id] = machine.attach(w, history + cycle)
+                if observations is not None:
+                    observations[p.id].violations += 1
         check_time()
         if horizon:
             return finish("BOUNDED_NO_FINDING", "witness_depth_limit")

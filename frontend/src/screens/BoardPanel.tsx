@@ -387,6 +387,12 @@ export default function BoardPanel({
             방문 {result.visited} · 깊이 {result.bounds.depth} ·{" "}
             {reasons[result.reason] ?? result.reason}
           </p>
+          {result.mode === "intent" && !finish && (
+            <p>
+              설계 계약의 적용 범위는 위의 규칙 검증 V2에서 설계 의도를 입력해
+              확인할 수 있습니다.
+            </p>
+          )}
           {Object.keys(result.coverage ?? {}).length > 0 && (
             <p>
               실제 검사 횟수 ·{" "}

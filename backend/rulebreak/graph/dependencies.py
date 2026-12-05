@@ -7,7 +7,13 @@ from typing import TypedDict
 
 from rulebreak.dsl.compiler import Compiled
 from rulebreak.dsl.properties import PropertyBinder
-from rulebreak.dsl.schema import ContributionEffect, Model, RewardEffect
+from rulebreak.dsl.schema import (
+    ContributionEffect,
+    Effect,
+    Model,
+    RewardEffect,
+    SemanticProperty,
+)
 from rulebreak.dsl.source import Path
 from rulebreak.engine import Trace
 
@@ -137,17 +143,35 @@ class _Builder:
             self.edge(source, target, "read", target)
 
 
-def _obligations(graph: _Builder, model: Model, variables: dict[str, str]) -> None:
-    binder = PropertyBinder(model)
-    for i, duty in enumerate(model.obligations):
-        target = f"obligations.{i}"
-        graph.node(target, duty.id, "constraint", ("obligations", i))
+def action_references(duty: SemanticProperty) -> set[str]:
+    """Collect the trigger, fulfillment, reset, and prerequisite action names."""
+    return {
+        name
         for name in (
             duty.action,
             duty.reset_action,
             duty.fulfill_action,
             *duty.prerequisite_actions,
-        ):
+        )
+        if name is not None
+    }
+
+
+def effect_target(effect: Effect) -> tuple[str, str, str]:
+    """Return the written field, value expression key, and visible clause label."""
+    if isinstance(effect, RewardEffect):
+        return "reward", "add_reward", "add_reward"
+    if isinstance(effect, ContributionEffect):
+        return effect.add_contribution, "value", f"add {effect.add_contribution}"
+    return effect.set, "value", f"set {effect.set}"
+
+
+def _obligations(graph: _Builder, model: Model, variables: dict[str, str]) -> None:
+    binder = PropertyBinder(model)
+    for i, duty in enumerate(model.obligations):
+        target = f"obligations.{i}"
+        graph.node(target, duty.id, "constraint", ("obligations", i))
+        for name in sorted(action_references(duty)):
             if name in binder.actions:
                 graph.edge(f"action:{name}", target, "trigger", target)
 
@@ -230,16 +254,7 @@ def build_graph(
         for j, effect in enumerate(action.effects):
             rule = f"{action.id}.effects.{j}"
             effect_path = (*path, "effects", j)
-            if isinstance(effect, RewardEffect):
-                name, field, label = "reward", "add_reward", "add_reward"
-            elif isinstance(effect, ContributionEffect):
-                name, field, label = (
-                    effect.add_contribution,
-                    "value",
-                    f"add {effect.add_contribution}",
-                )
-            else:
-                name, field, label = effect.set, "value", f"set {effect.set}"
+            name, field, label = effect_target(effect)
             graph.node(rule, label, "rule", effect_path)
             graph.edge(action_id, rule, "trigger", rule)
             graph.reads(scope, rule, (*effect_path, "if"))

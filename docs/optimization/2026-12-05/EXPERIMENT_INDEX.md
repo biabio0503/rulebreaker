@@ -36,3 +36,6 @@ PY
 ## CAUSE-01 완료
 
 개발 194행의 시도 3종과 제한 조건 회귀, 신규 합성 8모델의 A/B 개입 검산, 직전·고정 후보 각각 공개 506회 실측을 보존했다. [사전등록](experiments/CAUSE-01/PROTOCOL.md) · [실패와 수정](experiments/CAUSE-01/DEVELOPMENT.md) · [채택 결과](experiments/CAUSE-01/RESULTS.md)
+### COVERAGE-03 · 계약 커버리지
+
+[개발용 전수표·채택 조건](experiments/COVERAGE-03/PROTOCOL.md)과 [동결 해시](experiments/COVERAGE-03/protocol.sha256)에 정적·동적·통합 비교 및 기존 공식 506회 보존 기준을 등록했다.

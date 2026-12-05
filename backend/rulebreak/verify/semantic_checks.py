@@ -13,7 +13,16 @@ from rulebreak.dsl.source import Path
 from rulebreak.engine import Engine, Move, State, Step
 
 from .board_types import Choice, Location, location, move_key, precise
+from .coverage_monitor import DutyObservations, observe_duties
 from .semantic_types import Basis, SemanticProperty, SemanticRequest, SemanticWitness
+
+_EDGE_KINDS = {
+    "transition",
+    "permission",
+    "resource_growth",
+    "resource_conservation",
+    "action_limit",
+}
 
 
 @dataclass(frozen=True)
@@ -138,6 +147,8 @@ class Checks:
         self.checks: list[Bound] = []
         self.graph: list[Bound] = []
         self.coverage: dict[str, int] = {}
+        self.observations: dict[str, DutyObservations] | None = None
+        self.unseen_edge_conditions: list[Bound] = []
         self.targets: set[tuple[str, str]] = set()
         slots: list[int] = []
         choices = {move_key(m): Choice(m) for m in c.moves}
@@ -241,8 +252,55 @@ class Checks:
             choices.append(choice)
         return tuple(choices)
 
+    def observe_search(self) -> dict[str, DutyObservations]:
+        """Attach coverage only to the monitors owned by the live B traversal."""
+        self.observations = observe_duties(self.c, self.checks)
+        self.unseen_edge_conditions = [
+            b for b in self.checks if b.spec.kind in _EDGE_KINDS
+        ]
+        return self.observations
+
+    def observe_edge_conditions(
+        self, state: State, views: dict[str, dict[str, Scalar]]
+    ) -> None:
+        """Record reached pre-states independently of permission to take the move."""
+        if self.observations is None:
+            return
+        pending = []
+        for duty in self.unseen_edge_conditions:
+            row = self.observations[duty.spec.id]
+            if duty.when.op == "literal":
+                row.related_state_reached = bool(duty.when.value)
+                continue
+            if row.related_state_reached:
+                continue
+            for actor in duty.players:
+                try:
+                    if actor not in views:
+                        views[actor] = env(self.c, state, actor)
+                    old = views[actor]
+                    before = (
+                        old | prefix(old, "pre_") | duty.spec.params
+                        if duty.spec.action
+                        else old
+                    )
+                    if duty.when.evaluate(before):
+                        row.related_state_reached = True
+                        break
+                except ValueError:
+                    # A grounded argument can still be unknown at a bare state.
+                    # Only real monitor checks can change the verifier's verdict.
+                    continue
+            if not row.related_state_reached:
+                pending.append(duty)
+        self.unseen_edge_conditions = pending
+
     def state(
-        self, state: State, slots: list[int], move: Move | None
+        self,
+        state: State,
+        slots: list[int],
+        move: Move | None,
+        outputs: frozenset[str] | set[str] = frozenset(),
     ) -> list[SemanticWitness]:
         out = []
         views: dict[str, dict[str, Scalar]] = {}
@@ -250,6 +308,7 @@ class Checks:
             p = b.spec
             if p.kind not in {"invariant", "terminal", "response", "reachability"}:
                 continue
+            row = self.observations[p.id] if self.observations is not None else None
             for i, actor in enumerate(b.players):
                 if actor not in views:
                     views[actor] = env(self.c, state, actor)
@@ -257,21 +316,42 @@ class Checks:
                 if p.criterion == "victory" and "game_result" not in view:
                     view = view | {"game_result": "undecided"}
                 applied = bool(b.when.evaluate(view))
-                trigger = applied
-                if p.kind == "response":
-                    if b.exempt.evaluate(view):
-                        slots[b.offset + i] = -1
-                        continue
-                    trigger = applied and (
-                        p.action is None
-                        or (
-                            move is not None
-                            and move.actor == actor
-                            and self.matches(p, move)
-                        )
+                scoped = (
+                    p.kind != "response"
+                    or p.action is None
+                    or (
+                        move is not None
+                        and move.actor == actor
+                        and self.matches(p, move)
                     )
+                )
+                trigger = applied and scoped
+                visible_writes = outputs
+                if row is not None:
+                    if move and move.actor != actor:
+                        visible_writes = outputs.intersection(self.c.shared_names)
+                    if scoped:
+                        row.scope(applied)
+                    if p.kind != "reachability" and applied:
+                        row.related_state_reached = True
+                    if move and (
+                        (
+                            move.actor == actor
+                            and (
+                                move.action in row.auxiliary_actions
+                                or (p.action and scoped)
+                            )
+                        )
+                        or not row.outputs.isdisjoint(visible_writes)
+                    ):
+                        row.executed_actions.add(move.action)
+                if p.kind == "response" and b.exempt.evaluate(view):
+                    slots[b.offset + i] = -1
+                    continue
                 if trigger:
                     self.coverage[p.id] += 1
+                    if row is not None:
+                        row.applications += 1
                 if p.kind == "response":
                     age = slots[b.offset + i]
                     if age < 0 and not trigger:
@@ -284,7 +364,14 @@ class Checks:
                         and move.actor == actor
                         and move.action == p.fulfill_action
                     )
-                    if fulfilled and b.expect.evaluate(view):
+                    satisfied = fulfilled and bool(b.expect.evaluate(view))
+                    if row is not None:
+                        row.checks += 1
+                        if fulfilled:
+                            row.assertion(view, move, visible_writes)
+                            if p.fulfill_action and move:
+                                row.checked_actions.add(move.action)
+                    if satisfied:
                         # One move may complete an earlier duty and open a new one.
                         if not (p.fulfill_action and trigger):
                             slots[b.offset + i] = -1
@@ -293,6 +380,8 @@ class Checks:
                     slots[b.offset + i] = age
                     terminal = self.c.terminal(state, actor)
                     if age >= limit or terminal:
+                        if row is not None:
+                            row.violations += 1
                         facts: dict[str, Scalar] = {
                             "age": age,
                             "within": limit,
@@ -305,8 +394,13 @@ class Checks:
                         out.append(fact(b, actor, True, False, obs))
                 elif applied:
                     expect = bool(b.expect.evaluate(view))
+                    if row is not None:
+                        row.checks += 1
+                        row.assertion(view, move, visible_writes)
                     if p.kind == "reachability":
                         if expect:
+                            if row is not None:
+                                row.related_state_reached = True
                             self.targets.add((p.id, actor))
                     else:
                         expected = expect if p.kind == "terminal" else True
@@ -316,6 +410,8 @@ class Checks:
                             else expect
                         )
                         if actual != expected:
+                            if row is not None:
+                                row.violations += 1
                             out.append(
                                 fact(
                                     b,
@@ -325,6 +421,8 @@ class Checks:
                                     {k: view[k] for k in b.expect.refs | b.when.refs},
                                 )
                             )
+        if self.observations is not None and self.unseen_edge_conditions:
+            self.observe_edge_conditions(state, views)
         return out
 
     @staticmethod
@@ -338,24 +436,22 @@ class Checks:
             k in args and precise(v) == precise(args[k]) for k, v in p.params.items()
         )
 
-    def edge(self, step: Step, slots: list[int]) -> list[SemanticWitness]:
+    def edge(
+        self,
+        step: Step,
+        slots: list[int],
+        outputs: frozenset[str] | set[str] = frozenset(),
+    ) -> list[SemanticWitness]:
         out = []
         m = step.move
         decisions: dict[bool, Bound] = {}
         for b in self.checks:
             p = b.spec
-            if (
-                p.kind
-                not in {
-                    "permission",
-                    "transition",
-                    "resource_growth",
-                    "resource_conservation",
-                    "action_limit",
-                }
-                or m.actor not in b.players
-            ):
+            if p.kind not in _EDGE_KINDS or m.actor not in b.players:
                 continue
+            row = self.observations[p.id] if self.observations is not None else None
+            if row is not None and step.allowed and m.action in row.auxiliary_actions:
+                row.executed_actions.add(m.action)
             if p.kind == "action_limit" and step.allowed and p.reset_action == m.action:
                 slots[b.offset + b.players.index(m.actor)] = 0
             ready = True
@@ -369,6 +465,8 @@ class Checks:
                     slots[pos] += 1
             if not self.matches(p, m) or (not step.allowed and p.kind != "permission"):
                 continue
+            if row is not None and step.allowed and (p.action or row.outputs):
+                row.executed_actions.add(m.action)
             old = env(self.c, step.before, m.actor)
             before = old
             if p.action is not None:
@@ -377,11 +475,18 @@ class Checks:
                 # still select the attempted move, including the denial in its trace.
                 if step.reason != "UNKNOWN_ACTION":
                     before.update(m.params)
-            if (p.criterion == "interaction" and not ready) or not b.when.evaluate(
-                before
-            ):
+            applicable = (p.criterion != "interaction" or ready) and bool(
+                b.when.evaluate(before)
+            )
+            if row is not None:
+                row.scope(applicable)
+                if applicable:
+                    row.related_state_reached = True
+            if not applicable:
                 continue
             self.coverage[p.id] += 1
+            if row is not None and p.criterion not in {"ownership", "precondition"}:
+                row.applications += 1
             observed: dict[str, Scalar] = {"step_reason": step.reason}
             expected: Scalar
             actual: Scalar
@@ -390,6 +495,10 @@ class Checks:
                 if p.criterion in {"ownership", "precondition"} and expected:
                     # Meeting a necessary condition does not require admission.
                     continue
+                if row is not None:
+                    if p.criterion in {"ownership", "precondition"}:
+                        row.applications += 1
+                    row.checked_actions.add(m.action)
                 current = decisions.get(expected)
                 if current is None or (
                     current.basis == "inferred" and b.basis != "inferred"
@@ -402,6 +511,13 @@ class Checks:
                 after = before | new | prefix(new, "post_") | dict(m.params)
                 expected = True
                 actual = ready and bool(b.expect.evaluate(after))
+                if row is not None:
+                    if ready and (row.constrains_occurrence or not actual):
+                        row.checked_actions.add(m.action)
+                    if ready:
+                        row.assertion(after, m, outputs, direct=True)
+                    if p.prerequisite_actions:
+                        row.checked_actions.add(m.action)
                 if p.rotation:
                     field, order = p.rotation.field, p.rotation.order
                     previous_seat = cast(str, old[field])
@@ -411,6 +527,9 @@ class Checks:
                         expected_turn=successor,
                         next_turn=new[field],
                     )
+                    if row is not None:
+                        row.checked_actions.add(m.action)
+                        row.checked_variables.add(field)
                     if new[field] != successor:
                         expected, actual = successor, new[field]
                 if p.prerequisite_actions:
@@ -421,16 +540,28 @@ class Checks:
                 expected = cast(int, p.limit)
                 actual = min(slots[pos] + 1, expected + 1)
                 slots[pos] = actual
+                if row is not None:
+                    row.checked_actions.add(m.action)
                 if actual <= expected:
+                    if row is not None:
+                        row.checks += 1
                     continue
             else:
                 previous = total(self.c, step.before, p)
                 expected = previous + cast(int, b.balance.evaluate(before))
                 actual = total(self.c, step.after, p)
                 observed["total_before"] = previous
+                if row is not None:
+                    row.checked_outputs(row.outputs, m, outputs, direct=True)
                 if p.kind == "resource_growth" and actual <= expected:
+                    if row is not None:
+                        row.checks += 1
                     continue
+            if row is not None:
+                row.checks += 1
             if precise(expected) != precise(actual):
+                if row is not None:
+                    row.violations += 1
                 out.append(fact(b, m.actor, expected, actual, observed))
         if len(decisions) == 2:
             must, forbid = decisions[True], decisions[False]

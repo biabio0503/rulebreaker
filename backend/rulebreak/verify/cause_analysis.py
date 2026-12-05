@@ -76,6 +76,17 @@ def analyze_causes(
         history = base.replay(
             Move(m.actor, m.action, tuple(m.params.items())) for m in witness.moves
         ).steps
+        if witness.basis == "inferred" and witness.property_id not in checks.coverage:
+            # Replay already verified the peer, observations and first matching edge.
+            index = witness.first_violation_step
+            result.first_violation_step = index
+            result.direct_move = witness.moves[index - 1] if index else None
+            result.observation_sites = witness.locations
+            result.candidates = witness.causes
+            result.scope += (
+                " Source candidates under the inferred sibling assumption only."
+            )
+            return result
         index = first_violation(witness, checks, history)
         result.first_violation_step = index
         bound = next(

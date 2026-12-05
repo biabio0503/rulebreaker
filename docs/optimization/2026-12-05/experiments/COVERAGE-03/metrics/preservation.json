@@ -1,0 +1,1381 @@
+{
+  "preservation": {
+    "trials": 506,
+    "identical_prior_prediction_fields": 506,
+    "identical_grades": 506,
+    "B_reports": 162
+  },
+  "B_duty_statuses": {
+    "exercised": 538,
+    "incomplete": 55,
+    "violated": 40,
+    "vacuous": 28
+  },
+  "B_reports_with": {
+    "unapplied_contracts": 9,
+    "unverified_actions": 107,
+    "unverified_variables": 162,
+    "limited_contracts": 15,
+    "additional_contract_actions": 60,
+    "additional_contract_variables": 162
+  },
+  "B_reasons": {
+    "reachable_state_space_exhausted": 137,
+    "depth_limit": 15,
+    "unexercised_property": 9,
+    "all_properties_have_counterexamples": 1
+  },
+  "changed_existing_fields_or_grades": [],
+  "full_diff": {
+    "panels": {
+      "v1-dev": {
+        "matching_predictions": 90,
+        "rows": 90,
+        "matching_grades": 90
+      },
+      "v1-validation": {
+        "matching_predictions": 30,
+        "rows": 30,
+        "matching_grades": 30
+      },
+      "v1-final": {
+        "matching_predictions": 30,
+        "rows": 30,
+        "matching_grades": 30
+      },
+      "v1-first-final": {
+        "matching_predictions": 30,
+        "rows": 30,
+        "matching_grades": 30
+      },
+      "v1-archive-validation": {
+        "matching_predictions": 2,
+        "rows": 2,
+        "matching_grades": 2
+      },
+      "crosswalk-dev": {
+        "matching_predictions": 90,
+        "rows": 180,
+        "matching_grades": 180
+      },
+      "crosswalk-validation": {
+        "matching_predictions": 30,
+        "rows": 60,
+        "matching_grades": 60
+      },
+      "crosswalk-final": {
+        "matching_predictions": 30,
+        "rows": 60,
+        "matching_grades": 60
+      },
+      "v2-dev": {
+        "matching_predictions": 7,
+        "rows": 14,
+        "matching_grades": 14
+      },
+      "v2-validation": {
+        "matching_predictions": 5,
+        "rows": 10,
+        "matching_grades": 10
+      }
+    },
+    "different": [
+      {
+        "panel": "crosswalk-dev",
+        "trial": "06a80cf2db25c461/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "0703bae80699cd2f/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "0a46c05b97e79d29/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "0b21be0aba425c90/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "1064cdac29c02398/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "11de3fbf65ce3402/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "1237a5772339db7f/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "15d4808723a6185a/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "16570323aa34e836/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "18c0b5e9a9a55e1f/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "1b45a66801a9b0e4/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "1b8dd41025048a2d/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "1d396a27223edda8/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "21cd5c152734f555/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "2368bfc65a4bd217/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "24ccb9f9d86e9cb2/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "2705704b1598d0d5/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "2c89d741bbb9145b/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "2fad814e0a774723/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "325f296b7d002644/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "334812b894d81d78/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "344a9068146f1b03/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "371fc61ac7ca7d2c/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "38329682944805f6/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "39ea9ff4ecbcc408/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "3ad32441ef042f2f/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "3cf3155ede93dc19/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "3e5d5b8afb2a4afa/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "42cbb87a5e4c3f5c/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "4490aed28c42361a/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "47475653fd8ff307/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "53ca67234bde7670/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "56f280ff1a4959a5/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "5e66bb61699f8482/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "5ead7ac3b679c3d6/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "5fe347a203b477ac/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "60e54fdd73630b11/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "62a556c5b81611d9/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "6319c69801c009bc/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "63f964d8a3cf2d7d/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "64af8eb405b14baa/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "68c90ec4b045f1fb/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "71e4d6175a6ebd1a/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "724159404ce41b45/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "74b560621414bbb6/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "74f61e26defd722f/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "7db95abb9d5d1b29/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "7f4fc1521b34098e/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "7ff6f9e6a6814836/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "801d861ecbc952dd/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "8197f37c2d85ede0/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "81b4b6a7a5550cfc/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "86119abae8a98494/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "86995c4a8561ced1/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "8791b6b2522234c3/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "894789a8128835f9/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "8f36c02d1cf94f34/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "9166396d55c7f72a/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "9572217ba23efd2a/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "95d74fa154e15b2f/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "96fb25fde1843f1c/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "97f9eb94933352d1/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "9a4257d9367b5541/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "9bcff0b78c971282/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "9f08300af1f2290a/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "a6b2940ce7daa7f5/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "a6cbced799277ad8/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "b0dd7d6921d77b11/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "b388345a74071483/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "b59db95d43aed5e9/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "b8d1f05919eeaeb8/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "b9ae092df363aab7/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "c52af57ade6f93de/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "c8880de2cf55a9f7/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "ca8470d1a89ac668/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "d29072403c228ceb/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "d36a65289f71edcd/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "d80a6099ff0bae8c/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "dadf453144420810/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "db95caaa6d4e8f15/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "db98998cc3034785/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "dd505c32047f2f6f/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "df684a07c6470074/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "e036cad57701d46b/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "e498be8530326dbc/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "e544fdd6c9aed881/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "e5ece690feeba5e4/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "f19edc260656221a/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "f1eb376b406ea198/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-dev",
+        "trial": "f8120dc5036101bb/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "006ce0cdf3fa50c0/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "07f12bb445ea4fea/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "080e3a5a56903ed4/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "091c9d7044648ffc/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "1382dca51872c728/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "1c89ae59fd3afdab/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "2aa993bb16f2f179/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "4073a44eec840f13/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "504969ed287b4e81/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "5e1b3c400ef8d779/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "6683b03de69e7e01/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "7d1c4e9f6fca62b2/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "88291f5646f1330d/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "9459a44b55fc44a0/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "9d6049d273bfc415/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "af0c1fee15d7be61/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "b6fa46ef1cffed34/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "be3e79fc5201f12c/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "c08df1853f1a206a/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "c170783bbe0be925/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "c5128d9bac1319c5/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "c6a50da2b418942f/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "d3f6a6ddffda7915/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "d4132271bee4ddcb/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "d42fdca93759c2a8/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "d77fa08988a16a1d/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "e4dd117df741bb99/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "e7e4da9c2e95b9eb/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "e8f729d6ddbb66e1/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-validation",
+        "trial": "fc5e6a3af44c4243/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "040ce4ffe55cf331/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "042782a3e239067f/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "0ace209294ad5098/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "0e455d5898622a77/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "0f03340319ed11b5/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "1fccc69f99156f61/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "207a1eb1caff68c2/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "2b30ffdf7ebf324c/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "2e9f3aedc146289c/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "3875ec54790a1894/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "40dd34a10b3c9276/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "51c5e72a0833620e/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "588a03eb89cf043d/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "6600867d00e27643/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "72e6620578b794ff/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "825117616c69428d/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "83088631f1698c87/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "8d9d3ef88f10a2ce/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "9b970238068e2e5f/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "a4c7c1163ac960fa/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "a65212a22ae71bf5/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "b190348d35676255/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "c89277239ead148c/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "ceabb3a69f292854/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "d5e5045c3eb143e9/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "e7d84946e7114370/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "f4900cb1117a6b4e/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "f53979de16238c14/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "f89e9bfc2ef034a4/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "crosswalk-final",
+        "trial": "ff879a0cca534187/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "v2-dev",
+        "trial": "chess_choice/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "v2-dev",
+        "trial": "chess_edition_conflict/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "v2-dev",
+        "trial": "chess_interaction/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "v2-dev",
+        "trial": "chess_notation/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "v2-dev",
+        "trial": "chess_orthodox/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "v2-dev",
+        "trial": "chess_promotion_piece/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "v2-dev",
+        "trial": "chess_training_edition/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "v2-validation",
+        "trial": "draughts_choice/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "v2-validation",
+        "trial": "draughts_crown/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "v2-validation",
+        "trial": "draughts_crown_handoff/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "v2-validation",
+        "trial": "draughts_notation/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      },
+      {
+        "panel": "v2-validation",
+        "trial": "draughts_standard/intent",
+        "kind": "predictions",
+        "fields": [
+          "contract_coverage"
+        ]
+      }
+    ]
+  }
+}

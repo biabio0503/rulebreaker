@@ -198,5 +198,8 @@ def analysis_packet(
             else {"finding_details": {"__all__": {"violation_step"}}}
         )
         content = packet.model_dump(mode="json", exclude={"input": True, **exclude})
+        if explanation_version == 1:
+            # The archived v1 packet is reproduced byte-for-byte.
+            content["analysis"].pop("contract_coverage", None)
         content["input"] = submitted
         return JSONResponse(content)

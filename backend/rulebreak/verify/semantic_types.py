@@ -10,6 +10,7 @@ from rulebreak.dsl.expressions import Scalar
 from rulebreak.dsl.schema import Record, ResultKind, SemanticProperty
 
 from .board_types import BoardMove, Location
+from .coverage_types import ContractCoverage
 
 __all__ = [
     "ActorView",
@@ -111,6 +112,7 @@ class SemanticWitness(Record):
 
 
 class SymmetrySummary(Record):
+    contract_status: Status | None = Field(default=None, exclude_if=lambda v: v is None)
     candidates: list[SemanticProperty]
     observations: dict[str, int]
     complete: bool
@@ -130,5 +132,8 @@ class SemanticResult(Record):
     states: int
     transitions: int
     coverage: dict[str, int]
+    contract_coverage: ContractCoverage | None = Field(
+        default=None, exclude_if=lambda report: report is None
+    )
     witness: SemanticWitness | None
     findings: list[SemanticWitness] = Field(default_factory=list)

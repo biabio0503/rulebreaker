@@ -1152,6 +1152,112 @@
         "title": "CauseIntervention",
         "description": "A checked representative of a source-location set."
       },
+      "ContractCoverage": {
+        "properties": {
+          "scope_note": {
+            "type": "string",
+            "title": "Scope Note",
+            "default": "행동·변수는 해당 계약 조건을 실제로 한 번 이상 검사했을 때 집계합니다. 위반을 발견한 검사도 포함합니다. 높은 커버리지에서도 계약 밖 결함은 남을 수 있습니다."
+          },
+          "static": {
+            "$ref": "#/components/schemas/StaticCoverage"
+          },
+          "dynamic": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DynamicDuty"
+            },
+            "type": "object",
+            "title": "Dynamic"
+          },
+          "verified_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Verified Actions"
+          },
+          "unverified_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unverified Actions"
+          },
+          "verified_variables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Verified Variables"
+          },
+          "unverified_variables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unverified Variables"
+          },
+          "unapplied_contracts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unapplied Contracts"
+          },
+          "additional_contract_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Additional Contract Actions"
+          },
+          "additional_contract_variables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Additional Contract Variables"
+          },
+          "limited_contracts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limited Contracts"
+          },
+          "limited_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limited Actions"
+          },
+          "limited_variables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limited Variables"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "static",
+          "dynamic",
+          "verified_actions",
+          "unverified_actions",
+          "verified_variables",
+          "unverified_variables",
+          "unapplied_contracts",
+          "additional_contract_actions",
+          "additional_contract_variables",
+          "limited_contracts",
+          "limited_actions",
+          "limited_variables"
+        ],
+        "title": "ContractCoverage"
+      },
       "ContributionEffect": {
         "properties": {
           "if": {
@@ -1306,6 +1412,81 @@
           "delta"
         ],
         "title": "Credit"
+      },
+      "DynamicDuty": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "exercised",
+              "vacuous",
+              "not_reached_within_bounds",
+              "violated",
+              "incomplete"
+            ],
+            "title": "Status"
+          },
+          "opportunities": {
+            "type": "integer",
+            "title": "Opportunities"
+          },
+          "antecedent_true": {
+            "type": "integer",
+            "title": "Antecedent True"
+          },
+          "applications": {
+            "type": "integer",
+            "title": "Applications"
+          },
+          "checks": {
+            "type": "integer",
+            "title": "Checks"
+          },
+          "violations": {
+            "type": "integer",
+            "title": "Violations"
+          },
+          "executed_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Executed Actions"
+          },
+          "checked_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Checked Actions"
+          },
+          "checked_variables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Checked Variables"
+          },
+          "related_state_reached": {
+            "type": "boolean",
+            "title": "Related State Reached"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "opportunities",
+          "antecedent_true",
+          "applications",
+          "checks",
+          "violations",
+          "executed_actions",
+          "checked_actions",
+          "checked_variables",
+          "related_state_reached"
+        ],
+        "title": "DynamicDuty"
       },
       "EditDTO": {
         "properties": {
@@ -4467,6 +4648,16 @@
             "type": "object",
             "title": "Coverage"
           },
+          "contract_coverage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ContractCoverage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "witness": {
             "anyOf": [
               {
@@ -5197,6 +5388,161 @@
         ],
         "title": "Source"
       },
+      "StaticCoverage": {
+        "properties": {
+          "duties": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StaticDuty"
+            },
+            "type": "object",
+            "title": "Duties"
+          },
+          "unreferenced_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreferenced Actions"
+          },
+          "unobserved_variables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unobserved Variables"
+          },
+          "duplicate_candidates": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Duplicate Candidates"
+          },
+          "conflict_candidates": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Conflict Candidates"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "duties",
+          "unreferenced_actions",
+          "unobserved_variables",
+          "duplicate_candidates",
+          "conflict_candidates"
+        ],
+        "title": "StaticCoverage"
+      },
+      "StaticDuty": {
+        "properties": {
+          "direct_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Direct Actions"
+          },
+          "assertion_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assertion Actions"
+          },
+          "read_variables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Read Variables"
+          },
+          "constraint_variables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Constraint Variables"
+          },
+          "pre_variables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Pre Variables"
+          },
+          "indirect_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Indirect Actions"
+          },
+          "indirect_variables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Indirect Variables"
+          },
+          "dependency_reads": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Dependency Reads"
+          },
+          "dependency_writes": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Dependency Writes"
+          },
+          "constrained_effects": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Constrained Effects"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "StaticDuty"
+      },
       "StepDTO": {
         "properties": {
           "move": {
@@ -5493,6 +5839,25 @@
       },
       "SymmetrySummary": {
         "properties": {
+          "contract_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "CONFIRMED",
+                  "POTENTIAL_RISK",
+                  "NEEDS_INTENT",
+                  "INCONCLUSIVE",
+                  "BOUNDED_NO_FINDING",
+                  "PROVEN"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contract Status"
+          },
           "candidates": {
             "items": {
               "$ref": "#/components/schemas/SemanticProperty"

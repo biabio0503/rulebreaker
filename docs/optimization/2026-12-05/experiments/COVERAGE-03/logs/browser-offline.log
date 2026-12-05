@@ -1,0 +1,186 @@
+Reserved external IP probe denied (errno 1).
+
+> rulebreak-ide@0.1.0 e2e
+> playwright test --config=../docs/optimization/2026-12-05/experiments/COVERAGE-03/browser.config.ts --reporter=line
+
+[WebServer] INFO:     Started server process [33072]
+
+[WebServer] INFO:     Waiting for application startup.
+
+[WebServer] INFO:     Application startup complete.
+
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8233 (Press CTRL+C to quit)
+
+[WebServer] (node:33106) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+<repo>/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+
+Running 140 tests using 1 worker
+
+(node:33138) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/140] [desktop-1280] › tests/e2e/action-authoring.spec.ts:40:1 › 효과 종류를 바꿀 때 적용 조건과 호환되는 수량을 그대로 옮긴다
+[2/140] [desktop-1280] › tests/e2e/action-authoring.spec.ts:75:1 › 규칙서에서 가져온 조건과 산술 효과를 조합기로 다시 연다
+[3/140] [desktop-1280] › tests/e2e/action-authoring.spec.ts:116:1 › 소유자와 플레이어 대상을 고르고 플레이어별 횟수·예외·초기화를 실제 행동에 적용한다
+[4/140] [desktop-1280] › tests/e2e/action-authoring.spec.ts:183:1 › 차례를 건너뛴 뒤 다음 참가자의 행동과 라운드 종료를 재생한다
+[5/140] [desktop-1280] › tests/e2e/action-authoring.spec.ts:213:1 › 상태 효과의 대상을 바꾸면 기존 조건과 도메인에 맞는 값으로 저장한다
+[6/140] [desktop-1280] › tests/e2e/action-authoring.spec.ts:238:1 › 조건 조합은 빈 정수와 범위를 벗어난 정수를 원래 규칙에 반영하지 않는다
+[7/140] [desktop-1280] › tests/e2e/analysis.spec.ts:4:1 › 실제 출석 시뮬레이션과 탐색, 재생, 귀속을 대조한다
+[8/140] [desktop-1280] › tests/e2e/analysis.spec.ts:57:1 › 긴 유한 모델 탐색을 실제 작업 프로세스에서 취소한다
+[9/140] [desktop-1280] › tests/e2e/audit-session.spec.ts:18:1 › 빈 폼에서 님 마지막 돌을 작성하고 실제 분석·그래프·수정 판본을 오프라인으로 조사한다
+[10/140] [desktop-1280] › tests/e2e/authoring-input.spec.ts:39:1 › 구문·참조·타입 오류와 이모지 뒤의 정확한 위치를 표시하고 마지막 유효한 모델과 오류 원문을 보존한다
+[11/140] [desktop-1280] › tests/e2e/authoring-input.spec.ts:94:1 › 고급 YAML의 조건부 효과와 범위가 폼에서 무관한 필드를 편집하고 파일을 왕복한 뒤에도 작동한다
+[12/140] [desktop-1280] › tests/e2e/authoring-schema.spec.ts:77:1 › 매개변수·중첩 조건·원장·수정 허용 목록을 폼으로 작성하고 초기값과 경계 동작을 검증한다
+[desktop-1280] › tests/e2e/authoring-schema.spec.ts:77:1 › 매개변수·중첩 조건·원장·수정 허용 목록을 폼으로 작성하고 초기값과 경계 동작을 검증한다
+
+
+
+
+[13/140] [desktop-1280] › tests/e2e/authoring-schema.spec.ts:238:1 › 열한 검증 조건의 범위·예외·이력·출처를 폼에서 구성해 독립적으로 예측한 판정을 얻는다
+[14/140] [desktop-1280] › tests/e2e/authoring-schema.spec.ts:372:1 › 수식 입력 없이 부호·변수 간 산술과 상수로 시작하는 연쇄 비교를 구성한다
+[15/140] [desktop-1280] › tests/e2e/board-workbench.spec.ts:4:1 › YAML로 작성한 국면의 수량 계약과 위반 수순을 재생한다
+[16/140] [desktop-1280] › tests/e2e/boardgames.spec.ts:5:1 › 오델로 후반 규칙을 입력하고 강제 패스 뒤의 돌 개수 오류를 재현한다
+[17/140] [desktop-1280] › tests/e2e/boardgames.spec.ts:84:1 › 커넥트 포에서 차례를 잃은 경로를 Hunter 경고에서 직접 재생한다
+[18/140] [desktop-1280] › tests/e2e/custom-project.spec.ts:4:1 › 빈 프로젝트의 매개변수와 실행 시나리오를 저장하고 이전 버전을 복제한다
+[19/140] [desktop-1280] › tests/e2e/enum-labels.spec.ts:3:1 › 버림 원인과 대상을 이름으로 고르고 원래 enum 값으로 저장·실행한다
+<repo>/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+
+[20/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · invariant
+[21/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · resource_conservation
+[22/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · resource_growth
+[23/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · permission
+[24/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · ownership
+[25/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · action_limit
+[26/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · precondition
+[27/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · required_action
+[28/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · action_order
+[29/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · response
+[30/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · turn_transition
+[31/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · transition
+[32/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · deadlock
+[33/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · closed_cycle
+[34/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · terminal
+[35/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · victory
+[36/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · reachability
+[37/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · reward
+[38/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · contradiction
+[39/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · interaction
+[40/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:80:1 › 폼에서 순서·이행·차례·대상을 작성하고 편집본의 무상태 선행 수를 추적한다
+[41/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:171:1 › 초기 위반과 롤백된 효과를 실제 독립 의도 분석에서 구분한다
+[42/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:217:1 › 같은 불변식의 독립 원인을 선택해 서로 다른 작성 위치와 반례를 확인한다
+[43/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:253:1 › 권한 폼에서 미선언 행동을 요구하고 거부된 수를 재생한다
+[44/140] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:287:1 › 최초 위반을 일으킨 수와 재발급 뒤의 종점 관측을 구분한다
+[45/140] [desktop-1280] › tests/e2e/explanation/results.spec.ts:27:1 › 설계 의도 위반의 상태·실행 근거를 재검증하고 보고서와 YAML 위치를 연다
+[46/140] [desktop-1280] › tests/e2e/explanation/results.spec.ts:148:3 › 교착의 실제 그래프 근거와 재생
+[47/140] [desktop-1280] › tests/e2e/explanation/results.spec.ts:148:3 › 순환의 실제 그래프 근거와 재생
+[48/140] [desktop-1280] › tests/e2e/explanation/results.spec.ts:148:3 › 도달 불가의 실제 그래프 근거와 재생
+[49/140] [desktop-1280] › tests/e2e/explanation/results.spec.ts:180:1 › 완결 검사와 깊이 제한의 미발견 판정을 구분한다
+[50/140] [desktop-1280] › tests/e2e/fixtures.spec.ts:4:1 › 퀘스트는 재발행 격차 90점을 재현하고 봉사 사례는 비교 가능한 동일 기여에서 차이가 없다
+[51/140] [desktop-1280] › tests/e2e/intent-document.spec.ts:18:1 › 독립 설계 의도의 문자열을 보존하고 버전 저장 후 같은 반례와 보고서를 다시 확인한다
+[52/140] [desktop-1280] › tests/e2e/intent-document.spec.ts:115:1 › 동시 지급 반례를 재생하고 설계자가 선택한 지급 규칙을 검사한다
+[53/140] [desktop-1280] › tests/e2e/intent-document.spec.ts:164:1 › 복원·과거 판본 복제·프로젝트 전환마다 해당 소스와 실행 시나리오를 연다
+[54/140] [desktop-1280] › tests/e2e/local-editor.spec.ts:3:1 › 로컬 규칙 편집기는 외부 호스트 요청 없이 원본 YAML을 연다
+[55/140] [desktop-1280] › tests/e2e/navigation.spec.ts:4:1 › 키보드로 최근 분석의 이전 버전 보고서와 실제 내보내기 수치를 확인한다
+[56/140] [desktop-1280] › tests/e2e/product-scope.spec.ts:4:1 › 보드게임을 분석하고 사용자가 직접 고친 규칙을 다시 검사한다
+[57/140] [desktop-1280] › tests/e2e/report.spec.ts:8:3 › 퀘스트 보상 탐색의 실제 JSON/Markdown 보고서와 화면 지표가 일치한다
+[58/140] [desktop-1280] › tests/e2e/report.spec.ts:8:3 › 봉사 포인트 탐색의 실제 JSON/Markdown 보고서와 화면 지표가 일치한다
+[59/140] [desktop-1280] › tests/e2e/review.spec.ts:15:1 › 그래프 원본을 수동 편집하고 버전을 비교한 후 원본을 복원한다
+[60/140] [desktop-1280] › tests/e2e/review.spec.ts:80:1 › 다른 편집 창에서 버전이 바뀌면 기존 편집의 저장을 거절하고 작성한 YAML을 유지한다
+[61/140] [desktop-1280] › tests/e2e/save-navigation.spec.ts:3:1 › 예제 전환 중 이전 프로젝트의 분석 화면을 열지 않는다
+[62/140] [desktop-1280] › tests/e2e/save-navigation.spec.ts:42:1 › 저장 응답으로 받은 버전은 다시 불러오지 않고 시뮬레이터에서 연다
+[63/140] [desktop-1280] › tests/e2e/semantic-report.spec.ts:4:1 › 커넥트 포의 반례와 확인 근거를 보고서로 내보낸다
+[64/140] [desktop-1280] › tests/e2e/structured-metadata.spec.ts:78:1 › 새 프로젝트에서 역할·서로 다른 배치·승패 우선순위를 작성해 왕복·재생한다
+[65/140] [desktop-1280] › tests/e2e/structured-nim.spec.ts:74:1 › 님 한 더미를 빈 폼에서 작성해 모든 선택을 검사하고 수량 오류를 재생·수정한다
+[66/140] [desktop-1280] › tests/e2e/structured-positions.spec.ts:45:1 › 마지막 카드 구매를 빈 폼에서 작성하고 두 참가자의 소유권·비용·보존을 검증한다
+[67/140] [desktop-1280] › tests/e2e/structured-positions.spec.ts:131:1 › 체스 승격에서 네 표준 선택과 룩 전용 연습 판본의 예외를 구별한다
+[68/140] [desktop-1280] › tests/e2e/studio.spec.ts:4:1 › 동아리 예제를 열고 폼과 YAML을 왕복한 뒤 유효한 revision만 저장한다
+[69/140] [desktop-1280] › tests/e2e/turn-setup.spec.ts:3:1 › 차례·라운드 틀을 되돌리고 복구한 뒤 두 라운드의 모든 넘기기와 종료를 재생한다
+[70/140] [desktop-1280] › tests/e2e/validation-draft.spec.ts:4:1 › 폼 자동 검증 응답 뒤에도 작성 중인 조건 조합을 유지한다
+(node:47516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[71/140] [desktop-1440] › tests/e2e/action-authoring.spec.ts:40:1 › 효과 종류를 바꿀 때 적용 조건과 호환되는 수량을 그대로 옮긴다
+[72/140] [desktop-1440] › tests/e2e/action-authoring.spec.ts:75:1 › 규칙서에서 가져온 조건과 산술 효과를 조합기로 다시 연다
+[73/140] [desktop-1440] › tests/e2e/action-authoring.spec.ts:116:1 › 소유자와 플레이어 대상을 고르고 플레이어별 횟수·예외·초기화를 실제 행동에 적용한다
+[74/140] [desktop-1440] › tests/e2e/action-authoring.spec.ts:183:1 › 차례를 건너뛴 뒤 다음 참가자의 행동과 라운드 종료를 재생한다
+[75/140] [desktop-1440] › tests/e2e/action-authoring.spec.ts:213:1 › 상태 효과의 대상을 바꾸면 기존 조건과 도메인에 맞는 값으로 저장한다
+[76/140] [desktop-1440] › tests/e2e/action-authoring.spec.ts:238:1 › 조건 조합은 빈 정수와 범위를 벗어난 정수를 원래 규칙에 반영하지 않는다
+[77/140] [desktop-1440] › tests/e2e/analysis.spec.ts:4:1 › 실제 출석 시뮬레이션과 탐색, 재생, 귀속을 대조한다
+[78/140] [desktop-1440] › tests/e2e/analysis.spec.ts:57:1 › 긴 유한 모델 탐색을 실제 작업 프로세스에서 취소한다
+[79/140] [desktop-1440] › tests/e2e/audit-session.spec.ts:18:1 › 빈 폼에서 님 마지막 돌을 작성하고 실제 분석·그래프·수정 판본을 오프라인으로 조사한다
+[80/140] [desktop-1440] › tests/e2e/authoring-input.spec.ts:39:1 › 구문·참조·타입 오류와 이모지 뒤의 정확한 위치를 표시하고 마지막 유효한 모델과 오류 원문을 보존한다
+[81/140] [desktop-1440] › tests/e2e/authoring-input.spec.ts:94:1 › 고급 YAML의 조건부 효과와 범위가 폼에서 무관한 필드를 편집하고 파일을 왕복한 뒤에도 작동한다
+[82/140] [desktop-1440] › tests/e2e/authoring-schema.spec.ts:77:1 › 매개변수·중첩 조건·원장·수정 허용 목록을 폼으로 작성하고 초기값과 경계 동작을 검증한다
+[desktop-1440] › tests/e2e/authoring-schema.spec.ts:77:1 › 매개변수·중첩 조건·원장·수정 허용 목록을 폼으로 작성하고 초기값과 경계 동작을 검증한다
+
+
+
+
+[83/140] [desktop-1440] › tests/e2e/authoring-schema.spec.ts:238:1 › 열한 검증 조건의 범위·예외·이력·출처를 폼에서 구성해 독립적으로 예측한 판정을 얻는다
+[84/140] [desktop-1440] › tests/e2e/authoring-schema.spec.ts:372:1 › 수식 입력 없이 부호·변수 간 산술과 상수로 시작하는 연쇄 비교를 구성한다
+[85/140] [desktop-1440] › tests/e2e/board-workbench.spec.ts:4:1 › YAML로 작성한 국면의 수량 계약과 위반 수순을 재생한다
+[86/140] [desktop-1440] › tests/e2e/boardgames.spec.ts:5:1 › 오델로 후반 규칙을 입력하고 강제 패스 뒤의 돌 개수 오류를 재현한다
+[87/140] [desktop-1440] › tests/e2e/boardgames.spec.ts:84:1 › 커넥트 포에서 차례를 잃은 경로를 Hunter 경고에서 직접 재생한다
+[88/140] [desktop-1440] › tests/e2e/custom-project.spec.ts:4:1 › 빈 프로젝트의 매개변수와 실행 시나리오를 저장하고 이전 버전을 복제한다
+[89/140] [desktop-1440] › tests/e2e/enum-labels.spec.ts:3:1 › 버림 원인과 대상을 이름으로 고르고 원래 enum 값으로 저장·실행한다
+<repo>/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+
+[90/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · invariant
+[91/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · resource_conservation
+[92/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · resource_growth
+[93/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · permission
+[94/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · ownership
+[95/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · action_limit
+[96/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · precondition
+[97/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · required_action
+[98/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · action_order
+[99/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · response
+[100/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · turn_transition
+[101/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · transition
+[102/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · deadlock
+[103/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · closed_cycle
+[104/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · terminal
+[105/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · victory
+[106/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · reachability
+[107/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · reward
+[108/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · contradiction
+[109/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · interaction
+[110/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:80:1 › 폼에서 순서·이행·차례·대상을 작성하고 편집본의 무상태 선행 수를 추적한다
+[111/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:171:1 › 초기 위반과 롤백된 효과를 실제 독립 의도 분석에서 구분한다
+[112/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:217:1 › 같은 불변식의 독립 원인을 선택해 서로 다른 작성 위치와 반례를 확인한다
+[113/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:253:1 › 권한 폼에서 미선언 행동을 요구하고 거부된 수를 재생한다
+[114/140] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:287:1 › 최초 위반을 일으킨 수와 재발급 뒤의 종점 관측을 구분한다
+[115/140] [desktop-1440] › tests/e2e/explanation/results.spec.ts:27:1 › 설계 의도 위반의 상태·실행 근거를 재검증하고 보고서와 YAML 위치를 연다
+[116/140] [desktop-1440] › tests/e2e/explanation/results.spec.ts:148:3 › 교착의 실제 그래프 근거와 재생
+[117/140] [desktop-1440] › tests/e2e/explanation/results.spec.ts:148:3 › 순환의 실제 그래프 근거와 재생
+[118/140] [desktop-1440] › tests/e2e/explanation/results.spec.ts:148:3 › 도달 불가의 실제 그래프 근거와 재생
+[119/140] [desktop-1440] › tests/e2e/explanation/results.spec.ts:180:1 › 완결 검사와 깊이 제한의 미발견 판정을 구분한다
+[120/140] [desktop-1440] › tests/e2e/fixtures.spec.ts:4:1 › 퀘스트는 재발행 격차 90점을 재현하고 봉사 사례는 비교 가능한 동일 기여에서 차이가 없다
+[121/140] [desktop-1440] › tests/e2e/intent-document.spec.ts:18:1 › 독립 설계 의도의 문자열을 보존하고 버전 저장 후 같은 반례와 보고서를 다시 확인한다
+[122/140] [desktop-1440] › tests/e2e/intent-document.spec.ts:115:1 › 동시 지급 반례를 재생하고 설계자가 선택한 지급 규칙을 검사한다
+[123/140] [desktop-1440] › tests/e2e/intent-document.spec.ts:164:1 › 복원·과거 판본 복제·프로젝트 전환마다 해당 소스와 실행 시나리오를 연다
+[124/140] [desktop-1440] › tests/e2e/local-editor.spec.ts:3:1 › 로컬 규칙 편집기는 외부 호스트 요청 없이 원본 YAML을 연다
+[125/140] [desktop-1440] › tests/e2e/navigation.spec.ts:4:1 › 키보드로 최근 분석의 이전 버전 보고서와 실제 내보내기 수치를 확인한다
+[126/140] [desktop-1440] › tests/e2e/product-scope.spec.ts:4:1 › 보드게임을 분석하고 사용자가 직접 고친 규칙을 다시 검사한다
+[127/140] [desktop-1440] › tests/e2e/report.spec.ts:8:3 › 퀘스트 보상 탐색의 실제 JSON/Markdown 보고서와 화면 지표가 일치한다
+[128/140] [desktop-1440] › tests/e2e/report.spec.ts:8:3 › 봉사 포인트 탐색의 실제 JSON/Markdown 보고서와 화면 지표가 일치한다
+[129/140] [desktop-1440] › tests/e2e/review.spec.ts:15:1 › 그래프 원본을 수동 편집하고 버전을 비교한 후 원본을 복원한다
+[130/140] [desktop-1440] › tests/e2e/review.spec.ts:80:1 › 다른 편집 창에서 버전이 바뀌면 기존 편집의 저장을 거절하고 작성한 YAML을 유지한다
+[131/140] [desktop-1440] › tests/e2e/save-navigation.spec.ts:3:1 › 예제 전환 중 이전 프로젝트의 분석 화면을 열지 않는다
+[132/140] [desktop-1440] › tests/e2e/save-navigation.spec.ts:42:1 › 저장 응답으로 받은 버전은 다시 불러오지 않고 시뮬레이터에서 연다
+[133/140] [desktop-1440] › tests/e2e/semantic-report.spec.ts:4:1 › 커넥트 포의 반례와 확인 근거를 보고서로 내보낸다
+[134/140] [desktop-1440] › tests/e2e/structured-metadata.spec.ts:78:1 › 새 프로젝트에서 역할·서로 다른 배치·승패 우선순위를 작성해 왕복·재생한다
+[135/140] [desktop-1440] › tests/e2e/structured-nim.spec.ts:74:1 › 님 한 더미를 빈 폼에서 작성해 모든 선택을 검사하고 수량 오류를 재생·수정한다
+[136/140] [desktop-1440] › tests/e2e/structured-positions.spec.ts:45:1 › 마지막 카드 구매를 빈 폼에서 작성하고 두 참가자의 소유권·비용·보존을 검증한다
+[137/140] [desktop-1440] › tests/e2e/structured-positions.spec.ts:131:1 › 체스 승격에서 네 표준 선택과 룩 전용 연습 판본의 예외를 구별한다
+[138/140] [desktop-1440] › tests/e2e/studio.spec.ts:4:1 › 동아리 예제를 열고 폼과 YAML을 왕복한 뒤 유효한 revision만 저장한다
+[139/140] [desktop-1440] › tests/e2e/turn-setup.spec.ts:3:1 › 차례·라운드 틀을 되돌리고 복구한 뒤 두 라운드의 모든 넘기기와 종료를 재생한다
+[140/140] [desktop-1440] › tests/e2e/validation-draft.spec.ts:4:1 › 폼 자동 검증 응답 뒤에도 작성 중인 조건 조합을 유지한다
+  140 passed (4.7m)
