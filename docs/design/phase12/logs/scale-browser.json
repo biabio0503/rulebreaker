@@ -2,14 +2,14 @@
   "test": "frontend/tests/e2e/workspace-boundaries.spec.ts",
   "browser": "Playwright Chromium headless",
   "application": "Vite development server, loopback FastAPI with isolated SQLite",
-  "sourceAtMeasurement": "3774007f9e4243fb3e57e03c092f72d481359607",
+  "sourceAtMeasurement": "6d450b2 (includes 3774007, which passes the decoded revision into the semantic panel)",
   "command": "npx --no-install playwright test --config /private/tmp/rulebreak-scale-VeZWl1/playwright.config.cjs",
   "reproduce": "cd frontend && npm run e2e -- workspace-boundaries.spec.ts (checked-in configuration uses 1280 and 1440; add a 1920×1080 project in a temporary config for the third sample).",
   "timingScope": "One wall-clock observation per viewport. Includes Playwright actions, locator waits and render time. Durations are not isolated engine latency or comparative performance claims.",
   "results": [
     {
       "status": "passed",
-      "durationMs": 2780,
+      "durationMs": 2208,
       "viewport": {
         "width": 1280,
         "height": 800
@@ -29,26 +29,26 @@
       "svgLines": 21,
       "documentElements": 6667,
       "elapsedMs": {
-        "openAndValidate": 697,
-        "clickRunToRenderedWitness": 473,
-        "expandTable": 125,
-        "keyboardNavigation": 217,
-        "loadAndSelectGraphNode": 387
+        "openAndValidate": 779,
+        "clickRunToRenderedWitness": 364,
+        "expandTable": 135,
+        "keyboardNavigation": 205,
+        "loadAndSelectGraphNode": 200
       },
       "requests": {
-        "/api/v1/projects": 1,
-        "/api/v1/examples": 1,
-        "/api/v1/revisions/cabbc1ce83184e14941391e739f6c2c5": 2,
-        "/api/v1/projects/8b0496be0cf141aa9da063853e3567da/runs": 1,
-        "/api/v1/validate": 1,
-        "/api/v1/semantic/result": 1,
-        "/api/v1/revisions/cabbc1ce83184e14941391e739f6c2c5/graph": 1
+        "GET /api/v1/projects": 1,
+        "GET /api/v1/examples": 1,
+        "GET /api/v1/revisions/c9a9574e01c242519c4b19fa4bf63d29": 1,
+        "GET /api/v1/projects/af40c33f583244f8ba6993989f78300a/runs": 1,
+        "POST /api/v1/validate": 1,
+        "POST /api/v1/semantic/result": 1,
+        "GET /api/v1/revisions/c9a9574e01c242519c4b19fa4bf63d29/graph": 1
       },
       "errors": []
     },
     {
       "status": "passed",
-      "durationMs": 2179,
+      "durationMs": 1984,
       "viewport": {
         "width": 1440,
         "height": 900
@@ -68,26 +68,26 @@
       "svgLines": 21,
       "documentElements": 6667,
       "elapsedMs": {
-        "openAndValidate": 748,
-        "clickRunToRenderedWitness": 288,
-        "expandTable": 291,
-        "keyboardNavigation": 206,
-        "loadAndSelectGraphNode": 208
+        "openAndValidate": 629,
+        "clickRunToRenderedWitness": 350,
+        "expandTable": 112,
+        "keyboardNavigation": 173,
+        "loadAndSelectGraphNode": 240
       },
       "requests": {
-        "/api/v1/projects": 1,
-        "/api/v1/examples": 1,
-        "/api/v1/revisions/d767f28a41d54a4abe1f1417f7576c2c": 2,
-        "/api/v1/projects/8549c4aa9059467ebde9821df0ea340b/runs": 1,
-        "/api/v1/validate": 1,
-        "/api/v1/semantic/result": 1,
-        "/api/v1/revisions/d767f28a41d54a4abe1f1417f7576c2c/graph": 1
+        "GET /api/v1/projects": 1,
+        "GET /api/v1/examples": 1,
+        "GET /api/v1/revisions/c09bcae37fb848b78537e7e807fa9524": 1,
+        "GET /api/v1/projects/1d3d644c3f154767b4c19dc05ba07a6a/runs": 1,
+        "POST /api/v1/validate": 1,
+        "POST /api/v1/semantic/result": 1,
+        "GET /api/v1/revisions/c09bcae37fb848b78537e7e807fa9524/graph": 1
       },
       "errors": []
     },
     {
       "status": "passed",
-      "durationMs": 2303,
+      "durationMs": 2335,
       "viewport": {
         "width": 1920,
         "height": 1080
@@ -107,22 +107,23 @@
       "svgLines": 21,
       "documentElements": 6667,
       "elapsedMs": {
-        "openAndValidate": 819,
-        "clickRunToRenderedWitness": 373,
-        "expandTable": 122,
-        "keyboardNavigation": 231,
-        "loadAndSelectGraphNode": 260
+        "openAndValidate": 755,
+        "clickRunToRenderedWitness": 398,
+        "expandTable": 117,
+        "keyboardNavigation": 197,
+        "loadAndSelectGraphNode": 241
       },
       "requests": {
-        "/api/v1/projects": 1,
-        "/api/v1/examples": 1,
-        "/api/v1/revisions/c3d75d38802d4168bd94086dfc5cf67a": 2,
-        "/api/v1/projects/5c75fba7ce6242ccaf00e4c57679e25d/runs": 1,
-        "/api/v1/validate": 1,
-        "/api/v1/semantic/result": 1,
-        "/api/v1/revisions/c3d75d38802d4168bd94086dfc5cf67a/graph": 1
+        "GET /api/v1/projects": 1,
+        "GET /api/v1/examples": 1,
+        "GET /api/v1/revisions/daaef964b5ae478baf280b0d82ac223f": 1,
+        "GET /api/v1/projects/015e47c341ab4b03b68e577241891afc/runs": 1,
+        "POST /api/v1/validate": 1,
+        "POST /api/v1/semantic/result": 1,
+        "GET /api/v1/revisions/daaef964b5ae478baf280b0d82ac223f/graph": 1
       },
       "errors": []
     }
-  ]
+  ],
+  "beforeFix": "The earlier isolated run issued 2 identical GET requests for the saved revision per viewport. The workspace changed during that first pass. The sourceAtMeasurement entry in its archived log identified HEAD at log collection rather than a frozen browser input."
 }

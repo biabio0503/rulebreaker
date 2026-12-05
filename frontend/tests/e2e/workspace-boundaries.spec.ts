@@ -64,7 +64,7 @@ test("96수 반례에서 긴 이름, 상태표 페이지, 그래프와 판정 �
     if (m.type() === "error") errors.push(m.text());
   });
   page.on("request", (r) => {
-    const path = new URL(r.url()).pathname;
+    const path = r.method() + " " + new URL(r.url()).pathname;
     if (path.includes("/api/v1/")) requests[path] = (requests[path] ?? 0) + 1;
   });
   const created = await request.post("/api/v1/projects", {
@@ -76,6 +76,7 @@ test("96수 반례에서 긴 이름, 상태표 페이지, 그래프와 판정 �
     data: { source, parent_id: null, goldens: [] },
   });
   expect(saved.ok(), await saved.text()).toBe(true);
+  const revision: Schemas["Revision"] = await saved.json();
   const start = Date.now();
   await page.goto("/#/" + id + "/workspace");
   const button = (name: string) =>
@@ -180,6 +181,14 @@ test("96수 반례에서 긴 이름, 상태표 페이지, 그래프와 판정 �
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+  expect(requests["GET /api/v1/revisions/" + revision.id]).toBe(1);
+  expect(requests["POST /api/v1/validate"]).toBe(1);
+  expect(requests["POST /api/v1/semantic/result"]).toBe(1);
+  expect(metrics.svgLines).toBe(incident.length);
+  if (graph.truncated)
+    await expect(
+      page.getByText("표시 한도에 도달했습니다.", { exact: true }),
+    ).toBeVisible();
   expect(errors).toEqual([]);
   await info.attach("boundary-metrics", {
     body: JSON.stringify(metrics, null, 2),
