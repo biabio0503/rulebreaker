@@ -67,7 +67,7 @@ npm ci --prefix frontend
 .venv/bin/uvicorn rulebreak.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-**5. 화면 열기.** 두 번째 터미널에서 같은 프로젝트 폴더로 이동한다. API가 `{"status":"ok"}`를 반환하는지 확인하고 프론트엔드를 실행한다.
+**5. 화면 열기.** 두 번째 터미널에서 같은 프로젝트 폴더로 이동한다. Homebrew로 실행 도구를 설치했다면 이 터미널에서도 2단계의 `export PATH`를 먼저 실행한다. API가 `{"status":"ok"}`를 반환하는지 확인하고 프론트엔드를 실행한다.
 
 ```sh
 curl -fsS http://127.0.0.1:8000/api/v1/health
@@ -283,7 +283,7 @@ flowchart TD
   predictions --> judge["독립 검사로 반례·인증서 검산 → 등록 표적과 대조"]
   judge --> counts["적중 · 미탐 · 정상 오탐 · 정밀도 집계"]
   counts --> archive["분모 · 입력 지문 · 원시 결과 · 재현 절차 보존"]
-  board -.-> gate["공식 개발·검증 게이트 미통과 → 신규 3게임 봉인 유지"]
+  board -.-> gate["벤치마크 성능 목표 미달 → 신규 3게임 봉인 유지"]
 ```
 
 1. 사례는 정상 규칙과 등록 결함을 포함한다. A 적격 양성은 제품 예측 전에 규칙 자체의 명시 의무나 필연적인 실행 의미에서 해당 표적을 판별할 수 있다고 인증한 사례다. 전체 양성 분모도 함께 보존한다. 공개 보드게임 E0는 V1 182행과 V2 A/B 각 162행으로 총 506행이다. [평가 계약](BENCHMARK_V2.md) · [공개 실행기](scripts/run_public_baseline.py)
@@ -300,11 +300,24 @@ flowchart TD
 
 **행사.** 75개 모델 중 7개는 공개 운영 자료 일부를 참고했고 68개는 합성했다. 결함 50개는 모두 인위적으로 주입했다. A 사전 적격은 15/15였다. 전체 양성에서는 A가 35개, B가 9개의 표적을 놓쳤다. 사례 정밀도는 A 15/15, B 41/44다. 정상 모델의 확정 오탐이 0이어도 결함 모델에서 다른 표적을 보고하면 사례 정밀도가 낮아질 수 있다. 독립 계열은 개발 계열과 분리했고 수집·채점도 분리했다. 행사 모델 및 변이 작성자가 설계 계약도 작성했으므로 외부 사용자가 작성한 계약에 같은 결과가 나올지는 미측정이다. [행사 평가 보고서](docs/optimization/2026-12-05/phase9-event-benchmark/EVENT_BENCHMARK_REPORT.md) · [미탐 분석](docs/optimization/2026-12-05/phase9-event-benchmark/FAILURE_ANALYSIS.md)
 
-**보드게임.** A 사전 적격은 28/30으로, 전체 양성 28/107과 분모가 다르다. 사례 정밀도는 A 28/39, B 28/35였다. 제출된 증거 검산은 A 48/48, B 40/40이었다. 증거가 재현되는지와 등록 결함을 얼마나 찾았는지는 별도 지표다. 공식 개발·검증 게이트는 미통과이며 신규 봉인 3게임은 미개봉·미측정이다. 행사 독립 계열의 결과는 별도의 공개 평가다. [공식 E0 결과](docs/optimization/2026-12-05/phase8/FINAL_EVALUATION.md) · [도메인별 비교](docs/optimization/2026-12-05/phase9-event-benchmark/DOMAIN_COMPARISON.md)
+**보드게임.** A 사전 적격은 28/30으로, 전체 양성 28/107과 분모가 다르다. 사례 정밀도는 A 28/39, B 28/35였다. 제출된 증거 검산은 A 48/48, B 40/40이었다. 증거가 재현되는지와 등록 결함을 얼마나 찾았는지는 별도 지표다. 사전 정의한 벤치마크 성능 목표는 충족하지 못했으며 신규 봉인 3게임은 미개봉·미측정이다. 이 성능 평가는 CI의 코드 품질·회귀 검사와 별도로 해석한다. 행사 독립 계열의 결과는 별도의 공개 평가다. [공식 E0 결과](docs/optimization/2026-12-05/phase8/FINAL_EVALUATION.md) · [도메인별 비교](docs/optimization/2026-12-05/phase9-event-benchmark/DOMAIN_COMPARISON.md)
 
 ### 테스트와 검증
 
-Python 단위·속성·독립 오라클 테스트가 전이와 탐색을 검산한다. API 계약 검사는 생성한 응답 스키마와 타입을 확인하고, Vitest는 증거 해시·선택·기대값 표시를, Playwright는 로컬 API에서 편집·재생·저장·재검증 흐름을 확인한다. Phase 13에서 결함 설명·선택·실행 비교 관련 단위 검사 43/43, 1440px Chromium에서 관련 시나리오 13개와 다른 두 화면 폭에서 패널 조작 각 1건을 확인했다. 역사적 전체 회귀와 이번 UI 검수의 범위는 검수 기록에 따로 남아 있다. [엔진 테스트](tests/) · [프론트엔드 테스트](frontend/tests/) · [CI 명령](.github/workflows/ci.yml) · [Phase 13 검수](EVALUATION.md#phase-13--최종-uiux-검수)
+현재 `main`의 검증 상태는 [main 브랜치 CI 이력](https://github.com/biabio0503/rulebreaker/actions/workflows/ci.yml?query=branch%3Amain)에서 커밋과 결과를 함께 확인한다. 아래는 2026-12-05에 완료된 커밋 `e4ada2d`의 macOS 전체 회귀 기록이다. [해당 커밋의 성공한 CI](https://github.com/biabio0503/rulebreaker/actions/runs/47520022767)
+
+| 검증 항목 | 통과 결과 |
+|---|---:|
+| Python 단위·속성·API 테스트 | 983개 |
+| Vitest 프론트엔드 단위 테스트 | 61개 |
+| Playwright Chromium 브라우저 테스트 | 204개 |
+| 핵심 코드 분기 커버리지 | 3,252/3,708 (87.70%, 기준 85%) |
+
+같은 실행에서 README의 A/B CLI 예제, 코드 형식·타입·정적 검사, OpenAPI 동기화, 프론트엔드 빌드, 라이선스·배포물·소스 ZIP 검사도 통과했다. 위 수치는 명시한 커밋의 기록이며 이후 변경의 통과 여부는 `main` CI 이력에서 확인한다.
+
+Python 단위·속성·독립 오라클 테스트가 전이와 탐색을 검산한다. API 계약 검사는 생성한 응답 스키마와 타입을 확인하고, Vitest는 증거 해시·선택·기대값 표시를, Playwright는 로컬 API에서 편집·재생·저장·재검증 흐름을 확인한다.
+
+**과거 UI 검수.** Phase 13에서 결함 설명·선택·실행 비교 관련 단위 검사 43/43, 1440px Chromium에서 관련 시나리오 13개와 다른 두 화면 폭에서 패널 조작 각 1건을 확인했다. 당시 전체 회귀와 해당 UI 검수의 범위는 검수 기록에 따로 남아 있다. [엔진 테스트](tests/) · [프론트엔드 테스트](frontend/tests/) · [CI 명령](.github/workflows/ci.yml) · [Phase 13 검수](EVALUATION.md#phase-13--최종-uiux-검수)
 
 <details>
 <summary>저장소 루트에서 실행하는 개발 검증 명령</summary>
@@ -315,19 +328,22 @@ Python 단위·속성·독립 오라클 테스트가 전이와 탐색을 검산�
 .venv/bin/mypy backend/rulebreak
 .venv/bin/pytest -q --cov=rulebreak --cov-branch --cov-report=json:/tmp/rulebreak-coverage.json
 .venv/bin/python scripts/check_core_coverage.py /tmp/rulebreak-coverage.json
-cd frontend
-npm ci --prefix scripts/contracts
-npm run api:check
-npm run format:check
-npm run lint
-npm run typecheck
-npm test -- --run
-npm run build
-npx playwright install chromium
-npx playwright test
+(
+  set -e
+  cd frontend || exit 1
+  npm ci --prefix scripts/contracts
+  npm run api:check
+  npm run format:check
+  npm run lint
+  npm run typecheck
+  npm test -- --run
+  npm run build
+  npx playwright install chromium
+  npx playwright test
+)
 ```
 
-브라우저 테스트는 임시 DB와 8011/4173 포트를 사용한다. macOS CI도 같은 Chromium 시나리오를 실행한다. API 스키마 변경 시 `frontend`에서 `npm run api:generate`로 생성물을 갱신한다. 공개 평가의 재실행 명령과 측정 조건은 별도 문서에 있다. [공개 기준선 재현](docs/optimization/2026-12-05/BASELINE.md)
+괄호 안의 프론트엔드 명령은 별도 셸에서 실행하고 중간 검사가 실패하면 멈춘다. 종료 후에도 현재 터미널은 프로젝트 루트에 남는다. 브라우저 테스트는 임시 DB와 8011/4173 포트를 사용한다. macOS CI도 같은 Chromium 시나리오를 실행한다. API 스키마 변경 시 `frontend`에서 `npm run api:generate`로 생성물을 갱신한다. 공개 평가의 재실행 명령과 측정 조건은 별도 문서에 있다. [공개 기준선 재현](docs/optimization/2026-12-05/BASELINE.md)
 
 </details>
 
@@ -409,13 +425,15 @@ frontend/package-lock.json        프론트엔드 의존성 잠금
 
 ## CLI 및 API
 
-서버 없이 커넥트 포 예제의 모델 내부 의무를 검사하고 첫 발견의 원인 후보를 JSON으로 확인할 수 있다.
+아래 CLI 명령은 `README.md`와 `pyproject.toml`이 있는 프로젝트 루트에서 실행한다. 서버 없이 커넥트 포 예제의 모델 내부 의무를 검사하고 첫 발견의 원인 후보를 JSON으로 확인할 수 있다.
 
 ```sh
 .venv/bin/python -m rulebreak.verify examples/connect-four-endgame/model.yaml --cause-index 0
 ```
 
 B 모드는 실행 규칙과 독립 설계 계약을 함께 검사한다. 프로젝트 루트에서 [GUI 작성 실습의 모델](docs/guides/refund-practice/model.yaml)과 [독립 계약](docs/guides/refund-practice/intent.yaml)을 직접 실행한다. [CLI 구현](backend/rulebreak/verify/__main__.py)
+
+이 명령은 행동 3개·계약 1개인 축소 실습 모델을 사용한다. 앞의 [기본 제공 환불 예제](#행사-참가비-환불)는 행동 5개·계약 3개다. 환불 오류와 기대 잔액은 같지만 탐색 수치·커버리지·수정 후 전체 판정은 다르다. 실습에서 취소 효과를 `cash + 1`로 수정하면 이 모델과 계약의 전체 탐색 판정은 `PROVEN`이다. 기본 제공 예제는 별도 계약 `large_bib_deposit`이 미적용이어서 수정 후에도 전체 `INCONCLUSIVE`다. [실습 수정 후 검증](EVALUATION.md#phase-16--작성-실습-재현)
 
 ```sh
 .venv/bin/python -m rulebreak.verify \

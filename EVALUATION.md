@@ -563,3 +563,13 @@ E0의 506회는 `ceb8405`의 기존 실측이다. 이번에는 기준선 manifes
 | 기본 제공 환불 예제의 디버깅 가이드 | 기존 브라우저 시나리오 `A·D·E 환불 위반의 실측 상태를 재생하고 같은 의무로 수정본을 다시 검사한다` 1/1 통과. 그래프·원인·재생·커버리지·수정본 비교를 확인했다. [기존 시나리오](frontend/tests/e2e/workspace-scenarios.spec.ts) |
 
 README와 사용자 가이드 4개의 상대 링크 152곳과 이미지 참조 18곳에서 파일 및 문서 앵커를 확인했다. 전체 회귀·벤치마크 및 다른 브라우저는 이번 대표 사례 검증 범위 밖이다.
+
+## README 실행·검증 안내 보완 · 2026-12-05
+
+기준 `e4ada2d4f51c127fbcd36f6bf2f57553aeaa903f`의 main CI `47520022767`은 완료·성공이다. macOS에서 Python 983개, Vitest 61개, Chromium 204개가 통과했고 핵심 분기는 3,252/3,708(87.70%, 기준 85%)였다. README A/B CLI, Ruff·mypy·프론트엔드 정적 검사, OpenAPI 동기화, 빌드, 라이선스·배포 고지 및 해당 커밋의 소스 ZIP 검사도 통과했다. Python에는 기존 의존성 경고 1건이 있었다. [실행과 단계별 결과](https://github.com/biabio0503/rulebreaker/actions/runs/47520022767) · [완료 로그](https://github.com/biabio0503/rulebreaker/actions/runs/47520022767/job/145674031224)
+
+README 후속 검토에서 같은 터미널로 개발 검증 후 CLI를 실행할 때 작업 폴더가 `frontend`에 남는 문제를 확인했다. 프론트엔드 구간을 별도 셸로 묶고 CLI의 루트 실행과 두 번째 터미널의 Homebrew 경로 설정을 명시했다. 기본 예제(행동 5개·계약 3개, 수정 후 미적용 계약으로 `INCONCLUSIVE`)와 작성 실습(행동 3개·계약 1개, 수정 후 `PROVEN`)을 구분했다. 본문과 도식의 성능 목표 표현을 일치시키고, 완료된 커밋의 검증 수치·실행 링크와 현재 main CI 링크를 함께 제공했다. Phase 13의 부분 UI 검수는 당시 기록으로 남겼다.
+
+수정 후 README의 셸 코드 블록 8개가 `bash -n` 구문 검사를 통과했고, 문서 차이의 공백 오류가 없음을 확인했다. 두 읽기 전용 독립 검토에서 실행 위치·Homebrew 안내, 예제별 판정, 검증 수치의 커밋 귀속과 새 문서 앵커를 대조했다.
+
+이번 변경은 `README.md`, `PROGRESS.md`, `EVALUATION.md`의 사용 안내와 기록 보완이다. 제품 코드·테스트·잠금 파일·CI 설정 및 동결 평가 수치와 봉인 자료는 변경하지 않았다. 위 테스트 수치는 기준 커밋의 실제 완료 로그이며, 후속 문서 커밋의 검증 결과는 [main CI 이력](https://github.com/biabio0503/rulebreaker/actions/workflows/ci.yml?query=branch%3Amain)에서 해당 커밋으로 확인한다.

@@ -1,5 +1,11 @@
 # RuleBreak 개발 현황
 
+## README 실행·검증 안내 보완 · 2026-12-05
+
+[README](README.md)의 개발 검증 명령이 프로젝트 루트를 유지하도록 프론트엔드 명령을 별도 셸로 묶고, CLI 시작 위치와 새 터미널의 Homebrew 경로 설정을 명시했다. 기본 제공 환불 예제와 축소 작성 실습의 행동·계약 수 및 수정 후 판정 차이를 설명했다. 벤치마크 성능 목표와 CI 품질 검사를 구분하고, 완료된 전체 회귀 기록과 현재 main CI 진입점을 추가했다.
+
+전체 회귀의 명시적 기준은 `e4ada2d`의 성공한 macOS CI다. Python 983개·Vitest 61개·Chromium 204개, 핵심 분기 87.70%와 README CLI·빌드·배포 고지·소스 ZIP 검사가 통과했다. 후속 문서 커밋의 상태는 [main CI 이력](https://github.com/biabio0503/rulebreaker/actions/workflows/ci.yml?query=branch%3Amain)에서 해당 커밋으로 확인한다. 변경 파일은 `README.md`, `PROGRESS.md`, `EVALUATION.md`다. [검증과 변경 근거](EVALUATION.md#readme-실행검증-안내-보완--2026-12-05)
+
 ## Phase 16 · 규칙 편집기와 설치 안내
 
 구성 요소를 추가하거나 한글 이름을 작성할 때 원문과 임시 입력을 분리했다. 입력 확정, 서버 검증, 판본 저장, 분석, YAML 내보내기의 연결은 [브라우저 회귀](frontend/tests/e2e/form-input-lifecycle.spec.ts)에서 확인한다. 숫자와 조합기에도 [미확정 입력 처리](frontend/src/screens/formDrafts.tsx)를 적용했다. README에는 Apple Silicon Mac의 설치·재실행 순서를 추가했다. [검증 기록과 전후 화면](EVALUATION.md#phase-16--규칙-편집기-입력-검증)
