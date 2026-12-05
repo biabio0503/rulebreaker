@@ -412,7 +412,9 @@ export function AnalysisResults({
         >
           {labels[a.status] ?? a.status}
         </h3>
-        <p>엔진 판정 사유 · {labels[a.reason] ?? a.reason}</p>
+        <p>
+          엔진 판정 사유 · <span>{labels[a.reason] ?? a.reason}</span>
+        </p>
         <div className="rb-run-facts">
           <span>
             방문 상태 <b>{a.states}</b>
