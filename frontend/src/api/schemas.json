@@ -3870,6 +3870,232 @@
         ],
         "title": "ReplayInput"
       },
+      "ResourceInput": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 262144,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "bounds": {
+            "$ref": "#/components/schemas/SemanticBounds"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source"
+        ],
+        "title": "ResourceInput"
+      },
+      "ResourceRelation": {
+        "properties": {
+          "weights": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Weights"
+          },
+          "preserving_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Preserving Actions"
+          },
+          "reached_preserving": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reached Preserving"
+          },
+          "support_paths": {
+            "additionalProperties": {
+              "items": {
+                "$ref": "#/components/schemas/BoardMove"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Support Paths"
+          },
+          "anchor_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Anchor Actions"
+          },
+          "other_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Other Actions"
+          },
+          "checked_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Checked Actions"
+          },
+          "reached_other": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reached Other"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "weights",
+          "preserving_actions",
+          "reached_preserving",
+          "support_paths",
+          "anchor_actions",
+          "other_actions",
+          "checked_actions",
+          "reached_other"
+        ],
+        "title": "ResourceRelation"
+      },
+      "ResourceReport": {
+        "properties": {
+          "candidate_hash": {
+            "type": "string",
+            "title": "Candidate Hash"
+          },
+          "bounds": {
+            "$ref": "#/components/schemas/SemanticBounds"
+          },
+          "relations": {
+            "items": {
+              "$ref": "#/components/schemas/ResourceRelation"
+            },
+            "type": "array",
+            "title": "Relations"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/ResourceWarning"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "limits": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limits"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "search_extent": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "exhaustive",
+                  "partial",
+                  "invalid_input",
+                  "evaluation_error"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Search Extent"
+          },
+          "states": {
+            "type": "integer",
+            "title": "States",
+            "default": 0
+          },
+          "transitions": {
+            "type": "integer",
+            "title": "Transitions",
+            "default": 0
+          },
+          "replay_request": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SemanticRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "candidate_hash",
+          "bounds",
+          "relations",
+          "warnings",
+          "limits",
+          "reason"
+        ],
+        "title": "ResourceReport"
+      },
+      "ResourceWarning": {
+        "properties": {
+          "relation": {
+            "type": "integer",
+            "title": "Relation"
+          },
+          "witness": {
+            "$ref": "#/components/schemas/SemanticWitness-Output"
+          },
+          "before": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Before"
+          },
+          "after": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "After"
+          },
+          "difference": {
+            "type": "integer",
+            "title": "Difference"
+          },
+          "cause_candidates": {
+            "items": {
+              "$ref": "#/components/schemas/rulebreak__verify__board_types__Location"
+            },
+            "type": "array",
+            "title": "Cause Candidates"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "relation",
+          "witness",
+          "before",
+          "after",
+          "difference",
+          "cause_candidates"
+        ],
+        "title": "ResourceWarning"
+      },
       "Revision": {
         "properties": {
           "id": {

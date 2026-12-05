@@ -344,6 +344,8 @@ def verify_semantic(
     independent_invariant_causes: bool = False,
     count_execution: bool = False,
     symmetry_strategy: Strategy = DEFAULT_STRATEGY,
+    observe_transition: Callable[[Engine, Step, Callable[[], list[BoardMove]]], None]
+    | None = None,
 ) -> SemanticResult:
     """Enumerate full game/monitor states and return replayable counterexamples and coverage."""
     bounds = request.bounds
@@ -592,6 +594,7 @@ def verify_semantic(
             check_time()
             if (
                 coverage
+                and observe_transition is None
                 and not invariants
                 and not domains
                 and all(key in found for key in coverage)
@@ -618,6 +621,16 @@ def verify_semantic(
                 attempts += 1
                 cs = machine.c.step(world[0], choice.candidate)
                 after, matches = machine.advance(world, cs)
+                if observe_transition is not None:
+
+                    def moves_to_edge(
+                        node: int = node, move: Move = cs.move
+                    ) -> list[BoardMove]:
+                        return [
+                            BoardMove.of(ch.candidate) for ch in _path(parents, node)
+                        ] + [BoardMove.of(move)]
+
+                    observe_transition(machine.c, cs, moves_to_edge)
                 if online:
                     collect(cs, node)
                 save(matches, node, choice)

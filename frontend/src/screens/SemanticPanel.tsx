@@ -6,6 +6,7 @@ import { intentYaml, IntentFileEditor } from "./SemanticInputs";
 import "./board.css";
 
 import { initialProperty as initial, PropertyEditor } from "./PropertyEditor";
+import { ResourceAnalysis } from "./ResourceAnalysis";
 import { AnalysisResults } from "../components/explanation/AnalysisResults";
 import { simulationSteps } from "../components/explanation/evidence";
 import { useResource } from "./ReviewCommon";
@@ -274,6 +275,12 @@ export default function SemanticPanel({
           현재 규칙 검사
         </button>
       </fieldset>
+      <ResourceAnalysis
+        key={JSON.stringify([source, bounds])}
+        source={source}
+        bounds={bounds}
+        ready={Boolean(model) && boundsValid}
+      />
       {busy && (
         <div>
           <p role="status">검사 중…</p>

@@ -32,9 +32,29 @@ def main() -> int:
     parser.add_argument(
         "--cause-index", type=int, help="Investigate this zero-based finding"
     )
+    parser.add_argument(
+        "--resources",
+        action="store_true",
+        help="Run the independent rules-only resource analysis",
+    )
     args = parser.parse_args()
+    if args.resources and (
+        args.contract or args.symmetry or args.cause_index is not None
+    ):
+        parser.error("--resources takes a rule model and runs a separate analysis")
     try:
         model = compile_model(_read(args.model))
+        if args.resources:
+            from .resource_inference import analyze_resources
+            from .semantic_types import SemanticBounds
+
+            resources = analyze_resources(model, SemanticBounds())
+            print(resources.model_dump_json(indent=2))
+            return (
+                2
+                if resources.search_extent in {"invalid_input", "evaluation_error"}
+                else 0
+            )
         document: object = {"mode": "rules"}
         if args.contract:
             document, _ = load_source(_read(args.contract))

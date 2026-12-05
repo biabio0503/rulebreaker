@@ -39,6 +39,7 @@ from rulebreak.api.models import (
     Validated,
 )
 from rulebreak.api.reports import router as report_router
+from rulebreak.api.resource import router as resource_router
 from rulebreak.api.security import ORIGINS, Boundary, diagnostic
 from rulebreak.api.semantic import router as semantic_router
 from rulebreak.dsl.compiler import Compiled, CompileError, compile_model
@@ -240,6 +241,7 @@ def create_app(path: Path | None = None, *, capacity: int = 2) -> FastAPI:
     app.include_router(report_router)
     app.include_router(board_router)
     app.include_router(semantic_router)
+    app.include_router(resource_router)
     app.include_router(detection_router)
 
     @app.exception_handler(CompileError)
