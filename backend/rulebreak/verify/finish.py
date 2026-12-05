@@ -4,11 +4,31 @@ from __future__ import annotations
 
 import time
 from collections import defaultdict, deque
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
+from collections.abc import Set as AbstractSet
 from dataclasses import dataclass
+from typing import TypeVar
 
 from rulebreak.engine import Engine, Move, State
 from rulebreak.search import Bounds
+
+Node = TypeVar("Node")
+
+
+def predecessors(
+    reverse: Mapping[Node, AbstractSet[Node]],
+    seeds: set[Node],
+    check_time: Callable[[], None],
+) -> set[Node]:
+    """Return states with a path to any seed, respecting interruption."""
+    seen = set(seeds)
+    queue = list(seeds)
+    while queue:
+        check_time()
+        new = reverse.get(queue.pop(), set()) - seen
+        seen.update(new)
+        queue.extend(new)
+    return seen
 
 
 @dataclass(frozen=True)
@@ -69,20 +89,13 @@ def check_finish(
     except ValueError:
         return FinishCheck("INCONCLUSIVE", "predicate_error", len(parents))
 
-    def predecessors(seeds: set[State]) -> set[State]:
-        seen = set(seeds)
-        queue = list(seeds)
-        while queue:
-            if expired():
-                raise TimeoutError
-            new = reverse.get(queue.pop(), set()) - seen
-            seen.update(new)
-            queue.extend(new)
-        return seen
+    def check_time() -> None:
+        if expired():
+            raise TimeoutError
 
     try:
-        may_finish = predecessors(ends)
-        unknown = predecessors(frontier)
+        may_finish = predecessors(reverse, ends, check_time)
+        unknown = predecessors(reverse, frontier, check_time)
     except TimeoutError:
         return FinishCheck("INCONCLUSIVE", "interrupted", len(parents))
     trapped = parents.keys() - may_finish - unknown
