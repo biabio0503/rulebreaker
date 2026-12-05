@@ -7,6 +7,7 @@
 | `POST /semantic/analyze` | 단일 YAML과 탐색 계약을 받아 중단 사유, 사용 예산, 발견 및 근거를 반환한다. `rules`는 내장 의무를, `intent`는 별도 설계 조건을 검사한다. |
 | `POST /semantic/intent-file` | 후보 규칙에 대해 별도 의도 YAML의 필드와 검증 조건을 검증한다. |
 | `POST /semantic/result` | 원문·규칙 지문과 수별 설명을 분석 결과와 묶는다. |
+| `POST /semantic/causes` | 같은 모델·계약·실행 지문에서 선택한 전체 증인을 재생하고, 지정한 보호 시나리오(`goldens`) 아래에서 원인 후보와 개입 결과를 조사한다. 응답의 `scope`는 최소성 주장이 적용되는 개입 범위다. |
 | `POST /semantic/replay` | 같은 입력과 규칙 지문으로 제출된 증인 또는 영수증을 재검증한다. |
 | `POST /simulate` | 저장한 판본에서 지정한 참여자·행동을 실행해 허용·거부, 조건, 효과 및 전후 값을 확인한다. |
 | `POST /runs/hunt` | 동일 모델의 보상·불변식 탐색을 예약한다. `GET /runs/{id}`에서 상태·한도·결과를 읽는다. |

@@ -1,0 +1,108 @@
+Reserved external IP probe denied (errno 1).
+
+> rulebreak-ide@0.1.0 e2e
+> playwright test tests/e2e/explanation tests/e2e/analysis.spec.ts tests/e2e/intent-document.spec.ts --reporter=line
+
+[WebServer] INFO:     Started server process [99687]
+
+[WebServer] INFO:     Waiting for application startup.
+
+[WebServer] INFO:     Application startup complete.
+
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+
+[WebServer] (node:99737) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+./.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+
+Running 72 tests using 1 worker
+
+(node:628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/72] [desktop-1280] › tests/e2e/analysis.spec.ts:4:1 › 실제 출석 시뮬레이션과 탐색, 재생, 귀속을 대조한다
+[2/72] [desktop-1280] › tests/e2e/analysis.spec.ts:57:1 › 긴 유한 모델 탐색을 실제 작업 프로세스에서 취소한다
+[3/72] [desktop-1280] › tests/e2e/explanation/cause-analysis.spec.ts:5:1 › 선택한 증인과 보호 조건에 귀속해 원인 검산 결과를 표시하고 저장한다
+./.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+
+[4/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · invariant
+[5/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · resource_conservation
+[6/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · resource_growth
+[7/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · permission
+[8/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · ownership
+[9/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · action_limit
+[10/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · precondition
+[11/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · required_action
+[12/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · action_order
+[13/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · response
+[14/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · turn_transition
+[15/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · transition
+[16/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · deadlock
+[17/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · closed_cycle
+[18/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · terminal
+[19/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · victory
+[20/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · reachability
+[21/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · reward
+[22/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · contradiction
+[23/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · interaction
+[24/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:80:1 › 폼에서 순서·이행·차례·대상을 작성하고 편집본의 무상태 선행 수를 추적한다
+[25/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:171:1 › 초기 위반과 롤백된 효과를 실제 독립 의도 분석에서 구분한다
+[26/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:217:1 › 같은 불변식의 독립 원인을 선택해 서로 다른 작성 위치와 반례를 확인한다
+[27/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:253:1 › 권한 폼에서 미선언 행동을 요구하고 거부된 수를 재생한다
+[28/72] [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:287:1 › 최초 위반을 일으킨 수와 재발급 뒤의 종점 관측을 구분한다
+[29/72] [desktop-1280] › tests/e2e/explanation/results.spec.ts:27:1 › 설계 의도 위반의 상태·실행 근거를 재검증하고 보고서와 YAML 위치를 연다
+[30/72] [desktop-1280] › tests/e2e/explanation/results.spec.ts:148:3 › 교착의 실제 그래프 근거와 재생
+[31/72] [desktop-1280] › tests/e2e/explanation/results.spec.ts:148:3 › 순환의 실제 그래프 근거와 재생
+[32/72] [desktop-1280] › tests/e2e/explanation/results.spec.ts:148:3 › 도달 불가의 실제 그래프 근거와 재생
+[33/72] [desktop-1280] › tests/e2e/explanation/results.spec.ts:180:1 › 완결 검사와 깊이 제한의 미발견 판정을 구분한다
+[34/72] [desktop-1280] › tests/e2e/intent-document.spec.ts:18:1 › 독립 설계 의도의 문자열을 보존하고 버전 저장 후 같은 반례와 보고서를 다시 확인한다
+[35/72] [desktop-1280] › tests/e2e/intent-document.spec.ts:103:1 › 동시 지급 반례를 재생하고 설계자가 선택한 지급 규칙을 검사한다
+[36/72] [desktop-1280] › tests/e2e/intent-document.spec.ts:152:1 › 복원·과거 판본 복제·프로젝트 전환마다 해당 소스와 실행 시나리오를 연다
+(node:8425) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[37/72] [desktop-1440] › tests/e2e/analysis.spec.ts:4:1 › 실제 출석 시뮬레이션과 탐색, 재생, 귀속을 대조한다
+[38/72] [desktop-1440] › tests/e2e/analysis.spec.ts:57:1 › 긴 유한 모델 탐색을 실제 작업 프로세스에서 취소한다
+[39/72] [desktop-1440] › tests/e2e/explanation/cause-analysis.spec.ts:5:1 › 선택한 증인과 보호 조건에 귀속해 원인 검산 결과를 표시하고 저장한다
+./.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+
+[40/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · invariant
+[41/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · resource_conservation
+[42/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · resource_growth
+[43/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · permission
+[44/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · ownership
+[45/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · action_limit
+[46/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · precondition
+[47/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · required_action
+[48/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · action_order
+[49/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · response
+[50/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · turn_transition
+[51/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · transition
+[52/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · deadlock
+[53/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · closed_cycle
+[54/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · terminal
+[55/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · victory
+[56/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · reachability
+[57/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · reward
+[58/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · contradiction
+[59/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · interaction
+[60/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:80:1 › 폼에서 순서·이행·차례·대상을 작성하고 편집본의 무상태 선행 수를 추적한다
+[61/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:171:1 › 초기 위반과 롤백된 효과를 실제 독립 의도 분석에서 구분한다
+[62/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:217:1 › 같은 불변식의 독립 원인을 선택해 서로 다른 작성 위치와 반례를 확인한다
+[63/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:253:1 › 권한 폼에서 미선언 행동을 요구하고 거부된 수를 재생한다
+[64/72] [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:287:1 › 최초 위반을 일으킨 수와 재발급 뒤의 종점 관측을 구분한다
+[65/72] [desktop-1440] › tests/e2e/explanation/results.spec.ts:27:1 › 설계 의도 위반의 상태·실행 근거를 재검증하고 보고서와 YAML 위치를 연다
+[66/72] [desktop-1440] › tests/e2e/explanation/results.spec.ts:148:3 › 교착의 실제 그래프 근거와 재생
+[67/72] [desktop-1440] › tests/e2e/explanation/results.spec.ts:148:3 › 순환의 실제 그래프 근거와 재생
+[68/72] [desktop-1440] › tests/e2e/explanation/results.spec.ts:148:3 › 도달 불가의 실제 그래프 근거와 재생
+[69/72] [desktop-1440] › tests/e2e/explanation/results.spec.ts:180:1 › 완결 검사와 깊이 제한의 미발견 판정을 구분한다
+[70/72] [desktop-1440] › tests/e2e/intent-document.spec.ts:18:1 › 독립 설계 의도의 문자열을 보존하고 버전 저장 후 같은 반례와 보고서를 다시 확인한다
+[71/72] [desktop-1440] › tests/e2e/intent-document.spec.ts:103:1 › 동시 지급 반례를 재생하고 설계자가 선택한 지급 규칙을 검사한다
+[72/72] [desktop-1440] › tests/e2e/intent-document.spec.ts:152:1 › 복원·과거 판본 복제·프로젝트 전환마다 해당 소스와 실행 시나리오를 연다
+  72 passed (1.8m)

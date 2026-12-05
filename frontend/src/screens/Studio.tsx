@@ -521,6 +521,7 @@ export default function Studio({
           <Rulebook model={tab === "폼" ? form : model!} />
         )}
         <SemanticPanel
+          goldens={goldens}
           revisionId={revision?.id}
           source={source}
           model={model}

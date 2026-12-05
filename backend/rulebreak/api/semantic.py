@@ -22,6 +22,7 @@ from rulebreak.dsl.schema import SemanticProperty
 from rulebreak.dsl.source import Path, load_source
 from rulebreak.engine import Engine, Move
 from rulebreak.verify.board_types import BoardMove, move_key
+from rulebreak.verify.cause_types import CauseAnalysis
 from rulebreak.verify.semantic_types import (
     SemanticRequest,
     SemanticResult,
@@ -79,6 +80,11 @@ class SemanticInput(DTO):
     source: str = Field(min_length=1, max_length=262144)
     contract: SemanticRequest
     goldens: list[Golden] = Field(default_factory=list, max_length=128)
+
+
+class CauseInput(SemanticInput):
+    candidate_hash: str = Field(pattern="^[0-9a-f]{64}$")
+    witness: SemanticWitness
 
 
 class FindingImpact(DTO):
@@ -221,6 +227,27 @@ def semantic_report(
     )
 
 
+@router.post("/causes")
+def causes(data: CauseInput) -> CauseAnalysis:
+    """Analyze interventions on a replayed witness under the supplied protections."""
+    from rulebreak.patch.scenarios import GoldenCase
+    from rulebreak.verify.cause_analysis import analyze_causes
+    from rulebreak.verify.semantic_v2 import replay_semantic_witness
+
+    with compiled_input(data) as base:
+        if base.digest != data.candidate_hash:
+            raise Error(409, "STALE_WITNESS", "규칙이 바뀌었습니다. 다시 분석하세요.")
+        if not replay_semantic_witness(base, data.contract, data.witness):
+            raise Error(
+                422, "INVALID_WITNESS", "이 규칙과 계약에서 반례를 재생할 수 없습니다."
+            )
+        goldens = tuple(
+            GoldenCase.from_data(g.model_dump(), base.model.actors[0])
+            for g in data.goldens
+        )
+        return analyze_causes(base, data.contract, data.witness, goldens)
+
+
 @router.post("/replay")
 def replay(data: ReplayInput) -> SemanticReplay:
     from rulebreak.verify.semantic_v2 import replay_semantic_witness
@@ -231,6 +258,7 @@ def replay(data: ReplayInput) -> SemanticReplay:
         if data.receipt:
             from rulebreak.verify.semantic_v2 import (
                 legacy_witnesses,
+                previous_witnesses,
                 semantic_trace_findings,
                 verify_semantic,
             )
@@ -272,6 +300,9 @@ def replay(data: ReplayInput) -> SemanticReplay:
 
             return SemanticReplay(
                 matched=any(matches(w) for w in bound)
+                or any(
+                    matches(w) for w in previous_witnesses(base, data.contract, bound)
+                )
                 or any(matches(w) for w in legacy_witnesses(base, data.contract, bound))
             )
         assert data.witness is not None

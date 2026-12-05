@@ -1,0 +1,3358 @@
+{
+  "fingerprints": {
+    "crosswalk-dev": {
+      "after": {
+        "backend_sha256": "94a0d3686a7805c990483334a373b0576f9955e2d66860bc9cac870f3ac24289",
+        "grade_sha256": "6f93882d9c7379df7ca6e13bfddb28eb5d184be46af545dde8eb90953cfc474d",
+        "raw_sha256": "0a8741cc9cf3b3decf883766cd9a2d97170c6e1892dca5cd45c986f3f70b8854",
+        "revision": "8a7ac87257d6a8a0622f19f2105c1a6a7a09160a"
+      },
+      "before": {
+        "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+        "grade_sha256": "2be312569e84aa41f123ff3a609736037b23c3e7a6342677aae8e14b678bf29b",
+        "raw_sha256": "a73762c337f1f50229aba713787c78475ce31acb3e76e0b2a7d66e790e89616f",
+        "revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b"
+      }
+    },
+    "crosswalk-final": {
+      "after": {
+        "backend_sha256": "94a0d3686a7805c990483334a373b0576f9955e2d66860bc9cac870f3ac24289",
+        "grade_sha256": "0b6f0aee10d537ab44a16af2cd8775fa9bc3a6c626e63ab5f7a710cbf9e46abd",
+        "raw_sha256": "fb9c66821415b51d42006bd1dd07d5c55ebb59c27cbe35d50e60098019198c29",
+        "revision": "8a7ac87257d6a8a0622f19f2105c1a6a7a09160a"
+      },
+      "before": {
+        "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+        "grade_sha256": "1d3ed227a7775dc02ec68ab5d67ac5ea3d8b5f255ca83188b6347a632b993012",
+        "raw_sha256": "af55c482eaa7b46924e9bf2597dff2f0c9728a8d82c31abc39b8ff3e41e9f5b5",
+        "revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b"
+      }
+    },
+    "crosswalk-validation": {
+      "after": {
+        "backend_sha256": "94a0d3686a7805c990483334a373b0576f9955e2d66860bc9cac870f3ac24289",
+        "grade_sha256": "69ece81c087fdf0508f2db885773920ee78f777f7286bd890595eba9c861aa0a",
+        "raw_sha256": "64b916f666829f79ccad04a95e12d81a1156c7dfd8de8a92d4134cb43e8b3d30",
+        "revision": "8a7ac87257d6a8a0622f19f2105c1a6a7a09160a"
+      },
+      "before": {
+        "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+        "grade_sha256": "35240941c4579923bb8abaaec5221a7aab9f2f0ff0c1318554ca4ad14f867756",
+        "raw_sha256": "9e5d6815cbf90ac24f2cf0c655d0541ce95f6b2cd4732dcc4c105ddf1142fea6",
+        "revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b"
+      }
+    },
+    "v1-archive-validation": {
+      "after": {
+        "backend_sha256": "94a0d3686a7805c990483334a373b0576f9955e2d66860bc9cac870f3ac24289",
+        "grade_sha256": "bde34996b0a256ef807f2d9a7f717911e386718676d0ecdf20b01ce0265490d1",
+        "raw_sha256": "e4c4ab3d51c9f11e0469de3fcc398911dd2682218660cf02723e9eb1e7960c3f",
+        "revision": "8a7ac87257d6a8a0622f19f2105c1a6a7a09160a"
+      },
+      "before": {
+        "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+        "grade_sha256": "376bcad5d33d1a535ddcd358f0c72e8c30f4969743d174d12df618f05de16896",
+        "raw_sha256": "ab9a48c4f6f43ff696bbb81fe3fdcc16544b82bf05dcb4817032010cd50d349a",
+        "revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b"
+      }
+    },
+    "v1-dev": {
+      "after": {
+        "backend_sha256": "94a0d3686a7805c990483334a373b0576f9955e2d66860bc9cac870f3ac24289",
+        "grade_sha256": "16bc7a91361a7e104b105b5b1e8dee9f17e711f34383f8f37b122c87f7d962d5",
+        "raw_sha256": "d0e5100dd7209c68db15d3ca04343a02e9b3e32d24f201544fd69f46883a077c",
+        "revision": "8a7ac87257d6a8a0622f19f2105c1a6a7a09160a"
+      },
+      "before": {
+        "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+        "grade_sha256": "f5d30c1f038ca08803d707f1e107b32126cff0f049422720919539311aabe7c6",
+        "raw_sha256": "a07518beebbbbc351a0968a0189d842ea8ceba8b0710fcfdd756e123be11da29",
+        "revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b"
+      }
+    },
+    "v1-final": {
+      "after": {
+        "backend_sha256": "94a0d3686a7805c990483334a373b0576f9955e2d66860bc9cac870f3ac24289",
+        "grade_sha256": "12ce4264029ee957056597ea63de62e79760c0a48535d03a43e16f0f5b85ebee",
+        "raw_sha256": "3a9a6e3a2057e780eb4796b32355996c9f9bb16b384dfa5b0768cfff205bf09c",
+        "revision": "8a7ac87257d6a8a0622f19f2105c1a6a7a09160a"
+      },
+      "before": {
+        "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+        "grade_sha256": "4a2f782ef2de64f96feba6f878154e26571dcbd70615e5c873415d7943573364",
+        "raw_sha256": "7265396424e6aec8546a0da9d46c88b9597c4917a45104906e55cd28efb07797",
+        "revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b"
+      }
+    },
+    "v1-first-final": {
+      "after": {
+        "backend_sha256": "94a0d3686a7805c990483334a373b0576f9955e2d66860bc9cac870f3ac24289",
+        "grade_sha256": "b57dc3c83b7d279a3ea1cceddd4e19e0702b3683f6869432daaae0ad1c19b2c1",
+        "raw_sha256": "3c644c0443460d7d64d7002e910733c818032a2dd1b9afbd29359d480db36815",
+        "revision": "8a7ac87257d6a8a0622f19f2105c1a6a7a09160a"
+      },
+      "before": {
+        "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+        "grade_sha256": "e21d5252a071dd317f7e144e51d5712693988d2a4dffb2c0b4e829503f7e1771",
+        "raw_sha256": "99fc7530e4766e9da4a13a620ff13d7c51d851d7e8620056c823417634df3f40",
+        "revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b"
+      }
+    },
+    "v1-validation": {
+      "after": {
+        "backend_sha256": "94a0d3686a7805c990483334a373b0576f9955e2d66860bc9cac870f3ac24289",
+        "grade_sha256": "15b85134382161d8f372c8ab509a9c32739898ba2bbd98dab6cca443d56fd4ef",
+        "raw_sha256": "f84b55c7c8e7bbe69730e17164a3100121a2e2ed7f643ad4eedd85140f98c46b",
+        "revision": "8a7ac87257d6a8a0622f19f2105c1a6a7a09160a"
+      },
+      "before": {
+        "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+        "grade_sha256": "117bf0687128bb42994af1fd7a30eeb493d0915830a4b7b68158fa9b2d37e82e",
+        "raw_sha256": "7212a8b23991787aea627e09ec93d482bc4e2cac6b88884e3afe8fc8dbb6f0fa",
+        "revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b"
+      }
+    },
+    "v2-dev": {
+      "after": {
+        "backend_sha256": "94a0d3686a7805c990483334a373b0576f9955e2d66860bc9cac870f3ac24289",
+        "grade_sha256": "367a87eab400891ad84ad45f7bb3f61dc841c3abde5162d361bced850a3bf7db",
+        "raw_sha256": "fd027ae71c39f13ba40a35acfa435844d02d9be50860978f4954b5925eb59630",
+        "revision": "8a7ac87257d6a8a0622f19f2105c1a6a7a09160a"
+      },
+      "before": {
+        "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+        "grade_sha256": "638dc74edef87755a9356d2f07e86835f1e6e0cb25a3df234faa598a3efee2fd",
+        "raw_sha256": "29ac59b285bb9ba680ef20ce994743e43a919337dde5c25cf4afa44110254bdf",
+        "revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b"
+      }
+    },
+    "v2-validation": {
+      "after": {
+        "backend_sha256": "94a0d3686a7805c990483334a373b0576f9955e2d66860bc9cac870f3ac24289",
+        "grade_sha256": "bb991c111f369d784d692e9c1080675f61e06a8c4400c0beb427c2973bcf89ca",
+        "raw_sha256": "cab07ca863ddb267239439f8a91128eb4e6ee938188359162ca061943fb64530",
+        "revision": "8a7ac87257d6a8a0622f19f2105c1a6a7a09160a"
+      },
+      "before": {
+        "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+        "grade_sha256": "b1289c32bc351b5d759ca8b3536d448bc6b3d15fc78e6ac434d46a59de740f18",
+        "raw_sha256": "edd82c6bc971c1814c6de6a9bd217219d6ec093220fc2b2a180aaa35ccf96219",
+        "revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b"
+      }
+    }
+  },
+  "groups": {
+    "A": {
+      "after": {
+        "all_raw_strict_replay": {
+          "d": 58,
+          "n": 58,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 39,
+          "n": 28,
+          "rate": 0.717948717948718
+        },
+        "confirmed_replay": {
+          "d": 48,
+          "n": 48,
+          "rate": 1.0
+        },
+        "controls": 55,
+        "excessive_rows_per_detection": {
+          "d": 28,
+          "n": 16
+        },
+        "excessive_sites_per_prediction": {
+          "d": 37,
+          "n": 17
+        },
+        "independent_graph_proofs": {
+          "d": 10,
+          "n": 10,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 44023808,
+        "missing_rows_per_detection": {
+          "d": 28,
+          "n": 10
+        },
+        "missing_sites_per_registered": {
+          "d": 62,
+          "n": 42
+        },
+        "multi_site_exact_per_detection": {
+          "d": 3,
+          "n": 1
+        },
+        "multi_site_exact_per_positive": {
+          "d": 18,
+          "n": 1
+        },
+        "normal_fpr": {
+          "d": 55,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 107,
+        "predictions": 162,
+        "recall": {
+          "d": 107,
+          "n": 28,
+          "rate": 0.2616822429906542
+        },
+        "runtime_ms": {
+          "mean": 275.7155679012346,
+          "measured": 162,
+          "median": 242.3315,
+          "p95": 511.741,
+          "p99": 666.236
+        },
+        "source_accuracy": {
+          "d": 107,
+          "n": 12,
+          "rate": 0.11214953271028037
+        },
+        "source_accuracy_among_detections": {
+          "d": 28,
+          "n": 12,
+          "rate": 0.42857142857142855
+        },
+        "source_counts": {
+          "disjoint": 9,
+          "exact": 12,
+          "extra/effect_if": 1,
+          "extra/effect_value": 16,
+          "extra_rows": 16,
+          "extra_sites": 17,
+          "matched_sites": 20,
+          "missing/effect_if": 2,
+          "missing/effect_set": 1,
+          "missing/effect_value": 34,
+          "missing/effects": 2,
+          "missing/guard": 3,
+          "missing_rows": 10,
+          "missing_sites": 42,
+          "multi_site_detected": 3,
+          "multi_site_exact": 1,
+          "multi_site_positives": 18,
+          "only_extras": 6,
+          "predicted_sites": 37,
+          "registered_sites": 62,
+          "v2_detections": 28
+        },
+        "states": {
+          "max": 3863,
+          "measured": 162,
+          "sum": 22944
+        },
+        "structured_explanation_accuracy": {
+          "d": 48,
+          "n": 48,
+          "rate": 1.0
+        },
+        "timeout_fraction": {
+          "d": 162,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": 46241,
+          "measured": 162,
+          "sum": 315339
+        },
+        "warning_precision": {
+          "d": 48,
+          "n": 32,
+          "rate": 0.6666666666666666
+        }
+      },
+      "before": {
+        "all_raw_strict_replay": {
+          "d": 58,
+          "n": 58,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 39,
+          "n": 28,
+          "rate": 0.717948717948718
+        },
+        "confirmed_replay": {
+          "d": 48,
+          "n": 48,
+          "rate": 1.0
+        },
+        "controls": 55,
+        "excessive_rows_per_detection": {
+          "d": 28,
+          "n": 26
+        },
+        "excessive_sites_per_prediction": {
+          "d": 38,
+          "n": 28
+        },
+        "independent_graph_proofs": {
+          "d": 10,
+          "n": 10,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 43974656,
+        "missing_rows_per_detection": {
+          "d": 28,
+          "n": 20
+        },
+        "missing_sites_per_registered": {
+          "d": 62,
+          "n": 52
+        },
+        "multi_site_exact_per_detection": {
+          "d": 3,
+          "n": 1
+        },
+        "multi_site_exact_per_positive": {
+          "d": 18,
+          "n": 1
+        },
+        "normal_fpr": {
+          "d": 55,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 107,
+        "predictions": 162,
+        "recall": {
+          "d": 107,
+          "n": 28,
+          "rate": 0.2616822429906542
+        },
+        "runtime_ms": {
+          "mean": 115.97027160493828,
+          "measured": 162,
+          "median": 104.8945,
+          "p95": 172.671,
+          "p99": 226.635
+        },
+        "source_accuracy": {
+          "d": 107,
+          "n": 2,
+          "rate": 0.018691588785046728
+        },
+        "source_accuracy_among_detections": {
+          "d": 28,
+          "n": 2,
+          "rate": 0.07142857142857142
+        },
+        "source_counts": {
+          "disjoint": 19,
+          "exact": 2,
+          "extra/effect_if": 1,
+          "extra/effect_value": 27,
+          "extra_rows": 26,
+          "extra_sites": 28,
+          "matched_sites": 10,
+          "missing/effect_if": 2,
+          "missing/effect_set": 1,
+          "missing/effect_value": 43,
+          "missing/effects": 2,
+          "missing/guard": 4,
+          "missing_rows": 20,
+          "missing_sites": 52,
+          "multi_site_detected": 3,
+          "multi_site_exact": 1,
+          "multi_site_positives": 18,
+          "only_extras": 6,
+          "predicted_sites": 38,
+          "registered_sites": 62,
+          "v2_detections": 28
+        },
+        "states": {
+          "max": 3863,
+          "measured": 162,
+          "sum": 22944
+        },
+        "structured_explanation_accuracy": {
+          "d": 48,
+          "n": 48,
+          "rate": 1.0
+        },
+        "timeout_fraction": {
+          "d": 162,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": 46241,
+          "measured": 162,
+          "sum": 315339
+        },
+        "warning_precision": {
+          "d": 48,
+          "n": 32,
+          "rate": 0.6666666666666666
+        }
+      },
+      "paired": {
+        "changed_noncausal_grade": 0,
+        "changed_noncausal_prediction": 0,
+        "gained_exact": 10,
+        "gained_hits": 0,
+        "lost_exact": 0,
+        "lost_hits": 0,
+        "newly_alarmed_control": 0,
+        "old_exact": 2,
+        "old_hits": 28,
+        "rows": 162
+      },
+      "paired_elapsed_ms": {
+        "median_difference": 137.86649999999997,
+        "n": 162
+      }
+    },
+    "B": {
+      "after": {
+        "all_raw_strict_replay": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 35,
+          "n": 28,
+          "rate": 0.8
+        },
+        "confirmed_replay": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "controls": 55,
+        "excessive_rows_per_detection": {
+          "d": 28,
+          "n": 12
+        },
+        "excessive_sites_per_prediction": {
+          "d": 38,
+          "n": 14
+        },
+        "independent_graph_proofs": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "max_rss_bytes": 43417600,
+        "missing_rows_per_detection": {
+          "d": 28,
+          "n": 8
+        },
+        "missing_sites_per_registered": {
+          "d": 64,
+          "n": 40
+        },
+        "multi_site_exact_per_detection": {
+          "d": 4,
+          "n": 3
+        },
+        "multi_site_exact_per_positive": {
+          "d": 18,
+          "n": 3
+        },
+        "normal_fpr": {
+          "d": 55,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 107,
+        "predictions": 162,
+        "recall": {
+          "d": 107,
+          "n": 28,
+          "rate": 0.2616822429906542
+        },
+        "runtime_ms": {
+          "mean": 280.3504938271605,
+          "measured": 162,
+          "median": 253.3775,
+          "p95": 522.297,
+          "p99": 736.359
+        },
+        "source_accuracy": {
+          "d": 107,
+          "n": 16,
+          "rate": 0.14953271028037382
+        },
+        "source_accuracy_among_detections": {
+          "d": 28,
+          "n": 16,
+          "rate": 0.5714285714285714
+        },
+        "source_counts": {
+          "disjoint": 8,
+          "exact": 16,
+          "extra/effect_if": 1,
+          "extra/effect_value": 13,
+          "extra_rows": 12,
+          "extra_sites": 14,
+          "matched_sites": 24,
+          "missing/effect_if": 2,
+          "missing/effect_value": 36,
+          "missing/effects": 2,
+          "missing_rows": 8,
+          "missing_sites": 40,
+          "multi_site_detected": 4,
+          "multi_site_exact": 3,
+          "multi_site_positives": 18,
+          "only_extras": 4,
+          "predicted_sites": 38,
+          "registered_sites": 64,
+          "v2_detections": 28
+        },
+        "states": {
+          "max": 3863,
+          "measured": 162,
+          "sum": 21917
+        },
+        "structured_explanation_accuracy": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "timeout_fraction": {
+          "d": 162,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": 46241,
+          "measured": 162,
+          "sum": 299364
+        },
+        "warning_precision": {
+          "d": 40,
+          "n": 32,
+          "rate": 0.8
+        }
+      },
+      "before": {
+        "all_raw_strict_replay": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 35,
+          "n": 28,
+          "rate": 0.8
+        },
+        "confirmed_replay": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "controls": 55,
+        "excessive_rows_per_detection": {
+          "d": 28,
+          "n": 18
+        },
+        "excessive_sites_per_prediction": {
+          "d": 38,
+          "n": 20
+        },
+        "independent_graph_proofs": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "max_rss_bytes": 42795008,
+        "missing_rows_per_detection": {
+          "d": 28,
+          "n": 14
+        },
+        "missing_sites_per_registered": {
+          "d": 64,
+          "n": 46
+        },
+        "multi_site_exact_per_detection": {
+          "d": 4,
+          "n": 3
+        },
+        "multi_site_exact_per_positive": {
+          "d": 18,
+          "n": 3
+        },
+        "normal_fpr": {
+          "d": 55,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 107,
+        "predictions": 162,
+        "recall": {
+          "d": 107,
+          "n": 28,
+          "rate": 0.2616822429906542
+        },
+        "runtime_ms": {
+          "mean": 113.86856790123457,
+          "measured": 162,
+          "median": 104.6675,
+          "p95": 164.432,
+          "p99": 214.671
+        },
+        "source_accuracy": {
+          "d": 107,
+          "n": 10,
+          "rate": 0.09345794392523364
+        },
+        "source_accuracy_among_detections": {
+          "d": 28,
+          "n": 10,
+          "rate": 0.35714285714285715
+        },
+        "source_counts": {
+          "disjoint": 14,
+          "exact": 10,
+          "extra/effect_if": 1,
+          "extra/effect_value": 19,
+          "extra_rows": 18,
+          "extra_sites": 20,
+          "matched_sites": 18,
+          "missing/effect_if": 2,
+          "missing/effect_value": 41,
+          "missing/effects": 2,
+          "missing/guard": 1,
+          "missing_rows": 14,
+          "missing_sites": 46,
+          "multi_site_detected": 4,
+          "multi_site_exact": 3,
+          "multi_site_positives": 18,
+          "only_extras": 4,
+          "predicted_sites": 38,
+          "registered_sites": 64,
+          "v2_detections": 28
+        },
+        "states": {
+          "max": 3863,
+          "measured": 162,
+          "sum": 21917
+        },
+        "structured_explanation_accuracy": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "timeout_fraction": {
+          "d": 162,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": 46241,
+          "measured": 162,
+          "sum": 299364
+        },
+        "warning_precision": {
+          "d": 40,
+          "n": 32,
+          "rate": 0.8
+        }
+      },
+      "paired": {
+        "changed_noncausal_grade": 0,
+        "changed_noncausal_prediction": 0,
+        "gained_exact": 6,
+        "gained_hits": 0,
+        "lost_exact": 0,
+        "lost_hits": 0,
+        "newly_alarmed_control": 0,
+        "old_exact": 10,
+        "old_hits": 28,
+        "rows": 162
+      },
+      "paired_elapsed_ms": {
+        "median_difference": 147.1415,
+        "n": 162
+      }
+    },
+    "V1": {
+      "after": {
+        "all_raw_strict_replay": {
+          "d": 66,
+          "n": 66,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 44,
+          "n": 42,
+          "rate": 0.9545454545454546
+        },
+        "confirmed_replay": {
+          "d": 66,
+          "n": 66,
+          "rate": 1.0
+        },
+        "controls": 60,
+        "independent_graph_proofs": {
+          "d": 16,
+          "n": 16,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 46006272,
+        "normal_fpr": {
+          "d": 60,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 122,
+        "predictions": 182,
+        "recall": {
+          "d": 122,
+          "n": 42,
+          "rate": 0.3442622950819672
+        },
+        "runtime_ms": {
+          "mean": 40.677626373626374,
+          "measured": 182,
+          "median": 29.618499999999997,
+          "p95": 134.776,
+          "p99": 217.823
+        },
+        "source_accuracy": {
+          "d": 122,
+          "n": 3,
+          "rate": 0.02459016393442623
+        },
+        "source_accuracy_among_detections": {
+          "d": 42,
+          "n": 3,
+          "rate": 0.07142857142857142
+        },
+        "source_counts": {
+          "v1_detections": 42,
+          "v1_missing_family_or_locations": 34,
+          "v1_official_source_matches": 3,
+          "v1_with_family_and_locations": 8
+        },
+        "states": {
+          "max": 756,
+          "measured": 182,
+          "sum": 18146
+        },
+        "structured_explanation_accuracy": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "timeout_fraction": {
+          "d": 182,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": null,
+          "measured": 0,
+          "sum": null
+        },
+        "warning_precision": {
+          "d": 66,
+          "n": 47,
+          "rate": 0.7121212121212122
+        }
+      },
+      "before": {
+        "all_raw_strict_replay": {
+          "d": 66,
+          "n": 66,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 44,
+          "n": 42,
+          "rate": 0.9545454545454546
+        },
+        "confirmed_replay": {
+          "d": 66,
+          "n": 66,
+          "rate": 1.0
+        },
+        "controls": 60,
+        "independent_graph_proofs": {
+          "d": 16,
+          "n": 16,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 45449216,
+        "normal_fpr": {
+          "d": 60,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 122,
+        "predictions": 182,
+        "recall": {
+          "d": 122,
+          "n": 42,
+          "rate": 0.3442622950819672
+        },
+        "runtime_ms": {
+          "mean": 17.8337032967033,
+          "measured": 182,
+          "median": 10.8625,
+          "p95": 70.756,
+          "p99": 90.879
+        },
+        "source_accuracy": {
+          "d": 122,
+          "n": 3,
+          "rate": 0.02459016393442623
+        },
+        "source_accuracy_among_detections": {
+          "d": 42,
+          "n": 3,
+          "rate": 0.07142857142857142
+        },
+        "source_counts": {
+          "v1_detections": 42,
+          "v1_missing_family_or_locations": 34,
+          "v1_official_source_matches": 3,
+          "v1_with_family_and_locations": 8
+        },
+        "states": {
+          "max": 756,
+          "measured": 182,
+          "sum": 18146
+        },
+        "structured_explanation_accuracy": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "timeout_fraction": {
+          "d": 182,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": null,
+          "measured": 0,
+          "sum": null
+        },
+        "warning_precision": {
+          "d": 66,
+          "n": 47,
+          "rate": 0.7121212121212122
+        }
+      },
+      "paired": {
+        "changed_noncausal_grade": 0,
+        "changed_noncausal_prediction": 0,
+        "gained_exact": 0,
+        "gained_hits": 0,
+        "lost_exact": 0,
+        "lost_hits": 0,
+        "newly_alarmed_control": 0,
+        "old_exact": 3,
+        "old_hits": 42,
+        "rows": 182
+      },
+      "paired_elapsed_ms": {
+        "median_difference": 16.682000000000002,
+        "n": 182
+      }
+    },
+    "crosswalk-dev": {
+      "after": {
+        "all_raw_strict_replay": {
+          "d": 57,
+          "n": 57,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 46,
+          "n": 38,
+          "rate": 0.8260869565217391
+        },
+        "confirmed_replay": {
+          "d": 50,
+          "n": 50,
+          "rate": 1.0
+        },
+        "controls": 60,
+        "excessive_rows_per_detection": {
+          "d": 38,
+          "n": 21
+        },
+        "excessive_sites_per_prediction": {
+          "d": 51,
+          "n": 24
+        },
+        "independent_graph_proofs": {
+          "d": 7,
+          "n": 7,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 44023808,
+        "missing_rows_per_detection": {
+          "d": 38,
+          "n": 11
+        },
+        "missing_sites_per_registered": {
+          "d": 39,
+          "n": 12
+        },
+        "multi_site_exact_per_detection": {
+          "d": 1,
+          "n": 0
+        },
+        "multi_site_exact_per_positive": {
+          "d": 6,
+          "n": 0
+        },
+        "normal_fpr": {
+          "d": 60,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 120,
+        "predictions": 180,
+        "recall": {
+          "d": 120,
+          "n": 38,
+          "rate": 0.31666666666666665
+        },
+        "runtime_ms": {
+          "mean": 270.4826277777778,
+          "measured": 180,
+          "median": 234.615,
+          "p95": 547.693,
+          "p99": 715.67
+        },
+        "source_accuracy": {
+          "d": 120,
+          "n": 17,
+          "rate": 0.14166666666666666
+        },
+        "source_accuracy_among_detections": {
+          "d": 38,
+          "n": 17,
+          "rate": 0.4473684210526316
+        },
+        "source_counts": {
+          "disjoint": 11,
+          "exact": 17,
+          "extra/effect_value": 24,
+          "extra_rows": 21,
+          "extra_sites": 24,
+          "matched_sites": 27,
+          "missing/effect_set": 1,
+          "missing/effect_value": 5,
+          "missing/effects": 3,
+          "missing/guard": 3,
+          "missing_rows": 11,
+          "missing_sites": 12,
+          "multi_site_detected": 1,
+          "multi_site_exact": 0,
+          "multi_site_positives": 6,
+          "only_extras": 10,
+          "predicted_sites": 51,
+          "registered_sites": 39,
+          "v2_detections": 38
+        },
+        "states": {
+          "max": 3863,
+          "measured": 180,
+          "sum": 31152
+        },
+        "structured_explanation_accuracy": {
+          "d": 50,
+          "n": 50,
+          "rate": 1.0
+        },
+        "timeout_fraction": {
+          "d": 180,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": 46241,
+          "measured": 180,
+          "sum": 374260
+        },
+        "warning_precision": {
+          "d": 50,
+          "n": 42,
+          "rate": 0.84
+        }
+      },
+      "before": {
+        "all_raw_strict_replay": {
+          "d": 57,
+          "n": 57,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 46,
+          "n": 38,
+          "rate": 0.8260869565217391
+        },
+        "confirmed_replay": {
+          "d": 50,
+          "n": 50,
+          "rate": 1.0
+        },
+        "controls": 60,
+        "excessive_rows_per_detection": {
+          "d": 38,
+          "n": 35
+        },
+        "excessive_sites_per_prediction": {
+          "d": 52,
+          "n": 39
+        },
+        "independent_graph_proofs": {
+          "d": 7,
+          "n": 7,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 43974656,
+        "missing_rows_per_detection": {
+          "d": 38,
+          "n": 25
+        },
+        "missing_sites_per_registered": {
+          "d": 39,
+          "n": 26
+        },
+        "multi_site_exact_per_detection": {
+          "d": 1,
+          "n": 0
+        },
+        "multi_site_exact_per_positive": {
+          "d": 6,
+          "n": 0
+        },
+        "normal_fpr": {
+          "d": 60,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 120,
+        "predictions": 180,
+        "recall": {
+          "d": 120,
+          "n": 38,
+          "rate": 0.31666666666666665
+        },
+        "runtime_ms": {
+          "mean": 115.70077777777777,
+          "measured": 180,
+          "median": 104.1155,
+          "p95": 166.711,
+          "p99": 364.414
+        },
+        "source_accuracy": {
+          "d": 120,
+          "n": 3,
+          "rate": 0.025
+        },
+        "source_accuracy_among_detections": {
+          "d": 38,
+          "n": 3,
+          "rate": 0.07894736842105263
+        },
+        "source_counts": {
+          "disjoint": 25,
+          "exact": 3,
+          "extra/effect_value": 39,
+          "extra_rows": 35,
+          "extra_sites": 39,
+          "matched_sites": 13,
+          "missing/effect_set": 1,
+          "missing/effect_value": 17,
+          "missing/effects": 3,
+          "missing/guard": 5,
+          "missing_rows": 25,
+          "missing_sites": 26,
+          "multi_site_detected": 1,
+          "multi_site_exact": 0,
+          "multi_site_positives": 6,
+          "only_extras": 10,
+          "predicted_sites": 52,
+          "registered_sites": 39,
+          "v2_detections": 38
+        },
+        "states": {
+          "max": 3863,
+          "measured": 180,
+          "sum": 31152
+        },
+        "structured_explanation_accuracy": {
+          "d": 50,
+          "n": 50,
+          "rate": 1.0
+        },
+        "timeout_fraction": {
+          "d": 180,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": 46241,
+          "measured": 180,
+          "sum": 374260
+        },
+        "warning_precision": {
+          "d": 50,
+          "n": 42,
+          "rate": 0.84
+        }
+      },
+      "paired": {
+        "changed_noncausal_grade": 0,
+        "changed_noncausal_prediction": 0,
+        "gained_exact": 14,
+        "gained_hits": 0,
+        "lost_exact": 0,
+        "lost_hits": 0,
+        "newly_alarmed_control": 0,
+        "old_exact": 3,
+        "old_hits": 38,
+        "rows": 180
+      },
+      "paired_elapsed_ms": {
+        "median_difference": 126.358,
+        "n": 180
+      }
+    },
+    "crosswalk-final": {
+      "after": {
+        "all_raw_strict_replay": {
+          "d": 10,
+          "n": 10,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 8,
+          "n": 2,
+          "rate": 0.25
+        },
+        "confirmed_replay": {
+          "d": 9,
+          "n": 9,
+          "rate": 1.0
+        },
+        "controls": 20,
+        "excessive_rows_per_detection": {
+          "d": 2,
+          "n": 2
+        },
+        "excessive_sites_per_prediction": {
+          "d": 3,
+          "n": 2
+        },
+        "independent_graph_proofs": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 43450368,
+        "missing_rows_per_detection": {
+          "d": 2,
+          "n": 2
+        },
+        "missing_sites_per_registered": {
+          "d": 66,
+          "n": 65
+        },
+        "multi_site_exact_per_detection": {
+          "d": 2,
+          "n": 0
+        },
+        "multi_site_exact_per_positive": {
+          "d": 22,
+          "n": 0
+        },
+        "normal_fpr": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 40,
+        "predictions": 60,
+        "recall": {
+          "d": 40,
+          "n": 2,
+          "rate": 0.05
+        },
+        "runtime_ms": {
+          "mean": 332.60291666666666,
+          "measured": 60,
+          "median": 319.313,
+          "p95": 554.047,
+          "p99": 736.359
+        },
+        "source_accuracy": {
+          "d": 40,
+          "n": 0,
+          "rate": 0.0
+        },
+        "source_accuracy_among_detections": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "source_counts": {
+          "disjoint": 1,
+          "exact": 0,
+          "extra/effect_value": 2,
+          "extra_rows": 2,
+          "extra_sites": 2,
+          "matched_sites": 1,
+          "missing/effect_value": 65,
+          "missing_rows": 2,
+          "missing_sites": 65,
+          "multi_site_detected": 2,
+          "multi_site_exact": 0,
+          "multi_site_positives": 22,
+          "only_extras": 0,
+          "predicted_sites": 3,
+          "registered_sites": 66,
+          "v2_detections": 2
+        },
+        "states": {
+          "max": 329,
+          "measured": 60,
+          "sum": 8896
+        },
+        "structured_explanation_accuracy": {
+          "d": 9,
+          "n": 9,
+          "rate": 1.0
+        },
+        "timeout_fraction": {
+          "d": 60,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": 6909,
+          "measured": 60,
+          "sum": 169776
+        },
+        "warning_precision": {
+          "d": 9,
+          "n": 2,
+          "rate": 0.2222222222222222
+        }
+      },
+      "before": {
+        "all_raw_strict_replay": {
+          "d": 10,
+          "n": 10,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 8,
+          "n": 2,
+          "rate": 0.25
+        },
+        "confirmed_replay": {
+          "d": 9,
+          "n": 9,
+          "rate": 1.0
+        },
+        "controls": 20,
+        "excessive_rows_per_detection": {
+          "d": 2,
+          "n": 2
+        },
+        "excessive_sites_per_prediction": {
+          "d": 3,
+          "n": 2
+        },
+        "independent_graph_proofs": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 42893312,
+        "missing_rows_per_detection": {
+          "d": 2,
+          "n": 2
+        },
+        "missing_sites_per_registered": {
+          "d": 66,
+          "n": 65
+        },
+        "multi_site_exact_per_detection": {
+          "d": 2,
+          "n": 0
+        },
+        "multi_site_exact_per_positive": {
+          "d": 22,
+          "n": 0
+        },
+        "normal_fpr": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 40,
+        "predictions": 60,
+        "recall": {
+          "d": 40,
+          "n": 2,
+          "rate": 0.05
+        },
+        "runtime_ms": {
+          "mean": 126.83423333333333,
+          "measured": 60,
+          "median": 120.1585,
+          "p95": 172.671,
+          "p99": 173.293
+        },
+        "source_accuracy": {
+          "d": 40,
+          "n": 0,
+          "rate": 0.0
+        },
+        "source_accuracy_among_detections": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "source_counts": {
+          "disjoint": 1,
+          "exact": 0,
+          "extra/effect_value": 2,
+          "extra_rows": 2,
+          "extra_sites": 2,
+          "matched_sites": 1,
+          "missing/effect_value": 65,
+          "missing_rows": 2,
+          "missing_sites": 65,
+          "multi_site_detected": 2,
+          "multi_site_exact": 0,
+          "multi_site_positives": 22,
+          "only_extras": 0,
+          "predicted_sites": 3,
+          "registered_sites": 66,
+          "v2_detections": 2
+        },
+        "states": {
+          "max": 329,
+          "measured": 60,
+          "sum": 8896
+        },
+        "structured_explanation_accuracy": {
+          "d": 9,
+          "n": 9,
+          "rate": 1.0
+        },
+        "timeout_fraction": {
+          "d": 60,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": 6909,
+          "measured": 60,
+          "sum": 169776
+        },
+        "warning_precision": {
+          "d": 9,
+          "n": 2,
+          "rate": 0.2222222222222222
+        }
+      },
+      "paired": {
+        "changed_noncausal_grade": 0,
+        "changed_noncausal_prediction": 0,
+        "gained_exact": 0,
+        "gained_hits": 0,
+        "lost_exact": 0,
+        "lost_hits": 0,
+        "newly_alarmed_control": 0,
+        "old_exact": 0,
+        "old_hits": 2,
+        "rows": 60
+      },
+      "paired_elapsed_ms": {
+        "median_difference": 175.6575,
+        "n": 60
+      }
+    },
+    "crosswalk-validation": {
+      "after": {
+        "all_raw_strict_replay": {
+          "d": 16,
+          "n": 16,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 11,
+          "n": 7,
+          "rate": 0.6363636363636364
+        },
+        "confirmed_replay": {
+          "d": 16,
+          "n": 16,
+          "rate": 1.0
+        },
+        "controls": 20,
+        "excessive_rows_per_detection": {
+          "d": 7,
+          "n": 5
+        },
+        "excessive_sites_per_prediction": {
+          "d": 8,
+          "n": 5
+        },
+        "independent_graph_proofs": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "max_rss_bytes": 41975808,
+        "missing_rows_per_detection": {
+          "d": 7,
+          "n": 5
+        },
+        "missing_sites_per_registered": {
+          "d": 8,
+          "n": 5
+        },
+        "multi_site_exact_per_detection": {
+          "d": 1,
+          "n": 1
+        },
+        "multi_site_exact_per_positive": {
+          "d": 2,
+          "n": 1
+        },
+        "normal_fpr": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 40,
+        "predictions": 60,
+        "recall": {
+          "d": 40,
+          "n": 7,
+          "rate": 0.175
+        },
+        "runtime_ms": {
+          "mean": 286.96605,
+          "measured": 60,
+          "median": 273.856,
+          "p95": 399.449,
+          "p99": 536.168
+        },
+        "source_accuracy": {
+          "d": 40,
+          "n": 2,
+          "rate": 0.05
+        },
+        "source_accuracy_among_detections": {
+          "d": 7,
+          "n": 2,
+          "rate": 0.2857142857142857
+        },
+        "source_counts": {
+          "disjoint": 5,
+          "exact": 2,
+          "extra/effect_if": 2,
+          "extra/effect_value": 3,
+          "extra_rows": 5,
+          "extra_sites": 5,
+          "matched_sites": 3,
+          "missing/effect_if": 4,
+          "missing/effects": 1,
+          "missing_rows": 5,
+          "missing_sites": 5,
+          "multi_site_detected": 1,
+          "multi_site_exact": 1,
+          "multi_site_positives": 2,
+          "only_extras": 0,
+          "predicted_sites": 8,
+          "registered_sites": 8,
+          "v2_detections": 7
+        },
+        "states": {
+          "max": 1099,
+          "measured": 60,
+          "sum": 4731
+        },
+        "structured_explanation_accuracy": {
+          "d": 16,
+          "n": 16,
+          "rate": 1.0
+        },
+        "timeout_fraction": {
+          "d": 60,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": 16485,
+          "measured": 60,
+          "sum": 70395
+        },
+        "warning_precision": {
+          "d": 16,
+          "n": 7,
+          "rate": 0.4375
+        }
+      },
+      "before": {
+        "all_raw_strict_replay": {
+          "d": 16,
+          "n": 16,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 11,
+          "n": 7,
+          "rate": 0.6363636363636364
+        },
+        "confirmed_replay": {
+          "d": 16,
+          "n": 16,
+          "rate": 1.0
+        },
+        "controls": 20,
+        "excessive_rows_per_detection": {
+          "d": 7,
+          "n": 5
+        },
+        "excessive_sites_per_prediction": {
+          "d": 8,
+          "n": 5
+        },
+        "independent_graph_proofs": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "max_rss_bytes": 41484288,
+        "missing_rows_per_detection": {
+          "d": 7,
+          "n": 5
+        },
+        "missing_sites_per_registered": {
+          "d": 8,
+          "n": 5
+        },
+        "multi_site_exact_per_detection": {
+          "d": 1,
+          "n": 1
+        },
+        "multi_site_exact_per_positive": {
+          "d": 2,
+          "n": 1
+        },
+        "normal_fpr": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 40,
+        "predictions": 60,
+        "recall": {
+          "d": 40,
+          "n": 7,
+          "rate": 0.175
+        },
+        "runtime_ms": {
+          "mean": 110.62026666666667,
+          "measured": 60,
+          "median": 107.614,
+          "p95": 119.235,
+          "p99": 221.637
+        },
+        "source_accuracy": {
+          "d": 40,
+          "n": 2,
+          "rate": 0.05
+        },
+        "source_accuracy_among_detections": {
+          "d": 7,
+          "n": 2,
+          "rate": 0.2857142857142857
+        },
+        "source_counts": {
+          "disjoint": 5,
+          "exact": 2,
+          "extra/effect_if": 2,
+          "extra/effect_value": 3,
+          "extra_rows": 5,
+          "extra_sites": 5,
+          "matched_sites": 3,
+          "missing/effect_if": 4,
+          "missing/effects": 1,
+          "missing_rows": 5,
+          "missing_sites": 5,
+          "multi_site_detected": 1,
+          "multi_site_exact": 1,
+          "multi_site_positives": 2,
+          "only_extras": 0,
+          "predicted_sites": 8,
+          "registered_sites": 8,
+          "v2_detections": 7
+        },
+        "states": {
+          "max": 1099,
+          "measured": 60,
+          "sum": 4731
+        },
+        "structured_explanation_accuracy": {
+          "d": 16,
+          "n": 16,
+          "rate": 1.0
+        },
+        "timeout_fraction": {
+          "d": 60,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": 16485,
+          "measured": 60,
+          "sum": 70395
+        },
+        "warning_precision": {
+          "d": 16,
+          "n": 7,
+          "rate": 0.4375
+        }
+      },
+      "paired": {
+        "changed_noncausal_grade": 0,
+        "changed_noncausal_prediction": 0,
+        "gained_exact": 0,
+        "gained_hits": 0,
+        "lost_exact": 0,
+        "lost_hits": 0,
+        "newly_alarmed_control": 0,
+        "old_exact": 2,
+        "old_hits": 7,
+        "rows": 60
+      },
+      "paired_elapsed_ms": {
+        "median_difference": 173.74450000000002,
+        "n": 60
+      }
+    },
+    "total": {
+      "after": {
+        "all_raw_strict_replay": {
+          "d": 164,
+          "n": 164,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 118,
+          "n": 98,
+          "rate": 0.8305084745762712
+        },
+        "confirmed_replay": {
+          "d": 154,
+          "n": 154,
+          "rate": 1.0
+        },
+        "controls": 170,
+        "excessive_rows_per_detection": {
+          "d": 56,
+          "n": 28
+        },
+        "excessive_sites_per_prediction": {
+          "d": 75,
+          "n": 31
+        },
+        "independent_graph_proofs": {
+          "d": 26,
+          "n": 26,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 46006272,
+        "missing_rows_per_detection": {
+          "d": 56,
+          "n": 18
+        },
+        "missing_sites_per_registered": {
+          "d": 126,
+          "n": 82
+        },
+        "multi_site_exact_per_detection": {
+          "d": 7,
+          "n": 4
+        },
+        "multi_site_exact_per_positive": {
+          "d": 36,
+          "n": 4
+        },
+        "normal_fpr": {
+          "d": 170,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 336,
+        "predictions": 506,
+        "recall": {
+          "d": 336,
+          "n": 98,
+          "rate": 0.2916666666666667
+        },
+        "runtime_ms": {
+          "mean": 192.66013833992093,
+          "measured": 506,
+          "median": 199.6345,
+          "p95": 450.902,
+          "p99": 659.773
+        },
+        "source_accuracy": {
+          "d": 336,
+          "n": 31,
+          "rate": 0.09226190476190477
+        },
+        "source_accuracy_among_detections": {
+          "d": 98,
+          "n": 31,
+          "rate": 0.3163265306122449
+        },
+        "source_counts": {
+          "disjoint": 17,
+          "exact": 28,
+          "extra/effect_if": 2,
+          "extra/effect_value": 29,
+          "extra_rows": 28,
+          "extra_sites": 31,
+          "matched_sites": 44,
+          "missing/effect_if": 4,
+          "missing/effect_set": 1,
+          "missing/effect_value": 70,
+          "missing/effects": 4,
+          "missing/guard": 3,
+          "missing_rows": 18,
+          "missing_sites": 82,
+          "multi_site_detected": 7,
+          "multi_site_exact": 4,
+          "multi_site_positives": 36,
+          "only_extras": 10,
+          "predicted_sites": 75,
+          "registered_sites": 126,
+          "v1_detections": 42,
+          "v1_missing_family_or_locations": 34,
+          "v1_official_source_matches": 3,
+          "v1_with_family_and_locations": 8,
+          "v2_detections": 56
+        },
+        "states": {
+          "max": 3863,
+          "measured": 506,
+          "sum": 63007
+        },
+        "structured_explanation_accuracy": {
+          "d": 88,
+          "n": 88,
+          "rate": 1.0
+        },
+        "timeout_fraction": {
+          "d": 506,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": 46241,
+          "measured": 324,
+          "sum": 614703
+        },
+        "warning_precision": {
+          "d": 154,
+          "n": 111,
+          "rate": 0.7207792207792207
+        }
+      },
+      "before": {
+        "all_raw_strict_replay": {
+          "d": 164,
+          "n": 164,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 118,
+          "n": 98,
+          "rate": 0.8305084745762712
+        },
+        "confirmed_replay": {
+          "d": 154,
+          "n": 154,
+          "rate": 1.0
+        },
+        "controls": 170,
+        "excessive_rows_per_detection": {
+          "d": 56,
+          "n": 44
+        },
+        "excessive_sites_per_prediction": {
+          "d": 76,
+          "n": 48
+        },
+        "independent_graph_proofs": {
+          "d": 26,
+          "n": 26,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 45449216,
+        "missing_rows_per_detection": {
+          "d": 56,
+          "n": 34
+        },
+        "missing_sites_per_registered": {
+          "d": 126,
+          "n": 98
+        },
+        "multi_site_exact_per_detection": {
+          "d": 7,
+          "n": 4
+        },
+        "multi_site_exact_per_positive": {
+          "d": 36,
+          "n": 4
+        },
+        "normal_fpr": {
+          "d": 170,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 336,
+        "predictions": 506,
+        "recall": {
+          "d": 336,
+          "n": 98,
+          "rate": 0.2916666666666667
+        },
+        "runtime_ms": {
+          "mean": 79.99926086956522,
+          "measured": 506,
+          "median": 97.2995,
+          "p95": 160.787,
+          "p99": 199.306
+        },
+        "source_accuracy": {
+          "d": 336,
+          "n": 15,
+          "rate": 0.044642857142857144
+        },
+        "source_accuracy_among_detections": {
+          "d": 98,
+          "n": 15,
+          "rate": 0.15306122448979592
+        },
+        "source_counts": {
+          "disjoint": 33,
+          "exact": 12,
+          "extra/effect_if": 2,
+          "extra/effect_value": 46,
+          "extra_rows": 44,
+          "extra_sites": 48,
+          "matched_sites": 28,
+          "missing/effect_if": 4,
+          "missing/effect_set": 1,
+          "missing/effect_value": 84,
+          "missing/effects": 4,
+          "missing/guard": 5,
+          "missing_rows": 34,
+          "missing_sites": 98,
+          "multi_site_detected": 7,
+          "multi_site_exact": 4,
+          "multi_site_positives": 36,
+          "only_extras": 10,
+          "predicted_sites": 76,
+          "registered_sites": 126,
+          "v1_detections": 42,
+          "v1_missing_family_or_locations": 34,
+          "v1_official_source_matches": 3,
+          "v1_with_family_and_locations": 8,
+          "v2_detections": 56
+        },
+        "states": {
+          "max": 3863,
+          "measured": 506,
+          "sum": 63007
+        },
+        "structured_explanation_accuracy": {
+          "d": 88,
+          "n": 88,
+          "rate": 1.0
+        },
+        "timeout_fraction": {
+          "d": 506,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": 46241,
+          "measured": 324,
+          "sum": 614703
+        },
+        "warning_precision": {
+          "d": 154,
+          "n": 111,
+          "rate": 0.7207792207792207
+        }
+      },
+      "paired": {
+        "changed_noncausal_grade": 0,
+        "changed_noncausal_prediction": 0,
+        "gained_exact": 16,
+        "gained_hits": 0,
+        "lost_exact": 0,
+        "lost_hits": 0,
+        "newly_alarmed_control": 0,
+        "old_exact": 15,
+        "old_hits": 98,
+        "rows": 506
+      },
+      "paired_elapsed_ms": {
+        "median_difference": 97.7345,
+        "n": 506
+      }
+    },
+    "v1-archive-validation": {
+      "after": {
+        "all_raw_strict_replay": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "case_precision": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "confirmed_replay": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "controls": 0,
+        "independent_graph_proofs": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "max_rss_bytes": 40861696,
+        "normal_fpr": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "positives": 2,
+        "predictions": 2,
+        "recall": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "runtime_ms": {
+          "mean": 15.489,
+          "measured": 2,
+          "median": 15.489,
+          "p95": 16.997,
+          "p99": 16.997
+        },
+        "source_accuracy": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "source_accuracy_among_detections": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "source_counts": {},
+        "states": {
+          "max": 68,
+          "measured": 2,
+          "sum": 134
+        },
+        "structured_explanation_accuracy": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "timeout_fraction": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": null,
+          "measured": 0,
+          "sum": null
+        },
+        "warning_precision": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "before": {
+        "all_raw_strict_replay": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "case_precision": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "confirmed_replay": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "controls": 0,
+        "independent_graph_proofs": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "max_rss_bytes": 40779776,
+        "normal_fpr": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "positives": 2,
+        "predictions": 2,
+        "recall": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "runtime_ms": {
+          "mean": 9.636,
+          "measured": 2,
+          "median": 9.636,
+          "p95": 10.305,
+          "p99": 10.305
+        },
+        "source_accuracy": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "source_accuracy_among_detections": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "source_counts": {},
+        "states": {
+          "max": 68,
+          "measured": 2,
+          "sum": 134
+        },
+        "structured_explanation_accuracy": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "timeout_fraction": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": null,
+          "measured": 0,
+          "sum": null
+        },
+        "warning_precision": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "paired": {
+        "changed_noncausal_grade": 0,
+        "changed_noncausal_prediction": 0,
+        "gained_exact": 0,
+        "gained_hits": 0,
+        "lost_exact": 0,
+        "lost_hits": 0,
+        "newly_alarmed_control": 0,
+        "old_exact": 0,
+        "old_hits": 0,
+        "rows": 2
+      },
+      "paired_elapsed_ms": {
+        "median_difference": 5.853,
+        "n": 2
+      }
+    },
+    "v1-dev": {
+      "after": {
+        "all_raw_strict_replay": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 30,
+          "n": 29,
+          "rate": 0.9666666666666667
+        },
+        "confirmed_replay": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "controls": 30,
+        "independent_graph_proofs": {
+          "d": 11,
+          "n": 11,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 42909696,
+        "normal_fpr": {
+          "d": 30,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 60,
+        "predictions": 90,
+        "recall": {
+          "d": 60,
+          "n": 29,
+          "rate": 0.48333333333333334
+        },
+        "runtime_ms": {
+          "mean": 30.21322222222222,
+          "measured": 90,
+          "median": 24.125,
+          "p95": 79.233,
+          "p99": 138.099
+        },
+        "source_accuracy": {
+          "d": 60,
+          "n": 2,
+          "rate": 0.03333333333333333
+        },
+        "source_accuracy_among_detections": {
+          "d": 29,
+          "n": 2,
+          "rate": 0.06896551724137931
+        },
+        "source_counts": {
+          "v1_detections": 29,
+          "v1_missing_family_or_locations": 23,
+          "v1_official_source_matches": 2,
+          "v1_with_family_and_locations": 6
+        },
+        "states": {
+          "max": 403,
+          "measured": 90,
+          "sum": 5347
+        },
+        "structured_explanation_accuracy": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "timeout_fraction": {
+          "d": 90,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": null,
+          "measured": 0,
+          "sum": null
+        },
+        "warning_precision": {
+          "d": 40,
+          "n": 33,
+          "rate": 0.825
+        }
+      },
+      "before": {
+        "all_raw_strict_replay": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 30,
+          "n": 29,
+          "rate": 0.9666666666666667
+        },
+        "confirmed_replay": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "controls": 30,
+        "independent_graph_proofs": {
+          "d": 11,
+          "n": 11,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 42680320,
+        "normal_fpr": {
+          "d": 30,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 60,
+        "predictions": 90,
+        "recall": {
+          "d": 60,
+          "n": 29,
+          "rate": 0.48333333333333334
+        },
+        "runtime_ms": {
+          "mean": 10.929911111111112,
+          "measured": 90,
+          "median": 8.3335,
+          "p95": 20.775,
+          "p99": 34.801
+        },
+        "source_accuracy": {
+          "d": 60,
+          "n": 2,
+          "rate": 0.03333333333333333
+        },
+        "source_accuracy_among_detections": {
+          "d": 29,
+          "n": 2,
+          "rate": 0.06896551724137931
+        },
+        "source_counts": {
+          "v1_detections": 29,
+          "v1_missing_family_or_locations": 23,
+          "v1_official_source_matches": 2,
+          "v1_with_family_and_locations": 6
+        },
+        "states": {
+          "max": 403,
+          "measured": 90,
+          "sum": 5347
+        },
+        "structured_explanation_accuracy": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "timeout_fraction": {
+          "d": 90,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": null,
+          "measured": 0,
+          "sum": null
+        },
+        "warning_precision": {
+          "d": 40,
+          "n": 33,
+          "rate": 0.825
+        }
+      },
+      "paired": {
+        "changed_noncausal_grade": 0,
+        "changed_noncausal_prediction": 0,
+        "gained_exact": 0,
+        "gained_hits": 0,
+        "lost_exact": 0,
+        "lost_hits": 0,
+        "newly_alarmed_control": 0,
+        "old_exact": 2,
+        "old_hits": 29,
+        "rows": 90
+      },
+      "paired_elapsed_ms": {
+        "median_difference": 13.201,
+        "n": 90
+      }
+    },
+    "v1-final": {
+      "after": {
+        "all_raw_strict_replay": {
+          "d": 10,
+          "n": 10,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "confirmed_replay": {
+          "d": 10,
+          "n": 10,
+          "rate": 1.0
+        },
+        "controls": 10,
+        "independent_graph_proofs": {
+          "d": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 46006272,
+        "normal_fpr": {
+          "d": 10,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 20,
+        "predictions": 30,
+        "recall": {
+          "d": 20,
+          "n": 4,
+          "rate": 0.2
+        },
+        "runtime_ms": {
+          "mean": 84.2046,
+          "measured": 30,
+          "median": 55.477,
+          "p95": 217.823,
+          "p99": 218.432
+        },
+        "source_accuracy": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        },
+        "source_accuracy_among_detections": {
+          "d": 4,
+          "n": 0,
+          "rate": 0.0
+        },
+        "source_counts": {
+          "v1_detections": 4,
+          "v1_missing_family_or_locations": 3,
+          "v1_official_source_matches": 0,
+          "v1_with_family_and_locations": 1
+        },
+        "states": {
+          "max": 329,
+          "measured": 30,
+          "sum": 4448
+        },
+        "structured_explanation_accuracy": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "timeout_fraction": {
+          "d": 30,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": null,
+          "measured": 0,
+          "sum": null
+        },
+        "warning_precision": {
+          "d": 10,
+          "n": 4,
+          "rate": 0.4
+        }
+      },
+      "before": {
+        "all_raw_strict_replay": {
+          "d": 10,
+          "n": 10,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "confirmed_replay": {
+          "d": 10,
+          "n": 10,
+          "rate": 1.0
+        },
+        "controls": 10,
+        "independent_graph_proofs": {
+          "d": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 45449216,
+        "normal_fpr": {
+          "d": 10,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 20,
+        "predictions": 30,
+        "recall": {
+          "d": 20,
+          "n": 4,
+          "rate": 0.2
+        },
+        "runtime_ms": {
+          "mean": 38.932,
+          "measured": 30,
+          "median": 28.5085,
+          "p95": 82.825,
+          "p99": 90.879
+        },
+        "source_accuracy": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        },
+        "source_accuracy_among_detections": {
+          "d": 4,
+          "n": 0,
+          "rate": 0.0
+        },
+        "source_counts": {
+          "v1_detections": 4,
+          "v1_missing_family_or_locations": 3,
+          "v1_official_source_matches": 0,
+          "v1_with_family_and_locations": 1
+        },
+        "states": {
+          "max": 329,
+          "measured": 30,
+          "sum": 4448
+        },
+        "structured_explanation_accuracy": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "timeout_fraction": {
+          "d": 30,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": null,
+          "measured": 0,
+          "sum": null
+        },
+        "warning_precision": {
+          "d": 10,
+          "n": 4,
+          "rate": 0.4
+        }
+      },
+      "paired": {
+        "changed_noncausal_grade": 0,
+        "changed_noncausal_prediction": 0,
+        "gained_exact": 0,
+        "gained_hits": 0,
+        "lost_exact": 0,
+        "lost_hits": 0,
+        "newly_alarmed_control": 0,
+        "old_exact": 0,
+        "old_hits": 4,
+        "rows": 30
+      },
+      "paired_elapsed_ms": {
+        "median_difference": 23.1995,
+        "n": 30
+      }
+    },
+    "v1-first-final": {
+      "after": {
+        "all_raw_strict_replay": {
+          "d": 7,
+          "n": 7,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 6,
+          "n": 5,
+          "rate": 0.8333333333333334
+        },
+        "confirmed_replay": {
+          "d": 7,
+          "n": 7,
+          "rate": 1.0
+        },
+        "controls": 10,
+        "independent_graph_proofs": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 42205184,
+        "normal_fpr": {
+          "d": 10,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 20,
+        "predictions": 30,
+        "recall": {
+          "d": 20,
+          "n": 5,
+          "rate": 0.25
+        },
+        "runtime_ms": {
+          "mean": 43.9332,
+          "measured": 30,
+          "median": 42.346999999999994,
+          "p95": 67.911,
+          "p99": 90.229
+        },
+        "source_accuracy": {
+          "d": 20,
+          "n": 1,
+          "rate": 0.05
+        },
+        "source_accuracy_among_detections": {
+          "d": 5,
+          "n": 1,
+          "rate": 0.2
+        },
+        "source_counts": {
+          "v1_detections": 5,
+          "v1_missing_family_or_locations": 4,
+          "v1_official_source_matches": 1,
+          "v1_with_family_and_locations": 1
+        },
+        "states": {
+          "max": 756,
+          "measured": 30,
+          "sum": 6628
+        },
+        "structured_explanation_accuracy": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "timeout_fraction": {
+          "d": 30,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": null,
+          "measured": 0,
+          "sum": null
+        },
+        "warning_precision": {
+          "d": 7,
+          "n": 5,
+          "rate": 0.7142857142857143
+        }
+      },
+      "before": {
+        "all_raw_strict_replay": {
+          "d": 7,
+          "n": 7,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 6,
+          "n": 5,
+          "rate": 0.8333333333333334
+        },
+        "confirmed_replay": {
+          "d": 7,
+          "n": 7,
+          "rate": 1.0
+        },
+        "controls": 10,
+        "independent_graph_proofs": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 42156032,
+        "normal_fpr": {
+          "d": 10,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 20,
+        "predictions": 30,
+        "recall": {
+          "d": 20,
+          "n": 5,
+          "rate": 0.25
+        },
+        "runtime_ms": {
+          "mean": 26.4407,
+          "measured": 30,
+          "median": 24.3525,
+          "p95": 54.839,
+          "p99": 128.773
+        },
+        "source_accuracy": {
+          "d": 20,
+          "n": 1,
+          "rate": 0.05
+        },
+        "source_accuracy_among_detections": {
+          "d": 5,
+          "n": 1,
+          "rate": 0.2
+        },
+        "source_counts": {
+          "v1_detections": 5,
+          "v1_missing_family_or_locations": 4,
+          "v1_official_source_matches": 1,
+          "v1_with_family_and_locations": 1
+        },
+        "states": {
+          "max": 756,
+          "measured": 30,
+          "sum": 6628
+        },
+        "structured_explanation_accuracy": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "timeout_fraction": {
+          "d": 30,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": null,
+          "measured": 0,
+          "sum": null
+        },
+        "warning_precision": {
+          "d": 7,
+          "n": 5,
+          "rate": 0.7142857142857143
+        }
+      },
+      "paired": {
+        "changed_noncausal_grade": 0,
+        "changed_noncausal_prediction": 0,
+        "gained_exact": 0,
+        "gained_hits": 0,
+        "lost_exact": 0,
+        "lost_hits": 0,
+        "newly_alarmed_control": 0,
+        "old_exact": 1,
+        "old_hits": 5,
+        "rows": 30
+      },
+      "paired_elapsed_ms": {
+        "median_difference": 18.0455,
+        "n": 30
+      }
+    },
+    "v1-validation": {
+      "after": {
+        "all_raw_strict_replay": {
+          "d": 9,
+          "n": 9,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "confirmed_replay": {
+          "d": 9,
+          "n": 9,
+          "rate": 1.0
+        },
+        "controls": 10,
+        "independent_graph_proofs": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "max_rss_bytes": 42319872,
+        "normal_fpr": {
+          "d": 10,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 20,
+        "predictions": 30,
+        "recall": {
+          "d": 20,
+          "n": 4,
+          "rate": 0.2
+        },
+        "runtime_ms": {
+          "mean": 26.967533333333332,
+          "measured": 30,
+          "median": 24.4215,
+          "p95": 44.975,
+          "p99": 48.907
+        },
+        "source_accuracy": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        },
+        "source_accuracy_among_detections": {
+          "d": 4,
+          "n": 0,
+          "rate": 0.0
+        },
+        "source_counts": {
+          "v1_detections": 4,
+          "v1_missing_family_or_locations": 4,
+          "v1_official_source_matches": 0,
+          "v1_with_family_and_locations": 0
+        },
+        "states": {
+          "max": 192,
+          "measured": 30,
+          "sum": 1589
+        },
+        "structured_explanation_accuracy": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "timeout_fraction": {
+          "d": 30,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": null,
+          "measured": 0,
+          "sum": null
+        },
+        "warning_precision": {
+          "d": 9,
+          "n": 5,
+          "rate": 0.5555555555555556
+        }
+      },
+      "before": {
+        "all_raw_strict_replay": {
+          "d": 9,
+          "n": 9,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "confirmed_replay": {
+          "d": 9,
+          "n": 9,
+          "rate": 1.0
+        },
+        "controls": 10,
+        "independent_graph_proofs": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "max_rss_bytes": 41713664,
+        "normal_fpr": {
+          "d": 10,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 20,
+        "predictions": 30,
+        "recall": {
+          "d": 20,
+          "n": 4,
+          "rate": 0.2
+        },
+        "runtime_ms": {
+          "mean": 9.3863,
+          "measured": 30,
+          "median": 9.2015,
+          "p95": 10.939,
+          "p99": 16.76
+        },
+        "source_accuracy": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        },
+        "source_accuracy_among_detections": {
+          "d": 4,
+          "n": 0,
+          "rate": 0.0
+        },
+        "source_counts": {
+          "v1_detections": 4,
+          "v1_missing_family_or_locations": 4,
+          "v1_official_source_matches": 0,
+          "v1_with_family_and_locations": 0
+        },
+        "states": {
+          "max": 192,
+          "measured": 30,
+          "sum": 1589
+        },
+        "structured_explanation_accuracy": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "timeout_fraction": {
+          "d": 30,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": null,
+          "measured": 0,
+          "sum": null
+        },
+        "warning_precision": {
+          "d": 9,
+          "n": 5,
+          "rate": 0.5555555555555556
+        }
+      },
+      "paired": {
+        "changed_noncausal_grade": 0,
+        "changed_noncausal_prediction": 0,
+        "gained_exact": 0,
+        "gained_hits": 0,
+        "lost_exact": 0,
+        "lost_hits": 0,
+        "newly_alarmed_control": 0,
+        "old_exact": 0,
+        "old_hits": 4,
+        "rows": 30
+      },
+      "paired_elapsed_ms": {
+        "median_difference": 15.236,
+        "n": 30
+      }
+    },
+    "v2-dev": {
+      "after": {
+        "all_raw_strict_replay": {
+          "d": 9,
+          "n": 9,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "confirmed_replay": {
+          "d": 8,
+          "n": 8,
+          "rate": 1.0
+        },
+        "controls": 6,
+        "excessive_rows_per_detection": {
+          "d": 5,
+          "n": 0
+        },
+        "excessive_sites_per_prediction": {
+          "d": 8,
+          "n": 0
+        },
+        "independent_graph_proofs": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 41189376,
+        "missing_rows_per_detection": {
+          "d": 5,
+          "n": 0
+        },
+        "missing_sites_per_registered": {
+          "d": 8,
+          "n": 0
+        },
+        "multi_site_exact_per_detection": {
+          "d": 2,
+          "n": 2
+        },
+        "multi_site_exact_per_positive": {
+          "d": 4,
+          "n": 2
+        },
+        "normal_fpr": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 8,
+        "predictions": 14,
+        "recall": {
+          "d": 8,
+          "n": 5,
+          "rate": 0.625
+        },
+        "runtime_ms": {
+          "mean": 212.83657142857143,
+          "measured": 14,
+          "median": 232.212,
+          "p95": 281.78,
+          "p99": 281.78
+        },
+        "source_accuracy": {
+          "d": 8,
+          "n": 5,
+          "rate": 0.625
+        },
+        "source_accuracy_among_detections": {
+          "d": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "source_counts": {
+          "disjoint": 0,
+          "exact": 5,
+          "extra_rows": 0,
+          "extra_sites": 0,
+          "matched_sites": 8,
+          "missing_rows": 0,
+          "missing_sites": 0,
+          "multi_site_detected": 2,
+          "multi_site_exact": 2,
+          "multi_site_positives": 4,
+          "only_extras": 0,
+          "predicted_sites": 8,
+          "registered_sites": 8,
+          "v2_detections": 5
+        },
+        "states": {
+          "max": 5,
+          "measured": 14,
+          "sum": 54
+        },
+        "structured_explanation_accuracy": {
+          "d": 8,
+          "n": 8,
+          "rate": 1.0
+        },
+        "timeout_fraction": {
+          "d": 14,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": 20,
+          "measured": 14,
+          "sum": 216
+        },
+        "warning_precision": {
+          "d": 8,
+          "n": 8,
+          "rate": 1.0
+        }
+      },
+      "before": {
+        "all_raw_strict_replay": {
+          "d": 9,
+          "n": 9,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "confirmed_replay": {
+          "d": 8,
+          "n": 8,
+          "rate": 1.0
+        },
+        "controls": 6,
+        "excessive_rows_per_detection": {
+          "d": 5,
+          "n": 1
+        },
+        "excessive_sites_per_prediction": {
+          "d": 8,
+          "n": 1
+        },
+        "independent_graph_proofs": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 40697856,
+        "missing_rows_per_detection": {
+          "d": 5,
+          "n": 1
+        },
+        "missing_sites_per_registered": {
+          "d": 8,
+          "n": 1
+        },
+        "multi_site_exact_per_detection": {
+          "d": 2,
+          "n": 2
+        },
+        "multi_site_exact_per_positive": {
+          "d": 4,
+          "n": 2
+        },
+        "normal_fpr": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 8,
+        "predictions": 14,
+        "recall": {
+          "d": 8,
+          "n": 5,
+          "rate": 0.625
+        },
+        "runtime_ms": {
+          "mean": 89.73821428571429,
+          "measured": 14,
+          "median": 89.547,
+          "p95": 93.341,
+          "p99": 93.341
+        },
+        "source_accuracy": {
+          "d": 8,
+          "n": 4,
+          "rate": 0.5
+        },
+        "source_accuracy_among_detections": {
+          "d": 5,
+          "n": 4,
+          "rate": 0.8
+        },
+        "source_counts": {
+          "disjoint": 1,
+          "exact": 4,
+          "extra/effect_value": 1,
+          "extra_rows": 1,
+          "extra_sites": 1,
+          "matched_sites": 7,
+          "missing/effect_value": 1,
+          "missing_rows": 1,
+          "missing_sites": 1,
+          "multi_site_detected": 2,
+          "multi_site_exact": 2,
+          "multi_site_positives": 4,
+          "only_extras": 0,
+          "predicted_sites": 8,
+          "registered_sites": 8,
+          "v2_detections": 5
+        },
+        "states": {
+          "max": 5,
+          "measured": 14,
+          "sum": 54
+        },
+        "structured_explanation_accuracy": {
+          "d": 8,
+          "n": 8,
+          "rate": 1.0
+        },
+        "timeout_fraction": {
+          "d": 14,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": 20,
+          "measured": 14,
+          "sum": 216
+        },
+        "warning_precision": {
+          "d": 8,
+          "n": 8,
+          "rate": 1.0
+        }
+      },
+      "paired": {
+        "changed_noncausal_grade": 0,
+        "changed_noncausal_prediction": 0,
+        "gained_exact": 1,
+        "gained_hits": 0,
+        "lost_exact": 0,
+        "lost_hits": 0,
+        "newly_alarmed_control": 0,
+        "old_exact": 4,
+        "old_hits": 5,
+        "rows": 14
+      },
+      "paired_elapsed_ms": {
+        "median_difference": 141.6375,
+        "n": 14
+      }
+    },
+    "v2-validation": {
+      "after": {
+        "all_raw_strict_replay": {
+          "d": 6,
+          "n": 6,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "confirmed_replay": {
+          "d": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "controls": 4,
+        "excessive_rows_per_detection": {
+          "d": 4,
+          "n": 0
+        },
+        "excessive_sites_per_prediction": {
+          "d": 5,
+          "n": 0
+        },
+        "independent_graph_proofs": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 41123840,
+        "missing_rows_per_detection": {
+          "d": 4,
+          "n": 0
+        },
+        "missing_sites_per_registered": {
+          "d": 5,
+          "n": 0
+        },
+        "multi_site_exact_per_detection": {
+          "d": 1,
+          "n": 1
+        },
+        "multi_site_exact_per_positive": {
+          "d": 2,
+          "n": 1
+        },
+        "normal_fpr": {
+          "d": 4,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 6,
+        "predictions": 10,
+        "recall": {
+          "d": 6,
+          "n": 4,
+          "rate": 0.6666666666666666
+        },
+        "runtime_ms": {
+          "mean": 124.1979,
+          "measured": 10,
+          "median": 120.73599999999999,
+          "p95": 139.31,
+          "p99": 139.31
+        },
+        "source_accuracy": {
+          "d": 6,
+          "n": 4,
+          "rate": 0.6666666666666666
+        },
+        "source_accuracy_among_detections": {
+          "d": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "source_counts": {
+          "disjoint": 0,
+          "exact": 4,
+          "extra_rows": 0,
+          "extra_sites": 0,
+          "matched_sites": 5,
+          "missing_rows": 0,
+          "missing_sites": 0,
+          "multi_site_detected": 1,
+          "multi_site_exact": 1,
+          "multi_site_positives": 2,
+          "only_extras": 0,
+          "predicted_sites": 5,
+          "registered_sites": 5,
+          "v2_detections": 4
+        },
+        "states": {
+          "max": 3,
+          "measured": 10,
+          "sum": 28
+        },
+        "structured_explanation_accuracy": {
+          "d": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "timeout_fraction": {
+          "d": 10,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": 6,
+          "measured": 10,
+          "sum": 56
+        },
+        "warning_precision": {
+          "d": 5,
+          "n": 5,
+          "rate": 1.0
+        }
+      },
+      "before": {
+        "all_raw_strict_replay": {
+          "d": 6,
+          "n": 6,
+          "rate": 1.0
+        },
+        "case_precision": {
+          "d": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "confirmed_replay": {
+          "d": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "controls": 4,
+        "excessive_rows_per_detection": {
+          "d": 4,
+          "n": 1
+        },
+        "excessive_sites_per_prediction": {
+          "d": 5,
+          "n": 1
+        },
+        "independent_graph_proofs": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "max_rss_bytes": 40615936,
+        "missing_rows_per_detection": {
+          "d": 4,
+          "n": 1
+        },
+        "missing_sites_per_registered": {
+          "d": 5,
+          "n": 1
+        },
+        "multi_site_exact_per_detection": {
+          "d": 1,
+          "n": 1
+        },
+        "multi_site_exact_per_positive": {
+          "d": 2,
+          "n": 1
+        },
+        "normal_fpr": {
+          "d": 4,
+          "n": 0,
+          "rate": 0.0
+        },
+        "positives": 6,
+        "predictions": 10,
+        "recall": {
+          "d": 6,
+          "n": 4,
+          "rate": 0.6666666666666666
+        },
+        "runtime_ms": {
+          "mean": 90.4147,
+          "measured": 10,
+          "median": 90.21549999999999,
+          "p95": 95.731,
+          "p99": 95.731
+        },
+        "source_accuracy": {
+          "d": 6,
+          "n": 3,
+          "rate": 0.5
+        },
+        "source_accuracy_among_detections": {
+          "d": 4,
+          "n": 3,
+          "rate": 0.75
+        },
+        "source_counts": {
+          "disjoint": 1,
+          "exact": 3,
+          "extra/effect_value": 1,
+          "extra_rows": 1,
+          "extra_sites": 1,
+          "matched_sites": 4,
+          "missing/effect_value": 1,
+          "missing_rows": 1,
+          "missing_sites": 1,
+          "multi_site_detected": 1,
+          "multi_site_exact": 1,
+          "multi_site_positives": 2,
+          "only_extras": 0,
+          "predicted_sites": 5,
+          "registered_sites": 5,
+          "v2_detections": 4
+        },
+        "states": {
+          "max": 3,
+          "measured": 10,
+          "sum": 28
+        },
+        "structured_explanation_accuracy": {
+          "d": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "timeout_fraction": {
+          "d": 10,
+          "n": 0,
+          "rate": 0.0
+        },
+        "transitions": {
+          "max": 6,
+          "measured": 10,
+          "sum": 56
+        },
+        "warning_precision": {
+          "d": 5,
+          "n": 5,
+          "rate": 1.0
+        }
+      },
+      "paired": {
+        "changed_noncausal_grade": 0,
+        "changed_noncausal_prediction": 0,
+        "gained_exact": 1,
+        "gained_hits": 0,
+        "lost_exact": 0,
+        "lost_hits": 0,
+        "newly_alarmed_control": 0,
+        "old_exact": 3,
+        "old_hits": 4,
+        "rows": 10
+      },
+      "paired_elapsed_ms": {
+        "median_difference": 30.265499999999996,
+        "n": 10
+      }
+    }
+  },
+  "scope": "all"
+}

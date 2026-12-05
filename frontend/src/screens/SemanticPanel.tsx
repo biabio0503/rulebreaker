@@ -14,11 +14,13 @@ type Mode = Schemas["SemanticRequest"]["mode"];
 export default function SemanticPanel({
   source,
   model,
+  goldens,
   revisionId,
   onJump,
 }: {
   source: string;
   model: RuleModel | null;
+  goldens: Schemas["Golden"][];
   revisionId?: string;
   onJump: (line: number, column?: number, path?: (string | number)[]) => void;
 }) {
@@ -273,8 +275,22 @@ export default function SemanticPanel({
       {error != null && <ErrorBox error={error} />}
       {packet && data && model && (
         <AnalysisResults
-          key={key}
+          key={JSON.stringify([key, goldens])}
           model={model}
+          goldens={goldens}
+          analyzeCause={(w, signal) =>
+            one(
+              "CauseAnalysis",
+              "/semantic/causes",
+              {
+                ...packet.input,
+                candidate_hash: data.candidate_hash,
+                witness: w,
+                goldens,
+              },
+              signal,
+            )
+          }
           jump={onJump}
           editorBase={revisionId}
           evidence={{

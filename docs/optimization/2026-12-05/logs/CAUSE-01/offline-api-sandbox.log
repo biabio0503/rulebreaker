@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "./scripts/audit_offline_api.py", line 151, in <module>
+    main()
+  File "./scripts/audit_offline_api.py", line 70, in main
+    with serving(db) as api:
+  File "../rulebreaker/.python-interpreters/cpython-3.11.18-macos-aarch64-none/lib/python3.11/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "./scripts/audit_offline_api.py", line 22, in serving
+    listener.bind(("127.0.0.1", 0))
+PermissionError: [Errno 1] Operation not permitted

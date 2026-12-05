@@ -1,0 +1,1867 @@
+{
+  "protocol": "phase1-synthetic-tabletop-v1",
+  "scope": "Development only. All powersets of the listed finite interventions and all reachable states.",
+  "semantics": "Causal locations are the exact writable coordinates; appending an absent effect is anchored to the existing effects list. A cause clears the targeted obligation globally, eliminates the source witness and preserves every protected trace and obligation.",
+  "cases": [
+    {
+      "id": "direct_assignment",
+      "model": {
+        "schema_version": 1,
+        "id": "table-direct-assignment",
+        "actors": [
+          "seat"
+        ],
+        "state": {
+          "inked": {
+            "type": "bool",
+            "initial": false
+          },
+          "flag": {
+            "type": "bool",
+            "initial": false
+          }
+        },
+        "reward": {
+          "min": 0,
+          "max": 1,
+          "initial": 0
+        },
+        "contribution": {
+          "moves_made": {
+            "min": 0,
+            "max": 1,
+            "initial": 0
+          }
+        },
+        "normal_actions": [
+          "stamp",
+          "raise_flag",
+          "read_flag"
+        ],
+        "terminal": false,
+        "actions": [
+          {
+            "id": "stamp",
+            "guard": true,
+            "effects": [
+              {
+                "set": "inked",
+                "value": false
+              }
+            ]
+          },
+          {
+            "id": "raise_flag",
+            "guard": true,
+            "effects": [
+              {
+                "set": "flag",
+                "value": true
+              }
+            ]
+          },
+          {
+            "id": "read_flag",
+            "guard": "flag",
+            "effects": []
+          }
+        ]
+      },
+      "target": {
+        "id": "stamp_inks_tile",
+        "kind": "transition",
+        "action": "stamp",
+        "expect": "post_inked",
+        "when": true,
+        "source": "Independently specified tabletop play contract: stamp inks tile"
+      },
+      "witness": {
+        "moves": [
+          "stamp"
+        ],
+        "allowed": [
+          true
+        ],
+        "after": {
+          "inked": false
+        }
+      },
+      "protected_traces": [
+        {
+          "moves": [
+            "read_flag"
+          ],
+          "allowed": [
+            false
+          ],
+          "after": {
+            "flag": false
+          }
+        },
+        {
+          "moves": [
+            "raise_flag",
+            "read_flag"
+          ],
+          "allowed": [
+            true,
+            true
+          ],
+          "after": {
+            "flag": true
+          }
+        },
+        {
+          "moves": [
+            "stamp"
+          ],
+          "allowed": [
+            true
+          ],
+          "after": {}
+        }
+      ],
+      "protected_obligations": [
+        {
+          "id": "stamp_is_playable",
+          "kind": "permission",
+          "action": "stamp",
+          "expect": true,
+          "when": true,
+          "source": "Independently specified tabletop play contract: stamp is playable"
+        },
+        {
+          "id": "read_flag_gate",
+          "kind": "permission",
+          "action": "read_flag",
+          "expect": "flag",
+          "when": true,
+          "source": "Independently specified tabletop play contract: read flag gate"
+        },
+        {
+          "id": "raising_marks_flag",
+          "kind": "transition",
+          "action": "raise_flag",
+          "expect": "post_flag",
+          "when": true,
+          "source": "Independently specified tabletop play contract: raising marks flag"
+        }
+      ],
+      "interventions": [
+        {
+          "id": "ink_value",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "stop_play",
+          "path": [
+            "terminal"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "discard_flag_mark",
+          "path": [
+            "actions",
+            1,
+            "effects",
+            0,
+            "value"
+          ],
+          "op": "replace",
+          "value": false
+        }
+      ],
+      "expected_minimal_intervention_sets": [
+        [
+          "ink_value"
+        ]
+      ],
+      "expected_minimal_candidate_paths": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "missing_precondition",
+      "model": {
+        "schema_version": 1,
+        "id": "table-missing-precondition",
+        "actors": [
+          "seat"
+        ],
+        "state": {
+          "open_slot": {
+            "type": "bool",
+            "initial": true
+          },
+          "ticket": {
+            "type": "bool",
+            "initial": false
+          },
+          "used": {
+            "type": "bool",
+            "initial": false
+          },
+          "flag": {
+            "type": "bool",
+            "initial": false
+          }
+        },
+        "reward": {
+          "min": 0,
+          "max": 1,
+          "initial": 0
+        },
+        "contribution": {
+          "moves_made": {
+            "min": 0,
+            "max": 1,
+            "initial": 0
+          }
+        },
+        "normal_actions": [
+          "enter",
+          "pick_ticket",
+          "raise_flag",
+          "read_flag"
+        ],
+        "terminal": false,
+        "actions": [
+          {
+            "id": "enter",
+            "guard": "open_slot",
+            "effects": [
+              {
+                "set": "used",
+                "value": true
+              }
+            ]
+          },
+          {
+            "id": "pick_ticket",
+            "guard": true,
+            "effects": [
+              {
+                "set": "ticket",
+                "value": true
+              }
+            ]
+          },
+          {
+            "id": "raise_flag",
+            "guard": true,
+            "effects": [
+              {
+                "set": "flag",
+                "value": true
+              }
+            ]
+          },
+          {
+            "id": "read_flag",
+            "guard": "flag",
+            "effects": []
+          }
+        ]
+      },
+      "target": {
+        "id": "entry_needs_ticket",
+        "kind": "permission",
+        "action": "enter",
+        "expect": false,
+        "when": "not ticket",
+        "source": "Independently specified tabletop play contract: entry needs ticket"
+      },
+      "witness": {
+        "moves": [
+          "enter"
+        ],
+        "allowed": [
+          true
+        ],
+        "after": {
+          "used": true
+        }
+      },
+      "protected_traces": [
+        {
+          "moves": [
+            "read_flag"
+          ],
+          "allowed": [
+            false
+          ],
+          "after": {
+            "flag": false
+          }
+        },
+        {
+          "moves": [
+            "raise_flag",
+            "read_flag"
+          ],
+          "allowed": [
+            true,
+            true
+          ],
+          "after": {
+            "flag": true
+          }
+        },
+        {
+          "moves": [
+            "pick_ticket",
+            "enter"
+          ],
+          "allowed": [
+            true,
+            true
+          ],
+          "after": {
+            "used": true
+          }
+        }
+      ],
+      "protected_obligations": [
+        {
+          "id": "admit_ticketed",
+          "kind": "permission",
+          "action": "enter",
+          "expect": true,
+          "when": "open_slot and ticket",
+          "source": "Independently specified tabletop play contract: admit ticketed"
+        },
+        {
+          "id": "read_flag_gate",
+          "kind": "permission",
+          "action": "read_flag",
+          "expect": "flag",
+          "when": true,
+          "source": "Independently specified tabletop play contract: read flag gate"
+        },
+        {
+          "id": "raising_marks_flag",
+          "kind": "transition",
+          "action": "raise_flag",
+          "expect": "post_flag",
+          "when": true,
+          "source": "Independently specified tabletop play contract: raising marks flag"
+        }
+      ],
+      "interventions": [
+        {
+          "id": "require_ticket",
+          "path": [
+            "actions",
+            0,
+            "guard"
+          ],
+          "op": "replace",
+          "value": "open_slot and ticket"
+        },
+        {
+          "id": "ignore_entry_marker",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          "op": "replace",
+          "value": false
+        },
+        {
+          "id": "stop_play",
+          "path": [
+            "terminal"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "discard_flag_mark",
+          "path": [
+            "actions",
+            2,
+            "effects",
+            0,
+            "value"
+          ],
+          "op": "replace",
+          "value": false
+        }
+      ],
+      "expected_minimal_intervention_sets": [
+        [
+          "require_ticket"
+        ]
+      ],
+      "expected_minimal_candidate_paths": [
+        [
+          [
+            "actions",
+            0,
+            "guard"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "missing_effect",
+      "model": {
+        "schema_version": 1,
+        "id": "table-missing-effect",
+        "actors": [
+          "seat"
+        ],
+        "state": {
+          "noted": {
+            "type": "bool",
+            "initial": false
+          },
+          "counted": {
+            "type": "bool",
+            "initial": false
+          },
+          "flag": {
+            "type": "bool",
+            "initial": false
+          }
+        },
+        "reward": {
+          "min": 0,
+          "max": 1,
+          "initial": 0
+        },
+        "contribution": {
+          "moves_made": {
+            "min": 0,
+            "max": 1,
+            "initial": 0
+          }
+        },
+        "normal_actions": [
+          "record",
+          "raise_flag",
+          "read_flag"
+        ],
+        "terminal": false,
+        "actions": [
+          {
+            "id": "record",
+            "guard": true,
+            "effects": [
+              {
+                "set": "counted",
+                "value": true
+              }
+            ]
+          },
+          {
+            "id": "raise_flag",
+            "guard": true,
+            "effects": [
+              {
+                "set": "flag",
+                "value": true
+              }
+            ]
+          },
+          {
+            "id": "read_flag",
+            "guard": "flag",
+            "effects": []
+          }
+        ]
+      },
+      "target": {
+        "id": "record_adds_note",
+        "kind": "transition",
+        "action": "record",
+        "expect": "post_noted",
+        "when": true,
+        "source": "Independently specified tabletop play contract: record adds note"
+      },
+      "witness": {
+        "moves": [
+          "record"
+        ],
+        "allowed": [
+          true
+        ],
+        "after": {
+          "noted": false,
+          "counted": true
+        }
+      },
+      "protected_traces": [
+        {
+          "moves": [
+            "read_flag"
+          ],
+          "allowed": [
+            false
+          ],
+          "after": {
+            "flag": false
+          }
+        },
+        {
+          "moves": [
+            "raise_flag",
+            "read_flag"
+          ],
+          "allowed": [
+            true,
+            true
+          ],
+          "after": {
+            "flag": true
+          }
+        },
+        {
+          "moves": [
+            "record"
+          ],
+          "allowed": [
+            true
+          ],
+          "after": {
+            "counted": true
+          }
+        }
+      ],
+      "protected_obligations": [
+        {
+          "id": "record_counts",
+          "kind": "transition",
+          "action": "record",
+          "expect": "post_counted",
+          "when": true,
+          "source": "Independently specified tabletop play contract: record counts"
+        },
+        {
+          "id": "read_flag_gate",
+          "kind": "permission",
+          "action": "read_flag",
+          "expect": "flag",
+          "when": true,
+          "source": "Independently specified tabletop play contract: read flag gate"
+        },
+        {
+          "id": "raising_marks_flag",
+          "kind": "transition",
+          "action": "raise_flag",
+          "expect": "post_flag",
+          "when": true,
+          "source": "Independently specified tabletop play contract: raising marks flag"
+        }
+      ],
+      "interventions": [
+        {
+          "id": "append_note",
+          "path": [
+            "actions",
+            0,
+            "effects"
+          ],
+          "op": "append",
+          "value": {
+            "set": "noted",
+            "value": true
+          }
+        },
+        {
+          "id": "discard_count",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          "op": "replace",
+          "value": false
+        },
+        {
+          "id": "stop_play",
+          "path": [
+            "terminal"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "discard_flag_mark",
+          "path": [
+            "actions",
+            1,
+            "effects",
+            0,
+            "value"
+          ],
+          "op": "replace",
+          "value": false
+        }
+      ],
+      "expected_minimal_intervention_sets": [
+        [
+          "append_note"
+        ]
+      ],
+      "expected_minimal_candidate_paths": [
+        [
+          [
+            "actions",
+            0,
+            "effects"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "upstream_action",
+      "model": {
+        "schema_version": 1,
+        "id": "table-upstream-action",
+        "actors": [
+          "seat"
+        ],
+        "state": {
+          "ready": {
+            "type": "bool",
+            "initial": false
+          },
+          "ordinary": {
+            "type": "bool",
+            "initial": false
+          },
+          "voucher": {
+            "type": "bool",
+            "initial": false
+          },
+          "marked": {
+            "type": "bool",
+            "initial": false
+          },
+          "flag": {
+            "type": "bool",
+            "initial": false
+          }
+        },
+        "reward": {
+          "min": 0,
+          "max": 1,
+          "initial": 0
+        },
+        "contribution": {
+          "moves_made": {
+            "min": 0,
+            "max": 1,
+            "initial": 0
+          }
+        },
+        "normal_actions": [
+          "prepare",
+          "preview",
+          "redeem",
+          "raise_flag",
+          "read_flag"
+        ],
+        "terminal": false,
+        "actions": [
+          {
+            "id": "prepare",
+            "guard": true,
+            "effects": [
+              {
+                "set": "ready",
+                "value": true
+              },
+              {
+                "set": "ordinary",
+                "value": true
+              },
+              {
+                "set": "voucher",
+                "value": false
+              }
+            ]
+          },
+          {
+            "id": "preview",
+            "guard": true,
+            "effects": [
+              {
+                "set": "ready",
+                "value": true
+              },
+              {
+                "set": "ordinary",
+                "value": false
+              },
+              {
+                "set": "voucher",
+                "value": false
+              }
+            ]
+          },
+          {
+            "id": "redeem",
+            "guard": "ready",
+            "effects": [
+              {
+                "set": "marked",
+                "value": "voucher"
+              }
+            ]
+          },
+          {
+            "id": "raise_flag",
+            "guard": true,
+            "effects": [
+              {
+                "set": "flag",
+                "value": true
+              }
+            ]
+          },
+          {
+            "id": "read_flag",
+            "guard": "flag",
+            "effects": []
+          }
+        ]
+      },
+      "target": {
+        "id": "ordinary_redeem_marks",
+        "kind": "transition",
+        "action": "redeem",
+        "expect": "post_marked",
+        "when": "ordinary",
+        "source": "Independently specified tabletop play contract: ordinary redeem marks"
+      },
+      "witness": {
+        "moves": [
+          "prepare",
+          "redeem"
+        ],
+        "allowed": [
+          true,
+          true
+        ],
+        "after": {
+          "marked": false
+        }
+      },
+      "protected_traces": [
+        {
+          "moves": [
+            "read_flag"
+          ],
+          "allowed": [
+            false
+          ],
+          "after": {
+            "flag": false
+          }
+        },
+        {
+          "moves": [
+            "raise_flag",
+            "read_flag"
+          ],
+          "allowed": [
+            true,
+            true
+          ],
+          "after": {
+            "flag": true
+          }
+        },
+        {
+          "moves": [
+            "redeem"
+          ],
+          "allowed": [
+            false
+          ],
+          "after": {}
+        },
+        {
+          "moves": [
+            "prepare",
+            "redeem"
+          ],
+          "allowed": [
+            true,
+            true
+          ],
+          "after": {}
+        },
+        {
+          "moves": [
+            "preview",
+            "redeem"
+          ],
+          "allowed": [
+            true,
+            true
+          ],
+          "after": {
+            "marked": false
+          }
+        }
+      ],
+      "protected_obligations": [
+        {
+          "id": "preview_unmarked",
+          "kind": "transition",
+          "action": "redeem",
+          "expect": "not post_marked",
+          "when": "not ordinary",
+          "source": "Independently specified tabletop play contract: preview unmarked"
+        },
+        {
+          "id": "prepare_is_ordinary",
+          "kind": "transition",
+          "action": "prepare",
+          "expect": "post_ordinary",
+          "when": true,
+          "source": "Independently specified tabletop play contract: prepare is ordinary"
+        },
+        {
+          "id": "read_flag_gate",
+          "kind": "permission",
+          "action": "read_flag",
+          "expect": "flag",
+          "when": true,
+          "source": "Independently specified tabletop play contract: read flag gate"
+        },
+        {
+          "id": "raising_marks_flag",
+          "kind": "transition",
+          "action": "raise_flag",
+          "expect": "post_flag",
+          "when": true,
+          "source": "Independently specified tabletop play contract: raising marks flag"
+        }
+      ],
+      "interventions": [
+        {
+          "id": "issue_voucher",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            2,
+            "value"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "mark_regardless",
+          "path": [
+            "actions",
+            2,
+            "effects",
+            0,
+            "value"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "hide_ordinary",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ],
+          "op": "replace",
+          "value": false
+        },
+        {
+          "id": "stop_play",
+          "path": [
+            "terminal"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "discard_flag_mark",
+          "path": [
+            "actions",
+            3,
+            "effects",
+            0,
+            "value"
+          ],
+          "op": "replace",
+          "value": false
+        }
+      ],
+      "expected_minimal_intervention_sets": [
+        [
+          "issue_voucher"
+        ]
+      ],
+      "expected_minimal_candidate_paths": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            2,
+            "value"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "joint_clauses",
+      "model": {
+        "schema_version": 1,
+        "id": "table-joint-clauses",
+        "actors": [
+          "seat"
+        ],
+        "state": {
+          "left_lit": {
+            "type": "bool",
+            "initial": false
+          },
+          "right_lit": {
+            "type": "bool",
+            "initial": false
+          },
+          "flag": {
+            "type": "bool",
+            "initial": false
+          }
+        },
+        "reward": {
+          "min": 0,
+          "max": 1,
+          "initial": 0
+        },
+        "contribution": {
+          "moves_made": {
+            "min": 0,
+            "max": 1,
+            "initial": 0
+          }
+        },
+        "normal_actions": [
+          "light",
+          "raise_flag",
+          "read_flag"
+        ],
+        "terminal": false,
+        "actions": [
+          {
+            "id": "light",
+            "guard": true,
+            "effects": [
+              {
+                "set": "left_lit",
+                "value": false
+              },
+              {
+                "set": "right_lit",
+                "value": false
+              }
+            ]
+          },
+          {
+            "id": "raise_flag",
+            "guard": true,
+            "effects": [
+              {
+                "set": "flag",
+                "value": true
+              }
+            ]
+          },
+          {
+            "id": "read_flag",
+            "guard": "flag",
+            "effects": []
+          }
+        ]
+      },
+      "target": {
+        "id": "light_pattern",
+        "kind": "transition",
+        "action": "light",
+        "expect": "post_left_lit and post_right_lit",
+        "when": true,
+        "source": "Independently specified tabletop play contract: light pattern"
+      },
+      "witness": {
+        "moves": [
+          "light"
+        ],
+        "allowed": [
+          true
+        ],
+        "after": {
+          "left_lit": false,
+          "right_lit": false
+        }
+      },
+      "protected_traces": [
+        {
+          "moves": [
+            "read_flag"
+          ],
+          "allowed": [
+            false
+          ],
+          "after": {
+            "flag": false
+          }
+        },
+        {
+          "moves": [
+            "raise_flag",
+            "read_flag"
+          ],
+          "allowed": [
+            true,
+            true
+          ],
+          "after": {
+            "flag": true
+          }
+        },
+        {
+          "moves": [
+            "light"
+          ],
+          "allowed": [
+            true
+          ],
+          "after": {}
+        }
+      ],
+      "protected_obligations": [
+        {
+          "id": "light_playable",
+          "kind": "permission",
+          "action": "light",
+          "expect": true,
+          "when": true,
+          "source": "Independently specified tabletop play contract: light playable"
+        },
+        {
+          "id": "read_flag_gate",
+          "kind": "permission",
+          "action": "read_flag",
+          "expect": "flag",
+          "when": true,
+          "source": "Independently specified tabletop play contract: read flag gate"
+        },
+        {
+          "id": "raising_marks_flag",
+          "kind": "transition",
+          "action": "raise_flag",
+          "expect": "post_flag",
+          "when": true,
+          "source": "Independently specified tabletop play contract: raising marks flag"
+        }
+      ],
+      "interventions": [
+        {
+          "id": "left_value",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "right_value",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "stop_play",
+          "path": [
+            "terminal"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "discard_flag_mark",
+          "path": [
+            "actions",
+            1,
+            "effects",
+            0,
+            "value"
+          ],
+          "op": "replace",
+          "value": false
+        }
+      ],
+      "expected_minimal_intervention_sets": [
+        [
+          "left_value",
+          "right_value"
+        ]
+      ],
+      "expected_minimal_candidate_paths": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "alternative_causes",
+      "model": {
+        "schema_version": 1,
+        "id": "table-alternative-causes",
+        "actors": [
+          "seat"
+        ],
+        "state": {
+          "left_lit": {
+            "type": "bool",
+            "initial": false
+          },
+          "right_lit": {
+            "type": "bool",
+            "initial": false
+          },
+          "flag": {
+            "type": "bool",
+            "initial": false
+          }
+        },
+        "reward": {
+          "min": 0,
+          "max": 1,
+          "initial": 0
+        },
+        "contribution": {
+          "moves_made": {
+            "min": 0,
+            "max": 1,
+            "initial": 0
+          }
+        },
+        "normal_actions": [
+          "light",
+          "raise_flag",
+          "read_flag"
+        ],
+        "terminal": false,
+        "actions": [
+          {
+            "id": "light",
+            "guard": true,
+            "effects": [
+              {
+                "set": "left_lit",
+                "value": false
+              },
+              {
+                "set": "right_lit",
+                "value": false
+              }
+            ]
+          },
+          {
+            "id": "raise_flag",
+            "guard": true,
+            "effects": [
+              {
+                "set": "flag",
+                "value": true
+              }
+            ]
+          },
+          {
+            "id": "read_flag",
+            "guard": "flag",
+            "effects": []
+          }
+        ]
+      },
+      "target": {
+        "id": "light_pattern",
+        "kind": "transition",
+        "action": "light",
+        "expect": "post_left_lit or post_right_lit",
+        "when": true,
+        "source": "Independently specified tabletop play contract: light pattern"
+      },
+      "witness": {
+        "moves": [
+          "light"
+        ],
+        "allowed": [
+          true
+        ],
+        "after": {
+          "left_lit": false,
+          "right_lit": false
+        }
+      },
+      "protected_traces": [
+        {
+          "moves": [
+            "read_flag"
+          ],
+          "allowed": [
+            false
+          ],
+          "after": {
+            "flag": false
+          }
+        },
+        {
+          "moves": [
+            "raise_flag",
+            "read_flag"
+          ],
+          "allowed": [
+            true,
+            true
+          ],
+          "after": {
+            "flag": true
+          }
+        },
+        {
+          "moves": [
+            "light"
+          ],
+          "allowed": [
+            true
+          ],
+          "after": {}
+        }
+      ],
+      "protected_obligations": [
+        {
+          "id": "light_playable",
+          "kind": "permission",
+          "action": "light",
+          "expect": true,
+          "when": true,
+          "source": "Independently specified tabletop play contract: light playable"
+        },
+        {
+          "id": "read_flag_gate",
+          "kind": "permission",
+          "action": "read_flag",
+          "expect": "flag",
+          "when": true,
+          "source": "Independently specified tabletop play contract: read flag gate"
+        },
+        {
+          "id": "raising_marks_flag",
+          "kind": "transition",
+          "action": "raise_flag",
+          "expect": "post_flag",
+          "when": true,
+          "source": "Independently specified tabletop play contract: raising marks flag"
+        }
+      ],
+      "interventions": [
+        {
+          "id": "left_value",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "right_value",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "stop_play",
+          "path": [
+            "terminal"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "discard_flag_mark",
+          "path": [
+            "actions",
+            1,
+            "effects",
+            0,
+            "value"
+          ],
+          "op": "replace",
+          "value": false
+        }
+      ],
+      "expected_minimal_intervention_sets": [
+        [
+          "left_value"
+        ],
+        [
+          "right_value"
+        ]
+      ],
+      "expected_minimal_candidate_paths": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ],
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unrelated_cowrite",
+      "model": {
+        "schema_version": 1,
+        "id": "table-unrelated-cowrite",
+        "actors": [
+          "seat"
+        ],
+        "state": {
+          "notched": {
+            "type": "bool",
+            "initial": false
+          },
+          "display": {
+            "type": "bool",
+            "initial": false
+          },
+          "flag": {
+            "type": "bool",
+            "initial": false
+          }
+        },
+        "reward": {
+          "min": 0,
+          "max": 1,
+          "initial": 0
+        },
+        "contribution": {
+          "moves_made": {
+            "min": 0,
+            "max": 1,
+            "initial": 0
+          }
+        },
+        "normal_actions": [
+          "punch",
+          "raise_flag",
+          "read_flag"
+        ],
+        "terminal": false,
+        "actions": [
+          {
+            "id": "punch",
+            "guard": true,
+            "effects": [
+              {
+                "set": "display",
+                "value": true
+              },
+              {
+                "set": "notched",
+                "value": false
+              }
+            ]
+          },
+          {
+            "id": "raise_flag",
+            "guard": true,
+            "effects": [
+              {
+                "set": "flag",
+                "value": true
+              }
+            ]
+          },
+          {
+            "id": "read_flag",
+            "guard": "flag",
+            "effects": []
+          }
+        ]
+      },
+      "target": {
+        "id": "punch_notches_card",
+        "kind": "transition",
+        "action": "punch",
+        "expect": "post_notched",
+        "when": true,
+        "source": "Independently specified tabletop play contract: punch notches card"
+      },
+      "witness": {
+        "moves": [
+          "punch"
+        ],
+        "allowed": [
+          true
+        ],
+        "after": {
+          "display": true,
+          "notched": false
+        }
+      },
+      "protected_traces": [
+        {
+          "moves": [
+            "read_flag"
+          ],
+          "allowed": [
+            false
+          ],
+          "after": {
+            "flag": false
+          }
+        },
+        {
+          "moves": [
+            "raise_flag",
+            "read_flag"
+          ],
+          "allowed": [
+            true,
+            true
+          ],
+          "after": {
+            "flag": true
+          }
+        },
+        {
+          "moves": [
+            "punch"
+          ],
+          "allowed": [
+            true
+          ],
+          "after": {
+            "display": true
+          }
+        }
+      ],
+      "protected_obligations": [
+        {
+          "id": "display_stays_visible",
+          "kind": "transition",
+          "action": "punch",
+          "expect": "post_display",
+          "when": true,
+          "source": "Independently specified tabletop play contract: display stays visible"
+        },
+        {
+          "id": "read_flag_gate",
+          "kind": "permission",
+          "action": "read_flag",
+          "expect": "flag",
+          "when": true,
+          "source": "Independently specified tabletop play contract: read flag gate"
+        },
+        {
+          "id": "raising_marks_flag",
+          "kind": "transition",
+          "action": "raise_flag",
+          "expect": "post_flag",
+          "when": true,
+          "source": "Independently specified tabletop play contract: raising marks flag"
+        }
+      ],
+      "interventions": [
+        {
+          "id": "notch_value",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "discard_display",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          "op": "replace",
+          "value": false
+        },
+        {
+          "id": "stop_play",
+          "path": [
+            "terminal"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "discard_flag_mark",
+          "path": [
+            "actions",
+            1,
+            "effects",
+            0,
+            "value"
+          ],
+          "op": "replace",
+          "value": false
+        }
+      ],
+      "expected_minimal_intervention_sets": [
+        [
+          "notch_value"
+        ]
+      ],
+      "expected_minimal_candidate_paths": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "overbroad_intervention",
+      "model": {
+        "schema_version": 1,
+        "id": "table-overbroad-intervention",
+        "actors": [
+          "seat"
+        ],
+        "state": {
+          "cracked": {
+            "type": "bool",
+            "initial": false
+          },
+          "saved": {
+            "type": "bool",
+            "initial": false
+          },
+          "flag": {
+            "type": "bool",
+            "initial": false
+          }
+        },
+        "reward": {
+          "min": 0,
+          "max": 1,
+          "initial": 0
+        },
+        "contribution": {
+          "moves_made": {
+            "min": 0,
+            "max": 1,
+            "initial": 0
+          }
+        },
+        "normal_actions": [
+          "store",
+          "chip",
+          "raise_flag",
+          "read_flag"
+        ],
+        "terminal": false,
+        "actions": [
+          {
+            "id": "store",
+            "guard": true,
+            "effects": [
+              {
+                "set": "saved",
+                "value": "not cracked"
+              }
+            ]
+          },
+          {
+            "id": "chip",
+            "guard": true,
+            "effects": [
+              {
+                "set": "cracked",
+                "value": true
+              }
+            ]
+          },
+          {
+            "id": "raise_flag",
+            "guard": true,
+            "effects": [
+              {
+                "set": "flag",
+                "value": true
+              }
+            ]
+          },
+          {
+            "id": "read_flag",
+            "guard": "flag",
+            "effects": []
+          }
+        ]
+      },
+      "target": {
+        "id": "store_chipped_tile",
+        "kind": "transition",
+        "action": "store",
+        "expect": "post_saved",
+        "when": "cracked",
+        "source": "Independently specified tabletop play contract: store chipped tile"
+      },
+      "witness": {
+        "moves": [
+          "chip",
+          "store"
+        ],
+        "allowed": [
+          true,
+          true
+        ],
+        "after": {
+          "saved": false
+        }
+      },
+      "protected_traces": [
+        {
+          "moves": [
+            "read_flag"
+          ],
+          "allowed": [
+            false
+          ],
+          "after": {
+            "flag": false
+          }
+        },
+        {
+          "moves": [
+            "raise_flag",
+            "read_flag"
+          ],
+          "allowed": [
+            true,
+            true
+          ],
+          "after": {
+            "flag": true
+          }
+        },
+        {
+          "moves": [
+            "store"
+          ],
+          "allowed": [
+            true
+          ],
+          "after": {
+            "saved": true
+          }
+        },
+        {
+          "moves": [
+            "chip",
+            "store"
+          ],
+          "allowed": [
+            true,
+            true
+          ],
+          "after": {}
+        }
+      ],
+      "protected_obligations": [
+        {
+          "id": "store_always_playable",
+          "kind": "permission",
+          "action": "store",
+          "expect": true,
+          "when": true,
+          "source": "Independently specified tabletop play contract: store always playable"
+        },
+        {
+          "id": "chip_remains_playable",
+          "kind": "permission",
+          "action": "chip",
+          "expect": true,
+          "when": true,
+          "source": "Independently specified tabletop play contract: chip remains playable"
+        },
+        {
+          "id": "read_flag_gate",
+          "kind": "permission",
+          "action": "read_flag",
+          "expect": "flag",
+          "when": true,
+          "source": "Independently specified tabletop play contract: read flag gate"
+        },
+        {
+          "id": "raising_marks_flag",
+          "kind": "transition",
+          "action": "raise_flag",
+          "expect": "post_flag",
+          "when": true,
+          "source": "Independently specified tabletop play contract: raising marks flag"
+        }
+      ],
+      "interventions": [
+        {
+          "id": "store_value",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "block_store",
+          "path": [
+            "actions",
+            0,
+            "guard"
+          ],
+          "op": "replace",
+          "value": false
+        },
+        {
+          "id": "prevent_chip",
+          "path": [
+            "actions",
+            1,
+            "guard"
+          ],
+          "op": "replace",
+          "value": false
+        },
+        {
+          "id": "stop_play",
+          "path": [
+            "terminal"
+          ],
+          "op": "replace",
+          "value": true
+        },
+        {
+          "id": "discard_flag_mark",
+          "path": [
+            "actions",
+            2,
+            "effects",
+            0,
+            "value"
+          ],
+          "op": "replace",
+          "value": false
+        }
+      ],
+      "expected_minimal_intervention_sets": [
+        [
+          "store_value"
+        ]
+      ],
+      "expected_minimal_candidate_paths": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ]
+    }
+  ]
+}

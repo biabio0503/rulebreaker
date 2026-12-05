@@ -1,4 +1,4 @@
-import type { RuleModel } from "../../api/client";
+import type { RuleModel, Schemas } from "../../api/client";
 import {
   findings,
   guardSummary,
@@ -23,7 +23,11 @@ function code(v: unknown) {
     fence = "`".repeat(width);
   return fence + " " + text + " " + fence;
 }
-export function markdown(e: Evidence, model?: RuleModel) {
+export function markdown(
+  e: Evidence,
+  model?: RuleModel,
+  causeResults: Record<string, Schemas["CauseAnalysis"]> = {},
+) {
   const a = e.analysis,
     graph = model && buildRules(model, e.input.contract.properties);
   const out = [
@@ -98,6 +102,54 @@ export function markdown(e: Evidence, model?: RuleModel) {
         (w.locations.map((l) => code(locText(l))).join(", ") || unknownValue),
       "- 증거 해시 · " + code(a.evidence_hashes[i]),
     );
+    const digest = a.evidence_hashes[i];
+    const cause = digest ? causeResults[digest] : undefined;
+    if (cause) {
+      const sites = (group: Schemas["CauseAnalysis"]["candidates"]) =>
+        group.map((site) => code(locText(site))).join(", ") || "없음";
+      out.push(
+        "- 위반을 관측한 규칙 위치 · " + sites(cause.observation_sites),
+        "- 직접 행동 · " +
+          (cause.direct_move ? code(moveText(cause.direct_move)) : "없음"),
+        "- 선행 상태를 만든 행동 · " +
+          (cause.predecessors.map((m) => code(moveText(m))).join(" → ") ||
+            "없음"),
+        "- 수정할 원인 규칙 후보 · " + sites(cause.candidates),
+        "- 개입 범위 안에서 검산한 최소 원인 집합 · " +
+          (cause.minimal_sets
+            .map((g, n) => n + 1 + ". {" + sites(g) + "}")
+            .join(" 또는 ") || "없음"),
+        "- 최소성의 적용 범위 · " + code(cause.scope),
+        "- 개입 검사 · " +
+          (cause.complete ? "완료" : "제한") +
+          " · 검사한 개입 " +
+          cause.interventions_tested +
+          "개 · 보호 시나리오 " +
+          cause.protected_checked +
+          "개",
+      );
+    }
+    for (const intervention of cause?.interventions ?? []) {
+      const edits = intervention.edits.map(
+        (edit) =>
+          code(edit.path.join(".")) +
+          " " +
+          code(JSON.stringify(edit.before)) +
+          " → " +
+          code(JSON.stringify(edit.after)),
+      );
+      out.push(
+        "- 검산한 규칙 변경 · " +
+          edits.join(", ") +
+          " · 보호 시나리오 " +
+          intervention.protected_scenarios +
+          "개 · 계약 상태 " +
+          intervention.contract_states +
+          "개 · 전이 시도 " +
+          intervention.contract_transitions +
+          "회",
+      );
+    }
     if (w.certificate)
       out.push("- 그래프 인증서 · " + code(value(w.certificate)));
     if (graph) {

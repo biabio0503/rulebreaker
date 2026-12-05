@@ -1,0 +1,6 @@
++zsh:1> .venv/bin/python scripts/oss_inventory.py --check
+Verified 272 dependency records and reviewed upstream notice hashes.
++zsh:1> .venv/bin/python scripts/license_python_sources.py --check --offline
+Verified 59 releases, 118 archive hashes, 131 original files.
++zsh:1> .venv/bin/python scripts/license_npm_sources.py
+License verification failed: Cache miss for https://registry.npmjs.org/react-simple-code-editor/-/react-simple-code-editor-0.14.1.tgz. Use --fetch or supply --npm-cache.

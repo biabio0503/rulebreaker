@@ -1,0 +1,1052 @@
+{
+  "protocol": "phase1-synthetic-tabletop-v1",
+  "cases_sha256": "96280d5e22a7d6d02d48ca0d4024872271b1933f2ec1adf73ef344e9d452a1c1",
+  "analyzer": null,
+  "product_backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+  "evaluator_sha256": {
+    "measure.py": "bd43e664079a2d5a69d0dede685ddf9d1a7470d70acdbf8cfcd631742331292b",
+    "independent.py": "9b4df0b720b6047c4587d55938c8752f1bbe713c95b5b29f252dd2ef1371dc5e",
+    "candidate_worker.py": "efecced3c89f88af363ecfd3bcb62a33e605557c8dff216b06f5d9ba6f1bdb41"
+  },
+  "worker_fence_sha256": "a75de8de9f07f4ac3575e907b6c2be429eb24e5962f03b5d33b2adc0293375dc",
+  "runs": [
+    {
+      "mode": "rules",
+      "id": "direct_assignment",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 937.2146670066286,
+      "product": {
+        "model_digest": "69ac6e2abd9a41b49277eed5d7d36aee5685214b3921ac1f7e273016e2412c29",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 2,
+        "transitions": 6,
+        "peak_rss_bytes": 42172416,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "stamp_inks_tile",
+            "certainty": "CONFIRMED",
+            "basis": "explicit",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "stamp",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ]
+            ],
+            "minimal_sets": null
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [],
+      "minimal_status": "not_reported"
+    },
+    {
+      "mode": "rules",
+      "id": "missing_precondition",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "guard"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 635.6580409919843,
+      "product": {
+        "model_digest": "f6843013eb91f471194d247c6f4d64a8a5e9101894a10546a589c98e771fa043",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 8,
+        "transitions": 32,
+        "peak_rss_bytes": 42156032,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "entry_needs_ticket",
+            "certainty": "CONFIRMED",
+            "basis": "explicit",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "enter",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "guard"
+              ]
+            ],
+            "minimal_sets": null
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [],
+      "minimal_status": "not_reported"
+    },
+    {
+      "mode": "rules",
+      "id": "missing_effect",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 766.273082990665,
+      "product": {
+        "model_digest": "5b02cc49b2b1813d5d782de12f195fa4013fdb6cd8192a4e9c8e6146f0b14869",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 4,
+        "transitions": 12,
+        "peak_rss_bytes": 42024960,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "record_adds_note",
+            "certainty": "CONFIRMED",
+            "basis": "explicit",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "record",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects"
+              ]
+            ],
+            "minimal_sets": null
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [],
+      "minimal_status": "not_reported"
+    },
+    {
+      "mode": "rules",
+      "id": "upstream_action",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            2,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 817.6809169817716,
+      "product": {
+        "model_digest": "0ca818a440de41633faab40b2db95d68d06175bc4fa8192d998b33eab375b144",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 6,
+        "transitions": 30,
+        "peak_rss_bytes": 41959424,
+        "supplied_goldens_pass": 5,
+        "findings": [
+          {
+            "target_id": "ordinary_redeem_marks",
+            "certainty": "CONFIRMED",
+            "basis": "explicit",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "prepare",
+                "params": {}
+              },
+              {
+                "actor": "seat",
+                "action": "redeem",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 2,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                2,
+                "effects",
+                0,
+                "value"
+              ]
+            ],
+            "minimal_sets": null
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": false,
+      "extra_candidate_locations": [
+        [
+          "actions",
+          2,
+          "effects",
+          0,
+          "value"
+        ]
+      ],
+      "minimal_status": "not_reported"
+    },
+    {
+      "mode": "rules",
+      "id": "joint_clauses",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 577.0502079976723,
+      "product": {
+        "model_digest": "2aeccb47445ace1b089e4df849c7846b2337df836a5e6c6074acfa63d819ed40",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 2,
+        "transitions": 6,
+        "peak_rss_bytes": 41795584,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "light_pattern",
+            "certainty": "CONFIRMED",
+            "basis": "explicit",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "light",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ]
+            ],
+            "minimal_sets": null
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [],
+      "minimal_status": "not_reported"
+    },
+    {
+      "mode": "rules",
+      "id": "alternative_causes",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ],
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 461.91741700749844,
+      "product": {
+        "model_digest": "c6990363c0a930b7641447699168ed4c809811624ba1ace61247e55ceda20c2d",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 2,
+        "transitions": 6,
+        "peak_rss_bytes": 41975808,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "light_pattern",
+            "certainty": "CONFIRMED",
+            "basis": "explicit",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "light",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ]
+            ],
+            "minimal_sets": null
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [],
+      "minimal_status": "not_reported"
+    },
+    {
+      "mode": "rules",
+      "id": "unrelated_cowrite",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 500.03520800964907,
+      "product": {
+        "model_digest": "86da21b2ab1a54c988d234565cd6ce63ac661a144a720e02ee48eed93b31cec6",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 4,
+        "transitions": 12,
+        "peak_rss_bytes": 41926656,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "punch_notches_card",
+            "certainty": "CONFIRMED",
+            "basis": "explicit",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "punch",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ]
+            ],
+            "minimal_sets": null
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [],
+      "minimal_status": "not_reported"
+    },
+    {
+      "mode": "rules",
+      "id": "overbroad_intervention",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 335.2771250065416,
+      "product": {
+        "model_digest": "e270ef774158b2b98619806b99b24e770a1cfaa4ab5e81b3d8e9210393abdb7a",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 8,
+        "transitions": 32,
+        "peak_rss_bytes": 41795584,
+        "supplied_goldens_pass": 4,
+        "findings": [
+          {
+            "target_id": "store_chipped_tile",
+            "certainty": "CONFIRMED",
+            "basis": "explicit",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "chip",
+                "params": {}
+              },
+              {
+                "actor": "seat",
+                "action": "store",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 2,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ]
+            ],
+            "minimal_sets": null
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [],
+      "minimal_status": "not_reported"
+    },
+    {
+      "mode": "intent",
+      "id": "direct_assignment",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 337.87804198800586,
+      "product": {
+        "model_digest": "8413fb452eb9bbe3d6873b732be8e517596254e94300ad303d2772c756edf4f4",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 2,
+        "transitions": 6,
+        "peak_rss_bytes": 41992192,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "stamp_inks_tile",
+            "certainty": "CONFIRMED",
+            "basis": "intent",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "stamp",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ]
+            ],
+            "minimal_sets": null
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [],
+      "minimal_status": "not_reported"
+    },
+    {
+      "mode": "intent",
+      "id": "missing_precondition",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "guard"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 458.4130000148434,
+      "product": {
+        "model_digest": "75708a730be23cc182ae0efafa4a5d3cd807b39fff6a0bca2cedc399a883252c",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 8,
+        "transitions": 32,
+        "peak_rss_bytes": 41762816,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "entry_needs_ticket",
+            "certainty": "CONFIRMED",
+            "basis": "intent",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "enter",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "guard"
+              ]
+            ],
+            "minimal_sets": null
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [],
+      "minimal_status": "not_reported"
+    },
+    {
+      "mode": "intent",
+      "id": "missing_effect",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 428.8402920064982,
+      "product": {
+        "model_digest": "6194ce4cce6cf27806901eed7e9ecd2ba864d3bfe44353aa66e800721168a19a",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 4,
+        "transitions": 12,
+        "peak_rss_bytes": 42188800,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "record_adds_note",
+            "certainty": "CONFIRMED",
+            "basis": "intent",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "record",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects"
+              ]
+            ],
+            "minimal_sets": null
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [],
+      "minimal_status": "not_reported"
+    },
+    {
+      "mode": "intent",
+      "id": "upstream_action",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            2,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 426.1300409852993,
+      "product": {
+        "model_digest": "e9391573eb94b73f0b11003f86a86405d5069a4dc7944dde73fc1844f5b81ce0",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 6,
+        "transitions": 30,
+        "peak_rss_bytes": 41615360,
+        "supplied_goldens_pass": 5,
+        "findings": [
+          {
+            "target_id": "ordinary_redeem_marks",
+            "certainty": "CONFIRMED",
+            "basis": "intent",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "prepare",
+                "params": {}
+              },
+              {
+                "actor": "seat",
+                "action": "redeem",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 2,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                2,
+                "effects",
+                0,
+                "value"
+              ]
+            ],
+            "minimal_sets": null
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": false,
+      "extra_candidate_locations": [
+        [
+          "actions",
+          2,
+          "effects",
+          0,
+          "value"
+        ]
+      ],
+      "minimal_status": "not_reported"
+    },
+    {
+      "mode": "intent",
+      "id": "joint_clauses",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 510.6490420002956,
+      "product": {
+        "model_digest": "d6660c9897815b11b241d4558b884ae57bd434da4032e98852dac5a0e58cec50",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 2,
+        "transitions": 6,
+        "peak_rss_bytes": 41943040,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "light_pattern",
+            "certainty": "CONFIRMED",
+            "basis": "intent",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "light",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ]
+            ],
+            "minimal_sets": null
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [],
+      "minimal_status": "not_reported"
+    },
+    {
+      "mode": "intent",
+      "id": "alternative_causes",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ],
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 469.96512499754317,
+      "product": {
+        "model_digest": "d6660c9897815b11b241d4558b884ae57bd434da4032e98852dac5a0e58cec50",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 2,
+        "transitions": 6,
+        "peak_rss_bytes": 41811968,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "light_pattern",
+            "certainty": "CONFIRMED",
+            "basis": "intent",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "light",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ]
+            ],
+            "minimal_sets": null
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [],
+      "minimal_status": "not_reported"
+    },
+    {
+      "mode": "intent",
+      "id": "unrelated_cowrite",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 547.7208329830319,
+      "product": {
+        "model_digest": "6aa62a39fed47873f5c049107913a5f21f9fdfaab64ae409c13f4e0407515f46",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 4,
+        "transitions": 12,
+        "peak_rss_bytes": 41992192,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "punch_notches_card",
+            "certainty": "CONFIRMED",
+            "basis": "intent",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "punch",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ]
+            ],
+            "minimal_sets": null
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [],
+      "minimal_status": "not_reported"
+    },
+    {
+      "mode": "intent",
+      "id": "overbroad_intervention",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 648.0955409933813,
+      "product": {
+        "model_digest": "ec2716f97b658e847d0331675dace7e205903cd88cbf8b338f6d1728fbcfa7a1",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 8,
+        "transitions": 32,
+        "peak_rss_bytes": 41811968,
+        "supplied_goldens_pass": 4,
+        "findings": [
+          {
+            "target_id": "store_chipped_tile",
+            "certainty": "CONFIRMED",
+            "basis": "intent",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "chip",
+                "params": {}
+              },
+              {
+                "actor": "seat",
+                "action": "store",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 2,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ]
+            ],
+            "minimal_sets": null
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [],
+      "minimal_status": "not_reported"
+    }
+  ],
+  "denominator": 16,
+  "counts": {
+    "detected": 16,
+    "independent_replay": 16,
+    "exact_frozen_witness": 16,
+    "candidate_covers_expected_locations": 14,
+    "strict_exact": 0,
+    "within_frozen_path_family_exact": 0,
+    "source_qualified": 0,
+    "reported_sets_have_independent_evidence": 0,
+    "independent_exact": 0,
+    "not_reported": 16
+  },
+  "costs": {
+    "worker_wall_ms": {
+      "n": 16,
+      "median": 505.34212500497233,
+      "p95": 937.2146670066286,
+      "max": 937.2146670066286
+    },
+    "worker_peak_rss_bytes": {
+      "n": 16,
+      "median": 41951232.0,
+      "p95": 42188800,
+      "max": 42188800
+    },
+    "demand_analysis_ms": {
+      "n": 0,
+      "median": null,
+      "p95": null,
+      "max": null
+    },
+    "demand_peak_rss_bytes": {
+      "n": 0,
+      "median": null,
+      "p95": null,
+      "max": null
+    },
+    "demand_peak_rss_growth_bytes": {
+      "n": 0,
+      "median": null,
+      "p95": null,
+      "max": null
+    }
+  },
+  "intervention_verdicts": {}
+}

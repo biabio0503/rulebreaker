@@ -1,0 +1,6330 @@
+{
+  "case_sha256": "96280d5e22a7d6d02d48ca0d4024872271b1933f2ec1adf73ef344e9d452a1c1",
+  "cases": [
+    {
+      "case": "direct_assignment",
+      "minimal": [
+        [
+          "ink_value"
+        ]
+      ],
+      "models_checked": 8,
+      "records": [
+        {
+          "interventions": [],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {
+            "stamp_inks_tile": [
+              "stamp"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "ink_value"
+          ],
+          "states": 4,
+          "edges": 12,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": true,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": true
+        },
+        {
+          "interventions": [
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "stamp_is_playable"
+          ],
+          "counterexamples": {
+            "stamp_is_playable": [
+              "stamp"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "stamp_inks_tile": [
+              "stamp"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "ink_value",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "stamp_is_playable"
+          ],
+          "counterexamples": {
+            "stamp_is_playable": [
+              "stamp"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "ink_value"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "ink_value",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "ink_value"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "stamp_is_playable"
+          ],
+          "counterexamples": {
+            "stamp_is_playable": [
+              "stamp"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "ink_value",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "stamp_is_playable"
+          ],
+          "counterexamples": {
+            "stamp_is_playable": [
+              "stamp"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "ink_value"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "ink_value",
+              "stop_play"
+            ],
+            [
+              "ink_value",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        }
+      ]
+    },
+    {
+      "case": "missing_precondition",
+      "minimal": [
+        [
+          "require_ticket"
+        ]
+      ],
+      "models_checked": 16,
+      "records": [
+        {
+          "interventions": [],
+          "states": 8,
+          "edges": 32,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {
+            "entry_needs_ticket": [
+              "enter"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "require_ticket"
+          ],
+          "states": 6,
+          "edges": 24,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": true,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": true
+        },
+        {
+          "interventions": [
+            "ignore_entry_marker"
+          ],
+          "states": 4,
+          "edges": 16,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {
+            "entry_needs_ticket": [
+              "enter"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "discard_flag_mark"
+          ],
+          "states": 4,
+          "edges": 16,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "entry_needs_ticket": [
+              "enter"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "require_ticket",
+            "ignore_entry_marker"
+          ],
+          "states": 4,
+          "edges": 16,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "require_ticket"
+            ],
+            [
+              "ignore_entry_marker"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "require_ticket",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "require_ticket"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "require_ticket",
+            "discard_flag_mark"
+          ],
+          "states": 3,
+          "edges": 12,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "require_ticket"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "ignore_entry_marker",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "ignore_entry_marker"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "ignore_entry_marker",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 8,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "entry_needs_ticket": [
+              "enter"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "ignore_entry_marker"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "require_ticket",
+            "ignore_entry_marker",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "require_ticket"
+            ],
+            [
+              "ignore_entry_marker"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "require_ticket",
+              "ignore_entry_marker"
+            ],
+            [
+              "require_ticket",
+              "stop_play"
+            ],
+            [
+              "ignore_entry_marker",
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "require_ticket",
+            "ignore_entry_marker",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 8,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "require_ticket"
+            ],
+            [
+              "ignore_entry_marker"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "require_ticket",
+              "ignore_entry_marker"
+            ],
+            [
+              "require_ticket",
+              "discard_flag_mark"
+            ],
+            [
+              "ignore_entry_marker",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "require_ticket",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "require_ticket"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "require_ticket",
+              "stop_play"
+            ],
+            [
+              "require_ticket",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "ignore_entry_marker",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "ignore_entry_marker"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "ignore_entry_marker",
+              "stop_play"
+            ],
+            [
+              "ignore_entry_marker",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "require_ticket",
+            "ignore_entry_marker",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "require_ticket"
+            ],
+            [
+              "ignore_entry_marker"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "require_ticket",
+              "ignore_entry_marker"
+            ],
+            [
+              "require_ticket",
+              "stop_play"
+            ],
+            [
+              "require_ticket",
+              "discard_flag_mark"
+            ],
+            [
+              "ignore_entry_marker",
+              "stop_play"
+            ],
+            [
+              "ignore_entry_marker",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "require_ticket",
+              "ignore_entry_marker",
+              "stop_play"
+            ],
+            [
+              "require_ticket",
+              "ignore_entry_marker",
+              "discard_flag_mark"
+            ],
+            [
+              "require_ticket",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "ignore_entry_marker",
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        }
+      ]
+    },
+    {
+      "case": "missing_effect",
+      "minimal": [
+        [
+          "append_note"
+        ]
+      ],
+      "models_checked": 16,
+      "records": [
+        {
+          "interventions": [],
+          "states": 4,
+          "edges": 12,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {
+            "record_adds_note": [
+              "record"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "append_note"
+          ],
+          "states": 4,
+          "edges": 12,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": true,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": true
+        },
+        {
+          "interventions": [
+            "discard_count"
+          ],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [
+            2
+          ],
+          "protected_contract_failures": [
+            "record_counts"
+          ],
+          "counterexamples": {
+            "record_adds_note": [
+              "record"
+            ],
+            "record_counts": [
+              "record"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "record_adds_note": [
+              "record"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "append_note",
+            "discard_count"
+          ],
+          "states": 4,
+          "edges": 12,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            2
+          ],
+          "protected_contract_failures": [
+            "record_counts"
+          ],
+          "counterexamples": {
+            "record_counts": [
+              "record"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "append_note"
+            ],
+            [
+              "discard_count"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "append_note",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "append_note"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "append_note",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "append_note"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "discard_count",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "discard_count"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "discard_count",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag",
+            "record_counts"
+          ],
+          "counterexamples": {
+            "record_adds_note": [
+              "record"
+            ],
+            "record_counts": [
+              "record"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "discard_count"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "append_note",
+            "discard_count",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "append_note"
+            ],
+            [
+              "discard_count"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "append_note",
+              "discard_count"
+            ],
+            [
+              "append_note",
+              "stop_play"
+            ],
+            [
+              "discard_count",
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "append_note",
+            "discard_count",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag",
+            "record_counts"
+          ],
+          "counterexamples": {
+            "record_counts": [
+              "record"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "append_note"
+            ],
+            [
+              "discard_count"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "append_note",
+              "discard_count"
+            ],
+            [
+              "append_note",
+              "discard_flag_mark"
+            ],
+            [
+              "discard_count",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "append_note",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "append_note"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "append_note",
+              "stop_play"
+            ],
+            [
+              "append_note",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "discard_count",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "discard_count"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "discard_count",
+              "stop_play"
+            ],
+            [
+              "discard_count",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "append_note",
+            "discard_count",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "append_note"
+            ],
+            [
+              "discard_count"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "append_note",
+              "discard_count"
+            ],
+            [
+              "append_note",
+              "stop_play"
+            ],
+            [
+              "append_note",
+              "discard_flag_mark"
+            ],
+            [
+              "discard_count",
+              "stop_play"
+            ],
+            [
+              "discard_count",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "append_note",
+              "discard_count",
+              "stop_play"
+            ],
+            [
+              "append_note",
+              "discard_count",
+              "discard_flag_mark"
+            ],
+            [
+              "append_note",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "discard_count",
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        }
+      ]
+    },
+    {
+      "case": "upstream_action",
+      "minimal": [
+        [
+          "issue_voucher"
+        ]
+      ],
+      "models_checked": 32,
+      "records": [
+        {
+          "interventions": [],
+          "states": 6,
+          "edges": 30,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {
+            "ordinary_redeem_marks": [
+              "prepare",
+              "redeem"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "issue_voucher"
+          ],
+          "states": 10,
+          "edges": 50,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": true,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": true
+        },
+        {
+          "interventions": [
+            "mark_regardless"
+          ],
+          "states": 10,
+          "edges": 50,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            4
+          ],
+          "protected_contract_failures": [
+            "preview_unmarked"
+          ],
+          "counterexamples": {
+            "preview_unmarked": [
+              "preview",
+              "redeem"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "hide_ordinary"
+          ],
+          "states": 4,
+          "edges": 20,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [
+            "prepare_is_ordinary"
+          ],
+          "counterexamples": {
+            "prepare_is_ordinary": [
+              "prepare"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 5,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3,
+            4
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "discard_flag_mark"
+          ],
+          "states": 3,
+          "edges": 15,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "raising_marks_flag": [
+              "raise_flag"
+            ],
+            "ordinary_redeem_marks": [
+              "prepare",
+              "redeem"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "issue_voucher",
+            "mark_regardless"
+          ],
+          "states": 10,
+          "edges": 50,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            4
+          ],
+          "protected_contract_failures": [
+            "preview_unmarked"
+          ],
+          "counterexamples": {
+            "preview_unmarked": [
+              "preview",
+              "redeem"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "issue_voucher"
+            ],
+            [
+              "mark_regardless"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "issue_voucher",
+            "hide_ordinary"
+          ],
+          "states": 10,
+          "edges": 50,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [
+            "prepare_is_ordinary",
+            "preview_unmarked"
+          ],
+          "counterexamples": {
+            "prepare_is_ordinary": [
+              "prepare"
+            ],
+            "preview_unmarked": [
+              "prepare",
+              "redeem"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "issue_voucher"
+            ],
+            [
+              "hide_ordinary"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "issue_voucher",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 5,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3,
+            4
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "issue_voucher"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "issue_voucher",
+            "discard_flag_mark"
+          ],
+          "states": 5,
+          "edges": 25,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "issue_voucher"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "mark_regardless",
+            "hide_ordinary"
+          ],
+          "states": 6,
+          "edges": 30,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            4
+          ],
+          "protected_contract_failures": [
+            "prepare_is_ordinary",
+            "preview_unmarked"
+          ],
+          "counterexamples": {
+            "prepare_is_ordinary": [
+              "prepare"
+            ],
+            "preview_unmarked": [
+              "prepare",
+              "redeem"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "mark_regardless"
+            ],
+            [
+              "hide_ordinary"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "mark_regardless",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 5,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3,
+            4
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "mark_regardless"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "mark_regardless",
+            "discard_flag_mark"
+          ],
+          "states": 5,
+          "edges": 25,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            4
+          ],
+          "protected_contract_failures": [
+            "preview_unmarked",
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "raising_marks_flag": [
+              "raise_flag"
+            ],
+            "preview_unmarked": [
+              "preview",
+              "redeem"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "mark_regardless"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "hide_ordinary",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 5,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3,
+            4
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "hide_ordinary"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "hide_ordinary",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 10,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "prepare_is_ordinary",
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "prepare_is_ordinary": [
+              "prepare"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "hide_ordinary"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 5,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3,
+            4
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "issue_voucher",
+            "mark_regardless",
+            "hide_ordinary"
+          ],
+          "states": 10,
+          "edges": 50,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            4
+          ],
+          "protected_contract_failures": [
+            "prepare_is_ordinary",
+            "preview_unmarked"
+          ],
+          "counterexamples": {
+            "prepare_is_ordinary": [
+              "prepare"
+            ],
+            "preview_unmarked": [
+              "prepare",
+              "redeem"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "issue_voucher"
+            ],
+            [
+              "mark_regardless"
+            ],
+            [
+              "hide_ordinary"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless"
+            ],
+            [
+              "issue_voucher",
+              "hide_ordinary"
+            ],
+            [
+              "mark_regardless",
+              "hide_ordinary"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "issue_voucher",
+            "mark_regardless",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 5,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3,
+            4
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "issue_voucher"
+            ],
+            [
+              "mark_regardless"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless"
+            ],
+            [
+              "issue_voucher",
+              "stop_play"
+            ],
+            [
+              "mark_regardless",
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "issue_voucher",
+            "mark_regardless",
+            "discard_flag_mark"
+          ],
+          "states": 5,
+          "edges": 25,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            4
+          ],
+          "protected_contract_failures": [
+            "preview_unmarked",
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "raising_marks_flag": [
+              "raise_flag"
+            ],
+            "preview_unmarked": [
+              "preview",
+              "redeem"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "issue_voucher"
+            ],
+            [
+              "mark_regardless"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless"
+            ],
+            [
+              "issue_voucher",
+              "discard_flag_mark"
+            ],
+            [
+              "mark_regardless",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "issue_voucher",
+            "hide_ordinary",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 5,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3,
+            4
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "issue_voucher"
+            ],
+            [
+              "hide_ordinary"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "issue_voucher",
+              "hide_ordinary"
+            ],
+            [
+              "issue_voucher",
+              "stop_play"
+            ],
+            [
+              "hide_ordinary",
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "issue_voucher",
+            "hide_ordinary",
+            "discard_flag_mark"
+          ],
+          "states": 5,
+          "edges": 25,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "prepare_is_ordinary",
+            "preview_unmarked",
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "prepare_is_ordinary": [
+              "prepare"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ],
+            "preview_unmarked": [
+              "prepare",
+              "redeem"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "issue_voucher"
+            ],
+            [
+              "hide_ordinary"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "hide_ordinary"
+            ],
+            [
+              "issue_voucher",
+              "discard_flag_mark"
+            ],
+            [
+              "hide_ordinary",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "issue_voucher",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 5,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3,
+            4
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "issue_voucher"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "stop_play"
+            ],
+            [
+              "issue_voucher",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "mark_regardless",
+            "hide_ordinary",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 5,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3,
+            4
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "mark_regardless"
+            ],
+            [
+              "hide_ordinary"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "mark_regardless",
+              "hide_ordinary"
+            ],
+            [
+              "mark_regardless",
+              "stop_play"
+            ],
+            [
+              "hide_ordinary",
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "mark_regardless",
+            "hide_ordinary",
+            "discard_flag_mark"
+          ],
+          "states": 3,
+          "edges": 15,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            4
+          ],
+          "protected_contract_failures": [
+            "prepare_is_ordinary",
+            "preview_unmarked",
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "prepare_is_ordinary": [
+              "prepare"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ],
+            "preview_unmarked": [
+              "prepare",
+              "redeem"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "mark_regardless"
+            ],
+            [
+              "hide_ordinary"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "mark_regardless",
+              "hide_ordinary"
+            ],
+            [
+              "mark_regardless",
+              "discard_flag_mark"
+            ],
+            [
+              "hide_ordinary",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "mark_regardless",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 5,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3,
+            4
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "mark_regardless"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "mark_regardless",
+              "stop_play"
+            ],
+            [
+              "mark_regardless",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "hide_ordinary",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 5,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3,
+            4
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "hide_ordinary"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "hide_ordinary",
+              "stop_play"
+            ],
+            [
+              "hide_ordinary",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "issue_voucher",
+            "mark_regardless",
+            "hide_ordinary",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 5,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3,
+            4
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "issue_voucher"
+            ],
+            [
+              "mark_regardless"
+            ],
+            [
+              "hide_ordinary"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless"
+            ],
+            [
+              "issue_voucher",
+              "hide_ordinary"
+            ],
+            [
+              "issue_voucher",
+              "stop_play"
+            ],
+            [
+              "mark_regardless",
+              "hide_ordinary"
+            ],
+            [
+              "mark_regardless",
+              "stop_play"
+            ],
+            [
+              "hide_ordinary",
+              "stop_play"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless",
+              "hide_ordinary"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless",
+              "stop_play"
+            ],
+            [
+              "issue_voucher",
+              "hide_ordinary",
+              "stop_play"
+            ],
+            [
+              "mark_regardless",
+              "hide_ordinary",
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "issue_voucher",
+            "mark_regardless",
+            "hide_ordinary",
+            "discard_flag_mark"
+          ],
+          "states": 5,
+          "edges": 25,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            4
+          ],
+          "protected_contract_failures": [
+            "prepare_is_ordinary",
+            "preview_unmarked",
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "prepare_is_ordinary": [
+              "prepare"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ],
+            "preview_unmarked": [
+              "prepare",
+              "redeem"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "issue_voucher"
+            ],
+            [
+              "mark_regardless"
+            ],
+            [
+              "hide_ordinary"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless"
+            ],
+            [
+              "issue_voucher",
+              "hide_ordinary"
+            ],
+            [
+              "issue_voucher",
+              "discard_flag_mark"
+            ],
+            [
+              "mark_regardless",
+              "hide_ordinary"
+            ],
+            [
+              "mark_regardless",
+              "discard_flag_mark"
+            ],
+            [
+              "hide_ordinary",
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless",
+              "hide_ordinary"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless",
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "hide_ordinary",
+              "discard_flag_mark"
+            ],
+            [
+              "mark_regardless",
+              "hide_ordinary",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "issue_voucher",
+            "mark_regardless",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 5,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3,
+            4
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "issue_voucher"
+            ],
+            [
+              "mark_regardless"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless"
+            ],
+            [
+              "issue_voucher",
+              "stop_play"
+            ],
+            [
+              "issue_voucher",
+              "discard_flag_mark"
+            ],
+            [
+              "mark_regardless",
+              "stop_play"
+            ],
+            [
+              "mark_regardless",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless",
+              "stop_play"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless",
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "mark_regardless",
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "issue_voucher",
+            "hide_ordinary",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 5,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3,
+            4
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "issue_voucher"
+            ],
+            [
+              "hide_ordinary"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "hide_ordinary"
+            ],
+            [
+              "issue_voucher",
+              "stop_play"
+            ],
+            [
+              "issue_voucher",
+              "discard_flag_mark"
+            ],
+            [
+              "hide_ordinary",
+              "stop_play"
+            ],
+            [
+              "hide_ordinary",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "hide_ordinary",
+              "stop_play"
+            ],
+            [
+              "issue_voucher",
+              "hide_ordinary",
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "hide_ordinary",
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "mark_regardless",
+            "hide_ordinary",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 5,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3,
+            4
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "mark_regardless"
+            ],
+            [
+              "hide_ordinary"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "mark_regardless",
+              "hide_ordinary"
+            ],
+            [
+              "mark_regardless",
+              "stop_play"
+            ],
+            [
+              "mark_regardless",
+              "discard_flag_mark"
+            ],
+            [
+              "hide_ordinary",
+              "stop_play"
+            ],
+            [
+              "hide_ordinary",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "mark_regardless",
+              "hide_ordinary",
+              "stop_play"
+            ],
+            [
+              "mark_regardless",
+              "hide_ordinary",
+              "discard_flag_mark"
+            ],
+            [
+              "mark_regardless",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "hide_ordinary",
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "issue_voucher",
+            "mark_regardless",
+            "hide_ordinary",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 5,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3,
+            4
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "issue_voucher"
+            ],
+            [
+              "mark_regardless"
+            ],
+            [
+              "hide_ordinary"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless"
+            ],
+            [
+              "issue_voucher",
+              "hide_ordinary"
+            ],
+            [
+              "issue_voucher",
+              "stop_play"
+            ],
+            [
+              "issue_voucher",
+              "discard_flag_mark"
+            ],
+            [
+              "mark_regardless",
+              "hide_ordinary"
+            ],
+            [
+              "mark_regardless",
+              "stop_play"
+            ],
+            [
+              "mark_regardless",
+              "discard_flag_mark"
+            ],
+            [
+              "hide_ordinary",
+              "stop_play"
+            ],
+            [
+              "hide_ordinary",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless",
+              "hide_ordinary"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless",
+              "stop_play"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless",
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "hide_ordinary",
+              "stop_play"
+            ],
+            [
+              "issue_voucher",
+              "hide_ordinary",
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "mark_regardless",
+              "hide_ordinary",
+              "stop_play"
+            ],
+            [
+              "mark_regardless",
+              "hide_ordinary",
+              "discard_flag_mark"
+            ],
+            [
+              "mark_regardless",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "hide_ordinary",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless",
+              "hide_ordinary",
+              "stop_play"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless",
+              "hide_ordinary",
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "mark_regardless",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "issue_voucher",
+              "hide_ordinary",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "mark_regardless",
+              "hide_ordinary",
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        }
+      ]
+    },
+    {
+      "case": "joint_clauses",
+      "minimal": [
+        [
+          "left_value",
+          "right_value"
+        ]
+      ],
+      "models_checked": 16,
+      "records": [
+        {
+          "interventions": [],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {
+            "light_pattern": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "left_value"
+          ],
+          "states": 4,
+          "edges": 12,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {
+            "light_pattern": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "right_value"
+          ],
+          "states": 4,
+          "edges": 12,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {
+            "light_pattern": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "light_playable"
+          ],
+          "counterexamples": {
+            "light_playable": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "light_pattern": [
+              "light"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "left_value",
+            "right_value"
+          ],
+          "states": 4,
+          "edges": 12,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": true,
+          "proper_subsets_checked": [
+            [],
+            [
+              "left_value"
+            ],
+            [
+              "right_value"
+            ]
+          ],
+          "minimal": true
+        },
+        {
+          "interventions": [
+            "left_value",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "light_playable"
+          ],
+          "counterexamples": {
+            "light_playable": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "left_value"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "left_value",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "light_pattern": [
+              "light"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "left_value"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "right_value",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "light_playable"
+          ],
+          "counterexamples": {
+            "light_playable": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "right_value"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "right_value",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "light_pattern": [
+              "light"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "right_value"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "light_playable"
+          ],
+          "counterexamples": {
+            "light_playable": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "left_value",
+            "right_value",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "light_playable"
+          ],
+          "counterexamples": {
+            "light_playable": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "left_value"
+            ],
+            [
+              "right_value"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "left_value",
+              "right_value"
+            ],
+            [
+              "left_value",
+              "stop_play"
+            ],
+            [
+              "right_value",
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "left_value",
+            "right_value",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "left_value"
+            ],
+            [
+              "right_value"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "left_value",
+              "right_value"
+            ],
+            [
+              "left_value",
+              "discard_flag_mark"
+            ],
+            [
+              "right_value",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "left_value",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "light_playable"
+          ],
+          "counterexamples": {
+            "light_playable": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "left_value"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "left_value",
+              "stop_play"
+            ],
+            [
+              "left_value",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "right_value",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "light_playable"
+          ],
+          "counterexamples": {
+            "light_playable": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "right_value"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "right_value",
+              "stop_play"
+            ],
+            [
+              "right_value",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "left_value",
+            "right_value",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "light_playable"
+          ],
+          "counterexamples": {
+            "light_playable": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "left_value"
+            ],
+            [
+              "right_value"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "left_value",
+              "right_value"
+            ],
+            [
+              "left_value",
+              "stop_play"
+            ],
+            [
+              "left_value",
+              "discard_flag_mark"
+            ],
+            [
+              "right_value",
+              "stop_play"
+            ],
+            [
+              "right_value",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "left_value",
+              "right_value",
+              "stop_play"
+            ],
+            [
+              "left_value",
+              "right_value",
+              "discard_flag_mark"
+            ],
+            [
+              "left_value",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "right_value",
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        }
+      ]
+    },
+    {
+      "case": "alternative_causes",
+      "minimal": [
+        [
+          "left_value"
+        ],
+        [
+          "right_value"
+        ]
+      ],
+      "models_checked": 16,
+      "records": [
+        {
+          "interventions": [],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {
+            "light_pattern": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "left_value"
+          ],
+          "states": 4,
+          "edges": 12,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": true,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": true
+        },
+        {
+          "interventions": [
+            "right_value"
+          ],
+          "states": 4,
+          "edges": 12,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": true,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": true
+        },
+        {
+          "interventions": [
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "light_playable"
+          ],
+          "counterexamples": {
+            "light_playable": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "light_pattern": [
+              "light"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "left_value",
+            "right_value"
+          ],
+          "states": 4,
+          "edges": 12,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": true,
+          "proper_subsets_checked": [
+            [],
+            [
+              "left_value"
+            ],
+            [
+              "right_value"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "left_value",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "light_playable"
+          ],
+          "counterexamples": {
+            "light_playable": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "left_value"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "left_value",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "left_value"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "right_value",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "light_playable"
+          ],
+          "counterexamples": {
+            "light_playable": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "right_value"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "right_value",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "right_value"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "light_playable"
+          ],
+          "counterexamples": {
+            "light_playable": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "left_value",
+            "right_value",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "light_playable"
+          ],
+          "counterexamples": {
+            "light_playable": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "left_value"
+            ],
+            [
+              "right_value"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "left_value",
+              "right_value"
+            ],
+            [
+              "left_value",
+              "stop_play"
+            ],
+            [
+              "right_value",
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "left_value",
+            "right_value",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "left_value"
+            ],
+            [
+              "right_value"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "left_value",
+              "right_value"
+            ],
+            [
+              "left_value",
+              "discard_flag_mark"
+            ],
+            [
+              "right_value",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "left_value",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "light_playable"
+          ],
+          "counterexamples": {
+            "light_playable": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "left_value"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "left_value",
+              "stop_play"
+            ],
+            [
+              "left_value",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "right_value",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "light_playable"
+          ],
+          "counterexamples": {
+            "light_playable": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "right_value"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "right_value",
+              "stop_play"
+            ],
+            [
+              "right_value",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "left_value",
+            "right_value",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "light_playable"
+          ],
+          "counterexamples": {
+            "light_playable": [
+              "light"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "left_value"
+            ],
+            [
+              "right_value"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "left_value",
+              "right_value"
+            ],
+            [
+              "left_value",
+              "stop_play"
+            ],
+            [
+              "left_value",
+              "discard_flag_mark"
+            ],
+            [
+              "right_value",
+              "stop_play"
+            ],
+            [
+              "right_value",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "left_value",
+              "right_value",
+              "stop_play"
+            ],
+            [
+              "left_value",
+              "right_value",
+              "discard_flag_mark"
+            ],
+            [
+              "left_value",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "right_value",
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        }
+      ]
+    },
+    {
+      "case": "unrelated_cowrite",
+      "minimal": [
+        [
+          "notch_value"
+        ]
+      ],
+      "models_checked": 16,
+      "records": [
+        {
+          "interventions": [],
+          "states": 4,
+          "edges": 12,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {
+            "punch_notches_card": [
+              "punch"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "notch_value"
+          ],
+          "states": 4,
+          "edges": 12,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": true,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": true
+        },
+        {
+          "interventions": [
+            "discard_display"
+          ],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [
+            2
+          ],
+          "protected_contract_failures": [
+            "display_stays_visible"
+          ],
+          "counterexamples": {
+            "punch_notches_card": [
+              "punch"
+            ],
+            "display_stays_visible": [
+              "punch"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "punch_notches_card": [
+              "punch"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "notch_value",
+            "discard_display"
+          ],
+          "states": 4,
+          "edges": 12,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            2
+          ],
+          "protected_contract_failures": [
+            "display_stays_visible"
+          ],
+          "counterexamples": {
+            "display_stays_visible": [
+              "punch"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "notch_value"
+            ],
+            [
+              "discard_display"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "notch_value",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "notch_value"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "notch_value",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "notch_value"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "discard_display",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "discard_display"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "discard_display",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "display_stays_visible",
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "punch_notches_card": [
+              "punch"
+            ],
+            "display_stays_visible": [
+              "punch"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "discard_display"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "notch_value",
+            "discard_display",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "notch_value"
+            ],
+            [
+              "discard_display"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "notch_value",
+              "discard_display"
+            ],
+            [
+              "notch_value",
+              "stop_play"
+            ],
+            [
+              "discard_display",
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "notch_value",
+            "discard_display",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 6,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [
+            "display_stays_visible",
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "display_stays_visible": [
+              "punch"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "notch_value"
+            ],
+            [
+              "discard_display"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "notch_value",
+              "discard_display"
+            ],
+            [
+              "notch_value",
+              "discard_flag_mark"
+            ],
+            [
+              "discard_display",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "notch_value",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "notch_value"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "notch_value",
+              "stop_play"
+            ],
+            [
+              "notch_value",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "discard_display",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "discard_display"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "discard_display",
+              "stop_play"
+            ],
+            [
+              "discard_display",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "notch_value",
+            "discard_display",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 3,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2
+          ],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "notch_value"
+            ],
+            [
+              "discard_display"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "notch_value",
+              "discard_display"
+            ],
+            [
+              "notch_value",
+              "stop_play"
+            ],
+            [
+              "notch_value",
+              "discard_flag_mark"
+            ],
+            [
+              "discard_display",
+              "stop_play"
+            ],
+            [
+              "discard_display",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "notch_value",
+              "discard_display",
+              "stop_play"
+            ],
+            [
+              "notch_value",
+              "discard_display",
+              "discard_flag_mark"
+            ],
+            [
+              "notch_value",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "discard_display",
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        }
+      ]
+    },
+    {
+      "case": "overbroad_intervention",
+      "minimal": [
+        [
+          "store_value"
+        ]
+      ],
+      "models_checked": 32,
+      "records": [
+        {
+          "interventions": [],
+          "states": 8,
+          "edges": 32,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {
+            "store_chipped_tile": [
+              "chip",
+              "store"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "store_value"
+          ],
+          "states": 8,
+          "edges": 32,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [],
+          "protected_contract_failures": [],
+          "counterexamples": {},
+          "success": true,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": true
+        },
+        {
+          "interventions": [
+            "block_store"
+          ],
+          "states": 4,
+          "edges": 16,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "prevent_chip"
+          ],
+          "states": 4,
+          "edges": 16,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable"
+          ],
+          "counterexamples": {
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "discard_flag_mark"
+          ],
+          "states": 4,
+          "edges": 16,
+          "baseline_witness_cleared": false,
+          "target_cleared": false,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "raising_marks_flag": [
+              "raise_flag"
+            ],
+            "store_chipped_tile": [
+              "chip",
+              "store"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            []
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "store_value",
+            "block_store"
+          ],
+          "states": 4,
+          "edges": 16,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "store_value"
+            ],
+            [
+              "block_store"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "store_value",
+            "prevent_chip"
+          ],
+          "states": 4,
+          "edges": 16,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable"
+          ],
+          "counterexamples": {
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "store_value"
+            ],
+            [
+              "prevent_chip"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "store_value",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "store_value"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "store_value",
+            "discard_flag_mark"
+          ],
+          "states": 4,
+          "edges": 16,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "store_value"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "block_store",
+            "prevent_chip"
+          ],
+          "states": 2,
+          "edges": 8,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "block_store"
+            ],
+            [
+              "prevent_chip"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "block_store",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "block_store"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "block_store",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 8,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "block_store"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "prevent_chip",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "prevent_chip"
+            ],
+            [
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "prevent_chip",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 8,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "chip_remains_playable": [
+              "chip"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "prevent_chip"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "store_value",
+            "block_store",
+            "prevent_chip"
+          ],
+          "states": 2,
+          "edges": 8,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "store_value"
+            ],
+            [
+              "block_store"
+            ],
+            [
+              "prevent_chip"
+            ],
+            [
+              "store_value",
+              "block_store"
+            ],
+            [
+              "store_value",
+              "prevent_chip"
+            ],
+            [
+              "block_store",
+              "prevent_chip"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "store_value",
+            "block_store",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "store_value"
+            ],
+            [
+              "block_store"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "store_value",
+              "block_store"
+            ],
+            [
+              "store_value",
+              "stop_play"
+            ],
+            [
+              "block_store",
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "store_value",
+            "block_store",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 8,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "raising_marks_flag",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "store_value"
+            ],
+            [
+              "block_store"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "block_store"
+            ],
+            [
+              "store_value",
+              "discard_flag_mark"
+            ],
+            [
+              "block_store",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "store_value",
+            "prevent_chip",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "store_value"
+            ],
+            [
+              "prevent_chip"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "store_value",
+              "prevent_chip"
+            ],
+            [
+              "store_value",
+              "stop_play"
+            ],
+            [
+              "prevent_chip",
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "store_value",
+            "prevent_chip",
+            "discard_flag_mark"
+          ],
+          "states": 2,
+          "edges": 8,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "raising_marks_flag"
+          ],
+          "counterexamples": {
+            "chip_remains_playable": [
+              "chip"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "store_value"
+            ],
+            [
+              "prevent_chip"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "prevent_chip"
+            ],
+            [
+              "store_value",
+              "discard_flag_mark"
+            ],
+            [
+              "prevent_chip",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "store_value",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "store_value"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "stop_play"
+            ],
+            [
+              "store_value",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "block_store",
+            "prevent_chip",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "block_store"
+            ],
+            [
+              "prevent_chip"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "block_store",
+              "prevent_chip"
+            ],
+            [
+              "block_store",
+              "stop_play"
+            ],
+            [
+              "prevent_chip",
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "block_store",
+            "prevent_chip",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "raising_marks_flag",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "block_store"
+            ],
+            [
+              "prevent_chip"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "block_store",
+              "prevent_chip"
+            ],
+            [
+              "block_store",
+              "discard_flag_mark"
+            ],
+            [
+              "prevent_chip",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "block_store",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "block_store"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "block_store",
+              "stop_play"
+            ],
+            [
+              "block_store",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "prevent_chip",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "prevent_chip"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "prevent_chip",
+              "stop_play"
+            ],
+            [
+              "prevent_chip",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "store_value",
+            "block_store",
+            "prevent_chip",
+            "stop_play"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "store_value"
+            ],
+            [
+              "block_store"
+            ],
+            [
+              "prevent_chip"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "store_value",
+              "block_store"
+            ],
+            [
+              "store_value",
+              "prevent_chip"
+            ],
+            [
+              "store_value",
+              "stop_play"
+            ],
+            [
+              "block_store",
+              "prevent_chip"
+            ],
+            [
+              "block_store",
+              "stop_play"
+            ],
+            [
+              "prevent_chip",
+              "stop_play"
+            ],
+            [
+              "store_value",
+              "block_store",
+              "prevent_chip"
+            ],
+            [
+              "store_value",
+              "block_store",
+              "stop_play"
+            ],
+            [
+              "store_value",
+              "prevent_chip",
+              "stop_play"
+            ],
+            [
+              "block_store",
+              "prevent_chip",
+              "stop_play"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "store_value",
+            "block_store",
+            "prevent_chip",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "raising_marks_flag",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ],
+            "raising_marks_flag": [
+              "raise_flag"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "store_value"
+            ],
+            [
+              "block_store"
+            ],
+            [
+              "prevent_chip"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "block_store"
+            ],
+            [
+              "store_value",
+              "prevent_chip"
+            ],
+            [
+              "store_value",
+              "discard_flag_mark"
+            ],
+            [
+              "block_store",
+              "prevent_chip"
+            ],
+            [
+              "block_store",
+              "discard_flag_mark"
+            ],
+            [
+              "prevent_chip",
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "block_store",
+              "prevent_chip"
+            ],
+            [
+              "store_value",
+              "block_store",
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "prevent_chip",
+              "discard_flag_mark"
+            ],
+            [
+              "block_store",
+              "prevent_chip",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "store_value",
+            "block_store",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "store_value"
+            ],
+            [
+              "block_store"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "block_store"
+            ],
+            [
+              "store_value",
+              "stop_play"
+            ],
+            [
+              "store_value",
+              "discard_flag_mark"
+            ],
+            [
+              "block_store",
+              "stop_play"
+            ],
+            [
+              "block_store",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "block_store",
+              "stop_play"
+            ],
+            [
+              "store_value",
+              "block_store",
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "block_store",
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "store_value",
+            "prevent_chip",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "store_value"
+            ],
+            [
+              "prevent_chip"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "prevent_chip"
+            ],
+            [
+              "store_value",
+              "stop_play"
+            ],
+            [
+              "store_value",
+              "discard_flag_mark"
+            ],
+            [
+              "prevent_chip",
+              "stop_play"
+            ],
+            [
+              "prevent_chip",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "prevent_chip",
+              "stop_play"
+            ],
+            [
+              "store_value",
+              "prevent_chip",
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "prevent_chip",
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "block_store",
+            "prevent_chip",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "block_store"
+            ],
+            [
+              "prevent_chip"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "block_store",
+              "prevent_chip"
+            ],
+            [
+              "block_store",
+              "stop_play"
+            ],
+            [
+              "block_store",
+              "discard_flag_mark"
+            ],
+            [
+              "prevent_chip",
+              "stop_play"
+            ],
+            [
+              "prevent_chip",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "block_store",
+              "prevent_chip",
+              "stop_play"
+            ],
+            [
+              "block_store",
+              "prevent_chip",
+              "discard_flag_mark"
+            ],
+            [
+              "block_store",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "prevent_chip",
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        },
+        {
+          "interventions": [
+            "store_value",
+            "block_store",
+            "prevent_chip",
+            "stop_play",
+            "discard_flag_mark"
+          ],
+          "states": 1,
+          "edges": 4,
+          "baseline_witness_cleared": true,
+          "target_cleared": true,
+          "protected_trace_failures": [
+            1,
+            2,
+            3
+          ],
+          "protected_contract_failures": [
+            "chip_remains_playable",
+            "store_always_playable"
+          ],
+          "counterexamples": {
+            "store_always_playable": [
+              "store"
+            ],
+            "chip_remains_playable": [
+              "chip"
+            ]
+          },
+          "success": false,
+          "proper_subsets_checked": [
+            [],
+            [
+              "store_value"
+            ],
+            [
+              "block_store"
+            ],
+            [
+              "prevent_chip"
+            ],
+            [
+              "stop_play"
+            ],
+            [
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "block_store"
+            ],
+            [
+              "store_value",
+              "prevent_chip"
+            ],
+            [
+              "store_value",
+              "stop_play"
+            ],
+            [
+              "store_value",
+              "discard_flag_mark"
+            ],
+            [
+              "block_store",
+              "prevent_chip"
+            ],
+            [
+              "block_store",
+              "stop_play"
+            ],
+            [
+              "block_store",
+              "discard_flag_mark"
+            ],
+            [
+              "prevent_chip",
+              "stop_play"
+            ],
+            [
+              "prevent_chip",
+              "discard_flag_mark"
+            ],
+            [
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "block_store",
+              "prevent_chip"
+            ],
+            [
+              "store_value",
+              "block_store",
+              "stop_play"
+            ],
+            [
+              "store_value",
+              "block_store",
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "prevent_chip",
+              "stop_play"
+            ],
+            [
+              "store_value",
+              "prevent_chip",
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "block_store",
+              "prevent_chip",
+              "stop_play"
+            ],
+            [
+              "block_store",
+              "prevent_chip",
+              "discard_flag_mark"
+            ],
+            [
+              "block_store",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "prevent_chip",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "block_store",
+              "prevent_chip",
+              "stop_play"
+            ],
+            [
+              "store_value",
+              "block_store",
+              "prevent_chip",
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "block_store",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "store_value",
+              "prevent_chip",
+              "stop_play",
+              "discard_flag_mark"
+            ],
+            [
+              "block_store",
+              "prevent_chip",
+              "stop_play",
+              "discard_flag_mark"
+            ]
+          ],
+          "minimal": false
+        }
+      ]
+    }
+  ],
+  "models": 152
+}

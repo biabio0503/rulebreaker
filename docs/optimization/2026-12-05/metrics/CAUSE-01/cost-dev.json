@@ -1,0 +1,22 @@
+{
+  "scope": "new-public-development-only, fixed input/worker, ABBA order, provisional timing under parallel load",
+  "order": [
+    "previous-1",
+    "candidate-1",
+    "candidate-2",
+    "previous-2"
+  ],
+  "previous": {
+    "rows": 28,
+    "median_ms": 163.611,
+    "p95_ms": 188.985,
+    "max_rss_bytes": 41058304
+  },
+  "candidate": {
+    "rows": 28,
+    "median_ms": 188.756,
+    "p95_ms": 232.492,
+    "max_rss_bytes": 41484288
+  },
+  "paired_median_difference_ms": 20.6665
+}

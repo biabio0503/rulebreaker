@@ -6,7 +6,14 @@ from typing import cast
 
 from rulebreak.dsl.expressions import Expr, Scalar
 from rulebreak.dsl.invariant_domains import necessary_values
-from rulebreak.dsl.schema import ContributionEffect, RewardEffect, SetEffect, in_domain
+from rulebreak.dsl.schema import (
+    BoolField,
+    ContributionEffect,
+    EnumField,
+    RewardEffect,
+    SetEffect,
+    in_domain,
+)
 from rulebreak.dsl.source import Path
 from rulebreak.engine import Engine, State, Step
 
@@ -391,3 +398,129 @@ def direct_causes(
     elif kind == "action_limit" and step:
         paths.append(_control(c, step))
     return [_source(c, path, legacy) for path in dict.fromkeys(paths)]
+
+
+def _restorable_retained_write(
+    c: Engine, w: SemanticWitness, bound: Bound, step: Step
+) -> list[Location]:
+    """Locate an executed value expression that retained a contract-relevant field.
+
+    Hold this move, its other effects and the obligation fixed. This only ranks
+    source candidates. It does not certify an edit across other executions.
+    """
+    kind = bound.spec.kind
+    if not step.allowed or kind not in {"invariant", "resource_conservation"}:
+        return []
+    index = _action(c, step.move.action)
+    if index is None:
+        return []
+    if kind == "invariant":
+        if "game_result" in bound.expect.refs | bound.when.refs:
+            return []
+        view = env(c, step.after, w.actor)
+        fields = bound.expect.refs
+    else:
+        view = env(c, step.after, step.move.actor)
+        fields = frozenset(bound.spec.fields)
+    before: dict[str, Scalar] | None = None
+    sites = []
+    for j, event in enumerate(step.effects):
+        if not event.fired or not event.assignment:
+            continue
+        field, actual = event.assignment
+        if field not in fields or (
+            kind == "invariant"
+            and field not in c.shared_names
+            and w.actor != step.move.actor
+        ):
+            continue
+        path: Path = ("actions", index, "effects", j, "value")
+        rhs = c.compiled.expressions[path]
+        explicit_identity = rhs.op == "name" and rhs.value == field
+        if not explicit_identity:
+            if kind != "invariant" or rhs.op != "literal":
+                continue
+            if before is None:
+                before = env(c, step.before, w.actor)
+            if before[field] != actual:
+                continue
+        domain = c.model.state[field]
+        if kind == "resource_conservation":
+            weight = bound.spec.weights.get(field, 1)
+            difference = cast(int, w.expected) - cast(int, w.actual)
+            if (
+                weight
+                and difference % weight == 0
+                and in_domain(cast(int, actual) + difference // weight, domain)
+            ):
+                sites.append(_source(c, path, False))
+            continue
+        choices: tuple[Scalar, ...] | list[str] | range
+        if isinstance(domain, BoolField):
+            choices = (False, True)
+        elif isinstance(domain, EnumField):
+            choices = domain.values
+        elif domain.max - domain.min < 128:
+            choices = range(domain.min, domain.max + 1)
+        else:
+            continue
+        for candidate in choices:
+            trial = view | {field: candidate}
+            try:
+                if bound.when.evaluate(trial) and bound.expect.evaluate(trial):
+                    sites.append(_source(c, path, False))
+                    break
+            except ValueError:
+                continue
+    return sites
+
+
+def _checked_boundary(
+    c: Engine, steps: tuple[Step, ...], bound: Bound, actor: str
+) -> Location | None:
+    """A repeated admission checks a state limit before an increment crosses it."""
+    predicate = bound.expect
+    if bound.spec.kind != "invariant" or predicate.op not in {"le", "lt", "ge", "gt"}:
+        return None
+    if {child.op for child in predicate.children} != {"name", "literal"}:
+        return None
+    move = steps[-1].move
+    if not steps[-1].allowed or move.actor != actor or len(predicate.refs) != 1:
+        return None
+    index = _action(c, move.action)
+    if index is None:
+        return None
+    field = next(iter(predicate.refs))
+    if field not in c.model.state:
+        return None
+    path: Path = ("actions", index, "guard")
+    guard = c.compiled.expressions[path]
+    clauses = guard.children if guard.op == "and" else (guard,)
+    if not any(clause.key == predicate.key for clause in clauses):
+        return None
+    # The strengthened admission would preserve an earlier, concretely exercised
+    # occurrence of this same move and reject the crossing. It remains a candidate.
+    if not predicate.evaluate(env(c, steps[-1].before, actor)):
+        return None
+    if any(
+        step.allowed
+        and step.move == move
+        and predicate.evaluate(env(c, step.after, actor))
+        for step in steps[:-1]
+    ):
+        return _source(c, path, False)
+    return None
+
+
+def ranked_causes(
+    c: Engine, w: SemanticWitness, steps: tuple[Step, ...], bound: Bound
+) -> list[Location]:
+    """Project the directly ranked candidate sites into the established witness format."""
+    if steps:
+        retained = _restorable_retained_write(c, w, bound, steps[-1])
+        if len(retained) == 1:
+            return retained
+        boundary = _checked_boundary(c, steps, bound, w.actor)
+        if boundary:
+            return [boundary]
+    return direct_causes(c, w, steps, bound)

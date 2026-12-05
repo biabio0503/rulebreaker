@@ -1,0 +1,3393 @@
+{
+  "protocol": "phase1-synthetic-tabletop-v1",
+  "cases_sha256": "96280d5e22a7d6d02d48ca0d4024872271b1933f2ec1adf73ef344e9d452a1c1",
+  "analyzer": "rulebreak.verify.cause_analysis:analyze_causes",
+  "runs": [
+    {
+      "mode": "rules",
+      "id": "direct_assignment",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 258.917333005229,
+      "product": {
+        "model_digest": "69ac6e2abd9a41b49277eed5d7d36aee5685214b3921ac1f7e273016e2412c29",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 2,
+        "transitions": 6,
+        "peak_rss_bytes": 40321024,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "stamp_inks_tile",
+            "certainty": "CONFIRMED",
+            "basis": "explicit",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "stamp",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ]
+            ],
+            "minimal_sets": [
+              [
+                [
+                  "actions",
+                  0,
+                  "effects",
+                  0,
+                  "value"
+                ]
+              ]
+            ],
+            "candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "guard"
+              ]
+            ],
+            "complete": true,
+            "scope": "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed.",
+            "interventions_tested": 1,
+            "protected_checked": 3,
+            "interventions": [
+              {
+                "edits": [
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "effects",
+                      0,
+                      "value"
+                    ],
+                    "before": false,
+                    "after": true
+                  }
+                ],
+                "protected_scenarios": 4,
+                "contract_states": 4,
+                "contract_transitions": 12
+              }
+            ],
+            "analysis_ms": 12.603167,
+            "peak_rss_bytes": 40321024,
+            "peak_rss_growth_bytes": 442368
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [
+        [
+          "actions",
+          0,
+          "guard"
+        ]
+      ],
+      "minimal_status": "reported",
+      "missing": [],
+      "extra": [],
+      "strict_exact": true,
+      "within_frozen_path_family_exact": true,
+      "source_qualified": true,
+      "intervention_audits": [
+        {
+          "status": "verified",
+          "sites": [
+            [
+              "actions",
+              0,
+              "effects",
+              0,
+              "value"
+            ]
+          ],
+          "subsets": [
+            {
+              "indices": [],
+              "states": 2,
+              "attempts": 6,
+              "exercised": [
+                "raising_marks_flag",
+                "read_flag_gate",
+                "stamp_inks_tile",
+                "stamp_is_playable"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "stamp_inks_tile"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0
+              ],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "raising_marks_flag",
+                "read_flag_gate",
+                "stamp_inks_tile",
+                "stamp_is_playable"
+              ],
+              "newly_vacuous": [],
+              "violated": [],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": true,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "verified_minimal_sets": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "reported_sets_have_independent_evidence": true,
+      "independent_exact": true
+    },
+    {
+      "mode": "rules",
+      "id": "missing_precondition",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "guard"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 209.23995799967088,
+      "product": {
+        "model_digest": "f6843013eb91f471194d247c6f4d64a8a5e9101894a10546a589c98e771fa043",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 8,
+        "transitions": 32,
+        "peak_rss_bytes": 40124416,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "entry_needs_ticket",
+            "certainty": "CONFIRMED",
+            "basis": "explicit",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "enter",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "guard"
+              ]
+            ],
+            "minimal_sets": [
+              [
+                [
+                  "actions",
+                  0,
+                  "guard"
+                ]
+              ]
+            ],
+            "candidates": [
+              [
+                "actions",
+                0,
+                "guard"
+              ],
+              [
+                "state",
+                "open_slot",
+                "initial"
+              ],
+              [
+                "state",
+                "ticket",
+                "initial"
+              ]
+            ],
+            "complete": true,
+            "scope": "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed.",
+            "interventions_tested": 1,
+            "protected_checked": 3,
+            "interventions": [
+              {
+                "edits": [
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "guard"
+                    ],
+                    "before": "open_slot",
+                    "after": "(open_slot) and ((not (((not ticket)))) or (false))"
+                  }
+                ],
+                "protected_scenarios": 10,
+                "contract_states": 6,
+                "contract_transitions": 24
+              }
+            ],
+            "analysis_ms": 10.879375,
+            "peak_rss_bytes": 40124416,
+            "peak_rss_growth_bytes": 425984
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [
+        [
+          "state",
+          "open_slot",
+          "initial"
+        ],
+        [
+          "state",
+          "ticket",
+          "initial"
+        ]
+      ],
+      "minimal_status": "reported",
+      "missing": [],
+      "extra": [],
+      "strict_exact": true,
+      "within_frozen_path_family_exact": true,
+      "source_qualified": true,
+      "intervention_audits": [
+        {
+          "status": "verified",
+          "sites": [
+            [
+              "actions",
+              0,
+              "guard"
+            ]
+          ],
+          "subsets": [
+            {
+              "indices": [],
+              "states": 8,
+              "attempts": 32,
+              "exercised": [
+                "admit_ticketed",
+                "entry_needs_ticket",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "entry_needs_ticket"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0
+              ],
+              "states": 6,
+              "attempts": 24,
+              "exercised": [
+                "admit_ticketed",
+                "entry_needs_ticket",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": true,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "verified_minimal_sets": [
+        [
+          [
+            "actions",
+            0,
+            "guard"
+          ]
+        ]
+      ],
+      "reported_sets_have_independent_evidence": true,
+      "independent_exact": true
+    },
+    {
+      "mode": "rules",
+      "id": "missing_effect",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 209.35466600349173,
+      "product": {
+        "model_digest": "5b02cc49b2b1813d5d782de12f195fa4013fdb6cd8192a4e9c8e6146f0b14869",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 4,
+        "transitions": 12,
+        "peak_rss_bytes": 40173568,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "record_adds_note",
+            "certainty": "CONFIRMED",
+            "basis": "explicit",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "record",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects"
+              ]
+            ],
+            "minimal_sets": [
+              [
+                [
+                  "actions",
+                  0,
+                  "effects"
+                ]
+              ]
+            ],
+            "candidates": [
+              [
+                "actions",
+                0,
+                "effects"
+              ],
+              [
+                "state",
+                "noted",
+                "initial"
+              ]
+            ],
+            "complete": true,
+            "scope": "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed.",
+            "interventions_tested": 2,
+            "protected_checked": 3,
+            "interventions": [
+              {
+                "edits": [
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "effects",
+                      1
+                    ],
+                    "before": null,
+                    "after": {
+                      "set": "noted",
+                      "value": true
+                    }
+                  }
+                ],
+                "protected_scenarios": 4,
+                "contract_states": 4,
+                "contract_transitions": 12
+              }
+            ],
+            "analysis_ms": 9.443125,
+            "peak_rss_bytes": 40173568,
+            "peak_rss_growth_bytes": 475136
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [
+        [
+          "state",
+          "noted",
+          "initial"
+        ]
+      ],
+      "minimal_status": "reported",
+      "missing": [],
+      "extra": [],
+      "strict_exact": true,
+      "within_frozen_path_family_exact": true,
+      "source_qualified": true,
+      "intervention_audits": [
+        {
+          "status": "verified",
+          "sites": [
+            [
+              "actions",
+              0,
+              "effects"
+            ]
+          ],
+          "subsets": [
+            {
+              "indices": [],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "raising_marks_flag",
+                "read_flag_gate",
+                "record_adds_note",
+                "record_counts"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "record_adds_note"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0
+              ],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "raising_marks_flag",
+                "read_flag_gate",
+                "record_adds_note",
+                "record_counts"
+              ],
+              "newly_vacuous": [],
+              "violated": [],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": true,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "verified_minimal_sets": [
+        [
+          [
+            "actions",
+            0,
+            "effects"
+          ]
+        ]
+      ],
+      "reported_sets_have_independent_evidence": true,
+      "independent_exact": true
+    },
+    {
+      "mode": "rules",
+      "id": "upstream_action",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            2,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 221.38041601283476,
+      "product": {
+        "model_digest": "0ca818a440de41633faab40b2db95d68d06175bc4fa8192d998b33eab375b144",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 6,
+        "transitions": 30,
+        "peak_rss_bytes": 40042496,
+        "supplied_goldens_pass": 5,
+        "findings": [
+          {
+            "target_id": "ordinary_redeem_marks",
+            "certainty": "CONFIRMED",
+            "basis": "explicit",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "prepare",
+                "params": {}
+              },
+              {
+                "actor": "seat",
+                "action": "redeem",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 2,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                2,
+                "effects",
+                0,
+                "value"
+              ]
+            ],
+            "minimal_sets": [],
+            "candidates": [
+              [
+                "actions",
+                2,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                2,
+                "guard"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                2,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "guard"
+              ]
+            ],
+            "complete": false,
+            "scope": "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed. No supported intervention in this catalogue.",
+            "interventions_tested": 7,
+            "protected_checked": 5,
+            "interventions": [],
+            "analysis_ms": 19.311459,
+            "peak_rss_bytes": 40042496,
+            "peak_rss_growth_bytes": 491520
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [
+        [
+          "actions",
+          0,
+          "effects",
+          0,
+          "value"
+        ],
+        [
+          "actions",
+          0,
+          "effects",
+          1,
+          "value"
+        ],
+        [
+          "actions",
+          0,
+          "guard"
+        ],
+        [
+          "actions",
+          2,
+          "effects",
+          0,
+          "value"
+        ],
+        [
+          "actions",
+          2,
+          "guard"
+        ]
+      ],
+      "minimal_status": "reported",
+      "missing": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            2,
+            "value"
+          ]
+        ]
+      ],
+      "extra": [],
+      "strict_exact": false,
+      "within_frozen_path_family_exact": false,
+      "source_qualified": false,
+      "intervention_audits": [],
+      "verified_minimal_sets": [],
+      "reported_sets_have_independent_evidence": false,
+      "independent_exact": false
+    },
+    {
+      "mode": "rules",
+      "id": "joint_clauses",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 259.7212080145255,
+      "product": {
+        "model_digest": "2aeccb47445ace1b089e4df849c7846b2337df836a5e6c6074acfa63d819ed40",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 2,
+        "transitions": 6,
+        "peak_rss_bytes": 40402944,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "light_pattern",
+            "certainty": "CONFIRMED",
+            "basis": "explicit",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "light",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ]
+            ],
+            "minimal_sets": [
+              [
+                [
+                  "actions",
+                  0,
+                  "effects",
+                  0,
+                  "value"
+                ],
+                [
+                  "actions",
+                  0,
+                  "effects",
+                  1,
+                  "value"
+                ]
+              ]
+            ],
+            "candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "guard"
+              ]
+            ],
+            "complete": true,
+            "scope": "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed.",
+            "interventions_tested": 5,
+            "protected_checked": 3,
+            "interventions": [
+              {
+                "edits": [
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "effects",
+                      0,
+                      "value"
+                    ],
+                    "before": false,
+                    "after": true
+                  },
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "effects",
+                      1,
+                      "value"
+                    ],
+                    "before": false,
+                    "after": true
+                  }
+                ],
+                "protected_scenarios": 4,
+                "contract_states": 4,
+                "contract_transitions": 12
+              }
+            ],
+            "analysis_ms": 13.848042,
+            "peak_rss_bytes": 40402944,
+            "peak_rss_growth_bytes": 524288
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [
+        [
+          "actions",
+          0,
+          "guard"
+        ]
+      ],
+      "minimal_status": "reported",
+      "missing": [],
+      "extra": [],
+      "strict_exact": true,
+      "within_frozen_path_family_exact": true,
+      "source_qualified": true,
+      "intervention_audits": [
+        {
+          "status": "verified",
+          "sites": [
+            [
+              "actions",
+              0,
+              "effects",
+              0,
+              "value"
+            ],
+            [
+              "actions",
+              0,
+              "effects",
+              1,
+              "value"
+            ]
+          ],
+          "subsets": [
+            {
+              "indices": [],
+              "states": 2,
+              "attempts": 6,
+              "exercised": [
+                "light_pattern",
+                "light_playable",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "light_pattern"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0
+              ],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "light_pattern",
+                "light_playable",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "light_pattern"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                1
+              ],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "light_pattern",
+                "light_playable",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "light_pattern"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "light_pattern",
+                "light_playable",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": true,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "verified_minimal_sets": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "reported_sets_have_independent_evidence": true,
+      "independent_exact": true
+    },
+    {
+      "mode": "rules",
+      "id": "alternative_causes",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ],
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 210.54258299409412,
+      "product": {
+        "model_digest": "c6990363c0a930b7641447699168ed4c809811624ba1ace61247e55ceda20c2d",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 2,
+        "transitions": 6,
+        "peak_rss_bytes": 40419328,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "light_pattern",
+            "certainty": "CONFIRMED",
+            "basis": "explicit",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "light",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ]
+            ],
+            "minimal_sets": [
+              [
+                [
+                  "actions",
+                  0,
+                  "effects",
+                  0,
+                  "value"
+                ]
+              ],
+              [
+                [
+                  "actions",
+                  0,
+                  "effects",
+                  1,
+                  "value"
+                ]
+              ]
+            ],
+            "candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "guard"
+              ]
+            ],
+            "complete": true,
+            "scope": "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed.",
+            "interventions_tested": 2,
+            "protected_checked": 3,
+            "interventions": [
+              {
+                "edits": [
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "effects",
+                      0,
+                      "value"
+                    ],
+                    "before": false,
+                    "after": true
+                  }
+                ],
+                "protected_scenarios": 4,
+                "contract_states": 4,
+                "contract_transitions": 12
+              },
+              {
+                "edits": [
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "effects",
+                      1,
+                      "value"
+                    ],
+                    "before": false,
+                    "after": true
+                  }
+                ],
+                "protected_scenarios": 4,
+                "contract_states": 4,
+                "contract_transitions": 12
+              }
+            ],
+            "analysis_ms": 13.392125,
+            "peak_rss_bytes": 40419328,
+            "peak_rss_growth_bytes": 458752
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [
+        [
+          "actions",
+          0,
+          "guard"
+        ]
+      ],
+      "minimal_status": "reported",
+      "missing": [],
+      "extra": [],
+      "strict_exact": true,
+      "within_frozen_path_family_exact": true,
+      "source_qualified": true,
+      "intervention_audits": [
+        {
+          "status": "verified",
+          "sites": [
+            [
+              "actions",
+              0,
+              "effects",
+              0,
+              "value"
+            ]
+          ],
+          "subsets": [
+            {
+              "indices": [],
+              "states": 2,
+              "attempts": 6,
+              "exercised": [
+                "light_pattern",
+                "light_playable",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "light_pattern"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0
+              ],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "light_pattern",
+                "light_playable",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": true,
+              "success": true
+            }
+          ]
+        },
+        {
+          "status": "verified",
+          "sites": [
+            [
+              "actions",
+              0,
+              "effects",
+              1,
+              "value"
+            ]
+          ],
+          "subsets": [
+            {
+              "indices": [],
+              "states": 2,
+              "attempts": 6,
+              "exercised": [
+                "light_pattern",
+                "light_playable",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "light_pattern"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0
+              ],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "light_pattern",
+                "light_playable",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": true,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "verified_minimal_sets": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ],
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "reported_sets_have_independent_evidence": true,
+      "independent_exact": true
+    },
+    {
+      "mode": "rules",
+      "id": "unrelated_cowrite",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 194.20933301444165,
+      "product": {
+        "model_digest": "86da21b2ab1a54c988d234565cd6ce63ac661a144a720e02ee48eed93b31cec6",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 4,
+        "transitions": 12,
+        "peak_rss_bytes": 40140800,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "punch_notches_card",
+            "certainty": "CONFIRMED",
+            "basis": "explicit",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "punch",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ]
+            ],
+            "minimal_sets": [
+              [
+                [
+                  "actions",
+                  0,
+                  "effects",
+                  1,
+                  "value"
+                ]
+              ]
+            ],
+            "candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "guard"
+              ]
+            ],
+            "complete": true,
+            "scope": "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed.",
+            "interventions_tested": 1,
+            "protected_checked": 3,
+            "interventions": [
+              {
+                "edits": [
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "effects",
+                      1,
+                      "value"
+                    ],
+                    "before": false,
+                    "after": true
+                  }
+                ],
+                "protected_scenarios": 4,
+                "contract_states": 4,
+                "contract_transitions": 12
+              }
+            ],
+            "analysis_ms": 10.612,
+            "peak_rss_bytes": 40140800,
+            "peak_rss_growth_bytes": 409600
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [
+        [
+          "actions",
+          0,
+          "guard"
+        ]
+      ],
+      "minimal_status": "reported",
+      "missing": [],
+      "extra": [],
+      "strict_exact": true,
+      "within_frozen_path_family_exact": true,
+      "source_qualified": true,
+      "intervention_audits": [
+        {
+          "status": "verified",
+          "sites": [
+            [
+              "actions",
+              0,
+              "effects",
+              1,
+              "value"
+            ]
+          ],
+          "subsets": [
+            {
+              "indices": [],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "display_stays_visible",
+                "punch_notches_card",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "punch_notches_card"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0
+              ],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "display_stays_visible",
+                "punch_notches_card",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": true,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "verified_minimal_sets": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "reported_sets_have_independent_evidence": true,
+      "independent_exact": true
+    },
+    {
+      "mode": "rules",
+      "id": "overbroad_intervention",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 194.61554201552644,
+      "product": {
+        "model_digest": "e270ef774158b2b98619806b99b24e770a1cfaa4ab5e81b3d8e9210393abdb7a",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 8,
+        "transitions": 32,
+        "peak_rss_bytes": 40124416,
+        "supplied_goldens_pass": 4,
+        "findings": [
+          {
+            "target_id": "store_chipped_tile",
+            "certainty": "CONFIRMED",
+            "basis": "explicit",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "chip",
+                "params": {}
+              },
+              {
+                "actor": "seat",
+                "action": "store",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 2,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ]
+            ],
+            "minimal_sets": [
+              [
+                [
+                  "actions",
+                  0,
+                  "effects",
+                  0,
+                  "value"
+                ]
+              ]
+            ],
+            "candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "guard"
+              ],
+              [
+                "actions",
+                1,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                1,
+                "guard"
+              ]
+            ],
+            "complete": true,
+            "scope": "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed.",
+            "interventions_tested": 3,
+            "protected_checked": 4,
+            "interventions": [
+              {
+                "edits": [
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "effects",
+                      0,
+                      "value"
+                    ],
+                    "before": "not cracked",
+                    "after": true
+                  }
+                ],
+                "protected_scenarios": 13,
+                "contract_states": 8,
+                "contract_transitions": 32
+              }
+            ],
+            "analysis_ms": 12.599417,
+            "peak_rss_bytes": 40124416,
+            "peak_rss_growth_bytes": 507904
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [
+        [
+          "actions",
+          0,
+          "guard"
+        ],
+        [
+          "actions",
+          1,
+          "effects",
+          0,
+          "value"
+        ],
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ],
+      "minimal_status": "reported",
+      "missing": [],
+      "extra": [],
+      "strict_exact": true,
+      "within_frozen_path_family_exact": true,
+      "source_qualified": true,
+      "intervention_audits": [
+        {
+          "status": "verified",
+          "sites": [
+            [
+              "actions",
+              0,
+              "effects",
+              0,
+              "value"
+            ]
+          ],
+          "subsets": [
+            {
+              "indices": [],
+              "states": 8,
+              "attempts": 32,
+              "exercised": [
+                "chip_remains_playable",
+                "raising_marks_flag",
+                "read_flag_gate",
+                "store_always_playable",
+                "store_chipped_tile"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "store_chipped_tile"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0
+              ],
+              "states": 8,
+              "attempts": 32,
+              "exercised": [
+                "chip_remains_playable",
+                "raising_marks_flag",
+                "read_flag_gate",
+                "store_always_playable",
+                "store_chipped_tile"
+              ],
+              "newly_vacuous": [],
+              "violated": [],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": true,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "verified_minimal_sets": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "reported_sets_have_independent_evidence": true,
+      "independent_exact": true
+    },
+    {
+      "mode": "intent",
+      "id": "direct_assignment",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 210.1785000122618,
+      "product": {
+        "model_digest": "8413fb452eb9bbe3d6873b732be8e517596254e94300ad303d2772c756edf4f4",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 2,
+        "transitions": 6,
+        "peak_rss_bytes": 40009728,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "stamp_inks_tile",
+            "certainty": "CONFIRMED",
+            "basis": "intent",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "stamp",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ]
+            ],
+            "minimal_sets": [
+              [
+                [
+                  "actions",
+                  0,
+                  "effects",
+                  0,
+                  "value"
+                ]
+              ]
+            ],
+            "candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "guard"
+              ]
+            ],
+            "complete": true,
+            "scope": "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed.",
+            "interventions_tested": 1,
+            "protected_checked": 3,
+            "interventions": [
+              {
+                "edits": [
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "effects",
+                      0,
+                      "value"
+                    ],
+                    "before": false,
+                    "after": true
+                  }
+                ],
+                "protected_scenarios": 4,
+                "contract_states": 8,
+                "contract_transitions": 24
+              }
+            ],
+            "analysis_ms": 13.489833,
+            "peak_rss_bytes": 40009728,
+            "peak_rss_growth_bytes": 393216
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [
+        [
+          "actions",
+          0,
+          "guard"
+        ]
+      ],
+      "minimal_status": "reported",
+      "missing": [],
+      "extra": [],
+      "strict_exact": true,
+      "within_frozen_path_family_exact": true,
+      "source_qualified": true,
+      "intervention_audits": [
+        {
+          "status": "verified",
+          "sites": [
+            [
+              "actions",
+              0,
+              "effects",
+              0,
+              "value"
+            ]
+          ],
+          "subsets": [
+            {
+              "indices": [],
+              "states": 2,
+              "attempts": 6,
+              "exercised": [
+                "raising_marks_flag",
+                "read_flag_gate",
+                "stamp_inks_tile",
+                "stamp_is_playable"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "stamp_inks_tile"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0
+              ],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "raising_marks_flag",
+                "read_flag_gate",
+                "stamp_inks_tile",
+                "stamp_is_playable"
+              ],
+              "newly_vacuous": [],
+              "violated": [],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": true,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "verified_minimal_sets": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "reported_sets_have_independent_evidence": true,
+      "independent_exact": true
+    },
+    {
+      "mode": "intent",
+      "id": "missing_precondition",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "guard"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 257.84087501233444,
+      "product": {
+        "model_digest": "75708a730be23cc182ae0efafa4a5d3cd807b39fff6a0bca2cedc399a883252c",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 8,
+        "transitions": 32,
+        "peak_rss_bytes": 40468480,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "entry_needs_ticket",
+            "certainty": "CONFIRMED",
+            "basis": "intent",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "enter",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "guard"
+              ]
+            ],
+            "minimal_sets": [
+              [
+                [
+                  "actions",
+                  0,
+                  "guard"
+                ]
+              ]
+            ],
+            "candidates": [
+              [
+                "actions",
+                0,
+                "guard"
+              ],
+              [
+                "state",
+                "open_slot",
+                "initial"
+              ],
+              [
+                "state",
+                "ticket",
+                "initial"
+              ]
+            ],
+            "complete": true,
+            "scope": "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed.",
+            "interventions_tested": 1,
+            "protected_checked": 3,
+            "interventions": [
+              {
+                "edits": [
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "guard"
+                    ],
+                    "before": "open_slot",
+                    "after": "(open_slot) and ((not (((not ticket)))) or (false))"
+                  }
+                ],
+                "protected_scenarios": 10,
+                "contract_states": 12,
+                "contract_transitions": 48
+              }
+            ],
+            "analysis_ms": 10.896125,
+            "peak_rss_bytes": 40468480,
+            "peak_rss_growth_bytes": 442368
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [
+        [
+          "state",
+          "open_slot",
+          "initial"
+        ],
+        [
+          "state",
+          "ticket",
+          "initial"
+        ]
+      ],
+      "minimal_status": "reported",
+      "missing": [],
+      "extra": [],
+      "strict_exact": true,
+      "within_frozen_path_family_exact": true,
+      "source_qualified": true,
+      "intervention_audits": [
+        {
+          "status": "verified",
+          "sites": [
+            [
+              "actions",
+              0,
+              "guard"
+            ]
+          ],
+          "subsets": [
+            {
+              "indices": [],
+              "states": 8,
+              "attempts": 32,
+              "exercised": [
+                "admit_ticketed",
+                "entry_needs_ticket",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "entry_needs_ticket"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0
+              ],
+              "states": 6,
+              "attempts": 24,
+              "exercised": [
+                "admit_ticketed",
+                "entry_needs_ticket",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": true,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "verified_minimal_sets": [
+        [
+          [
+            "actions",
+            0,
+            "guard"
+          ]
+        ]
+      ],
+      "reported_sets_have_independent_evidence": true,
+      "independent_exact": true
+    },
+    {
+      "mode": "intent",
+      "id": "missing_effect",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 232.47783299302682,
+      "product": {
+        "model_digest": "6194ce4cce6cf27806901eed7e9ecd2ba864d3bfe44353aa66e800721168a19a",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 4,
+        "transitions": 12,
+        "peak_rss_bytes": 40255488,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "record_adds_note",
+            "certainty": "CONFIRMED",
+            "basis": "intent",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "record",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects"
+              ]
+            ],
+            "minimal_sets": [
+              [
+                [
+                  "actions",
+                  0,
+                  "effects"
+                ]
+              ]
+            ],
+            "candidates": [
+              [
+                "actions",
+                0,
+                "effects"
+              ],
+              [
+                "state",
+                "noted",
+                "initial"
+              ]
+            ],
+            "complete": true,
+            "scope": "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed.",
+            "interventions_tested": 2,
+            "protected_checked": 3,
+            "interventions": [
+              {
+                "edits": [
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "effects",
+                      1
+                    ],
+                    "before": null,
+                    "after": {
+                      "set": "noted",
+                      "value": true
+                    }
+                  }
+                ],
+                "protected_scenarios": 4,
+                "contract_states": 8,
+                "contract_transitions": 24
+              }
+            ],
+            "analysis_ms": 10.794417,
+            "peak_rss_bytes": 40255488,
+            "peak_rss_growth_bytes": 425984
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [
+        [
+          "state",
+          "noted",
+          "initial"
+        ]
+      ],
+      "minimal_status": "reported",
+      "missing": [],
+      "extra": [],
+      "strict_exact": true,
+      "within_frozen_path_family_exact": true,
+      "source_qualified": true,
+      "intervention_audits": [
+        {
+          "status": "verified",
+          "sites": [
+            [
+              "actions",
+              0,
+              "effects"
+            ]
+          ],
+          "subsets": [
+            {
+              "indices": [],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "raising_marks_flag",
+                "read_flag_gate",
+                "record_adds_note",
+                "record_counts"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "record_adds_note"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0
+              ],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "raising_marks_flag",
+                "read_flag_gate",
+                "record_adds_note",
+                "record_counts"
+              ],
+              "newly_vacuous": [],
+              "violated": [],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": true,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "verified_minimal_sets": [
+        [
+          [
+            "actions",
+            0,
+            "effects"
+          ]
+        ]
+      ],
+      "reported_sets_have_independent_evidence": true,
+      "independent_exact": true
+    },
+    {
+      "mode": "intent",
+      "id": "upstream_action",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            2,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 210.31333302380517,
+      "product": {
+        "model_digest": "e9391573eb94b73f0b11003f86a86405d5069a4dc7944dde73fc1844f5b81ce0",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 6,
+        "transitions": 30,
+        "peak_rss_bytes": 40140800,
+        "supplied_goldens_pass": 5,
+        "findings": [
+          {
+            "target_id": "ordinary_redeem_marks",
+            "certainty": "CONFIRMED",
+            "basis": "intent",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "prepare",
+                "params": {}
+              },
+              {
+                "actor": "seat",
+                "action": "redeem",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 2,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                2,
+                "effects",
+                0,
+                "value"
+              ]
+            ],
+            "minimal_sets": [],
+            "candidates": [
+              [
+                "actions",
+                2,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                2,
+                "guard"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                2,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "guard"
+              ]
+            ],
+            "complete": false,
+            "scope": "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed. No supported intervention in this catalogue.",
+            "interventions_tested": 7,
+            "protected_checked": 5,
+            "interventions": [],
+            "analysis_ms": 18.643458,
+            "peak_rss_bytes": 40140800,
+            "peak_rss_growth_bytes": 475136
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [
+        [
+          "actions",
+          0,
+          "effects",
+          0,
+          "value"
+        ],
+        [
+          "actions",
+          0,
+          "effects",
+          1,
+          "value"
+        ],
+        [
+          "actions",
+          0,
+          "guard"
+        ],
+        [
+          "actions",
+          2,
+          "effects",
+          0,
+          "value"
+        ],
+        [
+          "actions",
+          2,
+          "guard"
+        ]
+      ],
+      "minimal_status": "reported",
+      "missing": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            2,
+            "value"
+          ]
+        ]
+      ],
+      "extra": [],
+      "strict_exact": false,
+      "within_frozen_path_family_exact": false,
+      "source_qualified": false,
+      "intervention_audits": [],
+      "verified_minimal_sets": [],
+      "reported_sets_have_independent_evidence": false,
+      "independent_exact": false
+    },
+    {
+      "mode": "intent",
+      "id": "joint_clauses",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 175.03533299895935,
+      "product": {
+        "model_digest": "d6660c9897815b11b241d4558b884ae57bd434da4032e98852dac5a0e58cec50",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 2,
+        "transitions": 6,
+        "peak_rss_bytes": 39944192,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "light_pattern",
+            "certainty": "CONFIRMED",
+            "basis": "intent",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "light",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ]
+            ],
+            "minimal_sets": [
+              [
+                [
+                  "actions",
+                  0,
+                  "effects",
+                  0,
+                  "value"
+                ],
+                [
+                  "actions",
+                  0,
+                  "effects",
+                  1,
+                  "value"
+                ]
+              ]
+            ],
+            "candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "guard"
+              ]
+            ],
+            "complete": true,
+            "scope": "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed.",
+            "interventions_tested": 5,
+            "protected_checked": 3,
+            "interventions": [
+              {
+                "edits": [
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "effects",
+                      0,
+                      "value"
+                    ],
+                    "before": false,
+                    "after": true
+                  },
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "effects",
+                      1,
+                      "value"
+                    ],
+                    "before": false,
+                    "after": true
+                  }
+                ],
+                "protected_scenarios": 4,
+                "contract_states": 8,
+                "contract_transitions": 24
+              }
+            ],
+            "analysis_ms": 9.614125,
+            "peak_rss_bytes": 39944192,
+            "peak_rss_growth_bytes": 393216
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [
+        [
+          "actions",
+          0,
+          "guard"
+        ]
+      ],
+      "minimal_status": "reported",
+      "missing": [],
+      "extra": [],
+      "strict_exact": true,
+      "within_frozen_path_family_exact": true,
+      "source_qualified": true,
+      "intervention_audits": [
+        {
+          "status": "verified",
+          "sites": [
+            [
+              "actions",
+              0,
+              "effects",
+              0,
+              "value"
+            ],
+            [
+              "actions",
+              0,
+              "effects",
+              1,
+              "value"
+            ]
+          ],
+          "subsets": [
+            {
+              "indices": [],
+              "states": 2,
+              "attempts": 6,
+              "exercised": [
+                "light_pattern",
+                "light_playable",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "light_pattern"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0
+              ],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "light_pattern",
+                "light_playable",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "light_pattern"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                1
+              ],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "light_pattern",
+                "light_playable",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "light_pattern"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "light_pattern",
+                "light_playable",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": true,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "verified_minimal_sets": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "reported_sets_have_independent_evidence": true,
+      "independent_exact": true
+    },
+    {
+      "mode": "intent",
+      "id": "alternative_causes",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ],
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 190.82208300824277,
+      "product": {
+        "model_digest": "d6660c9897815b11b241d4558b884ae57bd434da4032e98852dac5a0e58cec50",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 2,
+        "transitions": 6,
+        "peak_rss_bytes": 40189952,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "light_pattern",
+            "certainty": "CONFIRMED",
+            "basis": "intent",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "light",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ]
+            ],
+            "minimal_sets": [
+              [
+                [
+                  "actions",
+                  0,
+                  "effects",
+                  0,
+                  "value"
+                ]
+              ],
+              [
+                [
+                  "actions",
+                  0,
+                  "effects",
+                  1,
+                  "value"
+                ]
+              ]
+            ],
+            "candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "guard"
+              ]
+            ],
+            "complete": true,
+            "scope": "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed.",
+            "interventions_tested": 2,
+            "protected_checked": 3,
+            "interventions": [
+              {
+                "edits": [
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "effects",
+                      0,
+                      "value"
+                    ],
+                    "before": false,
+                    "after": true
+                  }
+                ],
+                "protected_scenarios": 4,
+                "contract_states": 8,
+                "contract_transitions": 24
+              },
+              {
+                "edits": [
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "effects",
+                      1,
+                      "value"
+                    ],
+                    "before": false,
+                    "after": true
+                  }
+                ],
+                "protected_scenarios": 4,
+                "contract_states": 8,
+                "contract_transitions": 24
+              }
+            ],
+            "analysis_ms": 11.457416,
+            "peak_rss_bytes": 40189952,
+            "peak_rss_growth_bytes": 475136
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [
+        [
+          "actions",
+          0,
+          "guard"
+        ]
+      ],
+      "minimal_status": "reported",
+      "missing": [],
+      "extra": [],
+      "strict_exact": true,
+      "within_frozen_path_family_exact": true,
+      "source_qualified": true,
+      "intervention_audits": [
+        {
+          "status": "verified",
+          "sites": [
+            [
+              "actions",
+              0,
+              "effects",
+              0,
+              "value"
+            ]
+          ],
+          "subsets": [
+            {
+              "indices": [],
+              "states": 2,
+              "attempts": 6,
+              "exercised": [
+                "light_pattern",
+                "light_playable",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "light_pattern"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0
+              ],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "light_pattern",
+                "light_playable",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": true,
+              "success": true
+            }
+          ]
+        },
+        {
+          "status": "verified",
+          "sites": [
+            [
+              "actions",
+              0,
+              "effects",
+              1,
+              "value"
+            ]
+          ],
+          "subsets": [
+            {
+              "indices": [],
+              "states": 2,
+              "attempts": 6,
+              "exercised": [
+                "light_pattern",
+                "light_playable",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "light_pattern"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0
+              ],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "light_pattern",
+                "light_playable",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": true,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "verified_minimal_sets": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ],
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "reported_sets_have_independent_evidence": true,
+      "independent_exact": true
+    },
+    {
+      "mode": "intent",
+      "id": "unrelated_cowrite",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 220.80779098905623,
+      "product": {
+        "model_digest": "6aa62a39fed47873f5c049107913a5f21f9fdfaab64ae409c13f4e0407515f46",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 4,
+        "transitions": 12,
+        "peak_rss_bytes": 40140800,
+        "supplied_goldens_pass": 3,
+        "findings": [
+          {
+            "target_id": "punch_notches_card",
+            "certainty": "CONFIRMED",
+            "basis": "intent",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "punch",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 1,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ]
+            ],
+            "minimal_sets": [
+              [
+                [
+                  "actions",
+                  0,
+                  "effects",
+                  1,
+                  "value"
+                ]
+              ]
+            ],
+            "candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                1,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "guard"
+              ]
+            ],
+            "complete": true,
+            "scope": "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed.",
+            "interventions_tested": 1,
+            "protected_checked": 3,
+            "interventions": [
+              {
+                "edits": [
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "effects",
+                      1,
+                      "value"
+                    ],
+                    "before": false,
+                    "after": true
+                  }
+                ],
+                "protected_scenarios": 4,
+                "contract_states": 8,
+                "contract_transitions": 24
+              }
+            ],
+            "analysis_ms": 13.736167,
+            "peak_rss_bytes": 40140800,
+            "peak_rss_growth_bytes": 409600
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [
+        [
+          "actions",
+          0,
+          "guard"
+        ]
+      ],
+      "minimal_status": "reported",
+      "missing": [],
+      "extra": [],
+      "strict_exact": true,
+      "within_frozen_path_family_exact": true,
+      "source_qualified": true,
+      "intervention_audits": [
+        {
+          "status": "verified",
+          "sites": [
+            [
+              "actions",
+              0,
+              "effects",
+              1,
+              "value"
+            ]
+          ],
+          "subsets": [
+            {
+              "indices": [],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "display_stays_visible",
+                "punch_notches_card",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "punch_notches_card"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0
+              ],
+              "states": 4,
+              "attempts": 12,
+              "exercised": [
+                "display_stays_visible",
+                "punch_notches_card",
+                "raising_marks_flag",
+                "read_flag_gate"
+              ],
+              "newly_vacuous": [],
+              "violated": [],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": true,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "verified_minimal_sets": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "reported_sets_have_independent_evidence": true,
+      "independent_exact": true
+    },
+    {
+      "mode": "intent",
+      "id": "overbroad_intervention",
+      "expected": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "worker_wall_ms": 206.0456249746494,
+      "product": {
+        "model_digest": "ec2716f97b658e847d0331675dace7e205903cd88cbf8b338f6d1728fbcfa7a1",
+        "status": "CONFIRMED",
+        "extent": "exhaustive",
+        "states": 8,
+        "transitions": 32,
+        "peak_rss_bytes": 40370176,
+        "supplied_goldens_pass": 4,
+        "findings": [
+          {
+            "target_id": "store_chipped_tile",
+            "certainty": "CONFIRMED",
+            "basis": "intent",
+            "moves": [
+              {
+                "actor": "seat",
+                "action": "chip",
+                "params": {}
+              },
+              {
+                "actor": "seat",
+                "action": "store",
+                "params": {}
+              }
+            ],
+            "first_violation_step": 2,
+            "product_replay": true,
+            "baseline_candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ]
+            ],
+            "minimal_sets": [
+              [
+                [
+                  "actions",
+                  0,
+                  "effects",
+                  0,
+                  "value"
+                ]
+              ]
+            ],
+            "candidates": [
+              [
+                "actions",
+                0,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                0,
+                "guard"
+              ],
+              [
+                "actions",
+                1,
+                "effects",
+                0,
+                "value"
+              ],
+              [
+                "actions",
+                1,
+                "guard"
+              ]
+            ],
+            "complete": true,
+            "scope": "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed.",
+            "interventions_tested": 3,
+            "protected_checked": 4,
+            "interventions": [
+              {
+                "edits": [
+                  {
+                    "path": [
+                      "actions",
+                      0,
+                      "effects",
+                      0,
+                      "value"
+                    ],
+                    "before": "not cracked",
+                    "after": true
+                  }
+                ],
+                "protected_scenarios": 13,
+                "contract_states": 16,
+                "contract_transitions": 64
+              }
+            ],
+            "analysis_ms": 11.67975,
+            "peak_rss_bytes": 40370176,
+            "peak_rss_growth_bytes": 540672
+          }
+        ]
+      },
+      "detected": true,
+      "independent_replay": true,
+      "exact_frozen_witness": true,
+      "candidate_covers_expected_locations": true,
+      "extra_candidate_locations": [
+        [
+          "actions",
+          0,
+          "guard"
+        ],
+        [
+          "actions",
+          1,
+          "effects",
+          0,
+          "value"
+        ],
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ],
+      "minimal_status": "reported",
+      "missing": [],
+      "extra": [],
+      "strict_exact": true,
+      "within_frozen_path_family_exact": true,
+      "source_qualified": true,
+      "intervention_audits": [
+        {
+          "status": "verified",
+          "sites": [
+            [
+              "actions",
+              0,
+              "effects",
+              0,
+              "value"
+            ]
+          ],
+          "subsets": [
+            {
+              "indices": [],
+              "states": 8,
+              "attempts": 32,
+              "exercised": [
+                "chip_remains_playable",
+                "raising_marks_flag",
+                "read_flag_gate",
+                "store_always_playable",
+                "store_chipped_tile"
+              ],
+              "newly_vacuous": [],
+              "violated": [
+                "store_chipped_tile"
+              ],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": false,
+              "success": false
+            },
+            {
+              "indices": [
+                0
+              ],
+              "states": 8,
+              "attempts": 32,
+              "exercised": [
+                "chip_remains_playable",
+                "raising_marks_flag",
+                "read_flag_gate",
+                "store_always_playable",
+                "store_chipped_tile"
+              ],
+              "newly_vacuous": [],
+              "violated": [],
+              "failed_protections": [],
+              "same_witness_obligation_satisfied": true,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "verified_minimal_sets": [
+        [
+          [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "reported_sets_have_independent_evidence": true,
+      "independent_exact": true
+    }
+  ],
+  "denominator": 16,
+  "counts": {
+    "detected": 16,
+    "independent_replay": 16,
+    "exact_frozen_witness": 16,
+    "candidate_covers_expected_locations": 16,
+    "strict_exact": 14,
+    "within_frozen_path_family_exact": 14,
+    "source_qualified": 14,
+    "reported_sets_have_independent_evidence": 14,
+    "independent_exact": 14,
+    "reported": 16
+  },
+  "costs": {
+    "worker_wall_ms": {
+      "n": 16,
+      "median": 210.24591651803348,
+      "p95": 259.7212080145255,
+      "max": 259.7212080145255
+    },
+    "worker_peak_rss_bytes": {
+      "n": 16,
+      "median": 40157184.0,
+      "p95": 40468480,
+      "max": 40468480
+    },
+    "demand_analysis_ms": {
+      "n": 16,
+      "median": 12.1395835,
+      "p95": 19.311459,
+      "max": 19.311459
+    },
+    "demand_peak_rss_bytes": {
+      "n": 16,
+      "median": 40157184.0,
+      "p95": 40468480,
+      "max": 40468480
+    },
+    "demand_peak_rss_growth_bytes": {
+      "n": 16,
+      "median": 450560.0,
+      "p95": 540672,
+      "max": 540672
+    }
+  },
+  "intervention_verdicts": {
+    "verified": 16
+  }
+}
