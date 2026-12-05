@@ -1,0 +1,48 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/rulebreak/verify/semantic_checks.py:3:1
+   |
+ 1 |   """Compile evidence independently from executable actions and evaluate atomic observations."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | from collections.abc import Callable
+ 6 | | from dataclasses import dataclass
+ 7 | | from typing import cast
+ 8 | |
+ 9 | | from rulebreak.dsl.expressions import Expr, Scalar
+10 | | from rulebreak.dsl.properties import PropertyBinder, PropertyError
+11 | | from rulebreak.dsl.schema import SetEffect
+12 | | from rulebreak.dsl.source import Path
+13 | | from rulebreak.engine import Engine, Move, State, Step
+14 | |
+15 | | from .board_types import Choice, Location, location, move_key, precise
+16 | | from .coverage_monitor import DutyObservations, observe_duties
+17 | | from .semantic_types import Basis, SemanticProperty, SemanticRequest, SemanticWitness
+   | |_____________________________________________________________________________________^
+help: Organize imports
+   |
+18 |
+   -
+19 | _EDGE_KINDS = {
+   |
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+  --> docs/optimization/2026-12-05/experiments/COVERAGE-03/evaluate.py:56:17
+   |
+54 |         if not matches:
+55 |             differences.append(
+56 |                 dict(metric=metric, case=case_key, actual=got, expected=want)
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+57 |             )
+   |
+help: Rewrite as a literal
+   |
+55 |             differences.append(
+   -                 dict(metric=metric, case=case_key, actual=got, expected=want)
+56 +                 {"metric": metric, "case": case_key, "actual": got, "expected": want}
+57 |             )
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 2 errors.
+[*] 1 fixable with `--fix` (1 unsafe fix available with `--fix --unsafe-fixes`).

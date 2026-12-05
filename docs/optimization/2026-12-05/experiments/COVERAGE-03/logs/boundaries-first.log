@@ -1,0 +1,64 @@
+FFF.                                                                     [100%]
+=================================== FAILURES ===================================
+____ test_report_with_candidate_pairs_roundtrips_through_a_parsed_document _____
+
+    def test_report_with_candidate_pairs_roundtrips_through_a_parsed_document():
+        prop = {"id": "allowed", "kind": "permission", "action": "go", "expect": True}
+        model = game([{"id":"go","effects":[{"set":"x","value":1}]}], actors=["p"])
+        result = verify_semantic(model, req(prop, dict(prop, id="same"), dict(prop, id="deny", expect=False)))
+        data = json.loads(result.model_dump_json())
+        assert data["contract_coverage"]["static"]["duplicate_candidates"] == [["allowed","same"]]
+>       assert SemanticResult.model_validate(data) == result
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 3 validation errors for SemanticResult
+E       contract_coverage.static.duplicate_candidates.0
+E         Input should be a valid tuple [type=tuple_type, input_value=['allowed', 'same'], input_type=list]
+E           For further information visit https://errors.pydantic.dev/2.14/v/tuple_type
+E       contract_coverage.static.conflict_candidates.0
+E         Input should be a valid tuple [type=tuple_type, input_value=['allowed', 'deny'], input_type=list]
+E           For further information visit https://errors.pydantic.dev/2.14/v/tuple_type
+E       contract_coverage.static.conflict_candidates.1
+E         Input should be a valid tuple [type=tuple_type, input_value=['deny', 'same'], input_type=list]
+E           For further information visit https://errors.pydantic.dev/2.14/v/tuple_type
+
+tests/test_contract_coverage_boundaries.py:16: ValidationError
+_________ test_observed_pre_state_of_disabled_move_and_depth_frontier __________
+
+    def test_observed_pre_state_of_disabled_move_and_depth_frontier():
+        model = game([
+            {"id":"step","guard":"x == 0","effects":[{"set":"x","value":1}]},
+            {"id":"locked","guard":False,"effects":[{"set":"x","value":2}]},
+        ], actors=["p"])
+        duty = {"id":"if_moved","kind":"transition","action":"locked","when":"pre_x == 1","expect":"post_x == 2"}
+        for depth, status in ((1,"not_reached_within_bounds"),(4,"vacuous")):
+            row = verify_semantic(model, req(duty, bounds={"depth":depth})).contract_coverage.dynamic["if_moved"]
+>           assert row.related_state_reached
+E           AssertionError: assert False
+E            +  where False = DynamicDuty(status='not_reached_within_bounds', opportunities=0, antecedent_true=0, applications=0, checks=0, violations=0, executed_actions=[], checked_actions=[], checked_variables=[], related_state_reached=False).related_state_reached
+
+tests/test_contract_coverage_boundaries.py:27: AssertionError
+_________ test_postcondition_on_prior_state_constrains_occurrence_only _________
+
+    def test_postcondition_on_prior_state_constrains_occurrence_only():
+        model = game([{"id":"go","effects":[{"set":"x","value":1}]}], actors=["p"])
+        duty = {"id":"ready","kind":"transition","action":"go","expect":"pre_x == 0"}
+        report = verify_semantic(model, req(duty)).contract_coverage
+        assert report.dynamic["ready"].status == "violated"
+>       assert report.verified_actions == ["go"]
+E       AssertionError: assert [] == ['go']
+E
+E         Right contains one more item: 'go'
+E         Use -v to get more diff
+
+tests/test_contract_coverage_boundaries.py:37: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  <repo>/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_contract_coverage_boundaries.py::test_report_with_candidate_pairs_roundtrips_through_a_parsed_document
+FAILED tests/test_contract_coverage_boundaries.py::test_observed_pre_state_of_disabled_move_and_depth_frontier
+FAILED tests/test_contract_coverage_boundaries.py::test_postcondition_on_prior_state_constrains_occurrence_only
+3 failed, 1 passed, 1 warning in 0.34s

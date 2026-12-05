@@ -12,8 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT / "benchmarks/v2"))
-from inputs import payloads
-from run import worker
+from run import payloads, worker
 
 
 def summary(values):

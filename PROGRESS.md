@@ -299,3 +299,7 @@ Ubuntu의 예제 전환 회귀를 실제 요청 지연으로 재현해 고쳤다
 ## C 모드의 마감 직전 계약 경고 · 2026-12-05
 
 `feature/c-state-observations`의 기준 `5bad20a`에서 첫 필수 권한 위반까지 346개의 보조 전이를 임시 보관하는 비용을 분리했다. 수정 `3887749`는 기존 증거를 보관한 뒤 같은 마감 안에서 완료된 전이만 다시 계산한다. 8ms의 명시/집중 적중은 기준 148/25회, 수정 159/157회(각 192회)였다. 공개 기존 판정 668/668, 집중 99/107, 개발 밖 37/43을 보존했다. 집중 worker P95는 253.0→298.5ms였다. 수정판의 후보 포함을 권고하며 신규 게임은 봉인 상태다. [방법·범위·비용·판정](docs/optimization/C_STATE_DEADLINE.md) · [새 측정기·원본 로그](docs/evidence/c-deadline/)
+
+## 2026-12-05 · Phase 3 설계 계약 커버리지
+
+Phase 0에서 분기한 전용 브랜치의 제품 `b2bd696`에서 B 분석·API·CLI·Studio에 계약 커버리지를 연결했다. 공식 채점 506/506 일치, 기존 B 적중 28/107을 보존했다. [구현 접점과 통합 시 확인 사항](docs/optimization/2026-12-05/experiments/COVERAGE-03/PHASE_3_INTEGRATION.md) · [독립 전수표와 비용](docs/optimization/2026-12-05/experiments/COVERAGE-03/RESULTS.md)

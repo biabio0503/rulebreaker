@@ -1,0 +1,533 @@
+running sdist
+running egg_info
+creating backend/rulebreak.egg-info
+writing backend/rulebreak.egg-info/PKG-INFO
+writing dependency_links to backend/rulebreak.egg-info/dependency_links.txt
+writing requirements to backend/rulebreak.egg-info/requires.txt
+writing top-level names to backend/rulebreak.egg-info/top_level.txt
+writing manifest file 'backend/rulebreak.egg-info/SOURCES.txt'
+reading manifest file 'backend/rulebreak.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+adding license file 'THIRD_PARTY_NOTICES.md'
+adding license file 'REFERENCES.md'
+writing manifest file 'backend/rulebreak.egg-info/SOURCES.txt'
+running check
+creating rulebreak-0.1.0
+creating rulebreak-0.1.0/backend/rulebreak
+creating rulebreak-0.1.0/backend/rulebreak.egg-info
+creating rulebreak-0.1.0/backend/rulebreak/api
+creating rulebreak-0.1.0/backend/rulebreak/blame
+creating rulebreak-0.1.0/backend/rulebreak/drafts
+creating rulebreak-0.1.0/backend/rulebreak/dsl
+creating rulebreak-0.1.0/backend/rulebreak/engine
+creating rulebreak-0.1.0/backend/rulebreak/graph
+creating rulebreak-0.1.0/backend/rulebreak/patch
+creating rulebreak-0.1.0/backend/rulebreak/report
+creating rulebreak-0.1.0/backend/rulebreak/search
+creating rulebreak-0.1.0/backend/rulebreak/storage
+creating rulebreak-0.1.0/backend/rulebreak/verify
+creating rulebreak-0.1.0/backend/rulebreak/worker
+creating rulebreak-0.1.0/examples/club-attendance
+creating rulebreak-0.1.0/examples/connect-four-endgame
+creating rulebreak-0.1.0/examples/quest-receipt
+creating rulebreak-0.1.0/examples/volunteer-points
+creating rulebreak-0.1.0/tests
+copying files to rulebreak-0.1.0...
+copying LICENSE -> rulebreak-0.1.0
+copying README.md -> rulebreak-0.1.0
+copying REFERENCES.md -> rulebreak-0.1.0
+copying THIRD_PARTY_NOTICES.md -> rulebreak-0.1.0
+copying pyproject.toml -> rulebreak-0.1.0
+copying backend/rulebreak/__init__.py -> rulebreak-0.1.0/backend/rulebreak
+copying backend/rulebreak.egg-info/PKG-INFO -> rulebreak-0.1.0/backend/rulebreak.egg-info
+copying backend/rulebreak.egg-info/SOURCES.txt -> rulebreak-0.1.0/backend/rulebreak.egg-info
+copying backend/rulebreak.egg-info/dependency_links.txt -> rulebreak-0.1.0/backend/rulebreak.egg-info
+copying backend/rulebreak.egg-info/requires.txt -> rulebreak-0.1.0/backend/rulebreak.egg-info
+copying backend/rulebreak.egg-info/top_level.txt -> rulebreak-0.1.0/backend/rulebreak.egg-info
+copying backend/rulebreak/api/__init__.py -> rulebreak-0.1.0/backend/rulebreak/api
+copying backend/rulebreak/api/analysis.py -> rulebreak-0.1.0/backend/rulebreak/api
+copying backend/rulebreak/api/board.py -> rulebreak-0.1.0/backend/rulebreak/api
+copying backend/rulebreak/api/detection_result.py -> rulebreak-0.1.0/backend/rulebreak/api
+copying backend/rulebreak/api/drafts.py -> rulebreak-0.1.0/backend/rulebreak/api
+copying backend/rulebreak/api/examples.py -> rulebreak-0.1.0/backend/rulebreak/api
+copying backend/rulebreak/api/expressions.py -> rulebreak-0.1.0/backend/rulebreak/api
+copying backend/rulebreak/api/main.py -> rulebreak-0.1.0/backend/rulebreak/api
+copying backend/rulebreak/api/models.py -> rulebreak-0.1.0/backend/rulebreak/api
+copying backend/rulebreak/api/reports.py -> rulebreak-0.1.0/backend/rulebreak/api
+copying backend/rulebreak/api/security.py -> rulebreak-0.1.0/backend/rulebreak/api
+copying backend/rulebreak/api/semantic.py -> rulebreak-0.1.0/backend/rulebreak/api
+copying backend/rulebreak/api/wire.py -> rulebreak-0.1.0/backend/rulebreak/api
+copying backend/rulebreak/blame/__init__.py -> rulebreak-0.1.0/backend/rulebreak/blame
+copying backend/rulebreak/blame/invariant.py -> rulebreak-0.1.0/backend/rulebreak/blame
+copying backend/rulebreak/blame/replay.py -> rulebreak-0.1.0/backend/rulebreak/blame
+copying backend/rulebreak/drafts/__init__.py -> rulebreak-0.1.0/backend/rulebreak/drafts
+copying backend/rulebreak/drafts/board.py -> rulebreak-0.1.0/backend/rulebreak/drafts
+copying backend/rulebreak/drafts/board_conditions.py -> rulebreak-0.1.0/backend/rulebreak/drafts
+copying backend/rulebreak/drafts/board_counter.py -> rulebreak-0.1.0/backend/rulebreak/drafts
+copying backend/rulebreak/drafts/board_fragments.py -> rulebreak-0.1.0/backend/rulebreak/drafts
+copying backend/rulebreak/drafts/board_grounding.py -> rulebreak-0.1.0/backend/rulebreak/drafts
+copying backend/rulebreak/drafts/board_language.py -> rulebreak-0.1.0/backend/rulebreak/drafts
+copying backend/rulebreak/drafts/board_model.py -> rulebreak-0.1.0/backend/rulebreak/drafts
+copying backend/rulebreak/drafts/local.py -> rulebreak-0.1.0/backend/rulebreak/drafts
+copying backend/rulebreak/drafts/structured_board.py -> rulebreak-0.1.0/backend/rulebreak/drafts
+copying backend/rulebreak/drafts/templates.py -> rulebreak-0.1.0/backend/rulebreak/drafts
+copying backend/rulebreak/dsl/__init__.py -> rulebreak-0.1.0/backend/rulebreak/dsl
+copying backend/rulebreak/dsl/compiler.py -> rulebreak-0.1.0/backend/rulebreak/dsl
+copying backend/rulebreak/dsl/expressions.py -> rulebreak-0.1.0/backend/rulebreak/dsl
+copying backend/rulebreak/dsl/invariant_domains.py -> rulebreak-0.1.0/backend/rulebreak/dsl
+copying backend/rulebreak/dsl/properties.py -> rulebreak-0.1.0/backend/rulebreak/dsl
+copying backend/rulebreak/dsl/schema.py -> rulebreak-0.1.0/backend/rulebreak/dsl
+copying backend/rulebreak/dsl/source.py -> rulebreak-0.1.0/backend/rulebreak/dsl
+copying backend/rulebreak/engine/__init__.py -> rulebreak-0.1.0/backend/rulebreak/engine
+copying backend/rulebreak/engine/transitions.py -> rulebreak-0.1.0/backend/rulebreak/engine
+copying backend/rulebreak/engine/types.py -> rulebreak-0.1.0/backend/rulebreak/engine
+copying backend/rulebreak/graph/__init__.py -> rulebreak-0.1.0/backend/rulebreak/graph
+copying backend/rulebreak/graph/contract_coverage.py -> rulebreak-0.1.0/backend/rulebreak/graph
+copying backend/rulebreak/graph/dependencies.py -> rulebreak-0.1.0/backend/rulebreak/graph
+copying backend/rulebreak/patch/__init__.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/patch/board.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/patch/compared.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/patch/intent.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/patch/invariants.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/patch/mutations.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/patch/scenarios.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/patch/semantic_contract.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/patch/semantic_edits.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/patch/semantic_invariants.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/patch/semantic_outcomes.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/patch/semantic_outputs.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/patch/semantic_preservation.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/patch/semantic_setup.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/patch/semantic_setup_play.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/patch/semantic_v2.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/patch/synthesis.py -> rulebreak-0.1.0/backend/rulebreak/patch
+copying backend/rulebreak/report/__init__.py -> rulebreak-0.1.0/backend/rulebreak/report
+copying backend/rulebreak/report/contract.py -> rulebreak-0.1.0/backend/rulebreak/report
+copying backend/rulebreak/report/export.py -> rulebreak-0.1.0/backend/rulebreak/report
+copying backend/rulebreak/search/__init__.py -> rulebreak-0.1.0/backend/rulebreak/search
+copying backend/rulebreak/search/hunt.py -> rulebreak-0.1.0/backend/rulebreak/search
+copying backend/rulebreak/search/progress.py -> rulebreak-0.1.0/backend/rulebreak/search
+copying backend/rulebreak/storage/__init__.py -> rulebreak-0.1.0/backend/rulebreak/storage
+copying backend/rulebreak/storage/store.py -> rulebreak-0.1.0/backend/rulebreak/storage
+copying backend/rulebreak/verify/__init__.py -> rulebreak-0.1.0/backend/rulebreak/verify
+copying backend/rulebreak/verify/__main__.py -> rulebreak-0.1.0/backend/rulebreak/verify
+copying backend/rulebreak/verify/board.py -> rulebreak-0.1.0/backend/rulebreak/verify
+copying backend/rulebreak/verify/board_intent.py -> rulebreak-0.1.0/backend/rulebreak/verify
+copying backend/rulebreak/verify/board_types.py -> rulebreak-0.1.0/backend/rulebreak/verify
+copying backend/rulebreak/verify/contract_coverage.py -> rulebreak-0.1.0/backend/rulebreak/verify
+copying backend/rulebreak/verify/coverage_monitor.py -> rulebreak-0.1.0/backend/rulebreak/verify
+copying backend/rulebreak/verify/coverage_types.py -> rulebreak-0.1.0/backend/rulebreak/verify
+copying backend/rulebreak/verify/finish.py -> rulebreak-0.1.0/backend/rulebreak/verify
+copying backend/rulebreak/verify/regression.py -> rulebreak-0.1.0/backend/rulebreak/verify
+copying backend/rulebreak/verify/semantic_causes.py -> rulebreak-0.1.0/backend/rulebreak/verify
+copying backend/rulebreak/verify/semantic_checks.py -> rulebreak-0.1.0/backend/rulebreak/verify
+copying backend/rulebreak/verify/semantic_graph.py -> rulebreak-0.1.0/backend/rulebreak/verify
+copying backend/rulebreak/verify/semantic_types.py -> rulebreak-0.1.0/backend/rulebreak/verify
+copying backend/rulebreak/verify/semantic_v2.py -> rulebreak-0.1.0/backend/rulebreak/verify
+copying backend/rulebreak/verify/witness_timing.py -> rulebreak-0.1.0/backend/rulebreak/verify
+copying backend/rulebreak/worker/__init__.py -> rulebreak-0.1.0/backend/rulebreak/worker
+copying backend/rulebreak/worker/manager.py -> rulebreak-0.1.0/backend/rulebreak/worker
+copying examples/club-attendance/contract.json -> rulebreak-0.1.0/examples/club-attendance
+copying examples/club-attendance/model.yaml -> rulebreak-0.1.0/examples/club-attendance
+copying examples/connect-four-endgame/contract.json -> rulebreak-0.1.0/examples/connect-four-endgame
+copying examples/connect-four-endgame/model.yaml -> rulebreak-0.1.0/examples/connect-four-endgame
+copying examples/quest-receipt/contract.json -> rulebreak-0.1.0/examples/quest-receipt
+copying examples/quest-receipt/model.yaml -> rulebreak-0.1.0/examples/quest-receipt
+copying examples/volunteer-points/contract.json -> rulebreak-0.1.0/examples/volunteer-points
+copying examples/volunteer-points/model.yaml -> rulebreak-0.1.0/examples/volunteer-points
+copying tests/test_analysis_api.py -> rulebreak-0.1.0/tests
+copying tests/test_blame.py -> rulebreak-0.1.0/tests
+copying tests/test_board_api.py -> rulebreak-0.1.0/tests
+copying tests/test_board_binding_comparison.py -> rulebreak-0.1.0/tests
+copying tests/test_board_blame.py -> rulebreak-0.1.0/tests
+copying tests/test_board_language.py -> rulebreak-0.1.0/tests
+copying tests/test_board_repair.py -> rulebreak-0.1.0/tests
+copying tests/test_board_verification.py -> rulebreak-0.1.0/tests
+copying tests/test_board_verification_temporal.py -> rulebreak-0.1.0/tests
+copying tests/test_compiler_review.py -> rulebreak-0.1.0/tests
+copying tests/test_connect_four_endgame.py -> rulebreak-0.1.0/tests
+copying tests/test_contract_coverage_boundaries.py -> rulebreak-0.1.0/tests
+copying tests/test_contract_coverage_cli.py -> rulebreak-0.1.0/tests
+copying tests/test_contract_monitor.py -> rulebreak-0.1.0/tests
+copying tests/test_contract_static.py -> rulebreak-0.1.0/tests
+copying tests/test_counter_draft.py -> rulebreak-0.1.0/tests
+copying tests/test_draft.py -> rulebreak-0.1.0/tests
+copying tests/test_draft_integrity.py -> rulebreak-0.1.0/tests
+copying tests/test_dsl.py -> rulebreak-0.1.0/tests
+copying tests/test_engine.py -> rulebreak-0.1.0/tests
+copying tests/test_engine_oracle.py -> rulebreak-0.1.0/tests
+copying tests/test_enum_labels.py -> rulebreak-0.1.0/tests
+copying tests/test_examples.py -> rulebreak-0.1.0/tests
+copying tests/test_expressions.py -> rulebreak-0.1.0/tests
+copying tests/test_finish.py -> rulebreak-0.1.0/tests
+copying tests/test_game_setup_outcomes.py -> rulebreak-0.1.0/tests
+copying tests/test_graph.py -> rulebreak-0.1.0/tests
+copying tests/test_grounded_prose.py -> rulebreak-0.1.0/tests
+copying tests/test_interpretations.py -> rulebreak-0.1.0/tests
+copying tests/test_jobs.py -> rulebreak-0.1.0/tests
+copying tests/test_license_policy.py -> rulebreak-0.1.0/tests
+copying tests/test_local_model.py -> rulebreak-0.1.0/tests
+copying tests/test_ollama_board.py -> rulebreak-0.1.0/tests
+copying tests/test_parallel_contract.py -> rulebreak-0.1.0/tests
+copying tests/test_pareto.py -> rulebreak-0.1.0/tests
+copying tests/test_patch.py -> rulebreak-0.1.0/tests
+copying tests/test_product_api_scope.py -> rulebreak-0.1.0/tests
+copying tests/test_quality_review.py -> rulebreak-0.1.0/tests
+copying tests/test_report.py -> rulebreak-0.1.0/tests
+copying tests/test_schema.py -> rulebreak-0.1.0/tests
+copying tests/test_search.py -> rulebreak-0.1.0/tests
+copying tests/test_search_oracle.py -> rulebreak-0.1.0/tests
+copying tests/test_semantic_api.py -> rulebreak-0.1.0/tests
+copying tests/test_semantic_independent_causes.py -> rulebreak-0.1.0/tests
+copying tests/test_semantic_initial_repair.py -> rulebreak-0.1.0/tests
+copying tests/test_semantic_outcome_repair.py -> rulebreak-0.1.0/tests
+copying tests/test_semantic_precision.py -> rulebreak-0.1.0/tests
+copying tests/test_semantic_progress_evidence.py -> rulebreak-0.1.0/tests
+copying tests/test_semantic_recall.py -> rulebreak-0.1.0/tests
+copying tests/test_semantic_repair.py -> rulebreak-0.1.0/tests
+copying tests/test_semantic_repair_choices.py -> rulebreak-0.1.0/tests
+copying tests/test_semantic_static_choices.py -> rulebreak-0.1.0/tests
+copying tests/test_semantic_v2.py -> rulebreak-0.1.0/tests
+copying tests/test_semantic_v2_boundaries.py -> rulebreak-0.1.0/tests
+copying tests/test_semantic_v2_preservation_audit.py -> rulebreak-0.1.0/tests
+copying tests/test_structured_authoring.py -> rulebreak-0.1.0/tests
+copying tests/test_toolchain.py -> rulebreak-0.1.0/tests
+copying tests/test_v1_witness_selection.py -> rulebreak-0.1.0/tests
+copying tests/test_verify.py -> rulebreak-0.1.0/tests
+copying tests/test_versions.py -> rulebreak-0.1.0/tests
+copying tests/test_witness_attribution.py -> rulebreak-0.1.0/tests
+copying backend/rulebreak.egg-info/SOURCES.txt -> rulebreak-0.1.0/backend/rulebreak.egg-info
+Writing rulebreak-0.1.0/setup.cfg
+Creating tar archive
+removing 'rulebreak-0.1.0' (and everything under it)
+running bdist_wheel
+running build
+running build_py
+creating build/lib/rulebreak
+copying backend/rulebreak/__init__.py -> build/lib/rulebreak
+creating build/lib/rulebreak/verify
+copying backend/rulebreak/verify/coverage_monitor.py -> build/lib/rulebreak/verify
+copying backend/rulebreak/verify/semantic_checks.py -> build/lib/rulebreak/verify
+copying backend/rulebreak/verify/board.py -> build/lib/rulebreak/verify
+copying backend/rulebreak/verify/regression.py -> build/lib/rulebreak/verify
+copying backend/rulebreak/verify/semantic_causes.py -> build/lib/rulebreak/verify
+copying backend/rulebreak/verify/witness_timing.py -> build/lib/rulebreak/verify
+copying backend/rulebreak/verify/board_types.py -> build/lib/rulebreak/verify
+copying backend/rulebreak/verify/__init__.py -> build/lib/rulebreak/verify
+copying backend/rulebreak/verify/semantic_v2.py -> build/lib/rulebreak/verify
+copying backend/rulebreak/verify/semantic_graph.py -> build/lib/rulebreak/verify
+copying backend/rulebreak/verify/coverage_types.py -> build/lib/rulebreak/verify
+copying backend/rulebreak/verify/semantic_types.py -> build/lib/rulebreak/verify
+copying backend/rulebreak/verify/board_intent.py -> build/lib/rulebreak/verify
+copying backend/rulebreak/verify/__main__.py -> build/lib/rulebreak/verify
+copying backend/rulebreak/verify/finish.py -> build/lib/rulebreak/verify
+copying backend/rulebreak/verify/contract_coverage.py -> build/lib/rulebreak/verify
+creating build/lib/rulebreak/drafts
+copying backend/rulebreak/drafts/board_counter.py -> build/lib/rulebreak/drafts
+copying backend/rulebreak/drafts/board.py -> build/lib/rulebreak/drafts
+copying backend/rulebreak/drafts/board_fragments.py -> build/lib/rulebreak/drafts
+copying backend/rulebreak/drafts/local.py -> build/lib/rulebreak/drafts
+copying backend/rulebreak/drafts/board_grounding.py -> build/lib/rulebreak/drafts
+copying backend/rulebreak/drafts/__init__.py -> build/lib/rulebreak/drafts
+copying backend/rulebreak/drafts/templates.py -> build/lib/rulebreak/drafts
+copying backend/rulebreak/drafts/board_model.py -> build/lib/rulebreak/drafts
+copying backend/rulebreak/drafts/structured_board.py -> build/lib/rulebreak/drafts
+copying backend/rulebreak/drafts/board_conditions.py -> build/lib/rulebreak/drafts
+copying backend/rulebreak/drafts/board_language.py -> build/lib/rulebreak/drafts
+creating build/lib/rulebreak/graph
+copying backend/rulebreak/graph/__init__.py -> build/lib/rulebreak/graph
+copying backend/rulebreak/graph/dependencies.py -> build/lib/rulebreak/graph
+copying backend/rulebreak/graph/contract_coverage.py -> build/lib/rulebreak/graph
+creating build/lib/rulebreak/storage
+copying backend/rulebreak/storage/store.py -> build/lib/rulebreak/storage
+copying backend/rulebreak/storage/__init__.py -> build/lib/rulebreak/storage
+creating build/lib/rulebreak/search
+copying backend/rulebreak/search/__init__.py -> build/lib/rulebreak/search
+copying backend/rulebreak/search/hunt.py -> build/lib/rulebreak/search
+copying backend/rulebreak/search/progress.py -> build/lib/rulebreak/search
+creating build/lib/rulebreak/patch
+copying backend/rulebreak/patch/semantic_outputs.py -> build/lib/rulebreak/patch
+copying backend/rulebreak/patch/intent.py -> build/lib/rulebreak/patch
+copying backend/rulebreak/patch/scenarios.py -> build/lib/rulebreak/patch
+copying backend/rulebreak/patch/semantic_preservation.py -> build/lib/rulebreak/patch
+copying backend/rulebreak/patch/board.py -> build/lib/rulebreak/patch
+copying backend/rulebreak/patch/semantic_setup.py -> build/lib/rulebreak/patch
+copying backend/rulebreak/patch/mutations.py -> build/lib/rulebreak/patch
+copying backend/rulebreak/patch/semantic_edits.py -> build/lib/rulebreak/patch
+copying backend/rulebreak/patch/__init__.py -> build/lib/rulebreak/patch
+copying backend/rulebreak/patch/semantic_v2.py -> build/lib/rulebreak/patch
+copying backend/rulebreak/patch/semantic_invariants.py -> build/lib/rulebreak/patch
+copying backend/rulebreak/patch/semantic_contract.py -> build/lib/rulebreak/patch
+copying backend/rulebreak/patch/semantic_setup_play.py -> build/lib/rulebreak/patch
+copying backend/rulebreak/patch/compared.py -> build/lib/rulebreak/patch
+copying backend/rulebreak/patch/semantic_outcomes.py -> build/lib/rulebreak/patch
+copying backend/rulebreak/patch/invariants.py -> build/lib/rulebreak/patch
+copying backend/rulebreak/patch/synthesis.py -> build/lib/rulebreak/patch
+creating build/lib/rulebreak/blame
+copying backend/rulebreak/blame/__init__.py -> build/lib/rulebreak/blame
+copying backend/rulebreak/blame/replay.py -> build/lib/rulebreak/blame
+copying backend/rulebreak/blame/invariant.py -> build/lib/rulebreak/blame
+creating build/lib/rulebreak/api
+copying backend/rulebreak/api/detection_result.py -> build/lib/rulebreak/api
+copying backend/rulebreak/api/board.py -> build/lib/rulebreak/api
+copying backend/rulebreak/api/semantic.py -> build/lib/rulebreak/api
+copying backend/rulebreak/api/analysis.py -> build/lib/rulebreak/api
+copying backend/rulebreak/api/models.py -> build/lib/rulebreak/api
+copying backend/rulebreak/api/security.py -> build/lib/rulebreak/api
+copying backend/rulebreak/api/expressions.py -> build/lib/rulebreak/api
+copying backend/rulebreak/api/__init__.py -> build/lib/rulebreak/api
+copying backend/rulebreak/api/wire.py -> build/lib/rulebreak/api
+copying backend/rulebreak/api/drafts.py -> build/lib/rulebreak/api
+copying backend/rulebreak/api/examples.py -> build/lib/rulebreak/api
+copying backend/rulebreak/api/reports.py -> build/lib/rulebreak/api
+copying backend/rulebreak/api/main.py -> build/lib/rulebreak/api
+creating build/lib/rulebreak/report
+copying backend/rulebreak/report/__init__.py -> build/lib/rulebreak/report
+copying backend/rulebreak/report/export.py -> build/lib/rulebreak/report
+copying backend/rulebreak/report/contract.py -> build/lib/rulebreak/report
+creating build/lib/rulebreak/worker
+copying backend/rulebreak/worker/__init__.py -> build/lib/rulebreak/worker
+copying backend/rulebreak/worker/manager.py -> build/lib/rulebreak/worker
+creating build/lib/rulebreak/engine
+copying backend/rulebreak/engine/__init__.py -> build/lib/rulebreak/engine
+copying backend/rulebreak/engine/types.py -> build/lib/rulebreak/engine
+copying backend/rulebreak/engine/transitions.py -> build/lib/rulebreak/engine
+creating build/lib/rulebreak/dsl
+copying backend/rulebreak/dsl/compiler.py -> build/lib/rulebreak/dsl
+copying backend/rulebreak/dsl/properties.py -> build/lib/rulebreak/dsl
+copying backend/rulebreak/dsl/expressions.py -> build/lib/rulebreak/dsl
+copying backend/rulebreak/dsl/__init__.py -> build/lib/rulebreak/dsl
+copying backend/rulebreak/dsl/invariant_domains.py -> build/lib/rulebreak/dsl
+copying backend/rulebreak/dsl/source.py -> build/lib/rulebreak/dsl
+copying backend/rulebreak/dsl/schema.py -> build/lib/rulebreak/dsl
+running egg_info
+writing backend/rulebreak.egg-info/PKG-INFO
+writing dependency_links to backend/rulebreak.egg-info/dependency_links.txt
+writing requirements to backend/rulebreak.egg-info/requires.txt
+writing top-level names to backend/rulebreak.egg-info/top_level.txt
+reading manifest file 'backend/rulebreak.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+adding license file 'THIRD_PARTY_NOTICES.md'
+adding license file 'REFERENCES.md'
+writing manifest file 'backend/rulebreak.egg-info/SOURCES.txt'
+installing to build/bdist.macosx-11.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-11.0-arm64/wheel
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak/verify
+copying build/lib/rulebreak/verify/coverage_monitor.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/verify
+copying build/lib/rulebreak/verify/semantic_checks.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/verify
+copying build/lib/rulebreak/verify/board.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/verify
+copying build/lib/rulebreak/verify/regression.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/verify
+copying build/lib/rulebreak/verify/semantic_causes.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/verify
+copying build/lib/rulebreak/verify/witness_timing.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/verify
+copying build/lib/rulebreak/verify/board_types.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/verify
+copying build/lib/rulebreak/verify/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/verify
+copying build/lib/rulebreak/verify/semantic_v2.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/verify
+copying build/lib/rulebreak/verify/semantic_graph.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/verify
+copying build/lib/rulebreak/verify/coverage_types.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/verify
+copying build/lib/rulebreak/verify/semantic_types.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/verify
+copying build/lib/rulebreak/verify/board_intent.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/verify
+copying build/lib/rulebreak/verify/__main__.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/verify
+copying build/lib/rulebreak/verify/finish.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/verify
+copying build/lib/rulebreak/verify/contract_coverage.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/verify
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak/drafts
+copying build/lib/rulebreak/drafts/board_counter.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/drafts
+copying build/lib/rulebreak/drafts/board.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/drafts
+copying build/lib/rulebreak/drafts/board_fragments.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/drafts
+copying build/lib/rulebreak/drafts/local.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/drafts
+copying build/lib/rulebreak/drafts/board_grounding.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/drafts
+copying build/lib/rulebreak/drafts/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/drafts
+copying build/lib/rulebreak/drafts/templates.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/drafts
+copying build/lib/rulebreak/drafts/board_model.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/drafts
+copying build/lib/rulebreak/drafts/structured_board.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/drafts
+copying build/lib/rulebreak/drafts/board_conditions.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/drafts
+copying build/lib/rulebreak/drafts/board_language.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/drafts
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak/graph
+copying build/lib/rulebreak/graph/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/graph
+copying build/lib/rulebreak/graph/dependencies.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/graph
+copying build/lib/rulebreak/graph/contract_coverage.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/graph
+copying build/lib/rulebreak/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak/storage
+copying build/lib/rulebreak/storage/store.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/storage
+copying build/lib/rulebreak/storage/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/storage
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak/search
+copying build/lib/rulebreak/search/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/search
+copying build/lib/rulebreak/search/hunt.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/search
+copying build/lib/rulebreak/search/progress.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/search
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak/patch
+copying build/lib/rulebreak/patch/semantic_outputs.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+copying build/lib/rulebreak/patch/intent.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+copying build/lib/rulebreak/patch/scenarios.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+copying build/lib/rulebreak/patch/semantic_preservation.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+copying build/lib/rulebreak/patch/board.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+copying build/lib/rulebreak/patch/semantic_setup.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+copying build/lib/rulebreak/patch/mutations.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+copying build/lib/rulebreak/patch/semantic_edits.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+copying build/lib/rulebreak/patch/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+copying build/lib/rulebreak/patch/semantic_v2.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+copying build/lib/rulebreak/patch/semantic_invariants.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+copying build/lib/rulebreak/patch/semantic_contract.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+copying build/lib/rulebreak/patch/semantic_setup_play.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+copying build/lib/rulebreak/patch/compared.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+copying build/lib/rulebreak/patch/semantic_outcomes.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+copying build/lib/rulebreak/patch/invariants.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+copying build/lib/rulebreak/patch/synthesis.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/patch
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak/blame
+copying build/lib/rulebreak/blame/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/blame
+copying build/lib/rulebreak/blame/replay.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/blame
+copying build/lib/rulebreak/blame/invariant.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/blame
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak/api
+copying build/lib/rulebreak/api/detection_result.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/api
+copying build/lib/rulebreak/api/board.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/api
+copying build/lib/rulebreak/api/semantic.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/api
+copying build/lib/rulebreak/api/analysis.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/api
+copying build/lib/rulebreak/api/models.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/api
+copying build/lib/rulebreak/api/security.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/api
+copying build/lib/rulebreak/api/expressions.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/api
+copying build/lib/rulebreak/api/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/api
+copying build/lib/rulebreak/api/wire.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/api
+copying build/lib/rulebreak/api/drafts.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/api
+copying build/lib/rulebreak/api/examples.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/api
+copying build/lib/rulebreak/api/reports.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/api
+copying build/lib/rulebreak/api/main.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/api
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak/report
+copying build/lib/rulebreak/report/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/report
+copying build/lib/rulebreak/report/export.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/report
+copying build/lib/rulebreak/report/contract.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/report
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak/worker
+copying build/lib/rulebreak/worker/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/worker
+copying build/lib/rulebreak/worker/manager.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/worker
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak/engine
+copying build/lib/rulebreak/engine/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/engine
+copying build/lib/rulebreak/engine/types.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/engine
+copying build/lib/rulebreak/engine/transitions.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/engine
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak/dsl
+copying build/lib/rulebreak/dsl/compiler.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/dsl
+copying build/lib/rulebreak/dsl/properties.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/dsl
+copying build/lib/rulebreak/dsl/expressions.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/dsl
+copying build/lib/rulebreak/dsl/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/dsl
+copying build/lib/rulebreak/dsl/invariant_domains.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/dsl
+copying build/lib/rulebreak/dsl/source.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/dsl
+copying build/lib/rulebreak/dsl/schema.py -> build/bdist.macosx-11.0-arm64/wheel/./rulebreak/dsl
+running install_data
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak-0.1.0.data/data
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak-0.1.0.data/data/share/rulebreak/examples/connect-four-endgame
+copying examples/connect-four-endgame/model.yaml -> build/bdist.macosx-11.0-arm64/wheel/rulebreak-0.1.0.data/data/share/rulebreak/examples/connect-four-endgame
+copying examples/connect-four-endgame/contract.json -> build/bdist.macosx-11.0-arm64/wheel/rulebreak-0.1.0.data/data/share/rulebreak/examples/connect-four-endgame
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak-0.1.0.data/data/share/rulebreak/examples/club-attendance
+copying examples/club-attendance/model.yaml -> build/bdist.macosx-11.0-arm64/wheel/rulebreak-0.1.0.data/data/share/rulebreak/examples/club-attendance
+copying examples/club-attendance/contract.json -> build/bdist.macosx-11.0-arm64/wheel/rulebreak-0.1.0.data/data/share/rulebreak/examples/club-attendance
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak-0.1.0.data/data/share/rulebreak/examples/quest-receipt
+copying examples/quest-receipt/model.yaml -> build/bdist.macosx-11.0-arm64/wheel/rulebreak-0.1.0.data/data/share/rulebreak/examples/quest-receipt
+copying examples/quest-receipt/contract.json -> build/bdist.macosx-11.0-arm64/wheel/rulebreak-0.1.0.data/data/share/rulebreak/examples/quest-receipt
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak-0.1.0.data/data/share/rulebreak/examples/volunteer-points
+copying examples/volunteer-points/model.yaml -> build/bdist.macosx-11.0-arm64/wheel/rulebreak-0.1.0.data/data/share/rulebreak/examples/volunteer-points
+copying examples/volunteer-points/contract.json -> build/bdist.macosx-11.0-arm64/wheel/rulebreak-0.1.0.data/data/share/rulebreak/examples/volunteer-points
+running install_egg_info
+Copying backend/rulebreak.egg-info to build/bdist.macosx-11.0-arm64/wheel/./rulebreak-0.1.0-py3.11.egg-info
+running install_scripts
+creating build/bdist.macosx-11.0-arm64/wheel/rulebreak-0.1.0.dist-info/WHEEL
+creating '/private/var/folders/9b/947wqfnd63b00t99khzlcq6m0000gn/T/phase3-pack-plpokglc/src/sdist/.tmp-x00lixmh/rulebreak-0.1.0-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
+adding 'rulebreak/__init__.py'
+adding 'rulebreak/api/__init__.py'
+adding 'rulebreak/api/analysis.py'
+adding 'rulebreak/api/board.py'
+adding 'rulebreak/api/detection_result.py'
+adding 'rulebreak/api/drafts.py'
+adding 'rulebreak/api/examples.py'
+adding 'rulebreak/api/expressions.py'
+adding 'rulebreak/api/main.py'
+adding 'rulebreak/api/models.py'
+adding 'rulebreak/api/reports.py'
+adding 'rulebreak/api/security.py'
+adding 'rulebreak/api/semantic.py'
+adding 'rulebreak/api/wire.py'
+adding 'rulebreak/blame/__init__.py'
+adding 'rulebreak/blame/invariant.py'
+adding 'rulebreak/blame/replay.py'
+adding 'rulebreak/drafts/__init__.py'
+adding 'rulebreak/drafts/board.py'
+adding 'rulebreak/drafts/board_conditions.py'
+adding 'rulebreak/drafts/board_counter.py'
+adding 'rulebreak/drafts/board_fragments.py'
+adding 'rulebreak/drafts/board_grounding.py'
+adding 'rulebreak/drafts/board_language.py'
+adding 'rulebreak/drafts/board_model.py'
+adding 'rulebreak/drafts/local.py'
+adding 'rulebreak/drafts/structured_board.py'
+adding 'rulebreak/drafts/templates.py'
+adding 'rulebreak/dsl/__init__.py'
+adding 'rulebreak/dsl/compiler.py'
+adding 'rulebreak/dsl/expressions.py'
+adding 'rulebreak/dsl/invariant_domains.py'
+adding 'rulebreak/dsl/properties.py'
+adding 'rulebreak/dsl/schema.py'
+adding 'rulebreak/dsl/source.py'
+adding 'rulebreak/engine/__init__.py'
+adding 'rulebreak/engine/transitions.py'
+adding 'rulebreak/engine/types.py'
+adding 'rulebreak/graph/__init__.py'
+adding 'rulebreak/graph/contract_coverage.py'
+adding 'rulebreak/graph/dependencies.py'
+adding 'rulebreak/patch/__init__.py'
+adding 'rulebreak/patch/board.py'
+adding 'rulebreak/patch/compared.py'
+adding 'rulebreak/patch/intent.py'
+adding 'rulebreak/patch/invariants.py'
+adding 'rulebreak/patch/mutations.py'
+adding 'rulebreak/patch/scenarios.py'
+adding 'rulebreak/patch/semantic_contract.py'
+adding 'rulebreak/patch/semantic_edits.py'
+adding 'rulebreak/patch/semantic_invariants.py'
+adding 'rulebreak/patch/semantic_outcomes.py'
+adding 'rulebreak/patch/semantic_outputs.py'
+adding 'rulebreak/patch/semantic_preservation.py'
+adding 'rulebreak/patch/semantic_setup.py'
+adding 'rulebreak/patch/semantic_setup_play.py'
+adding 'rulebreak/patch/semantic_v2.py'
+adding 'rulebreak/patch/synthesis.py'
+adding 'rulebreak/report/__init__.py'
+adding 'rulebreak/report/contract.py'
+adding 'rulebreak/report/export.py'
+adding 'rulebreak/search/__init__.py'
+adding 'rulebreak/search/hunt.py'
+adding 'rulebreak/search/progress.py'
+adding 'rulebreak/storage/__init__.py'
+adding 'rulebreak/storage/store.py'
+adding 'rulebreak/verify/__init__.py'
+adding 'rulebreak/verify/__main__.py'
+adding 'rulebreak/verify/board.py'
+adding 'rulebreak/verify/board_intent.py'
+adding 'rulebreak/verify/board_types.py'
+adding 'rulebreak/verify/contract_coverage.py'
+adding 'rulebreak/verify/coverage_monitor.py'
+adding 'rulebreak/verify/coverage_types.py'
+adding 'rulebreak/verify/finish.py'
+adding 'rulebreak/verify/regression.py'
+adding 'rulebreak/verify/semantic_causes.py'
+adding 'rulebreak/verify/semantic_checks.py'
+adding 'rulebreak/verify/semantic_graph.py'
+adding 'rulebreak/verify/semantic_types.py'
+adding 'rulebreak/verify/semantic_v2.py'
+adding 'rulebreak/verify/witness_timing.py'
+adding 'rulebreak/worker/__init__.py'
+adding 'rulebreak/worker/manager.py'
+adding 'rulebreak-0.1.0.data/data/share/rulebreak/examples/club-attendance/contract.json'
+adding 'rulebreak-0.1.0.data/data/share/rulebreak/examples/club-attendance/model.yaml'
+adding 'rulebreak-0.1.0.data/data/share/rulebreak/examples/connect-four-endgame/contract.json'
+adding 'rulebreak-0.1.0.data/data/share/rulebreak/examples/connect-four-endgame/model.yaml'
+adding 'rulebreak-0.1.0.data/data/share/rulebreak/examples/quest-receipt/contract.json'
+adding 'rulebreak-0.1.0.data/data/share/rulebreak/examples/quest-receipt/model.yaml'
+adding 'rulebreak-0.1.0.data/data/share/rulebreak/examples/volunteer-points/contract.json'
+adding 'rulebreak-0.1.0.data/data/share/rulebreak/examples/volunteer-points/model.yaml'
+adding 'rulebreak-0.1.0.dist-info/licenses/LICENSE'
+adding 'rulebreak-0.1.0.dist-info/licenses/REFERENCES.md'
+adding 'rulebreak-0.1.0.dist-info/licenses/THIRD_PARTY_NOTICES.md'
+adding 'rulebreak-0.1.0.dist-info/METADATA'
+adding 'rulebreak-0.1.0.dist-info/WHEEL'
+adding 'rulebreak-0.1.0.dist-info/top_level.txt'
+adding 'rulebreak-0.1.0.dist-info/RECORD'
+removing build/bdist.macosx-11.0-arm64/wheel
+rulebreak-0.1.0.tar.gz rulebreak-0.1.0-py3-none-any.whl
