@@ -321,3 +321,7 @@ Phase 0에서 분기한 전용 브랜치의 제품 `b2bd696`에서 B 분석·API
 `feature/phase8-final`의 최종 제품은 `4dd5ba2`다. 최초 기준선 `ceb8405`, 기능 동결 `8a8e5d3`. 넓은 정수 범위에서 검산된 단일 위치를 보존했고 전이 의무 여러 개가 같은 관측을 공유하도록 했다. 계약과 충돌하지 않는 두 원인 중 하나를 임의로 우선한 시안은 기각했다. 제품 변경은 `backend/rulebreak/verify/{cause_analysis,cause_catalogue,semantic_checks}.py`, 독립 대조는 `tests/test_phase8_integration.py`에 있다.
 
 공개 506행에서 A·B 탐지 각각 28/107, 전 모드 정확 원인 31/98, 정상 확정 오탐 0/170, 원시 증인 독립 재생 164/164를 확인했다. 19조건 제거 실험, E1 및 E2, Python 967개·프론트 단위 46개·Chromium 152개, 새 설치 및 패키지 검사를 완료했다. 교차 B와 V1 등 공식 게이트가 미달이며 신규 3게임은 봉인했다. 추가 설계 의도가 필요한 미탐, 자원 추론 비용, 별도 자동수정·언어 게이트가 남았다. [최종 평가와 실행 자료](docs/optimization/2026-12-05/phase8/FINAL_EVALUATION.md) · [기능별 제거](docs/optimization/2026-12-05/phase8/ABLATION_REPORT.md)
+
+## 2026-12-05 · Phase 9 행사 규칙 일반화
+
+제품 `4dd5ba2`를 고정하고 전용 브랜치 `feature/event-generalization-benchmark`에서 행사 5개 분야·25계열·75개 모델을 추가했다. 입력·정답·채점 규칙 동결은 `a126ac2`, 채점 전 원시 예측 동결은 `5e93dc1`이다. 전체와 독립 분할을 분리해 150행씩 두 번 실행했다. A는 15/50(적격 15/15), B는 41/50을 찾았다. 독립 B는 21/25, 정상 확정 오탐은 0/15였다. 두 분야를 지원하는 유한 규칙 디버거와 행사 우선 시연을 제안했다. 다음 측정은 별도 운영자가 작성한 신규 규정과 계약에서 수행한다. [보고서](docs/optimization/2026-12-05/phase9-event-benchmark/EVENT_BENCHMARK_REPORT.md) · [방향 제안](docs/optimization/2026-12-05/phase9-event-benchmark/PRODUCT_DIRECTION.md)

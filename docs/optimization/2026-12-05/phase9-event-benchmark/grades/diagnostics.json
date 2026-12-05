@@ -1,0 +1,4076 @@
+{
+  "summary": {
+    "A": {
+      "misses": {
+        "no_preregistered_observing_duty": 35
+      },
+      "cases_with_wrong_confirmations": 0,
+      "cases_with_cause_miss_after_detection": 12,
+      "cases_with_unmatched_potential": 2,
+      "normal_with_unmatched_potential": 0
+    },
+    "B": {
+      "misses": {
+        "no_preregistered_observing_duty": 9
+      },
+      "cases_with_wrong_confirmations": 3,
+      "cases_with_cause_miss_after_detection": 21,
+      "cases_with_unmatched_potential": 0,
+      "normal_with_unmatched_potential": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "p041513cf73",
+      "mode": "A",
+      "family": "transfer-envelope",
+      "domain": "rewards",
+      "label": "Recalling and resending an uncollected gift is legitimate.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p041513cf73",
+      "mode": "B",
+      "family": "transfer-envelope",
+      "domain": "rewards",
+      "label": "Recalling and resending an uncollected gift is legitimate.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p0b060e6244",
+      "mode": "A",
+      "family": "timed-booth",
+      "domain": "festival",
+      "label": "Second seat issued within one slot",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "invariant_0"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p0b060e6244",
+      "mode": "B",
+      "family": "timed-booth",
+      "domain": "festival",
+      "label": "Second seat issued within one slot",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "seat_limit"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p0b1bc14fc2",
+      "mode": "A",
+      "family": "on-site-team-table",
+      "domain": "hackathon",
+      "label": "Arrival alone authorizes a team credential",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p0b1bc14fc2",
+      "mode": "B",
+      "family": "on-site-team-table",
+      "domain": "hackathon",
+      "label": "Arrival alone authorizes a team credential",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "checked_in"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "guard"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p0f16fe97ac",
+      "mode": "A",
+      "family": "mixed-tender",
+      "domain": "rewards",
+      "label": "Dispatch omits settlement",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p0f16fe97ac",
+      "mode": "B",
+      "family": "mixed-tender",
+      "domain": "rewards",
+      "label": "Dispatch omits settlement",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "ship_paid"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p1f96984bb2",
+      "mode": "A",
+      "family": "workshop-ledger",
+      "domain": "club",
+      "label": "The higher lead tariff and participation in a second round are intentional.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p1f96984bb2",
+      "mode": "B",
+      "family": "workshop-ledger",
+      "domain": "club",
+      "label": "The higher lead tariff and participation in a second round are intentional.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p1fdc1cac73",
+      "mode": "A",
+      "family": "expiry-exchange",
+      "domain": "rewards",
+      "label": "A reissued code and expired original settle twice",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "guard"
+        ],
+        [
+          "actions",
+          5,
+          "effects",
+          1
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": true,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p1fdc1cac73",
+      "mode": "B",
+      "family": "expiry-exchange",
+      "domain": "rewards",
+      "label": "A reissued code and expired original settle twice",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "guard"
+        ],
+        [
+          "actions",
+          5,
+          "effects",
+          1
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": true,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p21b4b62cb2",
+      "mode": "A",
+      "family": "trail-passport",
+      "domain": "festival",
+      "label": "The two stations can be completed in either order.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p21b4b62cb2",
+      "mode": "B",
+      "family": "trail-passport",
+      "domain": "festival",
+      "label": "The two stations can be completed in either order.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p234499db21",
+      "mode": "A",
+      "family": "dues-ballot",
+      "domain": "club",
+      "label": "A returning member keeps a paid dues receipt for this election.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p234499db21",
+      "mode": "B",
+      "family": "dues-ballot",
+      "domain": "club",
+      "label": "A returning member keeps a paid dues receipt for this election.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p23647ab991",
+      "mode": "A",
+      "family": "entry-deposit",
+      "domain": "sport",
+      "label": "Cancellation after payment legitimately refunds part of the fee.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p23647ab991",
+      "mode": "B",
+      "family": "entry-deposit",
+      "domain": "sport",
+      "label": "Cancellation after payment legitimately refunds part of the fee.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p2427b33e03",
+      "mode": "A",
+      "family": "podium-protest",
+      "domain": "sport",
+      "label": "Medal ceremony proceeds during an unresolved protest",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p2427b33e03",
+      "mode": "B",
+      "family": "podium-protest",
+      "domain": "sport",
+      "label": "Medal ceremony proceeds during an unresolved protest",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p25092fcbf8",
+      "mode": "A",
+      "family": "entry-deposit",
+      "domain": "sport",
+      "label": "Cancellation refunds the full entry charge",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "effects",
+          1,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p25092fcbf8",
+      "mode": "B",
+      "family": "entry-deposit",
+      "domain": "sport",
+      "label": "Cancellation refunds the full entry charge",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "refund_amount"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "effects",
+          1,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            4,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p252179c8f1",
+      "mode": "A",
+      "family": "on-site-team-table",
+      "domain": "hackathon",
+      "label": "Teams may change track before the local lock.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p252179c8f1",
+      "mode": "B",
+      "family": "on-site-team-table",
+      "domain": "hackathon",
+      "label": "Teams may change track before the local lock.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p25f5b22c36",
+      "mode": "A",
+      "family": "transfer-envelope",
+      "domain": "rewards",
+      "label": "Spent voucher still appears in the recipient's wallet",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "invariant_0"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "effects",
+          0,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            3,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p25f5b22c36",
+      "mode": "B",
+      "family": "transfer-envelope",
+      "domain": "rewards",
+      "label": "Spent voucher still appears in the recipient's wallet",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "supply",
+        "voucher_transfer"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "effects",
+          0,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            3,
+            "effects",
+            0,
+            "value"
+          ]
+        ],
+        [
+          [
+            "actions",
+            3,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p27fa0db60d",
+      "mode": "A",
+      "family": "mixed-tender",
+      "domain": "rewards",
+      "label": "Cash charge ignores promotional units",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "invariant_0"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "effects",
+          0,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p27fa0db60d",
+      "mode": "B",
+      "family": "mixed-tender",
+      "domain": "rewards",
+      "label": "Cash charge ignores promotional units",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "balanced"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "effects",
+          0,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p27fc5daf78",
+      "mode": "A",
+      "family": "trail-passport",
+      "domain": "festival",
+      "label": "Unissued passport records mission",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p27fc5daf78",
+      "mode": "B",
+      "family": "trail-passport",
+      "domain": "festival",
+      "label": "Unissued passport records mission",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "passport_holder"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            1,
+            "guard"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p29f536c879",
+      "mode": "A",
+      "family": "award-election",
+      "domain": "hackathon",
+      "label": "Finishing payment reopens a choice and combines exclusive awards",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p29f536c879",
+      "mode": "B",
+      "family": "award-election",
+      "domain": "hackathon",
+      "label": "Finishing payment reopens a choice and combines exclusive awards",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "exclusive_award"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            5,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p2bf58a3fb4",
+      "mode": "A",
+      "family": "trail-passport",
+      "domain": "festival",
+      "label": "Garden prints a second receipt on the same stop",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "invariant_0"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            1,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p2bf58a3fb4",
+      "mode": "B",
+      "family": "trail-passport",
+      "domain": "festival",
+      "label": "Garden prints a second receipt on the same stop",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [
+        {
+          "kind": "invariant",
+          "id": "two_stations",
+          "replayed": true,
+          "word": [
+            "issue",
+            "garden_visit",
+            "exchange"
+          ]
+        }
+      ],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p2c3e00fd56",
+      "mode": "A",
+      "family": "podium-protest",
+      "domain": "sport",
+      "label": "With no protest the ceremony proceeds directly.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p2c3e00fd56",
+      "mode": "B",
+      "family": "podium-protest",
+      "domain": "sport",
+      "label": "With no protest the ceremony proceeds directly.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p2fc7471651",
+      "mode": "A",
+      "family": "entry-deposit",
+      "domain": "sport",
+      "label": "Entrant is released to race before bib assignment",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "invariant_0"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            3,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p2fc7471651",
+      "mode": "B",
+      "family": "entry-deposit",
+      "domain": "sport",
+      "label": "Entrant is released to race before bib assignment",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p34fad44f34",
+      "mode": "A",
+      "family": "panel-recusal",
+      "domain": "hackathon",
+      "label": "The recused judge cannot sign until the reassignment procedure.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p34fad44f34",
+      "mode": "B",
+      "family": "panel-recusal",
+      "domain": "hackathon",
+      "label": "The recused judge cannot sign until the reassignment procedure.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p3e4f72d707",
+      "mode": "A",
+      "family": "timed-booth",
+      "domain": "festival",
+      "label": "A checked-in pass holder may depart without reserving a seat.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p3e4f72d707",
+      "mode": "B",
+      "family": "timed-booth",
+      "domain": "festival",
+      "label": "A checked-in pass holder may depart without reserving a seat.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p403b5fb88d",
+      "mode": "A",
+      "family": "delegate-desk",
+      "domain": "club",
+      "label": "A seated member changes into a desk delegate",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "effects",
+          1
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p403b5fb88d",
+      "mode": "B",
+      "family": "delegate-desk",
+      "domain": "club",
+      "label": "A seated member changes into a desk delegate",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "effects",
+          1
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p46fe5af19a",
+      "mode": "A",
+      "family": "submission-revision",
+      "domain": "hackathon",
+      "label": "An unrevised first submission is valid.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p46fe5af19a",
+      "mode": "B",
+      "family": "submission-revision",
+      "domain": "hackathon",
+      "label": "An unrevised first submission is valid.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p5211ea20a5",
+      "mode": "A",
+      "family": "orientation-bursary",
+      "domain": "club",
+      "label": "Replacement counter skips a copy number",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          5,
+          "effects",
+          0,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p5211ea20a5",
+      "mode": "B",
+      "family": "orientation-bursary",
+      "domain": "club",
+      "label": "Replacement counter skips a copy number",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "one_replacement"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          5,
+          "effects",
+          0,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            5,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p52420dcec1",
+      "mode": "A",
+      "family": "lounge-lottery",
+      "domain": "festival",
+      "label": "General registry is mistaken for an invitation",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p52420dcec1",
+      "mode": "B",
+      "family": "lounge-lottery",
+      "domain": "festival",
+      "label": "General registry is mistaken for an invitation",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "entry_pass"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p52f9852207",
+      "mode": "A",
+      "family": "anonymous-jury",
+      "domain": "hackathon",
+      "label": "A named packet can be read",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p52f9852207",
+      "mode": "B",
+      "family": "anonymous-jury",
+      "domain": "hackathon",
+      "label": "A named packet can be read",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "blind_review"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "guard"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p57d126e92d",
+      "mode": "A",
+      "family": "delegate-desk",
+      "domain": "club",
+      "label": "The desk credential grants an override that the ordinary badge deliberately lacks.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p57d126e92d",
+      "mode": "B",
+      "family": "delegate-desk",
+      "domain": "club",
+      "label": "The desk credential grants an override that the ordinary badge deliberately lacks.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p59225cea07",
+      "mode": "A",
+      "family": "stamp-appeal",
+      "domain": "festival",
+      "label": "Reciprocal referrals strand a disputed file",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "settlement_cycle"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          5,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        []
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p59225cea07",
+      "mode": "B",
+      "family": "stamp-appeal",
+      "domain": "festival",
+      "label": "Reciprocal referrals strand a disputed file",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "settlement_cycle"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          5,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        []
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p5bd89677e4",
+      "mode": "A",
+      "family": "cashback-reversal",
+      "domain": "rewards",
+      "label": "A sale creates points and completing a return destroys them.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p5bd89677e4",
+      "mode": "B",
+      "family": "cashback-reversal",
+      "domain": "rewards",
+      "label": "A sale creates points and completing a return destroys them.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p5bf103d186",
+      "mode": "A",
+      "family": "relay-substitute",
+      "domain": "sport",
+      "label": "Roster can lock with an empty lane",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p5bf103d186",
+      "mode": "B",
+      "family": "relay-substitute",
+      "domain": "sport",
+      "label": "Roster can lock with an empty lane",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "runner_present"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            5,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p639d125a55",
+      "mode": "A",
+      "family": "award-election",
+      "domain": "hackathon",
+      "label": "Changing an unclaimed award choice is allowed.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p639d125a55",
+      "mode": "B",
+      "family": "award-election",
+      "domain": "hackathon",
+      "label": "Changing an unclaimed award choice is allowed.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p64647c55a5",
+      "mode": "A",
+      "family": "finish-token-scan",
+      "domain": "sport",
+      "label": "Unidentified finish is recorded",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p64647c55a5",
+      "mode": "B",
+      "family": "finish-token-scan",
+      "domain": "sport",
+      "label": "Unidentified finish is recorded",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "identification"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p64744dc16d",
+      "mode": "A",
+      "family": "orientation-bursary",
+      "domain": "club",
+      "label": "An address correction authorizes a replacement letter and leaves the original bursary intact.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p64744dc16d",
+      "mode": "B",
+      "family": "orientation-bursary",
+      "domain": "club",
+      "label": "An address correction authorizes a replacement letter and leaves the original bursary intact.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p6ec570546f",
+      "mode": "A",
+      "family": "dues-ballot",
+      "domain": "club",
+      "label": "Fee collector debits only one unit",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          1,
+          "effects",
+          0,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p6ec570546f",
+      "mode": "B",
+      "family": "dues-ballot",
+      "domain": "club",
+      "label": "Fee collector debits only one unit",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "fee_amount"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          1,
+          "effects",
+          0,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            1,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p6efb7a31cb",
+      "mode": "A",
+      "family": "transfer-envelope",
+      "domain": "rewards",
+      "label": "Collection credits the recipient twice",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "invariant_0"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "effects",
+          1,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "effects",
+            0,
+            "value"
+          ],
+          [
+            "actions",
+            2,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p6efb7a31cb",
+      "mode": "B",
+      "family": "transfer-envelope",
+      "domain": "rewards",
+      "label": "Collection credits the recipient twice",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "supply",
+        "voucher_transfer"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "effects",
+          1,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "effects",
+            0,
+            "value"
+          ],
+          [
+            "actions",
+            2,
+            "effects",
+            1,
+            "value"
+          ]
+        ],
+        [
+          [
+            "actions",
+            2,
+            "effects",
+            0,
+            "value"
+          ],
+          [
+            "actions",
+            2,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p6f08f6f020",
+      "mode": "A",
+      "family": "heat-lanes",
+      "domain": "sport",
+      "label": "A lane amendment before check-in is legitimate.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p6f08f6f020",
+      "mode": "B",
+      "family": "heat-lanes",
+      "domain": "sport",
+      "label": "A lane amendment before check-in is legitimate.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p6f38a4f2e4",
+      "mode": "A",
+      "family": "lounge-lottery",
+      "domain": "festival",
+      "label": "VIP invitation holders legitimately bypass the draw.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p6f38a4f2e4",
+      "mode": "B",
+      "family": "lounge-lottery",
+      "domain": "festival",
+      "label": "VIP invitation holders legitimately bypass the draw.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p702397fc63",
+      "mode": "A",
+      "family": "anonymous-jury",
+      "domain": "hackathon",
+      "label": "One reading can release results",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "invariant_0"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            3,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p702397fc63",
+      "mode": "B",
+      "family": "anonymous-jury",
+      "domain": "hackathon",
+      "label": "One reading can release results",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "quorum"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            3,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p719d313556",
+      "mode": "A",
+      "family": "workshop-ledger",
+      "domain": "club",
+      "label": "A completed workshop fails to count attendance",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "invariant_0"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "effects",
+          1,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "effects",
+            2,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p719d313556",
+      "mode": "B",
+      "family": "workshop-ledger",
+      "domain": "club",
+      "label": "A completed workshop fails to count attendance",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "attendance_total"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "effects",
+          1,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "effects",
+            2,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p7357560b92",
+      "mode": "A",
+      "family": "prize-escrow",
+      "domain": "festival",
+      "label": "Returning an unwrapped reservation and booking again is permitted.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p7357560b92",
+      "mode": "B",
+      "family": "prize-escrow",
+      "domain": "festival",
+      "label": "Returning an unwrapped reservation and booking again is permitted.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p76e094f7e8",
+      "mode": "A",
+      "family": "heat-lanes",
+      "domain": "sport",
+      "label": "Repeated final starts share one registration",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "invariant_0"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            4,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p76e094f7e8",
+      "mode": "B",
+      "family": "heat-lanes",
+      "domain": "sport",
+      "label": "Repeated final starts share one registration",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "single_division"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            4,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p7a47031f96",
+      "mode": "A",
+      "family": "prize-escrow",
+      "domain": "festival",
+      "label": "Unlock leaves a copy of the reservation",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          1,
+          "effects",
+          0,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p7a47031f96",
+      "mode": "B",
+      "family": "prize-escrow",
+      "domain": "festival",
+      "label": "Unlock leaves a copy of the reservation",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "escrow_total"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          1,
+          "effects",
+          0,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            1,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p7b2751fa10",
+      "mode": "A",
+      "family": "expiry-exchange",
+      "domain": "rewards",
+      "label": "The original and its authorized replacement each provide a legitimate completion route.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p7b2751fa10",
+      "mode": "B",
+      "family": "expiry-exchange",
+      "domain": "rewards",
+      "label": "The original and its authorized replacement each provide a legitimate completion route.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p7dee7545fe",
+      "mode": "A",
+      "family": "timed-booth",
+      "domain": "festival",
+      "label": "Waitlist threshold exceeds the entire booth capacity",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p7dee7545fe",
+      "mode": "B",
+      "family": "timed-booth",
+      "domain": "festival",
+      "label": "Waitlist threshold exceeds the entire booth capacity",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "wait_available"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        []
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p813e93f230",
+      "mode": "A",
+      "family": "dues-refund-file",
+      "domain": "club",
+      "label": "Refund requires possession of a key already surrendered",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p813e93f230",
+      "mode": "B",
+      "family": "dues-refund-file",
+      "domain": "club",
+      "label": "Refund requires possession of a key already surrendered",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "completion"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        []
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p81dd823ff2",
+      "mode": "A",
+      "family": "checkout-campaign",
+      "domain": "rewards",
+      "label": "Selecting loyalty lane fails to mark its eligibility",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p81dd823ff2",
+      "mode": "B",
+      "family": "checkout-campaign",
+      "domain": "rewards",
+      "label": "Selecting loyalty lane fails to mark its eligibility",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "loyal_pair"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          1,
+          "effects",
+          1,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        []
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p82a598304e",
+      "mode": "A",
+      "family": "trail-passport",
+      "domain": "festival",
+      "label": "Early exchange skips the second station",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p82a598304e",
+      "mode": "B",
+      "family": "trail-passport",
+      "domain": "festival",
+      "label": "Early exchange skips the second station",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "two_stations"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            3,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p9276379430",
+      "mode": "A",
+      "family": "finish-token-scan",
+      "domain": "sport",
+      "label": "An unscanned participant can still return the finish token.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p9276379430",
+      "mode": "B",
+      "family": "finish-token-scan",
+      "domain": "sport",
+      "label": "An unscanned participant can still return the finish token.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p963164d37a",
+      "mode": "A",
+      "family": "entry-deposit",
+      "domain": "sport",
+      "label": "Unpaid application is assigned a racing bib",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p963164d37a",
+      "mode": "B",
+      "family": "entry-deposit",
+      "domain": "sport",
+      "label": "Unpaid application is assigned a racing bib",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "paid_bib"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "guard"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p9871990fb0",
+      "mode": "A",
+      "family": "orientation-bursary",
+      "domain": "club",
+      "label": "A reissued letter resets entitlement only after the address workflow",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "effects",
+          1
+        ],
+        [
+          "actions",
+          5,
+          "effects",
+          1
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": true,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p9871990fb0",
+      "mode": "B",
+      "family": "orientation-bursary",
+      "domain": "club",
+      "label": "A reissued letter resets entitlement only after the address workflow",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "bursary_cap"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "effects",
+          1
+        ],
+        [
+          "actions",
+          5,
+          "effects",
+          1
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "effects",
+            1,
+            "add_reward"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": true,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p9d58b48ddb",
+      "mode": "A",
+      "family": "dues-refund-file",
+      "domain": "club",
+      "label": "Settlement is intentionally unavailable while clearance is outstanding.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "p9d58b48ddb",
+      "mode": "B",
+      "family": "dues-refund-file",
+      "domain": "club",
+      "label": "Settlement is intentionally unavailable while clearance is outstanding.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pa074651043",
+      "mode": "A",
+      "family": "submission-revision",
+      "domain": "hackathon",
+      "label": "Revision is gated by a version nobody can produce",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pa074651043",
+      "mode": "B",
+      "family": "submission-revision",
+      "domain": "hackathon",
+      "label": "Revision is gated by a version nobody can produce",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "revised_entry"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        []
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pa2532e94ee",
+      "mode": "A",
+      "family": "on-site-team-table",
+      "domain": "hackathon",
+      "label": "Locked team can move into another track",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pa2532e94ee",
+      "mode": "B",
+      "family": "on-site-team-table",
+      "domain": "hackathon",
+      "label": "Locked team can move into another track",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pa7c93e0d03",
+      "mode": "A",
+      "family": "stamp-appeal",
+      "domain": "festival",
+      "label": "A repeated desk consultation is permitted while resolution remains available.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pa7c93e0d03",
+      "mode": "B",
+      "family": "stamp-appeal",
+      "domain": "festival",
+      "label": "A repeated desk consultation is permitted while resolution remains available.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pab41911a57",
+      "mode": "A",
+      "family": "on-site-team-table",
+      "domain": "hackathon",
+      "label": "Closing registration overwrites an approved track",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "effects",
+          1
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pab41911a57",
+      "mode": "B",
+      "family": "on-site-team-table",
+      "domain": "hackathon",
+      "label": "Closing registration overwrites an approved track",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "lock_track"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "effects",
+          1
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            4,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "paf1a68d292",
+      "mode": "A",
+      "family": "heat-lanes",
+      "domain": "sport",
+      "label": "Amending a lane requires two mutually exclusive list states",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "paf1a68d292",
+      "mode": "B",
+      "family": "heat-lanes",
+      "domain": "sport",
+      "label": "Amending a lane requires two mutually exclusive list states",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "amended_lane"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        []
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pb287780f12",
+      "mode": "A",
+      "family": "relay-substitute",
+      "domain": "sport",
+      "label": "Reserve may be entered alongside active starter",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pb287780f12",
+      "mode": "B",
+      "family": "relay-substitute",
+      "domain": "sport",
+      "label": "Reserve may be entered alongside active starter",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "reserve_window"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pb4c60b5451",
+      "mode": "A",
+      "family": "mixed-tender",
+      "domain": "rewards",
+      "label": "Third promotional unit exceeds policy maximum",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pb4c60b5451",
+      "mode": "B",
+      "family": "mixed-tender",
+      "domain": "rewards",
+      "label": "Third promotional unit exceeds policy maximum",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          1,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pbda7179877",
+      "mode": "A",
+      "family": "submission-revision",
+      "domain": "hackathon",
+      "label": "Shipment silently falls back to first draft",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "invariant_0"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "effects",
+          0,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            3,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pbda7179877",
+      "mode": "B",
+      "family": "submission-revision",
+      "domain": "hackathon",
+      "label": "Shipment silently falls back to first draft",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "sent_edition"
+      ],
+      "wrong_confirmations": [
+        {
+          "kind": "reachability",
+          "id": "revised_entry",
+          "replayed": true,
+          "word": []
+        }
+      ],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "effects",
+          0,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            3,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pcab76985f1",
+      "mode": "A",
+      "family": "lounge-lottery",
+      "domain": "festival",
+      "label": "Drawing marks the ballot used without issuing entry",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "effects",
+          1,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [
+        {
+          "kind": "deadlock",
+          "id": "deadlock",
+          "replayed": true
+        }
+      ],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pcab76985f1",
+      "mode": "B",
+      "family": "lounge-lottery",
+      "domain": "festival",
+      "label": "Drawing marks the ballot used without issuing entry",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "draw_receipt"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "effects",
+          1,
+          "value"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pcdf3f1bbec",
+      "mode": "A",
+      "family": "delegate-desk",
+      "domain": "club",
+      "label": "An ordinary badge can override a lost tag",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pcdf3f1bbec",
+      "mode": "B",
+      "family": "delegate-desk",
+      "domain": "club",
+      "label": "An ordinary badge can override a lost tag",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "desk_authority"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            4,
+            "guard"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pd01f0854a5",
+      "mode": "A",
+      "family": "dues-ballot",
+      "domain": "club",
+      "label": "Ballot use is cleared on withdrawal",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "invariant_0"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "effects",
+          1
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pd01f0854a5",
+      "mode": "B",
+      "family": "dues-ballot",
+      "domain": "club",
+      "label": "Ballot use is cleared on withdrawal",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "one_ballot"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "effects",
+          1
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pd0c778c235",
+      "mode": "A",
+      "family": "workshop-ledger",
+      "domain": "club",
+      "label": "Lead and practice receive the practice tariff",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "effects",
+          0,
+          "add_reward"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pd0c778c235",
+      "mode": "B",
+      "family": "workshop-ledger",
+      "domain": "club",
+      "label": "Lead and practice receive the practice tariff",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "credit_tariff"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "effects",
+          0,
+          "add_reward"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "effects",
+            0,
+            "add_reward"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pd0fb699a34",
+      "mode": "A",
+      "family": "prize-escrow",
+      "domain": "festival",
+      "label": "Hand-over accepts an unwrapped reservation",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pd0fb699a34",
+      "mode": "B",
+      "family": "prize-escrow",
+      "domain": "festival",
+      "label": "Hand-over accepts an unwrapped reservation",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "pack_first"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            3,
+            "guard"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pd48c11376f",
+      "mode": "A",
+      "family": "dues-ballot",
+      "domain": "club",
+      "label": "Dues ledger survives a missing membership check",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pd48c11376f",
+      "mode": "B",
+      "family": "dues-ballot",
+      "domain": "club",
+      "label": "Dues ledger survives a missing membership check",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pd82d543342",
+      "mode": "A",
+      "family": "relay-substitute",
+      "domain": "sport",
+      "label": "A pre-race reserve legitimately takes a withdrawn starter's place.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pd82d543342",
+      "mode": "B",
+      "family": "relay-substitute",
+      "domain": "sport",
+      "label": "A pre-race reserve legitimately takes a withdrawn starter's place.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pd9ecb81397",
+      "mode": "A",
+      "family": "panel-recusal",
+      "domain": "hackathon",
+      "label": "A recused file can never obtain a replacement signature",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "replacement_finish"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        []
+      ],
+      "unmatched_potential": [
+        {
+          "kind": "deadlock",
+          "id": "deadlock",
+          "replayed": true
+        }
+      ],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pd9ecb81397",
+      "mode": "B",
+      "family": "panel-recusal",
+      "domain": "hackathon",
+      "label": "A recused file can never obtain a replacement signature",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "replacement_finish"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        []
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pe15d1bc55e",
+      "mode": "A",
+      "family": "anonymous-jury",
+      "domain": "hackathon",
+      "label": "A second panel reading intentionally generates score units again.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pe15d1bc55e",
+      "mode": "B",
+      "family": "anonymous-jury",
+      "domain": "hackathon",
+      "label": "A second panel reading intentionally generates score units again.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pe7ab30d0d9",
+      "mode": "A",
+      "family": "checkout-campaign",
+      "domain": "rewards",
+      "label": "Stacking restriction checks only the first discount order",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "invariant_0"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            3,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pe7ab30d0d9",
+      "mode": "B",
+      "family": "checkout-campaign",
+      "domain": "rewards",
+      "label": "Stacking restriction checks only the first discount order",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "stacking"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            3,
+            "effects",
+            0,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pea56cab25c",
+      "mode": "A",
+      "family": "cashback-reversal",
+      "domain": "rewards",
+      "label": "The return stage can never issue the required receipt",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pea56cab25c",
+      "mode": "B",
+      "family": "cashback-reversal",
+      "domain": "rewards",
+      "label": "The return stage can never issue the required receipt",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [
+        {
+          "kind": "reachability",
+          "id": "refund_path",
+          "replayed": true,
+          "word": []
+        }
+      ],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "guard"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "peb0f67dad0",
+      "mode": "A",
+      "family": "cashback-reversal",
+      "domain": "rewards",
+      "label": "Returning the order cancels only one of three points",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "effects",
+          1,
+          "add_reward"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "peb0f67dad0",
+      "mode": "B",
+      "family": "cashback-reversal",
+      "domain": "rewards",
+      "label": "Returning the order cancels only one of three points",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "reverse_points"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          3,
+          "effects",
+          1,
+          "add_reward"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            3,
+            "effects",
+            1,
+            "add_reward"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pf3da756b8e",
+      "mode": "A",
+      "family": "award-election",
+      "domain": "hackathon",
+      "label": "A travel stipend uses the wrong tariff",
+      "positive": true,
+      "detected": false,
+      "E0_miss": "no_preregistered_observing_duty",
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "effects",
+          1,
+          "add_reward"
+        ]
+      ],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pf3da756b8e",
+      "mode": "B",
+      "family": "award-election",
+      "domain": "hackathon",
+      "label": "A travel stipend uses the wrong tariff",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "stipend_tariff"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [
+        [
+          "actions",
+          4,
+          "effects",
+          1,
+          "add_reward"
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            4,
+            "effects",
+            1,
+            "add_reward"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pf79722985c",
+      "mode": "A",
+      "family": "mixed-tender",
+      "domain": "rewards",
+      "label": "Cash-only payment or cash plus one or two promotional units are legitimate alternatives.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pf79722985c",
+      "mode": "B",
+      "family": "mixed-tender",
+      "domain": "rewards",
+      "label": "Cash-only payment or cash plus one or two promotional units are legitimate alternatives.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pfaab2a97ae",
+      "mode": "A",
+      "family": "finish-token-scan",
+      "domain": "sport",
+      "label": "Checking a barcode can mark a finish before the line",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "invariant_0"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "effects",
+          1
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pfaab2a97ae",
+      "mode": "B",
+      "family": "finish-token-scan",
+      "domain": "sport",
+      "label": "Checking a barcode can mark a finish before the line",
+      "positive": true,
+      "detected": true,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [
+        "finish_line"
+      ],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": true,
+      "registered_cause": [
+        [
+          "actions",
+          2,
+          "effects",
+          1
+        ]
+      ],
+      "reported_matching_claim_causes": [
+        [
+          [
+            "actions",
+            2,
+            "effects",
+            1,
+            "value"
+          ]
+        ]
+      ],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pfc4ff7d7a2",
+      "mode": "A",
+      "family": "checkout-campaign",
+      "domain": "rewards",
+      "label": "The same two discounts may be stacked by loyalty accounts.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    },
+    {
+      "id": "pfc4ff7d7a2",
+      "mode": "B",
+      "family": "checkout-campaign",
+      "domain": "rewards",
+      "label": "The same two discounts may be stacked by loyalty accounts.",
+      "positive": false,
+      "detected": false,
+      "E0_miss": null,
+      "certified_duty_ids_at_registered_witness": [],
+      "wrong_confirmations": [],
+      "cause_miss_after_detection": false,
+      "registered_cause": [],
+      "reported_matching_claim_causes": [],
+      "unmatched_potential": [],
+      "compound": false,
+      "search_extent": "exhaustive"
+    }
+  ]
+}
