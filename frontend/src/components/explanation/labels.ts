@@ -23,6 +23,8 @@ export const labels: Record<string, string> = {
   state_limit: "상태 수 한도",
   transition_limit: "행동 검사 한도",
   unexercised_property: "적용된 적 없는 조건",
+  all_candidates_witnessed: "모든 추정 속성의 실행 차이 확인",
+  no_structural_candidates: "비교할 다수 패턴 없음",
   all_properties_have_counterexamples: "지정한 각 조건의 반례 발견",
   no_explicit_safety_or_progress_obligation: "검사할 설계 의도를 입력하세요.",
 };

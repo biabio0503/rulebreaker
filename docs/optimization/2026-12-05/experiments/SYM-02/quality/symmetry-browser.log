@@ -1,0 +1,25 @@
+[WebServer] INFO:     Started server process [52853]
+
+[WebServer] INFO:     Waiting for application startup.
+
+[WebServer] INFO:     Application startup complete.
+
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:48011 (Press CTRL+C to quit)
+
+[WebServer] (node:52872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 2 tests using 1 worker
+
+(node:52877) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/2] [1280] › frontend/tests/e2e/action-symmetry.spec.ts:3:1 › 입력 규칙만으로 유사 행동의 허용 차이를 찾아 다시 재생한다
+(node:52897) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[2/2] [1440] › frontend/tests/e2e/action-symmetry.spec.ts:3:1 › 입력 규칙만으로 유사 행동의 허용 차이를 찾아 다시 재생한다
+  2 passed (4.5s)

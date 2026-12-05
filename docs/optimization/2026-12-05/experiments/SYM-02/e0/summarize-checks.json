@@ -1,0 +1,26 @@
+[
+  {
+    "check": "metrics",
+    "code": 0,
+    "seconds": 15.177,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "strict-byte-comparison",
+    "code": 0,
+    "seconds": 0.147,
+    "sha256": "573b2a633d04e5684e2d228a596f247382c7b5ea24b191b0bb3992191effa7a3"
+  },
+  {
+    "check": "row-preservation",
+    "code": 0,
+    "seconds": 0.093,
+    "sha256": "e40de39353ec73ddc14554714dd778fb2fba8dbef19a0b46cf5ee96e63c2923d"
+  },
+  {
+    "check": "explanations",
+    "code": 0,
+    "seconds": 6.536,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

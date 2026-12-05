@@ -47,6 +47,9 @@ class SemanticBounds(Record):
 
 
 class SemanticRequest(Record):
+    symmetry_inference: bool = Field(
+        default_factory=lambda: False, exclude_if=lambda enabled: not enabled
+    )
     independent_invariant_causes: bool = Field(default_factory=lambda: False)
     mode: Mode
     bounds: SemanticBounds = Field(default_factory=SemanticBounds)
@@ -107,7 +110,17 @@ class SemanticWitness(Record):
     certificate: GraphCertificate | None = None
 
 
+class SymmetrySummary(Record):
+    candidates: list[SemanticProperty]
+    observations: dict[str, int]
+    complete: bool
+    reason: str
+
+
 class SemanticResult(Record):
+    symmetry: SymmetrySummary | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     mode: Mode
     status: Status
     search_extent: SearchExtent

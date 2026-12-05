@@ -1,0 +1,12 @@
+{
+  "dev": {
+    "models": 18,
+    "catalog_sha256": "68647ac1b1694f28c8b7638051f6ee49babb698f94e2d7083aacb77448f729c1",
+    "input_sha256": "5956ae4bd652ffbb6389c4caa57e4f89b736725a6a78a77a7abfea8fde4571c7"
+  },
+  "test": {
+    "models": 7,
+    "catalog_sha256": "70999c5721eee189a6bfa6fbdaba00246d1e482615686e80afc32314f77d62e0",
+    "input_sha256": "2d721d411b5901debd3d264519e0f66eaef392d3687f3277bd5be6c2a6e5c5b3"
+  }
+}

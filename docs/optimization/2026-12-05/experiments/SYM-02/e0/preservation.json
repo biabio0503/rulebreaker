@@ -1,0 +1,57 @@
+{
+  "by_mode": {
+    "V1": {
+      "rows": 182,
+      "prior_detections": 42,
+      "prior_exact_causes": 3,
+      "prior_witnesses": 66,
+      "retained_witnesses": 66,
+      "lost_witnesses": 0,
+      "added_witnesses": 0,
+      "lost_detections": 0,
+      "new_detections": 0,
+      "lost_exact_causes": 0,
+      "new_exact_causes": 0
+    },
+    "all": {
+      "rows": 506,
+      "prior_detections": 98,
+      "prior_exact_causes": 15,
+      "prior_witnesses": 164,
+      "retained_witnesses": 164,
+      "lost_witnesses": 0,
+      "added_witnesses": 0,
+      "lost_detections": 0,
+      "new_detections": 0,
+      "lost_exact_causes": 0,
+      "new_exact_causes": 0
+    },
+    "B": {
+      "rows": 162,
+      "prior_detections": 28,
+      "prior_exact_causes": 10,
+      "prior_witnesses": 40,
+      "retained_witnesses": 40,
+      "lost_witnesses": 0,
+      "added_witnesses": 0,
+      "lost_detections": 0,
+      "new_detections": 0,
+      "lost_exact_causes": 0,
+      "new_exact_causes": 0
+    },
+    "A": {
+      "rows": 162,
+      "prior_detections": 28,
+      "prior_exact_causes": 2,
+      "prior_witnesses": 58,
+      "retained_witnesses": 58,
+      "lost_witnesses": 0,
+      "added_witnesses": 0,
+      "lost_detections": 0,
+      "new_detections": 0,
+      "lost_exact_causes": 0,
+      "new_exact_causes": 0
+    }
+  },
+  "changed": []
+}

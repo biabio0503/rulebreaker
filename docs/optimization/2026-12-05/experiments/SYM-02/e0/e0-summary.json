@@ -1,0 +1,745 @@
+{
+  "overall": {
+    "before": {
+      "predictions": 506,
+      "positives": 336,
+      "controls": 170,
+      "detection_rate": {
+        "n": 98,
+        "d": 336,
+        "rate": 0.2916666666666667
+      },
+      "case_precision": {
+        "n": 98,
+        "d": 118,
+        "rate": 0.8305084745762712
+      },
+      "warning_precision": {
+        "n": 111,
+        "d": 154,
+        "rate": 0.7207792207792207
+      },
+      "normal_fpr": {
+        "n": 0,
+        "d": 170,
+        "rate": 0.0
+      },
+      "source_accuracy": {
+        "n": 15,
+        "d": 336,
+        "rate": 0.044642857142857144
+      },
+      "confirmed_replay": {
+        "n": 154,
+        "d": 154,
+        "rate": 1.0
+      },
+      "all_raw_strict_replay": {
+        "n": 164,
+        "d": 164,
+        "rate": 1.0
+      },
+      "independent_graph_proofs": {
+        "n": 26,
+        "d": 26,
+        "rate": 1.0
+      },
+      "A_certified_recall": {
+        "n": 28,
+        "d": 30,
+        "rate": 0.9333333333333333
+      },
+      "timeout_fraction": {
+        "n": 0,
+        "d": 506,
+        "rate": 0.0
+      },
+      "states": {
+        "measured": 506,
+        "sum": 63007,
+        "max": 3863
+      },
+      "transitions": {
+        "measured": 324,
+        "sum": 614703,
+        "max": 46241
+      },
+      "runtime_ms": {
+        "measured": 506,
+        "mean": 79.99926086956522,
+        "median": 97.2995,
+        "p95": 160.787,
+        "p99": 199.306
+      },
+      "max_rss_bytes": 45449216,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 18,
+        "COMPLETE": 182,
+        "CONFIRMED": 71,
+        "INCONCLUSIVE": 6,
+        "POTENTIAL_RISK": 6,
+        "PROVEN": 223
+      }
+    },
+    "after": {
+      "predictions": 506,
+      "positives": 336,
+      "controls": 170,
+      "detection_rate": {
+        "n": 98,
+        "d": 336,
+        "rate": 0.2916666666666667
+      },
+      "case_precision": {
+        "n": 98,
+        "d": 118,
+        "rate": 0.8305084745762712
+      },
+      "warning_precision": {
+        "n": 111,
+        "d": 154,
+        "rate": 0.7207792207792207
+      },
+      "normal_fpr": {
+        "n": 0,
+        "d": 170,
+        "rate": 0.0
+      },
+      "source_accuracy": {
+        "n": 15,
+        "d": 336,
+        "rate": 0.044642857142857144
+      },
+      "confirmed_replay": {
+        "n": 154,
+        "d": 154,
+        "rate": 1.0
+      },
+      "all_raw_strict_replay": {
+        "n": 164,
+        "d": 164,
+        "rate": 1.0
+      },
+      "independent_graph_proofs": {
+        "n": 26,
+        "d": 26,
+        "rate": 1.0
+      },
+      "A_certified_recall": {
+        "n": 28,
+        "d": 30,
+        "rate": 0.9333333333333333
+      },
+      "timeout_fraction": {
+        "n": 0,
+        "d": 506,
+        "rate": 0.0
+      },
+      "states": {
+        "measured": 506,
+        "sum": 63007,
+        "max": 3863
+      },
+      "transitions": {
+        "measured": 324,
+        "sum": 614703,
+        "max": 46241
+      },
+      "runtime_ms": {
+        "measured": 506,
+        "mean": 145.80861462450594,
+        "median": 157.7045,
+        "p95": 320.681,
+        "p99": 427.219
+      },
+      "max_rss_bytes": 45826048,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 18,
+        "COMPLETE": 182,
+        "CONFIRMED": 71,
+        "INCONCLUSIVE": 6,
+        "POTENTIAL_RISK": 6,
+        "PROVEN": 223
+      }
+    },
+    "median_ms_delta": 60.405,
+    "p95_ms_delta": 159.894,
+    "max_rss_mib_delta": 0.359
+  },
+  "V1": {
+    "before": {
+      "predictions": 182,
+      "positives": 122,
+      "controls": 60,
+      "detection_rate": {
+        "n": 42,
+        "d": 122,
+        "rate": 0.3442622950819672
+      },
+      "case_precision": {
+        "n": 42,
+        "d": 44,
+        "rate": 0.9545454545454546
+      },
+      "warning_precision": {
+        "n": 47,
+        "d": 66,
+        "rate": 0.7121212121212122
+      },
+      "normal_fpr": {
+        "n": 0,
+        "d": 60,
+        "rate": 0.0
+      },
+      "source_accuracy": {
+        "n": 3,
+        "d": 122,
+        "rate": 0.02459016393442623
+      },
+      "confirmed_replay": {
+        "n": 66,
+        "d": 66,
+        "rate": 1.0
+      },
+      "all_raw_strict_replay": {
+        "n": 66,
+        "d": 66,
+        "rate": 1.0
+      },
+      "independent_graph_proofs": {
+        "n": 16,
+        "d": 16,
+        "rate": 1.0
+      },
+      "A_certified_recall": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "timeout_fraction": {
+        "n": 0,
+        "d": 182,
+        "rate": 0.0
+      },
+      "states": {
+        "measured": 182,
+        "sum": 18146,
+        "max": 756
+      },
+      "transitions": {
+        "measured": 0,
+        "sum": null,
+        "max": null
+      },
+      "runtime_ms": {
+        "measured": 182,
+        "mean": 17.8337032967033,
+        "median": 10.8625,
+        "p95": 70.756,
+        "p99": 90.879
+      },
+      "max_rss_bytes": 45449216,
+      "statuses": {
+        "COMPLETE": 182
+      }
+    },
+    "after": {
+      "predictions": 182,
+      "positives": 122,
+      "controls": 60,
+      "detection_rate": {
+        "n": 42,
+        "d": 122,
+        "rate": 0.3442622950819672
+      },
+      "case_precision": {
+        "n": 42,
+        "d": 44,
+        "rate": 0.9545454545454546
+      },
+      "warning_precision": {
+        "n": 47,
+        "d": 66,
+        "rate": 0.7121212121212122
+      },
+      "normal_fpr": {
+        "n": 0,
+        "d": 60,
+        "rate": 0.0
+      },
+      "source_accuracy": {
+        "n": 3,
+        "d": 122,
+        "rate": 0.02459016393442623
+      },
+      "confirmed_replay": {
+        "n": 66,
+        "d": 66,
+        "rate": 1.0
+      },
+      "all_raw_strict_replay": {
+        "n": 66,
+        "d": 66,
+        "rate": 1.0
+      },
+      "independent_graph_proofs": {
+        "n": 16,
+        "d": 16,
+        "rate": 1.0
+      },
+      "A_certified_recall": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "timeout_fraction": {
+        "n": 0,
+        "d": 182,
+        "rate": 0.0
+      },
+      "states": {
+        "measured": 182,
+        "sum": 18146,
+        "max": 756
+      },
+      "transitions": {
+        "measured": 0,
+        "sum": null,
+        "max": null
+      },
+      "runtime_ms": {
+        "measured": 182,
+        "mean": 28.575087912087913,
+        "median": 18.9005,
+        "p95": 123.738,
+        "p99": 150.297
+      },
+      "max_rss_bytes": 45826048,
+      "statuses": {
+        "COMPLETE": 182
+      }
+    },
+    "median_ms_delta": 8.038,
+    "p95_ms_delta": 52.982,
+    "max_rss_mib_delta": 0.359
+  },
+  "A": {
+    "before": {
+      "predictions": 162,
+      "positives": 107,
+      "controls": 55,
+      "detection_rate": {
+        "n": 28,
+        "d": 107,
+        "rate": 0.2616822429906542
+      },
+      "case_precision": {
+        "n": 28,
+        "d": 39,
+        "rate": 0.717948717948718
+      },
+      "warning_precision": {
+        "n": 32,
+        "d": 48,
+        "rate": 0.6666666666666666
+      },
+      "normal_fpr": {
+        "n": 0,
+        "d": 55,
+        "rate": 0.0
+      },
+      "source_accuracy": {
+        "n": 2,
+        "d": 107,
+        "rate": 0.018691588785046728
+      },
+      "confirmed_replay": {
+        "n": 48,
+        "d": 48,
+        "rate": 1.0
+      },
+      "all_raw_strict_replay": {
+        "n": 58,
+        "d": 58,
+        "rate": 1.0
+      },
+      "independent_graph_proofs": {
+        "n": 10,
+        "d": 10,
+        "rate": 1.0
+      },
+      "A_certified_recall": {
+        "n": 28,
+        "d": 30,
+        "rate": 0.9333333333333333
+      },
+      "timeout_fraction": {
+        "n": 0,
+        "d": 162,
+        "rate": 0.0
+      },
+      "states": {
+        "measured": 162,
+        "sum": 22944,
+        "max": 3863
+      },
+      "transitions": {
+        "measured": 162,
+        "sum": 315339,
+        "max": 46241
+      },
+      "runtime_ms": {
+        "measured": 162,
+        "mean": 115.97027160493828,
+        "median": 104.8945,
+        "p95": 172.671,
+        "p99": 226.635
+      },
+      "max_rss_bytes": 43974656,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 8,
+        "CONFIRMED": 36,
+        "POTENTIAL_RISK": 6,
+        "PROVEN": 112
+      }
+    },
+    "after": {
+      "predictions": 162,
+      "positives": 107,
+      "controls": 55,
+      "detection_rate": {
+        "n": 28,
+        "d": 107,
+        "rate": 0.2616822429906542
+      },
+      "case_precision": {
+        "n": 28,
+        "d": 39,
+        "rate": 0.717948717948718
+      },
+      "warning_precision": {
+        "n": 32,
+        "d": 48,
+        "rate": 0.6666666666666666
+      },
+      "normal_fpr": {
+        "n": 0,
+        "d": 55,
+        "rate": 0.0
+      },
+      "source_accuracy": {
+        "n": 2,
+        "d": 107,
+        "rate": 0.018691588785046728
+      },
+      "confirmed_replay": {
+        "n": 48,
+        "d": 48,
+        "rate": 1.0
+      },
+      "all_raw_strict_replay": {
+        "n": 58,
+        "d": 58,
+        "rate": 1.0
+      },
+      "independent_graph_proofs": {
+        "n": 10,
+        "d": 10,
+        "rate": 1.0
+      },
+      "A_certified_recall": {
+        "n": 28,
+        "d": 30,
+        "rate": 0.9333333333333333
+      },
+      "timeout_fraction": {
+        "n": 0,
+        "d": 162,
+        "rate": 0.0
+      },
+      "states": {
+        "measured": 162,
+        "sum": 22944,
+        "max": 3863
+      },
+      "transitions": {
+        "measured": 162,
+        "sum": 315339,
+        "max": 46241
+      },
+      "runtime_ms": {
+        "measured": 162,
+        "mean": 214.56301851851853,
+        "median": 197.2465,
+        "p95": 338.176,
+        "p99": 457.958
+      },
+      "max_rss_bytes": 44138496,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 8,
+        "CONFIRMED": 36,
+        "POTENTIAL_RISK": 6,
+        "PROVEN": 112
+      }
+    },
+    "median_ms_delta": 92.352,
+    "p95_ms_delta": 165.505,
+    "max_rss_mib_delta": 0.156
+  },
+  "B": {
+    "before": {
+      "predictions": 162,
+      "positives": 107,
+      "controls": 55,
+      "detection_rate": {
+        "n": 28,
+        "d": 107,
+        "rate": 0.2616822429906542
+      },
+      "case_precision": {
+        "n": 28,
+        "d": 35,
+        "rate": 0.8
+      },
+      "warning_precision": {
+        "n": 32,
+        "d": 40,
+        "rate": 0.8
+      },
+      "normal_fpr": {
+        "n": 0,
+        "d": 55,
+        "rate": 0.0
+      },
+      "source_accuracy": {
+        "n": 10,
+        "d": 107,
+        "rate": 0.09345794392523364
+      },
+      "confirmed_replay": {
+        "n": 40,
+        "d": 40,
+        "rate": 1.0
+      },
+      "all_raw_strict_replay": {
+        "n": 40,
+        "d": 40,
+        "rate": 1.0
+      },
+      "independent_graph_proofs": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "A_certified_recall": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "timeout_fraction": {
+        "n": 0,
+        "d": 162,
+        "rate": 0.0
+      },
+      "states": {
+        "measured": 162,
+        "sum": 21917,
+        "max": 3863
+      },
+      "transitions": {
+        "measured": 162,
+        "sum": 299364,
+        "max": 46241
+      },
+      "runtime_ms": {
+        "measured": 162,
+        "mean": 113.86856790123457,
+        "median": 104.6675,
+        "p95": 164.432,
+        "p99": 214.671
+      },
+      "max_rss_bytes": 42795008,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 10,
+        "CONFIRMED": 35,
+        "INCONCLUSIVE": 6,
+        "PROVEN": 111
+      }
+    },
+    "after": {
+      "predictions": 162,
+      "positives": 107,
+      "controls": 55,
+      "detection_rate": {
+        "n": 28,
+        "d": 107,
+        "rate": 0.2616822429906542
+      },
+      "case_precision": {
+        "n": 28,
+        "d": 35,
+        "rate": 0.8
+      },
+      "warning_precision": {
+        "n": 32,
+        "d": 40,
+        "rate": 0.8
+      },
+      "normal_fpr": {
+        "n": 0,
+        "d": 55,
+        "rate": 0.0
+      },
+      "source_accuracy": {
+        "n": 10,
+        "d": 107,
+        "rate": 0.09345794392523364
+      },
+      "confirmed_replay": {
+        "n": 40,
+        "d": 40,
+        "rate": 1.0
+      },
+      "all_raw_strict_replay": {
+        "n": 40,
+        "d": 40,
+        "rate": 1.0
+      },
+      "independent_graph_proofs": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "A_certified_recall": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "timeout_fraction": {
+        "n": 0,
+        "d": 162,
+        "rate": 0.0
+      },
+      "states": {
+        "measured": 162,
+        "sum": 21917,
+        "max": 3863
+      },
+      "transitions": {
+        "measured": 162,
+        "sum": 299364,
+        "max": 46241
+      },
+      "runtime_ms": {
+        "measured": 162,
+        "mean": 208.761012345679,
+        "median": 194.3155,
+        "p95": 323.268,
+        "p99": 438.379
+      },
+      "max_rss_bytes": 44072960,
+      "statuses": {
+        "BOUNDED_NO_FINDING": 10,
+        "CONFIRMED": 35,
+        "INCONCLUSIVE": 6,
+        "PROVEN": 111
+      }
+    },
+    "median_ms_delta": 89.648,
+    "p95_ms_delta": 158.836,
+    "max_rss_mib_delta": 1.219
+  },
+  "costs": "One paired campaign, shared host and no speedup test.",
+  "capture_seconds": 155.299,
+  "preservation": {
+    "V1": {
+      "rows": 182,
+      "prior_detections": 42,
+      "prior_exact_causes": 3,
+      "prior_witnesses": 66,
+      "retained_witnesses": 66,
+      "lost_witnesses": 0,
+      "added_witnesses": 0,
+      "lost_detections": 0,
+      "new_detections": 0,
+      "lost_exact_causes": 0,
+      "new_exact_causes": 0
+    },
+    "all": {
+      "rows": 506,
+      "prior_detections": 98,
+      "prior_exact_causes": 15,
+      "prior_witnesses": 164,
+      "retained_witnesses": 164,
+      "lost_witnesses": 0,
+      "added_witnesses": 0,
+      "lost_detections": 0,
+      "new_detections": 0,
+      "lost_exact_causes": 0,
+      "new_exact_causes": 0
+    },
+    "B": {
+      "rows": 162,
+      "prior_detections": 28,
+      "prior_exact_causes": 10,
+      "prior_witnesses": 40,
+      "retained_witnesses": 40,
+      "lost_witnesses": 0,
+      "added_witnesses": 0,
+      "lost_detections": 0,
+      "new_detections": 0,
+      "lost_exact_causes": 0,
+      "new_exact_causes": 0
+    },
+    "A": {
+      "rows": 162,
+      "prior_detections": 28,
+      "prior_exact_causes": 2,
+      "prior_witnesses": 58,
+      "retained_witnesses": 58,
+      "lost_witnesses": 0,
+      "added_witnesses": 0,
+      "lost_detections": 0,
+      "new_detections": 0,
+      "lost_exact_causes": 0,
+      "new_exact_causes": 0
+    }
+  },
+  "sha256": {
+    "capture/crosswalk-dev/freeze.json": "a1380d0c681a5b9f52aafbceb6c6f5fbdd1b635ade9f3cb3eb5b51a134fa29af",
+    "capture/crosswalk-dev/raw.json.gz": "94fece1db938cfa7d4dc6b60e8282a967a29a9ddc5867ca71113e081777a9591",
+    "capture/crosswalk-dev/rows.json.gz": "92f2e247e2d37c56c47b976e2cca15a448b6ea72f2b3d99c25af304f94f82567",
+    "capture/crosswalk-dev/summary.json": "fdeee1d8bc7f1b28847889085759f32c711367d482415be3ac4e8ac31130683e",
+    "capture/crosswalk-final/freeze.json": "37b33c1f49b17e39c11ff553c13f435e673920d2933656347801da9072aad10b",
+    "capture/crosswalk-final/raw.json.gz": "ce95a8728bed60be78e5a6ac16deb697db61fbdc1ab1b844ac144c0c01eb92fb",
+    "capture/crosswalk-final/rows.json.gz": "f0f639f4d55a975c87b8d234d4772571a67c23b25339b5849dc8442cbb5c78dc",
+    "capture/crosswalk-final/summary.json": "d1ffe71e61a7fed2e5c596a2799db1384484144ac7c157c5a6331846e8ead5c9",
+    "capture/crosswalk-validation/freeze.json": "c4b65af163661f104cb2c408578ef09ee928b774bcff7d44466b91c5308acc2f",
+    "capture/crosswalk-validation/raw.json.gz": "18454e48f00ae45bae4a732422c3e85e3bd91f7b18fc6dc0e30a2d28f270ae4b",
+    "capture/crosswalk-validation/rows.json.gz": "84887f4e3ef8d5ffc1177672cef1b81485645592b9ace94df7185539b17e9d5b",
+    "capture/crosswalk-validation/summary.json": "eefa4a566cbfe68483f215f8590756aaed4f56fdeab20d1aa837be1d41022648",
+    "capture/v1-archive-validation/cases.json": "8801a12cce6a01b58dffe52eebf438dc17002c16b8f6d73da571a7be0fc79b70",
+    "capture/v1-archive-validation/evidence.json.gz": "821154738f66415a32fd5a48cea2f9012b2c177124ef0a646b0752c6289fe61c",
+    "capture/v1-archive-validation/summary.json": "52f2f3dc01c22cacff0e91a1cb4c4de951201366167eadc679fed590e367c098",
+    "capture/v1-dev/cases.json": "8fa974ab7b059f611c5497fdd5a6c0da3e74c5f27c448e696c1d3719838e0290",
+    "capture/v1-dev/evidence.json.gz": "21b64713d3ea74b69a43b32438bb0c81530ce31e3dd2bcf772c8ad900a62e56e",
+    "capture/v1-dev/summary.json": "6d6b94c2d37f95a102552fb09e667d7dc5277dd38ace23f77cbe0b0ba4070349",
+    "capture/v1-final/cases.json": "f62de1ebb8c3912acd2a3120eebc187b2c928455d01218a58a715d9258f03292",
+    "capture/v1-final/evidence.json.gz": "70cdde9c6968ab5e4d5850b03b080db7564fbf446562ab7cafdeb1af1c98fba5",
+    "capture/v1-final/summary.json": "2930b4b656a41da42d323e867efc5cc8f82e4fe78b02a4af78b3acaae2b2bf9b",
+    "capture/v1-first-final/cases.json": "e54ef0bd2c6ef1d9a9bce40968a7472dc4c2dd06c8ccdb61ad79e244f584cb61",
+    "capture/v1-first-final/evidence.json.gz": "0b244802b2949e027997a67d2871ee091c53944d4fed9ace16d360f2d1e7cb7c",
+    "capture/v1-first-final/summary.json": "254c76ac082aa5997b7de766847b7c35dfbdef519992610cfe9a374409066d86",
+    "capture/v1-validation/cases.json": "e1c85d1ac0f27ca63d014bc1c8d194d5e0097288fbaedc350f327c50d5566d6d",
+    "capture/v1-validation/evidence.json.gz": "e9a0b0ea42b8e3036dc309afe8d04d192d3b9ef22d090a9b4d942ee5002a79e0",
+    "capture/v1-validation/summary.json": "884777f1691195862eafedffecd2e89a4da123ce76e1d1e493e0ef51c72f823d",
+    "capture/v2-dev/freeze.json": "7478b0d82ad2a0fb9fab7086b9da2bc5bdef4d53839f602fc152b9c7c3bc685c",
+    "capture/v2-dev/raw.json.gz": "5547780547fece6787028e7870b523b46a664a5a1805a38de69168bf4b2f5438",
+    "capture/v2-dev/rows.json.gz": "cf37a2b5058d18f58e8f1de82571e713de3bb6f773f9c9c7a9be95a4d0172d1c",
+    "capture/v2-dev/summary.json": "2f615b67c33a0e3980f55c83851b6aa9d32d28f59c967ec9a55902036e31f753",
+    "capture/v2-validation/freeze.json": "7a6b9bd38702d351577bc2b60ae3d604c2e4a6ec6e950de86d3722b57e64c23b",
+    "capture/v2-validation/raw.json.gz": "524d4b7cff9d811427fc9aed2be718da2724b64e884ecce0a2f5c91976ba2b3d",
+    "capture/v2-validation/rows.json.gz": "3ffe9ed9be01769f026b0bb57aa2a3b3640f62ded2c5f29d8f15d5d065ded2f8",
+    "capture/v2-validation/summary.json": "04af948d6837114e2cea0aba848355b8d0f1db2c9eee3b3755ffc5979c1be575"
+  }
+}

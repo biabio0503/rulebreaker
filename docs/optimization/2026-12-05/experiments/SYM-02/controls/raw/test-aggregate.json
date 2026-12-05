@@ -1,0 +1,169 @@
+{
+  "test-89bdb65-dependency.json": {
+    "strategy": "dependency",
+    "split": "test",
+    "counts": {
+      "models": 7,
+      "positive": 4,
+      "guard_total": 2,
+      "oracle_states": 236,
+      "pair_tp": 21,
+      "pair_fp": 0,
+      "pair_fn": 0,
+      "pair_tn": 49,
+      "family_exact": 7,
+      "confirmed": 0,
+      "raw_warnings": 5,
+      "replayed": 5,
+      "correct_warnings": 4,
+      "warnings": 5,
+      "normal_warned": 1,
+      "all_positive_hits": 4,
+      "all_exact_causes": 4,
+      "exact_causes": 4,
+      "guard_hits": 2,
+      "effect_total": 2,
+      "effect_hits": 2,
+      "normal": 3
+    },
+    "family_accuracy": 1.0,
+    "family_f1": 1.0,
+    "guard_recall": 1.0,
+    "effect_recall": 1.0,
+    "risk_precision": 0.8,
+    "replay_rate": 1.0,
+    "normal_warning_rate": 0.3333333333333333,
+    "normal_warning_upper": 0.3333333333333333,
+    "warnings_mean": 0.7142857142857143,
+    "warnings_per_model": {
+      "median": 1,
+      "p95": 1,
+      "max": 1
+    },
+    "worker_ms": {
+      "median": 197.776,
+      "p95": 219.503,
+      "max": 219.503
+    },
+    "process_ms": {
+      "median": 253.514,
+      "p95": 281.312,
+      "max": 281.312
+    },
+    "rss_mib": {
+      "median": 37.359375,
+      "p95": 37.53125,
+      "max": 37.53125
+    },
+    "elapsed_ms": 1799.59,
+    "raw_sha256": "4501b20e56d387716e8c96c886483f4d0d992f9b730a33f73a8f2b6351346b41"
+  },
+  "test-89bdb65-off.json": {
+    "strategy": "off",
+    "split": "test",
+    "counts": {
+      "models": 7,
+      "positive": 4,
+      "guard_total": 2,
+      "oracle_states": 236,
+      "pair_tp": 0,
+      "pair_fp": 0,
+      "pair_fn": 21,
+      "pair_tn": 49,
+      "family_exact": 0,
+      "confirmed": 0,
+      "warnings": 0,
+      "normal_warned": 0,
+      "all_positive_hits": 0,
+      "all_exact_causes": 0,
+      "exact_causes": 0,
+      "effect_total": 2,
+      "normal": 3
+    },
+    "family_accuracy": 0.7,
+    "family_f1": 0.0,
+    "guard_recall": 0.0,
+    "effect_recall": 0.0,
+    "risk_precision": null,
+    "replay_rate": null,
+    "normal_warning_rate": 0.0,
+    "normal_warning_upper": 0.0,
+    "warnings_mean": 0.0,
+    "warnings_per_model": {
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "worker_ms": {
+      "median": 168.753,
+      "p95": 182.766,
+      "max": 182.766
+    },
+    "process_ms": {
+      "median": 226.439,
+      "p95": 245.43,
+      "max": 245.43
+    },
+    "rss_mib": {
+      "median": 37.1875,
+      "p95": 37.6875,
+      "max": 37.6875
+    },
+    "elapsed_ms": 1591.661,
+    "raw_sha256": "1c00189a74bdbb920dc39308711d8a7428e6a1e43bb6456fe39e1b99606d97f8"
+  },
+  "test-958d1fe-off.json": {
+    "strategy": "off",
+    "split": "test",
+    "counts": {
+      "models": 7,
+      "positive": 4,
+      "guard_total": 2,
+      "oracle_states": 236,
+      "pair_tp": 0,
+      "pair_fp": 0,
+      "pair_fn": 21,
+      "pair_tn": 49,
+      "family_exact": 0,
+      "confirmed": 0,
+      "warnings": 0,
+      "normal_warned": 0,
+      "all_positive_hits": 0,
+      "all_exact_causes": 0,
+      "exact_causes": 0,
+      "effect_total": 2,
+      "normal": 3
+    },
+    "family_accuracy": 0.7,
+    "family_f1": 0.0,
+    "guard_recall": 0.0,
+    "effect_recall": 0.0,
+    "risk_precision": null,
+    "replay_rate": null,
+    "normal_warning_rate": 0.0,
+    "normal_warning_upper": 0.0,
+    "warnings_mean": 0.0,
+    "warnings_per_model": {
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "worker_ms": {
+      "median": 187.395,
+      "p95": 202.501,
+      "max": 202.501
+    },
+    "process_ms": {
+      "median": 243.454,
+      "p95": 262.884,
+      "max": 262.884
+    },
+    "rss_mib": {
+      "median": 38.796875,
+      "p95": 39.0,
+      "max": 39.0
+    },
+    "elapsed_ms": 1722.004,
+    "raw_sha256": "375c62d4128e8ef460e3b368545499a1990abecf967796ba2b31023c67cfac18"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "strategy": "off",
+  "split": "dev",
+  "counts": {
+    "models": 18,
+    "positive": 12,
+    "guard_total": 8,
+    "oracle_states": 308,
+    "errors": 18,
+    "missing_normal": 6,
+    "effect_total": 5,
+    "normal": 6
+  },
+  "family_accuracy": null,
+  "family_f1": null,
+  "guard_recall": 0.0,
+  "effect_recall": 0.0,
+  "risk_precision": null,
+  "replay_rate": null,
+  "normal_warning_rate": 0.0,
+  "normal_warning_upper": 1.0,
+  "warnings_mean": 0.0,
+  "warnings_per_model": {},
+  "worker_ms": {},
+  "process_ms": {},
+  "rss_mib": {},
+  "elapsed_ms": 271.171,
+  "details": [
+    {
+      "label": "missing-guard",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "excess-guard",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "wrong-comparator",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "missing-charge",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "missing-payout",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "missing-flag",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "missing-turn-advance",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "wrong-target",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "special-card",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "price-difference",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "name-decoy",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "unreachable",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "wrong-majority",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "unrelated-names",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "safe-tree",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "missing-owner",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "role-privilege",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    },
+    {
+      "label": "equivalent-ast",
+      "error": "Command '['<workspace>/rulebreaker-inference-optimization/.venv/bin/python', '-IB', '/private/tmp/rb-symmetry-controls/control_worker.py', '<workspace>/rulebreaker-ab-baseline/backend', 'off']' returned non-zero exit status 1."
+    }
+  ],
+  "raw_sha256": "17814c8d079fe9f931dc3619df6aa29ece2f8813ba99bae6f47b657f480e8fb6"
+}

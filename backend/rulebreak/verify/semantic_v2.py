@@ -40,8 +40,11 @@ from .semantic_types import (
     SemanticResult,
     SemanticWitness,
     Status,
+    SymmetrySummary,
     TraceFrame,
 )
+from .symmetry import DEFAULT_STRATEGY, Strategy
+from .symmetry_observation import SymmetryChecks
 from .witness_timing import first_violation
 
 __all__ = [
@@ -202,10 +205,9 @@ class _Machine:
         observations = self.checks.state(self.c.initial, memory, None)
         return (self.c.initial, tuple(memory)), observations
 
-    def step(
-        self, world: World, ch: Choice
+    def advance(
+        self, world: World, cs: Step
     ) -> tuple[World | None, list[SemanticWitness]]:
-        cs = self.c.step(world[0], ch.candidate)
         if cs.reason == "EVALUATION_ERROR":
             raise ValueError("Candidate transition evaluation failed: " + cs.detail)
         slots = list(world[1])
@@ -237,6 +239,11 @@ class _Machine:
         w.initial = actor_views(self.c, self.c.initial)
         w.moves = [BoardMove.of(m) for m in moves]
         w.trace = _frames(self.c, steps)
+        if w.condition is not None and w.basis == "inferred":
+            # The observation is stateless and was checked on this final edge.
+            if w.first_violation_step is None:
+                w.first_violation_step = len(steps)
+            return w
         if w.kind != "contradiction":
             b = next(b for b in self.checks.checks if b.spec.id == w.property_id)
             w.condition = b.spec
@@ -326,6 +333,7 @@ def verify_semantic(
     cancelled: Callable[[], bool] | None = None,
     independent_invariant_causes: bool = False,
     count_execution: bool = False,
+    symmetry_strategy: Strategy = DEFAULT_STRATEGY,
 ) -> SemanticResult:
     """Enumerate full game/monitor states and return replayable counterexamples and coverage."""
     bounds = request.bounds
@@ -337,6 +345,31 @@ def verify_semantic(
     # Keep only a lightweight BFS endpoint for each supplemental proof. Attach it
     # after primary findings, so optional frames never displace another obligation.
     alternatives: dict[str, tuple[SemanticWitness, int, Choice]] = {}
+    symmetry: SymmetryChecks | None = None
+    online = False
+    worlds: list[World] = []
+
+    def charge_step(state: State, move: Move) -> Step:
+        nonlocal attempts
+        check_time()
+        if attempts >= bounds.transitions:
+            raise _Cutoff("transition_limit")
+        attempts += 1
+        return machine.c.step(state, move)
+
+    def collect(step: Step, node: int) -> None:
+        assert symmetry is not None
+        probe = symmetry.actions.get(step.move.action)
+        if probe is None or probe.hypothesis.spec.id in found:
+            return
+        w = symmetry.observe(step, charge_step)
+        if w is not None:
+            if len(found) >= MAX_FINDINGS:
+                raise _Cutoff("evidence_limit")
+            check_time()
+            found[w.property_id] = machine.attach(
+                w, _path(parents, node) + [Choice(step.move)]
+            )
 
     def check_time() -> None:
         if cancelled and cancelled():
@@ -369,6 +402,43 @@ def verify_semantic(
             except _Cutoff as stop:
                 reason, extent = str(stop), "partial"
                 break
+        summary = None
+        if request.symmetry_inference:
+            nonlocal symmetry
+            complete = extent == "exhaustive"
+            detail = reason
+            try:
+                if not inputs_bound:
+                    raise _Cutoff(reason)
+                if symmetry is None:
+                    check_time()
+                    symmetry = SymmetryChecks(
+                        machine.c, symmetry_strategy, set(coverage) | set(found)
+                    )
+                if not online and symmetry.actions:
+                    symmetry.scan(
+                        worlds,
+                        depths,
+                        bounds.depth,
+                        found,
+                        check_time,
+                        charge_step,
+                        collect,
+                    )
+                if not symmetry.actions:
+                    complete, detail = True, "no_structural_candidates"
+                elif symmetry.all_found(found):
+                    complete, detail = True, "all_candidates_witnessed"
+            except _Cutoff as stop:
+                complete, detail = False, str(stop)
+            summary = SymmetrySummary(
+                candidates=[p.hypothesis.spec for p in symmetry.actions.values()]
+                if symmetry
+                else [],
+                observations=symmetry.coverage if symmetry else {},
+                complete=complete,
+                reason=detail,
+            )
         ordering = {"CONFIRMED": 0, "NEEDS_INTENT": 1, "POTENTIAL_RISK": 2}
         keys = sorted(
             found, key=lambda k: (ordering[found[k].certainty], len(found[k].moves))
@@ -378,6 +448,7 @@ def verify_semantic(
             status = ordered[0].certainty
         return SemanticResult(
             mode=request.mode,
+            symmetry=summary,
             status=status,
             search_extent=extent,
             reason=reason,
@@ -423,6 +494,9 @@ def verify_semantic(
         keep_graph = bool(machine.checks.graph or invariants)
         cursor = 0
         nstates = 1
+        if request.symmetry_inference and not machine.checks.checks:
+            symmetry = SymmetryChecks(machine.c, symmetry_strategy, set(coverage))
+            online = bool(symmetry.actions)
         horizon = False
         pending_dead_end = False
 
@@ -478,14 +552,21 @@ def verify_semantic(
                 horizon = True
                 continue
             if node == 0:
-                choices = machine.checks.search_choices(check_time)
+                choices = (
+                    machine.choices
+                    if online
+                    else machine.checks.search_choices(check_time)
+                )
             legal = False
             for choice in choices:
                 check_time()
                 if attempts >= bounds.transitions:
                     raise _Cutoff("transition_limit")
                 attempts += 1
-                after, matches = machine.step(world, choice)
+                cs = machine.c.step(world[0], choice.candidate)
+                after, matches = machine.advance(world, cs)
+                if online:
+                    collect(cs, node)
                 save(matches, node, choice)
                 if after is None:
                     continue
@@ -630,15 +711,25 @@ def _trace_findings(
     moves: list[BoardMove],
     property_id: str | None = None,
     actor: str | None = None,
+    symmetry: SymmetryChecks | None = None,
 ) -> list[SemanticWitness]:
     world, raw = machine.initial()
     path: list[Choice] = []
+    first_observation: dict[tuple[str, str], int] = {}
     by_key = {move_key(c.candidate): c for c in machine.choices}
     for i, m in enumerate(moves):
         choice = by_key.get(move_key(Move(m.actor, m.action, tuple(m.params.items()))))
         if choice is None:
             raise ValueError("Trace attempts an unmodeled move.")
-        successor, raw = machine.step(world, choice)
+        step = machine.c.step(world[0], choice.candidate)
+        successor, raw = machine.advance(world, step)
+        if symmetry is not None:
+            observation = symmetry.observe(step, machine.c.step)
+            if observation is not None:
+                observation.first_violation_step = first_observation.setdefault(
+                    (observation.property_id, observation.actor), i + 1
+                )
+                raw.append(observation)
         path.append(choice)
         if successor is None and i < len(moves) - 1:
             raise ValueError("Trace contains a rejected prefix.")
@@ -670,7 +761,13 @@ def semantic_trace_findings(
     path = list(islice(moves, request.bounds.depth + 1))
     if len(path) > request.bounds.depth:
         raise ValueError("Trace exceeds the specified depth.")
-    return _trace_findings(_Machine(candidate, request), path, property_id, actor)
+    machine = _Machine(candidate, request)
+    symmetry = (
+        SymmetryChecks(machine.c, DEFAULT_STRATEGY, set(machine.coverage))
+        if request.symmetry_inference
+        else None
+    )
+    return _trace_findings(machine, path, property_id, actor, symmetry)
 
 
 def semantic_trace(
@@ -695,6 +792,9 @@ def previous_witnesses(
         if finding.kind == "contradiction":
             yield finding
             continue
+        # Symmetry observations have no pre-inference v2 representation.
+        if finding.basis == "inferred" and finding.property_id not in checks.coverage:
+            continue
         bound = next(b for b in checks.checks if b.spec.id == finding.property_id)
         steps = engine.replay(
             Move(m.actor, m.action, tuple(m.params.items())) for m in finding.moves
@@ -714,6 +814,13 @@ def legacy_witnesses(
     c = Engine(candidate)
     checks = Checks(c, request)
     for w in findings:
+        if (
+            w.condition is not None
+            and w.basis == "inferred"
+            and w.property_id not in checks.coverage
+        ):
+            yield w
+            continue
         old = w.model_copy(update={"first_violation_step": None})
         steps = c.replay(
             Move(m.actor, m.action, tuple(m.params.items())) for m in w.moves
@@ -737,11 +844,12 @@ def replay_semantic_witness(
         if witness.kind in {"deadlock", "closed_cycle", "reachability"}:
             matches = verify_semantic(candidate, request).findings
         else:
-            matches = _trace_findings(
-                _Machine(candidate, request),
+            matches = semantic_trace_findings(
+                candidate,
+                request,
                 witness.moves,
-                witness.property_id,
-                witness.actor,
+                property_id=witness.property_id,
+                actor=witness.actor,
             )
         submitted = json.dumps(witness.model_dump(), sort_keys=True)
         if any(

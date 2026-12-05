@@ -1,0 +1,194 @@
+.............................................FF..F....                   [100%]
+=================================== FAILURES ===================================
+______ test_renamed_family_comparison_both_directions[guards0-expected0] _______
+
+candidate = Compiled(_model=Model(schema_version=1, id='sample', actors=['visitor'], game=None, setup={}, outcomes=[], state={'cou..."actor","type":"int"},"flag":{"initial":false,"scope":"actor","type":"bool"}},"terminal":["literal","bool",[],false]}')
+request = SemanticRequest(symmetry_inference=True, independent_invariant_causes=False, mode='rules', bounds=SemanticBounds(depth=32, states=12000, seconds=5.0, transitions=100000), properties=[])
+findings = [SemanticWitness(condition=SemanticProperty(rotation=None, criterion=None, prerequisite_actions=[], fulfill_action=Non...{'count': 0, 'flag': False}, reward=0, contribution={'score': 0}, terminal=False)}, loop_start=None, certificate=None)]
+
+    def previous_witnesses(
+        candidate: Compiled, request: SemanticRequest, findings: Sequence[SemanticWitness]
+    ) -> Iterable[SemanticWitness]:
+        """Reconstruct pre-inference v2 source lists on the verified evidence word."""
+        if not findings:
+            return
+        engine = Engine(candidate)
+        checks = Checks(engine, request)
+        for finding in findings:
+            if finding.kind == "contradiction":
+                yield finding
+                continue
+>           bound = next(b for b in checks.checks if b.spec.id == finding.property_id)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           StopIteration
+
+backend/rulebreak/verify/semantic_v2.py:795: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+guards = ['count >= 0', '0 <= count', 'count > 0'], expected = (True, False)
+
+    @pytest.mark.parametrize(
+        "guards,expected",
+        [
+            (["count >= 0", "0 <= count", "count > 0"], (True, False)),
+            (["count > 0", "0 < count", "count >= 0"], (False, True)),
+        ],
+    )
+    def test_renamed_family_comparison_both_directions(guards, expected):
+        model = compile_model(source(guards))
+        assert symmetry_families(model) == [NAMES]
+        result = verify_semantic(model, request())
+        assert result.symmetry.complete
+        (w,) = result.findings
+        assert (w.expected, w.actual) == expected
+        assert w.condition.action == NAMES[-1]
+        assert w.observed["peer_action"] in NAMES[:2]
+        assert w.certainty == "POTENTIAL_RISK" and w.basis == "inferred"
+        assert replay_semantic_witness(model, request(), w)
+        changed = w.model_copy(update={"observed": w.observed | {"peer_allowed": w.actual}})
+>       assert not replay_semantic_witness(model, request(), changed)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_action_symmetry.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/rulebreak/verify/semantic_v2.py:856: in replay_semantic_witness
+    if any(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <generator object previous_witnesses at 0x10c8d6c30>
+
+>   if any(
+        json.dumps(w.model_dump(), sort_keys=True) == submitted
+        for w in previous_witnesses(candidate, request, matches)
+    ):
+E   RuntimeError: generator raised StopIteration
+
+backend/rulebreak/verify/semantic_v2.py:856: RuntimeError
+______ test_renamed_family_comparison_both_directions[guards1-expected1] _______
+
+candidate = Compiled(_model=Model(schema_version=1, id='sample', actors=['visitor'], game=None, setup={}, outcomes=[], state={'cou..."actor","type":"int"},"flag":{"initial":false,"scope":"actor","type":"bool"}},"terminal":["literal","bool",[],false]}')
+request = SemanticRequest(symmetry_inference=True, independent_invariant_causes=False, mode='rules', bounds=SemanticBounds(depth=32, states=12000, seconds=5.0, transitions=100000), properties=[])
+findings = [SemanticWitness(condition=SemanticProperty(rotation=None, criterion=None, prerequisite_actions=[], fulfill_action=Non...{'count': 0, 'flag': False}, reward=0, contribution={'score': 0}, terminal=False)}, loop_start=None, certificate=None)]
+
+    def previous_witnesses(
+        candidate: Compiled, request: SemanticRequest, findings: Sequence[SemanticWitness]
+    ) -> Iterable[SemanticWitness]:
+        """Reconstruct pre-inference v2 source lists on the verified evidence word."""
+        if not findings:
+            return
+        engine = Engine(candidate)
+        checks = Checks(engine, request)
+        for finding in findings:
+            if finding.kind == "contradiction":
+                yield finding
+                continue
+>           bound = next(b for b in checks.checks if b.spec.id == finding.property_id)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           StopIteration
+
+backend/rulebreak/verify/semantic_v2.py:795: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+guards = ['count > 0', '0 < count', 'count >= 0'], expected = (False, True)
+
+    @pytest.mark.parametrize(
+        "guards,expected",
+        [
+            (["count >= 0", "0 <= count", "count > 0"], (True, False)),
+            (["count > 0", "0 < count", "count >= 0"], (False, True)),
+        ],
+    )
+    def test_renamed_family_comparison_both_directions(guards, expected):
+        model = compile_model(source(guards))
+        assert symmetry_families(model) == [NAMES]
+        result = verify_semantic(model, request())
+        assert result.symmetry.complete
+        (w,) = result.findings
+        assert (w.expected, w.actual) == expected
+        assert w.condition.action == NAMES[-1]
+        assert w.observed["peer_action"] in NAMES[:2]
+        assert w.certainty == "POTENTIAL_RISK" and w.basis == "inferred"
+        assert replay_semantic_witness(model, request(), w)
+        changed = w.model_copy(update={"observed": w.observed | {"peer_allowed": w.actual}})
+>       assert not replay_semantic_witness(model, request(), changed)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_action_symmetry.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/rulebreak/verify/semantic_v2.py:856: in replay_semantic_witness
+    if any(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <generator object previous_witnesses at 0x10c93f220>
+
+>   if any(
+        json.dumps(w.model_dump(), sort_keys=True) == submitted
+        for w in previous_witnesses(candidate, request, matches)
+    ):
+E   RuntimeError: generator raised StopIteration
+
+backend/rulebreak/verify/semantic_v2.py:856: RuntimeError
+________________ test_repeated_trace_records_first_observation _________________
+
+candidate = Compiled(_model=Model(schema_version=1, id='sample', actors=['visitor'], game=None, setup={}, outcomes=[], state={'cou..."actor","type":"int"},"flag":{"initial":false,"scope":"actor","type":"bool"}},"terminal":["literal","bool",[],false]}')
+request = SemanticRequest(symmetry_inference=True, independent_invariant_causes=False, mode='rules', bounds=SemanticBounds(depth=32, states=12000, seconds=5.0, transitions=100000), properties=[])
+findings = [SemanticWitness(condition=SemanticProperty(rotation=None, criterion=None, prerequisite_actions=[], fulfill_action=Non...{'count': 0, 'flag': False}, reward=0, contribution={'score': 0}, terminal=False)}, loop_start=None, certificate=None)]
+
+    def previous_witnesses(
+        candidate: Compiled, request: SemanticRequest, findings: Sequence[SemanticWitness]
+    ) -> Iterable[SemanticWitness]:
+        """Reconstruct pre-inference v2 source lists on the verified evidence word."""
+        if not findings:
+            return
+        engine = Engine(candidate)
+        checks = Checks(engine, request)
+        for finding in findings:
+            if finding.kind == "contradiction":
+                yield finding
+                continue
+>           bound = next(b for b in checks.checks if b.spec.id == finding.property_id)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           StopIteration
+
+backend/rulebreak/verify/semantic_v2.py:795: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+    def test_repeated_trace_records_first_observation():
+        model = compile_model(source(["count > 0", "count > 0", True]))
+        move = BoardMove(actor=ACTOR, action=NAMES[-1])
+        (w,) = semantic_trace_findings(model, request(), [move, move])
+        assert w.first_violation_step == 1
+        assert replay_semantic_witness(model, request(), w)
+>       assert not replay_semantic_witness(
+            model, request(), w.model_copy(update={"first_violation_step": 2})
+        )
+
+tests/test_action_symmetry.py:131: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/rulebreak/verify/semantic_v2.py:856: in replay_semantic_witness
+    if any(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <generator object previous_witnesses at 0x10c93ee90>
+
+>   if any(
+        json.dumps(w.model_dump(), sort_keys=True) == submitted
+        for w in previous_witnesses(candidate, request, matches)
+    ):
+E   RuntimeError: generator raised StopIteration
+
+backend/rulebreak/verify/semantic_v2.py:856: RuntimeError
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-integration-phase1-3/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_action_symmetry.py::test_renamed_family_comparison_both_directions[guards0-expected0]
+FAILED tests/test_action_symmetry.py::test_renamed_family_comparison_both_directions[guards1-expected1]
+FAILED tests/test_action_symmetry.py::test_repeated_trace_records_first_observation
+3 failed, 51 passed, 1 warning in 0.61s

@@ -1,0 +1,16 @@
+{
+  "original_commit": "630fed5",
+  "scope": "18 failed development workers only; local workspace prefix replaced in distributable errors",
+  "files": {
+    "dev-baseline-off.json.gz": {
+      "original_sha256": "17814c8d079fe9f931dc3619df6aa29ece2f8813ba99bae6f47b657f480e8fb6",
+      "redacted_file": "dev-baseline-off-path-redacted.json.gz",
+      "redacted_sha256": "3797a2de2b86d89b3c8b491f478befad901e82657e1bf293f9ac2c24d059ecca"
+    },
+    "dev-baseline-off.json": {
+      "original_sha256": "f24979d36db659c0196a7911f5493547e403e1e204068302c414d301f1cb935e",
+      "redacted_file": "dev-baseline-off-path-redacted.json",
+      "redacted_sha256": "3e778061b80a5c02b609bc086112b4696009c00e2e681fab5df771499562deb1"
+    }
+  }
+}
