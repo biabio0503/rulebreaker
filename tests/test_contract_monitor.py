@@ -1,0 +1,56 @@
+"""Hand-enumerated checks for B-mode execution accounting on finite games."""
+
+from rulebreak.engine import Engine, Move
+from rulebreak.verify.coverage_monitor import observe_duties
+from rulebreak.verify.semantic_checks import Checks
+from rulebreak.verify.witness_timing import first_violation
+from test_semantic_v2 import game, req
+
+
+def test_permission_counts_only_the_prohibited_side_and_replay_is_private():
+    engine = Engine(game([{"id": "admit", "effects": [{"set": "x", "value": 1}]}]))
+    duties = [
+        {"id": "bound", "kind": "permission", "action": "admit", "actor": "first",
+         "criterion": "precondition", "expect": "x == 1"},
+    ]
+    monitor = Checks(engine, req(*duties))
+    monitor.observations = observe_duties(engine, monitor.checks)
+    row = monitor.observations["bound"]
+    move = Move("first", "admit")
+    first = engine.step(engine.initial, move)
+    witness, = monitor.edge(first, [])
+    monitor.edge(engine.step(first.after, move), [])
+    monitor.edge(engine.step(engine.initial, Move("second", "admit")), [])
+    assert first_violation(witness, monitor, (first,)) == 1
+    assert (row.opportunities, row.antecedent_true, row.applications, row.checks, row.violations) == (2, 2, 1, 1, 1)
+    assert row.checked_actions == {"admit"} and not row.checked_variables
+
+
+def test_a_response_counts_triggers_separately_from_pending_and_exempt_states():
+    engine = Engine(game([{"id": name, "effects": []} for name in ("open", "tick", "answer")]))
+    duty = {"id": "due", "kind": "response", "criterion": "required_action", "action": "open",
+            "actor": "first", "fulfill_action": "answer", "when": True, "expect": True, "within": 2}
+    monitor = Checks(engine, req(duty))
+    monitor.observations = observe_duties(engine, monitor.checks)
+    row = monitor.observations["due"]
+    slots = list(monitor.initial_slots)
+    monitor.state(engine.initial, slots, None)
+    for name in ("open", "tick", "answer", "tick"):
+        monitor.state(engine.initial, slots, Move("first", name))
+    assert (row.opportunities, row.antecedent_true, row.applications, row.checks, row.violations) == (1, 1, 1, 3, 0)
+    assert row.executed_actions == {"open", "answer"}
+    assert row.checked_actions == {"answer"}
+
+
+def test_invariant_credits_only_a_fired_shared_or_actor_visible_effect():
+    engine = Engine(game([{"id": "mark", "effects": [{"set": "x", "value": 1}]}],
+                         {"x": {"type": "int", "min": 0, "max": 2, "initial": 0}}))
+    monitor = Checks(engine, req({"id": "cap", "actor": "first", "kind": "invariant", "expect": "x != 2"}))
+    monitor.observations = observe_duties(engine, monitor.checks)
+    row = monitor.observations["cap"]
+    step = engine.step(engine.initial, Move("second", "mark"))
+    monitor.state(step.after, [], step.move, outputs={"x"})
+    assert row.checked_variables == {"x"} and not row.checked_actions
+    step = engine.step(engine.initial, Move("first", "mark"))
+    monitor.state(step.after, [], step.move, outputs={"x"})
+    assert row.checked_actions == {"mark"}
