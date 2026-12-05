@@ -232,6 +232,7 @@ class _Machine:
         self,
         w: SemanticWitness,
         history: list[Choice],
+        steps: tuple[Step, ...] | None = None,
     ) -> SemanticWitness:
         needed = (1 + 2 * len(history)) * self.snapshot_cells
         if self.count_execution:
@@ -246,7 +247,8 @@ class _Machine:
             raise _Cutoff("evidence_size_limit")
         self.remaining_evidence -= needed
         moves = [ch.candidate for ch in history]
-        steps = self.c.replay(moves).steps
+        if steps is None:
+            steps = self.c.replay(moves).steps
         w.initial = actor_views(self.c, self.c.initial)
         w.moves = [BoardMove.of(m) for m in moves]
         w.trace = _frames(self.c, steps)
@@ -822,6 +824,7 @@ def _trace_findings(
 ) -> list[SemanticWitness]:
     world, raw = machine.initial()
     path: list[Choice] = []
+    steps: list[Step] = []
     first_observation: dict[tuple[str, str], int] = {}
     by_key = {move_key(c.candidate): c for c in machine.choices}
     for i, m in enumerate(moves):
@@ -829,6 +832,7 @@ def _trace_findings(
         if choice is None:
             raise ValueError("Trace attempts an unmodeled move.")
         step = machine.c.step(world[0], choice.candidate)
+        steps.append(step)
         successor, raw = machine.advance(world, step)
         if symmetry is not None:
             observation = symmetry.observe(step, machine.c.step)
@@ -851,7 +855,8 @@ def _trace_findings(
     if len(selected) > MAX_FINDINGS:
         raise ValueError("evidence_limit")
     try:
-        return [machine.attach(w, path) for w in selected]
+        executed = tuple(steps)
+        return [machine.attach(w, path, executed) for w in selected]
     except _Cutoff as e:
         raise ValueError(str(e)) from None
 
