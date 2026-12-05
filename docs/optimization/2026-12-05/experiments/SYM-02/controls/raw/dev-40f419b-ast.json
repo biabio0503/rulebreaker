@@ -1,0 +1,273 @@
+{
+  "strategy": "ast",
+  "split": "dev",
+  "counts": {
+    "models": 18,
+    "positive": 12,
+    "guard_total": 8,
+    "oracle_states": 308,
+    "pair_tp": 54,
+    "pair_fp": 0,
+    "pair_fn": 0,
+    "pair_tn": 55,
+    "family_exact": 18,
+    "confirmed": 0,
+    "raw_warnings": 10,
+    "replayed": 10,
+    "correct_warnings": 8,
+    "warnings": 10,
+    "normal_warned": 2,
+    "all_positive_hits": 8,
+    "all_exact_causes": 8,
+    "exact_causes": 8,
+    "guard_hits": 4,
+    "effect_total": 5,
+    "effect_hits": 4,
+    "normal": 6
+  },
+  "family_accuracy": 1.0,
+  "family_f1": 1.0,
+  "guard_recall": 0.5,
+  "effect_recall": 0.8,
+  "risk_precision": 0.8,
+  "replay_rate": 1.0,
+  "normal_warning_rate": 0.3333333333333333,
+  "normal_warning_upper": 0.3333333333333333,
+  "warnings_mean": 0.5555555555555556,
+  "warnings_per_model": {
+    "median": 1.0,
+    "p95": 1,
+    "max": 1
+  },
+  "worker_ms": {
+    "median": 328.525,
+    "p95": 540.997,
+    "max": 540.997
+  },
+  "process_ms": {
+    "median": 426.096,
+    "p95": 645.841,
+    "max": 645.841
+  },
+  "rss_mib": {
+    "median": 39.625,
+    "p95": 40.109375,
+    "max": 40.109375
+  },
+  "elapsed_ms": 7668.008,
+  "details": [
+    {
+      "label": "missing-guard",
+      "warnings": 1,
+      "replayed": 1,
+      "hits": [
+        0
+      ],
+      "exact_causes": [
+        0
+      ],
+      "exact_family": true,
+      "status": "POTENTIAL_RISK",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "excess-guard",
+      "warnings": 0,
+      "replayed": 0,
+      "hits": [],
+      "exact_causes": [],
+      "exact_family": true,
+      "status": "NEEDS_INTENT",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "wrong-comparator",
+      "warnings": 0,
+      "replayed": 0,
+      "hits": [],
+      "exact_causes": [],
+      "exact_family": true,
+      "status": "NEEDS_INTENT",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "missing-charge",
+      "warnings": 1,
+      "replayed": 1,
+      "hits": [
+        0
+      ],
+      "exact_causes": [
+        0
+      ],
+      "exact_family": true,
+      "status": "POTENTIAL_RISK",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "missing-payout",
+      "warnings": 1,
+      "replayed": 1,
+      "hits": [
+        0
+      ],
+      "exact_causes": [
+        0
+      ],
+      "exact_family": true,
+      "status": "POTENTIAL_RISK",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "missing-flag",
+      "warnings": 1,
+      "replayed": 1,
+      "hits": [
+        0
+      ],
+      "exact_causes": [
+        0
+      ],
+      "exact_family": true,
+      "status": "POTENTIAL_RISK",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "missing-turn-advance",
+      "warnings": 1,
+      "replayed": 1,
+      "hits": [
+        0
+      ],
+      "exact_causes": [
+        0
+      ],
+      "exact_family": true,
+      "status": "POTENTIAL_RISK",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "wrong-target",
+      "warnings": 0,
+      "replayed": 0,
+      "hits": [],
+      "exact_causes": [],
+      "exact_family": true,
+      "status": "NEEDS_INTENT",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "special-card",
+      "warnings": 1,
+      "replayed": 1,
+      "hits": [],
+      "exact_causes": [],
+      "exact_family": true,
+      "status": "POTENTIAL_RISK",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "price-difference",
+      "warnings": 1,
+      "replayed": 1,
+      "hits": [],
+      "exact_causes": [],
+      "exact_family": true,
+      "status": "POTENTIAL_RISK",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "name-decoy",
+      "warnings": 0,
+      "replayed": 0,
+      "hits": [],
+      "exact_causes": [],
+      "exact_family": true,
+      "status": "NEEDS_INTENT",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "unreachable",
+      "warnings": 0,
+      "replayed": 0,
+      "hits": [],
+      "exact_causes": [],
+      "exact_family": true,
+      "status": "NEEDS_INTENT",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "wrong-majority",
+      "warnings": 0,
+      "replayed": 0,
+      "hits": [],
+      "exact_causes": [],
+      "exact_family": true,
+      "status": "NEEDS_INTENT",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "unrelated-names",
+      "warnings": 1,
+      "replayed": 1,
+      "hits": [
+        0
+      ],
+      "exact_causes": [
+        0
+      ],
+      "exact_family": true,
+      "status": "POTENTIAL_RISK",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "safe-tree",
+      "warnings": 1,
+      "replayed": 1,
+      "hits": [
+        0
+      ],
+      "exact_causes": [
+        0
+      ],
+      "exact_family": true,
+      "status": "POTENTIAL_RISK",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "missing-owner",
+      "warnings": 1,
+      "replayed": 1,
+      "hits": [
+        0
+      ],
+      "exact_causes": [
+        0
+      ],
+      "exact_family": true,
+      "status": "POTENTIAL_RISK",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "role-privilege",
+      "warnings": 0,
+      "replayed": 0,
+      "hits": [],
+      "exact_causes": [],
+      "exact_family": true,
+      "status": "NEEDS_INTENT",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    },
+    {
+      "label": "equivalent-ast",
+      "warnings": 0,
+      "replayed": 0,
+      "hits": [],
+      "exact_causes": [],
+      "exact_family": true,
+      "status": "NEEDS_INTENT",
+      "reason": "no_explicit_safety_or_progress_obligation"
+    }
+  ],
+  "raw_sha256": "535d50b290cf5327d5e3d0523db67bf8516e2711402e16672963ec8165353b65"
+}
