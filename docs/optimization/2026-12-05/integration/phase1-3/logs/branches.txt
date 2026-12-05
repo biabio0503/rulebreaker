@@ -1,0 +1,28 @@
++ codex/detection                               777a42e (<workspace>/rulebreaker-detection) docs(detection): hand off stage 3 with verified execution and benchmark results
+  codex/dev                                     a4ac8d7 [origin/codex/dev: ahead 122] perf(search): reuse exact-state inputs and share unchanged actor rows
++ codex/explanation                             445709a (<workspace>/rulebreaker-explanation) docs(explanation): hand off verified phase 4 and browser evidence
++ feature/ab-baseline-2026-12-05                958d1fe (<workspace>/rulebreaker-ab-baseline) docs(eval): publish measured A/B baseline and development failure analysis
++ feature/c-state-observations                  450668d (<workspace>/rulebreaker-recall) test(eval): compare deadline-sensitive C warnings and replay public predictions
++ feature/inference-optimization-2026-12-05     25dd81a (<workspace>/rulebreaker-inference-optimization) docs(eval): distinguish development gains from public holdout regression
+* feature/integration-phase1-3                  15e86ad merge(integration): preserve explicit verdicts, inferred witnesses and live contract coverage
++ feature/phase1-cause-ui                       66bf2c8 (/private/tmp/rb-phase1-ui) docs(optimization): preregister inference evaluation and eight-stage development plan
++ feature/phase1-counterfactual                 66bf2c8 (/private/tmp/rb-phase1-cf) docs(optimization): preregister inference evaluation and eight-stage development plan
++ feature/phase2-action-symmetry                841fc18 (<workspace>/rulebreaker-action-symmetry) docs(phase2): record adoption, frozen regressions and integration limits
++ feature/phase2-structural-symmetry            3b9230a (<workspace>/rulebreaker-phase2) experiment(symmetry): compare typed AST and dependency-family clustering
++ feature/phase3-contract-coverage              8a73dee (<workspace>/rulebreaker-contract-coverage) style(coverage): apply repository lint to permission test
++ feature/phase3-design-contract-coverage       6fd57f3 (<workspace>/rulebreaker-phase3) docs(coverage): preserve independent tables, 506 official runs and phase integration notes
++ feature/phase3-dynamic                        28e133d (/private/tmp/rb-contract-dynamic) test(coverage): distinguish graph probes from completed SCC checks
++ feature/phase3-presentation                   c5022d4 (/private/tmp/rb-contract-presentation) fix(coverage): label prior-state reads across contract expressions
++ feature/phase3-static                         b25f43e (/private/tmp/rb-contract-static) test(coverage): retain writers outside the displayed dependency graph
++ feature/public-recall-cycle-trial             74ec989 (<workspace>/rulebreaker-cycle-trial) experiment(search): retain a permission return to a non-initial ancestor
+  feature/public-recall-diagnosis               ea180f0 docs(eval): reproduce three historical V1 witnesses and verify 668 predictions
+  feature/v2-public-witnesses                   8402145 docs(eval): locate V2 misses and reject uncredited witness expansion
+  main                                          59a3ee9 [origin/main] docs: tighten verification semantics and record document audit
++ submission/2026-12-05                         7a8c6d6 (<workspace>/rulebreaker) [origin/submission/2026-12-05] release: freeze the offline RuleBreak IDE and publish its final evaluation
++ submission/c-state-final                      f8d8d4e (<workspace>/rulebreaker-submission-final) [origin/submission/c-state-final] release: document and package the verified C-mode submission
+  remotes/origin/HEAD                           -> origin/main
+  remotes/origin/codex/dev                      9a7eed9 test(board): publish isolated gameplay audits and record the fixed recall ceiling
+  remotes/origin/feature/ab-baseline-2026-12-05 958d1fe docs(eval): publish measured A/B baseline and development failure analysis
+  remotes/origin/main                           59a3ee9 docs: tighten verification semantics and record document audit
+  remotes/origin/submission/2026-12-05          7a8c6d6 release: freeze the offline RuleBreak IDE and publish its final evaluation
+  remotes/origin/submission/c-state-final       f8d8d4e release: document and package the verified C-mode submission

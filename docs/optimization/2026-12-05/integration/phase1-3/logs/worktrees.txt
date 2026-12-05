@@ -1,0 +1,71 @@
+worktree <workspace>/rulebreaker
+HEAD 7a8c6d67053728b1a35557ee96101ddfc8f570c8
+branch refs/heads/submission/2026-12-05
+
+worktree /private/tmp/rb-contract-dynamic
+HEAD 28e133ddfae16541c6d60e63244f09bb6c779f0f
+branch refs/heads/feature/phase3-dynamic
+
+worktree /private/tmp/rb-contract-presentation
+HEAD c5022d4de186ca52196cf01b3a2e81fe7265f0ea
+branch refs/heads/feature/phase3-presentation
+
+worktree /private/tmp/rb-contract-static
+HEAD b25f43ec344c7b4105fbb2b649fc5c913166683f
+branch refs/heads/feature/phase3-static
+
+worktree /private/tmp/rb-phase1-cf
+HEAD 66bf2c8c2a54f101378dbff5e91e674c2dc3b609
+branch refs/heads/feature/phase1-counterfactual
+
+worktree /private/tmp/rb-phase1-ui
+HEAD 66bf2c8c2a54f101378dbff5e91e674c2dc3b609
+branch refs/heads/feature/phase1-cause-ui
+
+worktree <workspace>/rulebreaker-ab-baseline
+HEAD 958d1fe30418f28198bd11ea7f1188a694a65d1b
+branch refs/heads/feature/ab-baseline-2026-12-05
+
+worktree <workspace>/rulebreaker-action-symmetry
+HEAD 841fc18db94c6ddb437ad546fb5ae873ef77e27c
+branch refs/heads/feature/phase2-action-symmetry
+
+worktree <workspace>/rulebreaker-contract-coverage
+HEAD 8a73deedfa899ba3d5738a79c8d4fd037e84ed99
+branch refs/heads/feature/phase3-contract-coverage
+
+worktree <workspace>/rulebreaker-cycle-trial
+HEAD 74ec989c6241485462e0d41d14556b89bcc37e85
+branch refs/heads/feature/public-recall-cycle-trial
+
+worktree <workspace>/rulebreaker-detection
+HEAD 777a42ea7bd9e12c0d79cd423c842ac027d31e2e
+branch refs/heads/codex/detection
+
+worktree <workspace>/rulebreaker-explanation
+HEAD 445709a717086ce290423c48ccd920020cd0d2b2
+branch refs/heads/codex/explanation
+
+worktree <workspace>/rulebreaker-inference-optimization
+HEAD 25dd81af63345c4bb59f87ffc0511924951d6668
+branch refs/heads/feature/inference-optimization-2026-12-05
+
+worktree <repo>
+HEAD 15e86ad0858ed74a39398a41b0ba77f6e4b2cef1
+branch refs/heads/feature/integration-phase1-3
+
+worktree <workspace>/rulebreaker-phase2
+HEAD 3b9230ac7e187256ed3d821064b6a301baa07bf5
+branch refs/heads/feature/phase2-structural-symmetry
+
+worktree <workspace>/rulebreaker-phase3
+HEAD 6fd57f317148311bd3b41cc6dd23f22832f5e49d
+branch refs/heads/feature/phase3-design-contract-coverage
+
+worktree <workspace>/rulebreaker-recall
+HEAD 450668d99cc1560f63d8e0eb7783ad874d3006b7
+branch refs/heads/feature/c-state-observations
+
+worktree <workspace>/rulebreaker-submission-final
+HEAD f8d8d4ed4697beb0943f9d72ed0e8463327dcaca
+branch refs/heads/submission/c-state-final

@@ -1,0 +1,54 @@
++ set -eu
++ D=docs/optimization/2026-12-05/integration/phase1-3
++ E=docs/optimization/2026-12-05/experiments/SYM-02/e1
++ for phase in phase1 phase3 phase12
++ base=ceb8405
++ candidate=b307b88
++ case "$phase" in
++ base=8a7ac87
++ for split in dev validation
++ out=docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase1-dev
++ .venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/collect_e1.py --repo . --baseline 8a7ac87 --revision b307b88 --split dev --out docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase1-dev
+{"split": "dev", "sealed_rows": 12, "raw_sha256": "263e32cf88d0908cdb2887c2aa460dc77ab737ef4876c58c220957f6a5b3b054"}
++ .venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/grade_e1.py --repo . --out docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase1-dev
+{"scored_rows": 12, "summary": "docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase1-dev/summary.json"}
++ for split in dev validation
++ out=docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase1-validation
++ .venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/collect_e1.py --repo . --baseline 8a7ac87 --revision b307b88 --split validation --out docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase1-validation
+{"split": "validation", "sealed_rows": 12, "raw_sha256": "f467d5eb91d35b68baeaa49fa235ce45e7ce2a3b11993fb0e916b9ca9556d87e"}
++ .venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/grade_e1.py --repo . --out docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase1-validation
+{"scored_rows": 12, "summary": "docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase1-validation/summary.json"}
++ for phase in phase1 phase3 phase12
++ base=ceb8405
++ candidate=b307b88
++ case "$phase" in
++ base=b2bd696
++ for split in dev validation
++ out=docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase3-dev
++ .venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/collect_e1.py --repo . --baseline b2bd696 --revision b307b88 --split dev --out docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase3-dev
+{"split": "dev", "sealed_rows": 12, "raw_sha256": "93fe6d9acc33f2a22c7b4f3c2e4d6f8cb8596f818cc7412fec6389e64109d5ed"}
++ .venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/grade_e1.py --repo . --out docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase3-dev
+{"scored_rows": 12, "summary": "docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase3-dev/summary.json"}
++ for split in dev validation
++ out=docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase3-validation
++ .venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/collect_e1.py --repo . --baseline b2bd696 --revision b307b88 --split validation --out docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase3-validation
+{"split": "validation", "sealed_rows": 12, "raw_sha256": "35359263f787dba3534dfcde11c5cf0dddc93f445ee99b77154739cf84ba0180"}
++ .venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/grade_e1.py --repo . --out docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase3-validation
+{"scored_rows": 12, "summary": "docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase3-validation/summary.json"}
++ for phase in phase1 phase3 phase12
++ base=ceb8405
++ candidate=b307b88
++ case "$phase" in
++ candidate=8bcce9e
++ for split in dev validation
++ out=docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase12-dev
++ .venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/collect_e1.py --repo . --baseline ceb8405 --revision 8bcce9e --split dev --out docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase12-dev
+{"split": "dev", "sealed_rows": 12, "raw_sha256": "4b7dad2bd4ca717a2456bb6a3462bbd0373e62aad8cc708ff555adfd2103f9ce"}
++ .venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/grade_e1.py --repo . --out docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase12-dev
+{"scored_rows": 12, "summary": "docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase12-dev/summary.json"}
++ for split in dev validation
++ out=docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase12-validation
++ .venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/collect_e1.py --repo . --baseline ceb8405 --revision 8bcce9e --split validation --out docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase12-validation
+{"split": "validation", "sealed_rows": 12, "raw_sha256": "6a154fbf62d49d7c311f7cef2c812d70b6dd6eeabf9c1d4aa56ad193ccb3f267"}
++ .venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/grade_e1.py --repo . --out docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase12-validation
+{"scored_rows": 12, "summary": "docs/optimization/2026-12-05/integration/phase1-3/comparison-e1/phase12-validation/summary.json"}

@@ -1,0 +1,1 @@
+.venv/bin/python scripts/audit_tree.py --ref 15e86ad0858ed74a39398a41b0ba77f6e4b2cef1 --zip .bootstrap/product.zip --release --output docs/optimization/2026-12-05/integration/phase1-3/product-audit.json

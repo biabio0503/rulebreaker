@@ -1,0 +1,148 @@
+{
+  "local_time": "2026-12-05T13:18:13.089508+09:00",
+  "arch": "arm64",
+  "system": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "python": "Python 3.11.18 (main, Dec  1 2026, 15:46:07) [Clang 23.1.3 ]",
+  "node": "v24.22.0",
+  "git": "git version 2.50.1",
+  "cpus": 10,
+  "uv": "uv 0.13.12 (093e301bd 2026-12-01 aarch64-apple-darwin)",
+  "worktrees": [
+    {
+      "worktree": "<workspace>/rulebreaker",
+      "HEAD": "7a8c6d67053728b1a35557ee96101ddfc8f570c8",
+      "branch": "refs/heads/submission/2026-12-05",
+      "status": ""
+    },
+    {
+      "worktree": "/private/tmp/rb-contract-dynamic",
+      "HEAD": "28e133ddfae16541c6d60e63244f09bb6c779f0f",
+      "branch": "refs/heads/feature/phase3-dynamic",
+      "status": "M backend/rulebreak/graph/dependencies.py\n M backend/rulebreak/verify/semantic_types.py\n?? .venv\n?? backend/rulebreak/graph/contract_coverage.py\n?? backend/rulebreak/verify/contract_coverage.py\n?? backend/rulebreak/verify/coverage_types.py"
+    },
+    {
+      "worktree": "/private/tmp/rb-contract-presentation",
+      "HEAD": "c5022d4de186ca52196cf01b3a2e81fe7265f0ea",
+      "branch": "refs/heads/feature/phase3-presentation",
+      "status": "M backend/rulebreak/verify/semantic_types.py\n?? .phase3-verification/\n?? .venv\n?? backend/rulebreak/verify/coverage_types.py\n?? frontend/phase3-presentation.pw.ts"
+    },
+    {
+      "worktree": "/private/tmp/rb-contract-static",
+      "HEAD": "b25f43ec344c7b4105fbb2b649fc5c913166683f",
+      "branch": "refs/heads/feature/phase3-static",
+      "status": "?? .venv\n?? backend/rulebreak/verify/coverage_types.py"
+    },
+    {
+      "worktree": "/private/tmp/rb-phase1-cf",
+      "HEAD": "66bf2c8c2a54f101378dbff5e91e674c2dc3b609",
+      "branch": "refs/heads/feature/phase1-counterfactual",
+      "status": ""
+    },
+    {
+      "worktree": "/private/tmp/rb-phase1-ui",
+      "HEAD": "66bf2c8c2a54f101378dbff5e91e674c2dc3b609",
+      "branch": "refs/heads/feature/phase1-cause-ui",
+      "status": "M backend/rulebreak/api/semantic.py\n M docs/analysis-api.md\n M frontend/src/components/explanation/AnalysisResults.tsx\n M frontend/src/components/explanation/report.ts\n M frontend/src/screens/SemanticPanel.tsx\n M frontend/src/screens/Studio.tsx\n?? frontend/src/components/explanation/CauseDetails.tsx\n?? frontend/tests/e2e/explanation/cause-analysis.spec.ts\n?? tests/test_cause_api.py"
+    },
+    {
+      "worktree": "<workspace>/rulebreaker-ab-baseline",
+      "HEAD": "958d1fe30418f28198bd11ea7f1188a694a65d1b",
+      "branch": "refs/heads/feature/ab-baseline-2026-12-05",
+      "status": ""
+    },
+    {
+      "worktree": "<workspace>/rulebreaker-action-symmetry",
+      "HEAD": "841fc18db94c6ddb437ad546fb5ae873ef77e27c",
+      "branch": "refs/heads/feature/phase2-action-symmetry",
+      "status": ""
+    },
+    {
+      "worktree": "<workspace>/rulebreaker-contract-coverage",
+      "HEAD": "8a73deedfa899ba3d5738a79c8d4fd037e84ed99",
+      "branch": "refs/heads/feature/phase3-contract-coverage",
+      "status": ""
+    },
+    {
+      "worktree": "<workspace>/rulebreaker-cycle-trial",
+      "HEAD": "74ec989c6241485462e0d41d14556b89bcc37e85",
+      "branch": "refs/heads/feature/public-recall-cycle-trial",
+      "status": ""
+    },
+    {
+      "worktree": "<workspace>/rulebreaker-detection",
+      "HEAD": "777a42ea7bd9e12c0d79cd423c842ac027d31e2e",
+      "branch": "refs/heads/codex/detection",
+      "status": ""
+    },
+    {
+      "worktree": "<workspace>/rulebreaker-explanation",
+      "HEAD": "445709a717086ce290423c48ccd920020cd0d2b2",
+      "branch": "refs/heads/codex/explanation",
+      "status": ""
+    },
+    {
+      "worktree": "<workspace>/rulebreaker-inference-optimization",
+      "HEAD": "25dd81af63345c4bb59f87ffc0511924951d6668",
+      "branch": "refs/heads/feature/inference-optimization-2026-12-05",
+      "status": ""
+    },
+    {
+      "worktree": "<repo>",
+      "HEAD": "15e86ad0858ed74a39398a41b0ba77f6e4b2cef1",
+      "branch": "refs/heads/feature/integration-phase1-3",
+      "status": "(integration evidence in progress)"
+    },
+    {
+      "worktree": "<workspace>/rulebreaker-phase2",
+      "HEAD": "3b9230ac7e187256ed3d821064b6a301baa07bf5",
+      "branch": "refs/heads/feature/phase2-structural-symmetry",
+      "status": ""
+    },
+    {
+      "worktree": "<workspace>/rulebreaker-phase3",
+      "HEAD": "6fd57f317148311bd3b41cc6dd23f22832f5e49d",
+      "branch": "refs/heads/feature/phase3-design-contract-coverage",
+      "status": ""
+    },
+    {
+      "worktree": "<workspace>/rulebreaker-recall",
+      "HEAD": "450668d99cc1560f63d8e0eb7783ad874d3006b7",
+      "branch": "refs/heads/feature/c-state-observations",
+      "status": ""
+    },
+    {
+      "worktree": "<workspace>/rulebreaker-submission-final",
+      "HEAD": "f8d8d4ed4697beb0943f9d72ed0e8463327dcaca",
+      "branch": "refs/heads/submission/c-state-final",
+      "status": ""
+    }
+  ],
+  "remote_heads_verified": {
+    "codex/dev": "9a7eed93bb7e4161b922174605b6accd7f42be7e",
+    "feature/ab-baseline-2026-12-05": "958d1fe30418f28198bd11ea7f1188a694a65d1b",
+    "main": "59a3ee9818553f6c51298482f1c435ff4f3c56a4",
+    "submission/2026-12-05": "7a8c6d67053728b1a35557ee96101ddfc8f570c8",
+    "submission/c-state-final": "f8d8d4ed4697beb0943f9d72ed0e8463327dcaca"
+  },
+  "dataset_tree": "e09061094debd91a1dcb68ba20833767d9906ece",
+  "jobs": 1,
+  "kernel_clockrate": "auxiliary sysctl denied after first timed baseline; real/user/sys available",
+  "performance_conditions": "Same hardware, interpreter, frozen public inputs, serial worker. Full E0 runs, paired repeats and systems suite scheduled separately. Point-in-time process sample only.",
+  "benchmarks_tree_by_product": {
+    "ceb8405877ae39b192921b6b7aea9639fe29e25b": "e09061094debd91a1dcb68ba20833767d9906ece",
+    "66bf2c8c2a54f101378dbff5e91e674c2dc3b609": "e09061094debd91a1dcb68ba20833767d9906ece",
+    "8a7ac87257d6a8a0622f19f2105c1a6a7a09160a": "e09061094debd91a1dcb68ba20833767d9906ece",
+    "89bdb6583eabb1c7b650488c9ab28e8d16632b48": "e09061094debd91a1dcb68ba20833767d9906ece",
+    "b2bd6960336581caf4993c00e95a43831dd7db7c": "e09061094debd91a1dcb68ba20833767d9906ece",
+    "8bcce9e4e53142eb783f538fcb3b9c430f48a36e": "e09061094debd91a1dcb68ba20833767d9906ece",
+    "15e86ad0858ed74a39398a41b0ba77f6e4b2cef1": "e09061094debd91a1dcb68ba20833767d9906ece",
+    "b307b887888289d9ab9362a57ac18e11200e1801": "e09061094debd91a1dcb68ba20833767d9906ece"
+  },
+  "frozen_product": "b307b887888289d9ab9362a57ac18e11200e1801",
+  "integration_branch": "feature/integration-phase1-3",
+  "baseline_public_inputs_reference": "docs/optimization/2026-12-05/integration/phase1-3/baseline",
+  "protected_files": {
+    "docs/optimization/2026-12-05/metrics/protocol-v1.sha256": "6bcac97456e81321a4292474657fbf3ab9beaf0bfbc8b135114d344dd777f00f",
+    "docs/optimization/2026-12-05/experiments/synthetic-v1/manifest.sha256": "d2b192f87f7c04a5de1c5c3d2ff16ae0130aa73cb8c2bee397894cb955280cb4"
+  }
+}

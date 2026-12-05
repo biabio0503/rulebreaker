@@ -1,0 +1,2 @@
+.venv/bin/python scripts/license_python_sources.py --check --offline
+Verified 59 releases, 118 archive hashes, 131 original files.

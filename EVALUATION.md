@@ -423,3 +423,7 @@ E0의 506회는 `ceb8405`의 기존 실측이다. 이번에는 기준선 manifes
 ## 2026-12-05 · Phase 3 커버리지 독립 실행
 
 제품 `b2bd696`의 의무 상태와 동적 계수는 새 전수표 12/12, 기존 합성 개발·검증 16/16에서 일치했다. 기존 비용 외 예측 필드 및 공식 채점 506/506이 기준선과 일치했다. 병렬 개발 중 비용 짝비교는 B 27쌍에서 중앙값 +10.57ms였다. [실패 재현·수정·회귀와 원시 결과](docs/optimization/2026-12-05/experiments/COVERAGE-03/RESULTS.md)
+
+## 2026-12-05 Phase 1–3 고정 제품 통합 평가
+
+세 독립 채택판과 순차 통합 커밋을 대조했다. 같은 호스트의 기준선, Phase 1+2, 최초 전체 후보와 최종 제품에서 E0를 각각 506회 다시 실행했다. 최종판 `b307b88`은 정상 확정 오탐 0/170, 원시 재생 164/164, 정확 원인 31/98을 기록했다. 원래 E1의 추론 추가 적중은 0개, 별도 보충 시험은 4/4, 고정 커버리지 의무는 16/16이었다. 공식 B 게이트를 보류하고 세 신규 게임을 봉인했다. [원시 예측·채점](docs/optimization/2026-12-05/integration/phase1-3/final/) · [비교 조건과 비용](docs/optimization/2026-12-05/integration/phase1-3/PERFORMANCE_COMPARISON.md) · [공식 게이트](docs/optimization/2026-12-05/integration/phase1-3/INTEGRATION_DECISION.md)

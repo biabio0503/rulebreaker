@@ -1,0 +1,54 @@
+.venv/bin/python scripts/check_form_roundtrip.py
+{
+  "passed": 8,
+  "cases": [
+    {
+      "example": "connect-four-endgame",
+      "edit": "rename",
+      "execution_sha256": "e8a314a3113551058a05796d61f02c6e5c6f4cf4fd5f43f096b876fffde99aa6",
+      "model_sha256": "f8fa7e5a671639705501cf2392dbf5148549fd62e33fea00b11365182fe693a1"
+    },
+    {
+      "example": "connect-four-endgame",
+      "edit": "components",
+      "execution_sha256": "31f8cc875bb05525275f9fccfd04bed6c33073406ba930da3c294097687cc12b",
+      "model_sha256": "2046eec34cf8a1479df2967e9cdb2e247079965cbf7cac22fbeab2edca154a7e"
+    },
+    {
+      "example": "club-attendance",
+      "edit": "rename",
+      "execution_sha256": "5a9f6b64470df2a852ea2cff6bc33ce887de488502d18a4a88a1e8167386ea95",
+      "model_sha256": "7e05a3cb13567767a6ff7f8a7cd84d23a2ff8cd828d18b0ef065ccda32d00a6f"
+    },
+    {
+      "example": "club-attendance",
+      "edit": "components",
+      "execution_sha256": "b46528aa4e8c81f83da585719b3d8c0f2166f069a22e480e85b0aa153d686b04",
+      "model_sha256": "12d2cdce1fc05bfa8cd121c0aa2323676c6dbeab31661477663c72a95705d7ef"
+    },
+    {
+      "example": "quest-receipt",
+      "edit": "rename",
+      "execution_sha256": "41894ba17cb0fd93e90b5f54a034af09510984eda3487f101767211b7eafae72",
+      "model_sha256": "2010a8e56b938e9bd2e46d8541662645acf13b4bcd709706169a3cb5632ff8ea"
+    },
+    {
+      "example": "quest-receipt",
+      "edit": "components",
+      "execution_sha256": "242bc555e882c738e9c8a1b6b3b99f3313096a7be60765f6f19f04ad38ed5117",
+      "model_sha256": "6f593c62a29b47a75d66c509e087d3408af1ce10a9cf3b923b77f11094be2a3b"
+    },
+    {
+      "example": "volunteer-points",
+      "edit": "rename",
+      "execution_sha256": "7e18b2a5ac1a1f716615976c3a370b6ff17cfd224f8804afab30b706305656c2",
+      "model_sha256": "afa65b042fe0d8f0d8afd91deb532d6dad4f8e2778a6dd1853c39939a0a24e77"
+    },
+    {
+      "example": "volunteer-points",
+      "edit": "components",
+      "execution_sha256": "22f80087d3f43e5f3a0f31327603681de73ec5bebb018960b34607307f59dd4d",
+      "model_sha256": "4f2e6ed6927d4618f69e76e8f077bbe828e76351d6cd736c762df4c9f6d16371"
+    }
+  ]
+}

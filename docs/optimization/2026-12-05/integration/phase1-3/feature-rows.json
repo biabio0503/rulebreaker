@@ -1,0 +1,56 @@
+[
+  {
+    "cohort": "E1-dev",
+    "rows": 12,
+    "identical": 12,
+    "changed": []
+  },
+  {
+    "cohort": "E1-validation",
+    "rows": 12,
+    "identical": 12,
+    "changed": []
+  },
+  {
+    "cohort": "symmetry-dev-off",
+    "rows": 18,
+    "identical": 18,
+    "changed": []
+  },
+  {
+    "cohort": "symmetry-dev-dependency",
+    "rows": 18,
+    "identical": 18,
+    "changed": []
+  },
+  {
+    "cohort": "symmetry-test-off",
+    "rows": 7,
+    "identical": 7,
+    "changed": []
+  },
+  {
+    "cohort": "symmetry-test-dependency",
+    "rows": 7,
+    "identical": 7,
+    "changed": []
+  },
+  {
+    "cohort": "frozen-coverage",
+    "rows": 8,
+    "identical": 8,
+    "changed": []
+  },
+  {
+    "cohort": "registered-coverage-development",
+    "rows": 9,
+    "identical": 9,
+    "changed": []
+  },
+  {
+    "cohort": "A/B-source-interventions",
+    "rows": 16,
+    "identical": 16,
+    "changed": []
+  }
+]

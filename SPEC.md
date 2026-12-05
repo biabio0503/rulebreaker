@@ -20,3 +20,7 @@
 ### Phase 1 원인 분석
 
 재생된 증인에서 최초 관측 위치, 직접 행동, 선행 행동과 원인 후보를 제시한다. 실제 개입, 보호 정상 수순, 기존 계약과 진부분집합을 검사한 뒤에만 지원 범위의 최소 집합과 대안을 표시한다. [상세 API 및 스키마](docs/optimization/2026-12-05/experiments/CAUSE-01/INTEGRATION.md)
+
+### Phase 1–3 통합 결과와 표시
+
+A와 B에서 요청한 대칭성 분석은 추정 가정과 도달 반례를 잠재 위험으로 제공한다. B의 `symmetry.contract_status`는 명시 계약의 판정을 보존한다. B의 `contract_coverage`는 명시 의무의 정적 범위와 실제 기회·적용·검사·위반, 공허와 제한 미도달을 구분한다. 상세 원인은 독립 재생과 보호된 개입에서 확보한 근거의 범위를 표시한다. API·CLI·Studio 및 내보내기에서 같은 분류를 사용한다. [입출력과 재생 경계](docs/optimization/2026-12-05/integration/phase1-3/PHASE4_6_HANDOFF.md)

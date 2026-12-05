@@ -1,0 +1,6 @@
+.venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py .
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.023s
+
+OK

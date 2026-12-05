@@ -1,0 +1,2 @@
+.venv/bin/ruff format --check .
+485 files already formatted

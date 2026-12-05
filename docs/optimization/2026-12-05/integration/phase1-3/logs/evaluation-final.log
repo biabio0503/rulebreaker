@@ -1,0 +1,52 @@
++ set -eu
++ D=docs/optimization/2026-12-05/integration/phase1-3
++ E=docs/optimization/2026-12-05/experiments
++ P=.venv/bin/python
+++ git rev-parse b307b88
++ revision=b307b887888289d9ab9362a57ac18e11200e1801
++ export PYTHONUTF8=1
++ PYTHONUTF8=1
++ for arm in baseline final
++ rev=b307b887888289d9ab9362a57ac18e11200e1801
++ [[ baseline = baseline ]]
++ rev=ceb8405
++ [[ baseline != baseline ]]
++ [[ resume-after-baseline != resume-after-baseline ]]
++ .venv/bin/python scripts/summarize_public_baseline.py --out docs/optimization/2026-12-05/integration/phase1-3/baseline --metrics docs/optimization/2026-12-05/integration/phase1-3/baseline.json
++ for arm in baseline final
++ rev=b307b887888289d9ab9362a57ac18e11200e1801
++ [[ final = baseline ]]
++ [[ final != baseline ]]
++ /usr/bin/time -p .venv/bin/python scripts/run_public_baseline.py all --revision b307b887888289d9ab9362a57ac18e11200e1801 --jobs 1 --out docs/optimization/2026-12-05/integration/phase1-3/final
++ .venv/bin/python scripts/summarize_public_baseline.py --out docs/optimization/2026-12-05/integration/phase1-3/final --metrics docs/optimization/2026-12-05/integration/phase1-3/final.json
++ .venv/bin/python docs/optimization/2026-12-05/experiments/COVERAGE-03/paired_cost.py ceb8405 b307b887888289d9ab9362a57ac18e11200e1801
++ for split in dev validation
++ .venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/collect_e1.py --repo . --revision b307b887888289d9ab9362a57ac18e11200e1801 --split dev --out docs/optimization/2026-12-05/integration/phase1-3/e1-dev
+{"split": "dev", "sealed_rows": 12, "raw_sha256": "a11df52cc60222c615a306fb08d66e9ffb30d1144de5918a46c5e51b14a5d748"}
++ .venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/grade_e1.py --repo . --out docs/optimization/2026-12-05/integration/phase1-3/e1-dev
+{"scored_rows": 12, "summary": "docs/optimization/2026-12-05/integration/phase1-3/e1-dev/summary.json"}
++ for split in dev validation
++ .venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/collect_e1.py --repo . --revision b307b887888289d9ab9362a57ac18e11200e1801 --split validation --out docs/optimization/2026-12-05/integration/phase1-3/e1-validation
+{"split": "validation", "sealed_rows": 12, "raw_sha256": "a786f4dcdf342a782ca2c15a0f5f9b9b5563f262b8c088eae42c704714cf18c3"}
++ .venv/bin/python docs/optimization/2026-12-05/experiments/SYM-02/e1/grade_e1.py --repo . --out docs/optimization/2026-12-05/integration/phase1-3/e1-validation
+{"scored_rows": 12, "summary": "docs/optimization/2026-12-05/integration/phase1-3/e1-validation/summary.json"}
++ .venv/bin/python docs/optimization/2026-12-05/experiments/COVERAGE-03/evaluate.py collect docs/optimization/2026-12-05/integration/phase1-3/coverage.json.gz
++ .venv/bin/python docs/optimization/2026-12-05/experiments/COVERAGE-03/evaluate.py grade docs/optimization/2026-12-05/integration/phase1-3/coverage.json.gz
++ .venv/bin/python docs/optimization/2026-12-05/experiments/COVERAGE-03/check_frozen_panel.py collect docs/optimization/2026-12-05/integration/phase1-3/coverage-frozen.json.gz --revision b307b887888289d9ab9362a57ac18e11200e1801
++ .venv/bin/python docs/optimization/2026-12-05/experiments/COVERAGE-03/check_frozen_panel.py grade docs/optimization/2026-12-05/integration/phase1-3/coverage-frozen.json.gz
++ .venv/bin/python docs/optimization/2026-12-05/experiments/CAUSE-01/measure.py --repo . --mode both --analyzer rulebreak.verify.cause_analysis:analyze_causes --out docs/optimization/2026-12-05/integration/phase1-3/cause.json --require-exact
+{
+  "denominator": 16,
+  "counts": {
+    "detected": 16,
+    "independent_replay": 16,
+    "exact_frozen_witness": 16,
+    "candidate_covers_expected_locations": 16,
+    "strict_exact": 16,
+    "within_frozen_path_family_exact": 16,
+    "source_qualified": 16,
+    "reported_sets_have_independent_evidence": 16,
+    "independent_exact": 16,
+    "reported": 16
+  }
+}

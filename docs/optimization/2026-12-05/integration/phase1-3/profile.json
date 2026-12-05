@@ -1,0 +1,66 @@
+[
+  {
+    "file": "transitions.py",
+    "line": 289,
+    "name": "step",
+    "calls": 36,
+    "exclusive_ms": 0.02584,
+    "inclusive_ms": 0.611461
+  },
+  {
+    "file": "symmetry.py",
+    "line": 305,
+    "name": "_families",
+    "calls": 8,
+    "exclusive_ms": 0.028295000000000004,
+    "inclusive_ms": 1.395042
+  },
+  {
+    "file": "semantic_causes.py",
+    "line": 515,
+    "name": "ranked_causes",
+    "calls": 3,
+    "exclusive_ms": 0.027957,
+    "inclusive_ms": 0.18333300000000002
+  },
+  {
+    "file": "cause_analysis.py",
+    "line": 30,
+    "name": "analyze_causes",
+    "calls": 2,
+    "exclusive_ms": 0.08787600000000001,
+    "inclusive_ms": 6.4779160000000005
+  },
+  {
+    "file": "contract_coverage.py",
+    "line": 388,
+    "name": "static_coverage",
+    "calls": 4,
+    "exclusive_ms": 0.056456000000000006,
+    "inclusive_ms": 0.637251
+  },
+  {
+    "file": "contract_coverage.py",
+    "line": 44,
+    "name": "build_contract_coverage",
+    "calls": 4,
+    "exclusive_ms": 0.060629,
+    "inclusive_ms": 0.757043
+  },
+  {
+    "file": "semantic_v2.py",
+    "line": 339,
+    "name": "verify_semantic",
+    "calls": 4,
+    "exclusive_ms": 0.11205000000000001,
+    "inclusive_ms": 9.280959
+  },
+  {
+    "file": "compiler.py",
+    "line": 340,
+    "name": "compile_model",
+    "calls": 2,
+    "exclusive_ms": 0.051126000000000005,
+    "inclusive_ms": 6.865584
+  }
+]

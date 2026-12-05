@@ -1,0 +1,101 @@
+.venv/bin/python -m pytest -q benchmarks/v2/test_scoring.py docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py
+...EEEEEEEE                                                              [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of E1ScoringControls.test_changed_actor_or_snapshot_does_not_replay _
+
+cls = <class 'test_e1_score.E1ScoringControls'>
+
+    @classmethod
+    def setUpClass(cls):
+>       score.setup(REPO)
+                    ^^^^
+E       NameError: name 'REPO' is not defined
+
+docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py:16: NameError
+_ ERROR at setup of E1ScoringControls.test_closed_cycle_requires_the_whole_component _
+
+cls = <class 'test_e1_score.E1ScoringControls'>
+
+    @classmethod
+    def setUpClass(cls):
+>       score.setup(REPO)
+                    ^^^^
+E       NameError: name 'REPO' is not defined
+
+docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py:16: NameError
+_____ ERROR at setup of E1ScoringControls.test_duplicates_and_extra_source _____
+
+cls = <class 'test_e1_score.E1ScoringControls'>
+
+    @classmethod
+    def setUpClass(cls):
+>       score.setup(REPO)
+                    ^^^^
+E       NameError: name 'REPO' is not defined
+
+docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py:16: NameError
+___________ ERROR at setup of E1ScoringControls.test_empty_vs_cutoff ___________
+
+cls = <class 'test_e1_score.E1ScoringControls'>
+
+    @classmethod
+    def setUpClass(cls):
+>       score.setup(REPO)
+                    ^^^^
+E       NameError: name 'REPO' is not defined
+
+docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py:16: NameError
+___________ ERROR at setup of E1ScoringControls.test_legal_exception ___________
+
+cls = <class 'test_e1_score.E1ScoringControls'>
+
+    @classmethod
+    def setUpClass(cls):
+>       score.setup(REPO)
+                    ^^^^
+E       NameError: name 'REPO' is not defined
+
+docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py:16: NameError
+______ ERROR at setup of E1ScoringControls.test_matched_cause_and_replay _______
+
+cls = <class 'test_e1_score.E1ScoringControls'>
+
+    @classmethod
+    def setUpClass(cls):
+>       score.setup(REPO)
+                    ^^^^
+E       NameError: name 'REPO' is not defined
+
+docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py:16: NameError
+_ ERROR at setup of E1ScoringControls.test_peer_move_reexecuted_before_scoring _
+
+cls = <class 'test_e1_score.E1ScoringControls'>
+
+    @classmethod
+    def setUpClass(cls):
+>       score.setup(REPO)
+                    ^^^^
+E       NameError: name 'REPO' is not defined
+
+docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py:16: NameError
+__ ERROR at setup of E1ScoringControls.test_unrelated_claim_at_real_violation __
+
+cls = <class 'test_e1_score.E1ScoringControls'>
+
+    @classmethod
+    def setUpClass(cls):
+>       score.setup(REPO)
+                    ^^^^
+E       NameError: name 'REPO' is not defined
+
+docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py:16: NameError
+=========================== short test summary info ============================
+ERROR docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py::E1ScoringControls::test_changed_actor_or_snapshot_does_not_replay
+ERROR docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py::E1ScoringControls::test_closed_cycle_requires_the_whole_component
+ERROR docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py::E1ScoringControls::test_duplicates_and_extra_source
+ERROR docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py::E1ScoringControls::test_empty_vs_cutoff
+ERROR docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py::E1ScoringControls::test_legal_exception
+ERROR docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py::E1ScoringControls::test_matched_cause_and_replay
+ERROR docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py::E1ScoringControls::test_peer_move_reexecuted_before_scoring
+ERROR docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py::E1ScoringControls::test_unrelated_claim_at_real_violation
+3 passed, 8 errors in 0.15s

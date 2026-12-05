@@ -1,0 +1,68 @@
+.venv/bin/python docs/optimization/2026-12-05/integration/phase1-3/check_examples.py
+[
+  {
+    "example": "connect-four-endgame",
+    "id": "red-winning-drop",
+    "passed": true
+  },
+  {
+    "example": "connect-four-endgame",
+    "id": "gold-second-move",
+    "passed": true
+  },
+  {
+    "example": "club-attendance",
+    "id": "welcome",
+    "passed": true
+  },
+  {
+    "example": "club-attendance",
+    "id": "regular",
+    "passed": true
+  },
+  {
+    "example": "club-attendance",
+    "id": "returning-member",
+    "passed": true
+  },
+  {
+    "example": "club-attendance",
+    "id": "first-attendance-after-return",
+    "passed": true
+  },
+  {
+    "example": "club-attendance",
+    "id": "nonmember",
+    "passed": true
+  },
+  {
+    "example": "quest-receipt",
+    "id": "complete-unpaid",
+    "passed": true
+  },
+  {
+    "example": "quest-receipt",
+    "id": "claim-once",
+    "passed": true
+  },
+  {
+    "example": "quest-receipt",
+    "id": "refuse-second-claim",
+    "passed": true
+  },
+  {
+    "example": "volunteer-points",
+    "id": "shelving",
+    "passed": true
+  },
+  {
+    "example": "volunteer-points",
+    "id": "mentoring",
+    "passed": true
+  },
+  {
+    "example": "volunteer-points",
+    "id": "service-log",
+    "passed": true
+  }
+]

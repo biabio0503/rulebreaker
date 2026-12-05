@@ -1,0 +1,128 @@
+{
+  "rows": [
+    {
+      "repeat": 1,
+      "tree": "rulebreaker-integration-phase1-3",
+      "groups": [
+        [
+          "lift",
+          "press",
+          "slide"
+        ]
+      ],
+      "ms_per_classification": 0.7050725
+    },
+    {
+      "repeat": 1,
+      "tree": "rulebreaker-integration-cost",
+      "groups": [
+        [
+          "lift",
+          "press",
+          "slide"
+        ]
+      ],
+      "ms_per_classification": 0.06649458
+    },
+    {
+      "repeat": 2,
+      "tree": "rulebreaker-integration-cost",
+      "groups": [
+        [
+          "lift",
+          "press",
+          "slide"
+        ]
+      ],
+      "ms_per_classification": 0.069425
+    },
+    {
+      "repeat": 2,
+      "tree": "rulebreaker-integration-phase1-3",
+      "groups": [
+        [
+          "lift",
+          "press",
+          "slide"
+        ]
+      ],
+      "ms_per_classification": 0.769225
+    },
+    {
+      "repeat": 3,
+      "tree": "rulebreaker-integration-phase1-3",
+      "groups": [
+        [
+          "lift",
+          "press",
+          "slide"
+        ]
+      ],
+      "ms_per_classification": 0.72258458
+    },
+    {
+      "repeat": 3,
+      "tree": "rulebreaker-integration-cost",
+      "groups": [
+        [
+          "lift",
+          "press",
+          "slide"
+        ]
+      ],
+      "ms_per_classification": 0.06859333
+    },
+    {
+      "repeat": 4,
+      "tree": "rulebreaker-integration-cost",
+      "groups": [
+        [
+          "lift",
+          "press",
+          "slide"
+        ]
+      ],
+      "ms_per_classification": 0.07217292
+    },
+    {
+      "repeat": 4,
+      "tree": "rulebreaker-integration-phase1-3",
+      "groups": [
+        [
+          "lift",
+          "press",
+          "slide"
+        ]
+      ],
+      "ms_per_classification": 0.66784541
+    },
+    {
+      "repeat": 5,
+      "tree": "rulebreaker-integration-phase1-3",
+      "groups": [
+        [
+          "lift",
+          "press",
+          "slide"
+        ]
+      ],
+      "ms_per_classification": 0.63542584
+    },
+    {
+      "repeat": 5,
+      "tree": "rulebreaker-integration-cost",
+      "groups": [
+        [
+          "lift",
+          "press",
+          "slide"
+        ]
+      ],
+      "ms_per_classification": 0.06491292
+    }
+  ],
+  "median_ms": {
+    "rulebreaker-integration-cost": 0.06859333,
+    "rulebreaker-integration-phase1-3": 0.7050725
+  }
+}

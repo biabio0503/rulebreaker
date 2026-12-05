@@ -1,0 +1,13 @@
++ set -eu
++ D=docs/optimization/2026-12-05/integration/phase1-3
++ E=docs/optimization/2026-12-05/experiments
++ P=.venv/bin/python
+++ git rev-parse 15e86ad
++ revision=15e86ad0858ed74a39398a41b0ba77f6e4b2cef1
++ export PYTHONUTF8=1
++ PYTHONUTF8=1
++ for arm in baseline final
++ rev=15e86ad0858ed74a39398a41b0ba77f6e4b2cef1
++ [[ baseline = baseline ]]
++ rev=ceb8405
++ /usr/bin/time -lp .venv/bin/python scripts/run_public_baseline.py all --revision ceb8405 --jobs 1 --out docs/optimization/2026-12-05/integration/phase1-3/baseline

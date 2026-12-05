@@ -1,0 +1,5 @@
+.venv/bin/python -m rulebreak.verify examples/connect-four-endgame/model.yaml --contract examples/connect-four-endgame/contract.json
+1 validation error for SemanticRequest
+goldens
+  Extra inputs are not permitted [type=extra_forbidden, input_value=[{'id': 'red-winning-drop...y', 'top_7': 'empty'}}}], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden

@@ -1,0 +1,4 @@
+npm --prefix frontend run lint
+
+> rulebreak-ide@0.1.0 lint
+> eslint .

@@ -191,3 +191,45 @@ def test_two_peer_groups_after_a_producer_do_not_hide_two_contracts():
             model, req, risk
         )
         assert analyze_causes(model, req, risk).first_violation_step == 2
+
+
+def test_deadline_during_sibling_scan_preserves_the_last_explicit_witness(monkeypatch):
+    from rulebreak.verify import semantic_v2
+    from rulebreak.verify.symmetry_observation import SymmetryChecks
+
+    model = compile_model(source(["count > 0", "count > 0", True]))
+    req = intent(permission("must_deny", False), permission("must_also_deny", False))
+    clock = [0.0]
+    monkeypatch.setattr(semantic_v2, "monotonic", lambda: clock[0])
+    explicit = verify_semantic(
+        model, req.model_copy(update={"symmetry_inference": False})
+    )
+    scan = SymmetryChecks.scan
+
+    def scan_at_deadline(self, *args):
+        clock[0] = req.bounds.seconds
+        return scan(self, *args)
+
+    monkeypatch.setattr(SymmetryChecks, "scan", scan_at_deadline)
+    result = verify_semantic(model, req)
+    assert len(explicit.findings) == 2 and result.findings == explicit.findings
+    assert result.contract_coverage == explicit.contract_coverage
+    assert result.symmetry.contract_status == "CONFIRMED"
+    assert not result.symmetry.complete and result.symmetry.reason == "timeout"
+
+
+def test_deadline_before_first_position_keeps_vacuity_unknown(monkeypatch):
+    from rulebreak.verify import semantic_v2
+
+    model = compile_model(source(["count > 0", "count > 0", True]))
+    req = intent(permission("asleep", when="count < 0"))
+    times = iter((0.0, req.bounds.seconds))
+    monkeypatch.setattr(
+        semantic_v2, "monotonic", lambda: next(times, req.bounds.seconds)
+    )
+    result = verify_semantic(model, req)
+    assert result.reason == "timeout" and result.search_extent == "partial"
+    assert not result.symmetry.complete and not result.findings
+    assert (
+        result.contract_coverage.dynamic["asleep"].status == "not_reached_within_bounds"
+    )

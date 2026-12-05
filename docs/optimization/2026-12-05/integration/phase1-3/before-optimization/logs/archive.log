@@ -1,0 +1,1 @@
+git archive --format=zip -o .bootstrap/product.zip 15e86ad0858ed74a39398a41b0ba77f6e4b2cef1

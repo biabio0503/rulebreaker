@@ -1,0 +1,51 @@
+{
+  "arms": [
+    "baseline",
+    "off",
+    "on"
+  ],
+  "baseline": {
+    "backend_sha256": "20768ad665a6d06e90e744e0d9e32c19ca31578a049a6d6811fa333f2f912c0d",
+    "commit": "b2bd6960336581caf4993c00e95a43831dd7db7c"
+  },
+  "bounds": {
+    "depth": 24,
+    "seconds": 3,
+    "states": 12000,
+    "transitions": 1000000
+  },
+  "candidate": {
+    "backend_sha256": "adf682e5ac9dfef595fb55132f5997002f1c5d4bb9cfd32bbfe83461c17d88ba",
+    "commit": "b307b887888289d9ab9362a57ac18e11200e1801"
+  },
+  "capture_sha256": "eea95c60cab255b9b0e59eb93689069d8e43ac9b5640e7b8d9336fa2c2483035",
+  "count": 12,
+  "e1_contract_sha256": "c8453a59a236c011dee58e5bd14fa39bc5357339a07709fa0d2e5573928e2bff",
+  "fence_sha256": "a75de8de9f07f4ac3575e907b6c2be429eb24e5962f03b5d33b2adc0293375dc",
+  "manifest_sha256": "d2b192f87f7c04a5de1c5c3d2ff16ae0130aa73cb8c2bee397894cb955280cb4",
+  "oracle_files": {
+    "benchmarks/oracle.py": "1eda914cb8a61ed833a125b76a3f835f37fb5f79c82cffc35f1881c126520835",
+    "benchmarks/v2/adjudicate.py": "46aeedca6d4ed978ee9202fff1c239fac7dcc35f97d37a06eca5689958a083f2",
+    "benchmarks/v2/evidence.py": "02b4c4a9b0809e2cabe06d45c313bceba668a37c71760e26dc8b8a5ccdef53ab",
+    "docs/optimization/2026-12-05/experiments/audit_synthetic_v1.py": "fdebb8a8a83a5029dfd6ca07f131dd77f5d82fc5fd8ca5ebeada976cb1d5c15d"
+  },
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "python": "3.11.18",
+  "raw_sha256": "35359263f787dba3534dfcde11c5cf0dddc93f445ee99b77154739cf84ba0180",
+  "scoring_files": {
+    "collect_e1.py": "eea95c60cab255b9b0e59eb93689069d8e43ac9b5640e7b8d9336fa2c2483035",
+    "grade_e1.py": "80028816443ebd69abd5bf2784104f6226420efaa40913326ff732c802e849b5",
+    "graph_e1.py": "7170b89577619017bfdd0529836853087038654ea2a61cc95088b6a2325d507b",
+    "test_e1_score.py": "79feb270b3c1d1efc29cb0b9bfb953bef955e53dc4f2fdf69c3487179a962074"
+  },
+  "source_digests": {
+    "m210c7e": "d5579f00159b79a77958fe710de91c6404761d7078eb886616550180d266d139",
+    "m502ef3": "5b9c80897e882af30ea0b92aa3891a35921a84cbf15a85439985f7b0269252f3",
+    "m881ac4": "26014e4b7c6ec626751ebec85459691d79e847754ab0a80c6ab0b337a70aeea5",
+    "mbc8630": "c7f264fb58122cdeccdd2d958c4c9c2f8cc0cbdafc816b2191cf0422b6a59bba"
+  },
+  "split": "validation",
+  "wall_ms": 3016.032,
+  "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+  "workers": 1
+}

@@ -1,0 +1,32 @@
+.venv/bin/python -m rulebreak.verify examples/quest-receipt/model.yaml --contract examples/quest-receipt/contract.json
+10 validation errors for SemanticRequest
+schema_version
+  Extra inputs are not permitted [type=extra_forbidden, input_value=1, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+model_id
+  Extra inputs are not permitted [type=extra_forbidden, input_value='quest-receipt', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+model_sha256
+  Extra inputs are not permitted [type=extra_forbidden, input_value='6b4e63593a0daf1fe0d7deca...bf5d7955afb4fb324305804', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+actor
+  Extra inputs are not permitted [type=extra_forbidden, input_value='player', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+depth
+  Extra inputs are not permitted [type=extra_forbidden, input_value=8, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+goldens
+  Extra inputs are not permitted [type=extra_forbidden, input_value=[{'id': 'complete-unpaid'... 'reward_paid': True}}}], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+witness
+  Extra inputs are not permitted [type=extra_forbidden, input_value={'normal': ['complete', '...: {'reward_paid': True}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+patch
+  Extra inputs are not permitted [type=extra_forbidden, input_value={'path': ['actions', 2, '...ter': 'not reward_paid'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+expected_max_gap
+  Extra inputs are not permitted [type=extra_forbidden, input_value=90, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+expected_patched_max_gap
+  Extra inputs are not permitted [type=extra_forbidden, input_value=0, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden

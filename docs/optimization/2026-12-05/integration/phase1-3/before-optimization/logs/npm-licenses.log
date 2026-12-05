@@ -1,0 +1,3 @@
+.venv/bin/python scripts/license_npm_sources.py --cache $'<home>/Documents/ChatGPT/ь\230дь\206\214ь\206\214 э\205\200э\224\204/rulebreaker-integration-phase1-3/.npm-cache/rulebreak-notices' --npm-cache $'<home>/Documents/ChatGPT/ь\230дь\206\214ь\206\214 э\205\200э\224\204/rulebreaker-integration-phase1-3/.npm-cache'
+213 locked locations, 207 verified archives, 210 text files
+330 source references verified, including 7 external original text URLs

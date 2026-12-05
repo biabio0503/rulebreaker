@@ -1,0 +1,286 @@
++ set -eu
+++ pwd
++ repo='<repo>'
++ D='<repo>/docs/optimization/2026-12-05/integration/phase1-3'
++ src='<repo>/docs/optimization/2026-12-05/experiments/SYM-02/controls'
++ p='<repo>/.venv/bin/python'
+++ git rev-parse 15e86ad
++ rev=15e86ad0858ed74a39398a41b0ba77f6e4b2cef1
+++ mktemp -d
++ scratch=<tmp>/tmp.AbFPD8CxIX
++ cd '<repo>/docs/optimization/2026-12-05/experiments/SYM-02/controls'
++ shasum -a 256 -c archive.sha256
+evaluator.tar.gz: OK
++ tar xzf '<repo>/docs/optimization/2026-12-05/experiments/SYM-02/controls/evaluator.tar.gz' -C <tmp>/tmp.AbFPD8CxIX
++ cd <tmp>/tmp.AbFPD8CxIX
++ shasum -a 256 -c manifest.sha256
+cohort.py: OK
+PROTOCOL.md: OK
+freeze.json: OK
++ shasum -a 256 -c scorer.sha256
+check_controls.py: OK
+grade_controls.py: OK
+control_worker.py: OK
+collect_controls.py: OK
++ '<repo>/.venv/bin/python' check_controls.py --reference-dir '<repo>/benchmarks'
+Independent replay, attribution, all registered labels and family pair controls passed.
++ for split in dev test
++ for strategy in off dependency
++ file='<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-dev-off'
++ '<repo>/.venv/bin/python' collect_controls.py --split dev --strategy off --backend '<repo>/backend' --python '<repo>/.venv/bin/python' --revision 15e86ad0858ed74a39398a41b0ba77f6e4b2cef1 --output '<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-dev-off.json.gz'
+5315270e99b7786419e5f515ba10442e87a72a2dab3a796e5a6d9c7127789708 symmetry-dev-off.json.gz
+++ shasum -a 256 '<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-dev-off.json.gz'
+++ cut '-d ' -f1
++ digest=5315270e99b7786419e5f515ba10442e87a72a2dab3a796e5a6d9c7127789708
++ '<repo>/.venv/bin/python' grade_controls.py '<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-dev-off.json.gz' --sha256 5315270e99b7786419e5f515ba10442e87a72a2dab3a796e5a6d9c7127789708 --reference-dir '<repo>/benchmarks' --out '<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-dev-off.json'
+{
+  "strategy": "off",
+  "split": "dev",
+  "counts": {
+    "models": 18,
+    "positive": 12,
+    "guard_total": 8,
+    "oracle_states": 308,
+    "pair_tp": 0,
+    "pair_fp": 0,
+    "pair_fn": 54,
+    "pair_tn": 55,
+    "family_exact": 0,
+    "confirmed": 0,
+    "warnings": 0,
+    "normal_warned": 0,
+    "all_positive_hits": 0,
+    "all_exact_causes": 0,
+    "exact_causes": 0,
+    "effect_total": 5,
+    "normal": 6
+  },
+  "family_accuracy": 0.5045871559633027,
+  "family_f1": 0.0,
+  "guard_recall": 0.0,
+  "effect_recall": 0.0,
+  "risk_precision": null,
+  "replay_rate": null,
+  "normal_warning_rate": 0.0,
+  "normal_warning_upper": 0.0,
+  "warnings_mean": 0.0,
+  "warnings_per_model": {
+    "median": 0.0,
+    "p95": 0,
+    "max": 0
+  },
+  "worker_ms": {
+    "median": 87.7575,
+    "p95": 103.091,
+    "max": 103.091
+  },
+  "process_ms": {
+    "median": 120.1485,
+    "p95": 137.488,
+    "max": 137.488
+  },
+  "rss_mib": {
+    "median": 37.28125,
+    "p95": 37.359375,
+    "max": 37.359375
+  },
+  "elapsed_ms": 2168.591,
+  "raw_sha256": "5315270e99b7786419e5f515ba10442e87a72a2dab3a796e5a6d9c7127789708"
+}
++ for strategy in off dependency
++ file='<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-dev-dependency'
++ '<repo>/.venv/bin/python' collect_controls.py --split dev --strategy dependency --backend '<repo>/backend' --python '<repo>/.venv/bin/python' --revision 15e86ad0858ed74a39398a41b0ba77f6e4b2cef1 --output '<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-dev-dependency.json.gz'
+233ac1d6cc3105258a0348664d82c3e554afd7bffd7d62e25316e873dac40906 symmetry-dev-dependency.json.gz
+++ shasum -a 256 '<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-dev-dependency.json.gz'
+++ cut '-d ' -f1
++ digest=233ac1d6cc3105258a0348664d82c3e554afd7bffd7d62e25316e873dac40906
++ '<repo>/.venv/bin/python' grade_controls.py '<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-dev-dependency.json.gz' --sha256 233ac1d6cc3105258a0348664d82c3e554afd7bffd7d62e25316e873dac40906 --reference-dir '<repo>/benchmarks' --out '<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-dev-dependency.json'
+{
+  "strategy": "dependency",
+  "split": "dev",
+  "counts": {
+    "models": 18,
+    "positive": 12,
+    "guard_total": 8,
+    "oracle_states": 308,
+    "pair_tp": 54,
+    "pair_fp": 0,
+    "pair_fn": 0,
+    "pair_tn": 55,
+    "family_exact": 18,
+    "confirmed": 0,
+    "raw_warnings": 12,
+    "replayed": 12,
+    "correct_warnings": 10,
+    "warnings": 12,
+    "normal_warned": 1,
+    "all_positive_hits": 10,
+    "all_exact_causes": 10,
+    "exact_causes": 10,
+    "guard_hits": 5,
+    "effect_total": 5,
+    "effect_hits": 5,
+    "normal": 6
+  },
+  "family_accuracy": 1.0,
+  "family_f1": 1.0,
+  "guard_recall": 0.625,
+  "effect_recall": 1.0,
+  "risk_precision": 0.8333333333333334,
+  "replay_rate": 1.0,
+  "normal_warning_rate": 0.16666666666666666,
+  "normal_warning_upper": 0.16666666666666666,
+  "warnings_mean": 0.6666666666666666,
+  "warnings_per_model": {
+    "median": 1.0,
+    "p95": 1,
+    "max": 1
+  },
+  "worker_ms": {
+    "median": 100.152,
+    "p95": 105.12,
+    "max": 105.12
+  },
+  "process_ms": {
+    "median": 130.7455,
+    "p95": 135.933,
+    "max": 135.933
+  },
+  "rss_mib": {
+    "median": 37.34375,
+    "p95": 37.40625,
+    "max": 37.40625
+  },
+  "elapsed_ms": 2338.158,
+  "raw_sha256": "233ac1d6cc3105258a0348664d82c3e554afd7bffd7d62e25316e873dac40906"
+}
++ for split in dev test
++ for strategy in off dependency
++ file='<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-test-off'
++ '<repo>/.venv/bin/python' collect_controls.py --split test --strategy off --backend '<repo>/backend' --python '<repo>/.venv/bin/python' --revision 15e86ad0858ed74a39398a41b0ba77f6e4b2cef1 --output '<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-test-off.json.gz'
+755274a8b31aef72595c1b3a72a6398d90a06c803760d3dc6209224983f794cf symmetry-test-off.json.gz
+++ shasum -a 256 '<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-test-off.json.gz'
+++ cut '-d ' -f1
++ digest=755274a8b31aef72595c1b3a72a6398d90a06c803760d3dc6209224983f794cf
++ '<repo>/.venv/bin/python' grade_controls.py '<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-test-off.json.gz' --sha256 755274a8b31aef72595c1b3a72a6398d90a06c803760d3dc6209224983f794cf --reference-dir '<repo>/benchmarks' --out '<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-test-off.json'
+{
+  "strategy": "off",
+  "split": "test",
+  "counts": {
+    "models": 7,
+    "positive": 4,
+    "guard_total": 2,
+    "oracle_states": 236,
+    "pair_tp": 0,
+    "pair_fp": 0,
+    "pair_fn": 21,
+    "pair_tn": 49,
+    "family_exact": 0,
+    "confirmed": 0,
+    "warnings": 0,
+    "normal_warned": 0,
+    "all_positive_hits": 0,
+    "all_exact_causes": 0,
+    "exact_causes": 0,
+    "effect_total": 2,
+    "normal": 3
+  },
+  "family_accuracy": 0.7,
+  "family_f1": 0.0,
+  "guard_recall": 0.0,
+  "effect_recall": 0.0,
+  "risk_precision": null,
+  "replay_rate": null,
+  "normal_warning_rate": 0.0,
+  "normal_warning_upper": 0.0,
+  "warnings_mean": 0.0,
+  "warnings_per_model": {
+    "median": 0,
+    "p95": 0,
+    "max": 0
+  },
+  "worker_ms": {
+    "median": 82.823,
+    "p95": 90.168,
+    "max": 90.168
+  },
+  "process_ms": {
+    "median": 112.557,
+    "p95": 122.268,
+    "max": 122.268
+  },
+  "rss_mib": {
+    "median": 37.34375,
+    "p95": 37.40625,
+    "max": 37.40625
+  },
+  "elapsed_ms": 804.341,
+  "raw_sha256": "755274a8b31aef72595c1b3a72a6398d90a06c803760d3dc6209224983f794cf"
+}
++ for strategy in off dependency
++ file='<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-test-dependency'
++ '<repo>/.venv/bin/python' collect_controls.py --split test --strategy dependency --backend '<repo>/backend' --python '<repo>/.venv/bin/python' --revision 15e86ad0858ed74a39398a41b0ba77f6e4b2cef1 --output '<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-test-dependency.json.gz'
+87f921292304f67b52ec7a16b3284be6878bf9beeb0a6cc0d05d78d2a47c8d1b symmetry-test-dependency.json.gz
+++ shasum -a 256 '<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-test-dependency.json.gz'
+++ cut '-d ' -f1
++ digest=87f921292304f67b52ec7a16b3284be6878bf9beeb0a6cc0d05d78d2a47c8d1b
++ '<repo>/.venv/bin/python' grade_controls.py '<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-test-dependency.json.gz' --sha256 87f921292304f67b52ec7a16b3284be6878bf9beeb0a6cc0d05d78d2a47c8d1b --reference-dir '<repo>/benchmarks' --out '<repo>/docs/optimization/2026-12-05/integration/phase1-3/symmetry-test-dependency.json'
+{
+  "strategy": "dependency",
+  "split": "test",
+  "counts": {
+    "models": 7,
+    "positive": 4,
+    "guard_total": 2,
+    "oracle_states": 236,
+    "pair_tp": 21,
+    "pair_fp": 0,
+    "pair_fn": 0,
+    "pair_tn": 49,
+    "family_exact": 7,
+    "confirmed": 0,
+    "raw_warnings": 5,
+    "replayed": 5,
+    "correct_warnings": 4,
+    "warnings": 5,
+    "normal_warned": 1,
+    "all_positive_hits": 4,
+    "all_exact_causes": 4,
+    "exact_causes": 4,
+    "guard_hits": 2,
+    "effect_total": 2,
+    "effect_hits": 2,
+    "normal": 3
+  },
+  "family_accuracy": 1.0,
+  "family_f1": 1.0,
+  "guard_recall": 1.0,
+  "effect_recall": 1.0,
+  "risk_precision": 0.8,
+  "replay_rate": 1.0,
+  "normal_warning_rate": 0.3333333333333333,
+  "normal_warning_upper": 0.3333333333333333,
+  "warnings_mean": 0.7142857142857143,
+  "warnings_per_model": {
+    "median": 1,
+    "p95": 1,
+    "max": 1
+  },
+  "worker_ms": {
+    "median": 101.852,
+    "p95": 104.944,
+    "max": 104.944
+  },
+  "process_ms": {
+    "median": 132.612,
+    "p95": 137.708,
+    "max": 137.708
+  },
+  "rss_mib": {
+    "median": 37.328125,
+    "p95": 37.390625,
+    "max": 37.390625
+  },
+  "elapsed_ms": 928.641,
+  "raw_sha256": "87f921292304f67b52ec7a16b3284be6878bf9beeb0a6cc0d05d78d2a47c8d1b"
+}

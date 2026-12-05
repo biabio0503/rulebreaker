@@ -1,0 +1,5 @@
+10308   0.0 <home>/Library/Application Support/Codex/artifact-sessions/runtime-generations/generation-5DkYNc/runtime/bin/node
+14866   0.0 /Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node
+37778   0.0 .venv/bin/python
+39030   0.8 <repo>/.venv/bin/python
+39249  16.3 (python3.11)

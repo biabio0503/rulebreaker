@@ -1,0 +1,291 @@
+{
+  "contracts": {
+    "v1-dev": {
+      "corpus_sha256": "32f84a688cfd4be08cd98653f301e7ca2408a7983c9bba7b279edf93573adbbe",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      }
+    },
+    "v1-validation": {
+      "corpus_sha256": "ef23b11e9d269fbb64e022f0cc15beb9a2ecd1134c3d6bb286c19de761323c09",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      }
+    },
+    "v1-final": {
+      "corpus_sha256": "4efc5b68a38a73bfd14cb4160e41294fa97d98ece4f5b2594d482cdaa5ff0463",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      }
+    },
+    "v1-first-final": {
+      "corpus_sha256": "939da4e97214cd3a1f4358ee5c30356ac9323f8951c9d95770091da8b52ecb54",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      }
+    },
+    "v1-archive-validation": {
+      "corpus_sha256": "fb1322f3ac2af4b48f7e61b4027ef49a4a50770d4b72baad4c0864ce78a33e0f",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      }
+    },
+    "crosswalk-dev": {
+      "input_sha256": "b34de3cdccf4a3fcfdc10639b644f2c99931829ae4257f7bf517dbc77b150838",
+      "contract_sha256": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+      "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "count": 180,
+      "workers": 1,
+      "repair_requested": false
+    },
+    "crosswalk-validation": {
+      "input_sha256": "e5006eb365d8b6330cdd5572e179739c2d21239ac81c4c911014d1e364c06ae9",
+      "contract_sha256": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+      "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "count": 60,
+      "workers": 1,
+      "repair_requested": false
+    },
+    "crosswalk-final": {
+      "input_sha256": "473beaa778d673e3fdcf62720f587019ea7baaacdf83d3c1216326598d12e13b",
+      "contract_sha256": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+      "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "count": 60,
+      "workers": 1,
+      "repair_requested": false
+    },
+    "v2-dev": {
+      "input_sha256": "616dbc48b573ab1bb5564c1ad9fae7c2ba891d535d2d49ad6e5944bcead64eed",
+      "contract_sha256": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+      "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "count": 14,
+      "workers": 1,
+      "repair_requested": false
+    },
+    "v2-validation": {
+      "input_sha256": "67b7451f9fbda3a74ed6e33d36fd8d8f586455b5f2c4600122f6d02e0a9258ea",
+      "contract_sha256": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+      "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "count": 10,
+      "workers": 1,
+      "repair_requested": false
+    }
+  },
+  "comparisons": {
+    "historical": {
+      "rows": 506,
+      "old_hits": 98,
+      "hits_lost": 0,
+      "hits_gained": 0,
+      "cause_lost": 0,
+      "cause_gained": 16,
+      "witness_changed": 0,
+      "prediction_changed": 19,
+      "grade_changed": 19,
+      "coverage_compared": 0,
+      "coverage_changed": 0,
+      "slower_2x_and_50ms": 3
+    },
+    "phase1": {
+      "rows": 506,
+      "old_hits": 98,
+      "hits_lost": 0,
+      "hits_gained": 0,
+      "cause_lost": 0,
+      "cause_gained": 0,
+      "witness_changed": 0,
+      "prediction_changed": 0,
+      "grade_changed": 0,
+      "coverage_compared": 0,
+      "coverage_changed": 0,
+      "slower_2x_and_50ms": 0
+    },
+    "phase2": {
+      "rows": 506,
+      "old_hits": 98,
+      "hits_lost": 0,
+      "hits_gained": 0,
+      "cause_lost": 0,
+      "cause_gained": 16,
+      "witness_changed": 0,
+      "prediction_changed": 19,
+      "grade_changed": 19,
+      "coverage_compared": 0,
+      "coverage_changed": 0,
+      "slower_2x_and_50ms": 1
+    },
+    "phase3": {
+      "rows": 506,
+      "old_hits": 98,
+      "hits_lost": 0,
+      "hits_gained": 0,
+      "cause_lost": 0,
+      "cause_gained": 16,
+      "witness_changed": 0,
+      "prediction_changed": 19,
+      "grade_changed": 19,
+      "coverage_compared": 162,
+      "coverage_changed": 0,
+      "slower_2x_and_50ms": 0
+    },
+    "phase12": {
+      "rows": 506,
+      "old_hits": 98,
+      "hits_lost": 0,
+      "hits_gained": 0,
+      "cause_lost": 0,
+      "cause_gained": 0,
+      "witness_changed": 0,
+      "prediction_changed": 0,
+      "grade_changed": 0,
+      "coverage_compared": 0,
+      "coverage_changed": 0,
+      "slower_2x_and_50ms": 3
+    },
+    "baseline_rerun": {
+      "rows": 506,
+      "old_hits": 98,
+      "hits_lost": 0,
+      "hits_gained": 0,
+      "cause_lost": 0,
+      "cause_gained": 16,
+      "witness_changed": 0,
+      "prediction_changed": 19,
+      "grade_changed": 19,
+      "coverage_compared": 0,
+      "coverage_changed": 0,
+      "slower_2x_and_50ms": 3
+    }
+  },
+  "extents": {
+    "V1": {
+      "complete": 182
+    },
+    "B": {
+      "exhaustive": 146,
+      "partial": 16
+    },
+    "A": {
+      "exhaustive": 147,
+      "partial": 15
+    }
+  },
+  "per_panel_cost": {
+    "v1-dev": {
+      "historical": 8.3335,
+      "phase1": 24.125,
+      "phase2": 13.931999999999999,
+      "phase3": 23.448999999999998,
+      "phase12": 8.2635,
+      "baseline_rerun": 7.962,
+      "final": 8.1645
+    },
+    "v1-validation": {
+      "historical": 9.2015,
+      "phase1": 24.4215,
+      "phase2": 14.873999999999999,
+      "phase3": 21.1635,
+      "phase12": 9.266,
+      "baseline_rerun": 9.2035,
+      "final": 9.1585
+    },
+    "v1-final": {
+      "historical": 28.5085,
+      "phase1": 55.477,
+      "phase2": 47.528499999999994,
+      "phase3": 67.0425,
+      "phase12": 23.459500000000002,
+      "baseline_rerun": 26.215,
+      "final": 22.9575
+    },
+    "v1-first-final": {
+      "historical": 24.3525,
+      "phase1": 42.346999999999994,
+      "phase2": 30.704,
+      "phase3": 35.2555,
+      "phase12": 22.991999999999997,
+      "baseline_rerun": 23.0765,
+      "final": 24.315
+    },
+    "v1-archive-validation": {
+      "historical": 9.636,
+      "phase1": 15.489,
+      "phase2": 15.093,
+      "phase3": 15.5455,
+      "phase12": 8.9565,
+      "baseline_rerun": 8.9275,
+      "final": 10.165
+    },
+    "crosswalk-dev": {
+      "historical": 104.1155,
+      "phase1": 234.615,
+      "phase2": 176.2355,
+      "phase3": 191.2945,
+      "phase12": 108.3015,
+      "baseline_rerun": 98.0975,
+      "final": 116.3615
+    },
+    "crosswalk-validation": {
+      "historical": 107.614,
+      "phase1": 273.856,
+      "phase2": 203.8635,
+      "phase3": 201.3585,
+      "phase12": 100.354,
+      "baseline_rerun": 96.5805,
+      "final": 110.582
+    },
+    "crosswalk-final": {
+      "historical": 120.1585,
+      "phase1": 319.313,
+      "phase2": 279.4345,
+      "phase3": 192.267,
+      "phase12": 123.67500000000001,
+      "baseline_rerun": 114.398,
+      "final": 136.614
+    },
+    "v2-dev": {
+      "historical": 89.547,
+      "phase1": 232.212,
+      "phase2": 189.17849999999999,
+      "phase3": 193.4135,
+      "phase12": 93.4565,
+      "baseline_rerun": 91.618,
+      "final": 109.48599999999999
+    },
+    "v2-validation": {
+      "historical": 90.21549999999999,
+      "phase1": 120.73599999999999,
+      "phase2": 222.875,
+      "phase3": 177.399,
+      "phase12": 93.91300000000001,
+      "baseline_rerun": 91.5705,
+      "final": 101.6165
+    }
+  },
+  "protocol_fingerprint": "3c5f73da245e3eeceddbadb8f72b8f61dd22cc1a86f6829d876845614cadb601"
+}

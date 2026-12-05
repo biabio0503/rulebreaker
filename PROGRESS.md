@@ -1,5 +1,9 @@
 # RuleBreak 개발 현황
 
+## 2026-12-05 Phase 1–3 통합 채택
+
+`b307b88`에서 공개 E0 506행을 다시 실행했다. 기준선의 적중 98건, 엄격 재생 164건, 독립 단계의 원인 일치 31건과 계약 의무 16건을 보존했다. 보충 대칭성 시험의 표적은 4/4, 정상 경고는 1/3이다. 같은 호스트의 P95는 149.36→186.24ms였다. Python 899개, 브라우저 144개, 프론트 단위 46개가 통과했다. [회귀 기록](docs/optimization/2026-12-05/integration/phase1-3/REGRESSION_REPORT.md) · [다음 단계 기준](docs/optimization/2026-12-05/integration/phase1-3/PHASE4_6_HANDOFF.md)
+
 ## 2026-12-05 Phase 1 원인 규칙 추론
 
 제품 `8a7ac87`에서 공개 탐지 98건 중 원인 일치가 15→31건으로 증가했다. 기존 정확 원인 15개, 탐지와 독립 반례는 모두 보존했다. 동결 개발 합성 8개 × A/B에서 최소 원인 목록과 개입을 16/16 검증했다. Phase 2·3 통합 출발점은 재생된 증인에 대한 상세 원인 API다. [성능과 한계](docs/optimization/2026-12-05/experiments/CAUSE-01/RESULTS.md) · [인터페이스와 병합 주의사항](docs/optimization/2026-12-05/experiments/CAUSE-01/INTEGRATION.md)

@@ -1,0 +1,198 @@
+{
+  "rows": [
+    {
+      "revision": "ceb8405",
+      "repeat": 1,
+      "case": "17095f070b951107",
+      "ms": 114.418,
+      "states": 122,
+      "transitions": 976,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 40665088
+    },
+    {
+      "revision": "b307b88",
+      "repeat": 1,
+      "case": "17095f070b951107",
+      "ms": 102.419,
+      "states": 122,
+      "transitions": 976,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 41500672
+    },
+    {
+      "revision": "b307b88",
+      "repeat": 2,
+      "case": "17095f070b951107",
+      "ms": 103.086,
+      "states": 122,
+      "transitions": 976,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 41451520
+    },
+    {
+      "revision": "ceb8405",
+      "repeat": 2,
+      "case": "17095f070b951107",
+      "ms": 97.946,
+      "states": 122,
+      "transitions": 976,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 40763392
+    },
+    {
+      "revision": "ceb8405",
+      "repeat": 3,
+      "case": "17095f070b951107",
+      "ms": 97.915,
+      "states": 122,
+      "transitions": 976,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 40665088
+    },
+    {
+      "revision": "b307b88",
+      "repeat": 3,
+      "case": "17095f070b951107",
+      "ms": 101.093,
+      "states": 122,
+      "transitions": 976,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 41500672
+    },
+    {
+      "revision": "ceb8405",
+      "repeat": 1,
+      "case": "10720279c8f9121c",
+      "ms": 95.889,
+      "states": 82,
+      "transitions": 984,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 40534016
+    },
+    {
+      "revision": "b307b88",
+      "repeat": 1,
+      "case": "10720279c8f9121c",
+      "ms": 108.316,
+      "states": 82,
+      "transitions": 984,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 41877504
+    },
+    {
+      "revision": "b307b88",
+      "repeat": 2,
+      "case": "10720279c8f9121c",
+      "ms": 108.95,
+      "states": 82,
+      "transitions": 984,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 42041344
+    },
+    {
+      "revision": "ceb8405",
+      "repeat": 2,
+      "case": "10720279c8f9121c",
+      "ms": 97.162,
+      "states": 82,
+      "transitions": 984,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 40681472
+    },
+    {
+      "revision": "ceb8405",
+      "repeat": 3,
+      "case": "10720279c8f9121c",
+      "ms": 96.807,
+      "states": 82,
+      "transitions": 984,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 40665088
+    },
+    {
+      "revision": "b307b88",
+      "repeat": 3,
+      "case": "10720279c8f9121c",
+      "ms": 108.087,
+      "states": 82,
+      "transitions": 984,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 42008576
+    },
+    {
+      "revision": "ceb8405",
+      "repeat": 1,
+      "case": "c46380f8739c7d5e",
+      "ms": 147.556,
+      "states": 329,
+      "transitions": 6909,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 42598400
+    },
+    {
+      "revision": "b307b88",
+      "repeat": 1,
+      "case": "c46380f8739c7d5e",
+      "ms": 163.438,
+      "states": 329,
+      "transitions": 6909,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 43630592
+    },
+    {
+      "revision": "b307b88",
+      "repeat": 2,
+      "case": "c46380f8739c7d5e",
+      "ms": 163.734,
+      "states": 329,
+      "transitions": 6909,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 43646976
+    },
+    {
+      "revision": "ceb8405",
+      "repeat": 2,
+      "case": "c46380f8739c7d5e",
+      "ms": 147.694,
+      "states": 329,
+      "transitions": 6909,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 42598400
+    },
+    {
+      "revision": "ceb8405",
+      "repeat": 3,
+      "case": "c46380f8739c7d5e",
+      "ms": 146.395,
+      "states": 329,
+      "transitions": 6909,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 42647552
+    },
+    {
+      "revision": "b307b88",
+      "repeat": 3,
+      "case": "c46380f8739c7d5e",
+      "ms": 165.007,
+      "states": 329,
+      "transitions": 6909,
+      "reason": "reachable_state_space_exhausted",
+      "rss_bytes": 43663360
+    }
+  ],
+  "median_ms": {
+    "17095f070b951107": {
+      "ceb8405": 97.946,
+      "b307b88": 102.419
+    },
+    "10720279c8f9121c": {
+      "ceb8405": 96.807,
+      "b307b88": 108.316
+    },
+    "c46380f8739c7d5e": {
+      "ceb8405": 147.556,
+      "b307b88": 163.734
+    }
+  }
+}

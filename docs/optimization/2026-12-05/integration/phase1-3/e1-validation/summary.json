@@ -1,0 +1,315 @@
+{
+  "grades_sha256": "65d301f869f8805539bf3b5664ce959f2ea5ff3f1bb0a5476e58249b333ba156",
+  "key_group_sha256": "a0223beb1566372a28b9720b2a2a29e52e2d0cbf29d279f28716cd22091a37f2",
+  "raw_sha256": "a786f4dcdf342a782ca2c15a0f5f9b9b5563f262b8c088eae42c704714cf18c3",
+  "scorer_sha256": "80028816443ebd69abd5bf2784104f6226420efaa40913326ff732c802e849b5",
+  "splits": {
+    "validation": {
+      "baseline": {
+        "available": 4,
+        "candidate_count": 0,
+        "confirmed_replay": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "confirmed_warnings": 0,
+        "contract_suggestions": 0,
+        "exact_cause_all": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "exact_cause_detected": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "exercised_exception_discrimination": null,
+        "extra_sources": 0,
+        "missing_sources_on_hit": 1,
+        "models": 4,
+        "negative": 2,
+        "normal_warned_lower": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "normal_warned_upper": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "observed_warning_distribution": {
+          "max": 1,
+          "median": 0.0,
+          "n": 4,
+          "p95": 1
+        },
+        "positive": 2,
+        "process_wall_ms": {
+          "max": 124.369,
+          "median": 122.362,
+          "n": 4,
+          "p95": 124.369
+        },
+        "raw_counts": {
+          "POTENTIAL_RISK": 1
+        },
+        "reasons": {
+          "no_explicit_safety_or_progress_obligation": 4
+        },
+        "registered_exceptions_with_replayed_warning": {
+          "d": 4,
+          "n": 0,
+          "rate": 0.0
+        },
+        "risk_replay": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "risk_warnings": 1,
+        "rss_mib": {
+          "max": 38.71875,
+          "median": 38.6640625,
+          "n": 4,
+          "p95": 38.71875
+        },
+        "search_extents": {
+          "exhaustive": 4
+        },
+        "statuses": {
+          "NEEDS_INTENT": 3,
+          "POTENTIAL_RISK": 1
+        },
+        "target_recall": {
+          "d": 2,
+          "n": 1,
+          "rate": 0.5
+        },
+        "wall_ms_sum": 489.722,
+        "warning_precision": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "warnings_per_model_lower": {
+          "d": 4,
+          "n": 1,
+          "rate": 0.25
+        },
+        "worker_ms": {
+          "max": 92.617,
+          "median": 90.459,
+          "n": 4,
+          "p95": 92.617
+        }
+      },
+      "new_only_with_inference": 0,
+      "novel_vs_confirmed": 1,
+      "off": {
+        "available": 4,
+        "candidate_count": 0,
+        "confirmed_replay": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "confirmed_warnings": 0,
+        "contract_suggestions": 0,
+        "exact_cause_all": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "exact_cause_detected": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "exercised_exception_discrimination": null,
+        "extra_sources": 0,
+        "missing_sources_on_hit": 1,
+        "models": 4,
+        "negative": 2,
+        "normal_warned_lower": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "normal_warned_upper": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "observed_warning_distribution": {
+          "max": 1,
+          "median": 0.0,
+          "n": 4,
+          "p95": 1
+        },
+        "positive": 2,
+        "process_wall_ms": {
+          "max": 133.164,
+          "median": 127.1515,
+          "n": 4,
+          "p95": 133.164
+        },
+        "raw_counts": {
+          "POTENTIAL_RISK": 1
+        },
+        "reasons": {
+          "no_explicit_safety_or_progress_obligation": 4
+        },
+        "registered_exceptions_with_replayed_warning": {
+          "d": 4,
+          "n": 0,
+          "rate": 0.0
+        },
+        "risk_replay": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "risk_warnings": 1,
+        "rss_mib": {
+          "max": 39.53125,
+          "median": 39.46875,
+          "n": 4,
+          "p95": 39.53125
+        },
+        "search_extents": {
+          "exhaustive": 4
+        },
+        "statuses": {
+          "NEEDS_INTENT": 3,
+          "POTENTIAL_RISK": 1
+        },
+        "target_recall": {
+          "d": 2,
+          "n": 1,
+          "rate": 0.5
+        },
+        "wall_ms_sum": 512.602,
+        "warning_precision": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "warnings_per_model_lower": {
+          "d": 4,
+          "n": 1,
+          "rate": 0.25
+        },
+        "worker_ms": {
+          "max": 95.879,
+          "median": 94.0335,
+          "n": 4,
+          "p95": 95.879
+        }
+      },
+      "on": {
+        "available": 4,
+        "candidate_count": 0,
+        "confirmed_replay": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "confirmed_warnings": 0,
+        "contract_suggestions": 0,
+        "exact_cause_all": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "exact_cause_detected": {
+          "d": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        "exercised_exception_discrimination": null,
+        "extra_sources": 0,
+        "missing_sources_on_hit": 1,
+        "models": 4,
+        "negative": 2,
+        "normal_warned_lower": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "normal_warned_upper": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "observed_warning_distribution": {
+          "max": 1,
+          "median": 0.0,
+          "n": 4,
+          "p95": 1
+        },
+        "positive": 2,
+        "process_wall_ms": {
+          "max": 132.919,
+          "median": 131.539,
+          "n": 4,
+          "p95": 132.919
+        },
+        "raw_counts": {
+          "POTENTIAL_RISK": 1
+        },
+        "reasons": {
+          "no_explicit_safety_or_progress_obligation": 4
+        },
+        "registered_exceptions_with_replayed_warning": {
+          "d": 4,
+          "n": 0,
+          "rate": 0.0
+        },
+        "risk_replay": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "risk_warnings": 1,
+        "rss_mib": {
+          "max": 39.78125,
+          "median": 39.7578125,
+          "n": 4,
+          "p95": 39.78125
+        },
+        "search_extents": {
+          "exhaustive": 4
+        },
+        "statuses": {
+          "NEEDS_INTENT": 3,
+          "POTENTIAL_RISK": 1
+        },
+        "target_recall": {
+          "d": 2,
+          "n": 1,
+          "rate": 0.5
+        },
+        "wall_ms_sum": 526.491,
+        "warning_precision": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "warnings_per_model_lower": {
+          "d": 4,
+          "n": 1,
+          "rate": 0.25
+        },
+        "worker_ms": {
+          "max": 98.803,
+          "median": 98.1175,
+          "n": 4,
+          "p95": 98.803
+        }
+      }
+    }
+  }
+}

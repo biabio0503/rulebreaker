@@ -1,0 +1,21 @@
+.venv/bin/python -m rulebreak.verify examples/quest-receipt/model.yaml
+{
+  "mode": "rules",
+  "status": "BOUNDED_NO_FINDING",
+  "search_extent": "partial",
+  "reason": "depth_limit",
+  "bounds": {
+    "depth": 32,
+    "states": 12000,
+    "seconds": 5.0,
+    "transitions": 100000
+  },
+  "candidate_hash": "242bc555e882c738e9c8a1b6b3b99f3313096a7be60765f6f19f04ad38ed5117",
+  "states": 33,
+  "transitions": 96,
+  "coverage": {
+    "invariant_0": 33
+  },
+  "witness": null,
+  "findings": []
+}

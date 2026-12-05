@@ -1,0 +1,392 @@
+.venv/bin/python -m rulebreak.verify examples/connect-four-endgame/model.yaml
+{
+  "mode": "rules",
+  "status": "CONFIRMED",
+  "search_extent": "exhaustive",
+  "reason": "reachable_state_space_exhausted",
+  "bounds": {
+    "depth": 32,
+    "states": 12000,
+    "seconds": 5.0,
+    "transitions": 100000
+  },
+  "candidate_hash": "31f8cc875bb05525275f9fccfd04bed6c33073406ba930da3c294097687cc12b",
+  "states": 85,
+  "transitions": 680,
+  "coverage": {
+    "turn_red": 180,
+    "turn_gold": 160,
+    "deadlock": 85,
+    "closed_cycle": 85
+  },
+  "witness": {
+    "condition": {
+      "id": "turn_gold",
+      "kind": "permission",
+      "basis": "intent",
+      "source": "참여자는 자기 차례에만 원반을 놓을 수 있다.",
+      "expect": false,
+      "when": "turn != active_player",
+      "actor": "gold",
+      "action": "drop_gold",
+      "params": {},
+      "within": null,
+      "exempt_when": false,
+      "fields": [],
+      "weights": {},
+      "balance": 0,
+      "limit": null,
+      "reset_action": null
+    },
+    "certainty": "CONFIRMED",
+    "kind": "permission",
+    "property_id": "turn_gold",
+    "basis": "explicit",
+    "source": "참여자는 자기 차례에만 원반을 놓을 수 있다.",
+    "actor": "gold",
+    "moves": [
+      {
+        "actor": "gold",
+        "action": "drop_gold",
+        "params": {
+          "column": "c1"
+        }
+      }
+    ],
+    "expected": false,
+    "actual": true,
+    "observed": {
+      "step_reason": "ALLOWED",
+      "turn": "red",
+      "active_player": "gold"
+    },
+    "locations": [
+      {
+        "side": "candidate",
+        "path": [
+          "obligations",
+          1
+        ],
+        "line": 151,
+        "column": 3
+      },
+      {
+        "side": "candidate",
+        "path": [
+          "actions",
+          1,
+          "guard"
+        ],
+        "line": 113,
+        "column": 10
+      },
+      {
+        "side": "candidate",
+        "path": [
+          "state",
+          "top_1",
+          "initial"
+        ],
+        "line": 34,
+        "column": 14
+      }
+    ],
+    "causes": [
+      {
+        "side": "candidate",
+        "path": [
+          "actions",
+          1,
+          "guard"
+        ],
+        "line": 113,
+        "column": 10
+      }
+    ],
+    "first_violation_step": 1,
+    "trace": [
+      {
+        "allowed": true,
+        "reason": "ALLOWED",
+        "before": {
+          "gold": {
+            "state": {
+              "top_1": "empty",
+              "top_4": "empty",
+              "top_6": "empty",
+              "top_7": "empty",
+              "turn": "red"
+            },
+            "reward": 0,
+            "contribution": {
+              "moves": 0
+            },
+            "terminal": false
+          },
+          "red": {
+            "state": {
+              "top_1": "empty",
+              "top_4": "empty",
+              "top_6": "empty",
+              "top_7": "empty",
+              "turn": "red"
+            },
+            "reward": 0,
+            "contribution": {
+              "moves": 0
+            },
+            "terminal": false
+          }
+        },
+        "after": {
+          "gold": {
+            "state": {
+              "top_1": "gold",
+              "top_4": "empty",
+              "top_6": "empty",
+              "top_7": "empty",
+              "turn": "red"
+            },
+            "reward": 0,
+            "contribution": {
+              "moves": 0
+            },
+            "terminal": false
+          },
+          "red": {
+            "state": {
+              "top_1": "gold",
+              "top_4": "empty",
+              "top_6": "empty",
+              "top_7": "empty",
+              "turn": "red"
+            },
+            "reward": 0,
+            "contribution": {
+              "moves": 0
+            },
+            "terminal": false
+          }
+        }
+      }
+    ],
+    "initial": {
+      "gold": {
+        "state": {
+          "top_1": "empty",
+          "top_4": "empty",
+          "top_6": "empty",
+          "top_7": "empty",
+          "turn": "red"
+        },
+        "reward": 0,
+        "contribution": {
+          "moves": 0
+        },
+        "terminal": false
+      },
+      "red": {
+        "state": {
+          "top_1": "empty",
+          "top_4": "empty",
+          "top_6": "empty",
+          "top_7": "empty",
+          "turn": "red"
+        },
+        "reward": 0,
+        "contribution": {
+          "moves": 0
+        },
+        "terminal": false
+      }
+    },
+    "loop_start": null,
+    "certificate": null
+  },
+  "findings": [
+    {
+      "condition": {
+        "id": "turn_gold",
+        "kind": "permission",
+        "basis": "intent",
+        "source": "참여자는 자기 차례에만 원반을 놓을 수 있다.",
+        "expect": false,
+        "when": "turn != active_player",
+        "actor": "gold",
+        "action": "drop_gold",
+        "params": {},
+        "within": null,
+        "exempt_when": false,
+        "fields": [],
+        "weights": {},
+        "balance": 0,
+        "limit": null,
+        "reset_action": null
+      },
+      "certainty": "CONFIRMED",
+      "kind": "permission",
+      "property_id": "turn_gold",
+      "basis": "explicit",
+      "source": "참여자는 자기 차례에만 원반을 놓을 수 있다.",
+      "actor": "gold",
+      "moves": [
+        {
+          "actor": "gold",
+          "action": "drop_gold",
+          "params": {
+            "column": "c1"
+          }
+        }
+      ],
+      "expected": false,
+      "actual": true,
+      "observed": {
+        "step_reason": "ALLOWED",
+        "turn": "red",
+        "active_player": "gold"
+      },
+      "locations": [
+        {
+          "side": "candidate",
+          "path": [
+            "obligations",
+            1
+          ],
+          "line": 151,
+          "column": 3
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            1,
+            "guard"
+          ],
+          "line": 113,
+          "column": 10
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "state",
+            "top_1",
+            "initial"
+          ],
+          "line": 34,
+          "column": 14
+        }
+      ],
+      "causes": [
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            1,
+            "guard"
+          ],
+          "line": 113,
+          "column": 10
+        }
+      ],
+      "first_violation_step": 1,
+      "trace": [
+        {
+          "allowed": true,
+          "reason": "ALLOWED",
+          "before": {
+            "gold": {
+              "state": {
+                "top_1": "empty",
+                "top_4": "empty",
+                "top_6": "empty",
+                "top_7": "empty",
+                "turn": "red"
+              },
+              "reward": 0,
+              "contribution": {
+                "moves": 0
+              },
+              "terminal": false
+            },
+            "red": {
+              "state": {
+                "top_1": "empty",
+                "top_4": "empty",
+                "top_6": "empty",
+                "top_7": "empty",
+                "turn": "red"
+              },
+              "reward": 0,
+              "contribution": {
+                "moves": 0
+              },
+              "terminal": false
+            }
+          },
+          "after": {
+            "gold": {
+              "state": {
+                "top_1": "gold",
+                "top_4": "empty",
+                "top_6": "empty",
+                "top_7": "empty",
+                "turn": "red"
+              },
+              "reward": 0,
+              "contribution": {
+                "moves": 0
+              },
+              "terminal": false
+            },
+            "red": {
+              "state": {
+                "top_1": "gold",
+                "top_4": "empty",
+                "top_6": "empty",
+                "top_7": "empty",
+                "turn": "red"
+              },
+              "reward": 0,
+              "contribution": {
+                "moves": 0
+              },
+              "terminal": false
+            }
+          }
+        }
+      ],
+      "initial": {
+        "gold": {
+          "state": {
+            "top_1": "empty",
+            "top_4": "empty",
+            "top_6": "empty",
+            "top_7": "empty",
+            "turn": "red"
+          },
+          "reward": 0,
+          "contribution": {
+            "moves": 0
+          },
+          "terminal": false
+        },
+        "red": {
+          "state": {
+            "top_1": "empty",
+            "top_4": "empty",
+            "top_6": "empty",
+            "top_7": "empty",
+            "turn": "red"
+          },
+          "reward": 0,
+          "contribution": {
+            "moves": 0
+          },
+          "terminal": false
+        }
+      },
+      "loop_start": null,
+      "certificate": null
+    }
+  ]
+}

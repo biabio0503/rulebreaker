@@ -1,0 +1,29 @@
+{
+  "archive_sha256": "4528bca0a0412a3343f619be2950154b7539c686648f27b0a4690f11a878ea2c",
+  "commit": "15e86ad0858ed74a39398a41b0ba77f6e4b2cef1",
+  "findings": [
+    {
+      "line": 4,
+      "path": "docs/optimization/2026-12-05/integration/phase1-3/logs/phase1.txt",
+      "rule": "local_home_path"
+    },
+    {
+      "line": 186,
+      "path": "docs/optimization/2026-12-05/integration/phase1-3/logs/phase12-first.txt",
+      "rule": "local_home_path"
+    },
+    {
+      "line": 4,
+      "path": "docs/optimization/2026-12-05/integration/phase1-3/logs/phase12.txt",
+      "rule": "local_home_path"
+    },
+    {
+      "line": 5,
+      "path": "docs/optimization/2026-12-05/integration/phase1-3/logs/phase123.txt",
+      "rule": "local_home_path"
+    }
+  ],
+  "passed": false,
+  "release_files_checked": true,
+  "tracked_entries": 3396
+}

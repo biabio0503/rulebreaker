@@ -1,0 +1,1 @@
+.venv/bin/python scripts/check_public_packets.py --root . --out docs/optimization/2026-12-05/integration/phase1-3/final --packets-out docs/optimization/2026-12-05/integration/phase1-3/studio.jsonl.gz

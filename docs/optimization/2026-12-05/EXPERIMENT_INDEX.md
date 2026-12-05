@@ -3,8 +3,11 @@
 | ID | 조건·분할 | 진행 상태 | 입력·결과 |
 |---|---|---|---|
 | AB-506 | E0 공개 전 분할, 제품 `ceb8405` | 기존 실측 | [동결 실행](capture/) · [기준선](BASELINE.md) |
-| SYN-v1 | E1/E2 합성 개발·검증 | 자료 동결 `48b28c4`, 제품 미실행 | [입력 분리·자료 해시](experiments/synthetic-v1/README.md) · [채점 계약](INFERENCE_BENCHMARK.md) |
-| CAUSE-01 | 1단계, 개발 전용 | 계획. 기준 writer와 최소 원인 집합 비교 전 | [시작 조건](OPTIMIZATION_MASTER_PLAN.md) · [기록 양식](experiments/TEMPLATE.md) |
+| SYN-v1 | E1/E2 합성 개발·검증 | 자료 동결 `48b28c4`, E1 실측·E2 미측정 | [입력 분리·자료 해시](experiments/synthetic-v1/README.md) · [채점 계약](INFERENCE_BENCHMARK.md) |
+| CAUSE-01 | 개발·공개 E0 | 제품 `8a7ac87` 채택 | [원인 및 개입](experiments/CAUSE-01/RESULTS.md) |
+| SYM-02 | 사전등록 E1·보충 개발/시험 | 제품 `89bdb65` 채택 | [후보 동결](experiments/SYM-02/FREEZE.md) · [결과](experiments/SYM-02/E1_RESULTS.md) |
+| COVERAGE-03 | 고정 의무·개발 전수표·공식 B | 제품 `b2bd696` 채택 | [독립 실측](experiments/COVERAGE-03/RESULTS.md) |
+| INTEGRATION-1-3 | E0·E1·커버리지·8개 제거 조합 | 제품 `b307b88` 채택, 공식 성능 게이트 미통과 | [비교](integration/phase1-3/PERFORMANCE_COMPARISON.md) · [결정](integration/phase1-3/INTEGRATION_DECISION.md) · [인수인계](integration/phase1-3/PHASE4_6_HANDOFF.md) |
 
 실행마다 `experiments/<ID>/`에 사전등록과 원시 자료의 위치·해시를 기록하고, `metrics/<ID>/`에 행별 판정/집계, `logs/<ID>/`에 실행·독립 검토 로그를 보관한다. 기존 `capture/`, 루트 `metrics.json`과 기준선 `logs/`의 기존 파일은 고정 증거다. 대용량 또는 평가자 전용 자료는 관리자가 보관하고 재검증 가능한 위치와 지문만 공개한다. 실패, 무효, 보류, 롤백에도 ID를 남긴다.
 
@@ -36,6 +39,7 @@ PY
 ## CAUSE-01 완료
 
 개발 194행의 시도 3종과 제한 조건 회귀, 신규 합성 8모델의 A/B 개입 검산, 직전·고정 후보 각각 공개 506회 실측을 보존했다. [사전등록](experiments/CAUSE-01/PROTOCOL.md) · [실패와 수정](experiments/CAUSE-01/DEVELOPMENT.md) · [채택 결과](experiments/CAUSE-01/RESULTS.md)
+
 ### COVERAGE-03 · 계약 커버리지
 
 [개발용 전수표·채택 조건](experiments/COVERAGE-03/PROTOCOL.md)과 [동결 해시](experiments/COVERAGE-03/protocol.sha256)에 정적·동적·통합 비교 및 기존 공식 506회 보존 기준을 등록했다.

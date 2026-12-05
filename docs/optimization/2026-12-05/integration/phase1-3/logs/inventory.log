@@ -1,0 +1,2 @@
+.venv/bin/python scripts/oss_inventory.py --check
+Verified 272 dependency records and reviewed upstream notice hashes.

@@ -1,0 +1,4 @@
+npm --prefix frontend run typecheck
+
+> rulebreak-ide@0.1.0 typecheck
+> tsc --noEmit
