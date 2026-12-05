@@ -103,6 +103,7 @@ def collect(args):
                                 str(base / "candidate"),
                                 str(ROOT / "benchmarks/worker.py"),
                             ],
+                            check=False,
                             cwd=empty,
                             env={"PATH": os.defpath, "LANG": "C"},
                             input=canonical(

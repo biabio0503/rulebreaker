@@ -351,6 +351,7 @@ export default function SemanticPanel({
         <LivenessAnalysis key={key} body={body} />
       )}
       <ResourceAnalysis
+        analysis={data}
         key={JSON.stringify([source, bounds])}
         source={source}
         bounds={bounds}

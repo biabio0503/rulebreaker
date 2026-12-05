@@ -11,7 +11,6 @@ from collections import Counter
 from pathlib import Path
 
 import yaml
-
 from panel import cases
 
 HERE = Path(__file__).resolve().parent
@@ -228,39 +227,39 @@ def grade(capture):
             ):
                 prior_resource.append(action)
         marks.append(
-            dict(
-                id=ident,
-                arm=row["arm"],
-                available=("warnings" in out or "findings" in out),
-                warnings=len(warnings),
-                actions=actions,
-                replayed=sum(ok),
-                targets=sorted(targets),
-                hits=sorted(set(x for x in hit if x)),
-                hit_warnings=sum(x is not None for x in hit),
-                causes=sorted(set(correct_causes)),
-                relations=len(keys),
-                correct_relations=sum(
+            {
+                "id": ident,
+                "arm": row["arm"],
+                "available": ("warnings" in out or "findings" in out),
+                "warnings": len(warnings),
+                "actions": actions,
+                "replayed": sum(ok),
+                "targets": sorted(targets),
+                "hits": sorted({x for x in hit if x}),
+                "hit_warnings": sum(x is not None for x in hit),
+                "causes": sorted(set(correct_causes)),
+                "relations": len(keys),
+                "correct_relations": sum(
                     case is not None and r["weights"] == case.weights for r in rels
                 ),
-                duplicate_relations=len(keys) - len(set(keys)),
-                control_events=control_events,
-                symmetry_attributed=symmetry_attributed,
-                confirmed_events=confirmed_events,
-                prior_resource=prior_resource,
-                confirmed=sum(
+                "duplicate_relations": len(keys) - len(set(keys)),
+                "control_events": control_events,
+                "symmetry_attributed": symmetry_attributed,
+                "confirmed_events": confirmed_events,
+                "prior_resource": prior_resource,
+                "confirmed": sum(
                     w["certainty"] == "CONFIRMED" for w in out.get("findings", [])
                 ),
-                other_risk=sum(
+                "other_risk": sum(
                     w["certainty"] == "POTENTIAL_RISK" for w in out.get("findings", [])
                 ),
-                scoped_actions=sum(len(r["checked_actions"]) for r in rels),
-                reason=out.get("reason"),
-                limits=out.get("limits", []),
-                elapsed_ms=out.get("elapsed_ms"),
-                wall_ms=row["process_wall_ms"],
-                rss_bytes=out.get("rss_bytes"),
-            )
+                "scoped_actions": sum(len(r["checked_actions"]) for r in rels),
+                "reason": out.get("reason"),
+                "limits": out.get("limits", []),
+                "elapsed_ms": out.get("elapsed_ms"),
+                "wall_ms": row["process_wall_ms"],
+                "rss_bytes": out.get("rss_bytes"),
+            }
         )
     summary = {}
     for arm in proof["arms"]:

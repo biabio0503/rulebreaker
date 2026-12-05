@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import itertools
-import json
 from dataclasses import dataclass
 
 import yaml
@@ -28,16 +26,20 @@ def cases(split):
     a, b, c = names
     u, v, t = ("frame", "wheel", "hinge") if hold else ("weave", "fold", "bind")
     k = 3 if hold else 2
-    field = lambda initial: dict(
-        type="int", min=0, max=18, initial=initial, scope="shared"
-    )
+    field = lambda initial: {
+        "type": "int",
+        "min": 0,
+        "max": 18,
+        "initial": initial,
+        "scope": "shared",
+    }
 
     def assign(name, value, gate=None):
-        effect = dict(set=name, value=value)
+        effect = {"set": name, "value": value}
         return effect if gate is None else dict(effect, **{"if": gate})
 
     def action(i, effects, guard=True):
-        return dict(id=i, effects=effects, guard=guard)
+        return {"id": i, "effects": effects, "guard": guard}
 
     def transfer(x, y, debit, credit, gate=None):
         return [assign(x, f"{x} - {debit}", gate), assign(y, f"{y} + {credit}", gate)]
@@ -157,20 +159,20 @@ def cases(split):
             if scenario == "chain_leak":
                 actions.append(action(t, transfer(a, b, k, 2), guard))
                 target, cause = t, ("actions", 3, "effects", 1, "value")
-        model = dict(
-            schema_version=1,
-            id="workshop",
-            actors=["p", "q"] if hold else ["p"],
-            state=state,
-            reward=dict(min=-5, max=5, initial=0),
-            contribution={"marks": dict(min=0, max=5, initial=0)},
-            actions=actions,
-            normal_actions=[],
-            endpoint=True,
-            context=[],
-            invariants=[],
-            patch_allowlist=[],
-        )
+        model = {
+            "schema_version": 1,
+            "id": "workshop",
+            "actors": ["p", "q"] if hold else ["p"],
+            "state": state,
+            "reward": {"min": -5, "max": 5, "initial": 0},
+            "contribution": {"marks": {"min": 0, "max": 5, "initial": 0}},
+            "actions": actions,
+            "normal_actions": [],
+            "endpoint": True,
+            "context": [],
+            "invariants": [],
+            "patch_allowlist": [],
+        }
         yield Case(
             f"{split}-{index:02}",
             yaml.safe_dump(model, sort_keys=False),

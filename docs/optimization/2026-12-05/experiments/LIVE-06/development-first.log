@@ -44,12 +44,12 @@ _________________ test_actor_local_finish_and_legal_groundings _________________
             setup={"a":{"state":{"done":True}}}, actions=[{"id":"end","params":{"choice":{"type":"bool"}},
             "effects":[{"set":"done","value":"choice"}]}],normal_actions=[])
 
-tests/test_phase6_liveness.py:68: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase6_liveness.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 tests/test_phase6_liveness.py:19: in model
     return compile_model(json.dumps(raw | changes))
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 source = '{"schema_version": 1, "id": "roads", "actors": ["a", "b"], "state": {"done": {"type": "bool", "initial": false}}, "re...dpoint": true, "terminal": "done", "invariants": [], "patch_allowlist": [], "setup": {"a": {"state": {"done": true}}}}'
 

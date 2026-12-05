@@ -221,3 +221,75 @@ def test_integer_parameter_rate_and_conditional_rejection():
     result = analyze_resources(compile_model(source(actions)), SemanticBounds(depth=3))
     assert result.warnings[0].witness.moves[-1].params == {"amount": 1}
     assert result.warnings[0].difference == 2
+
+
+def test_three_way_exchange_requires_independent_transfers():
+    def shift(id, x, y, plus=1):
+        return {
+            "id": id,
+            "effects": [
+                {"set": x, "value": f"{x}-1"},
+                {"set": y, "value": f"{y}+{plus}"},
+            ],
+        }
+
+    actions = [
+        shift("first", "box", "bag"),
+        shift("second", "bag", "shelf"),
+        shift("third", "shelf", "box"),
+        shift("leak", "box", "bag", 2),
+    ]
+    doc = json.loads(source(actions))
+    doc["state"]["shelf"] = dict(doc["state"]["box"])
+    model = compile_model(json.dumps(doc))
+    out = analyze_resources(model, SemanticBounds(depth=4))
+    assert [r.weights for r in out.relations] == [{"bag": 1, "box": 1, "shelf": 1}]
+    assert [w.difference for w in out.warnings] == [1]
+    assert not analyze_resources(
+        model, SemanticBounds(depth=4), strategy="all"
+    ).warnings
+    assert analyze_resources(
+        model, SemanticBounds(depth=4), strategy="leave_one"
+    ).warnings
+    # The action-family comparator is a separate experimental strategy.
+    family = analyze_resources(model, SemanticBounds(depth=4), strategy="family")
+    assert family.candidate_hash == out.candidate_hash
+
+
+def test_relative_weights_signs_and_enumeration_limits(monkeypatch):
+    from rulebreak.verify import resource_linear as linear
+
+    assert linear._positive((-6, -3)) == (2, 1)
+    assert linear._positive((1, -1)) is None
+    assert linear._positive((17, 1)) is None
+    model = compile_model(source())
+    for cap, reason in [
+        ("MAX_ROWS", "row_limit"),
+        ("MAX_GROUPS", "group_limit"),
+        ("MAX_RELATIONS", "relation_limit"),
+    ]:
+        with monkeypatch.context() as m:
+            m.setattr(linear, cap, 0)
+            report = analyze_resources(model, SemanticBounds())
+            assert reason in report.limits and not report.warnings
+
+
+def test_inert_clauses_and_non_resource_state_never_vote():
+    doc = json.loads(source())
+    doc["state"]["ready"] = {"type": "bool", "initial": True}
+    doc["actions"].extend(
+        [
+            {"id": "skip", "guard": False, "effects": [{"set": "box", "value": 0}]},
+            {
+                "id": "flag",
+                "effects": [
+                    {"set": "ready", "value": False},
+                    {"set": "bag", "value": 0, "if": False},
+                ],
+            },
+            {"id": "negate", "effects": [{"set": "bag", "value": "-bag"}]},
+        ]
+    )
+    report = analyze_resources(compile_model(json.dumps(doc)), SemanticBounds(depth=2))
+    # Two preserving votes and two participating exceptions are a tie.
+    assert not report.relations
