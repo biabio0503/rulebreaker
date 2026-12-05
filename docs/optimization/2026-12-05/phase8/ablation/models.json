@@ -1,0 +1,556 @@
+{
+  "fault": {
+    "model": {
+      "schema_version": 1,
+      "id": "fixture",
+      "actors": [
+        "p"
+      ],
+      "state": {
+        "fuel": {
+          "type": "int",
+          "min": 0,
+          "max": 2,
+          "initial": 0
+        },
+        "latched": {
+          "type": "bool",
+          "initial": false
+        }
+      },
+      "contribution": {
+        "score": {
+          "min": 0,
+          "max": 2,
+          "initial": 0
+        }
+      },
+      "reward": {
+        "min": 0,
+        "max": 2,
+        "initial": 0
+      },
+      "actions": [
+        {
+          "id": "lift",
+          "guard": "fuel > 0",
+          "effects": [
+            {
+              "set": "latched",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "press",
+          "guard": "fuel > 0",
+          "effects": [
+            {
+              "set": "latched",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "slide",
+          "guard": true,
+          "effects": [
+            {
+              "set": "latched",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "normal_actions": []
+    },
+    "properties": [
+      {
+        "id": "safety",
+        "kind": "invariant",
+        "expect": "not latched"
+      },
+      {
+        "id": "unused",
+        "kind": "permission",
+        "action": "lift",
+        "when": "fuel > 1",
+        "expect": true
+      }
+    ]
+  },
+  "normal": {
+    "model": {
+      "schema_version": 1,
+      "id": "fixture",
+      "actors": [
+        "p"
+      ],
+      "state": {
+        "fuel": {
+          "type": "int",
+          "min": 0,
+          "max": 2,
+          "initial": 0
+        },
+        "latched": {
+          "type": "bool",
+          "initial": false
+        }
+      },
+      "contribution": {
+        "score": {
+          "min": 0,
+          "max": 2,
+          "initial": 0
+        }
+      },
+      "reward": {
+        "min": 0,
+        "max": 2,
+        "initial": 0
+      },
+      "actions": [
+        {
+          "id": "lift",
+          "guard": "fuel > 0",
+          "effects": [
+            {
+              "set": "latched",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "press",
+          "guard": "fuel > 0",
+          "effects": [
+            {
+              "set": "latched",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "slide",
+          "guard": "fuel > 0",
+          "effects": [
+            {
+              "set": "latched",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "normal_actions": []
+    },
+    "properties": [
+      {
+        "id": "safety",
+        "kind": "invariant",
+        "expect": "not latched"
+      },
+      {
+        "id": "unused",
+        "kind": "permission",
+        "action": "lift",
+        "when": "fuel > 1",
+        "expect": true
+      }
+    ]
+  },
+  "exchange": {
+    "model": {
+      "schema_version": 1,
+      "id": "warehouse",
+      "actors": [
+        "a",
+        "b"
+      ],
+      "state": {
+        "box": {
+          "type": "int",
+          "min": 0,
+          "max": 12,
+          "initial": 6,
+          "scope": "shared"
+        },
+        "bag": {
+          "type": "int",
+          "min": 0,
+          "max": 12,
+          "initial": 1
+        }
+      },
+      "reward": {
+        "min": -5,
+        "max": 5,
+        "initial": 0
+      },
+      "contribution": {
+        "paid": {
+          "min": 0,
+          "max": 12,
+          "initial": 0
+        }
+      },
+      "actions": [
+        {
+          "id": "take",
+          "effects": [
+            {
+              "set": "box",
+              "value": "box-2"
+            },
+            {
+              "set": "bag",
+              "value": "bag+1"
+            }
+          ]
+        },
+        {
+          "id": "give",
+          "effects": [
+            {
+              "set": "bag",
+              "value": "bag-1"
+            },
+            {
+              "set": "box",
+              "value": "box+2"
+            }
+          ]
+        },
+        {
+          "id": "draw",
+          "effects": [
+            {
+              "set": "box",
+              "value": "box-2"
+            },
+            {
+              "set": "bag",
+              "value": "bag+2"
+            }
+          ]
+        }
+      ],
+      "normal_actions": []
+    },
+    "properties": []
+  },
+  "family": {
+    "model": {
+      "schema_version": 1,
+      "id": "calibration",
+      "actors": [
+        "P"
+      ],
+      "reward": {
+        "min": 0,
+        "max": 1,
+        "initial": 0
+      },
+      "contribution": {
+        "work": {
+          "min": 0,
+          "max": 1,
+          "initial": 0
+        }
+      },
+      "normal_actions": [],
+      "actions": [
+        {
+          "id": "ship",
+          "guard": "stock <= 1 and gate",
+          "params": {
+            "size": {
+              "type": "bool",
+              "initial": true
+            }
+          },
+          "target_bindings": {
+            "unit": "size"
+          },
+          "effects": [
+            {
+              "set": "stock",
+              "value": "stock + 1",
+              "if": "size"
+            }
+          ]
+        },
+        {
+          "id": "post",
+          "guard": "spare <= 1 and gate",
+          "params": {
+            "lot": {
+              "type": "bool",
+              "initial": true
+            }
+          },
+          "target_bindings": {
+            "unit": "lot"
+          },
+          "effects": [
+            {
+              "set": "spare",
+              "value": "spare + 2",
+              "if": "lot"
+            }
+          ]
+        }
+      ],
+      "state": {
+        "gate": {
+          "type": "bool",
+          "initial": true,
+          "scope": "shared"
+        },
+        "stock": {
+          "type": "int",
+          "min": 0,
+          "max": 3,
+          "initial": 0,
+          "scope": "shared"
+        },
+        "spare": {
+          "type": "int",
+          "min": 0,
+          "max": 3,
+          "initial": 0,
+          "scope": "shared"
+        }
+      },
+      "obligations": [
+        {
+          "id": "printed",
+          "kind": "transition",
+          "action": "ship",
+          "actor": "P",
+          "params": {
+            "size": true
+          },
+          "when": "gate and pre_stock <= 1",
+          "expect": "post_stock == pre_stock + 1"
+        }
+      ]
+    },
+    "properties": []
+  },
+  "junction": {
+    "model": {
+      "schema_version": 1,
+      "id": "junction",
+      "actors": [
+        "a"
+      ],
+      "state": {
+        "place": {
+          "type": "int",
+          "min": 0,
+          "max": 3,
+          "initial": 0,
+          "scope": "shared"
+        },
+        "passage": {
+          "type": "int",
+          "min": 0,
+          "max": 3,
+          "initial": 0,
+          "scope": "shared"
+        }
+      },
+      "reward": {
+        "min": 0,
+        "max": 1,
+        "initial": 0
+      },
+      "contribution": {
+        "unit": {
+          "min": 0,
+          "max": 1,
+          "initial": 0
+        }
+      },
+      "actions": [
+        {
+          "id": "wait",
+          "guard": "place == 0",
+          "effects": []
+        },
+        {
+          "id": "step",
+          "guard": "place == 0",
+          "effects": [
+            {
+              "set": "place",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "finish",
+          "guard": "place == 1",
+          "effects": [
+            {
+              "set": "place",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "fork",
+          "guard": "place == 1",
+          "effects": [
+            {
+              "set": "place",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "orbit",
+          "guard": "place == 3",
+          "effects": []
+        },
+        {
+          "id": "unlock",
+          "guard": "passage == 1",
+          "effects": [
+            {
+              "set": "passage",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "cross",
+          "guard": "passage == 1",
+          "effects": []
+        }
+      ],
+      "terminal": "place == 2",
+      "normal_actions": []
+    },
+    "properties": []
+  },
+  "grounded": {
+    "model": {
+      "schema_version": 1,
+      "id": "fixture",
+      "actors": [
+        "p"
+      ],
+      "state": {
+        "fuel": {
+          "type": "int",
+          "min": 0,
+          "max": 2,
+          "initial": 0
+        },
+        "latched": {
+          "type": "bool",
+          "initial": false
+        }
+      },
+      "contribution": {
+        "score": {
+          "min": 0,
+          "max": 2,
+          "initial": 0
+        }
+      },
+      "reward": {
+        "min": 0,
+        "max": 2,
+        "initial": 0
+      },
+      "actions": [
+        {
+          "id": "choose",
+          "params": {
+            "variant": {
+              "type": "bool",
+              "initial": false
+            }
+          },
+          "effects": []
+        }
+      ],
+      "normal_actions": []
+    },
+    "properties": [
+      {
+        "id": "allowed_choice",
+        "kind": "permission",
+        "criterion": "ownership",
+        "action": "choose",
+        "expect": false
+      }
+    ]
+  },
+  "writer": {
+    "model": {
+      "schema_version": 1,
+      "id": "fixture",
+      "actors": [
+        "p"
+      ],
+      "state": {
+        "fuel": {
+          "type": "int",
+          "min": 0,
+          "max": 2,
+          "initial": 0
+        },
+        "latched": {
+          "type": "bool",
+          "initial": false
+        }
+      },
+      "contribution": {
+        "score": {
+          "min": 0,
+          "max": 2,
+          "initial": 0
+        }
+      },
+      "reward": {
+        "min": 0,
+        "max": 2,
+        "initial": 0
+      },
+      "actions": [
+        {
+          "id": "record",
+          "effects": [
+            {
+              "set": "latched",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "supply",
+          "guard": "fuel < 2",
+          "effects": [
+            {
+              "set": "fuel",
+              "value": "fuel+1"
+            }
+          ]
+        }
+      ],
+      "normal_actions": []
+    },
+    "properties": [
+      {
+        "id": "recorded",
+        "kind": "transition",
+        "action": "record",
+        "expect": "post_latched"
+      }
+    ]
+  }
+}

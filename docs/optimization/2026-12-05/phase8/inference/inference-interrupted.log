@@ -1,0 +1,17 @@
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.012s
+
+OK
+{"split": "dev", "sealed_rows": 12, "raw_sha256": "6f2a0771b80635c60b8337e41889a1dca3d8e1e5b7f165d054e313fc30f724e7"}
+{"scored_rows": 12, "summary": "<candidate>/docs/optimization/2026-12-05/phase8/inference/evidence/e1-dev/summary.json"}
+{"counts": {"evidence_total": 125, "evidence_right": 125, "extent_total": 7, "extent_right": 7, "forced_total": 16, "forced_right": 16, "liveness_total": 28, "liveness_right": 28, "closure_total": 10, "closure_right": 10, "reachability_total": 47, "reachability_right": 47, "warnings_total": 7, "warnings_right": 7}, "failures": []}
+{"split": "validation", "sealed_rows": 12, "raw_sha256": "e127e99b58c86d97db976aa1890b2c528bee29c1548684a84f7963683e78ff04"}
+{"scored_rows": 12, "summary": "<candidate>/docs/optimization/2026-12-05/phase8/inference/evidence/e1-validation/summary.json"}
+{"counts": {"evidence_total": 131, "evidence_right": 131, "extent_total": 7, "extent_right": 7, "forced_total": 18, "forced_right": 18, "liveness_total": 28, "liveness_right": 28, "closure_total": 8, "closure_right": 8, "reachability_total": 45, "reachability_right": 45, "warnings_total": 7, "warnings_right": 7}, "failures": []}
+dev 95 4d82546cc244479d28465351370df70c6c03e8ab9bea183b9e84f407e1352a62
+validation 95 2b8cca0ab0dac5d3f6ab5bb73aa77936c6317f9cd2a500e443b3a2ad712b9a26
+fixed-dev 4 f14094818308fdf9445e256ad60a8db15dc2faa528f9f2adc557dc1d1fcea812
+fixed-validation 4 d474e37f7141e1d03a2fc1af12032ca548e198e5324eb67609d47354adc69bce
+public-dev 194 7026e42e2def53f8db9b5a07d162f22866f80351135ac811fdeb97a7e12564a1
+docs/optimization/2026-12-05/phase8/inference/run.sh: line 38: syntax error near unexpected token `esac'

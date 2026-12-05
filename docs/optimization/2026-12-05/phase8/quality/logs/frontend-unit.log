@@ -1,0 +1,37 @@
+> rulebreak-ide@0.1.0 test
+> vitest --run
+
+
+ RUN  v5.0.3 <checkout>/frontend
+
+Traceback (most recent call last):
+  File "<checkout>/tests/detection/produce_packets.py", line 8, in <module>
+    import yaml
+ModuleNotFoundError: No module named 'yaml'
+ ❯ tests/unit/parallel-contract.test.ts (7 tests | 1 failed) 77ms
+   × validates live producer packets for all 20 defect types 62ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/parallel-contract.test.ts > validates live producer packets for all 20 defect types
+Error: Command failed: <home>/Documents/ChatGPT/오소소 텀프/rulebreaker/.python-interpreters/bin/python3.11 tests/detection/produce_packets.py
+Traceback (most recent call last):
+  File "<checkout>/tests/detection/produce_packets.py", line 8, in <module>
+    import yaml
+ModuleNotFoundError: No module named 'yaml'
+
+ ❯ tests/unit/parallel-contract.test.ts:46:16
+     44|     process.env.RULEBREAK_PYTHON ??
+     45|     fileURLToPath(new URL(".venv/bin/python", root));
+     46|   const rows = execFileSync(python, ["tests/detection/produce_packets.…
+       |                ^
+     47|     cwd: fileURLToPath(root),
+     48|     encoding: "utf8",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 45 passed (46)
+   Start at  15:24:37
+   Duration  1.06s (transform 41%, import 41%, tests 17%, worker 2%)

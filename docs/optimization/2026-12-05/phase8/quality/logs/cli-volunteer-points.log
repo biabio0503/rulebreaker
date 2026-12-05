@@ -1,0 +1,20 @@
+{
+  "mode": "rules",
+  "status": "PROVEN",
+  "search_extent": "exhaustive",
+  "reason": "reachable_state_space_exhausted",
+  "bounds": {
+    "depth": 32,
+    "states": 12000,
+    "seconds": 5.0,
+    "transitions": 100000
+  },
+  "candidate_hash": "22f80087d3f43e5f3a0f31327603681de73ec5bebb018960b34607307f59dd4d",
+  "states": 243,
+  "transitions": 972,
+  "coverage": {
+    "invariant_0": 684
+  },
+  "witness": null,
+  "findings": []
+}

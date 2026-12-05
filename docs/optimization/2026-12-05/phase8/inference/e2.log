@@ -1,0 +1,34 @@
++ P=<dependency-python>
++ R='<candidate>'
++ REV=8a8e5d3626a7b24acadc58700a70723f59b58a45
++++ dirname <e2-work>/commands/primary.sh
+++ cd <e2-work>/commands/..
+++ pwd -P
++ D=<e2-work>
++ export PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
++ PYTHONDONTWRITEBYTECODE=1
++ PYTHONHASHSEED=0
++ <dependency-python> -B <e2-work>/synthetic/synthetic_v1.py collect --repo '<candidate>' --revision 8a8e5d3626a7b24acadc58700a70723f59b58a45 --out <e2-work>/synthetic/e2
++ <dependency-python> -B <e2-work>/synthetic/synthetic_v1.py grade --repo '<candidate>' --revision 8a8e5d3626a7b24acadc58700a70723f59b58a45 --out <e2-work>/synthetic/e2
++ <dependency-python> -B <e2-work>/synthetic/review_rules.py --repo '<candidate>' --revision 8a8e5d3626a7b24acadc58700a70723f59b58a45 --out <e2-work>/synthetic/review
++ <dependency-python> -B <e2-work>/supplement/scripts/run.py --repo '<candidate>' --python <dependency-python> --candidate 8a8e5d3626a7b24acadc58700a70723f59b58a45
+Prediction freeze c0e36c4cd1706e3c85df0934d0ef9ebb5c431802140907942f33e022f676591e
++ /opt/homebrew/bin/python3.14 -B <e2-work>/supplement/scripts/scorer.py
++ P=<dependency-python>
++ R='<candidate>'
++++ dirname <e2-work>/commands/reviewed.sh
+++ cd <e2-work>/commands/..
+++ pwd -P
++ D=<e2-work>
++ export PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
++ PYTHONDONTWRITEBYTECODE=1
++ PYTHONHASHSEED=0
++ cd <e2-work>/supplement
++ <dependency-python> -B -
++ ps -o rss= -p 92447
+  2064
++ <dependency-python> -B <e2-work>/supplement/reviewed-only/scripts/collect.py --repo '<candidate>' --python <dependency-python>
+Prediction freeze a154acff3767ee719cb93166d87ac79fa9d8b8238ed43cada922c83075ca7272
++ /opt/homebrew/bin/python3.14 -B <e2-work>/supplement/reviewed-only/scripts/assess.py
+Coverage and protected paths {'legal_opportunities': 304, 'states': 160, 'printed_live_units': 96, 'added_live_units': 76, 'covered_union': 172, 'eligible_target_units': 96, 'target_contract_present': 10, 'target_eligible_but_uncovered': 20} Counter({'paths': 19, 'passed': 19})
+{"product": {"backend_sha256": "3f4129364e734b5dcc5a6d7b9cd30d1e3ba6ceb8e532db24e77ee7c7f74ecc89", "commit": "8a8e5d3626a7b24acadc58700a70723f59b58a45"}, "paired": {"synthetic": {"checked": 16, "matched": 16, "differences": [], "ignored_fields": ["rss_bytes", "wall_ms"]}, "supplement": {"checked": 180, "matched": 180, "differences": [], "ignored_fields": ["cost"]}, "reviewed": {"checked": 180, "matched": 180, "differences": [], "ignored_fields": ["cost"]}, "opportunities": {"checked": 72, "matched": 72, "differences": [], "ignored_fields": []}}, "contracts_identical": {"supplement_all_designer_contracts": true, "supplement_decisions": true, "reviewed_contracts": true, "reviewed_family_contracts": true}}

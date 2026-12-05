@@ -1,0 +1,44 @@
+{
+  "crosswalk-dev": {
+    "all_trace_prefix_checks": 54,
+    "all_trace_prefix_matches": 54,
+    "confirmed_prefix_checks": 50,
+    "first_prefix_matches": 50,
+    "graph_decisions": 3,
+    "graph_decisions_match": 3,
+    "requests": 180,
+    "semantic_result_matches": 180
+  },
+  "crosswalk-final": {
+    "all_trace_prefix_checks": 10,
+    "all_trace_prefix_matches": 10,
+    "confirmed_prefix_checks": 9,
+    "first_prefix_matches": 9,
+    "requests": 60,
+    "semantic_result_matches": 60
+  },
+  "crosswalk-validation": {
+    "all_trace_prefix_checks": 16,
+    "all_trace_prefix_matches": 16,
+    "confirmed_prefix_checks": 16,
+    "first_prefix_matches": 16,
+    "requests": 60,
+    "semantic_result_matches": 60
+  },
+  "v2-dev": {
+    "all_trace_prefix_checks": 9,
+    "all_trace_prefix_matches": 9,
+    "confirmed_prefix_checks": 8,
+    "first_prefix_matches": 8,
+    "requests": 14,
+    "semantic_result_matches": 14
+  },
+  "v2-validation": {
+    "all_trace_prefix_checks": 6,
+    "all_trace_prefix_matches": 6,
+    "confirmed_prefix_checks": 5,
+    "first_prefix_matches": 5,
+    "requests": 10,
+    "semantic_result_matches": 10
+  }
+}

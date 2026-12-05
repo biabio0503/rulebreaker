@@ -1,0 +1,528 @@
+{
+  "inputs_sha256": "865f35480fc77b787cf6ae5f460cb8c088c72ddadc86974f7f247036c4f35d9d",
+  "python": "3.11.18",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "phase8_delta_on_pre7": {
+    "backend/rulebreak/verify/cause_analysis.py": "0c6f3c1843af42dd0f08a1d94a3fd0264c29483d1a486ab6fd1dce826248b170",
+    "backend/rulebreak/verify/cause_catalogue.py": "6d1149892ab0be7550b5a319e69d492fd04142e612556364d0658ec68f693aba",
+    "backend/rulebreak/verify/semantic_checks.py": "bd0f5f755aa09b332c60d1d38780478a23bd43b0127fb964d5b043f02a0f4e7e"
+  },
+  "runs_per_arm": 3,
+  "models": 7,
+  "conditions": 19,
+  "summary": {
+    "historical": {
+      "revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b",
+      "features": [],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 0,
+        "symmetry_target": 0,
+        "resource_target": 0,
+        "approved_witness": 0,
+        "graph_report": 0,
+        "cause_proof": 0,
+        "coverage_statuses": 0,
+        "replayed": 5
+      },
+      "packet": "8c429306559959648f47c7bfa8c369fd6b0661fe85ba20b83fbb93cf227c40ac",
+      "median_ms": 50.059253,
+      "range_ms": [
+        47.830330999999994,
+        50.152002
+      ],
+      "max_rss_mib": 43.453125
+    },
+    "off": {
+      "revision": "885dd6fd5010308dafe8444b0fbb159e7cc3b423",
+      "features": [],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 0,
+        "symmetry_target": 0,
+        "resource_target": 0,
+        "approved_witness": 0,
+        "graph_report": 0,
+        "cause_proof": 0,
+        "coverage_statuses": 0,
+        "replayed": 5
+      },
+      "packet": "8c429306559959648f47c7bfa8c369fd6b0661fe85ba20b83fbb93cf227c40ac",
+      "median_ms": 52.871958,
+      "range_ms": [
+        50.010543,
+        60.32891399999999
+      ],
+      "max_rss_mib": 44.453125
+    },
+    "only-cause": {
+      "revision": "885dd6fd5010308dafe8444b0fbb159e7cc3b423",
+      "features": [
+        "cause"
+      ],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 0,
+        "symmetry_target": 0,
+        "resource_target": 0,
+        "approved_witness": 0,
+        "graph_report": 0,
+        "cause_proof": 1,
+        "coverage_statuses": 0,
+        "replayed": 5
+      },
+      "packet": "1ce5dc9225586565cd978a38217033bb7427f65326e0f27b98091d08d334a664",
+      "median_ms": 53.401832,
+      "range_ms": [
+        51.347959,
+        56.263794000000004
+      ],
+      "max_rss_mib": 44.984375
+    },
+    "only-symmetry": {
+      "revision": "885dd6fd5010308dafe8444b0fbb159e7cc3b423",
+      "features": [
+        "symmetry"
+      ],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 0,
+        "symmetry_target": 1,
+        "resource_target": 0,
+        "approved_witness": 0,
+        "graph_report": 0,
+        "cause_proof": 0,
+        "coverage_statuses": 0,
+        "replayed": 6
+      },
+      "packet": "0e97ea1eabb4e96ab3eb44a81352e3abc6075d36586faa11f133a866e2c41734",
+      "median_ms": 60.984376,
+      "range_ms": [
+        58.872208,
+        67.035625
+      ],
+      "max_rss_mib": 44.671875
+    },
+    "only-coverage": {
+      "revision": "885dd6fd5010308dafe8444b0fbb159e7cc3b423",
+      "features": [
+        "coverage"
+      ],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 0,
+        "symmetry_target": 0,
+        "resource_target": 0,
+        "approved_witness": 0,
+        "graph_report": 0,
+        "cause_proof": 0,
+        "coverage_statuses": 4,
+        "replayed": 5
+      },
+      "packet": "13c5b015d722bf53cff0d42cae8ae70233388c41fb253f12b3df79d783d6ba49",
+      "median_ms": 62.91979400000001,
+      "range_ms": [
+        55.27296,
+        66.764627
+      ],
+      "max_rss_mib": 44.578125
+    },
+    "only-resource": {
+      "revision": "885dd6fd5010308dafe8444b0fbb159e7cc3b423",
+      "features": [
+        "resource"
+      ],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 0,
+        "symmetry_target": 0,
+        "resource_target": 1,
+        "approved_witness": 0,
+        "graph_report": 0,
+        "cause_proof": 0,
+        "coverage_statuses": 0,
+        "replayed": 6
+      },
+      "packet": "229d4fefcef0adc4d9a94ac4ca43d3bff500e7883c03584022857d81f52683fe",
+      "median_ms": 116.231584,
+      "range_ms": [
+        116.09716700000001,
+        122.127041
+      ],
+      "max_rss_mib": 44.796875
+    },
+    "only-review": {
+      "revision": "885dd6fd5010308dafe8444b0fbb159e7cc3b423",
+      "features": [
+        "review"
+      ],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 0,
+        "symmetry_target": 0,
+        "resource_target": 0,
+        "approved_witness": 1,
+        "graph_report": 0,
+        "cause_proof": 0,
+        "coverage_statuses": 0,
+        "replayed": 7
+      },
+      "packet": "e2107ac819b9dde0d595be50e0ce791d233505e6ce9f6922fdb3f83ee7fadf53",
+      "median_ms": 52.153128,
+      "range_ms": [
+        50.589127,
+        55.405207
+      ],
+      "max_rss_mib": 45.171875
+    },
+    "only-graph": {
+      "revision": "885dd6fd5010308dafe8444b0fbb159e7cc3b423",
+      "features": [
+        "graph"
+      ],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 0,
+        "symmetry_target": 0,
+        "resource_target": 0,
+        "approved_witness": 0,
+        "graph_report": 1,
+        "cause_proof": 0,
+        "coverage_statuses": 0,
+        "replayed": 5
+      },
+      "packet": "ce5c5ab58af416586a749583cee9e7093cc8fb422d788f92721b62868b4a89c7",
+      "median_ms": 56.719084,
+      "range_ms": [
+        53.66058499999999,
+        72.09566699999999
+      ],
+      "max_rss_mib": 45.15625
+    },
+    "only-phase7": {
+      "revision": "4bbfde0918db78176fc114560d67d8b18fc48dd4",
+      "features": [],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 1,
+        "symmetry_target": 0,
+        "resource_target": 0,
+        "approved_witness": 0,
+        "graph_report": 0,
+        "cause_proof": 0,
+        "coverage_statuses": 0,
+        "replayed": 5
+      },
+      "packet": "01f09e0ea40e6a7983035bc85189077cd7073a77d044461d2a020bb28c47194e",
+      "median_ms": 42.331500000000005,
+      "range_ms": [
+        41.254416000000006,
+        46.72704400000001
+      ],
+      "max_rss_mib": 44.859375
+    },
+    "full": {
+      "revision": "4dd5ba2b830bafd845a8d8c4d591f9ea8a77836a",
+      "features": [
+        "cause",
+        "symmetry",
+        "coverage",
+        "resource",
+        "review",
+        "graph"
+      ],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 1,
+        "symmetry_target": 1,
+        "resource_target": 1,
+        "approved_witness": 1,
+        "graph_report": 1,
+        "cause_proof": 1,
+        "coverage_statuses": 4,
+        "replayed": 9
+      },
+      "packet": "e1736f5fd4453a1ee68b5bb2235bd2bb57d1a8fe986bf2ead5363416644c705b",
+      "median_ms": 106.58049899999999,
+      "range_ms": [
+        103.06783599999999,
+        129.80875
+      ],
+      "max_rss_mib": 46.515625
+    },
+    "without-cause": {
+      "revision": "4dd5ba2b830bafd845a8d8c4d591f9ea8a77836a",
+      "features": [
+        "symmetry",
+        "coverage",
+        "resource",
+        "review",
+        "graph"
+      ],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 1,
+        "symmetry_target": 1,
+        "resource_target": 1,
+        "approved_witness": 1,
+        "graph_report": 1,
+        "cause_proof": 0,
+        "coverage_statuses": 4,
+        "replayed": 9
+      },
+      "packet": "363a94f1df8c965eab9bf2ac8d61b85836cfee63d5eb6976e994a3050ff85cc1",
+      "median_ms": 111.93371,
+      "range_ms": [
+        102.250917,
+        119.188622
+      ],
+      "max_rss_mib": 46.203125
+    },
+    "without-symmetry": {
+      "revision": "4dd5ba2b830bafd845a8d8c4d591f9ea8a77836a",
+      "features": [
+        "cause",
+        "coverage",
+        "resource",
+        "review",
+        "graph"
+      ],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 1,
+        "symmetry_target": 0,
+        "resource_target": 1,
+        "approved_witness": 1,
+        "graph_report": 1,
+        "cause_proof": 1,
+        "coverage_statuses": 4,
+        "replayed": 8
+      },
+      "packet": "e1eab44f629aca3f5b8b00f01bc5ed6658b042011e4066892aa34ab2e68feaa3",
+      "median_ms": 112.03471000000002,
+      "range_ms": [
+        99.63137500000002,
+        129.100625
+      ],
+      "max_rss_mib": 46.359375
+    },
+    "without-coverage": {
+      "revision": "4dd5ba2b830bafd845a8d8c4d591f9ea8a77836a",
+      "features": [
+        "cause",
+        "symmetry",
+        "resource",
+        "review",
+        "graph"
+      ],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 1,
+        "symmetry_target": 1,
+        "resource_target": 1,
+        "approved_witness": 1,
+        "graph_report": 1,
+        "cause_proof": 1,
+        "coverage_statuses": 0,
+        "replayed": 9
+      },
+      "packet": "f9a835fee500a70eac30e3dcddf6275b3604f063adfaffed7051421190ffd01a",
+      "median_ms": 106.09737600000001,
+      "range_ms": [
+        99.798542,
+        110.373126
+      ],
+      "max_rss_mib": 46.453125
+    },
+    "without-resource": {
+      "revision": "4dd5ba2b830bafd845a8d8c4d591f9ea8a77836a",
+      "features": [
+        "cause",
+        "symmetry",
+        "coverage",
+        "review",
+        "graph"
+      ],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 1,
+        "symmetry_target": 1,
+        "resource_target": 0,
+        "approved_witness": 1,
+        "graph_report": 1,
+        "cause_proof": 1,
+        "coverage_statuses": 4,
+        "replayed": 8
+      },
+      "packet": "6e339761ce6128135fafe07b347688c1777c9ba73a18845822173d2af0bfc53d",
+      "median_ms": 49.37579000000001,
+      "range_ms": [
+        48.445209000000006,
+        62.89937499999999
+      ],
+      "max_rss_mib": 46.1875
+    },
+    "without-review": {
+      "revision": "4dd5ba2b830bafd845a8d8c4d591f9ea8a77836a",
+      "features": [
+        "cause",
+        "symmetry",
+        "coverage",
+        "resource",
+        "graph"
+      ],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 1,
+        "symmetry_target": 1,
+        "resource_target": 1,
+        "approved_witness": 0,
+        "graph_report": 1,
+        "cause_proof": 1,
+        "coverage_statuses": 4,
+        "replayed": 7
+      },
+      "packet": "ef9e89df7d2c5c1df3a9f97e4c8a0de050744ef2f3e8b0a5a9549381505aea4a",
+      "median_ms": 125.140124,
+      "range_ms": [
+        118.665499,
+        126.10800099999997
+      ],
+      "max_rss_mib": 46.109375
+    },
+    "without-graph": {
+      "revision": "4dd5ba2b830bafd845a8d8c4d591f9ea8a77836a",
+      "features": [
+        "cause",
+        "symmetry",
+        "coverage",
+        "resource",
+        "review"
+      ],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 1,
+        "symmetry_target": 1,
+        "resource_target": 1,
+        "approved_witness": 1,
+        "graph_report": 0,
+        "cause_proof": 1,
+        "coverage_statuses": 4,
+        "replayed": 9
+      },
+      "packet": "02e4637f61e1d5967014e4fcb4908ab8cb43a5b7ab47521012572d187928bd1e",
+      "median_ms": 132.05641699999998,
+      "range_ms": [
+        117.48070799999998,
+        200.33270900000002
+      ],
+      "max_rss_mib": 46.375
+    },
+    "without-phase7": {
+      "revision": "885dd6fd5010308dafe8444b0fbb159e7cc3b423 + Phase 8 delta f456d2ba0fd30779598c74ec0227ce800ca77e03c5e20e386723be1288ed45d3",
+      "features": [
+        "cause",
+        "symmetry",
+        "coverage",
+        "resource",
+        "review",
+        "graph"
+      ],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 0,
+        "symmetry_target": 1,
+        "resource_target": 1,
+        "approved_witness": 1,
+        "graph_report": 1,
+        "cause_proof": 1,
+        "coverage_statuses": 4,
+        "replayed": 9
+      },
+      "packet": "ef06199c81a58b87a5115302924a465cc0c998a41cbbc066862bf56ee0081cc9",
+      "median_ms": 135.159665,
+      "range_ms": [
+        134.52083400000004,
+        191.11870800000003
+      ],
+      "max_rss_mib": 46.21875
+    },
+    "without-phase7-and-phase8": {
+      "revision": "885dd6fd5010308dafe8444b0fbb159e7cc3b423",
+      "features": [
+        "cause",
+        "symmetry",
+        "coverage",
+        "resource",
+        "review",
+        "graph"
+      ],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 0,
+        "symmetry_target": 1,
+        "resource_target": 1,
+        "approved_witness": 1,
+        "graph_report": 1,
+        "cause_proof": 1,
+        "coverage_statuses": 4,
+        "replayed": 9
+      },
+      "packet": "ef06199c81a58b87a5115302924a465cc0c998a41cbbc066862bf56ee0081cc9",
+      "median_ms": 137.101874,
+      "range_ms": [
+        136.969832,
+        158.42808100000002
+      ],
+      "max_rss_mib": 46.375
+    },
+    "without-phase8": {
+      "revision": "4bbfde0918db78176fc114560d67d8b18fc48dd4",
+      "features": [
+        "cause",
+        "symmetry",
+        "coverage",
+        "resource",
+        "review",
+        "graph"
+      ],
+      "grade": {
+        "confirmed_models": 3,
+        "base_normal_false_confirmed": 0,
+        "grounded_correct": 1,
+        "symmetry_target": 1,
+        "resource_target": 1,
+        "approved_witness": 1,
+        "graph_report": 1,
+        "cause_proof": 1,
+        "coverage_statuses": 4,
+        "replayed": 9
+      },
+      "packet": "e1736f5fd4453a1ee68b5bb2235bd2bb57d1a8fe986bf2ead5363416644c705b",
+      "median_ms": 111.938291,
+      "range_ms": [
+        108.04445600000001,
+        132.913207
+      ],
+      "max_rss_mib": 46.625
+    }
+  }
+}

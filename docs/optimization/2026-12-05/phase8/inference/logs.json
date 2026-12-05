@@ -1,0 +1,23 @@
+{
+  "product": "8a8e5d3626a7b24acadc58700a70723f59b58a45",
+  "logs": [
+    {
+      "file": "inference-interrupted.log",
+      "process_exit": 2,
+      "original_sha256": "15609cc88606d0f12bd37a9e67b8e22dcb6e1064c9a8c7699490e73d8edec932",
+      "redacted_sha256": "df1c6e2ef6a6465a67775fe535c2a1b1b0608851acb577b80139f3f2ec8a61e3"
+    },
+    {
+      "file": "inference.log",
+      "process_exit": 0,
+      "original_sha256": "19923122b7224eae470d9e1bff45602a128ef97d7461197f541f6d736854941f",
+      "redacted_sha256": "241604cabd5aa7c4d47e601400bb387a947615ab6e4ae47fd5383ce84d031fdb"
+    },
+    {
+      "file": "e2.log",
+      "process_exit": 0,
+      "original_sha256": "f2158afe7b0c74be84806ae32960e43fa659bc58d7bd7de7d0891a1a004597e4",
+      "redacted_sha256": "ec38b92b534332e2e1cee259904e19d632c6c799bd6e9550239b1af90ab770e2"
+    }
+  ]
+}

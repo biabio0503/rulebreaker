@@ -1,0 +1,66 @@
+{
+  "bounds": {
+    "depth": 24,
+    "states": 12000,
+    "transitions": 1000000,
+    "seconds": 3
+  },
+  "workers": 1,
+  "panel": "dev",
+  "arms": [
+    "first",
+    "integrated",
+    "off",
+    "symmetry",
+    "exchange"
+  ],
+  "source_sha256": {
+    "dev-00": "f5d16539d4bc352761e81ffcef3fbbaaa1e1005cfb72ef675ff7d26d03997370",
+    "dev-01": "b6f12d49abdd7c9bfae6b4db85ae2658d383086ea96b8940777a6e7b4ee674fb",
+    "dev-02": "c7592286b7a296d82ffdcbc91b1c53d7a10b6f6860dadda677187e5485619766",
+    "dev-03": "333ff694b2392767cd442925ea9175044c7ce20e160da578d6376e8d03ee0be0",
+    "dev-04": "8c503fa51628e0d60aef00ddb45feb3d8320927bebfa3c3de16cf7d4014a0332",
+    "dev-05": "badef1de100a02642e914618f6323367451cc4b644e86f5d6238a4dadbd89457",
+    "dev-06": "b6f12d49abdd7c9bfae6b4db85ae2658d383086ea96b8940777a6e7b4ee674fb",
+    "dev-07": "41dafb755d46e6439e042d317b9004c6d4c72a246ae351bfef71ca147dcf4311",
+    "dev-08": "a9a31c9f1649632362bcaa1944006ff1a03f08b92523170f6cd843483e6d184b",
+    "dev-09": "d164715b265d0d438de365e21a4ad621fd61f4d28a43353cbc2b128f13e19efc",
+    "dev-10": "521932ebb3223d195c2854b4662f8585b8469608e928277df2ebcfddef452cd7",
+    "dev-11": "259b2337cc75ae248ec49050710d24d046953a536e22a72302ff81fe082856c3",
+    "dev-12": "6f30c38949aa170d9ea853e4b330662301ae52f6eeb0411c9ec4d760f82db69f",
+    "dev-13": "918cab6e3d230cdcb1ed2c39f655ccb953e83e941d7f5323b463bb60604fb31b",
+    "dev-14": "5552b18dc42d86c1e2dc8d5b94f92e00ed7a076a2b0ba095ae631ae21245463b",
+    "dev-15": "77d448b634b2b490016fc5b81439dd623c674ff7f0605c453b9cf2d57a4c5fdb",
+    "dev-16": "a62da36ca3e4e67f12484d8fb0775e0dd2b766ef0c14d7d094b0778a9d89c856",
+    "dev-17": "8c503fa51628e0d60aef00ddb45feb3d8320927bebfa3c3de16cf7d4014a0332",
+    "dev-18": "d08325c274d5c3425cd34f2659391b1f02315844bc373a58f57a85f4176a9857"
+  },
+  "tools": {
+    "docs/optimization/2026-12-05/experiments/RESOURCE-04/PROTOCOL.md": "8a007d2fc114ae024717e8c57218e51ca2247bb442483ff7d51bda0f1e5d65a9",
+    "docs/optimization/2026-12-05/experiments/RESOURCE-04/worker.py": "46cb1415d0b59e2b4a5415cc9fafd2ba3f0fdb9e10a6367c967320061ffacf62",
+    "benchmarks/v2/worker.py": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+    "docs/optimization/2026-12-05/experiments/RESOURCE-04/capture.py": "b300ee576c0788d8aed18adc0a22f4c5f3292d1f02ad474f5e6eef934252e787",
+    "docs/optimization/2026-12-05/experiments/RESOURCE-04/panel.py": "1ec2ec204214e18de1fb873974550ed310f3f483f653abde81741b93769ebed3",
+    "docs/optimization/2026-12-05/experiments/RESOURCE-04/grade.py": "a6f609ead982d48c81481db17c3c97fbcdea284aa62b0b901d75650ee5a26203",
+    "benchmarks/worker.py": "a75de8de9f07f4ac3575e907b6c2be429eb24e5962f03b5d33b2adc0293375dc",
+    "benchmarks/oracle.py": "1eda914cb8a61ed833a125b76a3f835f37fb5f79c82cffc35f1881c126520835",
+    "benchmarks/v2/adjudicate.py": "46aeedca6d4ed978ee9202fff1c239fac7dcc35f97d37a06eca5689958a083f2",
+    "benchmarks/v2/evidence.py": "02b4c4a9b0809e2cabe06d45c313bceba668a37c71760e26dc8b8a5ccdef53ab",
+    "docs/optimization/2026-12-05/experiments/SYM-02/e1/collect_e1.py": "eea95c60cab255b9b0e59eb93689069d8e43ac9b5640e7b8d9336fa2c2483035"
+  },
+  "first": {
+    "commit": "ceb8405877ae39b192921b6b7aea9639fe29e25b",
+    "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde"
+  },
+  "integrated": {
+    "commit": "b307b887888289d9ab9362a57ac18e11200e1801",
+    "backend_sha256": "adf682e5ac9dfef595fb55132f5997002f1c5d4bb9cfd32bbfe83461c17d88ba"
+  },
+  "candidate": {
+    "commit": "8a8e5d3626a7b24acadc58700a70723f59b58a45",
+    "backend_sha256": "3f4129364e734b5dcc5a6d7b9cd30d1e3ba6ceb8e532db24e77ee7c7f74ecc89"
+  },
+  "raw_sha256": "4dd9f3f2ad2018d766f3e417055607b12a53f54bddd3dc9f21d833c094ba4897",
+  "rows": 95,
+  "wall_seconds": 39.58756612500292
+}

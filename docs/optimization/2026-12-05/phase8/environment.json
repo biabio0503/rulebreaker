@@ -1,0 +1,27 @@
+{
+  "baseline": "ceb8405877ae39b192921b6b7aea9639fe29e25b",
+  "previous_product": "4bbfde0918db78176fc114560d67d8b18fc48dd4",
+  "previous_report": "a2f70503de54de48b0ba9deb77fd8b38c36dedb1",
+  "rejected_trial": "30a8cbe7d782a9a5d0d0c81d111ccc3b9a27c2ee",
+  "backend_tree": "9b7c6c005472dad1fed55e54451d1f3c99a4c930",
+  "frontend_tree": "f136aef387ecff6305cbfcc1d8f29cd66cbb2a15",
+  "python": "3.11.18",
+  "node": "v24.22.0",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "workers": 1,
+  "sha256": {
+    "uv.lock": "4805108bba52284596830e50731ac9a8547fd9ee41e7e4397d3931f80637fe08",
+    "frontend/package-lock.json": "64b59886b4e963585b72aae4599951efbe2068433a639c629009f7ac527dd9a8",
+    "benchmarks/v2/eligibility.json": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+    "benchmarks/worker.py": "a75de8de9f07f4ac3575e907b6c2be429eb24e5962f03b5d33b2adc0293375dc",
+    "benchmarks/v2/worker.py": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+    "scripts/run_public_baseline.py": "e73f8402f5047b61dca06a06b0838cae96ecf1c42d1c6bd67059231fc1d546db",
+    "scripts/summarize_public_baseline.py": "6888ed7123831b7c9177456b3f30b6d3b88abd8aa33b0e9dc5ee67f329755e10",
+    "scripts/audit_public_explanations.py": "1d989c7ad0f5a042d8345941d97fd5468c53093946c15202c44335f92b6d5cf1"
+  },
+  "frozen_analysis": "8a8e5d3626a7b24acadc58700a70723f59b58a45",
+  "final_product": "4dd5ba2b830bafd845a8d8c4d591f9ea8a77836a",
+  "revision_difference": [
+    "REFERENCES.md"
+  ]
+}

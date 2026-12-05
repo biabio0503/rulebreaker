@@ -1,0 +1,66 @@
+{
+  "bounds": {
+    "depth": 24,
+    "states": 12000,
+    "transitions": 1000000,
+    "seconds": 3
+  },
+  "workers": 1,
+  "panel": "validation",
+  "arms": [
+    "first",
+    "integrated",
+    "off",
+    "symmetry",
+    "exchange"
+  ],
+  "source_sha256": {
+    "validation-00": "d697319f73558ffc0476d787fc73ec44e8c1481a402840114a76f19d280878bc",
+    "validation-01": "02295d61e14f995702b12d0622f6ed449af5667b856bb81a02f3c9b620ef283c",
+    "validation-02": "8154e633fbc2429a7e9226da07a6dce1e007bac5312c3f0b28189edcda880d18",
+    "validation-03": "d7598f89d096420cb44eef3c9b13a6cd75bf6650bee6860ae26f9cd6e2673a4d",
+    "validation-04": "f5e210e42f8d854435af5d8c98d33f64c367de964ecb962e2ae3b35ad35ff362",
+    "validation-05": "19656b70966d81c79e40be1b255c82f0c56ebb65179a33eb1c4db37e65be80ae",
+    "validation-06": "02295d61e14f995702b12d0622f6ed449af5667b856bb81a02f3c9b620ef283c",
+    "validation-07": "0c8b123c367db22cf09f85a0c8efec901e3ef776cdcd0bd201e803231866b89e",
+    "validation-08": "ba71d48ece7dcf5570b757d98b23c425db6cd1724494fa8e30953ada5e6dd82d",
+    "validation-09": "202317fe6bf78b700f53937a5efa763693bd45a224e5e6ff50b995b06552d454",
+    "validation-10": "abf65e4c99e27ccc8df8e03918e9596a203d07eca871f0915670c340124939ee",
+    "validation-11": "d5a539a1411bf4f90fa8a23dc866c6e2047824c7cfcc5452392b93f203a028da",
+    "validation-12": "d26d4fd0afc395d48eda85be75a72e0144ac7c60b2aaafca3c41f4c4aa38ba07",
+    "validation-13": "54fb7b777d20919d6f54900fb4c0a5f97e6e80f87b5ae4b5ee50ef7df1451ae8",
+    "validation-14": "2002d4c30ee2bd2f954b9f63e1105f491dedc24cba02ef3d0d792cef8c59a086",
+    "validation-15": "2865de3617b54b1ec4c6388ad3ccbc04025ba73113d91bd5c44ffabf9e601612",
+    "validation-16": "cdf583b86ec366da4f53787c3a7119debe87dee0205ffa2d736cd836a99c31ba",
+    "validation-17": "f5e210e42f8d854435af5d8c98d33f64c367de964ecb962e2ae3b35ad35ff362",
+    "validation-18": "9bb46b6b40a6c6e13c9a884b91bb5b55acaab2c0096c6d885c4dd8ec1ab5cdf7"
+  },
+  "tools": {
+    "docs/optimization/2026-12-05/experiments/RESOURCE-04/PROTOCOL.md": "8a007d2fc114ae024717e8c57218e51ca2247bb442483ff7d51bda0f1e5d65a9",
+    "docs/optimization/2026-12-05/experiments/RESOURCE-04/worker.py": "46cb1415d0b59e2b4a5415cc9fafd2ba3f0fdb9e10a6367c967320061ffacf62",
+    "benchmarks/v2/worker.py": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+    "docs/optimization/2026-12-05/experiments/RESOURCE-04/capture.py": "b300ee576c0788d8aed18adc0a22f4c5f3292d1f02ad474f5e6eef934252e787",
+    "docs/optimization/2026-12-05/experiments/RESOURCE-04/panel.py": "1ec2ec204214e18de1fb873974550ed310f3f483f653abde81741b93769ebed3",
+    "docs/optimization/2026-12-05/experiments/RESOURCE-04/grade.py": "a6f609ead982d48c81481db17c3c97fbcdea284aa62b0b901d75650ee5a26203",
+    "benchmarks/worker.py": "a75de8de9f07f4ac3575e907b6c2be429eb24e5962f03b5d33b2adc0293375dc",
+    "benchmarks/oracle.py": "1eda914cb8a61ed833a125b76a3f835f37fb5f79c82cffc35f1881c126520835",
+    "benchmarks/v2/adjudicate.py": "46aeedca6d4ed978ee9202fff1c239fac7dcc35f97d37a06eca5689958a083f2",
+    "benchmarks/v2/evidence.py": "02b4c4a9b0809e2cabe06d45c313bceba668a37c71760e26dc8b8a5ccdef53ab",
+    "docs/optimization/2026-12-05/experiments/SYM-02/e1/collect_e1.py": "eea95c60cab255b9b0e59eb93689069d8e43ac9b5640e7b8d9336fa2c2483035"
+  },
+  "first": {
+    "commit": "ceb8405877ae39b192921b6b7aea9639fe29e25b",
+    "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde"
+  },
+  "integrated": {
+    "commit": "b307b887888289d9ab9362a57ac18e11200e1801",
+    "backend_sha256": "adf682e5ac9dfef595fb55132f5997002f1c5d4bb9cfd32bbfe83461c17d88ba"
+  },
+  "candidate": {
+    "commit": "8a8e5d3626a7b24acadc58700a70723f59b58a45",
+    "backend_sha256": "3f4129364e734b5dcc5a6d7b9cd30d1e3ba6ceb8e532db24e77ee7c7f74ecc89"
+  },
+  "raw_sha256": "5f2216aa6bfa9ec2fb81ba1159dccdbb741499ffa7f972111dd1dfd57bcaaacd",
+  "rows": 95,
+  "wall_seconds": 49.13290799999959
+}

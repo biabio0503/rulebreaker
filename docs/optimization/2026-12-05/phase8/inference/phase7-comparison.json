@@ -1,0 +1,84 @@
+{
+  "e1-dev": {
+    "paired": 12,
+    "same": 12
+  },
+  "graph-dev": {
+    "paired": 7,
+    "same": 7
+  },
+  "symmetry-dev-off": {
+    "paired": 18,
+    "same": 18
+  },
+  "symmetry-dev-dependency": {
+    "paired": 18,
+    "same": 18
+  },
+  "e1-validation": {
+    "paired": 12,
+    "same": 12
+  },
+  "graph-validation": {
+    "paired": 7,
+    "same": 7
+  },
+  "symmetry-test-off": {
+    "paired": 7,
+    "same": 7
+  },
+  "symmetry-test-dependency": {
+    "paired": 7,
+    "same": 7
+  },
+  "resource-dev": {
+    "paired": 19,
+    "same": 19,
+    "hits_gained": 0,
+    "hits_lost": 0,
+    "causes_gained": 0,
+    "causes_lost": 0
+  },
+  "resource-validation": {
+    "paired": 19,
+    "same": 19,
+    "hits_gained": 0,
+    "hits_lost": 0,
+    "causes_gained": 0,
+    "causes_lost": 0
+  },
+  "resource-fixed-dev": {
+    "paired": 4,
+    "same": 4,
+    "hits_gained": 0,
+    "hits_lost": 0,
+    "causes_gained": 0,
+    "causes_lost": 0
+  },
+  "resource-fixed-validation": {
+    "paired": 4,
+    "same": 4,
+    "hits_gained": 0,
+    "hits_lost": 0,
+    "causes_gained": 0,
+    "causes_lost": 0
+  },
+  "resource-public-dev": {
+    "paired": 97,
+    "same": 97,
+    "hits_gained": 0,
+    "hits_lost": 0,
+    "causes_gained": 0,
+    "causes_lost": 0
+  },
+  "coverage": {
+    "same": true
+  },
+  "coverage-frozen": {
+    "same": true
+  },
+  "cause": {
+    "denominator": 16,
+    "counts_equal": true
+  }
+}

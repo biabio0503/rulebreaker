@@ -315,3 +315,9 @@ Phase 0에서 분기한 전용 브랜치의 제품 `b2bd696`에서 B 분석·API
 ## 2026-12-05 · Phase 7 귀속과 탐색 효율
 
 전용 브랜치 `feature/phase7-precision`의 제품 `4bbfde0`에 실제 행동 인자별 최초 위반, 독립 그래프 검산, 마감 시 보호 증거 및 명시 반례 보존을 채택했다. 엔진 효과 기록과 재생의 중복 실행을 줄였다. 기준선과 최종 506행의 결과가 일치하고 독립 재생은 164/164다. 선택 분석 개발 중앙값은 163.54→135.54ms, 공개 E0 중앙값은 103.43→108.87·107.67ms였다. 기존 교차평가 정밀도·탐지 게이트는 미달이며 신규 게임 3개는 봉인 상태다. 새 제품 회귀는 `tests/test_phase7_precision.py`, 평가·비교·재현 자료는 아래 보고서에 있다. [채택 결과](docs/optimization/2026-12-05/phase7/REPORT.md)
+
+## 2026-12-05 · Phase 8 최종 후보
+
+`feature/phase8-final`의 최종 제품은 `4dd5ba2`다. 최초 기준선 `ceb8405`, 기능 동결 `8a8e5d3`. 넓은 정수 범위에서 검산된 단일 위치를 보존했고 전이 의무 여러 개가 같은 관측을 공유하도록 했다. 계약과 충돌하지 않는 두 원인 중 하나를 임의로 우선한 시안은 기각했다. 제품 변경은 `backend/rulebreak/verify/{cause_analysis,cause_catalogue,semantic_checks}.py`, 독립 대조는 `tests/test_phase8_integration.py`에 있다.
+
+공개 506행에서 A·B 탐지 각각 28/107, 전 모드 정확 원인 31/98, 정상 확정 오탐 0/170, 원시 증인 독립 재생 164/164를 확인했다. 19조건 제거 실험, E1 및 E2, Python 967개·프론트 단위 46개·Chromium 152개, 새 설치 및 패키지 검사를 완료했다. 교차 B와 V1 등 공식 게이트가 미달이며 신규 3게임은 봉인했다. 추가 설계 의도가 필요한 미탐, 자원 추론 비용, 별도 자동수정·언어 게이트가 남았다. [최종 평가와 실행 자료](docs/optimization/2026-12-05/phase8/FINAL_EVALUATION.md) · [기능별 제거](docs/optimization/2026-12-05/phase8/ABLATION_REPORT.md)

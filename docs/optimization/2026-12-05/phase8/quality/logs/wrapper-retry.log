@@ -1,0 +1,4 @@
+The first Python batch completed all four child checks with exit code 0.
+The running wrapper was edited to fix the separate frontend interpreter; its remaining shell read returned 2 after the Python checks.
+The four checks were restarted from the corrected script in a separate output directory.
+The browser child also finished all 152 cases, exit code 0. Its running shell wrapper encountered the same trailing syntax error. The browser child status and final Playwright count were cross-checked.

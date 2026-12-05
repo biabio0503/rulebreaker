@@ -1,0 +1,52 @@
+> rulebreak-ide@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.3 building client environment for production...
+transforming...
+✓ 240 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/LICENSES/npm/04bd70ae3d9fef0b-source-notice.txt          0.06 kB │ gzip:   0.08 kB
+dist/LICENSES/npm/6a234085eb4f6846-source-notice.txt          0.07 kB │ gzip:   0.09 kB
+dist/LICENSES/npm/05375661003c9444-source-notice.txt          0.08 kB │ gzip:   0.10 kB
+dist/LICENSES/npm/e029c6cc8582c276-source-notice.txt          0.08 kB │ gzip:   0.10 kB
+dist/LICENSES/npm/bd4d386e094979ec-source-notice.txt          0.11 kB │ gzip:   0.11 kB
+dist/LICENSES/npm/3a6065cfae9c60fc-source-notice.txt          0.11 kB │ gzip:   0.11 kB
+dist/LICENSES/npm/d59ee5261a92751f-source-notice.txt          0.14 kB │ gzip:   0.14 kB
+dist/LICENSES/npm/b4ce93e8c1276b2f-source-notice.txt          0.14 kB │ gzip:   0.12 kB
+dist/LICENSES/npm/c22f53e629119bcb-source-notice.txt          0.14 kB │ gzip:   0.14 kB
+dist/LICENSES/npm/f7ce0a650003ea3c-source-notice.txt          0.14 kB │ gzip:   0.14 kB
+dist/LICENSES/npm/40f3ffea06d44275-source-notice.txt          0.15 kB │ gzip:   0.13 kB
+dist/LICENSES/npm/b7ee6b6433637e0f-source-notice.txt          0.15 kB │ gzip:   0.14 kB
+dist/LICENSES/npm/59b43a2425ca2458-source-notice.txt          0.15 kB │ gzip:   0.14 kB
+dist/LICENSES/npm/9bf2f0005a086a8c-source-notice.txt          0.18 kB │ gzip:   0.16 kB
+dist/LICENSES/npm/0ec8bf6afc22c085-source-notice.txt          0.19 kB │ gzip:   0.15 kB
+dist/assets/brand-Di2lc6Tz.svg                                0.23 kB │ gzip:   0.19 kB
+dist/LICENSES/npm/00ed9d9bd072403d-source-notice.txt          0.24 kB │ gzip:   0.18 kB
+dist/LICENSES/npm/8c6f894a9c15f6d2-source-notice.txt          0.25 kB │ gzip:   0.20 kB
+dist/LICENSES/npm/9a288ce7496e10fc-source-notice.txt          0.25 kB │ gzip:   0.19 kB
+dist/index.html                                               0.47 kB │ gzip:   0.30 kB
+dist/LICENSES/npm/5bba27375d93e911-LICENSE.txt                0.73 kB │ gzip:   0.48 kB
+dist/LICENSE                                                  1.06 kB
+dist/LICENSES/npm/0a465979cb731c76-LICENSE.md                 1.07 kB
+dist/LICENSES/npm/7bf9b2de73a6b356-LICENSE.txt                1.07 kB │ gzip:   0.66 kB
+dist/LICENSES/npm/da6d3703ed11cbe4-LICENSE.txt                1.08 kB │ gzip:   0.66 kB
+dist/LICENSES/npm/a05350a88e318e4f-LICENSE.txt                1.09 kB │ gzip:   0.67 kB
+dist/LICENSES/npm/7e80d891c34626f0-source-notice.txt          1.13 kB │ gzip:   0.70 kB
+dist/LICENSES/npm/5ae7b1fd14c28940-source-notice.txt          1.13 kB │ gzip:   0.69 kB
+dist/LICENSES/npm/23ecfff35a5a2e80-LICENSE.txt                1.30 kB │ gzip:   0.79 kB
+dist/LICENSES/npm/20edcbf1e1685a05-source-notice.txt          1.55 kB │ gzip:   0.83 kB
+dist/LICENSES/npm/b010b0dfdfdb23d7-LICENSE.txt                1.81 kB │ gzip:   0.96 kB
+dist/LICENSES/npm/a877291d800ed436-THIRD-PARTY-LICENSE.txt    2.20 kB │ gzip:   0.77 kB
+dist/THIRD_PARTY_LICENSES.md                                 10.49 kB
+dist/LICENSES/tools/json-schema-upstream.txt                 11.73 kB │ gzip:   4.59 kB
+dist/LICENSES/npm/a47172e44a86a7e2-LICENSE.md.txt           108.78 kB │ gzip:  11.48 kB
+dist/assets/index-IP9H5VBk.css                               22.03 kB │ gzip:   6.06 kB
+dist/assets/index-D0F2YNF8.js                               745.46 kB │ gzip: 212.61 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 866ms

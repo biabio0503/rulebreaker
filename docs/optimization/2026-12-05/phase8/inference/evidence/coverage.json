@@ -1,0 +1,229 @@
+{
+  "cases": 9,
+  "metrics": {
+    "duty_ids": {
+      "correct": 9,
+      "total": 9
+    },
+    "static_direct": {
+      "correct": 12,
+      "total": 12
+    },
+    "static_reads": {
+      "correct": 12,
+      "total": 12
+    },
+    "static_constraints": {
+      "correct": 12,
+      "total": 12
+    },
+    "dynamic_counts": {
+      "correct": 12,
+      "total": 12
+    },
+    "status": {
+      "correct": 12,
+      "total": 12
+    },
+    "status_exercised": {
+      "correct": 7,
+      "total": 7
+    },
+    "checked_actions_per_duty": {
+      "correct": 12,
+      "total": 12
+    },
+    "checked_variables_per_duty": {
+      "correct": 12,
+      "total": 12
+    },
+    "static_exercised_regions": {
+      "correct": 6,
+      "total": 9
+    },
+    "static_additional_regions": {
+      "correct": 9,
+      "total": 9
+    },
+    "dynamic_exercised_regions": {
+      "correct": 9,
+      "total": 9
+    },
+    "dynamic_additional_regions": {
+      "correct": 6,
+      "total": 9
+    },
+    "combined_exercised_regions": {
+      "correct": 9,
+      "total": 9
+    },
+    "combined_additional_regions": {
+      "correct": 9,
+      "total": 9
+    },
+    "unverified_regions": {
+      "correct": 9,
+      "total": 9
+    },
+    "unapplied": {
+      "correct": 9,
+      "total": 9
+    },
+    "no_false_confirmed": {
+      "correct": 9,
+      "total": 9
+    },
+    "duplicate_candidates": {
+      "correct": 9,
+      "total": 9
+    },
+    "conflict_candidates": {
+      "correct": 9,
+      "total": 9
+    },
+    "status_vacuous": {
+      "correct": 2,
+      "total": 2
+    },
+    "no_false_proven": {
+      "correct": 4,
+      "total": 4
+    },
+    "status_not_reached_within_bounds": {
+      "correct": 1,
+      "total": 1
+    },
+    "limited_contracts": {
+      "correct": 2,
+      "total": 2
+    }
+  },
+  "differences": [
+    {
+      "metric": "static_exercised_regions",
+      "case": "unreachable",
+      "actual": [
+        [
+          "hold"
+        ],
+        [
+          "mark"
+        ]
+      ],
+      "expected": [
+        [],
+        []
+      ]
+    },
+    {
+      "metric": "dynamic_additional_regions",
+      "case": "unreachable",
+      "actual": [
+        [
+          "advance",
+          "hold"
+        ],
+        [
+          "mark",
+          "plays",
+          "pos",
+          "reward"
+        ]
+      ],
+      "expected": [
+        [
+          "advance"
+        ],
+        [
+          "plays",
+          "pos",
+          "reward"
+        ]
+      ]
+    },
+    {
+      "metric": "static_exercised_regions",
+      "case": "depth-before-trigger",
+      "actual": [
+        [
+          "hold"
+        ],
+        [
+          "mark"
+        ]
+      ],
+      "expected": [
+        [],
+        []
+      ]
+    },
+    {
+      "metric": "dynamic_additional_regions",
+      "case": "depth-before-trigger",
+      "actual": [
+        [
+          "advance",
+          "hold"
+        ],
+        [
+          "mark",
+          "plays",
+          "pos",
+          "reward"
+        ]
+      ],
+      "expected": [
+        [
+          "advance"
+        ],
+        [
+          "plays",
+          "pos",
+          "reward"
+        ]
+      ]
+    },
+    {
+      "metric": "static_exercised_regions",
+      "case": "exempt-response",
+      "actual": [
+        [
+          "hold"
+        ],
+        [
+          "mark"
+        ]
+      ],
+      "expected": [
+        [],
+        []
+      ]
+    },
+    {
+      "metric": "dynamic_additional_regions",
+      "case": "exempt-response",
+      "actual": [
+        [
+          "advance",
+          "hold"
+        ],
+        [
+          "mark",
+          "plays",
+          "pos",
+          "reward"
+        ]
+      ],
+      "expected": [
+        [
+          "advance"
+        ],
+        [
+          "plays",
+          "pos",
+          "reward"
+        ]
+      ]
+    }
+  ]
+}

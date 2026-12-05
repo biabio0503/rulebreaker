@@ -1,0 +1,66 @@
+{
+  "logs/build-python.log": {
+    "original_sha256": "dd95b1f7571860be977939ef587484216baddfa1c06c272353657aea99288bb4",
+    "published_sha256": "c0839dd2c709b71744cdbcb0f387832c18bace3c74d318fbd8553ceb7cc98f45"
+  },
+  "logs/build-web.log": {
+    "original_sha256": "e8bfe6025199f29e3e270e0992fcf2c1c6acbdd455138242b6e1da5637fc9c78",
+    "published_sha256": "ed9b2b400c089ef1d428353f7a1a7dd5c89a050bb6dbebec6b5c125ca0b59b74"
+  },
+  "logs/changed-files.log": {
+    "original_sha256": "082b08d62c17a37c52f08aeb97baf8c63c927cbb5b146c80bb78c3eb410800a0",
+    "published_sha256": "082b08d62c17a37c52f08aeb97baf8c63c927cbb5b146c80bb78c3eb410800a0"
+  },
+  "logs/clean-install-and-api.log": {
+    "original_sha256": "58ae95e0a39becc26ef35a56793134cb68a1ba5963ef1cf652545974292b83da",
+    "published_sha256": "009a1b16f7f4d45eb592cd638b3d543f8071b7432c19ddc3c06abe5bd3f6e2d5"
+  },
+  "logs/distribution-digests.log": {
+    "original_sha256": "e90e95341332ad29c7ca5b80305c0fd97dadf462cac0dbed4017b8be001908a1",
+    "published_sha256": "e90e95341332ad29c7ca5b80305c0fd97dadf462cac0dbed4017b8be001908a1"
+  },
+  "logs/install-status.tsv": {
+    "original_sha256": "5335f8e7e2e552626c500d0ac7fbe4060b389f5b85a5b98a34c68f2a91a50fe8",
+    "published_sha256": "5335f8e7e2e552626c500d0ac7fbe4060b389f5b85a5b98a34c68f2a91a50fe8"
+  },
+  "logs/inventory.log": {
+    "original_sha256": "14d1692ef02a5924df4095044dcbcf8b129367e2c6fba8e3b9842aae8e5d15fc",
+    "published_sha256": "14d1692ef02a5924df4095044dcbcf8b129367e2c6fba8e3b9842aae8e5d15fc"
+  },
+  "logs/live-api.log": {
+    "original_sha256": "fd89ae1519327b28ea664ef76d4be112d7c19fd1fd138994409c11a29fea7d83",
+    "published_sha256": "fd89ae1519327b28ea664ef76d4be112d7c19fd1fd138994409c11a29fea7d83"
+  },
+  "logs/npm-ci.log": {
+    "original_sha256": "e20acf505a0adf20a8225d4c108f80b37c7042886272d6f7999a13ec0e6bdb40",
+    "published_sha256": "97e1c31e3e4bd125871fbbb94f9368feb57294e97f1a1e5be176f58221392485"
+  },
+  "logs/npm-originals.log": {
+    "original_sha256": "48b8b2e9717d155918f9b6cefffad313ff981ecbd013eb4435dc5cb8df72245c",
+    "published_sha256": "48b8b2e9717d155918f9b6cefffad313ff981ecbd013eb4435dc5cb8df72245c"
+  },
+  "logs/package-status.tsv": {
+    "original_sha256": "74b839d23d0c4de22c316664f540b292ea01d9751cff5f80d8f47c47996e497b",
+    "published_sha256": "74b839d23d0c4de22c316664f540b292ea01d9751cff5f80d8f47c47996e497b"
+  },
+  "logs/python-originals.log": {
+    "original_sha256": "abf39e010f8e56cca5d14fa51c6d2c702ceddb1b9d4ddaa60d82f482d889be51",
+    "published_sha256": "abf39e010f8e56cca5d14fa51c6d2c702ceddb1b9d4ddaa60d82f482d889be51"
+  },
+  "logs/release-audit.log": {
+    "original_sha256": "1fef3ff6c9b583d89e7cf8eec5877f5eb746a70281c6ae7202904c9bdef9930d",
+    "published_sha256": "1fef3ff6c9b583d89e7cf8eec5877f5eb746a70281c6ae7202904c9bdef9930d"
+  },
+  "logs/shipped-notices.log": {
+    "original_sha256": "5d663d8d31dd41d7472a87ed52c6be5f22ed68427f6e90e40414582e62497dfe",
+    "published_sha256": "5d663d8d31dd41d7472a87ed52c6be5f22ed68427f6e90e40414582e62497dfe"
+  },
+  "logs/source-zip.log": {
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "logs/uv-sync.log": {
+    "original_sha256": "863e950d8b170a641fcfd46b4e4aba4b4c59940017c46e0cb676be2dfade0aa7",
+    "published_sha256": "80a2f53c3c5a7e91fad44d43a7680a6ddf38a77b8245a57534f0ced3ae35e3eb"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "total": {
+    "rows": 506,
+    "prediction_equal": 332,
+    "grade_equal": 487,
+    "detected_after": 98,
+    "detected_gained": 0,
+    "detected_lost": 0,
+    "cause_after": 31,
+    "cause_gained": 16,
+    "cause_lost": 0
+  },
+  "by_mode": {
+    "V1": {
+      "rows": 182,
+      "prediction_equal": 182,
+      "grade_equal": 182,
+      "detected_after": 42,
+      "detected_gained": 0,
+      "detected_lost": 0,
+      "cause_after": 3,
+      "cause_gained": 0,
+      "cause_lost": 0
+    },
+    "B": {
+      "rows": 162,
+      "prediction_equal": 0,
+      "grade_equal": 155,
+      "detected_after": 28,
+      "detected_gained": 0,
+      "detected_lost": 0,
+      "cause_after": 16,
+      "cause_gained": 6,
+      "cause_lost": 0
+    },
+    "A": {
+      "rows": 162,
+      "prediction_equal": 150,
+      "grade_equal": 150,
+      "detected_after": 28,
+      "detected_gained": 0,
+      "detected_lost": 0,
+      "cause_after": 12,
+      "cause_gained": 10,
+      "cause_lost": 0
+    }
+  }
+}

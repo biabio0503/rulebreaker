@@ -1,0 +1,2 @@
+zsh:4: command not found: -p
+-p .venv/bin/python scripts/run_public_baseline.py all --revision "$rev"  1    0.00s user 0.00s system 70% cpu 0.002 total

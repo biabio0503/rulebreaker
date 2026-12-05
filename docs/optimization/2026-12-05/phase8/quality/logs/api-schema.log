@@ -1,0 +1,2 @@
+> rulebreak-ide@0.1.0 api:check
+> node scripts/contracts/generate.mjs --check

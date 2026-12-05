@@ -1,0 +1,20 @@
+{
+  "mode": "rules",
+  "status": "BOUNDED_NO_FINDING",
+  "search_extent": "partial",
+  "reason": "depth_limit",
+  "bounds": {
+    "depth": 32,
+    "states": 12000,
+    "seconds": 5.0,
+    "transitions": 100000
+  },
+  "candidate_hash": "b46528aa4e8c81f83da585719b3d8c0f2166f069a22e480e85b0aa153d686b04",
+  "states": 222,
+  "transitions": 663,
+  "coverage": {
+    "invariant_0": 313
+  },
+  "witness": null,
+  "findings": []
+}

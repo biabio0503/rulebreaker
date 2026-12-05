@@ -47,3 +47,13 @@ PY
 ## Phase 7 · 결함 귀속, 정밀도 및 탐색 효율
 
 기준선 `885dd6f`에서 단독 가설과 통합 후보를 반복 측정하고 `4bbfde0`을 제품 후보로 채택했다. 공개 정확도와 신규 기능 평가의 판정을 보존했다. 구문 캐시와 추정 반례 일괄 지연은 기각했다. [사전등록](phase7/PROTOCOL.md) · [채택·기각·실측 보고서](phase7/REPORT.md) · [개발 귀속 진단](phase7/ATTRIBUTION.md)
+
+## Phase 4–8 완료된 실험
+
+|ID|제품·자료 이력|최종 재검산|
+|---|---|---|
+|RESOURCE-04 · EXPAND-05 · LIVE-06|`583a7be` · `7abfbef` · `c371296`. 독립 보고 `53521b0` · `684dfdf` · `5bbe8b7`, 2차 통합 감사 `2b1a623`|[자원·채택·그래프의 현행 실측](phase8/inference/RESULTS.md)|
+|PHASE7|제품 `4bbfde0`, 실험 기록 `a2f7050`|[기존 실험과 기각 사유](phase7/REPORT.md) · [귀속 제거 대조](phase8/ABLATION_REPORT.md)|
+|P8-CAUSE · P8-EDGE · P8-RANK|보호 단일 개입 `e5060c8`, 관측 재사용 `2bc8481` 채택. 자원 귀속 `30a8cbe` 기각|[사전등록](phase8/PROTOCOL.md) · [동일 입력 반대 설계 대조](phase8/rank_trial.py) · [개발 집계](phase8/rank-dev-comparison.json)|
+|P8-ABLATION|7모델 · 19조건 · 3회 및 넓은 도메인 12회|[단독·상호작용·제거 결과](phase8/ABLATION_REPORT.md)|
+|P8-FINAL|기능 동결 `8a8e5d3`, 배포 후보 `4dd5ba2`|[최종 평가와 재현](phase8/FINAL_EVALUATION.md) · [전수 품질 검사](phase8/quality/REPORT.md)|

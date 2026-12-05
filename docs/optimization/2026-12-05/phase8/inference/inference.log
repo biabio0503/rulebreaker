@@ -1,0 +1,270 @@
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.035s
+
+OK
+{"split": "dev", "sealed_rows": 12, "raw_sha256": "7aced92409e222cf0e927e93e4831a7e370e2c8a00b447c423d6f5a9afd456e8"}
+{"scored_rows": 12, "summary": "<candidate>/docs/optimization/2026-12-05/phase8/inference/evidence/e1-dev/summary.json"}
+{"counts": {"evidence_total": 125, "evidence_right": 125, "extent_total": 7, "extent_right": 7, "forced_total": 16, "forced_right": 16, "liveness_total": 28, "liveness_right": 28, "closure_total": 10, "closure_right": 10, "reachability_total": 47, "reachability_right": 47, "warnings_total": 7, "warnings_right": 7}, "failures": []}
+{"split": "validation", "sealed_rows": 12, "raw_sha256": "9182392eda8dfe856ed1394e0d0262c9a636823f5050f1c7cffc6b6844b8d1f2"}
+{"scored_rows": 12, "summary": "<candidate>/docs/optimization/2026-12-05/phase8/inference/evidence/e1-validation/summary.json"}
+{"counts": {"evidence_total": 131, "evidence_right": 131, "extent_total": 7, "extent_right": 7, "forced_total": 18, "forced_right": 18, "liveness_total": 28, "liveness_right": 28, "closure_total": 8, "closure_right": 8, "reachability_total": 45, "reachability_right": 45, "warnings_total": 7, "warnings_right": 7}, "failures": []}
+dev 95 4dd9f3f2ad2018d766f3e417055607b12a53f54bddd3dc9f21d833c094ba4897
+validation 95 5f2216aa6bfa9ec2fb81ba1159dccdbb741499ffa7f972111dd1dfd57bcaaacd
+fixed-dev 4 a99d09f9ba9d3cb14b12b3f1d4b6a5406a154fc03152dd4097a31cd5483deb31
+fixed-validation 4 9f4c6958077333ddf22e971967b6a4538a76b4ab0b63e93ee292b09a4794f671
+public-dev 194 c945e85f2f896bc2910e298b9182ea3c89cceb78f585c2cd2be03d765bd861b0
+{
+  "denominator": 16,
+  "counts": {
+    "detected": 16,
+    "independent_replay": 16,
+    "exact_frozen_witness": 16,
+    "candidate_covers_expected_locations": 16,
+    "strict_exact": 16,
+    "within_frozen_path_family_exact": 16,
+    "source_qualified": 16,
+    "reported_sets_have_independent_evidence": 16,
+    "independent_exact": 16,
+    "reported": 16
+  }
+}
+evaluator.tar.gz: OK
+cohort.py: OK
+PROTOCOL.md: OK
+freeze.json: OK
+check_controls.py: OK
+grade_controls.py: OK
+control_worker.py: OK
+collect_controls.py: OK
+Independent replay, attribution, all registered labels and family pair controls passed.
+3572903060c9a62670e63409a73626e8d0cd95e539d0d4cdc8059a61d6580bbc symmetry-dev-off.json.gz
+{
+  "strategy": "off",
+  "split": "dev",
+  "counts": {
+    "models": 18,
+    "positive": 12,
+    "guard_total": 8,
+    "oracle_states": 308,
+    "pair_tp": 0,
+    "pair_fp": 0,
+    "pair_fn": 54,
+    "pair_tn": 55,
+    "family_exact": 0,
+    "confirmed": 0,
+    "warnings": 0,
+    "normal_warned": 0,
+    "all_positive_hits": 0,
+    "all_exact_causes": 0,
+    "exact_causes": 0,
+    "effect_total": 5,
+    "normal": 6
+  },
+  "family_accuracy": 0.5045871559633027,
+  "family_f1": 0.0,
+  "guard_recall": 0.0,
+  "effect_recall": 0.0,
+  "risk_precision": null,
+  "replay_rate": null,
+  "normal_warning_rate": 0.0,
+  "normal_warning_upper": 0.0,
+  "warnings_mean": 0.0,
+  "warnings_per_model": {
+    "median": 0.0,
+    "p95": 0,
+    "max": 0
+  },
+  "worker_ms": {
+    "median": 78.465,
+    "p95": 85.384,
+    "max": 85.384
+  },
+  "process_ms": {
+    "median": 108.077,
+    "p95": 116.76,
+    "max": 116.76
+  },
+  "rss_mib": {
+    "median": 37.0859375,
+    "p95": 37.1875,
+    "max": 37.1875
+  },
+  "elapsed_ms": 1960.427,
+  "raw_sha256": "3572903060c9a62670e63409a73626e8d0cd95e539d0d4cdc8059a61d6580bbc"
+}
+e4bf92b0e23f638a89188440abe6e1ee403cdb6c18ae48c24f951c8486d64ba2 symmetry-dev-dependency.json.gz
+{
+  "strategy": "dependency",
+  "split": "dev",
+  "counts": {
+    "models": 18,
+    "positive": 12,
+    "guard_total": 8,
+    "oracle_states": 308,
+    "pair_tp": 54,
+    "pair_fp": 0,
+    "pair_fn": 0,
+    "pair_tn": 55,
+    "family_exact": 18,
+    "confirmed": 0,
+    "raw_warnings": 12,
+    "replayed": 12,
+    "correct_warnings": 10,
+    "warnings": 12,
+    "normal_warned": 1,
+    "all_positive_hits": 10,
+    "all_exact_causes": 10,
+    "exact_causes": 10,
+    "guard_hits": 5,
+    "effect_total": 5,
+    "effect_hits": 5,
+    "normal": 6
+  },
+  "family_accuracy": 1.0,
+  "family_f1": 1.0,
+  "guard_recall": 0.625,
+  "effect_recall": 1.0,
+  "risk_precision": 0.8333333333333334,
+  "replay_rate": 1.0,
+  "normal_warning_rate": 0.16666666666666666,
+  "normal_warning_upper": 0.16666666666666666,
+  "warnings_mean": 0.6666666666666666,
+  "warnings_per_model": {
+    "median": 1.0,
+    "p95": 1,
+    "max": 1
+  },
+  "worker_ms": {
+    "median": 84.511,
+    "p95": 92.22,
+    "max": 92.22
+  },
+  "process_ms": {
+    "median": 114.349,
+    "p95": 124.169,
+    "max": 124.169
+  },
+  "rss_mib": {
+    "median": 38.859375,
+    "p95": 39.140625,
+    "max": 39.140625
+  },
+  "elapsed_ms": 2071.156,
+  "raw_sha256": "e4bf92b0e23f638a89188440abe6e1ee403cdb6c18ae48c24f951c8486d64ba2"
+}
+291c2bcc6b9c96ff9b8d857ab5f6477389c5f1cda3cfe83272b0e53c83a3e802 symmetry-test-off.json.gz
+{
+  "strategy": "off",
+  "split": "test",
+  "counts": {
+    "models": 7,
+    "positive": 4,
+    "guard_total": 2,
+    "oracle_states": 236,
+    "pair_tp": 0,
+    "pair_fp": 0,
+    "pair_fn": 21,
+    "pair_tn": 49,
+    "family_exact": 0,
+    "confirmed": 0,
+    "warnings": 0,
+    "normal_warned": 0,
+    "all_positive_hits": 0,
+    "all_exact_causes": 0,
+    "exact_causes": 0,
+    "effect_total": 2,
+    "normal": 3
+  },
+  "family_accuracy": 0.7,
+  "family_f1": 0.0,
+  "guard_recall": 0.0,
+  "effect_recall": 0.0,
+  "risk_precision": null,
+  "replay_rate": null,
+  "normal_warning_rate": 0.0,
+  "normal_warning_upper": 0.0,
+  "warnings_mean": 0.0,
+  "warnings_per_model": {
+    "median": 0,
+    "p95": 0,
+    "max": 0
+  },
+  "worker_ms": {
+    "median": 79.285,
+    "p95": 81.165,
+    "max": 81.165
+  },
+  "process_ms": {
+    "median": 108.52,
+    "p95": 110.833,
+    "max": 110.833
+  },
+  "rss_mib": {
+    "median": 37.125,
+    "p95": 37.21875,
+    "max": 37.21875
+  },
+  "elapsed_ms": 765.048,
+  "raw_sha256": "291c2bcc6b9c96ff9b8d857ab5f6477389c5f1cda3cfe83272b0e53c83a3e802"
+}
+88e2a1290e183c0cec061f4e6056a36a5ce92f6ec67d88987e9165b3c36e19dc symmetry-test-dependency.json.gz
+{
+  "strategy": "dependency",
+  "split": "test",
+  "counts": {
+    "models": 7,
+    "positive": 4,
+    "guard_total": 2,
+    "oracle_states": 236,
+    "pair_tp": 21,
+    "pair_fp": 0,
+    "pair_fn": 0,
+    "pair_tn": 49,
+    "family_exact": 7,
+    "confirmed": 0,
+    "raw_warnings": 5,
+    "replayed": 5,
+    "correct_warnings": 4,
+    "warnings": 5,
+    "normal_warned": 1,
+    "all_positive_hits": 4,
+    "all_exact_causes": 4,
+    "exact_causes": 4,
+    "guard_hits": 2,
+    "effect_total": 2,
+    "effect_hits": 2,
+    "normal": 3
+  },
+  "family_accuracy": 1.0,
+  "family_f1": 1.0,
+  "guard_recall": 1.0,
+  "effect_recall": 1.0,
+  "risk_precision": 0.8,
+  "replay_rate": 1.0,
+  "normal_warning_rate": 0.3333333333333333,
+  "normal_warning_upper": 0.3333333333333333,
+  "warnings_mean": 0.7142857142857143,
+  "warnings_per_model": {
+    "median": 1,
+    "p95": 1,
+    "max": 1
+  },
+  "worker_ms": {
+    "median": 83.908,
+    "p95": 84.198,
+    "max": 84.198
+  },
+  "process_ms": {
+    "median": 113.409,
+    "p95": 114.855,
+    "max": 114.855
+  },
+  "rss_mib": {
+    "median": 38.90625,
+    "p95": 38.953125,
+    "max": 38.953125
+  },
+  "elapsed_ms": 795.659,
+  "raw_sha256": "88e2a1290e183c0cec061f4e6056a36a5ce92f6ec67d88987e9165b3c36e19dc"
+}

@@ -1,0 +1,16 @@
+8a8e5d3626a7b24acadc58700a70723f59b58a45
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+arm64
+Python 3.11.18
+v24.22.0
+11.19.1
+Version 1.64.1
+uv 0.13.12 (093e301bd 2026-12-01 aarch64-apple-darwin)
+1d566948ff3191b34fee39c206aaad72de5f41d9bddd94ef83a82e3a30d39403  pyproject.toml
+4805108bba52284596830e50731ac9a8547fd9ee41e7e4397d3931f80637fe08  uv.lock
+64b59886b4e963585b72aae4599951efbe2068433a639c629009f7ac527dd9a8  frontend/package-lock.json
+af1a75a40d488fee035e15a38b1bf79db2a2bf3f688854951ee1a18c70ce0728  frontend/scripts/contracts/package-lock.json
+2994e822b9bbb5077a27b1458fa5c2cbcd9526a2d1a4c642aa4e7c860172aff5  .bootstrap/dist/rulebreak-0.1.0-py3-none-any.whl
+4d9d0f0a3bf5198c13d977d7d802d3770e38563da49b506cb3ed84927a23c7ab  .bootstrap/dist/rulebreak-0.1.0.tar.gz
