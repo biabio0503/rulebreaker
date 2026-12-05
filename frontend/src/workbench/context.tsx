@@ -33,6 +33,8 @@ export interface WorkbenchSession {
   showDebug: () => void;
   showInspector: () => void;
   selectedPath: (string | number)[] | null;
+  findingPaths: (string | number)[][];
+  setFindingPaths: (paths: (string | number)[][]) => void;
   selectPath: (path: (string | number)[] | null) => void;
   intentDirty: (changed: boolean) => void;
 }

@@ -66,6 +66,7 @@ export default function Shell({
   );
   const [tab, setTab] = useState<DocumentTab>("editor");
   const [selectedPath, selectPath] = useState<(string | number)[] | null>(null);
+  const [findingPaths, setFindingPaths] = useState<(string | number)[][]>([]);
   const [explore, setExplore] = useState(() => window.innerWidth >= 1050);
   const [inspect, setInspect] = useState(() => window.innerWidth >= 800);
   const [debug, setDebug] = useState(false);
@@ -168,6 +169,8 @@ export default function Shell({
         seed,
         selectedPath,
         selectPath,
+        findingPaths,
+        setFindingPaths,
         intentDirty,
         showDebug: () => {
           setDebug(true);

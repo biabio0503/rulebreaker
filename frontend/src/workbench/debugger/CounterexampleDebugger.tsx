@@ -198,6 +198,16 @@ export function CounterexampleDebugger({
             >
               <span className="rb-step-number">{n}</span>
               <span>{m?.action ?? "초기"}</span>
+              {m && (
+                <span>
+                  {m.actor}
+                  {w.trace?.length === end
+                    ? w.trace[n - 1]?.allowed
+                      ? " · 허용"
+                      : " · 거부"
+                    : ""}
+                </span>
+              )}
               {tag && <span className="rb-step-marker">{tag}</span>}
             </button>
           );

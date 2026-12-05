@@ -35,6 +35,37 @@ export function ContractCoverage({ report }: { report: Coverage }) {
     <section className="contract-coverage" aria-label="설계 계약 커버리지">
       <h4>설계 계약 커버리지</h4>
       <p>{report.scope_note}</p>
+      <p>
+        검사 횟수에는 위반이 발견된 계약도 포함됩니다. 검사 여부와 안전성은
+        다릅니다.
+      </p>
+      <ul>
+        <li>
+          한 번 이상 검사된 행동 {report.verified_actions.length} /{" "}
+          {report.verified_actions.length + report.unverified_actions.length}
+        </li>
+        <li>
+          한 번 이상 검사된 상태 변수 {report.verified_variables.length} /{" "}
+          {report.verified_variables.length +
+            report.unverified_variables.length}
+        </li>
+        <li>
+          검사된 계약{" "}
+          {
+            Object.values(report.dynamic).filter((duty) => duty.checks > 0)
+              .length
+          }{" "}
+          / {Object.keys(report.dynamic).length} · 미검사{" "}
+          {
+            Object.values(report.dynamic).filter((duty) => duty.checks === 0)
+              .length
+          }
+        </li>
+      </ul>
+      <p>
+        추가 계약이 필요한 영역과 탐색 제한이 남은 영역은 아래에서 별도로
+        확인하세요.
+      </p>
       <CoverageTable
         title="행동·상태 변수의 검증 범위"
         rows={areaRows(report)}

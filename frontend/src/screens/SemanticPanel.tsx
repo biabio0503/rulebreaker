@@ -560,6 +560,9 @@ export default function SemanticPanel({
             }
           }}
           editorBase={result.revisionId}
+          graphAvailable={Boolean(
+            current && revision && revision.source === result.request.source,
+          )}
           evidence={{
             ...packet,
             candidate: {

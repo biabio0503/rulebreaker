@@ -49,6 +49,20 @@ export function SavedGraph({
     graph?.nodes.find((n) => n.id === selected) ??
     graph?.nodes.find((n) => n.kind === "action") ??
     graph?.nodes[0];
+  const active = new Set(
+    sourceMatches
+      ? graph?.nodes
+          .filter((node) =>
+            session?.findingPaths.some(
+              (path) =>
+                node.path.length > 0 &&
+                (node.path.every((part, i) => path[i] === part) ||
+                  path.every((part, i) => node.path[i] === part)),
+            ),
+          )
+          .map((node) => node.id)
+      : [],
+  );
   const edges =
     graph?.edges.filter(
       (e) =>
@@ -104,11 +118,12 @@ export function SavedGraph({
                 </select>
               </label>
             </div>
+            {active.size > 0 && <p>● 선택한 결함의 행동 또는 관측 변수</p>}
             <Neighborhood
               graph={graph}
               focus={focus}
               related={edges}
-              active={new Set()}
+              active={active}
               select={selectNode}
             />
             <button

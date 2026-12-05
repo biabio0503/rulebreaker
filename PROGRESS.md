@@ -337,3 +337,7 @@ Phase 0에서 분기한 전용 브랜치의 제품 `b2bd696`에서 B 분석·API
 ## 2026-12-05 · Phase 12 규칙 분석 워크스페이스
 
 설계 기준 `005787b`에서 `feature/phase12-workspace`를 분기해 편집·분석·반례 구현을 통합했다. 마지막 제품 코드 `3774007`에서 환불 예제의 반례 재생, 실제 규칙으로 이동, 수동 수정, 동일 조건 재검증을 브라우저로 확인했다. 기존 판본과 보조 도구의 진입점을 보존했다. [실제 화면 전후 비교](docs/design/phase12/comparison.html) · [구현 결과](docs/design/phase12/IMPLEMENTATION_REPORT.md) · [실행과 인수인계](docs/design/phase12/PHASE13_HANDOFF.md)
+
+## 2026-12-05 · 결함 설명과 디버깅 연결
+
+`feature/phase12-workspace`의 `488c070`에서 분석 결과 소비 계층을 개선했다. `frontend/src/components/explanation/findingExplainer.ts`는 원본 witness·해시가 일치하는 상세·상태 프레임을 결정적으로 설명하며 엔진은 수정하지 않았다. 발견 목록과 문제·발생 조건·행동열·기대/관측·상태 변화·원인 후보, 계약 커버리지의 분자/분모를 표시한다. 선택된 결함의 행동·관측 변수를 저장 판본 그래프에 표시하고 디버거·탐색기의 경로를 연결한다. 새 단위 테스트는 `frontend/tests/unit/explanation/finding-explainer.test.ts`, 실제 환불 브라우저 확인은 `frontend/tests/e2e/workspace-scenarios.spec.ts`에 있다. 결과와 남은 범위는 [검토 기록](docs/design/finding-explainer-review.md)을 참고한다.

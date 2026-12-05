@@ -76,6 +76,14 @@ test("A·D·E 환불 위반의 실측 상태를 재생하고 같은 의무로 �
     name: /확정 결함.*refund_amount/,
   });
   await finding.click();
+  await expect(finding).toContainText("행동 cancel");
+  await expect(result(page)).toContainText(
+    "A cancellation returns one unit after administration.",
+  );
+  await expect(result(page)).toContainText("기대 결과와 실제 결과");
+  await expect(result(page)).toContainText("visitor · apply");
+  await expect(result(page)).toContainText("visitor · pay");
+  await expect(result(page)).toContainText("visitor · cancel");
   const timeline = page.getByRole("group", { name: "행동 타임라인" });
   await expect(
     timeline.getByRole("button", { name: /cancel.*최초 위반/ }),
@@ -130,9 +138,13 @@ test("A·D·E 환불 위반의 실측 상태를 재생하고 같은 의무로 �
     .getByRole("button", { name: "커버리지", exact: true })
     .click();
   await expect(result(page)).toContainText("refund_amount");
+  await expect(result(page)).toContainText("한 번 이상 검사된 행동");
   await page.getByRole("button", { name: "규칙 그래프", exact: true }).click();
   await expect(
     page.getByRole("group", { name: "선택한 노드의 인접 규칙 그래프" }),
+  ).toBeVisible();
+  await expect(
+    page.locator(".rb-graph .graph-node.active").first(),
   ).toBeVisible();
   await screen(page, "graph");
   await page.getByRole("button", { name: /원문에서 열기/ }).click();

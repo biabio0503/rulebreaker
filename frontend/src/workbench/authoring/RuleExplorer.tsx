@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { RuleModel, Validation } from "../../api/client";
 import { Icon, type IconName } from "../../components/UI";
 
@@ -102,6 +102,29 @@ export function RuleExplorer({
       ),
     [validation],
   );
+  const selectedKey = JSON.stringify(selected);
+  useEffect(() => {
+    const current = JSON.parse(selectedKey) as Path | null;
+    if (!current) return;
+    const matchesPath = (entry: Entry) => {
+      const path =
+        entry.path[0] === "actions" && entry.path[2] === "id"
+          ? entry.path.slice(0, 2)
+          : entry.path;
+      return path.every((part, i) => current[i] === part);
+    };
+    const group = sections.find((item) => item.entries.some(matchesPath));
+    const entry = group?.entries.find(matchesPath);
+    if (group)
+      setGroups((old) =>
+        old.includes(group.title) ? old : [...old, group.title],
+      );
+    if (entry?.children && current.length > 2 && current[2] !== "id") {
+      const key = JSON.stringify(entry.path);
+      setExpanded((old) => (old.includes(key) ? old : [...old, key]));
+    }
+    // Reopen only when the selection changes; manual collapse remains available.
+  }, [selectedKey, sections]);
   const term = query.trim().toLowerCase();
   const matches = (entry: Entry) => entry.name.toLowerCase().includes(term);
   function row(entry: Entry, icon: IconName, nested = false) {
