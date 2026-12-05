@@ -168,3 +168,37 @@ def test_cancelled_before_the_initial_state_has_no_observations():
         0,
         0,
     )
+
+
+def test_graph_counts_are_completed_observations_at_the_right_scope():
+    from rulebreak.verify.semantic_v2 import verify_semantic
+
+    # Both actors can take the same self-loop; there is only one physical world.
+    model = game([{"id": "stay", "effects": []}])
+    query = req(
+        {"id": "progress", "kind": "closed_cycle"},
+        {"id": "legal", "kind": "deadlock"},
+        {"id": "goal", "kind": "reachability", "actor": "first", "expect": "x == 1"},
+    )
+    result = verify_semantic(model, query)
+    rows = result.contract_coverage.dynamic
+    assert (
+        rows["progress"].applications,
+        rows["progress"].checks,
+        rows["progress"].violations,
+    ) == (1, 1, 1)
+    assert (
+        rows["legal"].applications,
+        rows["legal"].checks,
+        rows["legal"].violations,
+    ) == (1, 1, 0)
+    assert (
+        rows["goal"].applications,
+        rows["goal"].checks,
+        rows["goal"].violations,
+    ) == (3, 3, 1)
+    assert not rows["goal"].related_state_reached
+    query.bounds.depth = 0
+    partial = verify_semantic(model, query).contract_coverage.dynamic
+    assert partial["progress"].applications == 1 and not partial["progress"].checks
+    assert partial["progress"].status == "incomplete" and not partial["goal"].violations
