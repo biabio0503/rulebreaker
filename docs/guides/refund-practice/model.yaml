@@ -1,0 +1,36 @@
+schema_version: 1
+id: refund_practice
+actors:
+  - member
+state: { stage: { type: int, scope: actor, initial: 0, min: 0, max: 3 }, cash: { type: int, scope: actor, initial: 4, min: 0, max: 8 } }
+reward:
+  min: 0
+  max: 100
+  initial: 0
+contribution:
+  work:
+    min: 0
+    max: 10
+    initial: 0
+actions:
+  - id: apply
+    guard: "stage == 0"
+    effects: [ { if: true, set: stage, value: "1" } ]
+    actors:
+      - member
+  - id: pay
+    guard: "stage == 1 and cash >= 3"
+    effects: [ { if: true, set: stage, value: "2" }, { if: true, set: cash, value: "cash - 3" } ]
+    actors:
+      - member
+  - id: cancel
+    guard: "stage == 2"
+    effects: [ { if: true, set: stage, value: "3" }, { if: true, set: cash, value: "cash + 3" } ]
+    actors:
+      - member
+normal_actions:
+  - apply
+endpoint: true
+terminal: "stage == 3"
+invariants:
+  - "cash >= 0"

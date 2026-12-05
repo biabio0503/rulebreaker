@@ -1,0 +1,11 @@
+properties:
+  - id: refund_amount
+    kind: transition
+    basis: intent
+    source: 참가를 취소하면 수수료를 제외한 1을 돌려준다.
+    when: true
+    expect: post_cash == pre_cash + 1
+    balance: 0
+    exempt_when: false
+    action: cancel
+    params: {}

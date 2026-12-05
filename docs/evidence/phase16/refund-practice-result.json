@@ -1,0 +1,1110 @@
+{
+  "format": "rulebreak.analysis-result.v1",
+  "candidate": {
+    "model_id": "refund_practice",
+    "source_sha256": "ba2bc631bba4d1b820d15ec6a48f1fa698e9030bd589877c7b3c3ccb314f7a40",
+    "initial": {
+      "member": {
+        "state": {
+          "cash": 4,
+          "stage": 0
+        },
+        "reward": 0,
+        "contribution": {
+          "work": 0
+        },
+        "terminal": false
+      }
+    }
+  },
+  "analysis": {
+    "mode": "intent",
+    "status": "CONFIRMED",
+    "search_extent": "partial",
+    "reason": "all_properties_have_counterexamples",
+    "bounds": {
+      "depth": 24,
+      "states": 12000,
+      "seconds": 3,
+      "transitions": 100000
+    },
+    "candidate_hash": "0ee10fcd5345a050cb946cd68a8b5d0e1c9a628bb52968c3236a7a8d4e55f862",
+    "states": 4,
+    "transitions": 9,
+    "coverage": {
+      "refund_amount": 1
+    },
+    "contract_coverage": {
+      "scope_note": "행동·변수는 해당 계약 조건을 실제로 한 번 이상 검사했을 때 집계합니다. 위반을 발견한 검사도 포함합니다. 높은 커버리지에서도 계약 밖 결함은 남을 수 있습니다.",
+      "static": {
+        "duties": {
+          "refund_amount": {
+            "direct_actions": [
+              "cancel"
+            ],
+            "assertion_actions": [
+              "cancel"
+            ],
+            "read_variables": [
+              "cash"
+            ],
+            "constraint_variables": [
+              "cash"
+            ],
+            "pre_variables": [
+              "cash"
+            ],
+            "indirect_actions": [
+              "apply",
+              "pay"
+            ],
+            "indirect_variables": [
+              "stage"
+            ],
+            "dependency_reads": {
+              "apply": [
+                "stage"
+              ],
+              "cancel": [
+                "cash",
+                "stage"
+              ],
+              "pay": [
+                "cash",
+                "stage"
+              ]
+            },
+            "dependency_writes": {
+              "apply": [
+                "stage"
+              ],
+              "cancel": [
+                "cash",
+                "stage"
+              ],
+              "pay": [
+                "cash",
+                "stage"
+              ]
+            },
+            "constrained_effects": {
+              "cancel": [
+                "cash"
+              ]
+            }
+          }
+        },
+        "unreferenced_actions": [
+          "apply",
+          "pay"
+        ],
+        "unobserved_variables": [
+          "reward",
+          "stage",
+          "work"
+        ],
+        "duplicate_candidates": [],
+        "conflict_candidates": []
+      },
+      "dynamic": {
+        "refund_amount": {
+          "status": "violated",
+          "opportunities": 1,
+          "antecedent_true": 1,
+          "applications": 1,
+          "checks": 1,
+          "violations": 1,
+          "executed_actions": [
+            "cancel"
+          ],
+          "checked_actions": [
+            "cancel"
+          ],
+          "checked_variables": [
+            "cash"
+          ],
+          "related_state_reached": true
+        }
+      },
+      "verified_actions": [
+        "cancel"
+      ],
+      "unverified_actions": [
+        "apply",
+        "pay"
+      ],
+      "verified_variables": [
+        "cash"
+      ],
+      "unverified_variables": [
+        "reward",
+        "stage",
+        "work"
+      ],
+      "unapplied_contracts": [],
+      "additional_contract_actions": [
+        "apply",
+        "pay"
+      ],
+      "additional_contract_variables": [
+        "reward",
+        "stage",
+        "work"
+      ],
+      "limited_contracts": [],
+      "limited_actions": [],
+      "limited_variables": []
+    },
+    "witness": {
+      "condition": {
+        "id": "refund_amount",
+        "kind": "transition",
+        "basis": "intent",
+        "source": "참가를 취소하면 수수료를 제외한 1을 돌려준다.",
+        "expect": "post_cash == pre_cash + 1",
+        "when": true,
+        "actor": null,
+        "action": "cancel",
+        "params": {},
+        "within": null,
+        "exempt_when": false,
+        "fields": [],
+        "weights": {},
+        "balance": 0,
+        "limit": null,
+        "reset_action": null
+      },
+      "certainty": "CONFIRMED",
+      "kind": "transition",
+      "property_id": "refund_amount",
+      "basis": "intent",
+      "source": "참가를 취소하면 수수료를 제외한 1을 돌려준다.",
+      "actor": "member",
+      "moves": [
+        {
+          "actor": "member",
+          "action": "apply",
+          "params": {}
+        },
+        {
+          "actor": "member",
+          "action": "pay",
+          "params": {}
+        },
+        {
+          "actor": "member",
+          "action": "cancel",
+          "params": {}
+        }
+      ],
+      "expected": true,
+      "actual": false,
+      "observed": {
+        "step_reason": "ALLOWED",
+        "post_cash": 4,
+        "pre_cash": 1
+      },
+      "locations": [
+        {
+          "side": "intent",
+          "path": [
+            "properties",
+            0
+          ],
+          "line": null,
+          "column": null
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            2,
+            "effects",
+            1,
+            "if"
+          ],
+          "line": 28,
+          "column": 60
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            2,
+            "effects",
+            1,
+            "value"
+          ],
+          "line": 28,
+          "column": 84
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            2,
+            "guard"
+          ],
+          "line": 27,
+          "column": 12
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            1,
+            "effects",
+            0,
+            "if"
+          ],
+          "line": 23,
+          "column": 22
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            1,
+            "effects",
+            0,
+            "value"
+          ],
+          "line": 23,
+          "column": 47
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            1,
+            "effects",
+            1,
+            "if"
+          ],
+          "line": 23,
+          "column": 60
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            1,
+            "effects",
+            1,
+            "value"
+          ],
+          "line": 23,
+          "column": 84
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            1,
+            "guard"
+          ],
+          "line": 22,
+          "column": 12
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            0,
+            "if"
+          ],
+          "line": 18,
+          "column": 22
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            0,
+            "effects",
+            0,
+            "value"
+          ],
+          "line": 18,
+          "column": 47
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            0,
+            "guard"
+          ],
+          "line": 17,
+          "column": 12
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "state",
+            "cash",
+            "initial"
+          ],
+          "line": 5,
+          "column": 116
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "state",
+            "stage",
+            "initial"
+          ],
+          "line": 5,
+          "column": 53
+        },
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            2,
+            "id"
+          ],
+          "line": 26,
+          "column": 9
+        }
+      ],
+      "causes": [
+        {
+          "side": "candidate",
+          "path": [
+            "actions",
+            2,
+            "effects",
+            1,
+            "value"
+          ],
+          "line": 28,
+          "column": 84
+        }
+      ],
+      "first_violation_step": 3,
+      "trace": [
+        {
+          "allowed": true,
+          "reason": "ALLOWED",
+          "before": {
+            "member": {
+              "state": {
+                "cash": 4,
+                "stage": 0
+              },
+              "reward": 0,
+              "contribution": {
+                "work": 0
+              },
+              "terminal": false
+            }
+          },
+          "after": {
+            "member": {
+              "state": {
+                "cash": 4,
+                "stage": 1
+              },
+              "reward": 0,
+              "contribution": {
+                "work": 0
+              },
+              "terminal": false
+            }
+          }
+        },
+        {
+          "allowed": true,
+          "reason": "ALLOWED",
+          "before": {
+            "member": {
+              "state": {
+                "cash": 4,
+                "stage": 1
+              },
+              "reward": 0,
+              "contribution": {
+                "work": 0
+              },
+              "terminal": false
+            }
+          },
+          "after": {
+            "member": {
+              "state": {
+                "cash": 1,
+                "stage": 2
+              },
+              "reward": 0,
+              "contribution": {
+                "work": 0
+              },
+              "terminal": false
+            }
+          }
+        },
+        {
+          "allowed": true,
+          "reason": "ALLOWED",
+          "before": {
+            "member": {
+              "state": {
+                "cash": 1,
+                "stage": 2
+              },
+              "reward": 0,
+              "contribution": {
+                "work": 0
+              },
+              "terminal": false
+            }
+          },
+          "after": {
+            "member": {
+              "state": {
+                "cash": 4,
+                "stage": 3
+              },
+              "reward": 0,
+              "contribution": {
+                "work": 0
+              },
+              "terminal": true
+            }
+          }
+        }
+      ],
+      "initial": {
+        "member": {
+          "state": {
+            "cash": 4,
+            "stage": 0
+          },
+          "reward": 0,
+          "contribution": {
+            "work": 0
+          },
+          "terminal": false
+        }
+      },
+      "loop_start": null,
+      "certificate": null
+    },
+    "findings": [
+      {
+        "condition": {
+          "id": "refund_amount",
+          "kind": "transition",
+          "basis": "intent",
+          "source": "참가를 취소하면 수수료를 제외한 1을 돌려준다.",
+          "expect": "post_cash == pre_cash + 1",
+          "when": true,
+          "actor": null,
+          "action": "cancel",
+          "params": {},
+          "within": null,
+          "exempt_when": false,
+          "fields": [],
+          "weights": {},
+          "balance": 0,
+          "limit": null,
+          "reset_action": null
+        },
+        "certainty": "CONFIRMED",
+        "kind": "transition",
+        "property_id": "refund_amount",
+        "basis": "intent",
+        "source": "참가를 취소하면 수수료를 제외한 1을 돌려준다.",
+        "actor": "member",
+        "moves": [
+          {
+            "actor": "member",
+            "action": "apply",
+            "params": {}
+          },
+          {
+            "actor": "member",
+            "action": "pay",
+            "params": {}
+          },
+          {
+            "actor": "member",
+            "action": "cancel",
+            "params": {}
+          }
+        ],
+        "expected": true,
+        "actual": false,
+        "observed": {
+          "step_reason": "ALLOWED",
+          "post_cash": 4,
+          "pre_cash": 1
+        },
+        "locations": [
+          {
+            "side": "intent",
+            "path": [
+              "properties",
+              0
+            ],
+            "line": null,
+            "column": null
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              2,
+              "effects",
+              1,
+              "if"
+            ],
+            "line": 28,
+            "column": 60
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              2,
+              "effects",
+              1,
+              "value"
+            ],
+            "line": 28,
+            "column": 84
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              2,
+              "guard"
+            ],
+            "line": 27,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              1,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": 23,
+            "column": 22
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              1,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 23,
+            "column": 47
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              1,
+              "effects",
+              1,
+              "if"
+            ],
+            "line": 23,
+            "column": 60
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              1,
+              "effects",
+              1,
+              "value"
+            ],
+            "line": 23,
+            "column": 84
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              1,
+              "guard"
+            ],
+            "line": 22,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              0,
+              "effects",
+              0,
+              "if"
+            ],
+            "line": 18,
+            "column": 22
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              0,
+              "effects",
+              0,
+              "value"
+            ],
+            "line": 18,
+            "column": 47
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              0,
+              "guard"
+            ],
+            "line": 17,
+            "column": 12
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "state",
+              "cash",
+              "initial"
+            ],
+            "line": 5,
+            "column": 116
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "state",
+              "stage",
+              "initial"
+            ],
+            "line": 5,
+            "column": 53
+          },
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              2,
+              "id"
+            ],
+            "line": 26,
+            "column": 9
+          }
+        ],
+        "causes": [
+          {
+            "side": "candidate",
+            "path": [
+              "actions",
+              2,
+              "effects",
+              1,
+              "value"
+            ],
+            "line": 28,
+            "column": 84
+          }
+        ],
+        "first_violation_step": 3,
+        "trace": [
+          {
+            "allowed": true,
+            "reason": "ALLOWED",
+            "before": {
+              "member": {
+                "state": {
+                  "cash": 4,
+                  "stage": 0
+                },
+                "reward": 0,
+                "contribution": {
+                  "work": 0
+                },
+                "terminal": false
+              }
+            },
+            "after": {
+              "member": {
+                "state": {
+                  "cash": 4,
+                  "stage": 1
+                },
+                "reward": 0,
+                "contribution": {
+                  "work": 0
+                },
+                "terminal": false
+              }
+            }
+          },
+          {
+            "allowed": true,
+            "reason": "ALLOWED",
+            "before": {
+              "member": {
+                "state": {
+                  "cash": 4,
+                  "stage": 1
+                },
+                "reward": 0,
+                "contribution": {
+                  "work": 0
+                },
+                "terminal": false
+              }
+            },
+            "after": {
+              "member": {
+                "state": {
+                  "cash": 1,
+                  "stage": 2
+                },
+                "reward": 0,
+                "contribution": {
+                  "work": 0
+                },
+                "terminal": false
+              }
+            }
+          },
+          {
+            "allowed": true,
+            "reason": "ALLOWED",
+            "before": {
+              "member": {
+                "state": {
+                  "cash": 1,
+                  "stage": 2
+                },
+                "reward": 0,
+                "contribution": {
+                  "work": 0
+                },
+                "terminal": false
+              }
+            },
+            "after": {
+              "member": {
+                "state": {
+                  "cash": 4,
+                  "stage": 3
+                },
+                "reward": 0,
+                "contribution": {
+                  "work": 0
+                },
+                "terminal": true
+              }
+            }
+          }
+        ],
+        "initial": {
+          "member": {
+            "state": {
+              "cash": 4,
+              "stage": 0
+            },
+            "reward": 0,
+            "contribution": {
+              "work": 0
+            },
+            "terminal": false
+          }
+        },
+        "loop_start": null,
+        "certificate": null
+      }
+    ],
+    "impacts": [
+      {
+        "severity": "medium",
+        "reason": "observable_rule_violation"
+      }
+    ],
+    "evidence_hashes": [
+      "0b04b736d5282ac0d0e9f9f9a01175ac8f78c4f25256707ad4a7a253c1c1086c"
+    ]
+  },
+  "finding_details": [
+    {
+      "finding_id": "finding-0b04b736d5282ac0d0e9f9f9a01175ac8f78c4f25256707ad4a7a253c1c1086c",
+      "evidence_sha256": "0b04b736d5282ac0d0e9f9f9a01175ac8f78c4f25256707ad4a7a253c1c1086c",
+      "violation_step": 3,
+      "candidate_steps": [
+        {
+          "execution": {
+            "guard": true,
+            "effects": [
+              {
+                "rule_id": "apply.effects.0",
+                "condition": true,
+                "fired": true,
+                "reward_delta": 0,
+                "contribution_delta": {},
+                "assignment": [
+                  "stage",
+                  1
+                ]
+              }
+            ]
+          },
+          "changed_state_variables": {
+            "member": [
+              "stage"
+            ]
+          },
+          "locations": [
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                0,
+                "id"
+              ],
+              "line": 16,
+              "column": 9
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                0,
+                "guard"
+              ],
+              "line": 17,
+              "column": 12
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                0,
+                "effects",
+                0
+              ],
+              "line": 18,
+              "column": 16
+            }
+          ]
+        },
+        {
+          "execution": {
+            "guard": true,
+            "effects": [
+              {
+                "rule_id": "pay.effects.0",
+                "condition": true,
+                "fired": true,
+                "reward_delta": 0,
+                "contribution_delta": {},
+                "assignment": [
+                  "stage",
+                  2
+                ]
+              },
+              {
+                "rule_id": "pay.effects.1",
+                "condition": true,
+                "fired": true,
+                "reward_delta": 0,
+                "contribution_delta": {},
+                "assignment": [
+                  "cash",
+                  1
+                ]
+              }
+            ]
+          },
+          "changed_state_variables": {
+            "member": [
+              "cash",
+              "stage"
+            ]
+          },
+          "locations": [
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                1,
+                "id"
+              ],
+              "line": 21,
+              "column": 9
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                1,
+                "guard"
+              ],
+              "line": 22,
+              "column": 12
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                1,
+                "effects",
+                0
+              ],
+              "line": 23,
+              "column": 16
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                1,
+                "effects",
+                1
+              ],
+              "line": 23,
+              "column": 54
+            }
+          ]
+        },
+        {
+          "execution": {
+            "guard": true,
+            "effects": [
+              {
+                "rule_id": "cancel.effects.0",
+                "condition": true,
+                "fired": true,
+                "reward_delta": 0,
+                "contribution_delta": {},
+                "assignment": [
+                  "stage",
+                  3
+                ]
+              },
+              {
+                "rule_id": "cancel.effects.1",
+                "condition": true,
+                "fired": true,
+                "reward_delta": 0,
+                "contribution_delta": {},
+                "assignment": [
+                  "cash",
+                  4
+                ]
+              }
+            ]
+          },
+          "changed_state_variables": {
+            "member": [
+              "cash",
+              "stage"
+            ]
+          },
+          "locations": [
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                2,
+                "id"
+              ],
+              "line": 26,
+              "column": 9
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                2,
+                "guard"
+              ],
+              "line": 27,
+              "column": 12
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                2,
+                "effects",
+                0
+              ],
+              "line": 28,
+              "column": 16
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                2,
+                "effects",
+                1
+              ],
+              "line": 28,
+              "column": 54
+            }
+          ]
+        }
+      ],
+      "expectation": {
+        "kind": "exact",
+        "field": "cash",
+        "before": 1,
+        "expected": 2,
+        "actual": 4,
+        "inclusive": null,
+        "expected_delta": 1,
+        "actual_delta": 3,
+        "difference": 2,
+        "children": [],
+        "reason": null
+      }
+    }
+  ],
+  "input": {
+    "source": "schema_version: 1\nid: refund_practice\nactors:\n  - member\nstate: { stage: { type: int, scope: actor, initial: 0, min: 0, max: 3 }, cash: { type: int, scope: actor, initial: 4, min: 0, max: 8 } }\nreward:\n  min: 0\n  max: 100\n  initial: 0\ncontribution:\n  work:\n    min: 0\n    max: 10\n    initial: 0\nactions:\n  - id: apply\n    guard: \"stage == 0\"\n    effects: [ { if: true, set: stage, value: \"1\" } ]\n    actors:\n      - member\n  - id: pay\n    guard: \"stage == 1 and cash >= 3\"\n    effects: [ { if: true, set: stage, value: \"2\" }, { if: true, set: cash, value: \"cash - 3\" } ]\n    actors:\n      - member\n  - id: cancel\n    guard: \"stage == 2\"\n    effects: [ { if: true, set: stage, value: \"3\" }, { if: true, set: cash, value: \"cash + 3\" } ]\n    actors:\n      - member\nnormal_actions:\n  - apply\nendpoint: true\nterminal: \"stage == 3\"\ninvariants:\n  - \"cash >= 0\"\n",
+    "contract": {
+      "mode": "intent",
+      "bounds": {
+        "depth": 24,
+        "states": 12000,
+        "transitions": 100000,
+        "seconds": 3
+      },
+      "properties": [
+        {
+          "id": "refund_amount",
+          "kind": "transition",
+          "basis": "intent",
+          "source": "참가를 취소하면 수수료를 제외한 1을 돌려준다.",
+          "when": true,
+          "expect": "post_cash == pre_cash + 1",
+          "balance": 0,
+          "exempt_when": false,
+          "action": "cancel",
+          "params": {}
+        }
+      ]
+    }
+  }
+}

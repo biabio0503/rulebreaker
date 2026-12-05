@@ -362,3 +362,7 @@ Phase 0에서 분기한 전용 브랜치의 제품 `b2bd696`에서 B 분석·API
 ## Phase 14 · 최종 README와 기술 문서
 
 Phase 13 동결 판본 `b78f0ae`에서 문서 브랜치 `feature/phase14-documentation`을 분기했다. [README](README.md)에 환불 규칙의 입력·반례·수정본, 커넥트 포 시연, 여섯 기술 흐름도, 모드별 검사 근거와 공식·독립 평가의 분모를 정리했다. [문서 작성 참고자료](REFERENCES.md#문서-작성-참고자료)에 SIOT README를 기록했다. [문서 검수 결과](EVALUATION.md#phase-14--readme-검수)
+
+## Phase 16 · 규칙 작성 설명서
+
+[README](README.md#규칙-작성-방식)에서 새 모델의 기본 작성 방식과 가져오기·폼 편집 용도를 안내한다. [YAML 실습](docs/rule-modeling.md), [GUI 편집](docs/guides/gui-editor-guide.md), [분석과 디버깅](docs/guides/analysis-guide.md), [DSL 레퍼런스](docs/guides/dsl-reference.md)를 연결했다. [실습 모델과 계약](docs/guides/refund-practice/)은 빈 프로젝트에서 작성해 각각 내보낸 파일이다. [폼 입력 화면](docs/guides/screens/)은 실제 브라우저에서 촬영했고 분석 화면은 Phase 13 자료를 재사용했다. [검증 기록](EVALUATION.md#phase-16--작성-실습-재현) · [실습 분석 응답](docs/evidence/phase16/refund-practice-result.json)

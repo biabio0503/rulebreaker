@@ -548,3 +548,18 @@ E0의 506회는 `ceb8405`의 기존 실측이다. 이번에는 기준선 manifes
 기존 enum 시뮬레이터 테스트는 화면을 열 때의 0단계 응답과 사용자가 실행한 1단계 응답 중 먼저 도착한 것을 읽었다. 이제 초기 이력이 표시된 뒤 실행하고 실제 행동과 enum 식별자까지 대조한다. macOS 전체 CI는 Python, 프런트엔드 단위 검사, 빌드·라이선스·ZIP 검사와 두 데스크톱 폭의 Chromium 워크플로를 실행한다. [enum 회귀](frontend/tests/e2e/enum-labels.spec.ts) · [main 검증 이력](https://github.com/biabio0503/rulebreaker/actions/workflows/ci.yml?query=branch%3Amain)
 
 제출용 제품 커밋 `b8658d9`의 macOS 로컬 검증에서 입력·설계 계약·enum·워크스페이스 시나리오 32/32가 통과했다. 작성기 관련 별도 스냅샷에서 기존 회귀 22/22와 저장·분석·내보내기 보호 시나리오 2/2를 확인했다. 프런트엔드 단위 테스트 61개, TypeScript, ESLint, Prettier, OpenAPI 동기화와 프로덕션 빌드도 통과했다. 요청에 따라 main 병합으로 자동 시작된 전체 CI를 취소했다. 이 버전의 전체 CI 결과는 미확정이다. [취소된 실행](https://github.com/biabio0503/rulebreaker/actions/runs/47513994343)
+
+## Phase 16 · 작성 실습 재현
+
+제품 기준 `b069e6b`의 macOS 로컬 API, 분리된 SQLite DB, Playwright Chromium 1440×900에서 진행했다. B 분석의 한도는 깊이 24, 상태 12,000, 전이 100,000, 시간 3초였다. [실습 순서와 입력값](docs/guides/gui-editor-guide.md) · [GUI의 첫 분석 응답](docs/evidence/phase16/refund-practice-result.json)
+
+| 실행 경로 | 관측한 결과 |
+|---|---|
+| 시작 화면 → 새 프로젝트 → 폼 | 기본 행동을 신청으로 편집하고 상태 2개·행동 3개·불변식·종료식·독립 계약을 직접 입력했다. 폼 반영 후 모델 유효, 버전 저장 성공. 판본 원문과 GUI에서 내려받은 모델 YAML이 바이트 단위로 일치했다. |
+| 설계 계약 → 분석 실행 → 반례 재생 | `CONFIRMED`, 4상태·9전이 시도. `refund_amount` 검사 1회·위반 1회. `member: apply → pay → cancel`의 세 번째 행동에서 잔액 1 → 4, 기대 2. 엔진 재생 확인 및 초기 상태에서 세 단계 이동 성공. |
+| 별도 브라우저 → 모델 YAML 열기 → 독립 계약 파일 열기 | 같은 조건에서 판정·반례·증거 해시·커버리지·기대값이 첫 실행과 일치했다. [모델](docs/guides/refund-practice/model.yaml) · [계약](docs/guides/refund-practice/intent.yaml) |
+| 세 번째 새 프로젝트 → YAML 가이드 코드 블록 직접 입력 | 신청 단계부터 검증한 뒤 두 행동을 추가했다. GUI판과 정규화 모델 지문, 상태·전이 수, 계약 커버리지, 행동열과 기대·실제 잔액이 일치했다. 직접 작성한 YAML은 줄 배치가 달라 발견의 원문 행·열 및 이를 포함한 증거 해시는 다르다. |
+| YAML 효과 한 줄 수정 → 버전 저장 → 동일 조건 재검증 → 실행 비교 | 취소 효과를 `cash + 1`로 바꾸자 `PROVEN`, 전체 4상태·12전이 시도, 발견 0건. 비교 화면에서 동일 계약·탐색 조건을 확인했다. |
+| 기본 제공 환불 예제의 디버깅 가이드 | 기존 브라우저 시나리오 `A·D·E 환불 위반의 실측 상태를 재생하고 같은 의무로 수정본을 다시 검사한다` 1/1 통과. 그래프·원인·재생·커버리지·수정본 비교를 확인했다. [기존 시나리오](frontend/tests/e2e/workspace-scenarios.spec.ts) |
+
+README와 사용자 가이드 4개의 상대 링크 152곳과 이미지 참조 18곳에서 파일 및 문서 앵커를 확인했다. 전체 회귀·벤치마크 및 다른 브라우저는 이번 대표 사례 검증 범위 밖이다.
