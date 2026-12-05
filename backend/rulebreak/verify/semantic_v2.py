@@ -237,6 +237,8 @@ class _Machine:
             w.condition = b.spec
             w.causes = direct_causes(self.c, w, steps, b)
             w.locations = _places(self.c, b, w, steps)
+            if b.spec.kind in {"invariant", "resource_conservation", "transition"}:
+                w.causes = [site for site in w.locations if site.path[:1] == ["actions"] and site.path[-1] != "id"]
             if b.basis == "inferred":
                 w.certainty = "POTENTIAL_RISK"
         w.first_violation_step = first_violation(w, self.checks, steps)
