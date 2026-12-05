@@ -1,4 +1,11 @@
-import { useId, useLayoutEffect, useMemo, useRef, type RefObject } from "react";
+import {
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
 import EditorModule from "react-simple-code-editor";
 import { CST, Lexer } from "yaml";
 import example from "./take-example.yaml?raw";
@@ -51,13 +58,31 @@ export default function YamlEditor({
   invalid,
   editor,
   onChange,
+  searchable = false,
 }: {
   source: string;
   readOnly: boolean;
+  searchable?: boolean;
   invalid: boolean;
   editor: RefObject<HTMLTextAreaElement | null>;
   onChange: (s: string) => void;
 }) {
+  const [searching, setSearching] = useState(false);
+  const [query, setQuery] = useState("");
+  const search = useRef<HTMLInputElement>(null);
+  const canFind = query.length > 0 && source.includes(query);
+  function findNext() {
+    const input = editor.current;
+    if (!input || !canFind) return;
+    const start = source.indexOf(query, input.selectionEnd);
+    const offset = start < 0 ? source.indexOf(query) : start;
+    input.focus();
+    input.setSelectionRange(offset, offset + query.length);
+    const line = source
+      .slice(0, offset)
+      .split(/\r\n|[\r\n\u0085\u2028\u2029]/).length;
+    input.scrollTop = Math.max(0, (line - 3) * 22);
+  }
   const gutter = useRef<HTMLPreElement>(null);
   const stack = useRef<HTMLDivElement>(null);
   const textareaId = useId();
@@ -83,7 +108,64 @@ export default function YamlEditor({
   );
   return (
     <>
-      <div className="code-edit">
+      {searchable && (
+        <div className="rb-source-search">
+          <button
+            aria-expanded={searching}
+            onClick={() => {
+              setSearching(!searching);
+              if (!searching)
+                requestAnimationFrame(() => search.current?.focus());
+            }}
+          >
+            원문 검색
+          </button>
+          {searching && (
+            <>
+              <input
+                ref={search}
+                type="search"
+                aria-label="원문 검색어"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    findNext();
+                  }
+                  if (event.key === "Escape") {
+                    setSearching(false);
+                    editor.current?.focus();
+                  }
+                }}
+              />
+              <button disabled={!canFind} onClick={findNext}>
+                다음 일치 항목
+              </button>
+              {query && !canFind && (
+                <small role="status">일치하는 문자열 없음</small>
+              )}
+            </>
+          )}
+        </div>
+      )}
+      <div
+        className="code-edit"
+        onKeyDown={(event) => {
+          if (
+            searchable &&
+            (event.ctrlKey || event.metaKey) &&
+            event.key === "f"
+          ) {
+            event.preventDefault();
+            setSearching(true);
+            requestAnimationFrame(() => {
+              search.current?.focus();
+              search.current?.select();
+            });
+          }
+        }}
+      >
         <pre className="gutter" ref={gutter} aria-hidden="true">
           {numbers}
         </pre>

@@ -1,3 +1,7 @@
+import { useWorkbench, WorkspaceSlot } from "../workbench/context";
+import { SavedGraph } from "../workbench/SavedGraph";
+import { RuleExplorer } from "../workbench/authoring/RuleExplorer";
+import "../workbench/authoring/authoring.css";
 import { readYamlFile, yamlSelection } from "../readYaml";
 import { downloadText } from "../download";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -57,6 +61,14 @@ export default function Studio({
   sourceLine: number | null;
   onSimulate: () => void;
 }) {
+  const workspace = useWorkbench();
+  const seededSource = revision?.source ?? workspace?.seed?.source ?? "";
+  const [conflict, setConflict] = useState<Revision | null>(null);
+  const [rejectedImport, setRejectedImport] = useState<{
+    name: string;
+    source: string;
+    error: unknown;
+  } | null>(null);
   const [goldens, setGoldens] = useState(revision?.goldens || []);
   const changedGoldens =
     JSON.stringify(goldens) !== JSON.stringify(revision?.goldens || []);
@@ -65,9 +77,9 @@ export default function Studio({
     new Set(goldens.map((g) => g.id)).size === goldens.length;
   const [focusPath, setFocusPath] = useState<(string | number)[] | null>(null);
   const [query, setQuery] = useState("");
-  const [source, setSource] = useState(revision?.source || ""),
+  const [source, setSource] = useState(seededSource),
     [validated, setValidated] = useState<Validation | null>(null),
-    [tab, setTab] = useState<"YAML" | "폼">(revision ? "YAML" : "폼"),
+    [tab, setTab] = useState<"YAML" | "폼">(seededSource ? "YAML" : "폼"),
     [form, setForm] = useState<RuleModel>(revision?.ast || newPolicy),
     [pendingForm, setPendingForm] = useState<FormSource | null>(null),
     [error, setError] = useState<unknown>(null),
@@ -83,6 +95,13 @@ export default function Studio({
   });
   const editEpoch = useRef(0);
   const importSequence = useRef(0);
+  useEffect(
+    () => () => {
+      importSequence.current++;
+      seq.current++;
+    },
+    [],
+  );
   const [editorDocument, setEditorDocument] = useState(0);
   const imported = useRef<HTMLInputElement>(null);
   const sourceChanged = useRef(false);
@@ -185,19 +204,30 @@ export default function Studio({
       editForm(target.model, undefined, target.yaml);
     }
   };
-  const save = async () => {
+  const save = async (parentId: string | null = revision?.id ?? null) => {
     if (!validated || validated.source !== source || formDirty) return;
     setBusy(true);
     try {
       const r = await api.save(project.id, {
         source,
-        parent_id: revision?.id ?? null,
+        parent_id: parentId,
         goldens,
       });
       setGoldens(r.goldens);
+      setConflict(null);
+      setError(null);
       onSave(r);
     } catch (e) {
       setError(e);
+      if (workspace && e instanceof ApiError && e.code === "STALE_PARENT") {
+        setConflict(null);
+        try {
+          const latest = await api.project(project.id);
+          if (latest.head_id) setConflict(await api.revision(latest.head_id));
+        } catch (readError) {
+          setError(readError);
+        }
+      }
     } finally {
       setBusy(false);
     }
@@ -205,6 +235,7 @@ export default function Studio({
   const replaceSource = (value: string) => {
     editEpoch.current++;
     setFocusPath(null);
+    workspace?.selectPath(null);
     if (value === source && !formDirty && validated?.source === source) {
       setTab("YAML");
       return;
@@ -232,7 +263,10 @@ export default function Studio({
           Math.abs(a.column - col) - Math.abs(b.column - col) ||
           b.path.length - a.path.length,
       );
-    setFocusPath(path ?? matching?.[0]?.path ?? null);
+    const selected = path ?? matching?.[0]?.path ?? null;
+    setFocusPath(selected);
+    workspace?.selectPath(selected);
+    workspace?.setTab("editor");
     setTab("YAML");
     window.setTimeout(() => {
       const box = editor.current;
@@ -264,6 +298,21 @@ export default function Studio({
     try {
       const raw = await readYamlFile(file);
       if (request !== importSequence.current) return;
+      if (workspace) {
+        try {
+          await api.validate(raw);
+        } catch (reason) {
+          if (
+            request === importSequence.current &&
+            version === editEpoch.current
+          ) {
+            setRejectedImport({ name: file.name, source: raw, error: reason });
+            workspace.setTab("editor");
+          }
+          return;
+        }
+      }
+      if (request !== importSequence.current) return;
       if (version !== editEpoch.current) {
         setError(
           new Error(
@@ -277,12 +326,387 @@ export default function Studio({
         !window.confirm("현재 편집 중인 규칙을 이 YAML 파일로 바꿀까요?")
       )
         return;
+      setRejectedImport(null);
+      workspace?.setTab("editor");
       setEditorDocument((v) => v + 1);
       replaceSource(raw);
     } catch (error) {
-      if (request === importSequence.current) setError(error);
+      if (request === importSequence.current) {
+        workspace?.setTab("editor");
+        setError(error);
+      }
     }
   };
+  const saveButton = (
+    <button
+      className={workspace ? "" : "primary"}
+      disabled={
+        !current ||
+        busy ||
+        !completeGoldens ||
+        (source === revision?.source && !changedGoldens)
+      }
+      onClick={() => void save()}
+    >
+      <Icon name="branch" size={16} />
+      버전 저장
+    </button>
+  );
+  const fileTools = (
+    <>
+      <input
+        hidden
+        ref={imported}
+        type="file"
+        accept=".yaml,.yml,application/yaml,text/yaml"
+        aria-label="YAML 가져오기"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = "";
+          void importFile(file);
+        }}
+      />
+      <button disabled={busy} onClick={() => imported.current?.click()}>
+        YAML 가져오기
+      </button>
+      <button
+        disabled={!displayedSource || (tab === "폼" && !!draftSource.problem)}
+        onClick={download}
+      >
+        YAML 내보내기
+      </button>
+    </>
+  );
+  const editArea = (
+    <>
+      <section className="editor-panel">
+        <div className="editor-head">
+          <span className="file-label">
+            <Icon name="studio" size={17} />
+            {model?.id ?? lastValid?.id ?? form.id}.yaml
+          </span>
+          <div className="segmented" aria-label="규칙 편집 방식">
+            {(["YAML", "폼"] as const).map((t) => (
+              <button
+                key={t}
+                aria-pressed={tab === t}
+                disabled={
+                  busy ||
+                  (t === "YAML" && !!draftSource.problem) ||
+                  (t === "폼" &&
+                    (source !== "" || sourceChanged.current) &&
+                    !current &&
+                    tab !== "폼")
+                }
+                onClick={() => {
+                  if (
+                    t === "YAML" &&
+                    (formDirty || (!source && !sourceChanged.current))
+                  )
+                    replaceSource(draftSource.problem ? source : preview);
+                  else setTab(t);
+                }}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        </div>
+        {tab === "YAML" ? (
+          <YamlEditor
+            key={editorDocument}
+            source={source}
+            readOnly={busy}
+            invalid={error instanceof ApiError && !current}
+            editor={editor}
+            onChange={replaceSource}
+            searchable={!!workspace}
+          />
+        ) : (
+          <fieldset className="form-busy" disabled={busy}>
+            <RuleForm
+              key={focusPath?.join(".") ?? "form"}
+              model={form}
+              focusPath={focusPath}
+              onChange={editForm}
+            />
+          </fieldset>
+        )}
+        {tab === "폼" && !!form.patch_allowlist?.length && (
+          <p className="inset">
+            YAML 전용 항목 <code>patch_allowlist</code> · 기존 파일에 있는{" "}
+            {form.patch_allowlist.length}개 항목을 유지합니다.
+            <button
+              onClick={() => {
+                const line = validated?.spans.find(
+                  (s) => s.path.length === 1 && s.path[0] === "patch_allowlist",
+                );
+                if (current && line) jump(line.line, line.column, line.path);
+                else replaceSource(draftSource.problem ? source : preview);
+              }}
+            >
+              YAML에서 열기
+            </button>
+          </p>
+        )}
+        <div className="form-toolbar">
+          {focusPath?.length && tab === "YAML" && current ? (
+            <button onClick={() => setTab("폼")}>
+              폼에서 {focusPath.join(".")} 열기
+            </button>
+          ) : null}
+          {!workspace && fileTools}
+          {tab === "폼" && (
+            <>
+              <button
+                disabled={!history.current.past.length || busy}
+                onClick={() => moveHistory(true)}
+              >
+                실행 취소
+              </button>
+              <button
+                disabled={!history.current.future.length || busy}
+                onClick={() => moveHistory(false)}
+              >
+                다시 실행
+              </button>
+            </>
+          )}
+        </div>
+        {tab === "폼" && (
+          <details className="form-preview">
+            <summary>실시간 YAML 미리보기</summary>
+            <p>
+              폼에서 바꾼 규칙을 원문에 반영합니다. 유지한 항목의 주석은 해당
+              항목과 함께 저장됩니다.
+            </p>
+            <pre>{preview}</pre>
+          </details>
+        )}
+        {revision && displayedSource !== revision.source && (
+          <details className="revision-compare">
+            <summary>저장한 버전과 비교</summary>
+            <div>
+              <div>
+                <h4>저장한 규칙</h4>
+                <pre>{revision.source}</pre>
+              </div>
+              <div>
+                <h4>편집 중인 규칙</h4>
+                <pre>{displayedSource}</pre>
+              </div>
+            </div>
+          </details>
+        )}
+        <footer className="editor-foot">
+          <span>
+            {tab === "YAML"
+              ? lines.length + " lines · UTF-8"
+              : "구조화된 규칙 폼"}
+          </span>
+          {tab === "YAML" ? (
+            <button
+              onClick={() => void validate(source)}
+              disabled={busy || checking}
+            >
+              검증
+            </button>
+          ) : (
+            <div className="action-row">
+              {formDirty && (
+                <button
+                  onClick={() => {
+                    if (window.confirm("폼 변경을 취소할까요?")) {
+                      setPendingForm(null);
+                      setError(null);
+                      if (source) void validate(source);
+                      else setForm(lastValid ?? newPolicy);
+                    }
+                  }}
+                >
+                  폼 변경 취소
+                </button>
+              )}
+              <button
+                onClick={() => {
+                  if (!current && !draftSource.problem)
+                    void validate(preview, undefined, true);
+                }}
+                disabled={busy}
+              >
+                폼 반영
+              </button>
+            </div>
+          )}
+        </footer>
+      </section>
+    </>
+  );
+  const problems = (
+    <>
+      {tab === "폼" && !!draftSource.problem && (
+        <ErrorBox error={draftSource.problem} />
+      )}
+      {error !== null && (
+        <div className={workspace ? "rb-editor-problems" : "section"}>
+          <ErrorBox error={error} />
+          {error instanceof ApiError && !!error.path.length && (
+            <p>
+              입력 위치 <code>{error.path.join(" → ")}</code>
+            </p>
+          )}
+          {tab === "YAML" && !current && lastValid && (
+            <details>
+              <summary>마지막 정상 모델 확인</summary>
+              <Rulebook model={lastValid} />
+            </details>
+          )}
+          {tab === "YAML" && error instanceof ApiError && error.line && (
+            <button onClick={() => jump(error.line!, error.column)}>
+              오류 위치로 이동 · {error.line}행 {error.column}열
+            </button>
+          )}
+        </div>
+      )}
+      {rejectedImport && (
+        <section
+          className="rb-editor-problems"
+          role="region"
+          aria-label="가져오기 실패"
+        >
+          <h3>{rejectedImport.name} 가져오기 실패</h3>
+          <p>현재 편집 내용이 보존되었습니다.</p>
+          <ErrorBox error={rejectedImport.error} />
+          <details>
+            <summary>가져온 파일 원문</summary>
+            <pre>{rejectedImport.source}</pre>
+          </details>
+          <button onClick={() => setRejectedImport(null)}>닫기</button>
+        </section>
+      )}
+      {conflict && (
+        <section className="rb-editor-problems" aria-label="버전 충돌">
+          <h3>다른 창에서 새 버전을 저장했습니다</h3>
+          <p>
+            최신 버전 {conflict.id.slice(0, 8)}과 내 원문·보호 수순을
+            비교하세요. 현재 편집본을 저장하면 해당 버전의 다음 판본이 됩니다.
+          </p>
+          <details>
+            <summary>최신 버전 원문 및 보호 수순</summary>
+            <pre>{conflict.source}</pre>
+            <pre>{JSON.stringify(conflict.goldens, null, 2)}</pre>
+          </details>
+          <details>
+            <summary>내 원문 및 보호 수순</summary>
+            <pre>{displayedSource}</pre>
+            <pre>{JSON.stringify(goldens, null, 2)}</pre>
+          </details>
+          <button
+            disabled={!current || busy || !completeGoldens}
+            onClick={() => void save(conflict.id)}
+          >
+            현재 편집본을 최신 버전 다음에 저장
+          </button>
+          <button onClick={() => setConflict(null)}>계속 편집</button>
+        </section>
+      )}
+    </>
+  );
+  const analysis = (
+    <SemanticPanel
+      goldens={goldens}
+      revisionId={revision?.id}
+      source={formDirty ? preview : source}
+      model={model}
+      onJump={jump}
+    />
+  );
+  const authorTools = (
+    <>
+      {(tab === "폼" || model) && (
+        <Rulebook model={tab === "폼" ? form : model!} />
+      )}
+      <BoardPanel source={source} ready={Boolean(current)} onJump={jump} />
+      <GoldenEditor
+        rows={goldens}
+        model={model}
+        disabled={busy || !current}
+        onChange={setGoldens}
+      />
+    </>
+  );
+  if (workspace) {
+    const selected = workspace.selectedPath;
+    const activeAction =
+      selected?.[0] === "actions" && typeof selected[1] === "number"
+        ? model?.actions[selected[1]]
+        : undefined;
+    const dirty =
+      formDirty || changedGoldens || source !== (revision?.source ?? "");
+    return (
+      <>
+        <WorkspaceSlot name="files">
+          {fileTools}
+          {saveButton}
+        </WorkspaceSlot>
+        <WorkspaceSlot name="explorer">
+          <RuleExplorer
+            model={model ?? lastValid}
+            validation={current ? validated : null}
+            selected={selected}
+            open={(path, span) => {
+              if (!current || busy) return;
+              if (tab === "YAML" && span) {
+                jump(span.line, span.column, path);
+                return;
+              }
+              setFocusPath(path);
+              workspace.selectPath(path);
+              workspace.setTab("editor");
+              setTab("폼");
+            }}
+          />
+        </WorkspaceSlot>
+        <WorkspaceSlot name="validation">
+          <span aria-live="polite">
+            {checking
+              ? "모델 검증 중"
+              : current
+                ? "✓ 모델 유효"
+                : error
+                  ? "⚠ 입력 확인"
+                  : "검증 대기"}{" "}
+            · {dirty ? "편집본" : revision ? "저장된 판본" : "저장 전"}
+          </span>
+        </WorkspaceSlot>
+        <WorkspaceSlot name="tools">
+          {revision && (
+            <button onClick={onSimulate}>저장한 버전 시뮬레이션</button>
+          )}
+          {authorTools}
+        </WorkspaceSlot>
+        <SavedGraph
+          revision={revision}
+          source={model ? source : null}
+          jump={jump}
+        />
+        <header className="rb-editor-top">
+          <div>
+            <h1>
+              {activeAction?.id ?? model?.id ?? lastValid?.id ?? project.name}
+            </h1>
+            {activeAction?.description ? (
+              <p>{activeAction.description}</p>
+            ) : null}
+          </div>
+          {selected && <code>{selected.join(" › ")}</code>}
+        </header>
+        {problems}
+        {editArea}
+        {analysis}
+      </>
+    );
+  }
   return (
     <div className="workarea">
       <main className="canvas">
@@ -295,245 +719,14 @@ export default function Studio({
               {revision && (
                 <button onClick={onSimulate}>저장한 버전 시뮬레이션</button>
               )}
-              <button
-                className="primary"
-                disabled={
-                  !current ||
-                  busy ||
-                  !completeGoldens ||
-                  (source === revision?.source && !changedGoldens)
-                }
-                onClick={() => void save()}
-              >
-                <Icon name="branch" size={16} />
-                버전 저장
-              </button>
+              {saveButton}
             </div>
           }
         />
-        <section className="editor-panel">
-          <div className="editor-head">
-            <span className="file-label">
-              <Icon name="studio" size={17} />
-              {revision?.ast.id || form.id}.yaml
-            </span>
-            <div className="segmented">
-              {(["YAML", "폼"] as const).map((t) => (
-                <button
-                  key={t}
-                  aria-pressed={tab === t}
-                  disabled={
-                    busy ||
-                    (t === "폼" &&
-                      (source !== "" || sourceChanged.current) &&
-                      !current &&
-                      tab !== "폼")
-                  }
-                  onClick={() => {
-                    if (
-                      t === "YAML" &&
-                      (formDirty || (!source && !sourceChanged.current))
-                    )
-                      replaceSource(draftSource.problem ? source : preview);
-                    else setTab(t);
-                  }}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-          </div>
-          {tab === "YAML" ? (
-            <YamlEditor
-              key={editorDocument}
-              source={source}
-              readOnly={busy}
-              invalid={error instanceof ApiError && !current}
-              editor={editor}
-              onChange={replaceSource}
-            />
-          ) : (
-            <fieldset className="form-busy" disabled={busy}>
-              <RuleForm
-                key={focusPath?.join(".") ?? "form"}
-                model={form}
-                focusPath={focusPath}
-                onChange={editForm}
-              />
-            </fieldset>
-          )}
-          {tab === "폼" && !!form.patch_allowlist?.length && (
-            <p className="inset">
-              YAML 전용 항목 <code>patch_allowlist</code> · 기존 파일에 있는{" "}
-              {form.patch_allowlist.length}개 항목을 유지합니다.
-              <button
-                onClick={() => {
-                  const line = validated?.spans.find(
-                    (s) =>
-                      s.path.length === 1 && s.path[0] === "patch_allowlist",
-                  );
-                  if (current && line) jump(line.line, line.column, line.path);
-                  else replaceSource(draftSource.problem ? source : preview);
-                }}
-              >
-                YAML에서 열기
-              </button>
-            </p>
-          )}
-          <div className="form-toolbar">
-            {focusPath?.length && tab === "YAML" && current ? (
-              <button onClick={() => setTab("폼")}>
-                폼에서 {focusPath.join(".")} 열기
-              </button>
-            ) : null}
-            <input
-              hidden
-              ref={imported}
-              type="file"
-              accept=".yaml,.yml,application/yaml,text/yaml"
-              aria-label="YAML 가져오기"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                e.target.value = "";
-                void importFile(file);
-              }}
-            />
-            <button disabled={busy} onClick={() => imported.current?.click()}>
-              YAML 가져오기
-            </button>
-            <button
-              disabled={
-                !displayedSource || (tab === "폼" && !!draftSource.problem)
-              }
-              onClick={download}
-            >
-              YAML 내보내기
-            </button>
-            {tab === "폼" && (
-              <>
-                <button
-                  disabled={!history.current.past.length || busy}
-                  onClick={() => moveHistory(true)}
-                >
-                  실행 취소
-                </button>
-                <button
-                  disabled={!history.current.future.length || busy}
-                  onClick={() => moveHistory(false)}
-                >
-                  다시 실행
-                </button>
-              </>
-            )}
-          </div>
-          {tab === "폼" && (
-            <details className="form-preview">
-              <summary>실시간 YAML 미리보기</summary>
-              <p>
-                폼에서 바꾼 규칙을 원문에 반영합니다. 유지한 항목의 주석은 해당
-                항목과 함께 저장됩니다.
-              </p>
-              <pre>{preview}</pre>
-            </details>
-          )}
-          {revision && displayedSource !== revision.source && (
-            <details className="revision-compare">
-              <summary>저장한 버전과 비교</summary>
-              <div>
-                <div>
-                  <h4>저장한 규칙</h4>
-                  <pre>{revision.source}</pre>
-                </div>
-                <div>
-                  <h4>편집 중인 규칙</h4>
-                  <pre>{displayedSource}</pre>
-                </div>
-              </div>
-            </details>
-          )}
-          <footer className="editor-foot">
-            <span>
-              {tab === "YAML"
-                ? lines.length + " lines · UTF-8"
-                : "구조화된 규칙 폼"}
-            </span>
-            {tab === "YAML" ? (
-              <button
-                onClick={() => void validate(source)}
-                disabled={busy || checking}
-              >
-                검증
-              </button>
-            ) : (
-              <div className="action-row">
-                {formDirty && (
-                  <button
-                    onClick={() => {
-                      if (window.confirm("폼 변경을 취소할까요?")) {
-                        setPendingForm(null);
-                        setError(null);
-                        if (source) void validate(source);
-                        else setForm(lastValid ?? newPolicy);
-                      }
-                    }}
-                  >
-                    폼 변경 취소
-                  </button>
-                )}
-                <button
-                  onClick={() => {
-                    if (!current && !draftSource.problem)
-                      void validate(preview, undefined, true);
-                  }}
-                  disabled={busy}
-                >
-                  폼 반영
-                </button>
-              </div>
-            )}
-          </footer>
-        </section>
-        {tab === "폼" && !!draftSource.problem && (
-          <ErrorBox error={draftSource.problem} />
-        )}
-        {error !== null && (
-          <div className="section">
-            <ErrorBox error={error} />
-            {error instanceof ApiError && !!error.path.length && (
-              <p>
-                입력 위치 <code>{error.path.join(" → ")}</code>
-              </p>
-            )}
-            {tab === "YAML" && !current && lastValid && (
-              <details>
-                <summary>마지막 정상 모델 확인</summary>
-                <Rulebook model={lastValid} />
-              </details>
-            )}
-            {tab === "YAML" && error instanceof ApiError && error.line && (
-              <button onClick={() => jump(error.line!, error.column)}>
-                오류 위치로 이동 · {error.line}행 {error.column}열
-              </button>
-            )}
-          </div>
-        )}
-        {(tab === "폼" || model) && (
-          <Rulebook model={tab === "폼" ? form : model!} />
-        )}
-        <SemanticPanel
-          goldens={goldens}
-          revisionId={revision?.id}
-          source={source}
-          model={model}
-          onJump={jump}
-        />
-        <BoardPanel source={source} ready={Boolean(current)} onJump={jump} />
-        <GoldenEditor
-          rows={goldens}
-          model={model}
-          disabled={busy || !current}
-          onChange={setGoldens}
-        />
+        {editArea}
+        {problems}
+        {analysis}
+        {authorTools}
       </main>
       <Inspector>
         <h3>모델 검증</h3>
