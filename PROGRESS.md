@@ -350,3 +350,7 @@ Phase 0에서 분기한 전용 브랜치의 제품 `b2bd696`에서 B 분석·API
 ## Phase 13 · 제품 UI·UX 확정
 
 기준 `1dfd855`에서 실제 로컬 API와 Chromium으로 환불·커넥트 포·수정 판본 재검증을 완료했다. 판본 식별, 첫 실행 상태와 계약 판정 문구를 수정하고 기존 워크스페이스의 기능과 디자인을 동결했다. 이후 변경은 제출을 막는 심각한 문제에 한한다. [검수 결과](EVALUATION.md#phase-13--최종-uiux-검수) · [대표 화면 8개](docs/design/phase13/screens/). Phase 14는 별도 지시를 기다리며 최종 전체 회귀는 Phase 15에 남겨 두었다.
+
+## Phase 14 · 최종 README와 기술 문서
+
+Phase 13 동결 판본 `b78f0ae`에서 문서 브랜치 `feature/phase14-documentation`을 분기했다. [README](README.md)에 환불 규칙의 입력·반례·수정본, 커넥트 포 시연, 여섯 기술 흐름도, 모드별 검사 근거와 공식·독립 평가의 분모를 정리했다. [문서 작성 참고자료](REFERENCES.md#문서-작성-참고자료)에 SIOT README를 기록했다. [문서 검수 결과](EVALUATION.md#phase-14--readme-검수)

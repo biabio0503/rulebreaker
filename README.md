@@ -2,15 +2,24 @@
 
 [![MIT License](docs/third-party/mit-badge.svg)](LICENSE)
 
-RuleBreak는 행사 운영자와 게임 설계자가 작성한 유한 규칙에서 조건이 깨지는 행동 순서를 찾아 재생하는 **오프라인 규칙 디버거**다. 설치 후에는 로컬 브라우저와 백엔드에서 규칙 작성, 시뮬레이션, 분석과 반례 재생을 진행한다. 같은 판본의 규칙서·원인 위치·보고서를 함께 확인할 수 있다.
+**RuleBreak는 행사 운영자와 보드게임 설계자를 위한 오프라인 규칙 디버거다.** 참가비를 결제한 사람이 취소하면 잔액이 1에서 2가 되어야 하는데 실제로는 4가 된다. RuleBreak에 규칙과 환불 계약을 입력하면, 이 차이가 처음 나타나는 세 행동과 잔액을 바꾼 규칙을 함께 볼 수 있다.
 
-A 모드는 현재 규칙의 선언과 실행 의미에서 확인할 수 있는 허점을 찾는다. B 모드는 별도로 명시한 설계 의도를 검사한다. 두 모드에서 반례의 발생 조건과 원인 규칙을 확인하고 행동열을 재생할 수 있다. [행사 환불 예제](docs/submission-preparation/PRODUCT_DIRECTION.md) · [지원 기능과 한계](docs/submission-preparation/PRODUCT_SCOPE.md)
+수동 플레이테스트는 사람이 고른 수순을 확인한다. RuleBreak는 유한하게 모델링한 상태에서 가능한 행동을 열거한다. 규칙 자체에 적힌 의무를 검사하거나 별도의 설계 계약을 추가할 수 있다. 발견 결과에는 사용한 입력, 탐색을 멈춘 이유, 재생 가능한 증거가 함께 남는다. 설치 후에는 로컬 브라우저와 API만으로 작성·분석·수정·재검증을 진행한다.
 
-Rule Studio의 빈 폼에서 소유자·대상·차례·행동 제한을 정하고, 저장한 판본을 Simulator에서 실행할 수 있다. YAML 가져오기와 폼 편집, 규칙서 미리보기, 지원하는 상태 자료형과 한계는 작성 가이드에 예시와 함께 설명한다. [규칙 작성 가이드](docs/rule-modeling.md)
+## 목차
+
+| 읽을 내용 | 바로가기 |
+|---|---|
+| 직접 사용하기 | [설치 및 실행](#설치-및-실행) · [행사 환불 시연](#행사-참가비-환불) · [수정 및 재검증](#규칙-수정과-재검증) · [커넥트 포](#보드게임의-차례-오류) |
+| 화면에서 근거 따라가기 | [사용자와 디버깅 흐름](#사용자와-디버깅-흐름) · [계약 커버리지](#설계-계약-커버리지) |
+| 분석 원리 이해하기 | [DSL과 상태 공간 탐색](#규칙-dsl과-분석-파이프라인) · [A/B 모드](#ab-모드의-검사-근거) · [반례와 원인](#반례와-원인-추적) · [Finding Explainer](#finding-explainer와-기대-결과) |
+| 평가 읽기 | [평가 방법과 재현](#벤치마크-평가-파이프라인) · [행사 및 보드게임 결과](#분야별-평가-결과) · [테스트 체계](#테스트와-검증) |
+| 소스 찾기 | [시스템 아키텍처](#시스템-아키텍처) · [디렉터리 구조](#디렉터리-구조) · [기술 스택](#기술-스택) |
+| 개발자 안내 | [CLI 및 API](#cli-및-api) · [지원 범위와 한계](#지원-범위와-한계) · [참고자료·라이선스·기여](#참고자료와-기여) |
 
 ## 설치 및 실행
 
-제출 준비 브랜치 `feature/submission-polish`를 체크아웃하고, `pyproject.toml`이 있는 폴더에서 시작한다. Python 3.11과 Node.js 24, npm이 필요하다. 아래는 macOS 또는 Linux용 명령이다. 이미 uv가 있다면 처음 두 줄을 건너뛰고 `.bootstrap/bin/uv` 대신 `uv`를 사용할 수 있다.
+Python 3.11, Node.js 24, npm을 준비한다. 다음은 macOS/Linux에서 이 README와 `pyproject.toml`이 있는 저장소 루트를 기준으로 한 명령이다. 최초 의존성 설치에는 네트워크 또는 준비된 패키지 캐시가 필요하다.
 
 ```sh
 python3.11 -m venv .bootstrap
@@ -19,54 +28,238 @@ python3.11 -m venv .bootstrap
 npm ci --prefix frontend
 ```
 
-두 터미널을 같은 저장소 루트에 열어 각각 실행한다.
+두 터미널을 같은 루트에 열고 첫 번째에서 API를 실행한다.
 
 ```sh
 .venv/bin/uvicorn rulebreak.api.main:app --host 127.0.0.1 --port 8000
 ```
 
+두 번째에서 프론트엔드를 실행한 뒤 브라우저에서 워크스페이스를 연다. 기본 DB는 API를 실행한 디렉터리의 `rulebreak.sqlite3`이다. 서버를 시작할 때 `RULEBREAK_DB_PATH`로 바꿀 수 있다. 종료할 때는 각 터미널에서 Ctrl+C를 누른다. [워크스페이스](http://127.0.0.1:5173) · [API 상태 확인](http://127.0.0.1:8000/api/v1/health)
+
 ```sh
 npm run dev --prefix frontend
 ```
 
-브라우저에서 [로컬 워크스페이스](http://127.0.0.1:5173)를 연다. [API 상태](http://127.0.0.1:8000/api/v1/health)에서 서버 상태를 확인할 수 있다. 기본 데이터 파일은 루트의 `rulebreak.sqlite3`이다. 다른 위치에 저장하려면 서버를 시작할 때 `RULEBREAK_DB_PATH`를 지정한다. 두 서버는 각 터미널에서 Ctrl+C로 종료한다.
+## 행사 참가비 환불
 
-## 첫 분석 · 커넥트 포의 차례 오류
+**1. 예제 열기.** 시작 화면에서 **환불 예제 열기**를 누른다. 규칙과 세 개의 설계 계약이 준비된 프로젝트가 열린다. 아래 화면들은 Phase 13에서 로컬 API와 Chromium으로 검수한 실제 실행이다. [시연 검수 기록](EVALUATION.md#phase-13--최종-uiux-검수)
 
-1. **Dashboard**에서 **커넥트 포 · 마지막 네 칸** 예제를 연다. 시작 위치는 빨강 차례다. 빈 프로젝트를 선택하면 참여자·상태·행동·승패를 직접 정의할 수 있다.
-2. **Rule Studio**에서 폼과 YAML을 바꾸어 보며 같은 규칙의 조건과 효과를 확인한다. 규칙서 미리보기에서 이를 문장으로 읽는다. 입력 오류가 있으면 표시된 위치를 고쳐 다시 검증한다. Studio에서 YAML을 가져오거나 내보낼 수 있다.
-3. **Simulator**에서 참여자와 행동을 선택해 실행하고 허용·거부 및 전후 상태를 본다. 예제에는 금색이 자신의 차례보다 먼저 둘 수 있는 오류가 들어 있다.
-4. Studio의 의미 검증에서 **입력 규칙**을 선택하고 **현재 규칙 검사**를 누른다. 첫 수의 반례에서 기대한 차례와 실제로 허용된 수를 대조한다. **재생할 단계**에서 각 수의 참여자·대상·효과와 전후 상태를 확인하고, **행동열 다시 재생**으로 엔진에 같은 반례를 재검증한다. 원인 규칙을 열어 해당 조건을 확인하고 **Rule Graph**에서 행동이 읽고 쓰는 상태를 따라간다.
-5. 규칙을 직접 바꿀 때는 새 판본으로 저장하고 같은 조건으로 다시 실행한다. **Version History**에서 이전 판본을 비교·복원할 수 있다. 의미 검증 결과의 내보내기를 이용하면 사용한 입력, 탐색 범위와 반례를 JSON으로 보관할 수 있다. **Report**에서는 저장한 탐색 실행을 선택해 보고서를 확인한다.
+![시작 화면에서 행사 참가비 환불 예제 선택](docs/design/phase13/screens/01-welcome.png)
 
-| 조사할 내용 | 선택할 분석 모드 |
-|---|---|
-| 규칙 자체의 조건을 위반하는 행동이 있는가? | 규칙 단독 A. 현재 모델의 명시적 의무와 불변식을 검사한다. |
-| 별도로 정한 게임 설계 의도가 지켜지는가? | 설계 의도 B. 근거와 검증 조건을 입력한다. |
+**2. 실행 규칙과 계약 읽기.** 규칙 탐색기에서 취소 행동을 찾아 YAML의 `guard`와 두 효과를 읽는다. 설계 계약에서 `refund_amount`를 열어 취소 후 잔액 조건을 확인한다. 아래는 예제가 직렬화하는 규칙의 발췌다. 현재 모델은 취소 시 잔액에 3을 더한다. [모델 원본](docs/optimization/2026-12-05/phase9-event-benchmark/inputs/models/p25092fcbf8.json) · [설계 계약](docs/optimization/2026-12-05/phase9-event-benchmark/inputs/contracts/p25092fcbf8.json) · [온보딩의 YAML 변환](frontend/src/workbench/onboarding/samples.ts)
 
-탐색이 끝난 이유와 범위를 결과에서 확인한다. 제한에 도달하면 더 깊은 상태의 위반은 미확인이다. 행사 평가에서 규칙 단독은 결함 15/50개, 설계 계약 제공 시 41/50개를 찾았다. 공개 보드게임 V2는 각 모드에서 28/107개였다. [예제의 시작 위치와 공식 자료](examples/README.md) · [규칙 작성 가이드](docs/rule-modeling.md) · [분야별 평가와 한계](docs/optimization/2026-12-05/phase9-event-benchmark/DOMAIN_COMPARISON.md)
-
-## 결함 중심 워크스페이스
-
-환불 예제 또는 프로젝트에서 **분석 실행**을 누르면 오른쪽 **발견** 탭에 확정 결함과 잠재 위험이 구분되어 표시된다. 항목을 선택하면 기록된 설명·적용 조건·행동 순서·기대 판정과 실제 판정, 원인 후보를 확인할 수 있다. 아래 반례 디버거는 기록된 최초 위반 단계에서 열리며 단계 이동 시 관련 YAML 위치가 바뀐다. **관련 설계 계약 열기**와 **의존성 그래프에서 확인**으로 근거를 따라가고, 직접 규칙을 수정한 뒤 **동일 조건 재검증**으로 비교한다. 입력을 변경하면 이전 분석이라는 표시가 나타난다.
-
-기대 판정과 상태 변화는 엔진이 기록한 값이며, 설명 계층은 없는 반례나 수치를 만들지 않는다. 표시된 원인 위치는 검토 후보이며 분석 결과만으로 원인이 확정되는 것은 아니다. 그래프는 저장 판본을 기준으로 하며 현재 편집본과 다르면 저장이 필요하다. 탐색 완료와 입력된 계약의 검사 범위는 모든 설계 의도의 완전한 검증을 뜻하지 않는다.
-
-## 설계 계약의 검증 범위
-
-Rule Studio에서 **규칙 검증 V2 → 설계 의도**를 선택해 독립 의도를 입력하고 **현재 규칙 검사**를 실행한다. **설계 계약 커버리지**에서 실제로 검사한 행동·상태 변수, 추가 계약을 검토할 영역, 탐색 한도로 남은 의무를 확인한다. 각 의무를 펼치면 전제 성립·적용·실제 검사·위반 횟수와 정적 참조 관계를 볼 수 있다. 동일한 정보가 Markdown과 JSON 보고서, `POST /api/v1/semantic/analyze` 응답의 `contract_coverage`, `POST /api/v1/semantic/result?explanation_version=2` 응답의 `analysis.contract_coverage`에 담긴다.
-
-서버 없이 모델 YAML과 Studio에서 내보낸 설계 의도 파일로도 실행할 수 있다. 설계 의도 YAML 또는 JSON은 최상위 `properties` 배열을 갖는다. 선택적으로 `bounds`에서 Studio와 같은 탐색 한도를 지정할 수 있다.
-
-```sh
-.venv/bin/python -m rulebreak.verify model.yaml --contract intent.yaml
+```yaml
+state:
+  cash: {type: int, min: 0, max: 8, initial: 4}
+actions:
+  - id: cancel
+    guard: paid and not started
+    effects:
+      - {set: returned, value: true}
+      - {set: cash, value: cash + 3}
 ```
 
-검증 목록은 해당 행동·변수에 대한 계약 조건을 한 번 이상 검사한 범위다. 높은 커버리지에서도 계약이 명시하지 않은 결함이나 탐색하지 못한 조건이 남을 수 있다.
+![편집기에서 모델의 상태와 행동을 선택하는 화면](docs/design/phase13/screens/02-editor.png)
 
-## 구성과 테스트
+**3. 분석 실행.** 설계 계약을 사용해 **분석 실행**을 누른다. 발견 목록에서 환불 결함을 선택하면 취소가 허용된 세 번째 행동에서 계약이 처음 깨진다. 이 실행은 7개 상태에서 35개 전이를 시도했다. 환불 계약을 두 번 검사해 두 번 모두 위반을 관측했고 대표 발견 한 건을 표시한다.
 
-`backend/rulebreak/dsl`은 YAML을 타입이 있는 유한 모델로 변환한다. `engine`은 한 행동의 조건과 효과를 동일한 이전 상태에서 평가한다. `search`, `blame`, `verify`, `graph`가 탐색, 원인 분석, 의미 검증과 의존성 그래프를 구현한다. FastAPI, SQLite, 별도 worker 프로세스는 이 코어를 호출한다. React/TypeScript 화면은 로컬 API를 사용한다.
+| 단계 | 방문자 행동 | 주요 상태 변화 | 잔액 |
+|---|---|---|---:|
+| 0 | 초기 상태 | 신청·결제·번호 지급·경기 시작·환불 플래그 모두 거짓 | 4 |
+| 1 | `apply` 참가 신청 | `application`이 참이 된다 | 4 |
+| 2 | `pay` 결제 | `paid`가 참이 되고 참가비 3이 차감된다 | 1 |
+| 3 | `cancel` 취소 | `returned`가 참이 되고 종료 조건이 성립한다 | 4 |
+
+![분석 후 환불 결함과 세 행동의 반례를 선택한 화면](docs/design/phase13/screens/03-refund.png)
+
+**4. 기대값과 실제값 비교.** 계약식 `post_cash == pre_cash + 1`에 직전 잔액 1을 넣으면 기대 잔액은 2다. 실제 잔액은 4다. 엔진의 `analysis.findings[0]`에서 발췌한 아래 두 불리언 값은 계약식의 기대·관측 진릿값이다. 잔액은 `observed`에 있다. [실제 실행에서 추출한 관측 기록](docs/design/phase11/prototype/captures.js) · [응답 검증 시나리오](frontend/tests/e2e/workspace-scenarios.spec.ts)
+
+```json
+{
+  "property_id": "refund_amount",
+  "kind": "transition",
+  "basis": "intent",
+  "certainty": "CONFIRMED",
+  "expected": true,
+  "actual": false,
+  "observed": {"pre_cash": 1, "post_cash": 4, "step_reason": "ALLOWED"}
+}
+```
+
+설명 API는 같은 반례에서 `finding_details[0].expectation`을 구성한다. 검사기는 기대 변화량 +1, 실제 변화량 +3, 초과분 +2를 표시한다. [기대 결과 추출](backend/rulebreak/api/expectations.py) · [검사기 비교표](frontend/src/components/explanation/FindingComparison.tsx)
+
+```json
+{
+  "kind": "exact", "field": "cash", "before": 1,
+  "expected": 2, "actual": 4,
+  "expected_delta": 1, "actual_delta": 3, "difference": 2
+}
+```
+
+![검사기에서 기대 잔액 2와 실제 잔액 4, 초과분 2를 비교](docs/design/phase13/screens/04-comparison.png)
+
+**5. 반례와 원인 후보 확인.** 반례 디버거에서 첫 수부터 재생하고 취소 단계의 전후 상태를 펼친다. 관련 규칙으로 이동하면 `cancel`의 두 번째 효과가 잔액을 썼음을 확인할 수 있다. 의존성 그래프에서 인접한 규칙을 살펴본 뒤 같은 결함의 최초 위반 단계로 돌아올 수 있다.
+
+![저장 판본의 의존성 그래프와 선택한 반례 단계](docs/design/phase13/screens/05-graph-debugger.png)
+
+### 설계 계약 커버리지
+
+계약을 입력했다고 해서 그 전제가 실행 중에 성립한다는 보장은 없다. B 모드의 모니터는 주 탐색에서 의무별 기회, 전제 성립, 적용, 실제 검사와 위반을 센다. 정적 참조와 실제 검사 범위를 함께 보면 어느 행동이나 변수가 계약에서 빠졌는지 조사할 수 있다. 환불 원본에서 검사된 범위는 행동 **2/5**, 변수 **1/8**, 계약 **2/3**이다. 같은 데이터를 API의 `analysis.contract_coverage`와 실행 보고서에서 확인할 수 있다. [관측기](backend/rulebreak/verify/coverage_monitor.py) · [집계](backend/rulebreak/verify/contract_coverage.py)
+
+![계약별 검사 횟수와 미적용 영역을 보여 주는 커버리지 화면](docs/design/phase13/screens/06-coverage.png)
+
+### 규칙 수정과 재검증
+
+**6. 한 줄을 수정하고 새 판본 저장.** `cancel.effects[1].value`를 `cash + 3`에서 `cash + 1`로 직접 바꾼다. 새 판본을 저장하고 **동일 조건 재검증**을 실행한다. 이전·현재 실행의 입력과 한도를 비교한 뒤 계약별 결과를 읽는다.
+
+수정본에서 `refund_amount`는 **2회 검사, 위반 0회**였다. 전체 도달 공간을 탐색했지만 별도 계약 `large_bib_deposit`은 번호 지급 시 `cash >= 5`라는 전제가 한 번도 성립하지 않았다. 따라서 환불 위반은 사라졌고 전체 판정은 **보류(`INCONCLUSIVE`)**다. [수정 전후의 관측 기록](docs/design/phase11/evidence/current/refund.json) · [실행 비교 구현](frontend/src/workbench/analysis/ExecutionComparison.tsx)
+
+![같은 조건으로 재검증한 뒤 이전 실행과 환불 계약 결과 비교](docs/design/phase13/screens/08-recheck.png)
+
+### 보드게임의 차례 오류
+
+예제 라이브러리에서 **커넥트 포 · 마지막 네 칸**을 열고 규칙 단독으로 분석한다. 38수를 둔 뒤 네 칸이 비어 있는 국면이며 시작 차례는 빨강이다. 금색의 첫 `drop_gold`는 거부되어야 하지만 해당 행동의 실행 조건에 차례 검사가 빠져 허용된다. 같은 디버거에서 1수짜리 반례를 재생하고 `turn_gold` 의무와 행동 조건을 나란히 확인할 수 있다. 이 예제 실행은 **85상태·680전이 시도**다. [예제 YAML](examples/connect-four-endgame/model.yaml) · [국면과 출처](examples/README.md)
+
+![커넥트 포에서 금색의 첫 수가 허용된 차례 오류](docs/design/phase13/screens/07-connect-four.png)
+
+## 사용자와 디버깅 흐름
+
+```mermaid
+flowchart TD
+  open["프로젝트 또는 예제 열기"] --> edit["규칙 탐색기 → 폼 또는 YAML 편집기"]
+  edit --> run["모드와 설계 계약 확인 → 분석 실행"]
+  run --> pick["검사기에서 결함 선택"]
+  pick --> compare["기대와 실제 비교"]
+  pick --> debug["반례 디버거에서 최초 위반과 전후 상태 확인"]
+  debug --> locate["관련 행동·효과의 YAML 위치"]
+  locate --> savedGraph["저장 판본의 의존성 그래프"]
+  savedGraph -->|선택한 결함으로 복귀| debug
+  compare --> fix["규칙 직접 수정"]
+  locate --> fix
+  fix --> save["새 판본 저장 → 동일 조건 재검증"]
+  save --> diff["이전 실행과 계약별 관측 비교"]
+```
+
+1. 화면은 실행 ID, 결함 인덱스, 반례 단계로 선택 대상을 식별한다. 결함을 선택하면 검사기와 디버거가 같은 증거를 읽는다. 단계 이동은 행동 경로를 규칙 탐색기·편집기와 공유한다. [선택 상태](frontend/src/workbench/debugger/selection.ts) · [디버거](frontend/src/workbench/debugger/CounterexampleDebugger.tsx)
+2. 자유 탐색에서는 다른 그래프 노드와 원문을 볼 수 있다. 저장 판본과 편집 원문이 일치할 때 관련 경로를 연결한다. 실행 이후 편집한 경우에는 이전 분석임을 표시한다. [저장 판본 그래프](frontend/src/workbench/SavedGraph.tsx) · [규칙 탐색기](frontend/src/workbench/authoring/RuleExplorer.tsx)
+3. 저장은 부모 판본에서 새 자식을 만든다. 재검증은 이전 계약·예산으로 새 입력을 분석한다. 최근 두 실행의 증거와 소스 차이를 비교하고, 판본 이력에서는 과거 소스를 복원할 수 있다. [실행 비교](frontend/src/workbench/analysis/compare.ts) · [판본 저장](backend/rulebreak/storage/store.py)
+
+## 규칙 DSL과 분석 파이프라인
+
+RuleBreak의 DSL은 누가 어떤 조건에서 무엇을 변경할 수 있는지 기술한다. `actors`는 참여자, `state`는 공유 또는 참여자별 bool·유한 범위 int·enum, `actions`는 행동의 주체·유한 매개변수·허용 조건·효과다. `terminal`은 종료식, `invariants`는 상태에서 유지해야 할 식, `obligations`는 허용 여부나 전후 관계처럼 검사할 의무를 담는다. 실행 규칙과 의무를 독립적으로 쓸 수 있어, 환불 효과와 환불 계약이 서로 어긋나는지 물을 수 있다. [작성 가이드](docs/rule-modeling.md) · [모델 스키마](backend/rulebreak/dsl/schema.py)
+
+```mermaid
+flowchart TD
+  src["폼 또는 YAML + 검사할 의무"] --> parse["제한된 YAML 로딩 · 스키마와 식 타입 검사"]
+  parse -->|입력 오류| diagnostic["경로·행·열 진단"]
+  parse -->|컴파일 성공| init["초기 상태 검사 · 탐색 큐 등록"]
+  init --> queue{"확장할 상태가 있는가?"}
+  queue -->|있음| step["깊이 확인 · 가능한 행동별 전이 시도"]
+  step --> check["허용·거부와 전후 상태에 해당하는 의무 검사"]
+  check --> record["위반 경로 복원 · 허용된 새 결합 상태만 등록"]
+  record --> queue
+  queue -->|큐 소진| finish["깊이 경계 또는 그래프 의무·미적용 의무 확인"]
+  step -->|예산 소진| result["발견 · 종료 사유 · 탐색 범위"]
+  queue -->|조기 종료 조건 충족| result
+  finish --> result
+  result --> packet["행동열 재생 · 단계 상세와 기대 결과 → 검사기"]
+```
+
+1. **입력을 실행 모델로 만든다.** 로더가 크기·중첩·중복 키를 검사하고 YAML 경로의 위치를 기록한다. 컴파일러는 선언된 변수, 행동 매개변수와 허용 연산으로 식을 바인딩하고 결과 타입을 검사한다. 성공하면 정규화된 모델 지문과 위치표를 얻는다. 문법 파싱에 PyYAML을 사용하며 허용식·타입·진단·실행 의미는 프로젝트가 구현한다. [로더](backend/rulebreak/dsl/source.py) · [컴파일러](backend/rulebreak/dsl/compiler.py) · [식 처리](backend/rulebreak/dsl/expressions.py)
+2. **한 행동을 원자적으로 실행한다.** 실행기는 참여자·행동·인자의 가능한 조합을 받아 허용 조건을 검사한다. 모든 조건부 효과와 새 값은 같은 이전 상태에서 평가한다. 유효하면 함께 반영하고 범위 오류가 발생하면 원래 상태를 유지한다. 결과에는 허용 사유와 실제 실행된 효과가 남는다. [상태 표현](backend/rulebreak/engine/types.py) · [전이 엔진](backend/rulebreak/engine/transitions.py)
+3. **너비 우선으로 확장한다.** 발견 순서로 저장한 상태 배열과 커서가 큐 역할을 한다. 방문 키에는 실행 상태와 횟수·응답 기한 같은 의무 모니터가 포함된다. 겉으로 같은 잔액이라도 남은 응답 기한이 다르면 별도로 확장한다. 각 행동 시도의 의무를 검사한 뒤 새로 도달한 결합 상태만 부모와 행동을 기록해 큐에 넣는다. 거부된 행동도 권한 계약의 증거가 될 수 있다. [의미 탐색 루프](backend/rulebreak/verify/semantic_v2.py) · [검사 종류](backend/rulebreak/verify/semantic_checks.py)
+4. **관측과 종료를 나누어 기록한다.** 위반을 보존한 뒤 다른 의무의 탐색을 계속할 수 있다. 모든 대상에 반례가 있고 추가 관찰이 필요 없는 등 구현의 조기 종료 조건을 충족하면 먼저 반환한다. 깊이 경계의 노드는 더 확장하지 않는다. 상태·시간·전이·증거 예산 소진도 결과에 남는다. 교착은 그 상태의 행동들을 조사한 뒤, 도달 불가나 닫힌 순환은 필요한 그래프를 전개한 뒤 판단한다. 발견 유무와 별개로 `search_extent`를 확인한다. [그래프 검사](backend/rulebreak/verify/semantic_graph.py) · [알고리즘과 적용 한계](docs/algorithms.md)
+
+### A/B 모드의 검사 근거
+
+```mermaid
+flowchart TD
+  model["같은 실행 모델 · 모델 내부 의무 · 탐색 예산"]
+  model --> a["A rules · 불변식과 선언에서 얻는 진행성 검사"]
+  model --> b["B intent · 외부 properties 바인딩"]
+  b --> opt["include_rule_checks 설정에 따라 규칙 검사 추가"]
+  a --> engine["공통 전이 엔진과 의미 탐색"]
+  opt --> engine
+  engine --> ev["발견 · 증거 · 탐색 범위"]
+  engine -->|B의 주 탐색 관측| cov["설계 계약별 검사·위반 횟수"]
+```
+
+1. 두 모드 모두 모델 내부의 의무를 검사한다. A에서는 규칙 선언으로 뒷받침할 수 있는 조건을 묻는다. B에서는 설계자가 외부에서 제공한 독립적인 의도까지 검사할 수 있다. [의무 바인딩](backend/rulebreak/dsl/properties.py) · [검사 구성](backend/rulebreak/verify/semantic_checks.py)
+2. 같은 실행기가 행동을 시도하고 같은 탐색기가 증거를 구성한다. 결과를 읽을 때는 어떤 근거에서 나온 발견인지, 명시적 의무와 추론된 잠재 위험 중 어느 쪽인지, 어디까지 탐색했는지를 함께 확인한다. [결과 타입](backend/rulebreak/verify/semantic_types.py)
+
+| 질문 | A · 규칙 단독 | B · 설계 의도 |
+|---|---|---|
+| 검사 근거는 어디에 있나? | 모델 내부 의무·불변식, 종료·승패 선언에 따른 진행성 검사 | 모델 내부 의무와 외부 `properties`. `include_rule_checks`로 불변식 등 규칙 검사도 포함 가능 |
+| 예제에서 무엇을 물을 수 있나? | 커넥트 포 모델에 선언한 금색 차례 의무가 실제 행동과 일치하는가? | 행사 모델 밖에서 작성한 “취소 시 1 환불”이 실제 지급과 일치하는가? |
+| 결과를 어떻게 읽나? | 반례와 근거, 예산과 종료 사유를 확인한다 | 같은 결과에 의무별 동적 커버리지를 더해 전제가 성립한 범위를 확인한다 |
+
+### 반례와 원인 추적
+
+탐색기가 부모 상태와 선택한 행동을 거슬러 올라가 반례의 행동열을 복원한다. 반례의 프레임에는 단계별 허용·거부와 참여자별 전후 상태가 담긴다. API가 이 수순을 같은 모델에서 다시 실행해 실제 효과와 원문 위치를 보강한다. 원문 위치는 위반과 관련된 선언, 실제 기록자와 읽은 변수로 연결된다. 사용자는 원본 입력과 지문을 붙여 반례 재생을 요청할 수 있다. [반례 구성·검산](backend/rulebreak/verify/semantic_v2.py) · [단계 상세 생성](backend/rulebreak/api/detection_result.py)
+
+원인 후보를 더 조사하면 선택한 증거의 일치 여부를 확인하고, 관측된 행동과 선행 쓰기에서 후보를 좁힌다. 지원하는 개입을 시험하고 제공된 정상 수순의 보존 여부를 조사한다. 결과의 최소성은 시험한 개입 범위에 한정된다. 원인 후보 위치를 보는 것과 인과관계를 입증하는 것은 서로 다른 수준의 증거다. [원인 후보 추적](backend/rulebreak/verify/cause_slice.py) · [개입 분석](backend/rulebreak/verify/cause_analysis.py)
+
+### Finding Explainer와 기대 결과
+
+```mermaid
+flowchart TD
+  raw["원본 finding<br/>행동열 · 관측값"] --> replay["행동열 재생<br/>효과와 원문 위치"]
+  raw --> first["최초 위반 표식 확인"]
+  raw --> extract["끝점의 전후 상태와<br/>계약식·관측 대조"]
+  replay --> details
+  extract -->|값 결정 가능| value["기대값과 실제값<br/>수치 차이"]
+  extract -->|여러 값 가능| range["상한·하한·범위<br/>또는 논리 조건"]
+  extract -->|근거 부족| missing["원본 증거<br/>추출 제한 사유"]
+  value --> details["버전 2 설명 상세"]
+  range --> details
+  missing --> details
+  first --> ui["브라우저에서 증거 지문과<br/>선택 단계 확인"]
+  details --> ui
+  ui --> text["도메인 표시명으로 제목·설명 구성"]
+  text --> show["검사기 비교표 · 관련 규칙과 계약 · 디버거"]
+```
+
+1. **증거와 설명의 기준점을 잡는다.** 원본 발견에는 의무 ID·행동열·관측이 있다. API는 실제 재생 프레임과 최초 위반 표식을 제공한다. 디버거는 그 표식으로 이동한다. 기대 결과 계산에는 증거 **끝점**의 전후 프레임을 사용한다. 환불에서는 세 번째 행동이 두 기준점에 모두 해당한다. 초기 상태에서 깨진 의무는 0단계로 표시한다. 도달 불가·닫힌 순환의 그래프 인증서에는 최초 위반 단계가 비어 있을 수 있다. [패킷 조립](backend/rulebreak/api/detection_result.py) · [증거 선택](frontend/src/components/explanation/evidence.ts)
+2. **계약이 결정하는 만큼만 해석한다.** 허용 의무는 기대 허용·거부를, 단일 상태 등식은 실행 전 값 등으로 결정할 수 있는 기대값을 준다. 부등식은 경계와 포함 여부를 보존한다. 같은 필드의 양쪽 경계는 범위로, 복합 조건은 논리 관계로 표시할 수 있다. 관측·프레임이 불일치하거나 값을 안전하게 도출할 수 없으면 식이나 제한 사유와 원본 증거를 제공한다. 환불의 `difference`는 실제 4에서 기대 2를 뺀 값이다. [결정적 기대 결과 추출기](backend/rulebreak/api/expectations.py)
+3. **같은 증거만 화면에 결합한다.** 브라우저는 발견의 증거 해시와 상세의 해시를 대조한다. 행동·상태·역할 메타데이터를 사용해 제목과 설명을 만들고, 계약과 관련 소스 위치를 검사기에 연결한다. 이 과정은 코드에 정의된 식과 서식을 사용하며 외부 LLM 호출이 없다. [Finding Explainer](frontend/src/components/explanation/findingExplainer.ts) · [검사기](frontend/src/components/explanation/AnalysisResults.tsx)
+
+## 벤치마크 평가 파이프라인
+
+```mermaid
+flowchart TD
+  cases["공개 평가 사례 · 정상 대조군 · 등록 결함 표적"] --> freeze["입력·정답·적격성 기준·분할과 엔진·예산 고정"]
+  freeze --> board["보드게임 공식 E0 · V1과 V2 A/B"]
+  freeze --> event["별도 행사 평가 · 개발 계열과 독립 계열"]
+  board --> predictions["제품 입력만으로 예측 및 증거 수집"]
+  event --> predictions
+  predictions --> judge["독립 검사로 반례·인증서 검산 → 등록 표적과 대조"]
+  judge --> counts["적중 · 미탐 · 정상 오탐 · 정밀도 집계"]
+  counts --> archive["분모 · 입력 지문 · 원시 결과 · 재현 절차 보존"]
+  board -.-> gate["공식 개발·검증 게이트 미통과 → 신규 3게임 봉인 유지"]
+```
+
+1. 사례는 정상 규칙과 등록 결함을 포함한다. A 적격 양성은 제품 예측 전에 규칙 자체의 명시 의무나 필연적인 실행 의미에서 해당 표적을 판별할 수 있다고 인증한 사례다. 전체 양성 분모도 함께 보존한다. 공개 보드게임 E0는 V1 182행과 V2 A/B 각 162행으로 총 506행이다. [평가 계약](BENCHMARK_V2.md) · [공개 실행기](scripts/run_public_baseline.py)
+2. 행사 평가는 5개 분야 25개 규칙 계열의 75개 모델을 사용했다. 개발 35개와 독립 계열 40개를 나누고 입력·채점 기준을 `a126ac2`에서 동결했다. 고정 엔진 `4dd5ba2`에서 A/B 각각 75개를 실행했다. V2 비교 예산은 깊이 24, 상태 12,000, 전이 시도 1,000,000, 시간 3초다. [행사 평가 사양](docs/optimization/2026-12-05/phase9-event-benchmark/EVENT_BENCHMARK_SPEC.md) · [격리 실행기](docs/optimization/2026-12-05/phase9-event-benchmark/runner/collect.py)
+3. 행사 예측과 반복 수집을 동결한 뒤 별도 채점기가 증거를 재생하거나 그래프 인증서를 검산하고 등록 표적과 대조했다. 다른 결함을 찾았어도 등록 표적을 찾았는지는 따로 채점한다. 비용을 제외한 예측과 채점이 두 실행에서 각각 150/150행 일치했다. 반복 측정은 표본 수에 더하지 않는다. 입력·결과 SHA-256 목록, 환경과 명령을 보존한다. [독립 검산](docs/optimization/2026-12-05/phase9-event-benchmark/scoring/independent.py) · [채점](docs/optimization/2026-12-05/phase9-event-benchmark/scoring/grade.py) · [재현 기록](docs/optimization/2026-12-05/phase9-event-benchmark/REPRODUCE.md)
+
+### 분야별 평가 결과
+
+| 동결 엔진의 평가 집합 | A 전체 양성 적중 | B 전체 양성 적중 | 정상 모델의 확정 오탐 A / B |
+|---|---:|---:|---:|
+| 행사·이벤트 전체 (결함 50, 정상 25) | 15/50 | 41/50 | 0/25 · 0/25 |
+| 위 행사 중 독립 계열만 (결함 25, 정상 15) | 7/25 | 21/25 | 0/15 · 0/15 |
+| 공개 보드게임 V2 (결함 107, 정상 55) | 28/107 | 28/107 | 0/55 · 0/55 |
+
+**행사.** 75개 모델 중 7개는 공개 운영 자료 일부를 참고했고 68개는 합성했다. 결함 50개는 모두 인위적으로 주입했다. A 사전 적격은 15/15였다. 전체 양성에서는 A가 35개, B가 9개의 표적을 놓쳤다. 사례 정밀도는 A 15/15, B 41/44다. 정상 모델의 확정 오탐이 0이어도 결함 모델에서 다른 표적을 보고하면 사례 정밀도가 낮아질 수 있다. 독립 계열은 개발 계열과 분리했고 수집·채점도 분리했다. 행사 모델 및 변이 작성자가 설계 계약도 작성했으므로 외부 사용자가 작성한 계약에 같은 결과가 나올지는 미측정이다. [행사 평가 보고서](docs/optimization/2026-12-05/phase9-event-benchmark/EVENT_BENCHMARK_REPORT.md) · [미탐 분석](docs/optimization/2026-12-05/phase9-event-benchmark/FAILURE_ANALYSIS.md)
+
+**보드게임.** A 사전 적격은 28/30으로, 전체 양성 28/107과 분모가 다르다. 사례 정밀도는 A 28/39, B 28/35였다. 제출된 증거 검산은 A 48/48, B 40/40이었다. 증거가 재현되는지와 등록 결함을 얼마나 찾았는지는 별도 지표다. 공식 개발·검증 게이트는 미통과이며 신규 봉인 3게임은 미개봉·미측정이다. 행사 독립 계열의 결과는 별도의 공개 평가다. [공식 E0 결과](docs/optimization/2026-12-05/phase8/FINAL_EVALUATION.md) · [도메인별 비교](docs/optimization/2026-12-05/phase9-event-benchmark/DOMAIN_COMPARISON.md)
+
+### 테스트와 검증
+
+Python 단위·속성·독립 오라클 테스트가 전이와 탐색을 검산한다. API 계약 검사는 생성한 응답 스키마와 타입을 확인하고, Vitest는 증거 해시·선택·기대값 표시를, Playwright는 로컬 API에서 편집·재생·저장·재검증 흐름을 확인한다. Phase 13에서 결함 설명·선택·실행 비교 관련 단위 검사 43/43, 1440px Chromium에서 관련 시나리오 13개와 다른 두 화면 폭에서 패널 조작 각 1건을 확인했다. 역사적 전체 회귀와 이번 UI 검수의 범위는 검수 기록에 따로 남아 있다. [엔진 테스트](tests/) · [프론트엔드 테스트](frontend/tests/) · [CI 명령](.github/workflows/ci.yml) · [Phase 13 검수](EVALUATION.md#phase-13--최종-uiux-검수)
+
+<details>
+<summary>저장소 루트에서 실행하는 개발 검증 명령</summary>
 
 ```sh
 .venv/bin/ruff check .
@@ -86,25 +279,122 @@ npx playwright install chromium
 npx playwright test
 ```
 
-OpenAPI 계약을 수정한 경우 `frontend`에서 `npm run api:generate`를 실행해 생성물을 갱신한다. 벤치마크와 커밋 파일 검사는 Git 이력을 사용한다. Git으로 복제한 사본의 루트에서 `.venv/bin/python scripts/benchmark.py` 및 `.venv/bin/python scripts/audit_tree.py`를 실행한다. 이 벤치마크는 보존된 보상 예제 3개의 고정 계약을 다섯 번씩 재실행한다. 실제 보드게임 국면의 독립 검사는 [보드게임 검사 기록](docs/audit/BOARDGAME_TEST_REPORT.md)에 있다.
+브라우저 테스트는 임시 DB와 8011/4173 포트를 사용한다. Linux CI에서는 Chromium 설치에 `--with-deps`를 추가한다. API 스키마 변경 시 `frontend`에서 `npm run api:generate`로 생성물을 갱신한다. 공개 평가의 재실행 명령과 측정 조건은 별도 문서에 있다. [공개 기준선 재현](docs/optimization/2026-12-05/BASELINE.md)
 
-공개 벤치마크는 Git 사본에서 새 결과 디렉터리를 지정해 실행한다. 기존 150개와 교체 전 32개를 포함한 V1, 기존 교차 입력과 공개 신규 입력을 포함한 V2 A·B를 합쳐 506회다. [평가 계약](BENCHMARK_V2.md) · [실행 환경 및 결과](docs/optimization/2026-12-05/BASELINE.md)
+</details>
 
-```sh
-.venv/bin/python scripts/run_public_baseline.py all --out /tmp/rulebreak-public-fresh --revision HEAD --jobs 1
+## 시스템 아키텍처
+
+```mermaid
+flowchart TD
+  subgraph browser["로컬 브라우저 · React / TypeScript"]
+    studio["규칙 편집기 · 판본 선택"]
+    panels["Finding Explainer · 검사기<br/>반례 디버거 · 의존성 그래프"]
+  end
+  subgraph server["로컬 FastAPI"]
+    api["API 라우터"]
+    semantic["동기 A/B 분석<br/>DSL · 실행 엔진 · 상태 탐색"]
+    evidence["계약 검증 · 반례 구성과 재생<br/>기대 결과 추출 · 원인 조사"]
+    graphAPI["저장 판본의<br/>의존성 그래프 추출"]
+    jobs["hunt 작업 관리자<br/>별도 워커"]
+    db[("SQLite<br/>프로젝트 · 판본 · 작업 결과")]
+    api --> semantic --> evidence
+    api --> graphAPI
+    api --> jobs --> db
+    api <-->|판본·작업 보고서| db
+  end
+  studio -->|원문·계약 또는 저장 요청| api
+  evidence -->|분석 패킷| panels
+  graphAPI -->|노드·간선| panels
 ```
 
-브라우저 테스트는 별도의 임시 데이터베이스와 8011/4173 포트를 사용한다. CI용 Linux에서는 Chromium 설치 명령에 `--with-deps`를 추가한다.
+1. **작성과 표시.** 브라우저에서 규칙 탐색기, 폼·YAML 편집기, 분석 검사기, 반례 디버거가 선택 상태를 공유한다. API 클라이언트는 OpenAPI에서 생성한 스키마로 응답을 검사한다. 그래프의 정적 관계는 백엔드가 계산하며, 브라우저는 선택 노드의 이웃과 현재 반례에서 관측한 효과를 표시한다. [워크스페이스](frontend/src/workbench/Shell.tsx) · [API 클라이언트](frontend/src/api/client.ts) · [의존성 추출](backend/rulebreak/graph/dependencies.py)
+2. **의미 분석.** 워크스페이스는 편집 중인 원문과 계약을 한 요청에 넣어 동기식 결과 API를 호출한다. API는 컴파일한 모델과 탐색 결과를 증거 패킷으로 조립한다. 브라우저는 최근 두 실행을 메모리에 보관해 비교하고 JSON·Markdown으로 내보낼 수 있다. [분석 API](backend/rulebreak/api/semantic.py) · [패킷](backend/rulebreak/api/detection_result.py) · [실행 이력과 비교](frontend/src/screens/SemanticPanel.tsx)
+3. **판본과 저장 작업.** SQLite에는 프로젝트의 현재 판본, 부모 ID·원문·AST·지문·정상 수순을 가진 불변 판본이 있다. 저장과 복원은 현재 부모를 확인하며 충돌 시 HTTP 409를 반환한다. 별도 `/runs/hunt`는 판본 ID로 보상·불변식 탐색을 예약한다. 워커가 작업 상태·종료 사유·결과를 남기고 보고서 API가 저장 결과와 판본으로 JSON·Markdown을 생성한다. [저장소](backend/rulebreak/storage/store.py) · [작업 관리자](backend/rulebreak/worker/manager.py) · [보고서](backend/rulebreak/api/reports.py)
 
-[기술·검증 자료 안내](docs/submission-preparation/DOCUMENTATION_POLICY.md) · [기여 방법](CONTRIBUTING.md) · [변경 이력](CHANGELOG.md)
+### 디렉터리 구조
 
-## 출처 및 배포 상태
+```text
+backend/rulebreak/
+  dsl/                 YAML 위치표, 스키마, 식 타입 검사와 컴파일
+  engine/              상태 표현, 행동 전이와 재생
+  verify/              A/B 의미 탐색, 의무별 관측, 증거 검산·원인 조사
+  search/ · blame/     보상 경로 탐색과 효과별 차액 추적
+  graph/               규칙 의존성과 계약의 정적 참조
+  api/                 FastAPI 라우트, 증거 패킷과 기대 결과 추출
+  storage/ · worker/   SQLite 판본·실행 저장, 별도 작업 감독
+frontend/
+  src/workbench/       시작 화면, 탐색기, 패널 간 선택, 실행 비교
+  src/components/explanation/   증거 해석, 비교표, 그래프·재생 화면
+  src/screens/         규칙 폼, 시뮬레이터, 의미 분석, 판본·보고서
+  tests/               Vitest 단위 테스트, Playwright 브라우저 시나리오
+examples/              커넥트 포 등 실행 모델과 보존할 정상 수순
+benchmarks/            공개 보드게임·합성 평가 자료와 실행 도구
+tests/                 Python 코어, API·저장소, 독립 오라클과 회귀
+scripts/               공개 평가 실행, 스키마·품질·고지 검증 도구
+docs/                  작성·알고리즘·API 가이드, 평가와 실제 UI 증거
+LICENSES/              외부 구성 요소의 원문 고지
+pyproject.toml · uv.lock          Python 패키지 명세·잠금
+frontend/package-lock.json        프론트엔드 의존성 잠금
+.github/workflows/ci.yml          CI의 품질·브라우저·배포 고지 검사
+```
 
-직접 구현한 부분에는 규칙 언어의 실행 의미, 유한 상태 탐색, 기여도 비교, 원인 추적과 반례 재생이 있다. 외부 라이브러리의 버전, 출처, 라이선스와 사용 범위는 [의존성 고지](THIRD_PARTY_NOTICES.md)에 있다. RuleBreak가 직접 작성한 코드와 문서, 합성 예제에는 MIT License가 적용된다. 저작권자는 Junsuk Lee(2026)다. 복사·수정·배포할 때 저작권 문구와 허가 고지를 보존한다. 외부 구성 요소는 각각의 원래 조건을 따른다. [MIT 원문](LICENSE) · [구현 및 참고 출처](REFERENCES.md) · [원저작자 고지](LICENSES/)
+행사 온보딩은 공개 행사 평가의 특정 모델·계약을 읽고 표시 이름을 덧붙인다. 보드게임 예제는 예제 라이브러리에서 저장 판본으로 연다. [행사 입력 연결](frontend/src/workbench/onboarding/samples.ts) · [예제 카탈로그](backend/rulebreak/api/examples.py)
 
+### 기술 스택
 
-상태 키, 다중 행위자 비교, 재현 축소와 계산 비용은 [알고리즘 설명](docs/algorithms.md)에서 확인할 수 있다.
+| 분류 | 기술 | 버전 | 사용 목적 | 직접 구현 또는 외부 활용 |
+|---|---|---|---|---|
+| 백엔드 런타임 | Python | 3.11 기준, 명세 ≥3.11 및 <3.15 | 유한 상태 전이·탐색, 반례와 원인 분석 | 언어·표준 라이브러리 활용, 분석 알고리즘 직접 구현 |
+| 로컬 API | FastAPI / Uvicorn | 0.165.1 / 0.55.0 | 요청 검증·OpenAPI / ASGI 서버 | 외부 프레임워크, 라우트·작업 수명 직접 구현 |
+| DSL | PyYAML / Pydantic | 6.0.4 / 2.14.4 | YAML 로딩과 데이터 스키마 | 외부 파서·타입 활용, 식 바인딩·실행 의미 직접 구현 |
+| 데이터 저장 | SQLite / Python sqlite3 | Python 런타임에 연동, 별도 잠금 없음 | 판본·정상 수순·작업 결과 저장 | 외부 DB, 스키마와 판본 충돌 처리 직접 구현 |
+| 프론트엔드 | React / React DOM / TypeScript | 19.3.1 / 19.3.1 / 6.0.3 | 패널 렌더링과 타입 있는 상태 공유 | 외부 도구, 검사기·디버거 직접 구현 |
+| 규칙 편집·응답 검증 | react-simple-code-editor / yaml / Ajv | 0.14.1 / 2.9.0 / 8.20.0 | 원문 편집·경로 찾기·응답 스키마 검사 | 외부 라이브러리, 원문·증거 연결 직접 구현 |
+| 시각화 | React / SVG | React 19.3.1, 브라우저 내장 SVG | 선택 노드 주변 읽기·쓰기·실행 관계 | 그래프 배치와 상호작용 직접 구현 |
+| 빌드 | Node.js / Vite | 24.x / 8.3.3 | 개발 서버와 정적 번들 | 외부 도구 |
+| 테스트 | pytest / Hypothesis / Vitest / Playwright Test | 9.2.0 / 6.170.28 / 5.0.3 / 1.64.1 | 단위·생성 기반 검사, UI·브라우저 회귀 | 외부 러너, 테스트·오라클 직접 작성 |
+| 코드 품질 | Ruff / mypy / ESLint / Prettier | 0.17.6 / 2.4.1 / 10.16.0 / 3.9.10 | 형식·타입·정적 검사 | 외부 도구 |
+| CI | GitHub Actions checkout / setup-python / setup-node | v4.4.0 / v5.6.0 / v4.4.0 | 잠금 설치, 검사, 빌드, 라이선스 확인 | 외부 액션 SHA 고정, 워크플로 직접 작성 |
 
-의존성을 변경한 뒤에는 저장소 루트에서 `.venv/bin/python scripts/oss_inventory.py --check`를 실행한다. 소스 ZIP과 브라우저·Python 배포물의 고지를 검사하는 명령은 [라이선스 검증 절차](THIRD_PARTY_NOTICES.md#재생성-및-배포-검사)에 있다.
+패키지 버전은 저장소의 잠금 파일 기준이다. [Python 명세](pyproject.toml) · [uv 잠금](uv.lock) · [프론트엔드 명세](frontend/package.json) · [npm 잠금](frontend/package-lock.json) · [CI 워크플로](.github/workflows/ci.yml) · [SVG 구현](frontend/src/components/explanation/Neighborhood.tsx)
 
-파일 CLI에서 규칙 단독 검사는 `python -m rulebreak.verify model.yaml`로 실행한다. `--contract intent.yaml`은 Studio와 같은 명시 의무 문서를 받는다. 두 모드에서 `--symmetry`는 도달 가능한 형제 행동을 비교하고, `--cause-index 0`은 첫 번째 발견의 원인 후보와 개입 근거를 출력한다. 예제 폴더의 `contract.json`에는 보존할 정상 플레이 수순(goldens)이 들어 있다.
+## CLI 및 API
+
+서버 없이 커넥트 포 예제의 모델 내부 의무를 검사하고 첫 발견의 원인 후보를 JSON으로 확인할 수 있다.
+
+```sh
+.venv/bin/python -m rulebreak.verify examples/connect-four-endgame/model.yaml --cause-index 0
+```
+
+B 모드는 모델 원문과 독립 설계 의도 파일을 받는다. 예를 들어 아래 명령은 저장소의 환불 모델·계약을 읽고, 계약 배열을 CLI가 받는 `properties` 문서로 감싸 임시 디렉터리에서 실행한다. 예제 폴더의 `contract.json`은 정상 플레이 수순(`goldens`)을 담는 별도 형식이다. [CLI 구현](backend/rulebreak/verify/__main__.py)
+
+```sh
+event_dir=docs/optimization/2026-12-05/phase9-event-benchmark/inputs
+intent_dir=$(mktemp -d)
+.venv/bin/python -c 'import json, sys; print(json.dumps({"properties": json.load(open(sys.argv[1]))}))' \
+  "$event_dir/contracts/p25092fcbf8.json" > "$intent_dir/intent.json"
+.venv/bin/python -m rulebreak.verify "$event_dir/models/p25092fcbf8.json" --contract "$intent_dir/intent.json"
+```
+
+로컬 HTTP 기본 경로는 `/api/v1`이다. 실행 중인 서버의 OpenAPI JSON에서 요청·응답 스키마 전체를 읽을 수 있다. [OpenAPI](http://127.0.0.1:8000/openapi.json) · [분석 API](docs/analysis-api.md) · [판본·작업·오류 API](docs/api-v1.md)
+
+| 메서드와 경로 (기본 경로 기준) | 입력 → 결과 |
+|---|---|
+| `POST /validate` | `source` → AST, SHA-256, 원문 위치 또는 진단 |
+| `POST /semantic/result?include_violation_step=true&explanation_version=2` | `source`, `contract`, 선택적 `goldens` → 원본 분석과 발견별 단계·기대 결과 |
+| `POST /semantic/replay` · `POST /semantic/causes` | 원래 입력과 지문에 결합된 증거 → 재생 일치 여부 또는 원인 후보 |
+| `POST /projects/{id}/revisions` · `GET /revisions/{id}/graph` | 원문·부모 ID로 판본 저장, 저장 판본 ID로 정적 노드·간선 조회 |
+| `POST /runs/hunt` · `GET /runs/{id}` · `GET /runs/{id}/report` | 판본과 탐색 조건으로 작업 예약 → 상태 확인 → 저장 결과의 보고서 |
+
+## 지원 범위와 한계
+
+- 명시한 참여자, 상태, 유한 행동·인자와 DSL로 표현한 규칙을 검사한다. 예제의 커넥트 포는 마지막 네 칸의 국면이며, 공식 게임 전체나 자연어 규칙서의 모든 의미를 검증하지 않는다. [모델링 범위](docs/rule-modeling.md)
+- 확정 결함, 잠재 위험, 미적용 계약, 한도 내 미발견을 각각 표시한다. 도달 공간을 모두 방문해도 작성하지 않은 의도는 확인할 수 없다. 상태 수·전이 수·깊이·시간에 따른 중단은 해당 실행의 분석 범위로 남는다. [제품 지원 범위](docs/submission-preparation/PRODUCT_SCOPE.md)
+- 한 행동에서 값을 바꾼 효과와 검산된 경로는 조사 가능한 근거다. 유일한 원인이나 자동 수정의 정당성은 이 정보만으로 결정할 수 없다. 설계자가 직접 수정하고 같은 계약·한도로 새 판본을 재검증한다. [원인 분석](backend/rulebreak/verify/cause_analysis.py)
+
+## 참고자료와 기여
+
+RuleBreak가 작성한 코드·문서·합성 예제에는 MIT License가 적용된다. 저작권자는 Junsuk Lee(2026)다. 배포할 때는 저작권과 허가 고지를 보존한다. 외부 패키지와 자산에는 각 권리자의 조건이 적용된다. 문서 구성 참고, 알고리즘 참고, 직접 구현 범위와 라이브러리별 고지를 출처 문서에서 확인할 수 있다. [MIT 원문](LICENSE) · [참고와 재사용 내역](REFERENCES.md) · [외부 오픈소스 고지](THIRD_PARTY_NOTICES.md) · [고지 원문](LICENSES/)
+
+기여할 때는 재현할 모델, 기대한 상태와 실제 상태, 분석 모드와 한도를 함께 적는다. 규칙 변경은 기존 행동열, API 변경은 OpenAPI 계약, UI 변경은 판본 저장과 재생 경로를 기준으로 검증한다. [기여 가이드](CONTRIBUTING.md) · [변경 이력](CHANGELOG.md) · [기술 자료 안내](docs/submission-preparation/DOCUMENTATION_POLICY.md)

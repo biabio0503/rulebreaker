@@ -71,3 +71,7 @@ Rule Studio는 yaml 2.9.0의 Lexer·CST로 구문을 강조하고 Document API�
 ## Phase 12 규칙 디버깅 워크스페이스
 
 패널·탐색기·반례 타임라인·상태표와 판본 비교 UI는 이 저장소의 Phase 11 설계를 바탕으로 작성했다. 시작 화면은 자체 공개 평가의 환불·VIP 모델과 별도 계약을 읽는다. 브라우저가 분석과 검산을 실행할 때는 기존 제품 API를 호출한다. 자체 브랜드, 기존 React·YAML 편집기와 그래프 표현을 재사용했다. [입력 출처와 배포 고지](docs/design/phase12/DEPENDENCY_AUDIT.md)
+
+## 문서 작성 참고자료
+
+2026-12-05에 SIOT의 README 전체를 검토했다. 독자가 시연에서 본 결과를 기술 절에서 입력·중간 처리·출력 순으로 다시 따라가고, 각 단계에서 실제 모듈을 찾을 수 있는 구성을 참고했다. RuleBreak에서는 환불 반례를 중심으로 실행 규칙·독립 계약·증거 패킷·검사기·수정 판본을 연결했다. 화면은 RuleBreak의 Phase 13 실행을 사용했고, 다이어그램은 RuleBreak 소스에 맞춰 작성했다. SIOT의 코드·문장·이미지를 가져온 내역은 없다. [SIOT README 원문](https://github.com/jinbaaaaaang/siot/blob/main/README.md)

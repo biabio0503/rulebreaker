@@ -500,3 +500,17 @@ E0의 506회는 `ceb8405`의 기존 실측이다. 이번에는 기준선 manifes
 - 검수 범위에서 남은 P0 없음. 분석 엔진·예제 원본·의존성 변경 없음. 브라우저 관찰 범위는 데스크톱 Chromium이다. 빌드는 500 kB 초과 JavaScript 청크 경고와 함께 성공했다.
 
 [시작](docs/design/phase13/screens/01-welcome.png) · [편집기](docs/design/phase13/screens/02-editor.png) · [환불 결함](docs/design/phase13/screens/03-refund.png) · [검사기](docs/design/phase13/screens/04-comparison.png) · [그래프와 디버거](docs/design/phase13/screens/05-graph-debugger.png) · [커버리지](docs/design/phase13/screens/06-coverage.png) · [커넥트 포](docs/design/phase13/screens/07-connect-four.png) · [수정 후 비교](docs/design/phase13/screens/08-recheck.png)
+
+## Phase 14 · README 검수
+
+제품 기준 `b78f0ae`, 문서 브랜치 `feature/phase14-documentation`. Phase 13의 화면 8장을 재사용했다. SIOT README 전체(1,112줄, SHA-256 `582262ad9e036d7168b4b0279e313d51447370e490d23c0ad0bcfbd2205a87c6`)를 검토했다. 다음 검사는 문서와 예시를 대상으로 했다.
+
+| 확인 항목 | 방법과 결과 |
+|---|---|
+| 그림 | README의 Mermaid 블록 6개를 추출해 Mermaid 11.12.2의 parse와 render를 로컬 Chromium에서 실행했다. 첫 렌더에서 예약어와 겹친 노드 ID를 수정했다. 최종 default·dark 테마 각 6/6에서 SVG 노드·간선·viewBox를 확인했다. |
+| 링크와 화면 | README의 상대 링크 118개(앵커 21개, Phase 13 PNG 8개 포함)와 REFERENCES의 상대 링크 32개가 가리키는 경로를 확인했다. 앵커는 대상 문서의 제목과 대조하고 PNG 시그니처를 확인했다. |
+| CLI | 기존 잠금 환경의 Python 3.11로 README의 CLI 예제 두 개를 실행했다. A는 커넥트 포의 `turn_gold`, B는 환불의 `refund_amount`를 각각 확정했다. |
+| API 예시 | 임시 SQLite와 FastAPI TestClient로 문서의 라우트를 OpenAPI와 대조했다. 결과 API v2에서 환불 행동열 3수, 최초 위반 3단계, 원본 및 기대 결과 JSON 발췌의 모든 필드가 일치했다. 잔액 1·기대 2·실제 4였다. 한 줄을 고친 입력에서는 전체 탐색 후 환불 계약 위반 0/2회, 별도 계약 미적용으로 전체 보류를 재확인했다. |
+| 구현과 평가 | 엔진·UI·평가를 각각 읽기 전용으로 교차 검토했다. 동기 분석과 저장 작업의 경계, 증거 끝점과 최초 위반의 차이, 공개 평가와 봉인 상태를 구현·보고서에 대조했다. 기존 수치의 출처는 README에 연결했다. |
+
+제품 소스·의존성·평가 자료에는 변경이 없다. GitHub 호스팅 화면의 실측과 전체 제품 회귀, 새로운 벤치마크 실행은 이 문서 검수 범위에 포함하지 않았다.
