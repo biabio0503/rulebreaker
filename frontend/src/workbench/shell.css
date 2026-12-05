@@ -1,0 +1,238 @@
+:root {
+  --rb-bg: #111619;
+  --rb-chrome: #171d20;
+  --rb-surface: #1c2327;
+  --rb-border: #333e43;
+  --rb-quiet: #283237;
+  --rb-text: #edf3f2;
+  --rb-soft: #becacb;
+  --rb-muted: #9aabad;
+  --rb-accent: #83e2c0;
+  --rb-selected: #203b34;
+  --rb-bad: #ff9b92;
+  --rb-warn: #f3c476;
+  --rb-blue: #9fc9ec;
+  --rb-radius: 4px;
+  --rb-row: 32px;
+  --rb-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.rb-shell,
+.rb-welcome {
+  --bg: var(--rb-bg);
+  --surface: var(--rb-surface);
+  --deep: var(--rb-bg);
+  --line: var(--rb-border);
+  --text: var(--rb-text);
+  --muted: var(--rb-muted);
+  --accent: var(--rb-accent);
+  background: var(--bg);
+  color: var(--text);
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+}
+.rb-shell {
+  display: grid;
+  height: 100dvh;
+  overflow: hidden;
+  grid-template: 48px minmax(0, 1fr) 26px / 44px var(--left, 204px) minmax(
+      0,
+      1fr
+    ) var(--right, clamp(290px, 24vw, 420px));
+}
+.rb-shell[data-explore="false"] {
+  --left: 0px;
+}
+.rb-shell[data-inspect="false"] {
+  --right: 0px;
+}
+.rb-shell [hidden] {
+  display: none !important;
+}
+.rb-shell :is(button, input, select, textarea),
+.rb-welcome button {
+  border-radius: var(--rb-radius);
+}
+.rb-toolbar,
+.rb-status,
+.rb-tabs,
+.rb-region > h2,
+.rb-activity {
+  background: var(--rb-chrome);
+}
+.rb-toolbar,
+.rb-status {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.rb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 18px;
+  letter-spacing: -1px;
+  color: var(--rb-text);
+}
+.rb-brand img {
+  width: 29px;
+  height: 29px;
+}
+.rb-project {
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--rb-soft);
+}
+.rb-files,
+.rb-run,
+.rb-tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.rb-run {
+  margin-left: auto;
+}
+.rb-activity {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 8px;
+  border-right: 1px solid var(--line);
+}
+.rb-activity button,
+.rb-tabs button {
+  background: transparent;
+  border-color: transparent;
+  color: var(--rb-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rb-activity button {
+  padding: 8px;
+}
+.rb-activity [aria-pressed="true"],
+.rb-tabs [aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--rb-selected);
+}
+.rb-region {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--rb-chrome);
+}
+.rb-region > h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin: 0;
+  height: 40px;
+  flex: none;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.rb-scroll,
+.rb-document {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  min-width: 0;
+  scrollbar-width: thin;
+}
+.rb-region > .rb-scroll {
+  flex: 1;
+}
+.rb-explorer {
+  grid-column: 2;
+  border-right: 1px solid var(--line);
+}
+.rb-inspector {
+  grid-column: 4;
+  border-left: 1px solid var(--line);
+}
+.rb-center {
+  grid-column: 3;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 40px minmax(0, 1fr) var(--bottom, 34%);
+}
+.rb-shell[data-debug="false"] .rb-center {
+  --bottom: 0px;
+}
+.rb-tabs {
+  border-bottom: 1px solid var(--line);
+  gap: 0;
+  overflow: auto;
+}
+.rb-tabs button {
+  height: 100%;
+  border-radius: 0;
+  border-right: 1px solid var(--line);
+  white-space: nowrap;
+}
+.rb-tabs [aria-pressed="true"] {
+  border-top: 2px solid var(--accent);
+  background: var(--bg);
+}
+.rb-document {
+  padding: 14px;
+}
+.rb-debug {
+  border-top: 1px solid var(--line);
+}
+.rb-status {
+  grid-row: 3;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+}
+.rb-status > div:last-child {
+  margin-left: auto;
+}
+@media (max-width: 799px) {
+  .rb-shell {
+    --left: 0px;
+    --right: 0px;
+  }
+  .rb-explorer,
+  .rb-inspector {
+    position: fixed;
+    z-index: 3;
+    top: 48px;
+    bottom: 26px;
+    box-shadow: 0 8px 20px #0008;
+  }
+  .rb-explorer {
+    left: 44px;
+    width: min(280px, 70vw);
+  }
+  .rb-inspector {
+    right: 0;
+    width: min(340px, 75vw);
+  }
+  .rb-toolbar {
+    overflow-x: auto;
+  }
+  .rb-project {
+    display: none;
+  }
+  .rb-document {
+    padding: 8px;
+  }
+}
