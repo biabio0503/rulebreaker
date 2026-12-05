@@ -55,7 +55,29 @@ def summarize(rows):
     }
 
 
+def public_risk_counts():
+    counts = Counter()
+    for panel in sorted((HERE / "e0").iterdir()):
+        if not (panel / "raw.json.gz").exists():
+            continue
+        packets = read(panel / "raw.json.gz")
+        for grade in read(panel / "rows.json.gz"):
+            packet = packets[f"{grade['id']}/{grade['mode']}"]
+            risks = sum(w["certainty"] == "POTENTIAL_RISK" for w in packet["findings"])
+            counts.update(
+                rows=1,
+                risk_warned=bool(risks),
+                potential_risks=risks,
+                controls=not grade["positive"],
+                warned_controls=not grade["positive"] and bool(risks),
+            )
+    return counts
+
+
 def main():
+    (HERE / "e0-risk-counts.json").write_text(
+        json.dumps(public_risk_counts(), indent=2) + "\n"
+    )
     rows = read(HERE / "public-probe.json.gz")
     profiles = read(HERE / "final-trials.json")
     legacy = read(HERE / "v1-duties.json.gz")
