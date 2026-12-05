@@ -1,0 +1,15 @@
+{
+  "denominator": 16,
+  "counts": {
+    "detected": 16,
+    "independent_replay": 16,
+    "exact_frozen_witness": 16,
+    "candidate_covers_expected_locations": 16,
+    "strict_exact": 16,
+    "within_frozen_path_family_exact": 16,
+    "source_qualified": 16,
+    "reported_sets_have_independent_evidence": 16,
+    "independent_exact": 16,
+    "reported": 16
+  }
+}

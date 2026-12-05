@@ -1,0 +1,125 @@
+Using CPython 3.11.18 interpreter at: ./.venv/bin/python
+Creating virtual environment at: .venv
+Resolved 59 packages in 22ms
+   Building rulebreak @ file:///private/var/folders/9b/947wqfnd63b00t99khzlcq6m0000gn/T/tmp.yP1RB2zjcO
+      Built rulebreak @ file:///private/var/folders/9b/947wqfnd63b00t99khzlcq6m0000gn/T/tmp.yP1RB2zjcO
+Prepared 1 package in 1.92s
+Installed 58 packages in 177ms
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + ast-serialize==0.13.1
+ + boolean-py==5.0
+ + cachecontrol==0.15.0
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + coverage==7.18.0
+ + cyclonedx-python-lib==11.14.0
+ + defusedxml==0.7.1
+ + fastapi==0.165.1
+ + filelock==4.3.2
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.29.0
+ + hypothesis==6.170.28
+ + idna==3.21
+ + iniconfig==2.3.1
+ + librt==0.17.0
+ + license-expression==30.4.4
+ + markdown-it-py==4.3.0
+ + mdurl==0.1.2
+ + msgpack==1.2.4
+ + mypy==2.4.1
+ + mypy-extensions==1.2.0
+ + opentelemetry-api==1.45.3
+ + packageurl-python==0.17.6
+ + packaging==26.4
+ + pathspec==1.1.1
+ + pip==26.3
+ + pip-api==0.0.35
+ + pip-audit==2.10.1
+ + pip-requirements-parser==32.0.1
+ + platformdirs==4.14.9
+ + pluggy==1.7.0
+ + py-serializable==2.2.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pyparsing==3.3.3
+ + pytest==9.2.0
+ + pytest-cov==7.1.0
+ + pyyaml==6.0.4
+ + requests==2.34.2
+ + rich==15.0.0
+ + ruff==0.17.6
+ + rulebreak==0.1.0 (from file:///private/var/folders/9b/947wqfnd63b00t99khzlcq6m0000gn/T/tmp.yP1RB2zjcO)
+ + sortedcontainers==2.4.0
+ + starlette==1.10.0
+ + tomli==2.5.0
+ + tomli-w==1.2.0
+ + types-pyyaml==6.0.12.20261122
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
+ + uvicorn==0.55.0
+
+added 149 packages in 2s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> rulebreak-ide@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.3 building client environment for production...
+transforming...
+✓ 234 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/LICENSES/npm/04bd70ae3d9fef0b-source-notice.txt          0.06 kB │ gzip:   0.08 kB
+dist/LICENSES/npm/6a234085eb4f6846-source-notice.txt          0.07 kB │ gzip:   0.09 kB
+dist/LICENSES/npm/05375661003c9444-source-notice.txt          0.08 kB │ gzip:   0.10 kB
+dist/LICENSES/npm/e029c6cc8582c276-source-notice.txt          0.08 kB │ gzip:   0.10 kB
+dist/LICENSES/npm/bd4d386e094979ec-source-notice.txt          0.11 kB │ gzip:   0.11 kB
+dist/LICENSES/npm/3a6065cfae9c60fc-source-notice.txt          0.11 kB │ gzip:   0.11 kB
+dist/LICENSES/npm/d59ee5261a92751f-source-notice.txt          0.14 kB │ gzip:   0.14 kB
+dist/LICENSES/npm/b4ce93e8c1276b2f-source-notice.txt          0.14 kB │ gzip:   0.12 kB
+dist/LICENSES/npm/c22f53e629119bcb-source-notice.txt          0.14 kB │ gzip:   0.14 kB
+dist/LICENSES/npm/f7ce0a650003ea3c-source-notice.txt          0.14 kB │ gzip:   0.14 kB
+dist/LICENSES/npm/40f3ffea06d44275-source-notice.txt          0.15 kB │ gzip:   0.13 kB
+dist/LICENSES/npm/b7ee6b6433637e0f-source-notice.txt          0.15 kB │ gzip:   0.14 kB
+dist/LICENSES/npm/59b43a2425ca2458-source-notice.txt          0.15 kB │ gzip:   0.14 kB
+dist/LICENSES/npm/9bf2f0005a086a8c-source-notice.txt          0.18 kB │ gzip:   0.16 kB
+dist/LICENSES/npm/0ec8bf6afc22c085-source-notice.txt          0.19 kB │ gzip:   0.15 kB
+dist/assets/brand-Di2lc6Tz.svg                                0.23 kB │ gzip:   0.19 kB
+dist/LICENSES/npm/00ed9d9bd072403d-source-notice.txt          0.24 kB │ gzip:   0.18 kB
+dist/LICENSES/npm/8c6f894a9c15f6d2-source-notice.txt          0.25 kB │ gzip:   0.20 kB
+dist/LICENSES/npm/9a288ce7496e10fc-source-notice.txt          0.25 kB │ gzip:   0.19 kB
+dist/index.html                                               0.47 kB │ gzip:   0.30 kB
+dist/LICENSES/npm/5bba27375d93e911-LICENSE.txt                0.73 kB │ gzip:   0.48 kB
+dist/LICENSE                                                  1.06 kB
+dist/LICENSES/npm/0a465979cb731c76-LICENSE.md                 1.07 kB
+dist/LICENSES/npm/7bf9b2de73a6b356-LICENSE.txt                1.07 kB │ gzip:   0.66 kB
+dist/LICENSES/npm/da6d3703ed11cbe4-LICENSE.txt                1.08 kB │ gzip:   0.66 kB
+dist/LICENSES/npm/a05350a88e318e4f-LICENSE.txt                1.09 kB │ gzip:   0.67 kB
+dist/LICENSES/npm/7e80d891c34626f0-source-notice.txt          1.13 kB │ gzip:   0.70 kB
+dist/LICENSES/npm/5ae7b1fd14c28940-source-notice.txt          1.13 kB │ gzip:   0.69 kB
+dist/LICENSES/npm/23ecfff35a5a2e80-LICENSE.txt                1.30 kB │ gzip:   0.79 kB
+dist/LICENSES/npm/20edcbf1e1685a05-source-notice.txt          1.55 kB │ gzip:   0.83 kB
+dist/LICENSES/npm/b010b0dfdfdb23d7-LICENSE.txt                1.81 kB │ gzip:   0.96 kB
+dist/LICENSES/npm/a877291d800ed436-THIRD-PARTY-LICENSE.txt    2.20 kB │ gzip:   0.77 kB
+dist/THIRD_PARTY_LICENSES.md                                 10.49 kB
+dist/LICENSES/tools/json-schema-upstream.txt                 11.73 kB │ gzip:   4.59 kB
+dist/LICENSES/npm/a47172e44a86a7e2-LICENSE.md.txt           108.78 kB │ gzip:  11.48 kB
+dist/assets/index-IP9H5VBk.css                               22.03 kB │ gzip:   6.06 kB
+dist/assets/index-Q7J0fXtb.js                               711.74 kB │ gzip: 205.19 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 677ms
+{"reopened_revision": true, "replayed_receipt": true, "replayed_modes": ["rules", "intent"], "local_socket_events": 20, "external_attempts": []}

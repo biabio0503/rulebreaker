@@ -32,3 +32,7 @@ PY
 ```
 
 기대 출력은 A(`rules`) 1/23, B(`intent`) 6/20이다. 후보를 만든 뒤에는 [기준선의 공개 CLI 재현 절차](BASELINE.md)를 새 출력 경로에서 사용한다.
+
+## CAUSE-01 완료
+
+개발 194행의 시도 3종과 제한 조건 회귀, 신규 합성 8모델의 A/B 개입 검산, 직전·고정 후보 각각 공개 506회 실측을 보존했다. [사전등록](experiments/CAUSE-01/PROTOCOL.md) · [실패와 수정](experiments/CAUSE-01/DEVELOPMENT.md) · [채택 결과](experiments/CAUSE-01/RESULTS.md)

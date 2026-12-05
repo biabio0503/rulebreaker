@@ -1,5 +1,9 @@
 # RuleBreak 개발 현황
 
+## 2026-12-05 Phase 1 원인 규칙 추론
+
+제품 `8a7ac87`에서 공개 탐지 98건 중 원인 일치가 15→31건으로 증가했다. 기존 정확 원인 15개, 탐지와 독립 반례는 모두 보존했다. 동결 개발 합성 8개 × A/B에서 최소 원인 목록과 개입을 16/16 검증했다. Phase 2·3 통합 출발점은 재생된 증인에 대한 상세 원인 API다. [성능과 한계](docs/optimization/2026-12-05/experiments/CAUSE-01/RESULTS.md) · [인터페이스와 병합 주의사항](docs/optimization/2026-12-05/experiments/CAUSE-01/INTEGRATION.md)
+
 ## 2026-12-05 추론 개발 준비
 
 보고서 `958d1fe`에서 `feature/inference-optimization-2026-12-05`를 분기했다. [단계 계획](docs/optimization/2026-12-05/OPTIMIZATION_MASTER_PLAN.md), [추론 명세](docs/optimization/2026-12-05/INFERENCE_SPEC.md), [평가 계약](docs/optimization/2026-12-05/INFERENCE_BENCHMARK.md)과 합성 평가 자료를 준비했다. [실험 대장](docs/optimization/2026-12-05/EXPERIMENT_INDEX.md)은 experiments/·metrics/·logs/의 용도를, [결정 대장](docs/optimization/2026-12-05/DECISION_LOG.md)은 채택/보류 근거를, [성능 이력](docs/optimization/2026-12-05/PERFORMANCE_HISTORY.md)은 기존 실측을 담는다.

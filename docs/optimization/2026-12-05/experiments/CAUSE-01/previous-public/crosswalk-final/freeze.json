@@ -1,0 +1,14 @@
+{
+  "panel": "legacy",
+  "split": "final",
+  "requested_revision": "66bf2c8c2a54f101378dbff5e91e674c2dc3b609",
+  "repair_requested": false,
+  "count": 60,
+  "contract_sha256": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+  "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+  "input_sha256": "473beaa778d673e3fdcf62720f587019ea7baaacdf83d3c1216326598d12e13b",
+  "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+  "raw_sha256": "cab4213132ff8ba0b0c71847fd48b8e4e18477f2eb2d72fd3ba431b52c350366",
+  "workers": 1,
+  "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3"
+}
