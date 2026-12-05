@@ -66,7 +66,7 @@ export function relationRows(r: Relations): CoverageRow[] {
     ["직접 참조 행동", list(r.direct_actions)],
     ["판정 대상 행동", list(r.assertion_actions)],
     ["읽는 상태 변수", list(r.read_variables)],
-    ["전제에서 읽는 변수", list(r.pre_variables)],
+    ["선행 상태에서 읽는 변수", list(r.pre_variables)],
     ["제약 대상 변수", list(r.constraint_variables)],
     ["제약할 수 있는 행동 효과", mapping(r.constrained_effects)],
     ["간접 의존 행동", list(r.indirect_actions)],
