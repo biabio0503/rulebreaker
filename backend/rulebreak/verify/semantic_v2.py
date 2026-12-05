@@ -216,6 +216,8 @@ class _Machine:
     ) -> tuple[World | None, list[SemanticWitness]]:
         if cs.reason == "EVALUATION_ERROR":
             raise ValueError("Candidate transition evaluation failed: " + cs.detail)
+        if not self.checks.checks:
+            return ((cs.after, ()) if cs.allowed else None), []
         slots = list(world[1])
         outputs: frozenset[str] | set[str] = (
             fired_outputs(cs)
