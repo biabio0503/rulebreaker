@@ -1,7 +1,13 @@
 import { ContractReviewPanel } from "./ContractReviewPanel";
 import { downloadText } from "../download";
 import { useEffect, useRef, useState } from "react";
-import { api, one, type RuleModel, type Schemas } from "../api/client";
+import {
+  api,
+  one,
+  type Revision,
+  type RuleModel,
+  type Schemas,
+} from "../api/client";
 import { Icon, ErrorBox } from "../components/UI";
 import { intentYaml, IntentFileEditor } from "./SemanticInputs";
 import "./board.css";
@@ -24,12 +30,12 @@ import { LivenessAnalysis } from "./LivenessAnalysis";
 import { ResourceAnalysis } from "./ResourceAnalysis";
 import { AnalysisResults } from "../components/explanation/AnalysisResults";
 import { simulationSteps } from "../components/explanation/evidence";
-import { useResource } from "./ReviewCommon";
 
 type Mode = Schemas["SemanticRequest"]["mode"];
 type RunRecord = Execution & {
   request: Schemas["SemanticInput"];
   revisionId?: string;
+  verifiedRevisionId?: string;
 };
 type AdoptionStep = {
   receipt: Schemas["ContractAdoption"];
@@ -42,13 +48,13 @@ export default function SemanticPanel({
   source,
   model,
   goldens,
-  revisionId,
+  revision,
   onJump,
 }: {
   source: string;
   model: RuleModel | null;
   goldens: Schemas["Golden"][];
-  revisionId?: string;
+  revision: Revision | null;
   onJump: (line: number, column?: number, path?: (string | number)[]) => void;
 }) {
   const workspace = useWorkbench();
@@ -144,16 +150,6 @@ export default function SemanticPanel({
   const packet =
     result && (workspace || (current && !busy)) ? result.packet : null;
   const data = packet?.analysis;
-  const saved = useResource(
-    packet && result?.revisionId ? result.revisionId : null,
-    (signal) => api.revision(result!.revisionId!, signal),
-  );
-  const verifiedRevision =
-    saved.data &&
-    saved.data.source === packet?.input.source &&
-    saved.data.sha256 === data?.candidate_hash
-      ? saved.data
-      : undefined;
   const reason = !model
     ? "현재 규칙의 모델 검증이 필요합니다."
     : !boundsValid
@@ -210,7 +206,13 @@ export default function SemanticPanel({
           model: snapshotModel,
           goldens: snapshotGoldens,
           request,
-          revisionId,
+          revisionId: revision?.id,
+          verifiedRevisionId:
+            revision &&
+            revision.source === received.input.source &&
+            revision.sha256 === received.analysis.candidate_hash
+              ? revision.id
+              : undefined,
           packet: received,
         };
         setRuns((old) => [next, ...old.slice(0, 1)]);
@@ -562,7 +564,7 @@ export default function SemanticPanel({
             ...packet,
             candidate: {
               ...packet.candidate,
-              revision_id: verifiedRevision?.id,
+              revision_id: result.verifiedRevisionId,
             },
           }}
           replay={async (index, w) =>
@@ -581,11 +583,11 @@ export default function SemanticPanel({
             ).matched
           }
           loadSteps={
-            verifiedRevision
+            result.verifiedRevisionId
               ? async (w) =>
                   simulationSteps(
                     await one("Simulation", "/simulate", {
-                      revision_id: verifiedRevision.id,
+                      revision_id: result.verifiedRevisionId,
                       moves: w.moves,
                     }),
                     data.candidate_hash,

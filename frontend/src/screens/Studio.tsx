@@ -635,7 +635,7 @@ export default function Studio({
   const analysis = (
     <SemanticPanel
       goldens={goldens}
-      revisionId={revision?.id}
+      revision={revision}
       source={formDirty ? preview : source}
       model={model}
       onJump={jump}
