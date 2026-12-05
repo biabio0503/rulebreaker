@@ -400,10 +400,10 @@ def direct_causes(
     return [_source(c, path, legacy) for path in dict.fromkeys(paths)]
 
 
-def _restorable_identity(
+def _restorable_retained_write(
     c: Engine, w: SemanticWitness, bound: Bound, step: Step
 ) -> list[Location]:
-    """Locate an explicit identity assignment that can supply a missing post-value.
+    """Locate an executed value expression that retained a contract-relevant field.
 
     Hold this move, its other effects and the obligation fixed. This only ranks
     source candidates. It does not certify an edit across other executions.
@@ -435,7 +435,12 @@ def _restorable_identity(
             continue
         path: Path = ("actions", index, "effects", j, "value")
         rhs = c.compiled.expressions[path]
-        if rhs.op != "name" or rhs.value != field:
+        explicit_identity = rhs.op == "name" and rhs.value == field
+        if not explicit_identity and not (
+            kind == "invariant"
+            and rhs.op == "literal"
+            and env(c, step.before, w.actor)[field] == actual
+        ):
             continue
         domain = c.model.state[field]
         if kind == "resource_conservation":
@@ -468,12 +473,50 @@ def _restorable_identity(
     return sites
 
 
+def _checked_boundary(
+    c: Engine, steps: tuple[Step, ...], bound: Bound, actor: str
+) -> Location | None:
+    """A repeated admission checks a state limit before an increment crosses it."""
+    predicate = bound.expect
+    if bound.spec.kind != "invariant" or predicate.op not in {"le", "lt", "ge", "gt"}:
+        return None
+    move = steps[-1].move
+    if not steps[-1].allowed or move.actor != actor or len(predicate.refs) != 1:
+        return None
+    index = _action(c, move.action)
+    if index is None:
+        return None
+    field = next(iter(predicate.refs))
+    if field not in c.model.state:
+        return None
+    path: Path = ("actions", index, "guard")
+    guard = c.compiled.expressions[path]
+    clauses = guard.children if guard.op == "and" else (guard,)
+    if not any(clause.key == predicate.key for clause in clauses):
+        return None
+    # The strengthened admission would preserve an earlier, concretely exercised
+    # occurrence of this same move and reject the crossing. It remains a candidate.
+    if not predicate.evaluate(env(c, steps[-1].before, actor)):
+        return None
+    if any(
+        step.allowed
+        and step.move == move
+        and predicate.evaluate(env(c, step.after, actor))
+        for step in steps[:-1]
+    ):
+        return _source(c, path, False)
+    return None
+
+
 def ranked_causes(
     c: Engine, w: SemanticWitness, steps: tuple[Step, ...], bound: Bound
 ) -> list[Location]:
     """Project the directly ranked candidate sites into the established witness format."""
     if steps:
-        retained = _restorable_identity(c, w, bound, steps[-1])
+        retained = _restorable_retained_write(c, w, bound, steps[-1])
         if len(retained) == 1:
             return retained
+        boundary = _checked_boundary(c, steps, bound, w.actor)
+        if boundary:
+            return [boundary]
     return direct_causes(c, w, steps, bound)
