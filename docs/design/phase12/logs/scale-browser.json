@@ -1,0 +1,128 @@
+{
+  "test": "frontend/tests/e2e/workspace-boundaries.spec.ts",
+  "browser": "Playwright Chromium headless",
+  "application": "Vite development server, loopback FastAPI with isolated SQLite",
+  "sourceAtMeasurement": "3774007f9e4243fb3e57e03c092f72d481359607",
+  "command": "npx --no-install playwright test --config /private/tmp/rulebreak-scale-VeZWl1/playwright.config.cjs",
+  "reproduce": "cd frontend && npm run e2e -- workspace-boundaries.spec.ts (checked-in configuration uses 1280 and 1440; add a 1920×1080 project in a temporary config for the third sample).",
+  "timingScope": "One wall-clock observation per viewport. Includes Playwright actions, locator waits and render time. Durations are not isolated engine latency or comparative performance claims.",
+  "results": [
+    {
+      "status": "passed",
+      "durationMs": 2780,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "sourceBytes": 13544,
+      "witnessMoves": 96,
+      "states": 97,
+      "transitions": 1056,
+      "reason": "all_properties_have_counterexamples",
+      "firstViolationStep": 96,
+      "timelineNodes": 97,
+      "tableRows": 90,
+      "graphTruncated": true,
+      "graphNodes": 256,
+      "graphEdges": 326,
+      "incidentEdges": 21,
+      "svgLines": 21,
+      "documentElements": 6667,
+      "elapsedMs": {
+        "openAndValidate": 697,
+        "clickRunToRenderedWitness": 473,
+        "expandTable": 125,
+        "keyboardNavigation": 217,
+        "loadAndSelectGraphNode": 387
+      },
+      "requests": {
+        "/api/v1/projects": 1,
+        "/api/v1/examples": 1,
+        "/api/v1/revisions/cabbc1ce83184e14941391e739f6c2c5": 2,
+        "/api/v1/projects/8b0496be0cf141aa9da063853e3567da/runs": 1,
+        "/api/v1/validate": 1,
+        "/api/v1/semantic/result": 1,
+        "/api/v1/revisions/cabbc1ce83184e14941391e739f6c2c5/graph": 1
+      },
+      "errors": []
+    },
+    {
+      "status": "passed",
+      "durationMs": 2179,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceBytes": 13544,
+      "witnessMoves": 96,
+      "states": 97,
+      "transitions": 1056,
+      "reason": "all_properties_have_counterexamples",
+      "firstViolationStep": 96,
+      "timelineNodes": 97,
+      "tableRows": 90,
+      "graphTruncated": true,
+      "graphNodes": 256,
+      "graphEdges": 326,
+      "incidentEdges": 21,
+      "svgLines": 21,
+      "documentElements": 6667,
+      "elapsedMs": {
+        "openAndValidate": 748,
+        "clickRunToRenderedWitness": 288,
+        "expandTable": 291,
+        "keyboardNavigation": 206,
+        "loadAndSelectGraphNode": 208
+      },
+      "requests": {
+        "/api/v1/projects": 1,
+        "/api/v1/examples": 1,
+        "/api/v1/revisions/d767f28a41d54a4abe1f1417f7576c2c": 2,
+        "/api/v1/projects/8549c4aa9059467ebde9821df0ea340b/runs": 1,
+        "/api/v1/validate": 1,
+        "/api/v1/semantic/result": 1,
+        "/api/v1/revisions/d767f28a41d54a4abe1f1417f7576c2c/graph": 1
+      },
+      "errors": []
+    },
+    {
+      "status": "passed",
+      "durationMs": 2303,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "sourceBytes": 13544,
+      "witnessMoves": 96,
+      "states": 97,
+      "transitions": 1056,
+      "reason": "all_properties_have_counterexamples",
+      "firstViolationStep": 96,
+      "timelineNodes": 97,
+      "tableRows": 90,
+      "graphTruncated": true,
+      "graphNodes": 256,
+      "graphEdges": 326,
+      "incidentEdges": 21,
+      "svgLines": 21,
+      "documentElements": 6667,
+      "elapsedMs": {
+        "openAndValidate": 819,
+        "clickRunToRenderedWitness": 373,
+        "expandTable": 122,
+        "keyboardNavigation": 231,
+        "loadAndSelectGraphNode": 260
+      },
+      "requests": {
+        "/api/v1/projects": 1,
+        "/api/v1/examples": 1,
+        "/api/v1/revisions/c3d75d38802d4168bd94086dfc5cf67a": 2,
+        "/api/v1/projects/5c75fba7ce6242ccaf00e4c57679e25d/runs": 1,
+        "/api/v1/validate": 1,
+        "/api/v1/semantic/result": 1,
+        "/api/v1/revisions/c3d75d38802d4168bd94086dfc5cf67a/graph": 1
+      },
+      "errors": []
+    }
+  ]
+}
