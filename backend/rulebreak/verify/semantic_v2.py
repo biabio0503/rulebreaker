@@ -50,6 +50,7 @@ from .semantic_types import (
 from .witness_timing import first_violation
 
 if TYPE_CHECKING:
+    from .liveness_capture import GraphCapture
     from .symmetry_observation import SymmetryChecks
 
 __all__ = [
@@ -346,6 +347,7 @@ def verify_semantic(
     symmetry_strategy: Strategy = DEFAULT_STRATEGY,
     observe_transition: Callable[[Engine, Step, Callable[[], list[BoardMove]]], None]
     | None = None,
+    graph_capture: GraphCapture | None = None,
 ) -> SemanticResult:
     """Enumerate full game/monitor states and return replayable counterexamples and coverage."""
     bounds = request.bounds
@@ -546,7 +548,14 @@ def verify_semantic(
             and b.basis != "inferred"
             and (projection := alternative_domains(b.expect))
         }
-        keep_graph = bool(machine.checks.graph or invariants)
+        keep_graph = (
+            bool(machine.checks.graph or invariants) or graph_capture is not None
+        )
+        if graph_capture is not None:
+            graph_capture.worlds = worlds
+            graph_capture.parents = parents
+            graph_capture.edges = edges
+            graph_capture.choices = machine.choices
         cursor = 0
         nstates = 1
         if request.symmetry_inference and not machine.checks.checks:
@@ -595,6 +604,7 @@ def verify_semantic(
             if (
                 coverage
                 and observe_transition is None
+                and graph_capture is None
                 and not invariants
                 and not domains
                 and all(key in found for key in coverage)
@@ -610,7 +620,7 @@ def verify_semantic(
             if node == 0:
                 choices = (
                     machine.choices
-                    if online
+                    if online or graph_capture is not None
                     else machine.checks.search_choices(check_time)
                 )
             legal = False
@@ -635,6 +645,8 @@ def verify_semantic(
                     collect(cs, node)
                 save(matches, node, choice)
                 if after is None:
+                    if graph_capture is not None:
+                        graph_capture.rejections[cs.move.action, cs.reason] += 1
                     continue
                 legal = True
                 dest = ids.get(after)
@@ -654,6 +666,10 @@ def verify_semantic(
                         invalid[w.property_id].add(dest)
                 if keep_graph:
                     edges[node].append((dest, choice))
+                    if graph_capture is not None:
+                        graph_capture.accepted(cs, node)
+            if graph_capture is not None:
+                graph_capture.expanded += 1
             if not legal and any(
                 world[1][i] >= 0 for i in machine.checks.response_slots
             ):
