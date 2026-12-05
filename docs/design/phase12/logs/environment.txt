@@ -1,8 +1,8 @@
 Using CPython 3.11.18 interpreter at: ../rulebreaker/.python-interpreters/cpython-3.11-macos-aarch64-none/bin/python3.11
 Creating virtual environment at: .venv
 Resolved 59 packages in 11ms
-   Building rulebreak @ file:///Users/junsuk/Documents/ChatGPT/%EC%98%A4%EC%86%8C%EC%86%8C%20%ED%85%80%ED%94%84/rulebreaker-phase12-workspace
-      Built rulebreak @ file:///Users/junsuk/Documents/ChatGPT/%EC%98%A4%EC%86%8C%EC%86%8C%20%ED%85%80%ED%94%84/rulebreaker-phase12-workspace
+   Building rulebreak @ file://~/Documents/ChatGPT/%EC%98%A4%EC%86%8C%EC%86%8C%20%ED%85%80%ED%94%84/rulebreaker-phase12-workspace
+      Built rulebreak @ file://~/Documents/ChatGPT/%EC%98%A4%EC%86%8C%EC%86%8C%20%ED%85%80%ED%94%84/rulebreaker-phase12-workspace
 Prepared 1 package in 364ms
 Installed 58 packages in 102ms
  + annotated-doc==0.0.7
@@ -53,7 +53,7 @@ Installed 58 packages in 102ms
  + requests==2.34.2
  + rich==15.0.0
  + ruff==0.17.6
- + rulebreak==0.1.0 (from file:///Users/junsuk/Documents/ChatGPT/%EC%98%A4%EC%86%8C%EC%86%8C%20%ED%85%80%ED%94%84/rulebreaker-phase12-workspace)
+ + rulebreak==0.1.0 (from file://~/Documents/ChatGPT/%EC%98%A4%EC%86%8C%EC%86%8C%20%ED%85%80%ED%94%84/rulebreaker-phase12-workspace)
  + sortedcontainers==2.4.0
  + starlette==1.10.0
  + tomli==2.5.0

@@ -40,7 +40,7 @@ Running 7 tests using 1 worker
       323 |   await page.getByText("탐색 자원 한도", { exact: true }).click();
       324 |   await page.getByLabel("탐색 시간 (초)").fill("0.00000001");
       325 |   const clock = await analyze(page);
-        at /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:322:6
+        at ~/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:322:6
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/results-second/workspace-scenarios-탐색-시간-초과와-잘못된-독립-계약-입력이-전체-충족으로-표시되지-않는다-QA-1440/test-failed-1.png

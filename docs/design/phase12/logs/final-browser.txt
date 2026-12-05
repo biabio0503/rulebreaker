@@ -8,7 +8,7 @@
 [WebServer] INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
 [WebServer] (node:30304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-/Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+~/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
   from starlette.testclient import TestClient as TestClient  # noqa
 
 Running 188 tests using 1 worker
@@ -38,7 +38,7 @@ Running 188 tests using 1 worker
   ✓   20 [desktop-1280] › tests/e2e/custom-project.spec.ts:4:1 › 빈 프로젝트의 매개변수와 실행 시나리오를 저장하고 이전 버전을 복제한다 (2.4s)
   ✓   21 [desktop-1280] › tests/e2e/enum-labels.spec.ts:3:1 › 버림 원인과 대상을 이름으로 고르고 원래 enum 값으로 저장·실행한다 (1.3s)
   ✓   22 [desktop-1280] › tests/e2e/explanation/cause-analysis.spec.ts:5:1 › 선택한 증인과 보호 조건에 귀속해 원인 검산 결과를 표시하고 저장한다 (982ms)
-/Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+~/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
   from starlette.testclient import TestClient as TestClient  # noqa
   ✓   23 [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · invariant (904ms)
   ✓   24 [desktop-1280] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · resource_conservation (889ms)
@@ -137,7 +137,7 @@ Running 188 tests using 1 worker
   ✓  114 [desktop-1440] › tests/e2e/custom-project.spec.ts:4:1 › 빈 프로젝트의 매개변수와 실행 시나리오를 저장하고 이전 버전을 복제한다 (3.7s)
   ✓  115 [desktop-1440] › tests/e2e/enum-labels.spec.ts:3:1 › 버림 원인과 대상을 이름으로 고르고 원래 enum 값으로 저장·실행한다 (1.4s)
   ✓  116 [desktop-1440] › tests/e2e/explanation/cause-analysis.spec.ts:5:1 › 선택한 증인과 보호 조건에 귀속해 원인 검산 결과를 표시하고 저장한다 (968ms)
-/Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+~/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
   from starlette.testclient import TestClient as TestClient  # noqa
   ✓  117 [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · invariant (1.0s)
   ✓  118 [desktop-1440] › tests/e2e/explanation/live-engine.spec.ts:38:3 › 실제 분석·원인·영수증 재생 · resource_conservation (988ms)

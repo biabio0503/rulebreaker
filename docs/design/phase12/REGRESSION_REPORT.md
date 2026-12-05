@@ -49,3 +49,5 @@ node frontend/scripts/check-explanation.mjs "$p12_out/studio.jsonl.gz"
 초기 통합 회귀 도중 독립 작업자가 J를 별도 요청 순서 시험으로 옮기면서 이미 수집된 두 테스트 이름을 워커가 찾지 못했다. 이 실행은 170/172였고, 새 시험을 고정한 뒤 전체 명령을 처음부터 재실행했다. [중간 로그](logs/browser-regression.txt) · [재실행](logs/final-browser.txt)
 
 독립 검토에서 발견한 실제 원문 가시성, 초기 패널 면적, 판정 사유 확인, 중복 판본 조회 수정 내역은 [시각 검토](VISUAL_QA_REPORT.md)와 [결정 기록](DECISION_LOG.md)에 있다. Chromium 밖의 화면과 장시간 메모리 누수는 측정하지 않았다.
+
+저장소 감사에서 시험 로그 11개가 개발자 홈 절대 경로를 포함한 것을 확인해 그 경로 접두사만 `~/`로 표기했다. 검사 결과, 오류 내용, 시간과 수치는 보존했다. 커밋된 파일은 `.venv/bin/python scripts/audit_tree.py --ref HEAD`로 다시 검사할 수 있다.

@@ -52,8 +52,8 @@ Running 6 tests using 1 worker
       27 |   await expect(
       28 |     page.getByRole("navigation", { name: "편집 문서" }),
       29 |   ).toBeVisible();
-        at open (/Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:26:22)
-        at /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:55:3
+        at open (~/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:26:22)
+        at ~/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:55:3
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-A·D·E--9b09b-태를-재생하고-같은-의무로-수정본을-다시-검사한다-QA-1440/test-failed-1.png
@@ -87,8 +87,8 @@ Running 6 tests using 1 worker
       24 |   await page.getByLabel("상태 이름", { exact: true }).fill(name);
       25 |   await button(page, "상태 추가").click();
       26 |   const group = page.getByRole("group", { name, exact: true });
-        at field (/Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/authoring-controls.ts:23:31)
-        at /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:158:9
+        at field (~/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/authoring-controls.ts:23:31)
+        at ~/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:158:9
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-B-새-프로젝트의-행동과-상태를-폼으로-만들고-독립-계약을-작성한다-QA-1440/test-failed-1.png
@@ -282,7 +282,7 @@ Running 6 tests using 1 worker
       206 |   await page.getByRole("button", { name: "폼", exact: true }).click();
       207 |   await page.getByRole("button", { name: "YAML", exact: true }).click();
       208 |   await expect(editor(page)).toHaveValue(board);
-        at /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:205:30
+        at ~/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:205:30
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-C·H·I--e6193-왕복-및-구문-오류-복구-후-실제-결과를-확인한다-QA-1440/test-failed-1.png
@@ -319,8 +319,8 @@ Running 6 tests using 1 worker
       27 |   await expect(
       28 |     page.getByRole("navigation", { name: "편집 문서" }),
       29 |   ).toBeVisible();
-        at open (/Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:26:22)
-        at /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:233:3
+        at open (~/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:26:22)
+        at ~/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:233:3
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-F·G-정상-예외와-상태-한도-도달을-서로-다른-탐색-결과로-표시한다-QA-1440/test-failed-1.png
@@ -352,7 +352,7 @@ Running 6 tests using 1 worker
       293 |   await page.getByLabel("유사 행동의 가드·효과 차이 검사").check();
       294 |   await page.getByRole("button", { name: "규칙 편집", exact: true }).click();
       295 |   const packet = await analyze(page);
-        at /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:292:66
+        at ~/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:292:66
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-추론한-허용-차이를-잠재-위험으로만-집계한다-QA-1440/test-failed-1.png
@@ -389,8 +389,8 @@ Running 6 tests using 1 worker
       27 |   await expect(
       28 |     page.getByRole("navigation", { name: "편집 문서" }),
       29 |   ).toBeVisible();
-        at open (/Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:26:22)
-        at /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:305:3
+        at open (~/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:26:22)
+        at ~/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:305:3
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-J-늦어진-실제-첫-응답이-다른-모델의-최신-결과를-덮어쓰지-않는다-QA-1440/test-failed-1.png

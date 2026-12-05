@@ -78,7 +78,7 @@ Running 36 tests using 1 worker
       78 |   await gate.release();
       79 |   await expect(
       80 |     inspector(page).getByText("실행 #2", { exact: true }),
-        at /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-request-order.spec.ts:77:5
+        at ~/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-request-order.spec.ts:77:5
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/results-second/workspace-request-order-모델-편집-후-새-실행이-완료된-뒤-도착한-이전-응답을-폐기한다-QA-1440/test-failed-1.png
