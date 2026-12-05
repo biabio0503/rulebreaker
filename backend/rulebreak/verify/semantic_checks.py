@@ -445,6 +445,11 @@ class Checks:
         out = []
         m = step.move
         decisions: dict[bool, Bound] = {}
+        # Every monitor on this edge observes the same atomic move and actor.
+        old: dict[str, Scalar] | None = None
+        grounded: dict[str, Scalar] | None = None
+        new: dict[str, Scalar] | None = None
+        post: dict[str, Scalar] = {}
         for b in self.checks:
             p = b.spec
             if p.kind not in _EDGE_KINDS or m.actor not in b.players:
@@ -467,14 +472,16 @@ class Checks:
                 continue
             if row is not None and step.allowed and (p.action or row.outputs):
                 row.executed_actions.add(m.action)
-            old = env(self.c, step.before, m.actor)
+            if old is None:
+                old = env(self.c, step.before, m.actor)
             before = old
             if p.action is not None:
-                before = old | prefix(old, "pre_")
-                # An absent action has no declared parameter bindings. Its arguments
-                # still select the attempted move, including the denial in its trace.
-                if step.reason != "UNKNOWN_ACTION":
-                    before.update(m.params)
+                if grounded is None:
+                    grounded = old | prefix(old, "pre_")
+                    # An absent action has no declared parameter bindings.
+                    if step.reason != "UNKNOWN_ACTION":
+                        grounded.update(m.params)
+                before = grounded
             applicable = (p.criterion != "interaction" or ready) and bool(
                 b.when.evaluate(before)
             )
@@ -507,8 +514,10 @@ class Checks:
                 actual = step.allowed
                 observed = with_fields(observed, before, b.expect.refs | b.when.refs)
             elif p.kind == "transition":
-                new = env(self.c, step.after, m.actor)
-                after = before | new | prefix(new, "post_") | dict(m.params)
+                if new is None:
+                    new = env(self.c, step.after, m.actor)
+                    post = new | prefix(new, "post_") | dict(m.params)
+                after = before | post
                 expected = True
                 actual = ready and bool(b.expect.evaluate(after))
                 if row is not None:
