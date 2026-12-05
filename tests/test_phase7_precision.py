@@ -193,3 +193,64 @@ def test_old_grounding_marker_requires_a_matching_archived_receipt():
     prior = w.model_copy(update={"first_violation_step": 1})
     assert prior in list(prior_permission_receipts(model, request, [w]))
     assert not replay_semantic_witness(model, request, prior)
+
+
+def test_clock_expiring_during_inferred_attachment_keeps_same_edge_explicit(
+    monkeypatch,
+):
+    from rulebreak.verify import semantic_v2
+
+    clock = [0.0]
+    monkeypatch.setattr(semantic_v2, "monotonic", lambda: clock[0])
+    attach = semantic_v2._Machine.attach
+
+    def advance_clock(machine, witness, *args, **kwargs):
+        result = attach(machine, witness, *args, **kwargs)
+        if witness.basis == "inferred":
+            clock[0] = 20.0
+        return result
+
+    monkeypatch.setattr(semantic_v2._Machine, "attach", advance_clock)
+    model = game(
+        [{"id": "go", "effects": [{"set": "x", "value": 1}]}],
+        obligations=[{"id": "safety", "kind": "invariant", "expect": "x == 0"}],
+    )
+    request = req(
+        {"id": "guess", "kind": "invariant", "basis": "inferred", "expect": "x == 0"}
+    )
+    result = verify_semantic(model, request)
+    assert result.reason == "timeout" and result.search_extent == "partial"
+    assert [w.property_id for w in result.findings] == ["safety", "guess"]
+    assert all(replay_semantic_witness(model, request, w) for w in result.findings)
+
+
+def test_independent_writers_keep_unique_keys_after_risk_storage_reclamation(
+    monkeypatch,
+):
+    import json
+
+    from rulebreak.dsl.compiler import compile_model
+    from rulebreak.verify import semantic_v2
+
+    data = game(
+        [{"id": name, "effects": [{"set": "x", "value": True}]} for name in "abc"]
+        + [{"id": "walk", "guard": "y < 4", "effects": [{"set": "y", "value": "y+1"}]}],
+        {
+            "x": {"type": "bool", "initial": False},
+            "y": {"type": "int", "min": 0, "max": 4, "initial": 0},
+        },
+        obligations=[{"id": "safe", "kind": "invariant", "expect": "not x"}],
+    ).model.model_dump(by_alias=True, exclude_unset=True)
+    data["actors"] = ["first"]
+    model = compile_model(json.dumps(data))
+    request = req(
+        {"id": "risk", "basis": "inferred", "kind": "invariant", "expect": "y < 4"},
+        independent_invariant_causes=True,
+    )
+    for budget in (58, 60, 72, 1000):
+        monkeypatch.setattr(semantic_v2, "MAX_EVIDENCE_CELLS", budget)
+        result = verify_semantic(model, request)
+        assert sorted(
+            w.moves[-1].action for w in result.findings if w.property_id == "safe"
+        ) == list("abc")
+        assert all(replay_semantic_witness(model, request, w) for w in result.findings)

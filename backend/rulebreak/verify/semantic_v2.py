@@ -609,9 +609,15 @@ def verify_semantic(
         horizon = False
         pending_dead_end = False
 
+        mixed = any(b.basis == "inferred" for b in machine.checks.checks) and any(
+            b.basis != "inferred" for b in machine.checks.checks
+        )
+
         def save(
-            obs: Iterable[SemanticWitness], node: int, extra: Choice | None = None
+            obs: list[SemanticWitness], node: int, extra: Choice | None = None
         ) -> None:
+            if mixed and len(obs) > 1:
+                obs = sorted(obs, key=lambda w: w.basis == "inferred")
             for w in obs:
                 key = w.property_id
                 if key in omitted_risks:
@@ -756,7 +762,7 @@ def verify_semantic(
             key = b.spec.id
             if key not in found:
                 continue
-            for w, history in _independent_entries(
+            entries = _independent_entries(
                 machine,
                 b,
                 worlds,
@@ -765,8 +771,9 @@ def verify_semantic(
                 bounds.depth,
                 found[key],
                 check_time,
-            ):
-                retain(f"{key}:{len(found)}", w, history)
+            )
+            for index, (w, history) in enumerate(entries):
+                retain(f"{key}:writer:{index}", w, history)
         check_time()
         if horizon:
             return finish("BOUNDED_NO_FINDING", "depth_limit")
