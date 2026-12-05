@@ -382,6 +382,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/semantic/causes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Causes
+         * @description Analyze interventions on a replayed witness under the supplied protections.
+         */
+        post: operations["causes_api_v1_semantic_causes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/semantic/intent-file": {
         parameters: {
             query?: never;
@@ -773,6 +793,68 @@ export interface components {
             source: string;
             /** Violations */
             violations: string[];
+        };
+        /**
+         * CauseAnalysis
+         * @description Keep trace evidence, open hypotheses, and verified minimal sets distinct.
+         */
+        CauseAnalysis: {
+            /** Candidates */
+            candidates: components["schemas"]["rulebreak__verify__board_types__Location"][];
+            /** Complete */
+            complete: boolean;
+            direct_move: components["schemas"]["BoardMove"] | null;
+            /** First Violation Step */
+            first_violation_step: number | null;
+            /** Interventions */
+            interventions?: components["schemas"]["CauseIntervention"][];
+            /** Interventions Tested */
+            interventions_tested: number;
+            /** Minimal Sets */
+            minimal_sets: components["schemas"]["rulebreak__verify__board_types__Location"][][];
+            /** Observation Sites */
+            observation_sites: components["schemas"]["rulebreak__verify__board_types__Location"][];
+            /** Predecessors */
+            predecessors: components["schemas"]["BoardMove"][];
+            /** Protected Checked */
+            protected_checked: number;
+            /** Scope */
+            scope: string;
+        };
+        /**
+         * CauseEdit
+         * @description One executable change in the counterfactual model.
+         */
+        CauseEdit: {
+            after: components["schemas"]["JsonValue"];
+            before: components["schemas"]["JsonValue"];
+            /** Path */
+            path: (string | number)[];
+        };
+        /** CauseInput */
+        CauseInput: {
+            /** Candidate Hash */
+            candidate_hash: string;
+            contract: components["schemas"]["SemanticRequest"];
+            /** Goldens */
+            goldens?: components["schemas"]["Golden"][];
+            /** Source */
+            source: string;
+            witness: components["schemas"]["SemanticWitness-Input"];
+        };
+        /**
+         * CauseIntervention
+         * @description A checked representative of a source-location set.
+         */
+        CauseIntervention: {
+            /** Contract States */
+            contract_states: number;
+            /** Contract Transitions */
+            contract_transitions: number;
+            /** Edits */
+            edits: components["schemas"]["CauseEdit"][];
+            /** Protected Scenarios */
+            protected_scenarios: number;
         };
         /** ContributionEffect */
         ContributionEffect: {
@@ -1198,6 +1280,7 @@ export interface components {
              */
             status: "QUEUED" | "RUNNING" | "COMPLETE" | "FAILED" | "CANCELLED" | "PARTIAL";
         };
+        JsonValue: unknown;
         /** LinkedRun */
         LinkedRun: {
             /** Operation */
@@ -2902,6 +2985,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SemanticReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    causes_api_v1_semantic_causes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CauseInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CauseAnalysis"];
                 };
             };
             /** @description Validation Error */

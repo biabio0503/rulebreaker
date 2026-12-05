@@ -953,6 +953,205 @@
         ],
         "title": "CandidateDTO"
       },
+      "CauseAnalysis": {
+        "properties": {
+          "first_violation_step": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Violation Step"
+          },
+          "observation_sites": {
+            "items": {
+              "$ref": "#/components/schemas/rulebreak__verify__board_types__Location"
+            },
+            "type": "array",
+            "title": "Observation Sites"
+          },
+          "direct_move": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BoardMove"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "predecessors": {
+            "items": {
+              "$ref": "#/components/schemas/BoardMove"
+            },
+            "type": "array",
+            "title": "Predecessors"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/rulebreak__verify__board_types__Location"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "minimal_sets": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/rulebreak__verify__board_types__Location"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Minimal Sets"
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "complete": {
+            "type": "boolean",
+            "title": "Complete"
+          },
+          "interventions_tested": {
+            "type": "integer",
+            "title": "Interventions Tested"
+          },
+          "protected_checked": {
+            "type": "integer",
+            "title": "Protected Checked"
+          },
+          "interventions": {
+            "items": {
+              "$ref": "#/components/schemas/CauseIntervention"
+            },
+            "type": "array",
+            "title": "Interventions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "first_violation_step",
+          "observation_sites",
+          "direct_move",
+          "predecessors",
+          "candidates",
+          "minimal_sets",
+          "scope",
+          "complete",
+          "interventions_tested",
+          "protected_checked"
+        ],
+        "title": "CauseAnalysis",
+        "description": "Keep trace evidence, open hypotheses, and verified minimal sets distinct."
+      },
+      "CauseEdit": {
+        "properties": {
+          "path": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Path"
+          },
+          "before": {
+            "$ref": "#/components/schemas/JsonValue"
+          },
+          "after": {
+            "$ref": "#/components/schemas/JsonValue"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "path",
+          "before",
+          "after"
+        ],
+        "title": "CauseEdit",
+        "description": "One executable change in the counterfactual model."
+      },
+      "CauseInput": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 262144,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "contract": {
+            "$ref": "#/components/schemas/SemanticRequest"
+          },
+          "goldens": {
+            "items": {
+              "$ref": "#/components/schemas/Golden"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Goldens"
+          },
+          "candidate_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Candidate Hash"
+          },
+          "witness": {
+            "$ref": "#/components/schemas/SemanticWitness-Input"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "contract",
+          "candidate_hash",
+          "witness"
+        ],
+        "title": "CauseInput"
+      },
+      "CauseIntervention": {
+        "properties": {
+          "edits": {
+            "items": {
+              "$ref": "#/components/schemas/CauseEdit"
+            },
+            "type": "array",
+            "title": "Edits"
+          },
+          "protected_scenarios": {
+            "type": "integer",
+            "title": "Protected Scenarios"
+          },
+          "contract_states": {
+            "type": "integer",
+            "title": "Contract States"
+          },
+          "contract_transitions": {
+            "type": "integer",
+            "title": "Contract Transitions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "edits",
+          "protected_scenarios",
+          "contract_states",
+          "contract_transitions"
+        ],
+        "title": "CauseIntervention",
+        "description": "A checked representative of a source-location set."
+      },
       "ContributionEffect": {
         "properties": {
           "if": {
@@ -2391,6 +2590,7 @@
         ],
         "title": "JobSummary"
       },
+      "JsonValue": {},
       "LinkedRun": {
         "properties": {
           "run_id": {

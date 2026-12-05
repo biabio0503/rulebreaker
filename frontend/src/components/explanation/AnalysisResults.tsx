@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from "react";
-import type { RuleModel } from "../../api/client";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { RuleModel, Schemas } from "../../api/client";
 import { Badge, ErrorBox } from "../UI";
 import { downloadText } from "../../download";
 import { kinds, type Property } from "../../screens/PropertyEditor";
@@ -20,6 +20,7 @@ import {
 } from "./evidence";
 import { labels, severity, impactReason } from "./labels";
 import { packet } from "./packet";
+import { CauseDetails } from "./CauseDetails";
 import { markdown } from "./report";
 import { RuleGraph, sourceLookup } from "./RuleGraph";
 import { SourceLinks, TracePlayer } from "./TracePlayer";
@@ -32,6 +33,11 @@ interface Props {
   editorBase?: string;
   replay: (index: number, w: Witness) => Promise<boolean>;
   loadSteps?: (w: Witness) => Promise<StepEvidence[] | undefined>;
+  goldens?: Schemas["Golden"][];
+  analyzeCause?: (
+    w: Witness,
+    signal: AbortSignal,
+  ) => Promise<Schemas["CauseAnalysis"]>;
 }
 export function AnalysisResults({
   evidence,
@@ -40,6 +46,8 @@ export function AnalysisResults({
   editorBase,
   replay,
   loadSteps,
+  goldens = [],
+  analyzeCause,
 }: Props) {
   const a = evidence.analysis,
     all = findings(evidence);
@@ -78,6 +86,8 @@ export function AnalysisResults({
   const [allRules, setAllRules] = useState(false);
   const graphBox = useRef<HTMLDetailsElement>(null);
   function selectFinding(i: number) {
+    causeRequest.current?.abort();
+    setCausePending(false);
     setIndex(i);
     setSelected("");
     setAllRules(false);
@@ -116,6 +126,36 @@ export function AnalysisResults({
       setError(reason);
     } finally {
       setPending(false);
+    }
+  }
+  const [causeResults, setCauseResults] = useState<
+    Record<string, Schemas["CauseAnalysis"]>
+  >({});
+  const causeRequest = useRef<AbortController | null>(null);
+  const [causePending, setCausePending] = useState(false);
+  useEffect(() => () => causeRequest.current?.abort(), []);
+  const evidenceHash = a.evidence_hashes[index];
+  const cause = evidenceHash ? causeResults[evidenceHash] : undefined;
+  async function inspectCause() {
+    if (!analyzeCause || !w || !evidenceHash) return;
+    causeRequest.current?.abort();
+    const controller = new AbortController();
+    causeRequest.current = controller;
+    setError(null);
+    setCausePending(true);
+    try {
+      const result = await analyzeCause(w, controller.signal);
+      if (!controller.signal.aborted) {
+        setCauseResults((previous) => ({
+          ...previous,
+          [evidenceHash]: result,
+        }));
+      }
+    } catch (err) {
+      if (!controller.signal.aborted) setError(err);
+    } finally {
+      if (causeRequest.current === controller && !controller.signal.aborted)
+        setCausePending(false);
     }
   }
   const observed = w && observation(w, detailFor(e, index));
@@ -196,7 +236,7 @@ export function AnalysisResults({
           onClick={() =>
             downloadText(
               model.id + "-verification.md",
-              markdown(e, model),
+              markdown(e, model, causeResults),
               "text/markdown;charset=utf-8",
             )
           }
@@ -306,6 +346,49 @@ export function AnalysisResults({
           )}
           <h5>원인 후보</h5>
           <SourceLinks items={w.causes ?? []} jump={jump} />
+          {analyzeCause && evidenceHash && (
+            <div>
+              {!cause && (
+                <button
+                  disabled={causePending}
+                  onClick={() => void inspectCause()}
+                >
+                  {causePending ? "원인 검산 중…" : "원인 규칙 검산"}
+                </button>
+              )}
+              {cause && (
+                <>
+                  <CauseDetails
+                    result={cause}
+                    jump={jump}
+                    goldensCount={goldens.length}
+                  />
+                  <button
+                    onClick={() =>
+                      downloadText(
+                        model.id + "-causes.json",
+                        JSON.stringify(
+                          {
+                            format: "rulebreak.cause-analysis.v1",
+                            input: { ...e.input, goldens },
+                            candidate_hash: a.candidate_hash,
+                            evidence_sha256: evidenceHash,
+                            witness: w,
+                            analysis: cause,
+                          },
+                          null,
+                          2,
+                        ),
+                        "application/json",
+                      )
+                    }
+                  >
+                    원인 검산 JSON 내보내기
+                  </button>
+                </>
+              )}
+            </div>
+          )}
           <details>
             <summary>조건과 관련된 위치</summary>
             <SourceLinks items={w.locations} jump={jump} />
