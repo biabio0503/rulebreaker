@@ -546,3 +546,5 @@ E0의 506회는 `ceb8405`의 기존 실측이다. 이번에는 기준선 manifes
 1280×800과 1440×900에서 Chromium IME 조합, 확정 전 Enter, 연속 추가, 비어 있는 새 행 제거, 기존 이름 삭제 후 오류·복구, 탭 이동 취소를 확인했다. 내보낸 YAML과 저장된 판본, 실제 분석 요청의 원문을 대조했다. 기존 이름을 비우면 필드에 한국어 안내가 표시되고 오류 상세에서 서버 원문과 모델 경로를 확인할 수 있다. 계약의 빈 가중치는 분석과 내보내기를 막고, 명시적으로 입력한 0은 보존한다. [입력 시나리오](frontend/tests/e2e/form-input-lifecycle.spec.ts) · [설계 계약 시나리오](frontend/tests/e2e/intent-document.spec.ts)
 
 기존 enum 시뮬레이터 테스트는 화면을 열 때의 0단계 응답과 사용자가 실행한 1단계 응답 중 먼저 도착한 것을 읽었다. 이제 초기 이력이 표시된 뒤 실행하고 실제 행동과 enum 식별자까지 대조한다. macOS 전체 CI는 Python, 프런트엔드 단위 검사, 빌드·라이선스·ZIP 검사와 두 데스크톱 폭의 Chromium 워크플로를 실행한다. [enum 회귀](frontend/tests/e2e/enum-labels.spec.ts) · [main 검증 이력](https://github.com/biabio0503/rulebreaker/actions/workflows/ci.yml?query=branch%3Amain)
+
+제출용 제품 커밋 `b8658d9`의 macOS 로컬 검증에서 입력·설계 계약·enum·워크스페이스 시나리오 32/32가 통과했다. 작성기 관련 별도 스냅샷에서 기존 회귀 22/22와 저장·분석·내보내기 보호 시나리오 2/2를 확인했다. 프런트엔드 단위 테스트 61개, TypeScript, ESLint, Prettier, OpenAPI 동기화와 프로덕션 빌드도 통과했다. 요청에 따라 main 병합으로 자동 시작된 전체 CI를 취소했다. 이 버전의 전체 CI 결과는 미확정이다. [취소된 실행](https://github.com/biabio0503/rulebreaker/actions/runs/47513994343)

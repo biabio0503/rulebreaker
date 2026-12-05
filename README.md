@@ -19,14 +19,14 @@
 
 ## 지원 환경 (Platform Support)
 
-**공식 지원 환경은 Apple Silicon Mac의 macOS 데스크톱이다.** Intel Mac은 별도 검증하지 않았다. CI는 macOS에서 실행한다. [검증 기록](EVALUATION.md#phase-15--최종-제출-회귀) · [macOS CI](.github/workflows/ci.yml)
+**공식 지원 환경은 Apple Silicon Mac의 macOS 데스크톱이다.** Intel Mac은 별도 검증하지 않았다. CI는 macOS에서 실행한다. [Phase 16 로컬 검증](EVALUATION.md#phase-16--규칙-편집기-입력-검증) · [Phase 15 전체 회귀](EVALUATION.md#phase-15--최종-제출-회귀) · [macOS CI](.github/workflows/ci.yml)
 
 | 항목 | 실행 요구사항 | 실제 검증 환경 |
 |---|---|---|
 | 운영체제·CPU | Apple Silicon Mac | macOS 26.7.3 arm64에서 CLI·로컬 API·웹 워크스페이스 검증 |
 | Python | 프로젝트 명세 `>=3.11,<3.15` | CPython 3.11.18. 설치에는 검증한 3.11 계열 권장 |
 | Node.js·패키지 관리자 | Node.js 24.x, npm, uv 0.13.12 | Node.js 24.22.0, npm 11.19.1, uv 0.13.12. 최소 패치 조합은 미측정 |
-| 브라우저·화면 | JavaScript를 켠 데스크톱 브라우저에서 로컬 주소 접속 | Playwright Chromium 전체 회귀 1280×800·1440×900, 1920×1080은 패널 조작 검수. Safari 개별 검증은 미실시 |
+| 브라우저·화면 | JavaScript를 켠 데스크톱 브라우저에서 로컬 주소 접속 | Phase 16 Chromium 관련 회귀 1280×800·1440×900. 1920×1080은 Phase 13 패널 조작 검수. Safari 개별 검증은 미실시 |
 | 저장 공간 | Python 내장 SQLite, 쓰기 가능한 로컬 폴더 | 첫 API 실행 시 DB 자동 생성. 별도 DB 서버 설치 불필요 |
 | 네트워크·API 키 | 최초 의존성 설치에 인터넷 또는 준비된 캐시 필요 | 설치 후에는 외부 API 키 없이 로컬 루프백으로 실행. 외부 IP를 차단한 상태에서 브라우저 환불 분석 성공 |
 
