@@ -81,7 +81,7 @@ CI는 GitHub Actions checkout v4.4.0, setup-python v5.6.0, setup-node v4.4.0을 
 
 예를 들어 React DOM의 원본 파일에 남아 있는 MurmurHash 저작권 고지와 TypeScript 도구의 WHATWG/Unicode 등 별도 조건은 각 배포판의 주 라이선스와 함께 확인했다. setuptools에 포함된 LGPL 구성 요소, pip의 CA 번들, charset-normalizer의 상류 테스트 데이터처럼 별도 조건이 있는 파일은 해당 검토 기록을 참조한다. 배포 범위를 넓히거나 새로운 모델을 동봉할 때에는 이 범위의 검토를 그대로 적용할 수 없다.
 
-Python 설치본이나 정적 배포물만 가지고 있다면 공개 개발 브랜치에서도 전체 목록을 확인할 수 있다. 정확한 커밋은 함께 제공한 검증 기록에 있다. [공개 출처 목록](https://github.com/biabio0503/rulebreaker/tree/codex/dev/docs/third-party) · [공개 원문 고지](https://github.com/biabio0503/rulebreaker/tree/codex/dev/LICENSES)
+Python 설치본이나 정적 배포물만 가지고 있다면 제출 후보에서 검토한 전체 목록과 라이선스 원문을 아래 고정 커밋에서 확인할 수 있다. [공개 출처 목록](https://github.com/biabio0503/rulebreaker/tree/41671a5c859f56410febb068964cb399a2b6f8cb/docs/third-party) · [공개 원문 고지](https://github.com/biabio0503/rulebreaker/tree/41671a5c859f56410febb068964cb399a2b6f8cb/LICENSES)
 
 Rule Studio는 yaml 2.9.0으로 문법 강조와 원문 트리 편집을 수행한다. Eemeli Aro의 ISC 고지를 브라우저 배포물에 포함한다. [공식 소스](https://github.com/eemeli/yaml)
 
