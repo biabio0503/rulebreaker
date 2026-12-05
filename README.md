@@ -403,7 +403,7 @@ frontend/package-lock.json        프론트엔드 의존성 잠금
 | 빌드 | Node.js / Vite | 24.x / 8.3.3 | 개발 서버와 정적 번들 | 외부 도구 |
 | 테스트 | pytest / Hypothesis / Vitest / Playwright Test | 9.2.0 / 6.170.28 / 5.0.3 / 1.64.1 | 단위·생성 기반 검사, UI·브라우저 회귀 | 외부 러너, 테스트·오라클 직접 작성 |
 | 코드 품질 | Ruff / mypy / ESLint / Prettier | 0.17.6 / 2.4.1 / 10.16.0 / 3.9.10 | 형식·타입·정적 검사 | 외부 도구 |
-| CI | GitHub Actions checkout / setup-python / setup-node | v4.4.0 / v5.6.0 / v4.4.0 | 잠금 설치, 검사, 빌드, 라이선스 확인 | 외부 액션 SHA 고정, 워크플로 직접 작성 |
+| CI | GitHub Actions checkout / setup-python / setup-node | v7.0.1 / v7.1.0 / v7.2.0 | 잠금 설치, 검사, 빌드, 라이선스 확인 | 외부 액션 SHA 고정, 워크플로 직접 작성 |
 
 패키지 버전은 저장소의 잠금 파일 기준이다. [Python 명세](pyproject.toml) · [uv 잠금](uv.lock) · [프론트엔드 명세](frontend/package.json) · [npm 잠금](frontend/package-lock.json) · [CI 워크플로](.github/workflows/ci.yml) · [SVG 구현](frontend/src/components/explanation/Neighborhood.tsx)
 
