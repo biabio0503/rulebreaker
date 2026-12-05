@@ -113,6 +113,35 @@ def test_finite_oracle_and_adoption(embedded):
         adopt_contract(model, req, suggestion.token, "  ")
 
 
+def test_extending_a_keeps_original_rules_evidence_and_ordinary_b_contract():
+    doc = arena(embedded=True)
+    doc["state"]["lit"] = {"type": "bool", "scope": "shared", "initial": True}
+    doc["invariants"] = ["not lit"]
+    doc["terminal"] = "not lit"
+    model, original, review = run(doc, risk=True)
+    original_result = verify_semantic(model, original)
+    original_hit = next(w for w in original_result.findings if w.kind == "invariant")
+    assert original_hit.basis == "explicit" and original_hit.certainty == "CONFIRMED"
+    assert "include_rule_checks" not in original.model_dump()
+
+    adopted = adopt_contract(model, original, review.suggestions[0].token, "reviewed")
+    for request in (review.risk_check.request, adopted.contract):
+        result = verify_semantic(model, request)
+        assert original_result.coverage.keys() <= result.coverage.keys()
+        retained = next(
+            w for w in result.findings if w.property_id == original_hit.property_id
+        )
+        assert retained == original_hit
+        assert replay_semantic_witness(model, request, retained)
+        assert original_hit.property_id in result.contract_coverage.dynamic
+        assert "closed_cycle" not in result.contract_coverage.dynamic
+
+    historical = adopted.contract.model_dump(exclude={"include_rule_checks"})
+    independent = SemanticRequest.model_validate(historical)
+    assert independent.model_dump() == historical
+    assert original_hit.property_id not in verify_semantic(model, independent).coverage
+
+
 @pytest.mark.parametrize(
     "change",
     [

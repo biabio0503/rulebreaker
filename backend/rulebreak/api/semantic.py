@@ -41,6 +41,9 @@ class IntentFileInput(DTO):
 
 class IntentFile(DTO):
     properties: list[SemanticProperty] = Field(min_length=1, max_length=64)
+    include_rule_checks: bool = Field(
+        default_factory=lambda: False, exclude_if=lambda enabled: not enabled
+    )
 
 
 @router.post("/intent-file")

@@ -5,28 +5,33 @@ import { one, type Schemas } from "../api/client";
 import { ApiError } from "../api/transport";
 import { ErrorBox } from "../components/UI";
 
-type Properties = Schemas["IntentFile"]["properties"];
+type IntentFile = Schemas["IntentFile"];
 
-export function intentYaml(properties: Properties) {
+export function intentYaml(
+  properties: IntentFile["properties"],
+  ruleChecks: boolean,
+) {
   return stringify(
-    { properties },
+    { properties, ...(ruleChecks ? { include_rule_checks: true } : {}) },
     { version: "1.1", aliasDuplicateObjects: false },
   );
 }
 export function IntentFileEditor({
   source,
   properties,
+  ruleChecks,
   ready,
   apply,
   close,
 }: {
   source: string;
-  properties: Properties;
+  properties: IntentFile["properties"];
+  ruleChecks: boolean;
   ready: boolean;
-  apply: (props: Properties) => void;
+  apply: (intent: IntentFile) => void;
   close: () => void;
 }) {
-  const [draft, setDraft] = useState(() => intentYaml(properties));
+  const [draft, setDraft] = useState(() => intentYaml(properties, ruleChecks));
   const [error, setError] = useState<unknown>();
   const [busy, setBusy] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -61,7 +66,7 @@ export function IntentFileEditor({
         { source, intent_source: draft },
         ctl.signal,
       );
-      if (!ctl.signal.aborted) apply(result.properties);
+      if (!ctl.signal.aborted) apply(result);
     } catch (err) {
       if (!ctl.signal.aborted) setError(err);
       if (

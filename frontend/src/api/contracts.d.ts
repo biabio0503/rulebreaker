@@ -1402,6 +1402,8 @@ export interface components {
         };
         /** IntentFile */
         IntentFile: {
+            /** Include Rule Checks */
+            include_rule_checks?: boolean;
             /** Properties */
             properties: components["schemas"]["SemanticProperty"][];
         };
@@ -2239,6 +2241,8 @@ export interface components {
         /** SemanticRequest */
         SemanticRequest: {
             bounds?: components["schemas"]["SemanticBounds"];
+            /** Include Rule Checks */
+            include_rule_checks?: boolean;
             /** Independent Invariant Causes */
             independent_invariant_causes?: boolean;
             /**

@@ -10,7 +10,12 @@ test("계약 제안을 내보내고 명시적으로 채택한 뒤 반례를 검�
     schema_version: 1,
     id: "counter",
     actors: ["P"],
-    state: { west: counter, east: counter },
+    state: {
+      west: counter,
+      east: counter,
+      marker: { type: "bool", initial: true, scope: "shared" },
+    },
+    invariants: ["marker"],
     reward: { min: 0, max: 1, initial: 0 },
     contribution: { unit: { min: 0, max: 1, initial: 0 } },
     normal_actions: [],
@@ -55,8 +60,28 @@ test("계약 제안을 내보내고 명시적으로 채택한 뒤 반례를 검�
   );
   await button("현재 규칙 검사").click();
   const packet = await (await response).json();
+  expect(packet.input.contract.include_rule_checks).toBe(true);
+  expect(packet.analysis.coverage).toHaveProperty("invariant_0");
   expect(packet.analysis.witness.certainty).toBe("CONFIRMED");
   expect(packet.analysis.witness.moves[0].action).toBe("deliver");
   await button("행동열 다시 재생").click();
   await expect(page.getByText("규칙에서 반례 재생 확인")).toBeVisible();
+  await button("설계 의도 YAML 편집").click();
+  await expect(page.getByLabel("독립 설계 의도 YAML")).toHaveValue(
+    /include_rule_checks: true/,
+  );
+  await button("의도 검증 및 반영").click();
+  await page.getByLabel("최대 행동 수").fill("12");
+  await expect(button("최근 계약 채택 취소")).toBeDisabled();
+  await page.getByLabel("최대 행동 수").fill("24");
+  await button("최근 계약 채택 취소").click();
+  await expect(page.getByLabel("검증에 사용할 근거")).toHaveValue("rules");
+  const restored = page.waitForResponse((r) =>
+    r.url().includes("/semantic/result?"),
+  );
+  await button("현재 규칙 검사").click();
+  const original = await (await restored).json();
+  expect(original.input.contract.properties).toEqual([]);
+  expect(original.analysis.coverage).toHaveProperty("invariant_0");
+  expect(original.analysis.findings).toEqual([]);
 });

@@ -14,6 +14,13 @@ import { simulationSteps } from "../components/explanation/evidence";
 import { useResource } from "./ReviewCommon";
 
 type Mode = Schemas["SemanticRequest"]["mode"];
+type AdoptionStep = {
+  receipt: Schemas["ContractAdoption"];
+  context: string;
+  previousMode: Mode;
+  previousProperties: Schemas["SemanticProperty"][];
+  previousRuleChecks: boolean;
+};
 export default function SemanticPanel({
   source,
   model,
@@ -39,7 +46,9 @@ export default function SemanticPanel({
     [transitions, setTransitions] = useState("100000"),
     [seconds, setSeconds] = useState("3"),
     [busy, setBusy] = useState(false);
-  const [receipt, setReceipt] = useState<Schemas["ContractAdoption"]>();
+  const [ruleChecks, setRuleChecks] = useState(false);
+  const [adoptions, setAdoptions] = useState<AdoptionStep[]>([]);
+  const last = adoptions.at(-1);
   const [error, setError] = useState<unknown>();
   const [result, setResult] = useState<{
     key: string;
@@ -70,11 +79,20 @@ export default function SemanticPanel({
     contract: {
       mode,
       bounds,
+      ...(mode === "intent" && ruleChecks ? { include_rule_checks: true } : {}),
       ...(symmetry ? { symmetry_inference: true } : {}),
       ...(independent ? { independent_invariant_causes: true } : {}),
       properties: mode === "intent" ? props : [],
     },
   };
+  const context = JSON.stringify([source, bounds, symmetry, independent]);
+  const canUndo =
+    last &&
+    !editingIntent &&
+    last.context === context &&
+    mode === "intent" &&
+    ruleChecks === Boolean(last.receipt.contract.include_rule_checks) &&
+    JSON.stringify(props) === JSON.stringify(last.receipt.contract.properties);
   const key = JSON.stringify(body),
     packet = model && result?.key === key ? result.packet : null,
     data = packet?.analysis;
@@ -203,7 +221,7 @@ export default function SemanticPanel({
               onClick={() =>
                 downloadText(
                   "design-intent.yaml",
-                  intentYaml(props),
+                  intentYaml(props, ruleChecks),
                   "application/yaml",
                 )
               }
@@ -216,9 +234,11 @@ export default function SemanticPanel({
           <IntentFileEditor
             source={source}
             properties={props}
+            ruleChecks={ruleChecks}
             ready={Boolean(model)}
             apply={(next) => {
-              setProps(next);
+              setProps(next.properties);
+              setRuleChecks(Boolean(next.include_rule_checks));
               setEditingIntent(false);
             }}
             close={() => setEditingIntent(false)}
@@ -260,20 +280,42 @@ export default function SemanticPanel({
             key={key}
             body={body}
             apply={(accepted) => {
-              setReceipt(accepted);
+              setAdoptions((prior) => [
+                ...prior,
+                {
+                  receipt: accepted,
+                  context,
+                  previousMode: mode,
+                  previousProperties: props,
+                  previousRuleChecks: ruleChecks,
+                },
+              ]);
               setProps(accepted.contract.properties ?? []);
+              setRuleChecks(Boolean(accepted.contract.include_rule_checks));
               setMode("intent");
             }}
           />
         )}
-        {receipt && (
+        {last && (
           <div className="action-row">
-            <span>최근 채택 · {receipt.original_property}</span>
+            <span>최근 채택 · {last.receipt.original_property}</span>
+            <button
+              disabled={!canUndo}
+              onClick={() => {
+                if (!canUndo) return;
+                setMode(last.previousMode);
+                setProps(last.previousProperties);
+                setRuleChecks(last.previousRuleChecks);
+                setAdoptions((prior) => prior.slice(0, -1));
+              }}
+            >
+              최근 계약 채택 취소
+            </button>
             <button
               onClick={() =>
                 downloadText(
                   "contract-adoption.json",
-                  JSON.stringify(receipt, null, 2),
+                  JSON.stringify(last.receipt, null, 2),
                   "application/json",
                 )
               }

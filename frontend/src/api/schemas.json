@@ -2781,6 +2781,10 @@
             "maxItems": 64,
             "minItems": 1,
             "title": "Properties"
+          },
+          "include_rule_checks": {
+            "type": "boolean",
+            "title": "Include Rule Checks"
           }
         },
         "additionalProperties": false,
@@ -5457,6 +5461,10 @@
       },
       "SemanticRequest": {
         "properties": {
+          "include_rule_checks": {
+            "type": "boolean",
+            "title": "Include Rule Checks"
+          },
           "symmetry_inference": {
             "type": "boolean",
             "title": "Symmetry Inference"

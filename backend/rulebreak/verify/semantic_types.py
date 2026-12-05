@@ -50,6 +50,9 @@ class SemanticBounds(Record):
 
 
 class SemanticRequest(Record):
+    include_rule_checks: bool = Field(
+        default_factory=lambda: False, exclude_if=lambda enabled: not enabled
+    )
     symmetry_inference: bool = Field(
         default_factory=lambda: False, exclude_if=lambda enabled: not enabled
     )

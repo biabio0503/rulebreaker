@@ -8,7 +8,7 @@ from hashlib import sha256
 from rulebreak.dsl.compiler import Compiled
 from rulebreak.dsl.invariant_domains import necessary_values
 from rulebreak.dsl.properties import PropertyBinder
-from rulebreak.dsl.schema import SemanticProperty
+from rulebreak.dsl.schema import Model, SemanticProperty
 from rulebreak.engine import Engine
 from rulebreak.graph.contract_coverage import static_coverage
 from rulebreak.verify.semantic_checks import Checks
@@ -41,11 +41,17 @@ def _overlap(a: SemanticProperty, b: SemanticProperty) -> bool:
     return all(a.params[k] == b.params[k] for k in a.params.keys() & b.params.keys())
 
 
-def _extend(request: SemanticRequest, props: list[SemanticProperty]) -> SemanticRequest:
+def _extend(
+    model: Model, request: SemanticRequest, props: list[SemanticProperty]
+) -> SemanticRequest:
+    keep_rules = request.mode == "rules" and bool(
+        model.invariants or model.terminal is not False or model.outcomes
+    )
     return SemanticRequest.model_validate(
         request.model_dump()
         | {
             "mode": "intent",
+            "include_rule_checks": request.include_rule_checks or keep_rules,
             "properties": [*request.properties, *props],
         }
     )
@@ -184,7 +190,7 @@ def review_contracts(
     )
     if check_risks and suggestions:
         inferred = [s.proposed for s in suggestions]
-        combined = _extend(request, inferred)
+        combined = _extend(model, request, inferred)
         res = verify_semantic(compiled, combined)
         if "coverage" in channels and res.contract_coverage:
             for key, row in res.contract_coverage.dynamic.items():
@@ -231,7 +237,7 @@ def adopt_contract(
             "source": f"Reviewed {token} ({chosen.original.id}): {reason.strip()}",
         }
     )
-    adopted = _extend(request, [prop])
+    adopted = _extend(compiled.model, request, [prop])
     return ContractAdoption(
         adopted_at=datetime.now(UTC).isoformat(),
         token=token,

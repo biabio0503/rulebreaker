@@ -117,7 +117,7 @@ class Checks:
             ids.add(key)
             return key
 
-        if request.mode == "rules":
+        if request.mode == "rules" or request.include_rule_checks:
             for i, condition in enumerate(c.model.invariants):
                 paths.append(("invariants", i))
                 specs.append(
