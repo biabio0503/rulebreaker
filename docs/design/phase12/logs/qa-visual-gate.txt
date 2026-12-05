@@ -1,0 +1,99 @@
+
+> rulebreak-ide@0.1.0 e2e
+> playwright test --config=/private/tmp/rulebreak-p12-qa-ds3wb4jv/supported.cjs workspace-scenarios workspace-request-order workspace-welcome
+
+[WebServer] INFO:     Started server process [16681]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8130 (Press CTRL+C to quit)
+[WebServer] (node:16710) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 36 tests using 1 worker
+
+(node:16711) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 [QA-1440] › tests/e2e/workspace-request-order.spec.ts:59:1 › 모델 편집 후 새 실행이 완료된 뒤 도착한 이전 응답을 폐기한다 (6.4s)
+(node:18122) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [QA-1440] › tests/e2e/workspace-request-order.spec.ts:88:1 › 다른 프로젝트로 전환해 분석해도 지연된 환불 증거가 열리지 않는다 (1.8s)
+  ✓   3 [QA-1440] › tests/e2e/workspace-request-order.spec.ts:110:1 › 취소와 연결 오류가 직전 반례를 보존하며 편집 시 이전 실행의 자동 재생을 정지한다 (2.1s)
+  ✓   4 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:50:1 › A·D·E 환불 위반의 실측 상태를 재생하고 같은 의무로 수정본을 다시 검사한다 (4.2s)
+  ✓   5 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:171:1 › B 새 프로젝트의 행동과 상태를 폼으로 만들고 독립 계약을 작성한다 (1.6s)
+  ✓   6 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:204:1 › C·H·I 보드게임 YAML을 가져오고 폼 왕복 및 구문 오류 복구 후 실제 결과를 확인한다 (2.1s)
+  ✓   7 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:248:1 › F·G 정상 예외와 상태 한도 도달을 서로 다른 탐색 결과로 표시한다 (1.5s)
+  ✓   8 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:281:1 › 추론한 허용 차이를 잠재 위험으로만 집계한다 (827ms)
+  ✓   9 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:318:1 › 탐색 시간 초과와 잘못된 독립 계약 입력이 전체 충족으로 표시되지 않는다 (1.0s)
+  ✓  10 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:345:1 › 패널 너비와 집중 모드를 키보드로 변경하고 좁은 화면에서 서랍 초점을 복원한다 (1.2s)
+  ✓  11 [QA-1440] › tests/e2e/workspace-welcome.spec.ts:14:1 › 시작 화면에서 서버의 예제와 프로젝트를 열고 잘못된 가져오기를 복구한다 (1.0s)
+  ✓  12 [QA-1440] › tests/e2e/workspace-welcome.spec.ts:52:1 › 연결 실패를 표시하고 로컬 API 재시도로 복구한다 (934ms)
+(node:19935) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [QA-1280] › tests/e2e/workspace-request-order.spec.ts:59:1 › 모델 편집 후 새 실행이 완료된 뒤 도착한 이전 응답을 폐기한다 (1.6s)
+  ✓  14 [QA-1280] › tests/e2e/workspace-request-order.spec.ts:88:1 › 다른 프로젝트로 전환해 분석해도 지연된 환불 증거가 열리지 않는다 (1.5s)
+  ✓  15 [QA-1280] › tests/e2e/workspace-request-order.spec.ts:110:1 › 취소와 연결 오류가 직전 반례를 보존하며 편집 시 이전 실행의 자동 재생을 정지한다 (2.0s)
+  ✓  16 [QA-1280] › tests/e2e/workspace-scenarios.spec.ts:50:1 › A·D·E 환불 위반의 실측 상태를 재생하고 같은 의무로 수정본을 다시 검사한다 (4.1s)
+  ✓  17 [QA-1280] › tests/e2e/workspace-scenarios.spec.ts:171:1 › B 새 프로젝트의 행동과 상태를 폼으로 만들고 독립 계약을 작성한다 (1.5s)
+  ✓  18 [QA-1280] › tests/e2e/workspace-scenarios.spec.ts:204:1 › C·H·I 보드게임 YAML을 가져오고 폼 왕복 및 구문 오류 복구 후 실제 결과를 확인한다 (2.2s)
+  ✓  19 [QA-1280] › tests/e2e/workspace-scenarios.spec.ts:248:1 › F·G 정상 예외와 상태 한도 도달을 서로 다른 탐색 결과로 표시한다 (1.5s)
+  ✓  20 [QA-1280] › tests/e2e/workspace-scenarios.spec.ts:281:1 › 추론한 허용 차이를 잠재 위험으로만 집계한다 (1.1s)
+  ✓  21 [QA-1280] › tests/e2e/workspace-scenarios.spec.ts:318:1 › 탐색 시간 초과와 잘못된 독립 계약 입력이 전체 충족으로 표시되지 않는다 (1.4s)
+  ✓  22 [QA-1280] › tests/e2e/workspace-scenarios.spec.ts:345:1 › 패널 너비와 집중 모드를 키보드로 변경하고 좁은 화면에서 서랍 초점을 복원한다 (1.5s)
+  ✓  23 [QA-1280] › tests/e2e/workspace-welcome.spec.ts:14:1 › 시작 화면에서 서버의 예제와 프로젝트를 열고 잘못된 가져오기를 복구한다 (854ms)
+  ✓  24 [QA-1280] › tests/e2e/workspace-welcome.spec.ts:52:1 › 연결 실패를 표시하고 로컬 API 재시도로 복구한다 (659ms)
+(node:21560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  25 [QA-1920] › tests/e2e/workspace-request-order.spec.ts:59:1 › 모델 편집 후 새 실행이 완료된 뒤 도착한 이전 응답을 폐기한다 (1.7s)
+  ✓  26 [QA-1920] › tests/e2e/workspace-request-order.spec.ts:88:1 › 다른 프로젝트로 전환해 분석해도 지연된 환불 증거가 열리지 않는다 (1.8s)
+  ✓  27 [QA-1920] › tests/e2e/workspace-request-order.spec.ts:110:1 › 취소와 연결 오류가 직전 반례를 보존하며 편집 시 이전 실행의 자동 재생을 정지한다 (1.8s)
+  ✓  28 [QA-1920] › tests/e2e/workspace-scenarios.spec.ts:50:1 › A·D·E 환불 위반의 실측 상태를 재생하고 같은 의무로 수정본을 다시 검사한다 (4.3s)
+  ✓  29 [QA-1920] › tests/e2e/workspace-scenarios.spec.ts:171:1 › B 새 프로젝트의 행동과 상태를 폼으로 만들고 독립 계약을 작성한다 (1.6s)
+  ✓  30 [QA-1920] › tests/e2e/workspace-scenarios.spec.ts:204:1 › C·H·I 보드게임 YAML을 가져오고 폼 왕복 및 구문 오류 복구 후 실제 결과를 확인한다 (2.2s)
+  ✓  31 [QA-1920] › tests/e2e/workspace-scenarios.spec.ts:248:1 › F·G 정상 예외와 상태 한도 도달을 서로 다른 탐색 결과로 표시한다 (1.6s)
+  ✓  32 [QA-1920] › tests/e2e/workspace-scenarios.spec.ts:281:1 › 추론한 허용 차이를 잠재 위험으로만 집계한다 (988ms)
+  ✓  33 [QA-1920] › tests/e2e/workspace-scenarios.spec.ts:318:1 › 탐색 시간 초과와 잘못된 독립 계약 입력이 전체 충족으로 표시되지 않는다 (1.3s)
+  ✓  34 [QA-1920] › tests/e2e/workspace-scenarios.spec.ts:345:1 › 패널 너비와 집중 모드를 키보드로 변경하고 좁은 화면에서 서랍 초점을 복원한다 (1.4s)
+  ✓  35 [QA-1920] › tests/e2e/workspace-welcome.spec.ts:14:1 › 시작 화면에서 서버의 예제와 프로젝트를 열고 잘못된 가져오기를 복구한다 (861ms)
+  ✓  36 [QA-1920] › tests/e2e/workspace-welcome.spec.ts:52:1 › 연결 실패를 표시하고 로컬 API 재시도로 복구한다 (682ms)
+
+
+  1) [QA-1440] › tests/e2e/workspace-request-order.spec.ts:59:1 › 모델 편집 후 새 실행이 완료된 뒤 도착한 이전 응답을 폐기한다 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('complementary', { name: '분석 검사기' }).getByText('적용된 적 없는 조건', { exact: true })
+    Expected: visible
+    Timeout: 4500ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('complementary', { name: '분석 검사기' }).getByText('적용된 적 없는 조건', { exact: true }) with timeout 4500ms
+      - waiting for getByRole('complementary', { name: '분석 검사기' }).getByText('적용된 적 없는 조건', { exact: true })
+
+
+      75 |   await expect(
+      76 |     inspector(page).getByText("적용된 적 없는 조건", { exact: true }),
+    > 77 |   ).toBeVisible();
+         |     ^
+      78 |   await gate.release();
+      79 |   await expect(
+      80 |     inspector(page).getByText("실행 #2", { exact: true }),
+        at /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-request-order.spec.ts:77:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/results-second/workspace-request-order-모델-편집-후-새-실행이-완료된-뒤-도착한-이전-응답을-폐기한다-QA-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/results-second/workspace-request-order-모델-편집-후-새-실행이-완료된-뒤-도착한-이전-응답을-폐기한다-QA-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/results-second/workspace-request-order-모델-편집-후-새-실행이-완료된-뒤-도착한-이전-응답을-폐기한다-QA-1440/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/results-second/workspace-request-order-모델-편집-후-새-실행이-완료된-뒤-도착한-이전-응답을-폐기한다-QA-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [QA-1440] › tests/e2e/workspace-request-order.spec.ts:59:1 › 모델 편집 후 새 실행이 완료된 뒤 도착한 이전 응답을 폐기한다 
+  35 passed (1.1m)

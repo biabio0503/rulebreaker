@@ -1,0 +1,415 @@
+
+> rulebreak-ide@0.1.0 e2e
+> playwright test --config=/private/tmp/rulebreak-p12-qa-ds3wb4jv/pw.cjs workspace-scenarios --project=QA-1440
+
+[WebServer] INFO:     Started server process [92499]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8129 (Press CTRL+C to quit)
+[WebServer] (node:92525) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:92526) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:50:1 › A·D·E 환불 위반의 실측 상태를 재생하고 같은 의무로 수정본을 다시 검사한다 (4.9s)
+(node:93276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:151:1 › B 새 프로젝트의 행동과 상태를 폼으로 만들고 독립 계약을 작성한다 (35.1s)
+(node:98392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:184:1 › C·H·I 보드게임 YAML을 가져오고 폼 왕복 및 구문 오류 복구 후 실제 결과를 확인한다 (4.9s)
+(node:99484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  4 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:230:1 › F·G 정상 예외와 상태 한도 도달을 서로 다른 탐색 결과로 표시한다 (5.0s)
+(node:327) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  5 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:263:1 › 추론한 허용 차이를 잠재 위험으로만 집계한다 (35.1s)
+(node:3159) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  6 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:302:1 › J 늦어진 실제 첫 응답이 다른 모델의 최신 결과를 덮어쓰지 않는다 (5.4s)
+
+
+  1) [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:50:1 › A·D·E 환불 위반의 실측 상태를 재생하고 같은 의무로 수정본을 다시 검사한다 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/workspace$/
+    Received string:  "http://127.0.0.1:4289/"
+    Timeout: 4500ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 4500ms
+        13 × locator resolved to <html lang="ko">…</html>
+           - unexpected value "http://127.0.0.1:4289/"
+
+
+      24 |   await page.goto("/");
+      25 |   await page.getByRole("button", { name: label, exact: false }).click();
+    > 26 |   await expect(page).toHaveURL(/\/workspace$/);
+         |                      ^
+      27 |   await expect(
+      28 |     page.getByRole("navigation", { name: "편집 문서" }),
+      29 |   ).toBeVisible();
+        at open (/Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:26:22)
+        at /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:55:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-A·D·E--9b09b-태를-재생하고-같은-의무로-수정본을-다시-검사한다-QA-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-A·D·E--9b09b-태를-재생하고-같은-의무로-수정본을-다시-검사한다-QA-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-A·D·E--9b09b-태를-재생하고-같은-의무로-수정본을-다시-검사한다-QA-1440/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-A·D·E--9b09b-태를-재생하고-같은-의무로-수정본을-다시-검사한다-QA-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:151:1 › B 새 프로젝트의 행동과 상태를 폼으로 만들고 독립 계약을 작성한다 
+
+    Test timeout of 35000ms exceeded.
+
+    Error: locator.click: Test timeout of 35000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: '상태·기여', exact: true })
+
+
+       at authoring-controls.ts:23
+
+      21 |   options: { initial?: string; max?: string; values?: string[] } = {},
+      22 | ) {
+    > 23 |   await button(page, "상태·기여").click();
+         |                               ^
+      24 |   await page.getByLabel("상태 이름", { exact: true }).fill(name);
+      25 |   await button(page, "상태 추가").click();
+      26 |   const group = page.getByRole("group", { name, exact: true });
+        at field (/Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/authoring-controls.ts:23:31)
+        at /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:158:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-B-새-프로젝트의-행동과-상태를-폼으로-만들고-독립-계약을-작성한다-QA-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-B-새-프로젝트의-행동과-상태를-폼으로-만들고-독립-계약을-작성한다-QA-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-B-새-프로젝트의-행동과-상태를-폼으로-만들고-독립-계약을-작성한다-QA-1440/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-B-새-프로젝트의-행동과-상태를-폼으로-만들고-독립-계약을-작성한다-QA-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:184:1 › C·H·I 보드게임 YAML을 가져오고 폼 왕복 및 구문 오류 복구 후 실제 결과를 확인한다 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByRole('textbox', { name: 'YAML 소스', exact: true })
+    Expected: "schema_version: 1
+    id: connect-four-endgame
+    game:
+      name: 커넥트 포 · 마지막 네 칸
+      version: 교육용 변형 1
+      description: '클래식 커넥트 포에서 38수 후의 공개 예시 국면이다. 금색의 차례 검사 하나를 의도적으로 빠뜨렸다. 전체 미사용 칸은
+        1·4·6·7열의 맨 위 칸이다. 시작 배치(위에서 아래, R 빨강, G 금색, . 빈칸): .RG.G.. / RGGRRGG / RRRGRRR
+        / GGRGRGR / RGRGGRG / GGGRRGR'
+      roles:
+        red: 빨강
+        gold: 금색
+      components:
+      - 7열 × 6행 격자
+      - 빨간 원반
+      - 금색 원반
+    actors:
+    - red
+    - gold
+    state:
+      turn:
+        scope: shared
+        type: enum
+        values:
+        - red
+        - gold
+        initial: red
+      top_1:
+        scope: shared
+        type: enum
+        values:
+        - empty
+        - red
+        - gold
+        initial: empty
+      top_4:
+        scope: shared
+        type: enum
+        values:
+        - empty
+        - red
+        - gold
+        initial: empty
+      top_6:
+        scope: shared
+        type: enum
+        values:
+        - empty
+        - red
+        - gold
+        initial: empty
+      top_7:
+        scope: shared
+        type: enum
+        values:
+        - empty
+        - red
+        - gold
+        initial: empty
+    reward:
+      min: 0
+      max: 0
+      initial: 0
+    contribution:
+      moves:
+        min: 0
+        max: 0
+        initial: 0
+    actions:
+    - id: drop_red
+      actors:
+      - red
+      description: red 원반을 선택한 열의 맨 위 빈칸에 놓고 차례를 넘긴다.
+      params:
+        column:
+          type: enum
+          values:
+          - c1
+          - c4
+          - c6
+          - c7
+          initial: c1
+      guard: turn == 'red' and ((column == 'c1' and top_1 == 'empty') or (column == 'c4'
+        and top_4 == 'empty') or (column == 'c6' and top_6 == 'empty') or (column == 'c7'
+        and top_7 == 'empty'))
+      effects:
+      - set: top_1
+        if: column == 'c1'
+        value: '''red'''
+      - set: top_4
+        if: column == 'c4'
+        value: '''red'''
+      - set: top_6
+        if: column == 'c6'
+        value: '''red'''
+      - set: top_7
+        if: column == 'c7'
+        value: '''red'''
+      - set: turn
+        value: '''gold'''
+    - id: drop_gold
+      actors:
+      - gold
+      description: gold 원반을 선택한 열의 맨 위 빈칸에 놓고 차례를 넘긴다.
+      params:
+        column:
+          type: enum
+          values:
+          - c1
+          - c4
+          - c6
+          - c7
+          initial: c1
+      guard: (column == 'c1' and top_1 == 'empty') or (column == 'c4' and top_4 == 'empty')
+        or (column == 'c6' and top_6 == 'empty') or (column == 'c7' and top_7 == 'empty')
+      effects:
+      - set: top_1
+        if: column == 'c1'
+        value: '''gold'''
+      - set: top_4
+        if: column == 'c4'
+        value: '''gold'''
+      - set: top_6
+        if: column == 'c6'
+        value: '''gold'''
+      - set: top_7
+        if: column == 'c7'
+        value: '''gold'''
+      - set: turn
+        value: '''red'''
+    normal_actions:
+    - drop_red
+    - drop_gold
+    outcomes:
+    - id: red_four
+      result: win
+      when: active_player == 'red' and ((top_4 == 'red'))
+    - id: gold_four
+      result: win
+      when: active_player == 'gold' and ((top_4 == 'gold' and top_6 == 'gold'))
+    - id: full
+      result: draw
+      when: top_1 != 'empty' and top_4 != 'empty' and top_6 != 'empty' and top_7 != 'empty'
+    obligations:
+    - id: turn_red
+      kind: permission
+      action: drop_red
+      actor: red
+      source: 참여자는 자기 차례에만 원반을 놓을 수 있다.
+      when: turn != active_player
+      expect: false
+    - id: turn_gold
+      kind: permission
+      action: drop_gold
+      actor: gold
+      source: 참여자는 자기 차례에만 원반을 놓을 수 있다.
+      when: turn != active_player
+      expect: false
+    "
+    Timeout: 4500ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveValue" getByRole('textbox', { name: 'YAML 소스', exact: true }) with timeout 4500ms
+      - waiting for getByRole('textbox', { name: 'YAML 소스', exact: true })
+
+
+      203 |       buffer: Buffer.from(board),
+      204 |     });
+    > 205 |   await expect(editor(page)).toHaveValue(board);
+          |                              ^
+      206 |   await page.getByRole("button", { name: "폼", exact: true }).click();
+      207 |   await page.getByRole("button", { name: "YAML", exact: true }).click();
+      208 |   await expect(editor(page)).toHaveValue(board);
+        at /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:205:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-C·H·I--e6193-왕복-및-구문-오류-복구-후-실제-결과를-확인한다-QA-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-C·H·I--e6193-왕복-및-구문-오류-복구-후-실제-결과를-확인한다-QA-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-C·H·I--e6193-왕복-및-구문-오류-복구-후-실제-결과를-확인한다-QA-1440/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-C·H·I--e6193-왕복-및-구문-오류-복구-후-실제-결과를-확인한다-QA-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:230:1 › F·G 정상 예외와 상태 한도 도달을 서로 다른 탐색 결과로 표시한다 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/workspace$/
+    Received string:  "http://127.0.0.1:4289/"
+    Timeout: 4500ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 4500ms
+        13 × locator resolved to <html lang="ko">…</html>
+           - unexpected value "http://127.0.0.1:4289/"
+
+
+      24 |   await page.goto("/");
+      25 |   await page.getByRole("button", { name: label, exact: false }).click();
+    > 26 |   await expect(page).toHaveURL(/\/workspace$/);
+         |                      ^
+      27 |   await expect(
+      28 |     page.getByRole("navigation", { name: "편집 문서" }),
+      29 |   ).toBeVisible();
+        at open (/Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:26:22)
+        at /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:233:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-F·G-정상-예외와-상태-한도-도달을-서로-다른-탐색-결과로-표시한다-QA-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-F·G-정상-예외와-상태-한도-도달을-서로-다른-탐색-결과로-표시한다-QA-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-F·G-정상-예외와-상태-한도-도달을-서로-다른-탐색-결과로-표시한다-QA-1440/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-F·G-정상-예외와-상태-한도-도달을-서로-다른-탐색-결과로-표시한다-QA-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:263:1 › 추론한 허용 차이를 잠재 위험으로만 집계한다 ────────────
+
+    Test timeout of 35000ms exceeded.
+
+    Error: locator.click: Test timeout of 35000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: '설계 계약', exact: true })
+
+
+      290 |       buffer: Buffer.from(source),
+      291 |     });
+    > 292 |   await page.getByRole("button", { name: "설계 계약", exact: true }).click();
+          |                                                                  ^
+      293 |   await page.getByLabel("유사 행동의 가드·효과 차이 검사").check();
+      294 |   await page.getByRole("button", { name: "규칙 편집", exact: true }).click();
+      295 |   const packet = await analyze(page);
+        at /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:292:66
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-추론한-허용-차이를-잠재-위험으로만-집계한다-QA-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-추론한-허용-차이를-잠재-위험으로만-집계한다-QA-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-추론한-허용-차이를-잠재-위험으로만-집계한다-QA-1440/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-추론한-허용-차이를-잠재-위험으로만-집계한다-QA-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:302:1 › J 늦어진 실제 첫 응답이 다른 모델의 최신 결과를 덮어쓰지 않는다 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/workspace$/
+    Received string:  "http://127.0.0.1:4289/"
+    Timeout: 4500ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 4500ms
+        13 × locator resolved to <html lang="ko">…</html>
+           - unexpected value "http://127.0.0.1:4289/"
+
+
+      24 |   await page.goto("/");
+      25 |   await page.getByRole("button", { name: label, exact: false }).click();
+    > 26 |   await expect(page).toHaveURL(/\/workspace$/);
+         |                      ^
+      27 |   await expect(
+      28 |     page.getByRole("navigation", { name: "편집 문서" }),
+      29 |   ).toBeVisible();
+        at open (/Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:26:22)
+        at /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase12-workspace/frontend/tests/e2e/workspace-scenarios.spec.ts:305:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-J-늦어진-실제-첫-응답이-다른-모델의-최신-결과를-덮어쓰지-않는다-QA-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-J-늦어진-실제-첫-응답이-다른-모델의-최신-결과를-덮어쓰지-않는다-QA-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-J-늦어진-실제-첫-응답이-다른-모델의-최신-결과를-덮어쓰지-않는다-QA-1440/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../private/tmp/rulebreak-p12-qa-ds3wb4jv/test-results/workspace-scenarios-J-늦어진-실제-첫-응답이-다른-모델의-최신-결과를-덮어쓰지-않는다-QA-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6 failed
+    [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:50:1 › A·D·E 환불 위반의 실측 상태를 재생하고 같은 의무로 수정본을 다시 검사한다 
+    [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:151:1 › B 새 프로젝트의 행동과 상태를 폼으로 만들고 독립 계약을 작성한다 
+    [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:184:1 › C·H·I 보드게임 YAML을 가져오고 폼 왕복 및 구문 오류 복구 후 실제 결과를 확인한다 
+    [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:230:1 › F·G 정상 예외와 상태 한도 도달을 서로 다른 탐색 결과로 표시한다 
+    [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:263:1 › 추론한 허용 차이를 잠재 위험으로만 집계한다 ─────────────
+    [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:302:1 › J 늦어진 실제 첫 응답이 다른 모델의 최신 결과를 덮어쓰지 않는다 

@@ -1,0 +1,23 @@
+
+> rulebreak-ide@0.1.0 e2e
+> playwright test --config=/private/tmp/rulebreak-p12-qa-ds3wb4jv/supported.cjs workspace-scenarios --project=QA-1440
+
+[WebServer] INFO:     Started server process [1269]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8130 (Press CTRL+C to quit)
+[WebServer] (node:1299) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:1409) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:50:1 › A·D·E 환불 위반의 실측 상태를 재생하고 같은 의무로 수정본을 다시 검사한다 (5.7s)
+  ✓  2 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:151:1 › B 새 프로젝트의 행동과 상태를 폼으로 만들고 독립 계약을 작성한다 (1.8s)
+  ✓  3 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:184:1 › C·H·I 보드게임 YAML을 가져오고 폼 왕복 및 구문 오류 복구 후 실제 결과를 확인한다 (2.3s)
+  ✓  4 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:230:1 › F·G 정상 예외와 상태 한도 도달을 서로 다른 탐색 결과로 표시한다 (1.8s)
+  ✓  5 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:263:1 › 추론한 허용 차이를 잠재 위험으로만 집계한다 (1.5s)
+  ✓  6 [QA-1440] › tests/e2e/workspace-scenarios.spec.ts:302:1 › J 늦어진 실제 첫 응답이 다른 모델의 최신 결과를 덮어쓰지 않는다 (1.7s)
+
+  6 passed (16.8s)
