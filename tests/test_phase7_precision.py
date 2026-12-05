@@ -138,3 +138,58 @@ def test_monitor_product_matches_unmerged_words():
         "quota": 2,
         "due": 3,
     }
+
+
+def test_size_and_clock_limits_preserve_only_secured_evidence(monkeypatch):
+    from rulebreak.verify import semantic_v2
+
+    model = game([{"id": "go", "effects": [{"set": "x", "value": "x+1"}]}])
+    risk = {"id": "guess", "kind": "invariant", "basis": "inferred", "expect": "x == 0"}
+    request = req(risk, {"id": "safe", "kind": "invariant", "expect": "x < 8"})
+    original = semantic_v2._Machine.attach
+    attached = []
+
+    def save(self, witness, *args, **kwargs):
+        value = original(self, witness, *args, **kwargs)
+        attached.append(value)
+        return value
+
+    monkeypatch.setattr(semantic_v2._Machine, "attach", save)
+    result = verify_semantic(model, request, cancelled=lambda: bool(attached))
+    assert result.search_extent == "partial" and result.reason == "cancelled"
+    assert result.findings == attached and result.witness.property_id == "guess"
+    monkeypatch.setattr(semantic_v2, "MAX_EVIDENCE_CELLS", 1)
+    result = verify_semantic(model, req(risk))
+    assert result.search_extent == "partial" and result.status == "INCONCLUSIVE"
+    assert not result.findings
+
+
+def test_old_grounding_marker_requires_a_matching_archived_receipt():
+    from rulebreak.verify.semantic_v2 import prior_permission_receipts
+
+    model = game(
+        [
+            {
+                "id": "pick",
+                "params": {"v": {"type": "bool", "initial": False}},
+                "effects": [],
+            }
+        ]
+    )
+    request = req(
+        {
+            "id": "blocked",
+            "kind": "permission",
+            "criterion": "precondition",
+            "action": "pick",
+            "expect": False,
+        }
+    )
+    word = [
+        BoardMove(actor="first", action="pick", params={"v": value})
+        for value in (False, True)
+    ]
+    (w,) = semantic_trace_findings(model, request, word)
+    prior = w.model_copy(update={"first_violation_step": 1})
+    assert prior in list(prior_permission_receipts(model, request, [w]))
+    assert not replay_semantic_witness(model, request, prior)

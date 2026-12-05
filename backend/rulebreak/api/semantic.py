@@ -264,6 +264,7 @@ def replay(data: ReplayInput) -> SemanticReplay:
             from rulebreak.verify.semantic_v2 import (
                 legacy_witnesses,
                 previous_witnesses,
+                prior_permission_receipts,
                 semantic_trace_findings,
                 verify_semantic,
             )
@@ -307,6 +308,10 @@ def replay(data: ReplayInput) -> SemanticReplay:
                 matched=any(matches(w) for w in bound)
                 or any(
                     matches(w) for w in previous_witnesses(base, data.contract, bound)
+                )
+                or any(
+                    matches(w)
+                    for w in prior_permission_receipts(base, data.contract, bound)
                 )
                 or any(matches(w) for w in legacy_witnesses(base, data.contract, bound))
             )

@@ -228,12 +228,7 @@ class _Machine:
         out.extend(self.checks.state(cs.after, slots, cs.move, outputs))
         return (cs.after, tuple(slots)), out
 
-    def attach(
-        self,
-        w: SemanticWitness,
-        history: list[Choice],
-        steps: tuple[Step, ...] | None = None,
-    ) -> SemanticWitness:
+    def evidence_cost(self, history: list[Choice]) -> int:
         needed = (1 + 2 * len(history)) * self.snapshot_cells
         if self.count_execution:
             costs = {
@@ -243,6 +238,15 @@ class _Machine:
                 for action in self.c.model.actions
             }
             needed += sum(costs.get(ch.candidate.action, 4) for ch in history)
+        return needed
+
+    def attach(
+        self,
+        w: SemanticWitness,
+        history: list[Choice],
+        steps: tuple[Step, ...] | None = None,
+    ) -> SemanticWitness:
+        needed = self.evidence_cost(history)
         if needed > self.remaining_evidence:
             raise _Cutoff("evidence_size_limit")
         self.remaining_evidence -= needed
@@ -289,7 +293,7 @@ def _independent_entries(
     max_depth: int,
     first: SemanticWitness,
     check_time: Callable[[], None],
-) -> Iterable[SemanticWitness]:
+) -> Iterable[tuple[SemanticWitness, list[Choice]]]:
     """Find shortest entries by writer without crossing any earlier violation of this duty."""
     if 0 in invalid:
         return
@@ -336,7 +340,7 @@ def _independent_entries(
                 key = tuple(tuple(site.path) for site in causes)
                 if key not in writers:
                     writers.add(key)
-                    yield machine.attach(witness, history)
+                    yield witness, history
 
 
 def verify_semantic(
@@ -364,8 +368,9 @@ def verify_semantic(
     # Keep only a lightweight BFS endpoint for each supplemental proof. Attach it
     # after primary findings, so optional frames never displace another obligation.
     alternatives: dict[str, tuple[SemanticWitness, int, Choice]] = {}
-    inferred_endpoints: dict[str, tuple[SemanticWitness, int, Choice | None]] = {}
-    defer_inferred = False
+    risk_costs: dict[str, int] = {}
+    omitted_risks: set[str] = set()
+    risk_cutoff = ""
     symmetry: SymmetryChecks | None = None
     online = False
     worlds: list[World] = []
@@ -378,19 +383,49 @@ def verify_semantic(
         attempts += 1
         return machine.c.step(state, move)
 
+    def retain(key: str, witness: SemanticWitness, history: list[Choice]) -> None:
+        nonlocal risk_cutoff
+        # Completed risk evidence survives a later clock cutoff. Reclaim its storage
+        # only when an actual explicit counterexample would otherwise be displaced.
+        needed = machine.evidence_cost(history)
+        risk = witness.basis == "inferred"
+        stop = "evidence_limit" if len(found) >= MAX_FINDINGS else "evidence_size_limit"
+        if len(found) >= MAX_FINDINGS or needed > machine.remaining_evidence:
+            if risk:
+                risk_cutoff = stop
+                omitted_risks.add(key)
+                return
+            if (
+                not risk_costs
+                or needed > machine.remaining_evidence + sum(risk_costs.values())
+                or len(found) - len(risk_costs) >= MAX_FINDINGS
+            ):
+                raise _Cutoff(stop)
+            while len(found) >= MAX_FINDINGS or needed > machine.remaining_evidence:
+                old_key, cells = risk_costs.popitem()
+                machine.remaining_evidence += cells
+                del found[old_key]
+                omitted_risks.add(old_key)
+            risk_cutoff = stop
+        found[key] = machine.attach(witness, history)
+        if risk:
+            risk_costs[key] = needed
+
     def collect(step: Step, node: int) -> None:
         assert symmetry is not None
         probe = symmetry.actions.get(step.move.action)
-        if probe is None or probe.hypothesis.spec.id in found:
+        if (
+            probe is None
+            or probe.hypothesis.spec.id in found
+            or probe.hypothesis.spec.id in omitted_risks
+        ):
             return
         w = symmetry.observe(step, charge_step)
         if w is not None:
-            if len(found) >= MAX_FINDINGS:
-                raise _Cutoff("evidence_limit")
             check_time()
-            found[w.property_id] = machine.attach(
-                w, _path(parents, node) + [Choice(step.move)]
-            )
+            retain(w.property_id, w, _path(parents, node) + [Choice(step.move)])
+            if w.property_id in omitted_risks:
+                raise _Cutoff(risk_cutoff)
 
     def check_time() -> None:
         if cancelled and cancelled():
@@ -417,24 +452,16 @@ def verify_semantic(
                     for prior in found.values()
                 ):
                     continue
-                if len(found) >= MAX_FINDINGS:
-                    raise _Cutoff("evidence_limit")
-                found[key + ":alternative"] = machine.attach(w, history)
+                retain(key + ":alternative", w, history)
             except _Cutoff as stop:
                 reason, extent = str(stop), "partial"
                 break
-        for key, (w, node, extra) in inferred_endpoints.items():
-            try:
-                check_time()
-                if len(found) >= MAX_FINDINGS:
-                    raise _Cutoff("evidence_limit")
-                history = _path(parents, node)
-                if extra is not None:
-                    history.append(extra)
-                found[key] = machine.attach(w, history)
-            except _Cutoff as stop:
-                reason, extent = str(stop), "partial"
-                break
+        if risk_cutoff and (
+            extent == "exhaustive" or reason == "all_properties_have_counterexamples"
+        ):
+            reason, extent = risk_cutoff, "partial"
+            if not found:
+                status = "INCONCLUSIVE"
         ordering = {"CONFIRMED": 0, "NEEDS_INTENT": 1, "POTENTIAL_RISK": 2}
         primary_status = status
         if request.symmetry_inference and request.mode == "intent" and found:
@@ -547,7 +574,6 @@ def verify_semantic(
         ids = {start: 0}
         parents: list[tuple[int, Choice] | None] = [None]
         edges: Edges = [[]]
-        defer_inferred = any(b.basis != "inferred" for b in machine.checks.checks)
         broad = independent_invariant_causes or request.independent_invariant_causes
         invariants = [
             b
@@ -586,9 +612,7 @@ def verify_semantic(
         ) -> None:
             for w in obs:
                 key = w.property_id
-                if defer_inferred and w.basis == "inferred":
-                    # One lightweight BFS endpoint per risk while explicit evidence has priority.
-                    inferred_endpoints.setdefault(key, (w, node, extra))
+                if key in omitted_risks:
                     continue
                 first = found.get(key)
                 if first is not None:
@@ -609,13 +633,11 @@ def verify_semantic(
                         domains[key] = remaining
                     else:
                         del domains[key]
-                if len(found) >= MAX_FINDINGS:
-                    raise _Cutoff("evidence_limit")
                 check_time()
                 steps = _path(parents, node)
                 if extra:
                     steps.append(extra)
-                found[key] = machine.attach(w, steps)
+                retain(key, w, steps)
 
         save(initial, 0)
         choices = machine.choices
@@ -628,7 +650,7 @@ def verify_semantic(
                 and graph_capture is None
                 and not invariants
                 and not domains
-                and all(key in found or key in inferred_endpoints for key in coverage)
+                and all(key in found or key in omitted_risks for key in coverage)
             ):
                 return finish("CONFIRMED", "all_properties_have_counterexamples")
             node = cursor
@@ -732,7 +754,7 @@ def verify_semantic(
             key = b.spec.id
             if key not in found:
                 continue
-            for w in _independent_entries(
+            for w, history in _independent_entries(
                 machine,
                 b,
                 worlds,
@@ -742,9 +764,7 @@ def verify_semantic(
                 found[key],
                 check_time,
             ):
-                if len(found) >= MAX_FINDINGS:
-                    raise _Cutoff("evidence_limit")
-                found[f"{key}:{len(found)}"] = w
+                retain(f"{key}:{len(found)}", w, history)
         check_time()
         if horizon:
             return finish("BOUNDED_NO_FINDING", "depth_limit")
@@ -801,9 +821,7 @@ def verify_semantic(
                 )
                 w.loop_start = len(history)
                 w.certificate = certificate(worlds, edges, group, check_time)
-                if len(found) >= MAX_FINDINGS:
-                    raise _Cutoff("evidence_limit")
-                found[p.id] = machine.attach(w, history + cycle)
+                retain(p.id, w, history + cycle)
                 if observations is not None:
                     observations[p.id].violations += 1
         check_time()
@@ -932,6 +950,28 @@ def previous_witnesses(
         ).steps
         sites = direct_causes(engine, finding, steps, bound)
         yield finding.model_copy(update={"causes": sites})
+
+
+def prior_permission_receipts(
+    candidate: Compiled, request: SemanticRequest, findings: Sequence[SemanticWitness]
+) -> Iterable[SemanticWitness]:
+    """Reconstruct old receipt fingerprints that grouped distinct permission arguments."""
+    old = [w for w in findings if w.kind in {"ownership", "precondition"} and w.moves]
+    if not old:
+        return
+    from .witness_timing import first_observation
+
+    engine = Engine(candidate)
+    checks = Checks(engine, request)
+    for w in old:
+        steps = engine.replay(
+            Move(m.actor, m.action, tuple(m.params.items())) for m in w.moves
+        ).steps
+        obs = first_observation(w, checks, steps, grounded_permission=False)
+        if obs and obs[0] != w.first_violation_step:
+            prior = w.model_copy(update={"first_violation_step": obs[0]})
+            yield prior
+            yield from previous_witnesses(candidate, request, [prior])
 
 
 def legacy_witnesses(

@@ -14,7 +14,10 @@ def first_observation(
     w: SemanticWitness,
     checks: Checks,
     steps: tuple[Step, ...],
+    *,
+    grounded_permission: bool = True,
 ) -> tuple[int, SemanticWitness] | None:
+    """Recheck the obligation on private monitor slots and return its earliest matching facts."""
     if w.kind in {"closed_cycle", "reachability"}:
         return None
     if w.kind == "deadlock" or not steps:
@@ -27,7 +30,7 @@ def first_observation(
     monitor.targets = set()
     if w.kind != "contradiction":
         monitor.checks = [b for b in checks.checks if b.spec.id == w.property_id]
-    permission = any(
+    permission = grounded_permission and any(
         b.spec.kind == "permission" and b.spec.id == w.property_id
         for b in monitor.checks
     )
