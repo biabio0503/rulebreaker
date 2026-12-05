@@ -191,3 +191,20 @@ def test_disjoint_and_shared_actor_writes():
     )
     row = static_coverage(engine, Checks(engine, request).checks).duties["scope"]
     assert row.constrained_effects == {"move": ["common"]}
+
+
+def test_display_graph_limit_does_not_hide_a_writer():
+    from rulebreak.graph import build_graph
+
+    actions = [
+        {"id": f"op_{i}", "effects": [{"add_reward": 0} for _ in range(40)]}
+        for i in range(7)
+    ]
+    actions.append({"id": "late", "effects": [{"set": "flag", "value": True}]})
+    model = game(actions, state={"flag": BIT})
+    assert build_graph(model)["truncated"]
+    engine = Engine(model)
+    request = req({"id": "flagged", "kind": "invariant", "expect": "flag"})
+    row = static_coverage(engine, Checks(engine, request).checks).duties["flagged"]
+    assert row.indirect_actions == ["late"]
+    assert row.constrained_effects == {"late": ["flag"]}
