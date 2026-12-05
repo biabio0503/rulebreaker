@@ -1,0 +1,13 @@
+crosswalk-dev 180 identical grade rows including claims, all historical A/B input bytes unchanged: b34de3cdccf4a3fcfdc10639b644f2c99931829ae4257f7bf517dbc77b150838
+crosswalk-validation 60 identical grade rows including claims, all historical A/B input bytes unchanged: e5006eb365d8b6330cdd5572e179739c2d21239ac81c4c911014d1e364c06ae9
+crosswalk-final 60 identical grade rows including claims, all historical A/B input bytes unchanged: 473beaa778d673e3fdcf62720f587019ea7baaacdf83d3c1216326598d12e13b
+v2-dev 14 identical grade rows including claims, all historical A/B input bytes unchanged: 616dbc48b573ab1bb5564c1ad9fae7c2ba891d535d2d49ad6e5944bcead64eed
+v2-validation 10 identical grade rows including claims, all historical A/B input bytes unchanged: 67b7451f9fbda3a74ed6e33d36fd8d8f586455b5f2c4600122f6d02e0a9258ea
+......                                                                   [100%]
+=============================== warnings summary ===============================
+../rulebreaker/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  <workspace>/rulebreaker/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 1 warning in 0.17s

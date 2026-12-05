@@ -4,6 +4,8 @@
 
 [범위 변경](docs/optimization/2026-12-05/SCOPE_REDUCTION.md) · [실행 결과](docs/optimization/2026-12-05/BASELINE.md) · [병목 분석](docs/optimization/2026-12-05/FAILURE_ANALYSIS.md)
 
+제품 `ceb8405`의 독립 원시 반례 재생 164/164, 정상 오탐 0/170, A 사전 적격 탐지 28/30 및 전체 탐지 28/107, B 전체 탐지 28/107을 기록했다. 엄격 재생·원인·정량 게이트의 집계와 Studio 표시는 `09dc1b4`에서 검증했다. 첫 브라우저 실행 실패와 수정을 거친 최종 전체 회귀를 함께 보존했다. [원시 예측·채점](docs/optimization/2026-12-05/capture/) · [전체 실측 지표](docs/optimization/2026-12-05/metrics.json)
+
 ## 보존된 이전 제출 및 개발 이력
 
 아래 기록은 당시 제품과 평가 계약에 귀속된다.

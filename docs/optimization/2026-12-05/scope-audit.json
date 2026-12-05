@@ -1,0 +1,64 @@
+{
+  "create_app": {
+    "modes": [
+      "rules",
+      "intent"
+    ],
+    "retired_fields_or_paths": [],
+    "input_fields": [
+      "contract",
+      "goldens",
+      "source"
+    ]
+  },
+  "create_legacy_app": {
+    "modes": [
+      "rules",
+      "intent"
+    ],
+    "retired_fields_or_paths": [],
+    "input_fields": [
+      "contract",
+      "goldens",
+      "source"
+    ]
+  },
+  "requests": {
+    "old_mode": 422,
+    "old_field": 422,
+    "old_route": 404
+  },
+  "unchanged_from_submission": [
+    "benchmarks/games",
+    "benchmarks/ground_truth",
+    "benchmarks/mutations",
+    "benchmarks/catalog",
+    "benchmarks/score.py",
+    "benchmarks/oracle.py",
+    "benchmarks/v2/eligibility.json",
+    "uv.lock",
+    "frontend/package-lock.json",
+    "frontend/scripts/contracts/package-lock.json",
+    "pyproject.toml",
+    ".github/workflows",
+    "examples",
+    "docs/evidence/c-observations",
+    "docs/evidence/c-deadline",
+    "benchmarks/results",
+    "benchmarks/v2/results",
+    "backend/rulebreak/dsl",
+    "backend/rulebreak/engine",
+    "backend/rulebreak/search"
+  ],
+  "text_scan": {
+    "web": [],
+    "production": [
+      [
+        "backend/rulebreak/api/semantic.py",
+        "142"
+      ]
+    ],
+    "ci_examples": []
+  },
+  "legacy_hash_note": "The only production code match serializes empty historical fields solely to verify existing A/B receipt hashes after replay."
+}

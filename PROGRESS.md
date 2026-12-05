@@ -4,6 +4,8 @@
 
 [범위 변경](docs/optimization/2026-12-05/SCOPE_REDUCTION.md) · [실행 결과](docs/optimization/2026-12-05/BASELINE.md) · [병목 분석](docs/optimization/2026-12-05/FAILURE_ANALYSIS.md)
 
+현재 로컬 기준선은 공개 506회, 이전 제출과 동등한 예측·채점 506/506, Python 824/824, Chromium 140/140으로 확인했다. 개발 미탐 116개에 대한 재검산을 완료했다. 다음 실험은 A/B의 최소 원인 식별 및 B 계약 범위다. 기존 정량 게이트의 미달 항목과 신규 봉인 3게임은 [기준선](docs/optimization/2026-12-05/BASELINE.md)에 기록했다.
+
 ## 보존된 이전 제출 및 개발 이력
 
 아래 기록은 당시 제품과 평가 계약에 귀속된다.

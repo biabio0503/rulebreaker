@@ -1,0 +1,38 @@
+Reserved external IP probe denied (errno 1).
+
+> rulebreak-ide@0.1.0 e2e
+> playwright test tests/e2e/explanation/results.spec.ts --reporter=line
+
+[WebServer] INFO:     Started server process [62512]
+
+[WebServer] INFO:     Waiting for application startup.
+
+[WebServer] INFO:     Application startup complete.
+
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+
+[WebServer] (node:62540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 10 tests using 1 worker
+
+(node:62541) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/10] [desktop-1280] › tests/e2e/explanation/results.spec.ts:27:1 › 설계 의도 위반의 상태·실행 근거를 재검증하고 보고서와 YAML 위치를 연다
+[2/10] [desktop-1280] › tests/e2e/explanation/results.spec.ts:148:3 › 교착의 실제 그래프 근거와 재생
+[3/10] [desktop-1280] › tests/e2e/explanation/results.spec.ts:148:3 › 순환의 실제 그래프 근거와 재생
+[4/10] [desktop-1280] › tests/e2e/explanation/results.spec.ts:148:3 › 도달 불가의 실제 그래프 근거와 재생
+[5/10] [desktop-1280] › tests/e2e/explanation/results.spec.ts:180:1 › 완결 검사와 깊이 제한의 미발견 판정을 구분한다
+(node:62566) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[6/10] [desktop-1440] › tests/e2e/explanation/results.spec.ts:27:1 › 설계 의도 위반의 상태·실행 근거를 재검증하고 보고서와 YAML 위치를 연다
+[7/10] [desktop-1440] › tests/e2e/explanation/results.spec.ts:148:3 › 교착의 실제 그래프 근거와 재생
+[8/10] [desktop-1440] › tests/e2e/explanation/results.spec.ts:148:3 › 순환의 실제 그래프 근거와 재생
+[9/10] [desktop-1440] › tests/e2e/explanation/results.spec.ts:148:3 › 도달 불가의 실제 그래프 근거와 재생
+[10/10] [desktop-1440] › tests/e2e/explanation/results.spec.ts:180:1 › 완결 검사와 깊이 제한의 미발견 판정을 구분한다
+  10 passed (14.6s)

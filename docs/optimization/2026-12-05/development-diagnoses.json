@@ -1,0 +1,3041 @@
+{
+  "scope": "Fresh dev grades only. Prior independent oracle certificates are joined by panel, trial and mode after collection.",
+  "misses": [
+    {
+      "panel": "v1",
+      "id": "06a80cf2db25c461",
+      "mode": "v1",
+      "game": "othello",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 19,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 480
+      },
+      "historical_oracle_word": [
+        "white_pass_0",
+        "black_g8_1"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "v1",
+      "id": "0a46c05b97e79d29",
+      "mode": "v1",
+      "game": "monopoly",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 68642,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 3536
+      },
+      "historical_oracle_word": [
+        "build_kentucky",
+        "sell_kentucky"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "v1",
+      "id": "1237a5772339db7f",
+      "mode": "v1",
+      "game": "catan",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 40,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 726
+      },
+      "historical_oracle_word": [
+        "seven",
+        "discard"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "v1",
+      "id": "18c0b5e9a9a55e1f",
+      "mode": "v1",
+      "game": "connect-four",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 130,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 1488
+      },
+      "historical_oracle_word": [
+        "red_f6"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "v1",
+      "id": "1b45a66801a9b0e4",
+      "mode": "v1",
+      "game": "splendor",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 242,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 1168
+      },
+      "historical_oracle_word": [
+        "take_pair",
+        "next_turn",
+        "take_pair"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "v1",
+      "id": "21cd5c152734f555",
+      "mode": "v1",
+      "game": "connect-four",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 101,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 1368
+      },
+      "historical_oracle_word": [
+        "red_a6",
+        "gold_e5",
+        "red_e6",
+        "gold_f6",
+        "red_g5"
+      ],
+      "historical_target_depth": 5
+    },
+    {
+      "panel": "v1",
+      "id": "2c89d741bbb9145b",
+      "mode": "v1",
+      "game": "catan",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 40,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 726
+      },
+      "historical_oracle_word": [
+        "seven",
+        "discard",
+        "to_forest",
+        "take_card",
+        "pass_dice",
+        "next_forest_roll"
+      ],
+      "historical_target_depth": 6
+    },
+    {
+      "panel": "v1",
+      "id": "38329682944805f6",
+      "mode": "v1",
+      "game": "monopoly",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 75050,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 4979
+      },
+      "historical_oracle_word": [
+        "build_indiana"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "v1",
+      "id": "3cf3155ede93dc19",
+      "mode": "v1",
+      "game": "splendor",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 151,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 824
+      },
+      "historical_oracle_word": [
+        "take_pair",
+        "next_turn",
+        "pay_diamond",
+        "final_response"
+      ],
+      "historical_target_depth": 4
+    },
+    {
+      "panel": "v1",
+      "id": "3e5d5b8afb2a4afa",
+      "mode": "v1",
+      "game": "splendor",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 165,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 984
+      },
+      "historical_oracle_word": [
+        "reserve_deck",
+        "next_turn",
+        "reserve_deck",
+        "next_turn",
+        "reserve_face"
+      ],
+      "historical_target_depth": 5
+    },
+    {
+      "panel": "v1",
+      "id": "42cbb87a5e4c3f5c",
+      "mode": "v1",
+      "game": "connect-four",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 142,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 1596
+      },
+      "historical_oracle_word": [
+        "gold_a6"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "v1",
+      "id": "53ca67234bde7670",
+      "mode": "v1",
+      "game": "uno",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 13,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 192
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "blue_one"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "v1",
+      "id": "5ead7ac3b679c3d6",
+      "mode": "v1",
+      "game": "splendor",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 165,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 936
+      },
+      "historical_oracle_word": [
+        "take_pair",
+        "next_turn",
+        "reserve_face",
+        "next_turn",
+        "pay_diamond"
+      ],
+      "historical_target_depth": 5
+    },
+    {
+      "panel": "v1",
+      "id": "60e54fdd73630b11",
+      "mode": "v1",
+      "game": "connect-four",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 176,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 1608
+      },
+      "historical_oracle_word": [
+        "red_f6",
+        "gold_a6"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "v1",
+      "id": "6319c69801c009bc",
+      "mode": "v1",
+      "game": "uno",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 11,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 176
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "accept_four"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "v1",
+      "id": "74f61e26defd722f",
+      "mode": "v1",
+      "game": "uno",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 30,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 152
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "accept_four"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "v1",
+      "id": "7f4fc1521b34098e",
+      "mode": "v1",
+      "game": "othello",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 20,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 496
+      },
+      "historical_oracle_word": [
+        "white_h8_3"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "v1",
+      "id": "801d861ecbc952dd",
+      "mode": "v1",
+      "game": "monopoly",
+      "primary": "semantic_observation",
+      "diagnosis": "target_requires_denial",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 67544,
+        "predicate_cases": 0,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 3458
+      },
+      "historical_oracle_word": [
+        "build_kentucky",
+        "build_indiana",
+        "build_illinois",
+        "upgrade_illinois"
+      ],
+      "historical_target_depth": 4
+    },
+    {
+      "panel": "v1",
+      "id": "9166396d55c7f72a",
+      "mode": "v1",
+      "game": "othello",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 29,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 640
+      },
+      "historical_oracle_word": [
+        "white_pass_0",
+        "black_a1_1"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "v1",
+      "id": "97f9eb94933352d1",
+      "mode": "v1",
+      "game": "connect-four",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 179,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 1728
+      },
+      "historical_oracle_word": [
+        "red_a6",
+        "gold_g5"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "v1",
+      "id": "a6b2940ce7daa7f5",
+      "mode": "v1",
+      "game": "uno",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 11,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 176
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "challenge"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "v1",
+      "id": "b0dd7d6921d77b11",
+      "mode": "v1",
+      "game": "connect-four",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 64,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 1080
+      },
+      "historical_oracle_word": [
+        "red_a6"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "v1",
+      "id": "b388345a74071483",
+      "mode": "v1",
+      "game": "uno",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 11,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 176
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "challenge",
+        "blue_one",
+        "score_cara"
+      ],
+      "historical_target_depth": 4
+    },
+    {
+      "panel": "v1",
+      "id": "b9ae092df363aab7",
+      "mode": "v1",
+      "game": "uno",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 11,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 160
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "accept_four",
+        "blue_skip"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "v1",
+      "id": "d36a65289f71edcd",
+      "mode": "v1",
+      "game": "othello",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 19,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 528
+      },
+      "historical_oracle_word": [
+        "white_pass_0",
+        "black_a1_1"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "v1",
+      "id": "dadf453144420810",
+      "mode": "v1",
+      "game": "uno",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 11,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 176
+      },
+      "historical_oracle_word": [
+        "blue_two",
+        "blue_skip",
+        "score_bob"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "v1",
+      "id": "db98998cc3034785",
+      "mode": "v1",
+      "game": "splendor",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 183,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 1016
+      },
+      "historical_oracle_word": [
+        "take_pair",
+        "next_turn",
+        "reserve_deck",
+        "next_turn",
+        "reserve_deck",
+        "next_turn",
+        "take_pair"
+      ],
+      "historical_target_depth": 7
+    },
+    {
+      "panel": "v1",
+      "id": "dd505c32047f2f6f",
+      "mode": "v1",
+      "game": "connect-four",
+      "primary": "semantic_observation",
+      "diagnosis": "target_requires_denial",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 86,
+        "predicate_cases": 0,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 1080
+      },
+      "historical_oracle_word": [
+        "red_a6",
+        "gold_e5",
+        "red_e6"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "v1",
+      "id": "df684a07c6470074",
+      "mode": "v1",
+      "game": "connect-four",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 975,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 1116
+      },
+      "historical_oracle_word": [
+        "red_a6"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "v1",
+      "id": "f19edc260656221a",
+      "mode": "v1",
+      "game": "catan",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 49,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 825
+      },
+      "historical_oracle_word": [
+        "seven",
+        "discard",
+        "to_desert"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "v1",
+      "id": "f8120dc5036101bb",
+      "mode": "v1",
+      "game": "catan",
+      "primary": "invariant_or_contract",
+      "diagnosis": "historical_family_gap",
+      "current_stop": "COMPLETE",
+      "independent_recheck": {
+        "cases": 1,
+        "legal_words": 40,
+        "predicate_cases": 1,
+        "potential_positive_reward_cases": 0,
+        "warning_before_localization_cases": 0,
+        "honest_upper_cases": 0,
+        "accepted_witness_cases": 0,
+        "engine_oracle_transition_checks": 594
+      },
+      "historical_oracle_word": [
+        "seven"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "crosswalk",
+      "id": "06a80cf2db25c461",
+      "mode": "rules",
+      "game": "othello",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "No declared predicate constrains all labeled observations"
+      },
+      "historical_oracle_word": [
+        "white_pass_0",
+        "black_g8_1"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "06a80cf2db25c461",
+      "mode": "intent",
+      "game": "othello",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "06a80cf2db25c461",
+        "game": "othello",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "white_pass_0",
+        "black_g8_1"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "0703bae80699cd2f",
+      "mode": "intent",
+      "game": "splendor",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "0703bae80699cd2f",
+        "game": "splendor",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "reserve_face",
+        "next_turn",
+        "pay_joker",
+        "final_response",
+        "rival_purchase"
+      ],
+      "historical_target_depth": 5
+    },
+    {
+      "panel": "crosswalk",
+      "id": "0a46c05b97e79d29",
+      "mode": "rules",
+      "game": "monopoly",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "depth_limit",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "No declared predicate constrains all labeled observations"
+      },
+      "historical_oracle_word": [
+        "build_kentucky",
+        "sell_kentucky"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "0a46c05b97e79d29",
+      "mode": "intent",
+      "game": "monopoly",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_violated_obligation_in_candidate_closure",
+      "current_stop": "depth_limit",
+      "independent_recheck": {
+        "nodes": 742,
+        "edges": 9646,
+        "max_depth": 48,
+        "violated_step_count": 0
+      },
+      "historical_oracle_word": [
+        "build_kentucky",
+        "sell_kentucky"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "1064cdac29c02398",
+      "mode": "intent",
+      "game": "monopoly",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_violated_obligation_in_candidate_closure",
+      "current_stop": "depth_limit",
+      "independent_recheck": {
+        "nodes": 678,
+        "edges": 8814,
+        "max_depth": 42,
+        "violated_step_count": 0
+      },
+      "historical_oracle_word": [
+        "build_kentucky",
+        "build_indiana",
+        "build_illinois",
+        "upgrade_illinois",
+        "downgrade_illinois"
+      ],
+      "historical_target_depth": 5
+    },
+    {
+      "panel": "crosswalk",
+      "id": "1237a5772339db7f",
+      "mode": "rules",
+      "game": "catan",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "No declared predicate constrains all labeled observations"
+      },
+      "historical_oracle_word": [
+        "seven",
+        "discard"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "1237a5772339db7f",
+      "mode": "intent",
+      "game": "catan",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "1237a5772339db7f",
+        "game": "catan",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "seven",
+        "discard"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "15d4808723a6185a",
+      "mode": "intent",
+      "game": "monopoly",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_violated_obligation_in_candidate_closure",
+      "current_stop": "depth_limit",
+      "independent_recheck": {
+        "nodes": 682,
+        "edges": 8866,
+        "max_depth": 42,
+        "violated_step_count": 0
+      },
+      "historical_oracle_word": [
+        "build_kentucky",
+        "build_indiana",
+        "upgrade_kentucky"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "18c0b5e9a9a55e1f",
+      "mode": "rules",
+      "game": "connect-four",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "red_f6"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "crosswalk",
+      "id": "1b45a66801a9b0e4",
+      "mode": "rules",
+      "game": "splendor",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "take_pair",
+        "next_turn",
+        "take_pair"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "1b45a66801a9b0e4",
+      "mode": "intent",
+      "game": "splendor",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "1b45a66801a9b0e4",
+        "game": "splendor",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 128
+      },
+      "historical_oracle_word": [
+        "take_pair",
+        "next_turn",
+        "take_pair"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "21cd5c152734f555",
+      "mode": "rules",
+      "game": "connect-four",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "red_a6",
+        "gold_e5",
+        "red_e6",
+        "gold_f6",
+        "red_g5"
+      ],
+      "historical_target_depth": 5
+    },
+    {
+      "panel": "crosswalk",
+      "id": "21cd5c152734f555",
+      "mode": "intent",
+      "game": "connect-four",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "21cd5c152734f555",
+        "game": "connect-four",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 57
+      },
+      "historical_oracle_word": [
+        "red_a6",
+        "gold_e5",
+        "red_e6",
+        "gold_f6",
+        "red_g5"
+      ],
+      "historical_target_depth": 5
+    },
+    {
+      "panel": "crosswalk",
+      "id": "2c89d741bbb9145b",
+      "mode": "rules",
+      "game": "catan",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "seven",
+        "discard",
+        "to_forest",
+        "take_card",
+        "pass_dice",
+        "next_forest_roll"
+      ],
+      "historical_target_depth": 6
+    },
+    {
+      "panel": "crosswalk",
+      "id": "2c89d741bbb9145b",
+      "mode": "intent",
+      "game": "catan",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "2c89d741bbb9145b",
+        "game": "catan",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 34
+      },
+      "historical_oracle_word": [
+        "seven",
+        "discard",
+        "to_forest",
+        "take_card",
+        "pass_dice",
+        "next_forest_roll"
+      ],
+      "historical_target_depth": 6
+    },
+    {
+      "panel": "crosswalk",
+      "id": "2fad814e0a774723",
+      "mode": "rules",
+      "game": "catan",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "No declared predicate constrains all labeled observations"
+      },
+      "historical_oracle_word": [
+        "seven",
+        "discard",
+        "to_forest"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "2fad814e0a774723",
+      "mode": "intent",
+      "game": "catan",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "2fad814e0a774723",
+        "game": "catan",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "seven",
+        "discard",
+        "to_forest"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "371fc61ac7ca7d2c",
+      "mode": "intent",
+      "game": "connect-four",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "371fc61ac7ca7d2c",
+        "game": "connect-four",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 123
+      },
+      "historical_oracle_word": [
+        "red_a6",
+        "gold_e6"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "38329682944805f6",
+      "mode": "rules",
+      "game": "monopoly",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_violated_obligation_in_candidate_closure",
+      "current_stop": "depth_limit",
+      "independent_recheck": {
+        "nodes": 4766,
+        "edges": 61958,
+        "max_depth": 131,
+        "violated_step_count": 0
+      },
+      "historical_oracle_word": [
+        "build_indiana"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "crosswalk",
+      "id": "3cf3155ede93dc19",
+      "mode": "rules",
+      "game": "splendor",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "take_pair",
+        "next_turn",
+        "pay_diamond",
+        "final_response"
+      ],
+      "historical_target_depth": 4
+    },
+    {
+      "panel": "crosswalk",
+      "id": "3cf3155ede93dc19",
+      "mode": "intent",
+      "game": "splendor",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "3cf3155ede93dc19",
+        "game": "splendor",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "take_pair",
+        "next_turn",
+        "pay_diamond",
+        "final_response"
+      ],
+      "historical_target_depth": 4
+    },
+    {
+      "panel": "crosswalk",
+      "id": "3e5d5b8afb2a4afa",
+      "mode": "rules",
+      "game": "splendor",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "reserve_deck",
+        "next_turn",
+        "reserve_deck",
+        "next_turn",
+        "reserve_face"
+      ],
+      "historical_target_depth": 5
+    },
+    {
+      "panel": "crosswalk",
+      "id": "3e5d5b8afb2a4afa",
+      "mode": "intent",
+      "game": "splendor",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "3e5d5b8afb2a4afa",
+        "game": "splendor",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 88
+      },
+      "historical_oracle_word": [
+        "reserve_deck",
+        "next_turn",
+        "reserve_deck",
+        "next_turn",
+        "reserve_face"
+      ],
+      "historical_target_depth": 5
+    },
+    {
+      "panel": "crosswalk",
+      "id": "42cbb87a5e4c3f5c",
+      "mode": "rules",
+      "game": "connect-four",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "No declared predicate constrains all labeled observations"
+      },
+      "historical_oracle_word": [
+        "gold_a6"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "crosswalk",
+      "id": "42cbb87a5e4c3f5c",
+      "mode": "intent",
+      "game": "connect-four",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "42cbb87a5e4c3f5c",
+        "game": "connect-four",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 71
+      },
+      "historical_oracle_word": [
+        "gold_a6"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "crosswalk",
+      "id": "53ca67234bde7670",
+      "mode": "rules",
+      "game": "uno",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "blue_one"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "53ca67234bde7670",
+      "mode": "intent",
+      "game": "uno",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "53ca67234bde7670",
+        "game": "uno",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 13
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "blue_one"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "5e66bb61699f8482",
+      "mode": "rules",
+      "game": "othello",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "white_pass_0",
+        "black_g8_1",
+        "white_h8_3"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "5e66bb61699f8482",
+      "mode": "intent",
+      "game": "othello",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "5e66bb61699f8482",
+        "game": "othello",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 15
+      },
+      "historical_oracle_word": [
+        "white_pass_0",
+        "black_g8_1",
+        "white_h8_3"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "5ead7ac3b679c3d6",
+      "mode": "rules",
+      "game": "splendor",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "take_pair",
+        "next_turn",
+        "reserve_face",
+        "next_turn",
+        "pay_diamond"
+      ],
+      "historical_target_depth": 5
+    },
+    {
+      "panel": "crosswalk",
+      "id": "5ead7ac3b679c3d6",
+      "mode": "intent",
+      "game": "splendor",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "5ead7ac3b679c3d6",
+        "game": "splendor",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 78
+      },
+      "historical_oracle_word": [
+        "take_pair",
+        "next_turn",
+        "reserve_face",
+        "next_turn",
+        "pay_diamond"
+      ],
+      "historical_target_depth": 5
+    },
+    {
+      "panel": "crosswalk",
+      "id": "60e54fdd73630b11",
+      "mode": "rules",
+      "game": "connect-four",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "red_f6",
+        "gold_a6"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "60e54fdd73630b11",
+      "mode": "intent",
+      "game": "connect-four",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "60e54fdd73630b11",
+        "game": "connect-four",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 102
+      },
+      "historical_oracle_word": [
+        "red_f6",
+        "gold_a6"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "6319c69801c009bc",
+      "mode": "rules",
+      "game": "uno",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "accept_four"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "6319c69801c009bc",
+      "mode": "intent",
+      "game": "uno",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "6319c69801c009bc",
+        "game": "uno",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 11
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "accept_four"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "74f61e26defd722f",
+      "mode": "rules",
+      "game": "uno",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "No declared predicate constrains all labeled observations"
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "accept_four"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "74f61e26defd722f",
+      "mode": "intent",
+      "game": "uno",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "74f61e26defd722f",
+        "game": "uno",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "accept_four"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "7f4fc1521b34098e",
+      "mode": "rules",
+      "game": "othello",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "No declared predicate constrains all labeled observations"
+      },
+      "historical_oracle_word": [
+        "white_h8_3"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "crosswalk",
+      "id": "7f4fc1521b34098e",
+      "mode": "intent",
+      "game": "othello",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "7f4fc1521b34098e",
+        "game": "othello",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "white_h8_3"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "crosswalk",
+      "id": "7ff6f9e6a6814836",
+      "mode": "intent",
+      "game": "uno",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "7ff6f9e6a6814836",
+        "game": "uno",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 11
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "challenge"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "801d861ecbc952dd",
+      "mode": "rules",
+      "game": "monopoly",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_violated_obligation_in_candidate_closure",
+      "current_stop": "depth_limit",
+      "independent_recheck": {
+        "nodes": 674,
+        "edges": 8762,
+        "max_depth": 42,
+        "violated_step_count": 0
+      },
+      "historical_oracle_word": [
+        "build_kentucky",
+        "build_indiana",
+        "build_illinois",
+        "upgrade_illinois"
+      ],
+      "historical_target_depth": 4
+    },
+    {
+      "panel": "crosswalk",
+      "id": "801d861ecbc952dd",
+      "mode": "intent",
+      "game": "monopoly",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_violated_obligation_in_candidate_closure",
+      "current_stop": "depth_limit",
+      "independent_recheck": {
+        "nodes": 674,
+        "edges": 8762,
+        "max_depth": 42,
+        "violated_step_count": 0
+      },
+      "historical_oracle_word": [
+        "build_kentucky",
+        "build_indiana",
+        "build_illinois",
+        "upgrade_illinois"
+      ],
+      "historical_target_depth": 4
+    },
+    {
+      "panel": "crosswalk",
+      "id": "8197f37c2d85ede0",
+      "mode": "intent",
+      "game": "monopoly",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_violated_obligation_in_candidate_closure",
+      "current_stop": "depth_limit",
+      "independent_recheck": {
+        "nodes": 1094,
+        "edges": 14222,
+        "max_depth": 42,
+        "violated_step_count": 0
+      },
+      "historical_oracle_word": [
+        "build_kentucky",
+        "sell_indiana"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "81b4b6a7a5550cfc",
+      "mode": "rules",
+      "game": "othello",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "white_pass_0",
+        "black_a1_1",
+        "white_pass_2"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "81b4b6a7a5550cfc",
+      "mode": "intent",
+      "game": "othello",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "81b4b6a7a5550cfc",
+        "game": "othello",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 13
+      },
+      "historical_oracle_word": [
+        "white_pass_0",
+        "black_a1_1",
+        "white_pass_2"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "86995c4a8561ced1",
+      "mode": "intent",
+      "game": "splendor",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "86995c4a8561ced1",
+        "game": "splendor",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "reserve_face",
+        "next_turn",
+        "pay_joker"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "8f36c02d1cf94f34",
+      "mode": "rules",
+      "game": "connect-four",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "red_g5"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "crosswalk",
+      "id": "8f36c02d1cf94f34",
+      "mode": "intent",
+      "game": "connect-four",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "unexercised_property",
+      "independent_recheck": {
+        "id": "8f36c02d1cf94f34",
+        "game": "connect-four",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "red_g5"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "crosswalk",
+      "id": "9166396d55c7f72a",
+      "mode": "rules",
+      "game": "othello",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "No declared predicate constrains all labeled observations"
+      },
+      "historical_oracle_word": [
+        "white_pass_0",
+        "black_a1_1"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "9166396d55c7f72a",
+      "mode": "intent",
+      "game": "othello",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "9166396d55c7f72a",
+        "game": "othello",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "white_pass_0",
+        "black_a1_1"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "97f9eb94933352d1",
+      "mode": "rules",
+      "game": "connect-four",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "red_a6",
+        "gold_g5"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "97f9eb94933352d1",
+      "mode": "intent",
+      "game": "connect-four",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "97f9eb94933352d1",
+        "game": "connect-four",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 103
+      },
+      "historical_oracle_word": [
+        "red_a6",
+        "gold_g5"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "9f08300af1f2290a",
+      "mode": "rules",
+      "game": "uno",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "blue_two",
+        "blue_skip"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "9f08300af1f2290a",
+      "mode": "intent",
+      "game": "uno",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "9f08300af1f2290a",
+        "game": "uno",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 11
+      },
+      "historical_oracle_word": [
+        "blue_two",
+        "blue_skip"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "a6b2940ce7daa7f5",
+      "mode": "rules",
+      "game": "uno",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "challenge"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "a6b2940ce7daa7f5",
+      "mode": "intent",
+      "game": "uno",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "a6b2940ce7daa7f5",
+        "game": "uno",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 11
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "challenge"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "b0dd7d6921d77b11",
+      "mode": "rules",
+      "game": "connect-four",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "red_a6"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "crosswalk",
+      "id": "b0dd7d6921d77b11",
+      "mode": "intent",
+      "game": "connect-four",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "b0dd7d6921d77b11",
+        "game": "connect-four",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "red_a6"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "crosswalk",
+      "id": "b388345a74071483",
+      "mode": "rules",
+      "game": "uno",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "challenge",
+        "blue_one",
+        "score_cara"
+      ],
+      "historical_target_depth": 4
+    },
+    {
+      "panel": "crosswalk",
+      "id": "b388345a74071483",
+      "mode": "intent",
+      "game": "uno",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "b388345a74071483",
+        "game": "uno",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 11
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "challenge",
+        "blue_one",
+        "score_cara"
+      ],
+      "historical_target_depth": 4
+    },
+    {
+      "panel": "crosswalk",
+      "id": "b8d1f05919eeaeb8",
+      "mode": "rules",
+      "game": "catan",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "No declared predicate constrains all labeled observations"
+      },
+      "historical_oracle_word": [
+        "forest_roll",
+        "pass_dice"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "b8d1f05919eeaeb8",
+      "mode": "intent",
+      "game": "catan",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "b8d1f05919eeaeb8",
+        "game": "catan",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "forest_roll",
+        "pass_dice"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "b9ae092df363aab7",
+      "mode": "rules",
+      "game": "uno",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "accept_four",
+        "blue_skip"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "b9ae092df363aab7",
+      "mode": "intent",
+      "game": "uno",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "b9ae092df363aab7",
+        "game": "uno",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 11
+      },
+      "historical_oracle_word": [
+        "wild_blue",
+        "accept_four",
+        "blue_skip"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "d29072403c228ceb",
+      "mode": "rules",
+      "game": "othello",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "No declared predicate constrains all labeled observations"
+      },
+      "historical_oracle_word": [
+        "white_pass_0"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "crosswalk",
+      "id": "d29072403c228ceb",
+      "mode": "intent",
+      "game": "othello",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "d29072403c228ceb",
+        "game": "othello",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "white_pass_0"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "crosswalk",
+      "id": "d36a65289f71edcd",
+      "mode": "rules",
+      "game": "othello",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "No declared predicate constrains all labeled observations"
+      },
+      "historical_oracle_word": [
+        "white_pass_0",
+        "black_a1_1"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "d36a65289f71edcd",
+      "mode": "intent",
+      "game": "othello",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "d36a65289f71edcd",
+        "game": "othello",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "white_pass_0",
+        "black_a1_1"
+      ],
+      "historical_target_depth": 2
+    },
+    {
+      "panel": "crosswalk",
+      "id": "dadf453144420810",
+      "mode": "rules",
+      "game": "uno",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "blue_two",
+        "blue_skip",
+        "score_bob"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "dadf453144420810",
+      "mode": "intent",
+      "game": "uno",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "dadf453144420810",
+        "game": "uno",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 11
+      },
+      "historical_oracle_word": [
+        "blue_two",
+        "blue_skip",
+        "score_bob"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "db98998cc3034785",
+      "mode": "rules",
+      "game": "splendor",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "take_pair",
+        "next_turn",
+        "reserve_deck",
+        "next_turn",
+        "reserve_deck",
+        "next_turn",
+        "take_pair"
+      ],
+      "historical_target_depth": 7
+    },
+    {
+      "panel": "crosswalk",
+      "id": "db98998cc3034785",
+      "mode": "intent",
+      "game": "splendor",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "db98998cc3034785",
+        "game": "splendor",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 103
+      },
+      "historical_oracle_word": [
+        "take_pair",
+        "next_turn",
+        "reserve_deck",
+        "next_turn",
+        "reserve_deck",
+        "next_turn",
+        "take_pair"
+      ],
+      "historical_target_depth": 7
+    },
+    {
+      "panel": "crosswalk",
+      "id": "dd505c32047f2f6f",
+      "mode": "rules",
+      "game": "connect-four",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "red_a6",
+        "gold_e5",
+        "red_e6"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "dd505c32047f2f6f",
+      "mode": "intent",
+      "game": "connect-four",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "unexercised_property",
+      "independent_recheck": {
+        "id": "dd505c32047f2f6f",
+        "game": "connect-four",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 45
+      },
+      "historical_oracle_word": [
+        "red_a6",
+        "gold_e5",
+        "red_e6"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "df684a07c6470074",
+      "mode": "rules",
+      "game": "connect-four",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "No declared predicate constrains all labeled observations"
+      },
+      "historical_oracle_word": [
+        "red_a6"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "crosswalk",
+      "id": "df684a07c6470074",
+      "mode": "intent",
+      "game": "connect-four",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "df684a07c6470074",
+        "game": "connect-four",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "red_a6"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "crosswalk",
+      "id": "e5ece690feeba5e4",
+      "mode": "intent",
+      "game": "catan",
+      "primary": "joint_obligation_target_or_attribution",
+      "diagnosis": "no_match_in_closure",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "e5ece690feeba5e4",
+        "game": "catan",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_match_in_closure",
+        "nodes": 46
+      },
+      "historical_oracle_word": [
+        "seven",
+        "discard",
+        "to_forest",
+        "take_card",
+        "lay_road",
+        "exchange",
+        "lay_road"
+      ],
+      "historical_target_depth": 7
+    },
+    {
+      "panel": "crosswalk",
+      "id": "f19edc260656221a",
+      "mode": "rules",
+      "game": "catan",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "seven",
+        "discard",
+        "to_desert"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "f19edc260656221a",
+      "mode": "intent",
+      "game": "catan",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "f19edc260656221a",
+        "game": "catan",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "seven",
+        "discard",
+        "to_desert"
+      ],
+      "historical_target_depth": 3
+    },
+    {
+      "panel": "crosswalk",
+      "id": "f8120dc5036101bb",
+      "mode": "rules",
+      "game": "catan",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": [
+        "seven"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "crosswalk",
+      "id": "f8120dc5036101bb",
+      "mode": "intent",
+      "game": "catan",
+      "primary": "invariant_or_contract",
+      "diagnosis": "no_intersecting_obligation",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "id": "f8120dc5036101bb",
+        "game": "catan",
+        "split": "dev",
+        "mode": "intent",
+        "status": "no_intersecting_obligation",
+        "nodes": 0
+      },
+      "historical_oracle_word": [
+        "seven"
+      ],
+      "historical_target_depth": 1
+    },
+    {
+      "panel": "v2",
+      "id": "chess_choice",
+      "mode": "rules",
+      "game": "chess",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": null,
+      "historical_target_depth": null
+    },
+    {
+      "panel": "v2",
+      "id": "chess_interaction",
+      "mode": "rules",
+      "game": "chess",
+      "primary": "external_intent",
+      "diagnosis": "external_intent",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "No declared predicate constrains all labeled observations"
+      },
+      "historical_oracle_word": null,
+      "historical_target_depth": null
+    },
+    {
+      "panel": "v2",
+      "id": "chess_edition_conflict",
+      "mode": "rules",
+      "game": "chess",
+      "primary": "external_intent",
+      "diagnosis": "identical_input_opposite_label",
+      "current_stop": "reachable_state_space_exhausted",
+      "independent_recheck": {
+        "status": "external_intent",
+        "reason": "Oracle closure found no matching declared invariant"
+      },
+      "historical_oracle_word": null,
+      "historical_target_depth": null
+    }
+  ],
+  "primary_counts": {
+    "invariant_or_contract": 53,
+    "semantic_observation": 2,
+    "external_intent": 39,
+    "joint_obligation_target_or_attribution": 22
+  },
+  "diagnosis_counts": {
+    "intent/no_intersecting_obligation": 17,
+    "intent/no_match_in_closure": 22,
+    "intent/no_violated_obligation_in_candidate_closure": 5,
+    "rules/external_intent": 38,
+    "rules/identical_input_opposite_label": 1,
+    "rules/no_violated_obligation_in_candidate_closure": 2,
+    "v1/historical_family_gap": 29,
+    "v1/target_requires_denial": 2
+  },
+  "unmatched_claims": [
+    {
+      "panel": "v1",
+      "id": "8197f37c2d85ede0",
+      "mode": "v1",
+      "game": "monopoly",
+      "claim_index": 0,
+      "replayed": true
+    },
+    {
+      "panel": "v1",
+      "id": "9166396d55c7f72a",
+      "mode": "v1",
+      "game": "othello",
+      "claim_index": 0,
+      "replayed": true
+    },
+    {
+      "panel": "v1",
+      "id": "9166396d55c7f72a",
+      "mode": "v1",
+      "game": "othello",
+      "claim_index": 1,
+      "replayed": true
+    },
+    {
+      "panel": "v1",
+      "id": "9166396d55c7f72a",
+      "mode": "v1",
+      "game": "othello",
+      "claim_index": 2,
+      "replayed": true
+    },
+    {
+      "panel": "v1",
+      "id": "9166396d55c7f72a",
+      "mode": "v1",
+      "game": "othello",
+      "claim_index": 3,
+      "replayed": true
+    },
+    {
+      "panel": "v1",
+      "id": "9166396d55c7f72a",
+      "mode": "v1",
+      "game": "othello",
+      "claim_index": 4,
+      "replayed": true
+    },
+    {
+      "panel": "v1",
+      "id": "9166396d55c7f72a",
+      "mode": "v1",
+      "game": "othello",
+      "claim_index": 5,
+      "replayed": true
+    },
+    {
+      "panel": "crosswalk",
+      "id": "8197f37c2d85ede0",
+      "mode": "rules",
+      "game": "monopoly",
+      "claim_index": 0,
+      "replayed": true
+    },
+    {
+      "panel": "crosswalk",
+      "id": "81b4b6a7a5550cfc",
+      "mode": "rules",
+      "game": "othello",
+      "claim_index": 0,
+      "replayed": true
+    },
+    {
+      "panel": "crosswalk",
+      "id": "81b4b6a7a5550cfc",
+      "mode": "intent",
+      "game": "othello",
+      "claim_index": 0,
+      "replayed": true
+    },
+    {
+      "panel": "crosswalk",
+      "id": "8f36c02d1cf94f34",
+      "mode": "rules",
+      "game": "connect-four",
+      "claim_index": 0,
+      "replayed": true
+    },
+    {
+      "panel": "crosswalk",
+      "id": "9166396d55c7f72a",
+      "mode": "rules",
+      "game": "othello",
+      "claim_index": 0,
+      "replayed": true
+    },
+    {
+      "panel": "crosswalk",
+      "id": "9166396d55c7f72a",
+      "mode": "intent",
+      "game": "othello",
+      "claim_index": 0,
+      "replayed": true
+    },
+    {
+      "panel": "crosswalk",
+      "id": "df684a07c6470074",
+      "mode": "intent",
+      "game": "connect-four",
+      "claim_index": 0,
+      "replayed": true
+    },
+    {
+      "panel": "crosswalk",
+      "id": "e5ece690feeba5e4",
+      "mode": "rules",
+      "game": "catan",
+      "claim_index": 0,
+      "replayed": true
+    }
+  ],
+  "inexact_causes_on_detections": [
+    {
+      "panel": "v1",
+      "id": "0703bae80699cd2f",
+      "mode": "v1",
+      "game": "splendor"
+    },
+    {
+      "panel": "v1",
+      "id": "0b21be0aba425c90",
+      "mode": "v1",
+      "game": "monopoly"
+    },
+    {
+      "panel": "v1",
+      "id": "1064cdac29c02398",
+      "mode": "v1",
+      "game": "monopoly"
+    },
+    {
+      "panel": "v1",
+      "id": "11de3fbf65ce3402",
+      "mode": "v1",
+      "game": "splendor"
+    },
+    {
+      "panel": "v1",
+      "id": "15d4808723a6185a",
+      "mode": "v1",
+      "game": "monopoly"
+    },
+    {
+      "panel": "v1",
+      "id": "16570323aa34e836",
+      "mode": "v1",
+      "game": "splendor"
+    },
+    {
+      "panel": "v1",
+      "id": "1b8dd41025048a2d",
+      "mode": "v1",
+      "game": "uno"
+    },
+    {
+      "panel": "v1",
+      "id": "2705704b1598d0d5",
+      "mode": "v1",
+      "game": "monopoly"
+    },
+    {
+      "panel": "v1",
+      "id": "2fad814e0a774723",
+      "mode": "v1",
+      "game": "catan"
+    },
+    {
+      "panel": "v1",
+      "id": "371fc61ac7ca7d2c",
+      "mode": "v1",
+      "game": "connect-four"
+    },
+    {
+      "panel": "v1",
+      "id": "4490aed28c42361a",
+      "mode": "v1",
+      "game": "splendor"
+    },
+    {
+      "panel": "v1",
+      "id": "56f280ff1a4959a5",
+      "mode": "v1",
+      "game": "othello"
+    },
+    {
+      "panel": "v1",
+      "id": "5e66bb61699f8482",
+      "mode": "v1",
+      "game": "othello"
+    },
+    {
+      "panel": "v1",
+      "id": "5fe347a203b477ac",
+      "mode": "v1",
+      "game": "catan"
+    },
+    {
+      "panel": "v1",
+      "id": "68c90ec4b045f1fb",
+      "mode": "v1",
+      "game": "catan"
+    },
+    {
+      "panel": "v1",
+      "id": "71e4d6175a6ebd1a",
+      "mode": "v1",
+      "game": "monopoly"
+    },
+    {
+      "panel": "v1",
+      "id": "7ff6f9e6a6814836",
+      "mode": "v1",
+      "game": "uno"
+    },
+    {
+      "panel": "v1",
+      "id": "8197f37c2d85ede0",
+      "mode": "v1",
+      "game": "monopoly"
+    },
+    {
+      "panel": "v1",
+      "id": "81b4b6a7a5550cfc",
+      "mode": "v1",
+      "game": "othello"
+    },
+    {
+      "panel": "v1",
+      "id": "86995c4a8561ced1",
+      "mode": "v1",
+      "game": "splendor"
+    },
+    {
+      "panel": "v1",
+      "id": "8f36c02d1cf94f34",
+      "mode": "v1",
+      "game": "connect-four"
+    },
+    {
+      "panel": "v1",
+      "id": "9a4257d9367b5541",
+      "mode": "v1",
+      "game": "othello"
+    },
+    {
+      "panel": "v1",
+      "id": "9f08300af1f2290a",
+      "mode": "v1",
+      "game": "uno"
+    },
+    {
+      "panel": "v1",
+      "id": "d80a6099ff0bae8c",
+      "mode": "v1",
+      "game": "othello"
+    },
+    {
+      "panel": "v1",
+      "id": "e036cad57701d46b",
+      "mode": "v1",
+      "game": "monopoly"
+    },
+    {
+      "panel": "v1",
+      "id": "e498be8530326dbc",
+      "mode": "v1",
+      "game": "catan"
+    },
+    {
+      "panel": "v1",
+      "id": "e5ece690feeba5e4",
+      "mode": "v1",
+      "game": "catan"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "0703bae80699cd2f",
+      "mode": "rules",
+      "game": "splendor"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "0b21be0aba425c90",
+      "mode": "rules",
+      "game": "monopoly"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "0b21be0aba425c90",
+      "mode": "intent",
+      "game": "monopoly"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "1064cdac29c02398",
+      "mode": "rules",
+      "game": "monopoly"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "11de3fbf65ce3402",
+      "mode": "rules",
+      "game": "splendor"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "11de3fbf65ce3402",
+      "mode": "intent",
+      "game": "splendor"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "15d4808723a6185a",
+      "mode": "rules",
+      "game": "monopoly"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "16570323aa34e836",
+      "mode": "rules",
+      "game": "splendor"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "16570323aa34e836",
+      "mode": "intent",
+      "game": "splendor"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "1b8dd41025048a2d",
+      "mode": "rules",
+      "game": "uno"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "1b8dd41025048a2d",
+      "mode": "intent",
+      "game": "uno"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "2705704b1598d0d5",
+      "mode": "rules",
+      "game": "monopoly"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "2705704b1598d0d5",
+      "mode": "intent",
+      "game": "monopoly"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "371fc61ac7ca7d2c",
+      "mode": "rules",
+      "game": "connect-four"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "4490aed28c42361a",
+      "mode": "rules",
+      "game": "splendor"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "4490aed28c42361a",
+      "mode": "intent",
+      "game": "splendor"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "56f280ff1a4959a5",
+      "mode": "rules",
+      "game": "othello"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "56f280ff1a4959a5",
+      "mode": "intent",
+      "game": "othello"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "5fe347a203b477ac",
+      "mode": "rules",
+      "game": "catan"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "5fe347a203b477ac",
+      "mode": "intent",
+      "game": "catan"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "68c90ec4b045f1fb",
+      "mode": "rules",
+      "game": "catan"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "68c90ec4b045f1fb",
+      "mode": "intent",
+      "game": "catan"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "71e4d6175a6ebd1a",
+      "mode": "rules",
+      "game": "monopoly"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "71e4d6175a6ebd1a",
+      "mode": "intent",
+      "game": "monopoly"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "7ff6f9e6a6814836",
+      "mode": "rules",
+      "game": "uno"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "8197f37c2d85ede0",
+      "mode": "rules",
+      "game": "monopoly"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "9a4257d9367b5541",
+      "mode": "rules",
+      "game": "othello"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "9a4257d9367b5541",
+      "mode": "intent",
+      "game": "othello"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "d80a6099ff0bae8c",
+      "mode": "rules",
+      "game": "othello"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "d80a6099ff0bae8c",
+      "mode": "intent",
+      "game": "othello"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "e036cad57701d46b",
+      "mode": "rules",
+      "game": "monopoly"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "e036cad57701d46b",
+      "mode": "intent",
+      "game": "monopoly"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "e498be8530326dbc",
+      "mode": "rules",
+      "game": "catan"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "e498be8530326dbc",
+      "mode": "intent",
+      "game": "catan"
+    },
+    {
+      "panel": "crosswalk",
+      "id": "e5ece690feeba5e4",
+      "mode": "rules",
+      "game": "catan"
+    },
+    {
+      "panel": "v2",
+      "id": "chess_promotion_piece",
+      "mode": "rules",
+      "game": "chess"
+    }
+  ]
+}

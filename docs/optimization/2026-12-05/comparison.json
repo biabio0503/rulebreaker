@@ -1,0 +1,55 @@
+{
+  "panels": {
+    "v1-dev": {
+      "matching_predictions": 90,
+      "rows": 90,
+      "matching_grades": 90
+    },
+    "v1-validation": {
+      "matching_predictions": 30,
+      "rows": 30,
+      "matching_grades": 30
+    },
+    "v1-final": {
+      "matching_predictions": 30,
+      "rows": 30,
+      "matching_grades": 30
+    },
+    "v1-first-final": {
+      "matching_predictions": 30,
+      "rows": 30,
+      "matching_grades": 30
+    },
+    "v1-archive-validation": {
+      "matching_predictions": 2,
+      "rows": 2,
+      "matching_grades": 2
+    },
+    "crosswalk-dev": {
+      "matching_predictions": 180,
+      "rows": 180,
+      "matching_grades": 180
+    },
+    "crosswalk-validation": {
+      "matching_predictions": 60,
+      "rows": 60,
+      "matching_grades": 60
+    },
+    "crosswalk-final": {
+      "matching_predictions": 60,
+      "rows": 60,
+      "matching_grades": 60
+    },
+    "v2-dev": {
+      "matching_predictions": 14,
+      "rows": 14,
+      "matching_grades": 14
+    },
+    "v2-validation": {
+      "matching_predictions": 10,
+      "rows": 10,
+      "matching_grades": 10
+    }
+  },
+  "different": []
+}

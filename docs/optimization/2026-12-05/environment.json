@@ -1,0 +1,272 @@
+{
+  "measurement_date_kst": "2026-12-05",
+  "start_utc": "2026-12-05T02:40:11Z",
+  "end_utc": "2026-12-05T02:41:39Z",
+  "verification_and_summary_commit": "09dc1b4ddde460b36b481411ebedc2427d7045a0",
+  "working_directory": "local repository worktree root",
+  "branch": "feature/ab-baseline-2026-12-05",
+  "measured_product_commit": "ceb8405877ae39b192921b6b7aea9639fe29e25b",
+  "parent_submission": "f8d8d4ed4697beb0943f9d72ed0e8463327dcaca",
+  "OS": "macOS-26.7.3-arm64-arm-64bit",
+  "os_build": "25G342",
+  "machine": "arm64",
+  "processor": "Apple M4",
+  "logical_cpus": 10,
+  "host_ram_bytes": 17179869184,
+  "python": "3.11.18",
+  "implementation": "CPython",
+  "node": "v24.22.0",
+  "npm": "11.19.1",
+  "uv": "uv 0.13.12 (093e301bd 2026-12-01 aarch64-apple-darwin)",
+  "browser_runner": "Version 1.64.1",
+  "dependencies": {
+    "fastapi": "0.165.1",
+    "pydantic": "2.14.4",
+    "PyYAML": "6.0.4",
+    "uvicorn": "0.55.0",
+    "pytest": "9.2.0",
+    "coverage": "7.18.0",
+    "mypy": "2.4.1",
+    "ruff": "0.17.6"
+  },
+  "seeds": {
+    "search": null,
+    "method": "Deterministic traversal and sorted inputs; neither worker accepts a random seed.",
+    "PYTHONHASHSEED": "unset (isolated worker environment)."
+  },
+  "settings": {
+    "V1": {
+      "depth": 8,
+      "max_states": 12000,
+      "timeout_s": 3,
+      "max_candidates": 16,
+      "patch_s": 3
+    },
+    "V1_worker_wall_seconds": 18,
+    "V2": {
+      "depth": 24,
+      "states": 12000,
+      "transitions": 1000000,
+      "search_seconds": 3,
+      "process_wall_seconds": 18,
+      "rss_limit_bytes": 536870912,
+      "request_repair": false
+    },
+    "jobs_per_panel": 1,
+    "scheduling": "Sequential panel execution; no browser suite running during measurement.",
+    "clock": "Worker monotonic/perf_counter. Aggregate elapsed time includes collection and grading.",
+    "memory": "Single worker getrusage(RUSAGE_SELF).ru_maxrss in bytes on Darwin; excludes parent."
+  },
+  "commands": [
+    ".venv/bin/python scripts/run_public_baseline.py all --out docs/optimization/2026-12-05/capture --revision ceb8405877ae39b192921b6b7aea9639fe29e25b --jobs 1",
+    ".venv/bin/python scripts/summarize_public_baseline.py --out docs/optimization/2026-12-05/capture --metrics docs/optimization/2026-12-05/metrics.json",
+    ".venv/bin/python scripts/compare_ab_baseline.py docs/optimization/2026-12-05/capture",
+    ".venv/bin/python scripts/diagnose_development.py docs/optimization/2026-12-05/capture",
+    ".venv/bin/python scripts/audit_public_explanations.py docs/optimization/2026-12-05/capture docs/optimization/2026-12-05/explanation-audit.json",
+    ".venv/bin/python -m pytest -q --cov=rulebreak --cov-branch --cov-report=json:/tmp/rb-ab-baseline-coverage.json tests benchmarks/v2/test_scoring.py",
+    ".venv/bin/python scripts/check_core_coverage.py /tmp/rb-ab-baseline-coverage.json",
+    ".venv/bin/python scripts/check_public_packets.py --out docs/optimization/2026-12-05/capture --packets-out /tmp/rb-ab-studio-packets-20261205.jsonl.gz",
+    "node frontend/scripts/check-explanation.mjs /tmp/rb-ab-studio-packets-20261205.jsonl.gz"
+  ],
+  "public_case_input_proofs": {
+    "crosswalk-dev": {
+      "requested_revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b",
+      "count": 180,
+      "input_sha256": "b34de3cdccf4a3fcfdc10639b644f2c99931829ae4257f7bf517dbc77b150838",
+      "contract_sha256": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+      "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+      "workers": 1,
+      "repair_requested": false
+    },
+    "crosswalk-final": {
+      "requested_revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b",
+      "count": 60,
+      "input_sha256": "473beaa778d673e3fdcf62720f587019ea7baaacdf83d3c1216326598d12e13b",
+      "contract_sha256": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+      "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+      "workers": 1,
+      "repair_requested": false
+    },
+    "crosswalk-validation": {
+      "requested_revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b",
+      "count": 60,
+      "input_sha256": "e5006eb365d8b6330cdd5572e179739c2d21239ac81c4c911014d1e364c06ae9",
+      "contract_sha256": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+      "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+      "workers": 1,
+      "repair_requested": false
+    },
+    "v1-archive-validation": {
+      "revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      },
+      "corpus_sha256": "fb1322f3ac2af4b48f7e61b4027ef49a4a50770d4b72baad4c0864ce78a33e0f",
+      "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde"
+    },
+    "v1-dev": {
+      "revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      },
+      "corpus_sha256": "32f84a688cfd4be08cd98653f301e7ca2408a7983c9bba7b279edf93573adbbe",
+      "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde"
+    },
+    "v1-final": {
+      "revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      },
+      "corpus_sha256": "4efc5b68a38a73bfd14cb4160e41294fa97d98ece4f5b2594d482cdaa5ff0463",
+      "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde"
+    },
+    "v1-first-final": {
+      "revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      },
+      "corpus_sha256": "939da4e97214cd3a1f4358ee5c30356ac9323f8951c9d95770091da8b52ecb54",
+      "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde"
+    },
+    "v1-validation": {
+      "revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      },
+      "corpus_sha256": "ef23b11e9d269fbb64e022f0cc15beb9a2ecd1134c3d6bb286c19de761323c09",
+      "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde"
+    },
+    "v2-dev": {
+      "requested_revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b",
+      "count": 14,
+      "input_sha256": "616dbc48b573ab1bb5564c1ad9fae7c2ba891d535d2d49ad6e5944bcead64eed",
+      "contract_sha256": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+      "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+      "workers": 1,
+      "repair_requested": false
+    },
+    "v2-validation": {
+      "requested_revision": "ceb8405877ae39b192921b6b7aea9639fe29e25b",
+      "count": 10,
+      "input_sha256": "67b7451f9fbda3a74ed6e33d36fd8d8f586455b5f2c4600122f6d02e0a9258ea",
+      "contract_sha256": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde",
+      "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+      "workers": 1,
+      "repair_requested": false
+    }
+  },
+  "data_manifest_algorithm": "SHA-256 of UTF-8 compact sorted JSON mapping repository-relative POSIX path to SHA-256 bytes (Git-tracked inputs only).",
+  "data_manifests": {
+    "ground_truth": {
+      "files": 13,
+      "sha256": "80234c024dd552d946f60c42b4a8dcab0402a74d768461e1efeedec110993e1c"
+    },
+    "mutations": {
+      "files": 182,
+      "sha256": "e0a317d1af2cac42941bbe37986cd1b44ccb81895a96b9a891206bc08adf801a"
+    },
+    "games": {
+      "files": 24,
+      "sha256": "311435281ca84f5821a2032b626db5404f8b095360d435cbd60936a97cb540af"
+    },
+    "catalog": {
+      "files": 6,
+      "sha256": "ef798c43ae13fcb11ed71a0da1434c15298c63800644c1ad4a94b6f439bc377b"
+    }
+  },
+  "evaluation_and_lockfile_sha256": {
+    "BENCHMARK_V2.md": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+    "benchmarks/score.py": "bf3e91cd583bae6014a4a521250e7a62a2636b705529ffed3a1b6e6868c5d3c3",
+    "benchmarks/oracle.py": "1eda914cb8a61ed833a125b76a3f835f37fb5f79c82cffc35f1881c126520835",
+    "benchmarks/v2/panels.py": "67adc4fa9c1fd2048f0d5b2d8b2d0a4fa04a202af08cbf9475523514ab719789",
+    "benchmarks/v2/inputs.py": "274d34766a9bd48e643054a4a02ad8a3454984c1abeec1d91372ebd16595d5aa",
+    "benchmarks/v2/eligibility.json": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+    "benchmarks/v2/legacy_intents.py": "7d34c15d0de76ea84d7a725746d679b33f0d21c83367c795d2604ffbe30eea13",
+    "benchmarks/v2/evidence.py": "02b4c4a9b0809e2cabe06d45c313bceba668a37c71760e26dc8b8a5ccdef53ab",
+    "benchmarks/v2/adjudicate.py": "46aeedca6d4ed978ee9202fff1c239fac7dcc35f97d37a06eca5689958a083f2",
+    "benchmarks/worker.py": "a75de8de9f07f4ac3575e907b6c2be429eb24e5962f03b5d33b2adc0293375dc",
+    "benchmarks/v2/worker.py": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+    "scripts/run_public_baseline.py": "e73f8402f5047b61dca06a06b0838cae96ecf1c42d1c6bd67059231fc1d546db",
+    "scripts/summarize_public_baseline.py": "6888ed7123831b7c9177456b3f30b6d3b88abd8aa33b0e9dc5ee67f329755e10",
+    "scripts/audit_public_explanations.py": "1d989c7ad0f5a042d8345941d97fd5468c53093946c15202c44335f92b6d5cf1",
+    "scripts/diagnose_development.py": "da3004d308d90eea8058309fd4900c7d7de974ed7054bfc7edba1cce10754d19",
+    "scripts/compare_ab_baseline.py": "8e64704923f680038fc8967d519ef4ab99dfe18496de84fb92f6d02206515efe",
+    "scripts/check_public_packets.py": "4fe1925944b2675284a9264987e5daab45fc17749c4fd98950f732b3e3abada2",
+    "frontend/scripts/check-explanation.mjs": "8da53c2be353f61b197bebf169b5a731721959715e4b0c0a4c96ee5e3ab1b635",
+    "uv.lock": "4805108bba52284596830e50731ac9a8547fd9ee41e7e4397d3931f80637fe08",
+    "frontend/package-lock.json": "64b59886b4e963585b72aae4599951efbe2068433a639c629009f7ac527dd9a8",
+    "frontend/scripts/contracts/package-lock.json": "af1a75a40d488fee035e15a38b1bf79db2a2bf3f688854951ee1a18c70ce0728"
+  },
+  "raw_capture_sha256": {
+    "crosswalk-dev/freeze.json": "a503ba9d9c3cc3b69b780f0c7da43bbb6dd9d78eb4f42164f3e0a9586ddcc32a",
+    "crosswalk-dev/raw.json.gz": "a73762c337f1f50229aba713787c78475ce31acb3e76e0b2a7d66e790e89616f",
+    "crosswalk-dev/rows.json.gz": "2be312569e84aa41f123ff3a609736037b23c3e7a6342677aae8e14b678bf29b",
+    "crosswalk-dev/summary.json": "fdeee1d8bc7f1b28847889085759f32c711367d482415be3ac4e8ac31130683e",
+    "crosswalk-final/freeze.json": "3d8cd0724c84d5a255693558acf277997d4e8d632a8ee469d78d9556f876d448",
+    "crosswalk-final/raw.json.gz": "af55c482eaa7b46924e9bf2597dff2f0c9728a8d82c31abc39b8ff3e41e9f5b5",
+    "crosswalk-final/rows.json.gz": "1d3ed227a7775dc02ec68ab5d67ac5ea3d8b5f255ca83188b6347a632b993012",
+    "crosswalk-final/summary.json": "d1ffe71e61a7fed2e5c596a2799db1384484144ac7c157c5a6331846e8ead5c9",
+    "crosswalk-validation/freeze.json": "d4623e6eef422e50db74715a5f4d7d8182c89860079d7a635d93b2af73c353a0",
+    "crosswalk-validation/raw.json.gz": "9e5d6815cbf90ac24f2cf0c655d0541ce95f6b2cd4732dcc4c105ddf1142fea6",
+    "crosswalk-validation/rows.json.gz": "35240941c4579923bb8abaaec5221a7aab9f2f0ff0c1318554ca4ad14f867756",
+    "crosswalk-validation/summary.json": "eefa4a566cbfe68483f215f8590756aaed4f56fdeab20d1aa837be1d41022648",
+    "v1-archive-validation/cases.json": "376bcad5d33d1a535ddcd358f0c72e8c30f4969743d174d12df618f05de16896",
+    "v1-archive-validation/evidence.json.gz": "ab9a48c4f6f43ff696bbb81fe3fdcc16544b82bf05dcb4817032010cd50d349a",
+    "v1-archive-validation/summary.json": "dc37884c79d029e4df6be3bc96a2e882ba27d4c2b23a6e8ebd441ee946d63faf",
+    "v1-dev/cases.json": "f5d30c1f038ca08803d707f1e107b32126cff0f049422720919539311aabe7c6",
+    "v1-dev/evidence.json.gz": "a07518beebbbbc351a0968a0189d842ea8ceba8b0710fcfdd756e123be11da29",
+    "v1-dev/summary.json": "f402975f28f4782f51860fb63bc6280c15e950f1512abad423ba6cec4a9b4c13",
+    "v1-final/cases.json": "4a2f782ef2de64f96feba6f878154e26571dcbd70615e5c873415d7943573364",
+    "v1-final/evidence.json.gz": "7265396424e6aec8546a0da9d46c88b9597c4917a45104906e55cd28efb07797",
+    "v1-final/summary.json": "63cceff3267a5834f4b226be1378f8ce6ec12a060be5aa37f04a599b01877dbe",
+    "v1-first-final/cases.json": "e21d5252a071dd317f7e144e51d5712693988d2a4dffb2c0b4e829503f7e1771",
+    "v1-first-final/evidence.json.gz": "99fc7530e4766e9da4a13a620ff13d7c51d851d7e8620056c823417634df3f40",
+    "v1-first-final/summary.json": "3b0e20d70bab3c5be78a034378ba00b17421055d2af428f2dacd3ffe78131c63",
+    "v1-validation/cases.json": "117bf0687128bb42994af1fd7a30eeb493d0915830a4b7b68158fa9b2d37e82e",
+    "v1-validation/evidence.json.gz": "7212a8b23991787aea627e09ec93d482bc4e2cac6b88884e3afe8fc8dbb6f0fa",
+    "v1-validation/summary.json": "7b3c6b0e7bd6670c9fb1464b0392db3e63bf99fb93a1dc8f8cbc1acad03dd4aa",
+    "v2-dev/freeze.json": "2a2d2ff9302c18549c17165ba6c4359bc83d72f4ef8c72f47b315f47ebc9f178",
+    "v2-dev/raw.json.gz": "29ac59b285bb9ba680ef20ce994743e43a919337dde5c25cf4afa44110254bdf",
+    "v2-dev/rows.json.gz": "638dc74edef87755a9356d2f07e86835f1e6e0cb25a3df234faa598a3efee2fd",
+    "v2-dev/summary.json": "2f615b67c33a0e3980f55c83851b6aa9d32d28f59c967ec9a55902036e31f753",
+    "v2-validation/freeze.json": "bcd34e43c3ce3bd2cc1917dfa68d3e1e28eed1078dbc09aa47b3dd020aabee99",
+    "v2-validation/raw.json.gz": "edd82c6bc971c1814c6de6a9bd217219d6ec093220fc2b2a180aaa35ccf96219",
+    "v2-validation/rows.json.gz": "b1289c32bc351b5d759ca8b3536d448bc6b3d15fc78e6ac434d46a59de740f18",
+    "v2-validation/summary.json": "04af948d6837114e2cea0aba848355b8d0f1db2c9eee3b3755ffc5979c1be575"
+  },
+  "sealed": {
+    "new_games": 3,
+    "opened": false,
+    "measured": false
+  }
+}

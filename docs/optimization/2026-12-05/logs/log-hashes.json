@@ -1,0 +1,147 @@
+{
+  "capture-end-utc.log": {
+    "original_sha256": "626a8de378ad3cf941802fc1fc555a7a44e861de6c297ff3e4b361637d624a37",
+    "tracked_sha256": "626a8de378ad3cf941802fc1fc555a7a44e861de6c297ff3e4b361637d624a37",
+    "host_paths_normalized": false
+  },
+  "capture-start-utc.log": {
+    "original_sha256": "eea6ea2336d8267a68494b258a9d8244de7beb6a67c4d8245e298967978b268b",
+    "tracked_sha256": "eea6ea2336d8267a68494b258a9d8244de7beb6a67c4d8245e298967978b268b",
+    "host_paths_normalized": false
+  },
+  "core-coverage.log": {
+    "original_sha256": "6a6649295b6a532aa544ed045c608f526c2ed3ea1ffe0529d9883e01fb6f1f87",
+    "tracked_sha256": "6a6649295b6a532aa544ed045c608f526c2ed3ea1ffe0529d9883e01fb6f1f87",
+    "host_paths_normalized": false
+  },
+  "development.log": {
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tracked_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host_paths_normalized": false
+  },
+  "explanations.log": {
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tracked_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host_paths_normalized": false
+  },
+  "frontend-api-contract.log": {
+    "original_sha256": "3e14040f6898d46e1686fb4543e44226c3baedc9cfd4bb66f5742aed041e8b71",
+    "tracked_sha256": "3e14040f6898d46e1686fb4543e44226c3baedc9cfd4bb66f5742aed041e8b71",
+    "host_paths_normalized": false
+  },
+  "frontend-build.log": {
+    "original_sha256": "b55adc9704c144043bab3d926de0b9f0fbad7c173c613d88eabc8b1f4dd17044",
+    "tracked_sha256": "b55adc9704c144043bab3d926de0b9f0fbad7c173c613d88eabc8b1f4dd17044",
+    "host_paths_normalized": false
+  },
+  "frontend-format.log": {
+    "original_sha256": "ad0c517def8739d2f65643df286c1eee9f7c37c3d14e0c7bf286f6ba69a641b0",
+    "tracked_sha256": "ad0c517def8739d2f65643df286c1eee9f7c37c3d14e0c7bf286f6ba69a641b0",
+    "host_paths_normalized": false
+  },
+  "frontend-graph-recheck.log": {
+    "original_sha256": "abfd07ada9d6428f63dfed1d3f187b2c2ca7cae0b5138ec43df06e8956c714fc",
+    "tracked_sha256": "abfd07ada9d6428f63dfed1d3f187b2c2ca7cae0b5138ec43df06e8956c714fc",
+    "host_paths_normalized": false
+  },
+  "frontend-lint.log": {
+    "original_sha256": "04d8bc42bd4235054ce4a46a884234df9eac844886f76cf8fdd7c0d1573c77ac",
+    "tracked_sha256": "04d8bc42bd4235054ce4a46a884234df9eac844886f76cf8fdd7c0d1573c77ac",
+    "host_paths_normalized": false
+  },
+  "frontend-playwright-first.log": {
+    "original_sha256": "a8d7818121651e93ce8f9b6f83b43ab8c2bc1b3137dfe6130553cedb3b02cff9",
+    "tracked_sha256": "74a5b726e41c058b971200f89dfb761f286526f528bd1dc53221bf7595ae529e",
+    "host_paths_normalized": true
+  },
+  "frontend-playwright.log": {
+    "original_sha256": "bb71d7ca47b0b887e66dc0bfd667ecfa643472594b44ba2dd3fb170700cf6c1a",
+    "tracked_sha256": "4ee0432ec5aafc4e4ba0323fb6c02a338a497a1de1ed3f75f08e3366d573fe74",
+    "host_paths_normalized": true
+  },
+  "frontend-typecheck.log": {
+    "original_sha256": "f1b6ada06a8af19a1d152b74c966f01de2c43018a7adbec38b20d23457ecf7ac",
+    "tracked_sha256": "f1b6ada06a8af19a1d152b74c966f01de2c43018a7adbec38b20d23457ecf7ac",
+    "host_paths_normalized": false
+  },
+  "frontend-vitest.log": {
+    "original_sha256": "625bd6537d0b686f1c1e56a4ba8555e90b50f1c571d2d7cabafa0ce330e9fa96",
+    "tracked_sha256": "9d0bce3acb71e0a3944e56ab403262ece745646683ce47c2802764b5250a484e",
+    "host_paths_normalized": true
+  },
+  "legacy-example-smoke.log": {
+    "original_sha256": "47267015abef8cca8e0dea81999b0a09b91c9257fb87ad0d1c624be628eca241",
+    "tracked_sha256": "9daffd11c547fd5203e16cbebbfb16fc66feffd86008a5029453a36b2263e10f",
+    "host_paths_normalized": true
+  },
+  "license-inventory.log": {
+    "original_sha256": "14d1692ef02a5924df4095044dcbcf8b129367e2c6fba8e3b9842aae8e5d15fc",
+    "tracked_sha256": "14d1692ef02a5924df4095044dcbcf8b129367e2c6fba8e3b9842aae8e5d15fc",
+    "host_paths_normalized": false
+  },
+  "metrics.log": {
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tracked_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host_paths_normalized": false
+  },
+  "mypy.log": {
+    "original_sha256": "ea13de917fec88bface9c85c6d3b4cf4a79eb7aec66c27c95d728a1ac3f68e0b",
+    "tracked_sha256": "ea13de917fec88bface9c85c6d3b4cf4a79eb7aec66c27c95d728a1ac3f68e0b",
+    "host_paths_normalized": false
+  },
+  "offline-api.log": {
+    "original_sha256": "d98f8457b220390859dc4ab8e0de724b24316075b4abc5961f93ce7e03127594",
+    "tracked_sha256": "d98f8457b220390859dc4ab8e0de724b24316075b4abc5961f93ce7e03127594",
+    "host_paths_normalized": false
+  },
+  "package-licenses.log": {
+    "original_sha256": "5d663d8d31dd41d7472a87ed52c6be5f22ed68427f6e90e40414582e62497dfe",
+    "tracked_sha256": "5d663d8d31dd41d7472a87ed52c6be5f22ed68427f6e90e40414582e62497dfe",
+    "host_paths_normalized": false
+  },
+  "public-benchmark.log": {
+    "original_sha256": "9b4621d828755396633092fe2134f173c321d3ae506f30a39a25739c529051a7",
+    "tracked_sha256": "81bb6d6da57c106baeb53eb53685d25e9e94114e92b4a1491ebc6384b3c68009",
+    "host_paths_normalized": true
+  },
+  "python-build.log": {
+    "original_sha256": "9510a507b17eb16672bc03fc0d830ef05334a54b32ab0fecef294b0df60b2a2b",
+    "tracked_sha256": "9510a507b17eb16672bc03fc0d830ef05334a54b32ab0fecef294b0df60b2a2b",
+    "host_paths_normalized": false
+  },
+  "regression.log": {
+    "original_sha256": "b9be4a1ef93619cade8eda2a1f60c3a37c2759fb8d27827daad7fcd4d4f8e253",
+    "tracked_sha256": "e39ac147df500bc95c7b1ec554349db8efcd17da48ae4d64816ad8f7743e6862",
+    "host_paths_normalized": true
+  },
+  "ruff-check.log": {
+    "original_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "tracked_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "host_paths_normalized": false
+  },
+  "ruff-format.log": {
+    "original_sha256": "2300a74afde39ac11751ce790dff5ee945d706b6d30ef12551fcc44f3b6615cc",
+    "tracked_sha256": "2300a74afde39ac11751ce790dff5ee945d706b6d30ef12551fcc44f3b6615cc",
+    "host_paths_normalized": false
+  },
+  "scorer-review.log": {
+    "original_sha256": "f6b7b3ed4bc5434456262cc26de1fa97081aa738d5e7b14b128796cc6f325e2a",
+    "tracked_sha256": "9c0a21c594d9d8252a5958033de86eb84a2bdce65fdb1ddc502e8f4a521a17a3",
+    "host_paths_normalized": true
+  },
+  "studio-parity.log": {
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tracked_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host_paths_normalized": false
+  },
+  "studio-render-first.log": {
+    "original_sha256": "1dcbdd67cc893486da7d9b16725abf1cb0b7e20988b2c2d9ee6a9f23b06cb01f",
+    "tracked_sha256": "1dcbdd67cc893486da7d9b16725abf1cb0b7e20988b2c2d9ee6a9f23b06cb01f",
+    "host_paths_normalized": false
+  },
+  "studio-render.log": {
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tracked_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host_paths_normalized": false
+  }
+}
