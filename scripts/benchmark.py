@@ -247,9 +247,11 @@ def main() -> int:
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     start_hash = source_digest()
-    version = subprocess.check_output(
-        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
-    ).strip()
+    version = None
+    if (ROOT / ".git").exists():
+        version = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+        ).strip()
     results = {
         "git_commit": version,
         "engine_version": ENGINE_VERSION,
