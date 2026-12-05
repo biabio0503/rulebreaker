@@ -439,6 +439,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/semantic/resources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Check Resources
+         * @description Analyze the current source with its own bounded search and replay context.
+         */
+        post: operations["check_resources_api_v1_semantic_resources_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/semantic/result": {
         parameters: {
             query?: never;
@@ -1644,6 +1664,74 @@ export interface components {
             /** Source */
             source: string;
             witness?: components["schemas"]["SemanticWitness-Input"] | null;
+        };
+        /** ResourceInput */
+        ResourceInput: {
+            bounds?: components["schemas"]["SemanticBounds"];
+            /** Source */
+            source: string;
+        };
+        /** ResourceRelation */
+        ResourceRelation: {
+            /** Checked Actions */
+            checked_actions: string[];
+            /** Other Actions */
+            other_actions: string[];
+            /** Preserving Actions */
+            preserving_actions: string[];
+            /** Reached Other */
+            reached_other: string[];
+            /** Reached Preserving */
+            reached_preserving: string[];
+            /** Weights */
+            weights: {
+                [key: string]: number;
+            };
+        };
+        /** ResourceReport */
+        ResourceReport: {
+            bounds: components["schemas"]["SemanticBounds"];
+            /** Candidate Hash */
+            candidate_hash: string;
+            /** Limits */
+            limits: string[];
+            /** Reason */
+            reason: string;
+            /** Relations */
+            relations: components["schemas"]["ResourceRelation"][];
+            replay_request?: components["schemas"]["SemanticRequest"] | null;
+            /** Search Extent */
+            search_extent?: ("exhaustive" | "partial" | "invalid_input" | "evaluation_error") | null;
+            /**
+             * States
+             * @default 0
+             */
+            states: number;
+            /**
+             * Transitions
+             * @default 0
+             */
+            transitions: number;
+            /** Warnings */
+            warnings: components["schemas"]["ResourceWarning"][];
+        };
+        /** ResourceWarning */
+        ResourceWarning: {
+            /** After */
+            after: {
+                [key: string]: number;
+            };
+            /** Before */
+            before: {
+                [key: string]: number;
+            };
+            /** Cause Candidates */
+            cause_candidates: components["schemas"]["rulebreak__verify__board_types__Location"][];
+            /** Difference */
+            difference: number;
+            /** Relation */
+            relation: number;
+            witness: components["schemas"]["SemanticWitness-Output"];
         };
         /** Revision */
         Revision: {
@@ -3212,6 +3300,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SemanticReplay"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    check_resources_api_v1_semantic_resources_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResourceInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceReport"];
                 };
             };
             /** @description Validation Error */
