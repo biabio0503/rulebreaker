@@ -5,7 +5,6 @@ from pathlib import Path
 
 import pytest
 import yaml
-
 from rulebreak.dsl.compiler import compile_model
 from rulebreak.patch.scenarios import GoldenCase
 from rulebreak.verify.cause_analysis import analyze_causes
