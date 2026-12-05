@@ -63,7 +63,7 @@ Python 배포 확인에는 비어 있는 출력 폴더를 사용한다. 위의 �
 | Git 2.50.1 | 소스 이력과 검증 아카이브. GPL-2.0-only 및 개별 파일 고지. [Git 원본 고지](https://git-scm.com/about/free-and-open-source) |
 | z3-solver 4.15.4.0, Z3 4.15.4 | 독립 출석 사례 비교에서 사용한 비교용 솔버. Microsoft MIT. 모델 수식과 비교 스크립트는 이 프로젝트에서 작성했다. [실험 근거](docs/evidence/round-1/comparison/README.md) · [해당 버전 라이선스](https://github.com/Z3Prover/z3/blob/z3-4.15.4/LICENSE.txt) |
 
-CI는 GitHub Actions checkout v4.4.0, setup-python v5.6.0, setup-node v4.4.0을 각각 전체 커밋 SHA로 고정한다. 각각 GitHub와 기여자의 MIT 라이선스를 명시한다. 워크플로 파일은 이 저장소에서 작성했다. [checkout](https://raw.githubusercontent.com/actions/checkout/v4/LICENSE) · [setup-python](https://raw.githubusercontent.com/actions/setup-python/v5/LICENSE) · [setup-node](https://raw.githubusercontent.com/actions/setup-node/v4/LICENSE)
+CI는 GitHub Actions checkout v7.0.1, setup-python v7.1.0, setup-node v7.2.0을 각각 전체 커밋 SHA로 고정한다. 세 액션은 Node.js 24 런타임을 사용하며 GitHub와 기여자의 MIT 라이선스를 명시한다. 공식 태그와 고정 커밋의 원문을 대조했으며 기존 원문과 SHA-256이 일치한다. 워크플로 파일은 이 저장소에서 작성했다. [checkout](https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/LICENSE) · [setup-python](https://github.com/actions/setup-python/blob/6d4fd22b20465ccc0f7354476588e8df7c9ca0e0/LICENSE) · [setup-node](https://github.com/actions/setup-node/blob/8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce/LICENSE)
 
 과거 재현용 로컬 모델 어댑터는 별도로 운영하는 Ollama의 로컬 API를 사용했다. 저장소에 Ollama 실행 파일·모델 가중치를 포함하지 않는다. 로컬 모델을 추가할 때에는 그 모델의 배포자가 정한 사용 조건을 확인한다. [Ollama 라이선스](https://github.com/ollama/ollama/blob/main/LICENSE) · [생성 API](https://docs.ollama.com/api/generate)
 

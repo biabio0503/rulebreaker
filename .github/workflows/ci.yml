@@ -10,11 +10,11 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           cache: 'npm'
@@ -32,6 +32,34 @@ jobs:
           pytest -q --cov=rulebreak --cov-branch --cov-report=term-missing --cov-report=json:/tmp/rulebreak-coverage.json
           python scripts/check_core_coverage.py /tmp/rulebreak-coverage.json
           python scripts/audit_tree.py
+      - name: Verify README CLI examples
+        run: |
+          .venv/bin/python -m rulebreak.verify examples/connect-four-endgame/model.yaml --cause-index 0 > "$RUNNER_TEMP/rulebreak-cli-a.json"
+          .venv/bin/python -m rulebreak.verify \
+            docs/guides/refund-practice/model.yaml \
+            --contract docs/guides/refund-practice/intent.yaml > "$RUNNER_TEMP/rulebreak-cli-b.json"
+          python - "$RUNNER_TEMP/rulebreak-cli-a.json" "$RUNNER_TEMP/rulebreak-cli-b.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          a, b = (json.loads(Path(p).read_text()) for p in sys.argv[1:])
+          assert a["mode"] == "rules" and a["findings"] and "cause_analysis" in a
+          assert b["mode"] == "intent" and b["status"] == "CONFIRMED"
+          w = next(f for f in b["findings"] if f["property_id"] == "refund_amount")
+          assert w["certainty"] == "CONFIRMED"
+          assert [m["action"] for m in w["moves"]] == ["apply", "pay", "cancel"]
+          assert w["first_violation_step"] == 3
+          assert w["condition"]["expect"] == "post_cash == pre_cash + 1"
+          assert w["expected"] is True and w["actual"] is False
+          pre, post = w["observed"]["pre_cash"], w["observed"]["post_cash"]
+          assert (pre, pre + 1, post) == (1, 2, 4)
+          assert w["trace"][-1]["before"]["member"]["state"]["cash"] == pre
+          assert w["trace"][-1]["after"]["member"]["state"]["cash"] == post
+          print("A mode: finding and cause analysis verified")
+          print("B mode: refund_amount CONFIRMED, apply -> pay -> cancel, step 3")
+          print(f"Before {pre}, expected {pre + 1} (contract), actual {post}")
+          PY
       - name: Check and build frontend
         working-directory: frontend
         run: |

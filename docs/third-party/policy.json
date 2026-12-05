@@ -969,6 +969,42 @@
       "origin": "RuleBreak original macOS Chromium 1440 × 900 capture of a newly added component after the input lifecycle fix",
       "source": "EVALUATION.md",
       "sha256": "c2ea5f6dd964bd36753830b2952583fd6d3bb54159e40c90b8f4a11fe374066a"
+    },
+    "docs/guides/screens/action.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original macOS Chromium capture of the Phase 16 blank-project refund authoring practice (취소 행동 및 guard); product b069e6b, synthetic inputs.",
+      "source": "docs/guides/gui-editor-guide.md",
+      "sha256": "1a365985828759f0d2963b1c2a13f93d7b3c8ca54271eaf0ddc1a6567437b633"
+    },
+    "docs/guides/screens/contract.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original macOS Chromium capture of the Phase 16 blank-project refund authoring practice (독립 환불 계약); product b069e6b, synthetic inputs.",
+      "source": "docs/guides/gui-editor-guide.md",
+      "sha256": "66f3bf41ec09f6d023856961d384abb374573188f0c812325ecc64b88ce0464d"
+    },
+    "docs/guides/screens/effect.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original macOS Chromium capture of the Phase 16 blank-project refund authoring practice (잘못된 환불 효과); product b069e6b, synthetic inputs.",
+      "source": "docs/guides/gui-editor-guide.md",
+      "sha256": "00fa4380583feacb4022095dd74b325309a32165a4cc09305574cac2ced204e5"
+    },
+    "docs/guides/screens/project.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original macOS Chromium capture of the Phase 16 blank-project refund authoring practice (빈 프로젝트 이름 입력); product b069e6b, synthetic inputs.",
+      "source": "docs/guides/gui-editor-guide.md",
+      "sha256": "d36dfc2194102cbbd69c6f477ff1a437c912c92f6e5046eede815fdefd096c92"
+    },
+    "docs/guides/screens/state.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original macOS Chromium capture of the Phase 16 blank-project refund authoring practice (잔액 상태 변수 폼); product b069e6b, synthetic inputs.",
+      "source": "docs/guides/gui-editor-guide.md",
+      "sha256": "680f6d553e4c99a0631b23283acf05e7d2aaface38afaf48f8db65ede1224885"
+    },
+    "docs/guides/screens/toolbar.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original macOS Chromium capture of the Phase 16 blank-project refund authoring practice (저장된 판본 및 내보내기 도구 모음); product b069e6b, synthetic inputs.",
+      "source": "docs/guides/gui-editor-guide.md",
+      "sha256": "c566971e8e353cf32a6246fc0a6ce5b8c487f4b4f5fefa840ec1430ffff59415"
     }
   },
   "supplemental_review": {

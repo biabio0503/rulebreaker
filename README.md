@@ -415,15 +415,17 @@ frontend/package-lock.json        프론트엔드 의존성 잠금
 .venv/bin/python -m rulebreak.verify examples/connect-four-endgame/model.yaml --cause-index 0
 ```
 
-B 모드는 모델 원문과 독립 설계 의도 파일을 받는다. 예를 들어 아래 명령은 저장소의 환불 모델·계약을 읽고, 계약 배열을 CLI가 받는 `properties` 문서로 감싸 임시 디렉터리에서 실행한다. 예제 폴더의 `contract.json`은 정상 플레이 수순(`goldens`)을 담는 별도 형식이다. [CLI 구현](backend/rulebreak/verify/__main__.py)
+B 모드는 실행 규칙과 독립 설계 계약을 함께 검사한다. 프로젝트 루트에서 [GUI 작성 실습의 모델](docs/guides/refund-practice/model.yaml)과 [독립 계약](docs/guides/refund-practice/intent.yaml)을 직접 실행한다. [CLI 구현](backend/rulebreak/verify/__main__.py)
 
 ```sh
-event_dir=docs/optimization/2026-12-05/phase9-event-benchmark/inputs
-intent_dir=$(mktemp -d)
-.venv/bin/python -c 'import json, sys; print(json.dumps({"properties": json.load(open(sys.argv[1]))}))' \
-  "$event_dir/contracts/p25092fcbf8.json" > "$intent_dir/intent.json"
-.venv/bin/python -m rulebreak.verify "$event_dir/models/p25092fcbf8.json" --contract "$intent_dir/intent.json"
+.venv/bin/python -m rulebreak.verify \
+  docs/guides/refund-practice/model.yaml \
+  --contract docs/guides/refund-practice/intent.yaml
 ```
+
+환불 계약 `refund_amount`의 확정 위반과 `apply → pay → cancel`의 반례를 확인할 수 있다. 세 번째 행동에서 직전 잔액은 1, 실제 잔액은 4다. 기대 잔액 2는 계약식 `post_cash == pre_cash + 1`과 직전 잔액에서 계산한다. CLI 결과의 계약 판정 `expected: true`, `actual: false`는 잔액 숫자가 아닌 불리언 값이다. [실습 분석 근거](docs/evidence/phase16/refund-practice-result.json)
+
+예제 폴더의 `contract.json`은 정상 플레이 수순(`goldens`)을 담는 별도 형식이므로 독립 설계 계약과 구분한다.
 
 로컬 HTTP 기본 경로는 `/api/v1`이다. 실행 중인 서버의 OpenAPI JSON에서 요청·응답 스키마 전체를 읽을 수 있다. [OpenAPI](http://127.0.0.1:8000/openapi.json) · [분석 API](docs/analysis-api.md) · [판본·작업·오류 API](docs/api-v1.md)
 
