@@ -230,3 +230,52 @@ def test_balance_excludes_simultaneous_writes_with_zero_weight():
     )
     w = inspect(model, q, ["raise"])
     assert [s.path for s in w.causes] == [["actions", 0, "effects", 0, "value"]]
+
+
+def test_retained_writer_needs_an_admissible_value_and_an_active_contract():
+    fields = switches("flag", "marker")
+    model = game(
+        [
+            {
+                "id": "stamp",
+                "effects": [
+                    {"set": "flag", "value": True},
+                    {"set": "marker", "value": "marker"},
+                ],
+            }
+        ],
+        fields,
+    )
+    active = req({"id": "paired", "kind": "invariant", "expect": "flag == marker"})
+    w = inspect(model, active, ["stamp"])
+    assert paths([w.causes]) == [[["actions", 0, "effects", 1, "value"]]]
+    conditional = req(
+        {
+            "id": "paired",
+            "kind": "invariant",
+            "when": "not marker",
+            "expect": "not flag",
+        }
+    )
+    w = inspect(model, conditional, ["stamp"])
+    assert paths([w.causes]) == [[["actions", 0, "effects", 0, "value"]]]
+
+
+def test_repeated_boundary_requires_a_preserved_occurrence_of_the_same_move():
+    model = game(
+        [
+            {
+                "id": "advance",
+                "guard": "x <= 1",
+                "effects": [{"set": "x", "value": "x+1"}],
+            }
+        ]
+    )
+    limit = req({"id": "limit", "kind": "invariant", "expect": "x <= 1"})
+    w = inspect(model, limit, ["advance", "advance"])
+    assert paths([w.causes]) == [[["actions", 0, "guard"]]]
+    first = game(
+        [{"id": "advance", "guard": "x <= 1", "effects": [{"set": "x", "value": 2}]}]
+    )
+    w = inspect(first, limit, ["advance"])
+    assert paths([w.causes]) == [[["actions", 0, "effects", 0, "value"]]]

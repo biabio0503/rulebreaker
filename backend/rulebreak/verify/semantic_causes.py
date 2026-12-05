@@ -422,6 +422,7 @@ def _restorable_retained_write(
     else:
         view = env(c, step.after, step.move.actor)
         fields = frozenset(bound.spec.fields)
+    before: dict[str, Scalar] | None = None
     sites = []
     for j, event in enumerate(step.effects):
         if not event.fired or not event.assignment:
@@ -436,12 +437,13 @@ def _restorable_retained_write(
         path: Path = ("actions", index, "effects", j, "value")
         rhs = c.compiled.expressions[path]
         explicit_identity = rhs.op == "name" and rhs.value == field
-        if not explicit_identity and not (
-            kind == "invariant"
-            and rhs.op == "literal"
-            and env(c, step.before, w.actor)[field] == actual
-        ):
-            continue
+        if not explicit_identity:
+            if kind != "invariant" or rhs.op != "literal":
+                continue
+            if before is None:
+                before = env(c, step.before, w.actor)
+            if before[field] != actual:
+                continue
         domain = c.model.state[field]
         if kind == "resource_conservation":
             weight = bound.spec.weights.get(field, 1)
@@ -479,6 +481,8 @@ def _checked_boundary(
     """A repeated admission checks a state limit before an increment crosses it."""
     predicate = bound.expect
     if bound.spec.kind != "invariant" or predicate.op not in {"le", "lt", "ge", "gt"}:
+        return None
+    if {child.op for child in predicate.children} != {"name", "literal"}:
         return None
     move = steps[-1].move
     if not steps[-1].allowed or move.actor != actor or len(predicate.refs) != 1:
