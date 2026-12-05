@@ -1,13 +1,13 @@
 """Two rulebooks yield the same original receipt and require opposite source edits."""
 
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tests"))
-from test_semantic_v2 import game, req
 from rulebreak.verify.semantic_v2 import verify_semantic
+from test_semantic_v2 import game, req
 
 
 def observe(credit, debit):

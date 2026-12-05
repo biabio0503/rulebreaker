@@ -88,6 +88,10 @@ def main():
         return
     if len(args.revisions) != 2:
         parser.error("supply the reference and candidate revisions")
+    args.revisions = [
+        subprocess.check_output(["git", "rev-parse", rev], text=True).strip()
+        for rev in args.revisions
+    ]
     rows = []
     with tempfile.TemporaryDirectory() as tmp:
         for rev in args.revisions:
