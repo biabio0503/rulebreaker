@@ -175,6 +175,49 @@ def _roles(compiled: Compiled, family: Sequence[Profile]) -> dict[str, dict[str,
     return result
 
 
+def _align_objects(
+    compiled: Compiled, family: list[Profile], roles: dict[str, dict[str, str]]
+) -> None:
+    """Recover a repeated object role even when the outlier reads/writes a sibling's field."""
+    anchors: dict[SemanticKey, dict[str, set[str]]] = defaultdict(
+        lambda: defaultdict(set)
+    )
+    for p in family:
+        domains = {
+            n: _domain(compiled.model.state[n])
+            for n in p.names
+            if n in compiled.model.state
+        }
+        for clause in p.guard.children if p.guard.op == "and" else (p.guard,):
+            for n in clause.refs & domains.keys():
+                anchors[("test", shape(clause, domains), domains[n])][p.action.id].add(
+                    n
+                )
+        for w in p.writes:
+            if w.field in domains:
+                anchors[("assign", w.key(domains))][p.action.id].add(w.field)
+    # Only a one-to-one alignment with evidence in every member authorizes
+    # replacing a field that is also mentioned by another action. Leave any
+    # conflicting equally supported mapping unresolved.
+    aligned: dict[str, dict[str, set[tuple[str, ...]]]] = defaultdict(
+        lambda: defaultdict(set)
+    )
+    for by_action in anchors.values():
+        if len(by_action) != len(family) or any(
+            len(v) != 1 for v in by_action.values()
+        ):
+            continue
+        ordered = tuple(next(iter(by_action[p.action.id])) for p in family)
+        if len(set(ordered)) != len(family):
+            continue
+        for p, field in zip(family, ordered, strict=True):
+            aligned[p.action.id][field].add(ordered)
+    for action, fields in aligned.items():
+        for field, matches in fields.items():
+            if len(matches) == 1:
+                roles[action][field] = "@aligned:" + repr(next(iter(matches)))
+
+
 def _features(p: Profile, roles: Mapping[str, str]) -> Counter[SemanticKey]:
     features: Counter[SemanticKey] = Counter()
     conjuncts = p.guard.children if p.guard.op == "and" else (p.guard,)
@@ -277,14 +320,28 @@ class Hypothesis:
     cause: Path
 
 
+def _rate(expr: Expr, roles: Mapping[str, str]) -> SemanticKey | None:
+    if expr.op in {"sub", "add"}:
+        left, right = expr.children
+        if (
+            left.op == "name"
+            and right.op == "literal"
+            and type(right.value) is int
+            and right.value > 0
+        ):
+            return (expr.op, shape(left, roles))
+    return None
+
+
 def _hypothesis(
     compiled: Compiled,
     target: Profile,
     peers: list[Profile],
+    peer: Profile,
+    strategy: Strategy,
     roles: dict[str, dict[str, str]],
     ident: str,
 ) -> Hypothesis | None:
-    peer = peers[0]
     # Actor restrictions and parameter roles define the applicable move domain.
     actors = set(compiled.model.actors)
     if any(
@@ -337,6 +394,22 @@ def _hypothesis(
         cause = (*leading, "effects")
         if extra:
             other = extra[0]
+            # Preserve positive price/payout variation within an otherwise
+            # identical constant-rate update. Missing or redirected writes
+            # still supply a testable post-state hypothesis.
+            if (
+                strategy == "dependency"
+                and field == other.field
+                and rule.op == other.op
+            ):
+                if (
+                    _rate(rule.value, peer_roles) is not None
+                    and _rate(rule.value, peer_roles)
+                    == _rate(other.value, target_roles)
+                    and shape(rule.condition, peer_roles)
+                    == shape(other.condition, target_roles)
+                ):
+                    return None
             if field != other.field and other.op == rule.op == "set":
                 cause = (*cause, other.index, "set")
             elif field == other.field:
@@ -349,7 +422,9 @@ def _hypothesis(
                 cause = (*cause, other.index, key)
     else:
         return None
-    peer_ids = ", ".join(p.action.id for p in peers)
+    peer_ids = ", ".join(p.action.id for p in peers[:4])
+    if len(peers) > 4:
+        peer_ids += f" (+{len(peers) - 4})"
     source = f"Assuming {target.action.id} follows the same {kind} rule as {peer_ids}. A distinct ability, role or cost may be intentional."
     try:
         spec = SemanticProperty(
@@ -374,6 +449,8 @@ def hypotheses(
     result = []
     for family in _families(compiled, strategy):
         roles = _roles(compiled, family)
+        if strategy == "dependency":
+            _align_objects(compiled, family, roles)
         patterns: dict[SemanticKey, list[Profile]] = defaultdict(list)
         for profile in family:
             r = roles[profile.action.id]
@@ -391,8 +468,9 @@ def hypotheses(
                 ident += "_"
                 if len(ident) > 64:
                     break
-            h = _hypothesis(compiled, p, majority, roles, ident)
-            if h:
-                result.append(h)
-                used_ids.add(ident)
+            for peer in majority:
+                h = _hypothesis(compiled, p, majority, peer, strategy, roles, ident)
+                if h:
+                    result.append(h)
+                    used_ids.add(ident)
     return result
