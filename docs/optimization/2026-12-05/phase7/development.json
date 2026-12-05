@@ -1,0 +1,33 @@
+{
+  "development_keys": {
+    "v1-dev": {
+      "warnings": 40,
+      "exact_distinct": 40,
+      "grounded_word_distinct": 36,
+      "duty_evidence_distinct": 40
+    },
+    "crosswalk-dev": {
+      "warnings": 57,
+      "exact_distinct": 57,
+      "grounded_word_distinct": 52,
+      "duty_evidence_distinct": 57
+    },
+    "v2-dev": {
+      "warnings": 9,
+      "exact_distinct": 9,
+      "grounded_word_distinct": 9,
+      "duty_evidence_distinct": 9
+    }
+  },
+  "unattributed_v2_prefixes": {
+    "no_target": 2,
+    "endpoint_unlinked": 4,
+    "earlier_only": 2
+  },
+  "confirmed_v2": 58,
+  "first_before_last": 1,
+  "already_shortest_subsequence": 58,
+  "original_moves": 169,
+  "shortest_subsequence_moves": 169,
+  "subsequence_probes": 446
+}

@@ -1,0 +1,1100 @@
+{
+  "dev": {
+    "rows": [
+      {
+        "id": "dev-00",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "dev-01",
+        "symmetry": 0,
+        "resource": 1,
+        "links": [],
+        "before": 1,
+        "after": 1
+      },
+      {
+        "id": "dev-02",
+        "symmetry": 0,
+        "resource": 1,
+        "links": [],
+        "before": 1,
+        "after": 1
+      },
+      {
+        "id": "dev-03",
+        "symmetry": 0,
+        "resource": 1,
+        "links": [],
+        "before": 1,
+        "after": 1
+      },
+      {
+        "id": "dev-04",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "dev-05",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "dev-06",
+        "symmetry": 0,
+        "resource": 1,
+        "links": [],
+        "before": 1,
+        "after": 1
+      },
+      {
+        "id": "dev-07",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "dev-08",
+        "symmetry": 0,
+        "resource": 1,
+        "links": [],
+        "before": 1,
+        "after": 1
+      },
+      {
+        "id": "dev-09",
+        "symmetry": 0,
+        "resource": 1,
+        "links": [],
+        "before": 1,
+        "after": 1
+      },
+      {
+        "id": "dev-10",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "dev-11",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "dev-12",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "dev-13",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "dev-14",
+        "symmetry": 0,
+        "resource": 1,
+        "links": [],
+        "before": 1,
+        "after": 1
+      },
+      {
+        "id": "dev-15",
+        "symmetry": 0,
+        "resource": 2,
+        "links": [],
+        "before": 2,
+        "after": 2
+      },
+      {
+        "id": "dev-16",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "dev-17",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "dev-18",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "before": 9,
+    "after": 9
+  },
+  "validation": {
+    "rows": [
+      {
+        "id": "validation-00",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "validation-01",
+        "symmetry": 0,
+        "resource": 1,
+        "links": [],
+        "before": 1,
+        "after": 1
+      },
+      {
+        "id": "validation-02",
+        "symmetry": 0,
+        "resource": 1,
+        "links": [],
+        "before": 1,
+        "after": 1
+      },
+      {
+        "id": "validation-03",
+        "symmetry": 0,
+        "resource": 1,
+        "links": [],
+        "before": 1,
+        "after": 1
+      },
+      {
+        "id": "validation-04",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "validation-05",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "validation-06",
+        "symmetry": 0,
+        "resource": 1,
+        "links": [],
+        "before": 1,
+        "after": 1
+      },
+      {
+        "id": "validation-07",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "validation-08",
+        "symmetry": 0,
+        "resource": 1,
+        "links": [],
+        "before": 1,
+        "after": 1
+      },
+      {
+        "id": "validation-09",
+        "symmetry": 0,
+        "resource": 1,
+        "links": [],
+        "before": 1,
+        "after": 1
+      },
+      {
+        "id": "validation-10",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "validation-11",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "validation-12",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "validation-13",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "validation-14",
+        "symmetry": 0,
+        "resource": 1,
+        "links": [],
+        "before": 1,
+        "after": 1
+      },
+      {
+        "id": "validation-15",
+        "symmetry": 0,
+        "resource": 2,
+        "links": [],
+        "before": 2,
+        "after": 2
+      },
+      {
+        "id": "validation-16",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "validation-17",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "validation-18",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "before": 9,
+    "after": 9
+  },
+  "public-dev": {
+    "rows": [
+      {
+        "id": "legacy/06a80cf2db25c461/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/0703bae80699cd2f/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/0a46c05b97e79d29/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/0b21be0aba425c90/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/1064cdac29c02398/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/11de3fbf65ce3402/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/1237a5772339db7f/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/15d4808723a6185a/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/16570323aa34e836/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/18c0b5e9a9a55e1f/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/1b45a66801a9b0e4/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/1b8dd41025048a2d/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/1d396a27223edda8/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/21cd5c152734f555/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/2368bfc65a4bd217/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/24ccb9f9d86e9cb2/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/2705704b1598d0d5/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/2c89d741bbb9145b/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/2fad814e0a774723/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/325f296b7d002644/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/334812b894d81d78/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/344a9068146f1b03/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/371fc61ac7ca7d2c/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/38329682944805f6/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/39ea9ff4ecbcc408/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/3ad32441ef042f2f/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/3cf3155ede93dc19/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/3e5d5b8afb2a4afa/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/42cbb87a5e4c3f5c/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/4490aed28c42361a/rules",
+        "symmetry": 0,
+        "resource": 1,
+        "links": [],
+        "before": 1,
+        "after": 1
+      },
+      {
+        "id": "legacy/47475653fd8ff307/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/53ca67234bde7670/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/56f280ff1a4959a5/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/5e66bb61699f8482/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/5ead7ac3b679c3d6/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/5fe347a203b477ac/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/60e54fdd73630b11/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/62a556c5b81611d9/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/6319c69801c009bc/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/63f964d8a3cf2d7d/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/64af8eb405b14baa/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/68c90ec4b045f1fb/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/71e4d6175a6ebd1a/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/724159404ce41b45/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/74b560621414bbb6/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/74f61e26defd722f/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/7db95abb9d5d1b29/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/7f4fc1521b34098e/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/7ff6f9e6a6814836/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/801d861ecbc952dd/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/8197f37c2d85ede0/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/81b4b6a7a5550cfc/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/86119abae8a98494/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/86995c4a8561ced1/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/8791b6b2522234c3/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/894789a8128835f9/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/8f36c02d1cf94f34/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/9166396d55c7f72a/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/9572217ba23efd2a/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/95d74fa154e15b2f/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/96fb25fde1843f1c/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/97f9eb94933352d1/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/9a4257d9367b5541/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/9bcff0b78c971282/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/9f08300af1f2290a/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/a6b2940ce7daa7f5/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/a6cbced799277ad8/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/b0dd7d6921d77b11/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/b388345a74071483/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/b59db95d43aed5e9/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/b8d1f05919eeaeb8/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/b9ae092df363aab7/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/c52af57ade6f93de/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/c8880de2cf55a9f7/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/ca8470d1a89ac668/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/d29072403c228ceb/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/d36a65289f71edcd/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/d80a6099ff0bae8c/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/dadf453144420810/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/db95caaa6d4e8f15/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/db98998cc3034785/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/dd505c32047f2f6f/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/df684a07c6470074/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/e036cad57701d46b/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/e498be8530326dbc/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/e544fdd6c9aed881/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/e5ece690feeba5e4/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/f19edc260656221a/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/f1eb376b406ea198/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "legacy/f8120dc5036101bb/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "new/chess_promotion_piece/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "new/chess_choice/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "new/chess_interaction/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "new/chess_orthodox/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "new/chess_notation/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "new/chess_training_edition/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "new/chess_edition_conflict/rules",
+        "symmetry": 0,
+        "resource": 0,
+        "links": [],
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "before": 1,
+    "after": 1
+  }
+}

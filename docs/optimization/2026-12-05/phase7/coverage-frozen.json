@@ -1,0 +1,30 @@
+{
+  "validation": {
+    "models": 4,
+    "duties": 8,
+    "status_exact": 8,
+    "opportunities_exact": 8,
+    "applications_exact": 8,
+    "checks_exact": 8,
+    "violations_exact": 8,
+    "expected_exercised": 6,
+    "correct_exercised": 6,
+    "expected_violated": 2,
+    "correct_violated": 2
+  },
+  "dev": {
+    "models": 4,
+    "duties": 8,
+    "status_exact": 8,
+    "opportunities_exact": 8,
+    "applications_exact": 8,
+    "checks_exact": 8,
+    "violations_exact": 8,
+    "expected_exercised": 4,
+    "correct_exercised": 4,
+    "expected_vacuous": 2,
+    "correct_vacuous": 2,
+    "expected_violated": 2,
+    "correct_violated": 2
+  }
+}

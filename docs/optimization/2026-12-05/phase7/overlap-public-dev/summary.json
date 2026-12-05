@@ -1,0 +1,54 @@
+{
+  "symmetry": {
+    "available": 97,
+    "warnings": 0,
+    "replayed": 0,
+    "hit_warnings": 0,
+    "relations": 0,
+    "correct_relations": 0,
+    "duplicate_relations": 0,
+    "confirmed": 31,
+    "other_risk": 8,
+    "models": 97,
+    "positive": null,
+    "targets": null,
+    "hits": null,
+    "all_targets": 0,
+    "exact_cause_models": 0,
+    "exact_cause_targets": 0,
+    "normal_models": null,
+    "normal_warned": null,
+    "symmetry_same_resource_observation": null,
+    "normal_warned_upper": null,
+    "symmetry_same_target_edge": 0,
+    "new_vs_prior_even_if_any_warning_on_same_edge": null,
+    "warnings_per_model": {
+      "n": 97,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "elapsed_ms": {
+      "n": 97,
+      "median": 138.355,
+      "p95": 240.167,
+      "max": 526.901
+    },
+    "process_wall_ms": {
+      "n": 97,
+      "median": 181.389,
+      "p95": 332.484,
+      "max": 567.532
+    },
+    "rss_mib": {
+      "n": 97,
+      "median": 40.46875,
+      "p95": 41.109375,
+      "max": 43.5
+    },
+    "reasons": {
+      "reachable_state_space_exhausted": 82,
+      "depth_limit": 15
+    }
+  }
+}

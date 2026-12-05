@@ -1,0 +1,647 @@
+{
+  "public": {
+    "all": {
+      "rows": 506,
+      "measured_searches": 506,
+      "unchanged": 506,
+      "attempts": 807104,
+      "insertions_including_root": 63007,
+      "revisits": 41837,
+      "legal_successor_probes": 104338,
+      "revisit_fraction": 0.40097567520941557,
+      "first_valid_count": 121,
+      "first_valid_ms": {
+        "mean": 2.9607517520661157,
+        "median": 2.129584,
+        "p95": 7.275667,
+        "p99": 10.284625,
+        "min": 0.152208,
+        "max": 12.709791,
+        "stdev": 2.4772675016285426
+      },
+      "duties_calls_ns": {
+        "state": [
+          546453,
+          872778463
+        ],
+        "edge": [
+          4360137,
+          783955213
+        ],
+        "graph": [
+          42776,
+          34696288
+        ]
+      },
+      "instrumented_worker_ms": {
+        "mean": 84.81583201581027,
+        "median": 102.95750000000001,
+        "p95": 171.303,
+        "p99": 220.933,
+        "min": 5.682,
+        "max": 681.736,
+        "stdev": 63.22197117916877
+      },
+      "plain_worker_ms": {
+        "mean": 97.97283399209486,
+        "median": 108.865,
+        "p95": 201.643,
+        "p99": 309.978,
+        "min": 5.183,
+        "max": 978.795,
+        "stdev": 81.5656472835972
+      },
+      "peak_rss_mib": {
+        "plain": 43.59375,
+        "instrumented": 43.625
+      },
+      "statuses": {
+        "PROVEN": 223,
+        "CONFIRMED": 71,
+        "BOUNDED_NO_FINDING": 18,
+        "INCONCLUSIVE": 6,
+        "POTENTIAL_RISK": 6,
+        "COMPLETE": 182
+      },
+      "reasons": {
+        "reachable_state_space_exhausted": 284,
+        "depth_limit": 30,
+        "unexercised_property": 9,
+        "all_properties_have_counterexamples": 1,
+        "None": 182
+      }
+    },
+    "v1": {
+      "rows": 182,
+      "measured_searches": 182,
+      "unchanged": 182,
+      "attempts": 192401,
+      "insertions_including_root": 18146,
+      "revisits": 12992,
+      "legal_successor_probes": 30956,
+      "revisit_fraction": 0.4196924667269673,
+      "first_valid_count": 44,
+      "first_valid_ms": {
+        "mean": 1.6794090909090909,
+        "median": 0.8786875000000001,
+        "p95": 5.098125,
+        "p99": 12.709791,
+        "min": 0.152208,
+        "max": 12.709791,
+        "stdev": 2.172613048917757
+      },
+      "duties_calls_ns": {},
+      "instrumented_worker_ms": {
+        "mean": 17.553807692307693,
+        "median": 11.809000000000001,
+        "p95": 66.075,
+        "p99": 91.258,
+        "min": 5.682,
+        "max": 105.229,
+        "stdev": 17.064357843447326
+      },
+      "plain_worker_ms": {
+        "mean": 18.524093406593405,
+        "median": 12.401499999999999,
+        "p95": 73.543,
+        "p99": 94.628,
+        "min": 5.183,
+        "max": 97.374,
+        "stdev": 18.272303420617074
+      },
+      "peak_rss_mib": {
+        "plain": 43.59375,
+        "instrumented": 43.625
+      },
+      "statuses": {
+        "COMPLETE": 182
+      },
+      "reasons": {
+        "None": 182
+      }
+    },
+    "v2_ab": {
+      "rows": 324,
+      "measured_searches": 324,
+      "unchanged": 324,
+      "attempts": 614703,
+      "insertions_including_root": 44861,
+      "revisits": 28845,
+      "legal_successor_probes": 73382,
+      "revisit_fraction": 0.393080046877981,
+      "first_valid_count": 77,
+      "first_valid_ms": {
+        "mean": 3.6929475584415585,
+        "median": 3.996917,
+        "p95": 8.146,
+        "p99": 10.284625,
+        "min": 0.463834,
+        "max": 10.284625,
+        "stdev": 2.3506170289453983
+      },
+      "duties_calls_ns": {
+        "state": [
+          546453,
+          872778463
+        ],
+        "edge": [
+          4360137,
+          783955213
+        ],
+        "graph": [
+          42776,
+          34696288
+        ]
+      },
+      "instrumented_worker_ms": {
+        "mean": 122.59882098765432,
+        "median": 107.26599999999999,
+        "p95": 178.653,
+        "p99": 253.566,
+        "min": 95.984,
+        "max": 681.736,
+        "stdev": 45.87841573052722
+      },
+      "plain_worker_ms": {
+        "mean": 142.6014475308642,
+        "median": 123.056,
+        "p95": 227.327,
+        "p99": 361.376,
+        "min": 94.877,
+        "max": 978.795,
+        "stdev": 68.26448155347728
+      },
+      "peak_rss_mib": {
+        "plain": 43.171875,
+        "instrumented": 43.140625
+      },
+      "statuses": {
+        "PROVEN": 223,
+        "CONFIRMED": 71,
+        "BOUNDED_NO_FINDING": 18,
+        "INCONCLUSIVE": 6,
+        "POTENTIAL_RISK": 6
+      },
+      "reasons": {
+        "reachable_state_space_exhausted": 284,
+        "depth_limit": 30,
+        "unexercised_property": 9,
+        "all_properties_have_counterexamples": 1
+      }
+    }
+  },
+  "independently_validated_first_confirmed": {
+    "rows": 115,
+    "ms": {
+      "mean": 3.0405460608695654,
+      "median": 2.314791,
+      "p95": 7.747875,
+      "p99": 10.284625,
+      "min": 0.152208,
+      "max": 12.709791,
+      "stdev": 2.513159438032315
+    }
+  },
+  "v1_supplementary_duty_timing": {
+    "rows": 182,
+    "measured_searches": 182,
+    "unchanged": 182,
+    "attempts": 192401,
+    "insertions_including_root": 18146,
+    "revisits": 12992,
+    "legal_successor_probes": 30956,
+    "revisit_fraction": 0.4196924667269673,
+    "first_valid_count": 44,
+    "first_valid_ms": {
+      "mean": 1.6245567727272727,
+      "median": 0.8715835000000001,
+      "p95": 5.326667,
+      "p99": 12.113834,
+      "min": 0.142792,
+      "max": 12.113834,
+      "stdev": 2.0744080123168778
+    },
+    "duties_calls_ns": {
+      "invariant": [
+        102092,
+        118640935
+      ],
+      "reward": [
+        18146,
+        66305647
+      ],
+      "deadlock": [
+        3323,
+        7494030
+      ],
+      "cycle": [
+        168,
+        7577331
+      ]
+    },
+    "instrumented_worker_ms": {
+      "mean": 16.213461538461537,
+      "median": 11.2095,
+      "p95": 63.371,
+      "p99": 74.087,
+      "min": 5.255,
+      "max": 74.27,
+      "stdev": 15.185737042389874
+    },
+    "plain_worker_ms": {
+      "mean": 18.524093406593405,
+      "median": 12.401499999999999,
+      "p95": 73.543,
+      "p99": 94.628,
+      "min": 5.183,
+      "max": 97.374,
+      "stdev": 18.272303420617074
+    },
+    "peak_rss_mib": {
+      "plain": 43.59375,
+      "instrumented": 43.609375
+    },
+    "statuses": {
+      "COMPLETE": 182
+    },
+    "reasons": {
+      "None": 182
+    }
+  },
+  "development_profile": {
+    "parse_expression": {
+      "calls": 106,
+      "median_inclusive_ms": 1.0598370000000001
+    },
+    "ranked_causes": {
+      "calls": 5,
+      "median_inclusive_ms": 0.166667
+    },
+    "_families": {
+      "calls": 5,
+      "median_inclusive_ms": 1.28775
+    },
+    "compile_model": {
+      "calls": 3,
+      "median_inclusive_ms": 15.137167000000002
+    },
+    "review_contracts": {
+      "calls": 3,
+      "median_inclusive_ms": 4.319292000000001
+    },
+    "analyze_resources": {
+      "calls": 3,
+      "median_inclusive_ms": 170.67104100000003
+    },
+    "hypotheses": {
+      "calls": 4,
+      "median_inclusive_ms": 1.8344580000000001
+    },
+    "analyze_liveness": {
+      "calls": 3,
+      "median_inclusive_ms": 123.06616700000001
+    },
+    "_commit": {
+      "calls": 13453,
+      "median_inclusive_ms": 44.776019
+    },
+    "verify_semantic": {
+      "calls": 8,
+      "median_inclusive_ms": 374.974375
+    },
+    "_effects": {
+      "calls": 16891,
+      "median_inclusive_ms": 143.870584
+    },
+    "replay_semantic_witness": {
+      "calls": 1,
+      "median_inclusive_ms": 0.701458
+    },
+    "infer": {
+      "calls": 3,
+      "median_inclusive_ms": 0.949293
+    }
+  },
+  "development_comparison": {
+    "baseline": {
+      "suite_ms": {
+        "mean": 162.69016,
+        "median": 163.535752,
+        "p95": 170.113834,
+        "p99": 170.113834,
+        "min": 154.033037,
+        "max": 170.113834,
+        "stdev": 5.561659798295706
+      },
+      "rss_peak_mib": 69.296875,
+      "attribution_ms": {
+        "replay_20": {
+          "mean": 14.70243457142857,
+          "median": 14.337416,
+          "p95": 15.458625,
+          "p99": 15.458625,
+          "min": 13.885959,
+          "max": 15.458625,
+          "stdev": 0.6868888706777482
+        },
+        "cause_api": {
+          "mean": 11.956154714285715,
+          "median": 10.628834,
+          "p95": 21.979875,
+          "p99": 21.979875,
+          "min": 9.573667,
+          "max": 21.979875,
+          "stdev": 4.4520117196699855
+        }
+      }
+    },
+    "effects": {
+      "suite_ms": {
+        "mean": 142.02306657142856,
+        "median": 144.63771,
+        "p95": 149.82870900000003,
+        "p99": 149.82870900000003,
+        "min": 134.631749,
+        "max": 149.82870900000003,
+        "stdev": 6.070450486726823
+      },
+      "rss_peak_mib": 69.140625,
+      "attribution_ms": {
+        "replay_20": {
+          "mean": 14.681071571428571,
+          "median": 14.340667,
+          "p95": 16.004542,
+          "p99": 16.004542,
+          "min": 13.964333,
+          "max": 16.004542,
+          "stdev": 0.769634958020545
+        },
+        "cause_api": {
+          "mean": 12.272839285714285,
+          "median": 10.509958,
+          "p95": 23.109584,
+          "p99": 23.109584,
+          "min": 9.709125,
+          "max": 23.109584,
+          "stdev": 4.853278662721787
+        }
+      }
+    },
+    "replay": {
+      "suite_ms": {
+        "mean": 162.63938085714287,
+        "median": 162.224958,
+        "p95": 170.394374,
+        "p99": 170.394374,
+        "min": 155.29724900000002,
+        "max": 170.394374,
+        "stdev": 5.026537530967716
+      },
+      "rss_peak_mib": 69.28125,
+      "attribution_ms": {
+        "replay_20": {
+          "mean": 13.789452428571428,
+          "median": 13.621042,
+          "p95": 15.216958,
+          "p99": 15.216958,
+          "min": 13.034458,
+          "max": 15.216958,
+          "stdev": 0.7024115790595655
+        },
+        "cause_api": {
+          "mean": 11.573517714285714,
+          "median": 10.393,
+          "p95": 19.574208,
+          "p99": 19.574208,
+          "min": 9.657833,
+          "max": 19.574208,
+          "stdev": 3.547019125579802
+        }
+      }
+    },
+    "causes": {
+      "suite_ms": {
+        "mean": 169.57888114285714,
+        "median": 162.929707,
+        "p95": 220.92308400000002,
+        "p99": 220.92308400000002,
+        "min": 154.869501,
+        "max": 220.92308400000002,
+        "stdev": 23.119515282792264
+      },
+      "rss_peak_mib": 69.21875,
+      "attribution_ms": {
+        "replay_20": {
+          "mean": 14.678988142857142,
+          "median": 14.432708,
+          "p95": 15.222083,
+          "p99": 15.222083,
+          "min": 14.340167,
+          "max": 15.222083,
+          "stdev": 0.38737767639537024
+        },
+        "cause_api": {
+          "mean": 10.940321285714285,
+          "median": 9.732459,
+          "p95": 19.828083,
+          "p99": 19.828083,
+          "min": 8.915916,
+          "max": 19.828083,
+          "stdev": 3.9459760084064
+        }
+      }
+    },
+    "priority": {
+      "suite_ms": {
+        "mean": 173.69789357142858,
+        "median": 167.057294,
+        "p95": 234.30721000000003,
+        "p99": 234.30721000000003,
+        "min": 156.268294,
+        "max": 234.30721000000003,
+        "stdev": 27.13383793020609
+      },
+      "rss_peak_mib": 69.140625,
+      "attribution_ms": {
+        "replay_20": {
+          "mean": 14.845440428571429,
+          "median": 14.556291,
+          "p95": 16.770209,
+          "p99": 16.770209,
+          "min": 14.072375,
+          "max": 16.770209,
+          "stdev": 0.9158700945173868
+        },
+        "cause_api": {
+          "mean": 13.92285742857143,
+          "median": 9.58375,
+          "p95": 39.68525,
+          "p99": 39.68525,
+          "min": 9.25575,
+          "max": 39.68525,
+          "stdev": 11.364614601330393
+        }
+      }
+    },
+    "no_monitors": {
+      "suite_ms": {
+        "mean": 184.58280314285713,
+        "median": 160.13987600000002,
+        "p95": 330.39854399999996,
+        "p99": 330.39854399999996,
+        "min": 154.97458200000003,
+        "max": 330.39854399999996,
+        "stdev": 64.48159916109034
+      },
+      "rss_peak_mib": 69.546875,
+      "attribution_ms": {
+        "replay_20": {
+          "mean": 15.266125,
+          "median": 15.412,
+          "p95": 15.786958,
+          "p99": 15.786958,
+          "min": 14.470167,
+          "max": 15.786958,
+          "stdev": 0.4501439841565512
+        },
+        "cause_api": {
+          "mean": 12.453875,
+          "median": 11.093792,
+          "p95": 22.101083,
+          "p99": 22.101083,
+          "min": 9.433833,
+          "max": 22.101083,
+          "stdev": 4.316876875389584
+        }
+      }
+    },
+    "syntax_cache": {
+      "suite_ms": {
+        "mean": 162.94160142857143,
+        "median": 159.973959,
+        "p95": 173.79108300000001,
+        "p99": 173.79108300000001,
+        "min": 154.622751,
+        "max": 173.79108300000001,
+        "stdev": 8.05622938399779
+      },
+      "rss_peak_mib": 69.203125,
+      "attribution_ms": {
+        "replay_20": {
+          "mean": 14.988363,
+          "median": 15.209042,
+          "p95": 15.684583,
+          "p99": 15.684583,
+          "min": 14.133458,
+          "max": 15.684583,
+          "stdev": 0.6117601482710903
+        },
+        "cause_api": {
+          "mean": 12.067666714285714,
+          "median": 10.818084,
+          "p95": 19.895208,
+          "p99": 19.895208,
+          "min": 9.935791,
+          "max": 19.895208,
+          "stdev": 3.4980970869108114
+        }
+      }
+    },
+    "priority_final": {
+      "suite_ms": {
+        "mean": 170.46282157142855,
+        "median": 170.453,
+        "p95": 193.98179299999998,
+        "p99": 193.98179299999998,
+        "min": 153.206709,
+        "max": 193.98179299999998,
+        "stdev": 12.67970903867569
+      },
+      "rss_peak_mib": 69.21875,
+      "attribution_ms": {
+        "replay_20": {
+          "mean": 15.379166571428572,
+          "median": 15.240833,
+          "p95": 17.213583,
+          "p99": 17.213583,
+          "min": 13.91725,
+          "max": 17.213583,
+          "stdev": 0.9691030939239399
+        },
+        "cause_api": {
+          "mean": 12.406196285714286,
+          "median": 10.894916,
+          "p95": 22.491042,
+          "p99": 22.491042,
+          "min": 9.269625,
+          "max": 22.491042,
+          "stdev": 4.561731217292061
+        }
+      }
+    },
+    "combined": {
+      "suite_ms": {
+        "mean": 154.2377327142857,
+        "median": 135.539376,
+        "p95": 247.928125,
+        "p99": 247.928125,
+        "min": 132.631833,
+        "max": 247.928125,
+        "stdev": 41.72806798295602
+      },
+      "rss_peak_mib": 69.328125,
+      "attribution_ms": {
+        "replay_20": {
+          "mean": 14.175916857142857,
+          "median": 14.2355,
+          "p95": 15.76475,
+          "p99": 15.76475,
+          "min": 13.099209,
+          "max": 15.76475,
+          "stdev": 0.9329022642603793
+        },
+        "cause_api": {
+          "mean": 11.135243857142857,
+          "median": 9.971292,
+          "p95": 21.117541,
+          "p99": 21.117541,
+          "min": 8.573375,
+          "max": 21.117541,
+          "stdev": 4.46831617880272
+        }
+      }
+    },
+    "instrumented": {
+      "suite_ms": {
+        "mean": 462.15103557142857,
+        "median": 412.79437500000006,
+        "p95": 765.546917,
+        "p99": 765.546917,
+        "min": 384.587874,
+        "max": 765.546917,
+        "stdev": 137.61931313593414
+      },
+      "rss_peak_mib": 70.15625,
+      "attribution_ms": {
+        "replay_20": {
+          "mean": 16.544952428571428,
+          "median": 14.641375,
+          "p95": 28.373125,
+          "p99": 28.373125,
+          "min": 13.965334,
+          "max": 28.373125,
+          "stdev": 5.226574515834722
+        },
+        "cause_api": {
+          "mean": 11.839077428571429,
+          "median": 10.333125,
+          "p95": 20.87525,
+          "p99": 20.87525,
+          "min": 9.796542,
+          "max": 20.87525,
+          "stdev": 3.99654892972011
+        }
+      }
+    }
+  }
+}

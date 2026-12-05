@@ -1,0 +1,17 @@
++ P=$E2_HARNESS/venv/bin/python
++ R='$WORKSPACE'
++++ dirname $E2/commands/reviewed.sh
+++ cd $E2/commands/..
+++ pwd -P
++ D=$E2
++ export PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
++ PYTHONDONTWRITEBYTECODE=1
++ PYTHONHASHSEED=0
++ cd $E2/supplement
++ $E2_HARNESS/venv/bin/python -B -
++ ps -o rss= -p 96997
+  2048
++ $E2_HARNESS/venv/bin/python -B $E2/supplement/reviewed-only/scripts/collect.py --repo '$WORKSPACE' --python $E2_HARNESS/venv/bin/python
+Prediction freeze 112d847add2d23d0d69984501421b94db641ed4313ef68875bcb809ffc8508db
++ /opt/homebrew/bin/python3 -B $E2/supplement/reviewed-only/scripts/assess.py
+Coverage and protected paths {'legal_opportunities': 304, 'states': 160, 'printed_live_units': 96, 'added_live_units': 76, 'covered_union': 172, 'eligible_target_units': 96, 'target_contract_present': 10, 'target_eligible_but_uncovered': 20} Counter({'paths': 19, 'passed': 19})

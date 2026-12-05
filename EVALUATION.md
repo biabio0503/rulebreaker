@@ -427,3 +427,7 @@ E0의 506회는 `ceb8405`의 기존 실측이다. 이번에는 기준선 manifes
 ## 2026-12-05 Phase 1–3 고정 제품 통합 평가
 
 세 독립 채택판과 순차 통합 커밋을 대조했다. 같은 호스트의 기준선, Phase 1+2, 최초 전체 후보와 최종 제품에서 E0를 각각 506회 다시 실행했다. 최종판 `b307b88`은 정상 확정 오탐 0/170, 원시 재생 164/164, 정확 원인 31/98을 기록했다. 원래 E1의 추론 추가 적중은 0개, 별도 보충 시험은 4/4, 고정 커버리지 의무는 16/16이었다. 공식 B 게이트를 보류하고 세 신규 게임을 봉인했다. [원시 예측·채점](docs/optimization/2026-12-05/integration/phase1-3/final/) · [비교 조건과 비용](docs/optimization/2026-12-05/integration/phase1-3/PERFORMANCE_COMPARISON.md) · [공식 게이트](docs/optimization/2026-12-05/integration/phase1-3/INTEGRATION_DECISION.md)
+
+## 2026-12-05 · Phase 7 통합판 재평가
+
+기준선 `885dd6f`, 첫 후보 `38fb9d3`, 최종 제품 `4bbfde0`를 고정 예산에서 비교했다. 최종 공개 E0 506회 두 번을 실행해 각 탐지 98/336, 경고 정밀도 111/154, 정확 원인 31/98, 정상 확정 오탐 0/170, 엄격 재생 164/164를 확인했다. 신규 경계 회귀는 기준선 3/10에서 최종 10/10으로 개선됐다. 타임아웃 0/506, 불완전 탐색 31/506이었다. E1·E2와 자원·그래프·원인 채점을 재실행했고, 다른 순서로 측정한 공개 개발 81쌍의 시간 차이 중앙값은 −0.10ms였다. [정확성·비용과 한계](docs/optimization/2026-12-05/phase7/REPORT.md) · [계측 원자료](docs/optimization/2026-12-05/phase7/measurement-summary.json) · [재현](docs/optimization/2026-12-05/phase7/REPRODUCE.md)

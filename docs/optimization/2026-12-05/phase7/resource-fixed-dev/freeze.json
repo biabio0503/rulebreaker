@@ -1,0 +1,47 @@
+{
+  "bounds": {
+    "depth": 24,
+    "states": 12000,
+    "transitions": 1000000,
+    "seconds": 3
+  },
+  "workers": 1,
+  "panel": "fixed-dev",
+  "arms": [
+    "exchange"
+  ],
+  "source_sha256": {
+    "m3174ca": "9f0fe6a5ed06a5d43b5678ca3b9fec839dd9f9d15d77287b1188c254c3f33ccb",
+    "m401eb6": "5e1fca8121e7cf368109d0e64399a446b4ea8a78adcb67e3beed1498047e56ef",
+    "m742c80": "d35d6ecbac17d7662894707d8a569b6657438042fcfdd48f52142dab6fda68f2",
+    "m9e27bd": "c35f02897d37840d4f5dd5d4b32d4a44b9c37baa652dff970695dd0f0082f441"
+  },
+  "tools": {
+    "docs/optimization/2026-12-05/experiments/RESOURCE-04/PROTOCOL.md": "8a007d2fc114ae024717e8c57218e51ca2247bb442483ff7d51bda0f1e5d65a9",
+    "docs/optimization/2026-12-05/experiments/RESOURCE-04/worker.py": "46cb1415d0b59e2b4a5415cc9fafd2ba3f0fdb9e10a6367c967320061ffacf62",
+    "benchmarks/v2/worker.py": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+    "docs/optimization/2026-12-05/experiments/RESOURCE-04/capture.py": "b300ee576c0788d8aed18adc0a22f4c5f3292d1f02ad474f5e6eef934252e787",
+    "docs/optimization/2026-12-05/experiments/RESOURCE-04/panel.py": "1ec2ec204214e18de1fb873974550ed310f3f483f653abde81741b93769ebed3",
+    "docs/optimization/2026-12-05/experiments/RESOURCE-04/grade.py": "a6f609ead982d48c81481db17c3c97fbcdea284aa62b0b901d75650ee5a26203",
+    "benchmarks/worker.py": "a75de8de9f07f4ac3575e907b6c2be429eb24e5962f03b5d33b2adc0293375dc",
+    "benchmarks/oracle.py": "1eda914cb8a61ed833a125b76a3f835f37fb5f79c82cffc35f1881c126520835",
+    "benchmarks/v2/adjudicate.py": "46aeedca6d4ed978ee9202fff1c239fac7dcc35f97d37a06eca5689958a083f2",
+    "benchmarks/v2/evidence.py": "02b4c4a9b0809e2cabe06d45c313bceba668a37c71760e26dc8b8a5ccdef53ab",
+    "docs/optimization/2026-12-05/experiments/SYM-02/e1/collect_e1.py": "eea95c60cab255b9b0e59eb93689069d8e43ac9b5640e7b8d9336fa2c2483035"
+  },
+  "first": {
+    "commit": "ceb8405877ae39b192921b6b7aea9639fe29e25b",
+    "backend_sha256": "0ef639d2fa5bb23fb29ed1a5496ee56a492e4786edc7d5416b825fe262a58cde"
+  },
+  "integrated": {
+    "commit": "b307b887888289d9ab9362a57ac18e11200e1801",
+    "backend_sha256": "adf682e5ac9dfef595fb55132f5997002f1c5d4bb9cfd32bbfe83461c17d88ba"
+  },
+  "candidate": {
+    "commit": "4bbfde0918db78176fc114560d67d8b18fc48dd4",
+    "backend_sha256": "f2f77182f3dcab0d5c4f14c7538ec90e7990b4df24625d96c1f8cb4374a83c23"
+  },
+  "raw_sha256": "f2c9b4db6fb5bc0cf4a2d9d4c53328c8fb4ac2251a924d848bf39f1cb810b729",
+  "rows": 4,
+  "wall_seconds": 0.6457060420070775
+}

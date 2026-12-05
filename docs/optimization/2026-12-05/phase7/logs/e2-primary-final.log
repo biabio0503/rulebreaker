@@ -1,0 +1,16 @@
++ P=$E2_HARNESS/venv/bin/python
++ R='$WORKSPACE'
++ REV=4bbfde0918db78176fc114560d67d8b18fc48dd4
++++ dirname $E2/commands/primary.sh
+++ cd $E2/commands/..
+++ pwd -P
++ D=$E2
++ export PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
++ PYTHONDONTWRITEBYTECODE=1
++ PYTHONHASHSEED=0
++ $E2_HARNESS/venv/bin/python -B $E2/synthetic/synthetic_v1.py collect --repo '$WORKSPACE' --revision 4bbfde0918db78176fc114560d67d8b18fc48dd4 --out $E2/synthetic/e2
++ $E2_HARNESS/venv/bin/python -B $E2/synthetic/synthetic_v1.py grade --repo '$WORKSPACE' --revision 4bbfde0918db78176fc114560d67d8b18fc48dd4 --out $E2/synthetic/e2
++ $E2_HARNESS/venv/bin/python -B $E2/synthetic/review_rules.py --repo '$WORKSPACE' --revision 4bbfde0918db78176fc114560d67d8b18fc48dd4 --out $E2/synthetic/review
++ $E2_HARNESS/venv/bin/python -B $E2/supplement/scripts/run.py --repo '$WORKSPACE' --python $E2_HARNESS/venv/bin/python --candidate 4bbfde0918db78176fc114560d67d8b18fc48dd4
+Prediction freeze 6ef41291b0ad4c82e2357c6e4d76cc5d8b17f1cd7cf7bae1c425eeb2ae949094
++ /opt/homebrew/bin/python3 -B $E2/supplement/scripts/scorer.py

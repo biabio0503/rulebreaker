@@ -1,0 +1,89 @@
+{
+  "e1-dev": {
+    "rows": 12,
+    "matching": 12,
+    "differences": []
+  },
+  "graph-dev": {
+    "rows": 7,
+    "matching": 7,
+    "differences": []
+  },
+  "symmetry-dev-off.json": {
+    "family_accuracy_same": true,
+    "risk_counts_same": true,
+    "replay_same": true
+  },
+  "symmetry-dev-dependency.json": {
+    "family_accuracy_same": true,
+    "risk_counts_same": true,
+    "replay_same": true
+  },
+  "e1-validation": {
+    "rows": 12,
+    "matching": 12,
+    "differences": []
+  },
+  "graph-validation": {
+    "rows": 7,
+    "matching": 7,
+    "differences": []
+  },
+  "symmetry-test-off.json": {
+    "family_accuracy_same": true,
+    "risk_counts_same": true,
+    "replay_same": true
+  },
+  "symmetry-test-dependency.json": {
+    "family_accuracy_same": true,
+    "risk_counts_same": true,
+    "replay_same": true
+  },
+  "resource-dev": {
+    "rows": 19,
+    "matching": 19,
+    "differences": []
+  },
+  "resource-validation": {
+    "rows": 19,
+    "matching": 19,
+    "differences": []
+  },
+  "resource-fixed-dev": {
+    "rows": 4,
+    "matching": 4,
+    "differences": []
+  },
+  "resource-fixed-validation": {
+    "rows": 4,
+    "matching": 4,
+    "differences": []
+  },
+  "resource-public-dev": {
+    "rows": 97,
+    "matching": 97,
+    "differences": []
+  },
+  "coverage.json": {
+    "same": true
+  },
+  "coverage-frozen.json": {
+    "same": true
+  },
+  "cause": {
+    "counts": {
+      "detected": 16,
+      "independent_replay": 16,
+      "exact_frozen_witness": 16,
+      "candidate_covers_expected_locations": 16,
+      "strict_exact": 16,
+      "within_frozen_path_family_exact": 16,
+      "source_qualified": 16,
+      "reported_sets_have_independent_evidence": 16,
+      "independent_exact": 16,
+      "reported": 16
+    },
+    "denominator": 16,
+    "counts_same": true
+  }
+}

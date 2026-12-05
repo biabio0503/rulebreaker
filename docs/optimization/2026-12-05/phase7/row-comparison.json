@@ -1,0 +1,219 @@
+{
+  "contracts": {
+    "v1-dev": {
+      "corpus_sha256": "32f84a688cfd4be08cd98653f301e7ca2408a7983c9bba7b279edf93573adbbe",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      }
+    },
+    "v1-validation": {
+      "corpus_sha256": "ef23b11e9d269fbb64e022f0cc15beb9a2ecd1134c3d6bb286c19de761323c09",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      }
+    },
+    "v1-final": {
+      "corpus_sha256": "4efc5b68a38a73bfd14cb4160e41294fa97d98ece4f5b2594d482cdaa5ff0463",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      }
+    },
+    "v1-first-final": {
+      "corpus_sha256": "939da4e97214cd3a1f4358ee5c30356ac9323f8951c9d95770091da8b52ecb54",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      }
+    },
+    "v1-archive-validation": {
+      "corpus_sha256": "fb1322f3ac2af4b48f7e61b4027ef49a4a50770d4b72baad4c0864ce78a33e0f",
+      "limits": {
+        "depth": 8,
+        "max_states": 12000,
+        "timeout_s": 3,
+        "max_candidates": 16,
+        "patch_s": 3
+      }
+    },
+    "crosswalk-dev": {
+      "input_sha256": "b34de3cdccf4a3fcfdc10639b644f2c99931829ae4257f7bf517dbc77b150838",
+      "contract_sha256": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+      "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "count": 180,
+      "workers": 1,
+      "repair_requested": false
+    },
+    "crosswalk-validation": {
+      "input_sha256": "e5006eb365d8b6330cdd5572e179739c2d21239ac81c4c911014d1e364c06ae9",
+      "contract_sha256": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+      "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "count": 60,
+      "workers": 1,
+      "repair_requested": false
+    },
+    "crosswalk-final": {
+      "input_sha256": "473beaa778d673e3fdcf62720f587019ea7baaacdf83d3c1216326598d12e13b",
+      "contract_sha256": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+      "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "count": 60,
+      "workers": 1,
+      "repair_requested": false
+    },
+    "v2-dev": {
+      "input_sha256": "616dbc48b573ab1bb5564c1ad9fae7c2ba891d535d2d49ad6e5944bcead64eed",
+      "contract_sha256": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+      "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "count": 14,
+      "workers": 1,
+      "repair_requested": false
+    },
+    "v2-validation": {
+      "input_sha256": "67b7451f9fbda3a74ed6e33d36fd8d8f586455b5f2c4600122f6d02e0a9258ea",
+      "contract_sha256": "8e4f5a752b882a5b6c62c564f6de549bab9bada9ed2a623bd905f4356523a83a",
+      "worker_sha256": "ff75198573b5fbae00b2ed0178d8462fec7f5e7022c46a9a1630fe710a4976f3",
+      "eligibility_sha256": "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac",
+      "count": 10,
+      "workers": 1,
+      "repair_requested": false
+    }
+  },
+  "comparisons": {
+    "audited": {
+      "rows": 506,
+      "old_hits": 98,
+      "hits_lost": 0,
+      "hits_gained": 0,
+      "cause_lost": 0,
+      "cause_gained": 0,
+      "witness_changed": 0,
+      "prediction_changed": 0,
+      "grade_changed": 0,
+      "coverage_compared": 162,
+      "coverage_changed": 0,
+      "slower_2x_and_50ms": 8
+    },
+    "baseline_rerun": {
+      "rows": 506,
+      "old_hits": 98,
+      "hits_lost": 0,
+      "hits_gained": 0,
+      "cause_lost": 0,
+      "cause_gained": 0,
+      "witness_changed": 0,
+      "prediction_changed": 0,
+      "grade_changed": 0,
+      "coverage_compared": 162,
+      "coverage_changed": 0,
+      "slower_2x_and_50ms": 7
+    },
+    "candidate_repeat": {
+      "rows": 506,
+      "old_hits": 98,
+      "hits_lost": 0,
+      "hits_gained": 0,
+      "cause_lost": 0,
+      "cause_gained": 0,
+      "witness_changed": 0,
+      "prediction_changed": 0,
+      "grade_changed": 0,
+      "coverage_compared": 162,
+      "coverage_changed": 0,
+      "slower_2x_and_50ms": 5
+    }
+  },
+  "extents": {
+    "V1": {
+      "complete": 182
+    },
+    "B": {
+      "exhaustive": 146,
+      "partial": 16
+    },
+    "A": {
+      "exhaustive": 147,
+      "partial": 15
+    }
+  },
+  "per_panel_cost": {
+    "v1-dev": {
+      "audited": 8.25,
+      "baseline_rerun": 8.887,
+      "candidate_repeat": 8.265,
+      "final": 8.5565
+    },
+    "v1-validation": {
+      "audited": 9.333,
+      "baseline_rerun": 9.5245,
+      "candidate_repeat": 12.9845,
+      "final": 9.657
+    },
+    "v1-final": {
+      "audited": 22.840500000000002,
+      "baseline_rerun": 26.8215,
+      "candidate_repeat": 31.0135,
+      "final": 28.6025
+    },
+    "v1-first-final": {
+      "audited": 22.991500000000002,
+      "baseline_rerun": 24.186999999999998,
+      "candidate_repeat": 23.7425,
+      "final": 26.244500000000002
+    },
+    "v1-archive-validation": {
+      "audited": 9.0695,
+      "baseline_rerun": 9.418,
+      "candidate_repeat": 10.975999999999999,
+      "final": 10.697
+    },
+    "crosswalk-dev": {
+      "audited": 104.7995,
+      "baseline_rerun": 109.173,
+      "candidate_repeat": 135.284,
+      "final": 130.96
+    },
+    "crosswalk-validation": {
+      "audited": 102.28,
+      "baseline_rerun": 106.66499999999999,
+      "candidate_repeat": 114.3495,
+      "final": 113.8455
+    },
+    "crosswalk-final": {
+      "audited": 124.423,
+      "baseline_rerun": 143.26600000000002,
+      "candidate_repeat": 123.16149999999999,
+      "final": 139.05700000000002
+    },
+    "v2-dev": {
+      "audited": 96.965,
+      "baseline_rerun": 98.0695,
+      "candidate_repeat": 108.18299999999999,
+      "final": 108.8
+    },
+    "v2-validation": {
+      "audited": 97.756,
+      "baseline_rerun": 100.8295,
+      "candidate_repeat": 99.408,
+      "final": 105.6995
+    }
+  },
+  "protocol_fingerprint": "3c5f73da245e3eeceddbadb8f72b8f61dd22cc1a86f6829d876845614cadb601"
+}

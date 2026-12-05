@@ -1,0 +1,16 @@
++ P=$E2_HARNESS/venv/bin/python
++ R='$WORKSPACE'
++ REV=4bbfde0918db78176fc114560d67d8b18fc48dd4
++++ dirname $FIRST_E2/commands/primary.sh
+++ cd $FIRST_E2/commands/..
+++ pwd -P
++ D=$FIRST_E2
++ export PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
++ PYTHONDONTWRITEBYTECODE=1
++ PYTHONHASHSEED=0
++ $E2_HARNESS/venv/bin/python -B $FIRST_E2/synthetic/synthetic_v1.py collect --repo '$WORKSPACE' --revision 4bbfde0918db78176fc114560d67d8b18fc48dd4 --out $FIRST_E2/synthetic/e2
++ $E2_HARNESS/venv/bin/python -B $FIRST_E2/synthetic/synthetic_v1.py grade --repo '$WORKSPACE' --revision 4bbfde0918db78176fc114560d67d8b18fc48dd4 --out $FIRST_E2/synthetic/e2
++ $E2_HARNESS/venv/bin/python -B $FIRST_E2/synthetic/review_rules.py --repo '$WORKSPACE' --revision 4bbfde0918db78176fc114560d67d8b18fc48dd4 --out $FIRST_E2/synthetic/review
++ $E2_HARNESS/venv/bin/python -B $FIRST_E2/supplement/scripts/run.py --repo '$WORKSPACE' --python $E2_HARNESS/venv/bin/python --candidate 4bbfde0918db78176fc114560d67d8b18fc48dd4
+Prediction freeze b237ca3f160eb089100da777ac16a1526a19848ec8fe379a38dfd71d7d441170
++ /opt/homebrew/bin/python3 -B $FIRST_E2/supplement/scripts/scorer.py

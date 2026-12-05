@@ -43,3 +43,7 @@ PY
 ### COVERAGE-03 · 계약 커버리지
 
 [개발용 전수표·채택 조건](experiments/COVERAGE-03/PROTOCOL.md)과 [동결 해시](experiments/COVERAGE-03/protocol.sha256)에 정적·동적·통합 비교 및 기존 공식 506회 보존 기준을 등록했다.
+
+## Phase 7 · 결함 귀속, 정밀도 및 탐색 효율
+
+기준선 `885dd6f`에서 단독 가설과 통합 후보를 반복 측정하고 `4bbfde0`을 제품 후보로 채택했다. 공개 정확도와 신규 기능 평가의 판정을 보존했다. 구문 캐시와 추정 반례 일괄 지연은 기각했다. [사전등록](phase7/PROTOCOL.md) · [채택·기각·실측 보고서](phase7/REPORT.md) · [개발 귀속 진단](phase7/ATTRIBUTION.md)

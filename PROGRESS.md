@@ -311,3 +311,7 @@ Ubuntu의 예제 전환 회귀를 실제 요청 지연으로 재현해 고쳤다
 ## 2026-12-05 · Phase 3 설계 계약 커버리지
 
 Phase 0에서 분기한 전용 브랜치의 제품 `b2bd696`에서 B 분석·API·CLI·Studio에 계약 커버리지를 연결했다. 공식 채점 506/506 일치, 기존 B 적중 28/107을 보존했다. [구현 접점과 통합 시 확인 사항](docs/optimization/2026-12-05/experiments/COVERAGE-03/PHASE_3_INTEGRATION.md) · [독립 전수표와 비용](docs/optimization/2026-12-05/experiments/COVERAGE-03/RESULTS.md)
+
+## 2026-12-05 · Phase 7 귀속과 탐색 효율
+
+전용 브랜치 `feature/phase7-precision`의 제품 `4bbfde0`에 실제 행동 인자별 최초 위반, 독립 그래프 검산, 마감 시 보호 증거 및 명시 반례 보존을 채택했다. 엔진 효과 기록과 재생의 중복 실행을 줄였다. 기준선과 최종 506행의 결과가 일치하고 독립 재생은 164/164다. 선택 분석 개발 중앙값은 163.54→135.54ms, 공개 E0 중앙값은 103.43→108.87·107.67ms였다. 기존 교차평가 정밀도·탐지 게이트는 미달이며 신규 게임 3개는 봉인 상태다. 새 제품 회귀는 `tests/test_phase7_precision.py`, 평가·비교·재현 자료는 아래 보고서에 있다. [채택 결과](docs/optimization/2026-12-05/phase7/REPORT.md)

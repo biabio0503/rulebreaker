@@ -1,0 +1,37 @@
+{
+  "885dd6f": {
+    "exit": 1,
+    "summary": "7 failed, 3 passed, 1 warning in 0.11s",
+    "failures": [
+      "test_permission_attribution_keeps_final_grounding[ownership]",
+      "test_permission_attribution_keeps_final_grounding[precondition]",
+      "test_forged_absence_certificate_cannot_supply_cause_sites",
+      "test_inferred_evidence_limit_preserves_later_explicit_witness",
+      "test_old_grounding_marker_requires_a_matching_archived_receipt",
+      "test_clock_expiring_during_inferred_attachment_keeps_same_edge_explicit",
+      "test_independent_writers_keep_unique_keys_after_risk_storage_reclamation"
+    ]
+  },
+  "ca6194e": {
+    "exit": 1,
+    "summary": "3 failed, 7 passed, 1 warning in 0.12s",
+    "failures": [
+      "test_size_and_clock_limits_preserve_only_secured_evidence",
+      "test_old_grounding_marker_requires_a_matching_archived_receipt",
+      "test_clock_expiring_during_inferred_attachment_keeps_same_edge_explicit"
+    ]
+  },
+  "38fb9d3": {
+    "exit": 1,
+    "summary": "2 failed, 8 passed, 1 warning in 0.12s",
+    "failures": [
+      "test_clock_expiring_during_inferred_attachment_keeps_same_edge_explicit",
+      "test_independent_writers_keep_unique_keys_after_risk_storage_reclamation"
+    ]
+  },
+  "4bbfde0": {
+    "exit": 0,
+    "summary": "10 passed, 1 warning in 0.12s",
+    "failures": []
+  }
+}

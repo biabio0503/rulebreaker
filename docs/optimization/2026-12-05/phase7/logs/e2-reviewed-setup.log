@@ -1,0 +1,24 @@
++ P=$E2_HARNESS/venv/bin/python
++ R='$WORKSPACE'
++++ dirname $FIRST_E2/commands/reviewed.sh
+++ cd $FIRST_E2/commands/..
+++ pwd -P
++ D=$FIRST_E2
++ export PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
++ PYTHONDONTWRITEBYTECODE=1
++ PYTHONHASHSEED=0
++ cd $FIRST_E2/supplement
++ $E2_HARNESS/venv/bin/python -B -
++ ps -o rss= -p 87297
+  2048
++ $E2_HARNESS/venv/bin/python -B $FIRST_E2/supplement/reviewed-only/scripts/collect.py --repo '$WORKSPACE' --python $E2_HARNESS/venv/bin/python
+Traceback (most recent call last):
+  File "$FIRST_E2/supplement/reviewed-only/scripts/collect.py", line 136, in <module>
+    main()
+  File "$FIRST_E2/supplement/reviewed-only/scripts/collect.py", line 68, in main
+    if list(RAW.iterdir()):
+       ^^^^^^^^^^^^^^^^^^^
+  File "$HOME/Documents/ChatGPT/오소소 텀프/rulebreaker/.python-interpreters/cpython-3.11.18-macos-aarch64-none/lib/python3.11/pathlib.py", line 931, in iterdir
+    for name in os.listdir(self):
+                ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '$FIRST_E2/supplement/reviewed-only/raw'

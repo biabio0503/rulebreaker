@@ -1,0 +1,56 @@
+{
+  "exchange": {
+    "available": 19,
+    "warnings": 9,
+    "replayed": 9,
+    "hit_warnings": 8,
+    "relations": 19,
+    "correct_relations": 19,
+    "duplicate_relations": 0,
+    "confirmed": 0,
+    "other_risk": 0,
+    "models": 19,
+    "positive": 8,
+    "targets": 9,
+    "hits": 8,
+    "all_targets": 7,
+    "exact_cause_models": 7,
+    "exact_cause_targets": 8,
+    "normal_models": 11,
+    "normal_warned": 1,
+    "symmetry_same_resource_observation": null,
+    "normal_warned_upper": 1,
+    "symmetry_same_target_edge": null,
+    "new_vs_prior_even_if_any_warning_on_same_edge": null,
+    "warnings_per_model": {
+      "n": 19,
+      "median": 0,
+      "p95": 2,
+      "max": 2
+    },
+    "elapsed_ms": {
+      "n": 19,
+      "median": 163.6653750028927,
+      "p95": 322.76750000892207,
+      "max": 322.76750000892207
+    },
+    "process_wall_ms": {
+      "n": 19,
+      "median": 195.9178340039216,
+      "p95": 355.7880829903297,
+      "max": 355.7880829903297
+    },
+    "rss_mib": {
+      "n": 19,
+      "median": 40.640625,
+      "p95": 41.84375,
+      "max": 41.84375
+    },
+    "reasons": {
+      "no_explicit_safety_or_progress_obligation": 6,
+      "depth_limit": 10,
+      "reachable_state_space_exhausted": 2,
+      "unexercised_property": 1
+    }
+  }
+}
