@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import type { RuleModel } from "../api/client";
+import { DraftRegistration, usePendingInput } from "./formDrafts";
 import RuleExpression, { expressionSymbols } from "./RuleExpression";
 
 type Expression = string | number | boolean;
@@ -14,6 +15,12 @@ export function PlayerTarget({ model, index, onChange }: Props) {
   const action = model.actions[index]!;
   const [name, setName] = useState("target");
   const [otherOnly, setOtherOnly] = useState(false);
+  const [accepted, setAccepted] = useState({ name, otherOnly });
+  usePendingInput(
+    name !== accepted.name || otherOnly !== accepted.otherOnly
+      ? "행동·효과에서 플레이어 대상을 추가하거나 입력을 취소해 주세요."
+      : null,
+  );
   const symbols = expressionSymbols(model, action.params);
   const shadowed =
     Object.hasOwn(model.state, "active_player") ||
@@ -47,6 +54,7 @@ export function PlayerTarget({ model, index, onChange }: Props) {
     if (otherOnly)
       chosen.guard = combinedGuard(chosen.guard, name + " != active_player");
     onChange(updated);
+    setAccepted({ name, otherOnly });
   }
   return (
     <fieldset>
@@ -93,8 +101,16 @@ export function TargetBindings({
   const [role, setRole] = useState("");
   const names = Object.keys(action.params ?? {});
   const [param, setParam] = useState("");
+  const [acceptedParam, setAcceptedParam] = useState("");
   const selected = names.includes(param) ? param : names[0];
   const bindings = action.target_bindings;
+  usePendingInput(
+    bindings != null &&
+      (role !== "" ||
+        selected !== (names.includes(acceptedParam) ? acceptedParam : names[0]))
+      ? "행동·효과에서 대상 역할을 추가하거나 입력을 취소해 주세요."
+      : null,
+  );
   return (
     <fieldset>
       <legend>행동의 대상 역할</legend>
@@ -102,7 +118,12 @@ export function TargetBindings({
         <input
           type="checkbox"
           checked={bindings != null}
-          onChange={(e) => update(e.target.checked ? {} : undefined)}
+          onChange={(e) => {
+            update(e.target.checked ? {} : undefined);
+            setRole("");
+            setParam("");
+            setAcceptedParam("");
+          }}
         />
         대상 역할 명시
       </label>
@@ -162,6 +183,7 @@ export function TargetBindings({
                 if (selected) {
                   update({ ...bindings, [role]: selected });
                   setRole("");
+                  setAcceptedParam(selected);
                 }
               }}
             >
@@ -181,6 +203,23 @@ export function ActionLimit({ model, index, onChange }: Props) {
   const [reset, setReset] = useState("");
   const [exempt, setExempt] = useState<Expression>(false);
   const [created, setCreated] = useState("");
+  const applied = !!created && Object.hasOwn(model.state, created);
+  const settings = JSON.stringify([scope, limit, reset, exempt]);
+  const [accepted, setAccepted] = useState(settings);
+  const [pendingCondition, setPendingCondition] = useState<string | null>(null);
+  // The exception builder has its own apply step before the limit can be generated.
+  const registerCondition = useCallback(
+    (_id: string, message: string | null) => {
+      setPendingCondition(message);
+    },
+    [],
+  );
+  usePendingInput(
+    pendingCondition ??
+      (settings !== accepted
+        ? "행동·효과에서 횟수 제한을 추가하거나 입력을 취소해 주세요."
+        : null),
+  );
   const reserved = new Set([
     ...Object.keys(model.state),
     ...Object.keys(model.contribution),
@@ -200,7 +239,8 @@ export function ActionLimit({ model, index, onChange }: Props) {
         resetAction.id !== action.id &&
         resetAction.effects.length < 64)) &&
     !!String(exempt).trim() &&
-    !(created && Object.hasOwn(model.state, created));
+    !applied &&
+    !pendingCondition;
   function add() {
     if (!available) return;
     const stem = "count_" + action.id.slice(0, 48);
@@ -234,6 +274,7 @@ export function ActionLimit({ model, index, onChange }: Props) {
         .effects.push({ set: counter, value: 0, if: true });
     onChange(edited);
     setCreated(counter);
+    setAccepted(settings);
   }
   return (
     <details className="source-compare">
@@ -242,52 +283,56 @@ export function ActionLimit({ model, index, onChange }: Props) {
         허용된 행동을 세는 상태 변수와 실행 조건을 추가합니다. 면제된 행동은
         횟수를 소모하지 않습니다.
       </p>
-      <div className="form-row">
-        <label>
-          횟수 기준
-          <select
-            value={scope}
-            onChange={(e) => setScope(e.target.value as typeof scope)}
-          >
-            <option value="actor">참여자별</option>
-            <option value="shared">전체 공유</option>
-          </select>
-        </label>
-        <label>
-          허용 횟수
-          <input
-            type="number"
-            min="1"
-            max="2147483647"
-            value={limit}
-            onChange={(e) => setLimit(e.target.value)}
+      <fieldset disabled={applied} style={{ display: "contents" }}>
+        <div className="form-row">
+          <label>
+            횟수 기준
+            <select
+              value={scope}
+              onChange={(e) => setScope(e.target.value as typeof scope)}
+            >
+              <option value="actor">참여자별</option>
+              <option value="shared">전체 공유</option>
+            </select>
+          </label>
+          <label>
+            허용 횟수
+            <input
+              type="number"
+              min="1"
+              max="2147483647"
+              value={limit}
+              onChange={(e) => setLimit(e.target.value)}
+            />
+          </label>
+          <label>
+            다시 사용할 수 있게 하는 행동
+            <select value={reset} onChange={(e) => setReset(e.target.value)}>
+              <option value="">없음</option>
+              {model.actions
+                .filter((a) => a.id !== action.id)
+                .map((a) => (
+                  <option key={a.id}>{a.id}</option>
+                ))}
+            </select>
+          </label>
+        </div>
+        {scope === "actor" && reset && (
+          <p>초기화 행동을 실행한 참여자의 횟수를 되돌립니다.</p>
+        )}
+        <DraftRegistration.Provider value={registerCondition}>
+          <RuleExpression
+            label="횟수 제한을 면제할 때"
+            value={exempt}
+            symbols={expressionSymbols(model, action.params)}
+            onChange={setExempt}
           />
-        </label>
-        <label>
-          다시 사용할 수 있게 하는 행동
-          <select value={reset} onChange={(e) => setReset(e.target.value)}>
-            <option value="">없음</option>
-            {model.actions
-              .filter((a) => a.id !== action.id)
-              .map((a) => (
-                <option key={a.id}>{a.id}</option>
-              ))}
-          </select>
-        </label>
-      </div>
-      {scope === "actor" && reset && (
-        <p>초기화 행동을 실행한 참여자의 횟수를 되돌립니다.</p>
-      )}
-      <RuleExpression
-        label="횟수 제한을 면제할 때"
-        value={exempt}
-        symbols={expressionSymbols(model, action.params)}
-        onChange={setExempt}
-      />
-      <button disabled={!available} onClick={add}>
-        실행 규칙에 횟수 제한 추가
-      </button>
-      {created && Object.hasOwn(model.state, created) && (
+        </DraftRegistration.Provider>
+        <button disabled={!available} onClick={add}>
+          실행 규칙에 횟수 제한 추가
+        </button>
+      </fieldset>
+      {applied && (
         <p>
           횟수 변수 <code>{created}</code>와 연결된 조건·효과를 추가했습니다.
         </p>

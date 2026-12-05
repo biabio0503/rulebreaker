@@ -1,5 +1,13 @@
+import { createPortal } from "react-dom";
+import { ApiError } from "../api/transport";
+import {
+  RuleProblem,
+  DraftNumber,
+  mayLeaveDraft,
+  usePendingInput,
+} from "./formDrafts";
 import type { ItemPath } from "../formYaml";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useId, useRef, useState } from "react";
 import type { RuleModel, Schemas } from "../api/client";
 
 import RuleExpression, { expressionSymbols } from "./RuleExpression";
@@ -24,11 +32,19 @@ function Line({
   onChange: (s: string) => void;
   numeric?: boolean;
 }) {
+  if (numeric)
+    return (
+      <DraftNumber
+        label={label}
+        value={Number(value)}
+        onChange={(n) => onChange(String(n))}
+      />
+    );
   return (
     <label className="field">
       <span>{label}</span>
       <input
-        type={numeric ? "number" : "text"}
+        type="text"
         value={String(value)}
         onChange={(e) => onChange(e.target.value)}
       />
@@ -151,6 +167,9 @@ function NameAdd({
   add: (v: string) => void;
 }) {
   const [name, set] = useState("");
+  usePendingInput(
+    name ? title + " 이름을 추가하거나 입력을 지워 주세요." : null,
+  );
   return (
     <div className="add-field">
       <input
@@ -224,9 +243,13 @@ export default function RuleForm({
   model,
   onChange,
   focusPath,
+  pendingHint,
+  issue,
 }: {
   model: RuleModel;
   focusPath?: (string | number)[] | null;
+  pendingHint?: string;
+  issue?: ApiError | null;
   onChange: (v: RuleModel, removed?: ItemPath) => void;
 }) {
   const tabs: Record<string, string> = {
@@ -269,6 +292,39 @@ export default function RuleForm({
       ? focusPath[1]
       : 0,
   );
+  const [issueGroup, setIssueGroup] = useState<HTMLElement | null>(null);
+  const issueId = useId();
+  useLayoutEffect(() => {
+    const nodes = Array.from(
+      root.current?.querySelectorAll<HTMLElement>("[data-model-path]") ?? [],
+    );
+    let group: HTMLElement | undefined;
+    if (issue) {
+      for (let n = issue.path.length; n > 0 && !group; n--) {
+        group = nodes.find(
+          (el) =>
+            el.dataset.modelPath === JSON.stringify(issue.path.slice(0, n)),
+        );
+      }
+    }
+    setIssueGroup(group ?? null);
+    if (!group || !issue) return;
+    const controls = group.querySelectorAll<HTMLElement>(
+      "input, textarea, select",
+    );
+    const input = controls.length === 1 ? controls[0] : null;
+    input?.setAttribute("aria-invalid", "true");
+    input?.setAttribute("aria-describedby", issueId);
+    return () => {
+      input?.removeAttribute("aria-invalid");
+      input?.removeAttribute("aria-describedby");
+    };
+  }, [issue, issueId, tab, active, model]);
+  const problem = issue ? (
+    <div id={issueId}>
+      <RuleProblem error={issue} />
+    </div>
+  ) : null;
   const edit = (fn: (m: RuleModel) => void, removed?: ItemPath) => {
     const draft = structuredClone(model);
     fn(draft);
@@ -301,32 +357,39 @@ export default function RuleForm({
           <button
             className={t === tab ? "chosen" : ""}
             key={t}
-            onClick={() => setTab(t)}
+            onClick={() => {
+              if (t !== tab && mayLeaveDraft(pendingHint)) setTab(t);
+            }}
           >
             {t}
           </button>
         ))}
       </div>
+      {problem && (issueGroup ? createPortal(problem, issueGroup) : problem)}
       {tab === "기본" && (
         <>
-          <Line
-            label="규칙 ID"
-            value={model.id}
-            onChange={(s) =>
-              edit((m) => {
-                m.id = s;
-              })
-            }
-          />
-          <Words
-            label="참여자 ID (쉼표 구분)"
-            values={model.actors}
-            onChange={(v) =>
-              edit((m) => {
-                m.actors = v;
-              })
-            }
-          />
+          <div data-model-path='["id"]'>
+            <Line
+              label="규칙 ID"
+              value={model.id}
+              onChange={(s) =>
+                edit((m) => {
+                  m.id = s;
+                })
+              }
+            />
+          </div>
+          <div data-model-path='["actors"]'>
+            <Words
+              label="참여자 ID (쉼표 구분)"
+              values={model.actors}
+              onChange={(v) =>
+                edit((m) => {
+                  m.actors = v;
+                })
+              }
+            />
+          </div>
           <GameSetup model={model} onChange={onChange} />
           <h3>보상 범위</h3>
           <Domain
@@ -554,7 +617,10 @@ export default function RuleForm({
             행동 선택
             <select
               value={active}
-              onChange={(e) => setActive(Number(e.target.value))}
+              onChange={(e) => {
+                if (mayLeaveDraft(pendingHint))
+                  setActive(Number(e.target.value));
+              }}
             >
               {model.actions.map((a, i) => (
                 <option key={i} value={i}>
@@ -833,6 +899,7 @@ export default function RuleForm({
                 </button>
                 <button
                   onClick={() => {
+                    if (!mayLeaveDraft(pendingHint)) return;
                     edit(
                       (m) => {
                         m.actions.splice(active, 1);
@@ -846,6 +913,7 @@ export default function RuleForm({
                 </button>
                 <button
                   onClick={() => {
+                    if (!mayLeaveDraft(pendingHint)) return;
                     edit((m) => {
                       m.actions.push({
                         ...structuredClone(action),

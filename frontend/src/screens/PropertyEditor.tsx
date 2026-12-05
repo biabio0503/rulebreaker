@@ -1,3 +1,4 @@
+import { DraftNumber } from "./formDrafts";
 import type { RuleModel, Schemas } from "../api/client";
 import { DomainInput } from "../components/DomainInput";
 import RuleExpression, { expressionSymbols } from "./RuleExpression";
@@ -206,16 +207,27 @@ export function PropertyEditor({
                 />{" "}
                 {key} 값으로 검사 범위 제한
               </label>
-              {selected && (
-                <DomainInput
-                  name={key + " 검사 값"}
-                  domain={domain}
-                  value={p.params![key]!}
-                  onChange={(v) =>
-                    update({ ...p, params: { ...p.params, [key]: v } })
-                  }
-                />
-              )}
+              {selected &&
+                (domain.type === "int" ? (
+                  <DraftNumber
+                    label={key + " 검사 값"}
+                    value={Number(p.params![key])}
+                    min={domain.min}
+                    max={domain.max}
+                    onChange={(v) =>
+                      update({ ...p, params: { ...p.params, [key]: v } })
+                    }
+                  />
+                ) : (
+                  <DomainInput
+                    name={key + " 검사 값"}
+                    domain={domain}
+                    value={p.params![key]!}
+                    onChange={(v) =>
+                      update({ ...p, params: { ...p.params, [key]: v } })
+                    }
+                  />
+                ))}
             </div>
           );
         })}
@@ -273,21 +285,16 @@ export function PropertyEditor({
             </select>
           </label>
           {p.fields?.map((field) => (
-            <label key={field}>
-              {field} 가중치
-              <input
-                type="number"
-                min={-1000000}
-                max={1000000}
-                value={p.weights?.[field] ?? 1}
-                onChange={(e) =>
-                  update({
-                    ...p,
-                    weights: { ...p.weights, [field]: Number(e.target.value) },
-                  })
-                }
-              />
-            </label>
+            <DraftNumber
+              key={field}
+              label={field + " 가중치"}
+              min={-1000000}
+              max={1000000}
+              value={p.weights?.[field] ?? 1}
+              onChange={(weight) =>
+                update({ ...p, weights: { ...p.weights, [field]: weight } })
+              }
+            />
           ))}
           <RuleExpression
             label="허용된 순변화량"
@@ -300,16 +307,13 @@ export function PropertyEditor({
       )}
       {p.kind === "action_limit" && (
         <>
-          <label>
-            최대 허용 횟수
-            <input
-              type="number"
-              min={0}
-              max={256}
-              value={p.limit ?? 1}
-              onChange={(e) => update({ ...p, limit: e.target.valueAsNumber })}
-            />
-          </label>
+          <DraftNumber
+            label="최대 허용 횟수"
+            min={0}
+            max={256}
+            value={p.limit ?? 1}
+            onChange={(value) => update({ ...p, limit: value })}
+          />
           <label>
             횟수를 초기화할 행동
             <select
@@ -326,16 +330,13 @@ export function PropertyEditor({
       )}
       {p.kind === "response" && (
         <>
-          <label>
-            기한 (수)
-            <input
-              type="number"
-              min={1}
-              max={256}
-              value={p.within ?? 2}
-              onChange={(e) => update({ ...p, within: e.target.valueAsNumber })}
-            />
-          </label>
+          <DraftNumber
+            label="기한 (수)"
+            min={1}
+            max={256}
+            value={p.within ?? 2}
+            onChange={(value) => update({ ...p, within: value })}
+          />
           <RuleExpression
             label="기한을 면제할 때"
             value={p.exempt_when}

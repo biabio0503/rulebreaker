@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { usePendingInput } from "./formDrafts";
 import type { ExpressionDomain, Symbols } from "./RuleExpression";
 
 export type Term =
@@ -201,17 +202,24 @@ function TermEditor({
   );
 }
 export function ArithmeticEditor({
+  label,
   symbols,
   initial,
   apply,
 }: {
+  label: string;
   symbols: Symbols;
   initial?: Term;
   apply: (v: string) => void;
 }) {
   const [term, setTerm] = useState<Term>(() => initial ?? constant(intDomain));
-  const [changed, setChanged] = useState(false);
   const text = termSource(term, intDomain);
+  const [changed, setChanged] = useState(false);
+  usePendingInput(
+    changed
+      ? `${label} 조합에서 ‘수식 값 사용’을 누르거나 조합을 닫아 주세요.`
+      : null,
+  );
   return (
     <>
       <TermEditor
@@ -219,8 +227,8 @@ export function ArithmeticEditor({
         term={term}
         symbols={symbols}
         domain={intDomain}
-        change={(v) => {
-          setTerm(v);
+        change={(next) => {
+          setTerm(next);
           setChanged(true);
         }}
       />
@@ -229,7 +237,10 @@ export function ArithmeticEditor({
         disabled={
           !changed || !completeTerm(term, intDomain) || text.length > 1024
         }
-        onClick={() => apply(text)}
+        onClick={() => {
+          apply(text);
+          setChanged(false);
+        }}
       >
         수식 값 사용
       </button>

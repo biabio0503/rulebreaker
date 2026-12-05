@@ -30,30 +30,50 @@
 | 저장 공간 | Python 내장 SQLite, 쓰기 가능한 로컬 폴더 | 첫 API 실행 시 DB 자동 생성. 별도 DB 서버 설치 불필요 |
 | 네트워크·API 키 | 최초 의존성 설치에 인터넷 또는 준비된 캐시 필요 | 설치 후에는 외부 API 키 없이 로컬 루프백으로 실행. 외부 IP를 차단한 상태에서 브라우저 환불 분석 성공 |
 
-아래 명령은 macOS 터미널에서 실행한다. 모델 경로에 공백이 있으면 따옴표로 감싼다. 데이터베이스 기본 경로는 백엔드를 시작한 폴더를 기준으로 정해진다.
-
 ## 설치 및 실행
 
-Python 3.11, Node.js 24, npm을 준비한다. 다음은 이 README와 `pyproject.toml`이 있는 저장소 루트를 기준으로 한 명령이다. 최초 의존성 설치에는 네트워크 또는 준비된 패키지 캐시가 필요하다.
+**1. 소스 열기.** macOS 터미널에서 공개 저장소를 복제하고 프로젝트 폴더로 이동한다.
 
 ```sh
+git clone https://github.com/biabio0503/rulebreaker.git
+cd rulebreaker
+```
+
+제출 ZIP을 받았다면 Finder에서 압축을 푼다. 터미널에 `cd`와 공백을 입력하고 `README.md`와 `pyproject.toml`이 들어 있는 폴더를 끌어다 놓은 다음 Return을 누른다. 태그별 소스는 GitHub Release에서도 받을 수 있다. [RuleBreak 릴리스](https://github.com/biabio0503/rulebreaker/releases)
+
+**2. 실행 도구 준비.** Python 3.11과 Node.js 24가 이미 있으면 아래 버전 확인부터 진행한다. Homebrew를 사용하는 Mac에서는 다음 명령으로 두 도구와 npm을 준비할 수 있다. 새 터미널에서도 Homebrew의 Node.js 24를 쓰려면 같은 `export` 명령을 실행한다. [Homebrew 설치 안내](https://brew.sh/) · [Python 3.11](https://formulae.brew.sh/formula/python@3.11) · [Node.js 24](https://formulae.brew.sh/formula/node@24)
+
+```sh
+brew install python@3.11 node@24
+export PATH="$(brew --prefix python@3.11)/bin:$(brew --prefix node@24)/bin:$PATH"
+```
+
+**3. 의존성 설치.** 아래 첫 세 줄에서 Python 3.11.x, Node.js v24.x, npm 버전이 출력되는지 확인한다. 최초 설치에는 인터넷 또는 준비된 패키지 캐시가 필요하다.
+
+```sh
+python3.11 --version
+node --version
+npm --version
 python3.11 -m venv .bootstrap
 .bootstrap/bin/python -m pip install uv==0.13.12
 .bootstrap/bin/uv sync --locked --extra dev --python python3.11
 npm ci --prefix frontend
 ```
 
-두 터미널을 같은 루트에 열고 첫 번째에서 API를 실행한다.
+**4. API 실행.** 첫 번째 터미널에서 실행하고 창을 열어 둔다. 첫 실행 시 현재 폴더에 `rulebreak.sqlite3`가 생성된다. 저장 위치는 시작 전에 `RULEBREAK_DB_PATH`로 지정할 수 있다.
 
 ```sh
 .venv/bin/uvicorn rulebreak.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-두 번째에서 프론트엔드를 실행한 뒤 브라우저에서 워크스페이스를 연다. 기본 DB는 API를 실행한 디렉터리의 `rulebreak.sqlite3`이다. 서버를 시작할 때 `RULEBREAK_DB_PATH`로 바꿀 수 있다. 종료할 때는 각 터미널에서 Ctrl+C를 누른다. [워크스페이스](http://127.0.0.1:5173) · [API 상태 확인](http://127.0.0.1:8000/api/v1/health)
+**5. 화면 열기.** 두 번째 터미널에서 같은 프로젝트 폴더로 이동한다. API가 `{"status":"ok"}`를 반환하는지 확인하고 프론트엔드를 실행한다.
 
 ```sh
+curl -fsS http://127.0.0.1:8000/api/v1/health
 npm run dev --prefix frontend
 ```
+
+브라우저에서 워크스페이스를 열고 **환불 예제 열기**를 누르면 첫 분석을 시작할 수 있다. 종료할 때는 각 터미널에서 Ctrl+C를 누른다. 다음 실행 때는 4–5단계부터 진행한다. [워크스페이스](http://127.0.0.1:5173) · [API 상태 확인](http://127.0.0.1:8000/api/v1/health)
 
 ## 행사 참가비 환불
 

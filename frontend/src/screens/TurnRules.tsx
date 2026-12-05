@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { RuleModel } from "../api/client";
+import { usePendingInput } from "./formDrafts";
 
 function nextId(stem: string, used: Set<string>): string {
   let name = stem;
@@ -23,6 +24,19 @@ export default function TurnRules({
   const [createdTurn, setCreatedTurn] = useState<string | null>(null);
   const applied =
     createdTurn !== null && Object.hasOwn(model.state, createdTurn);
+  const settings = JSON.stringify([
+    start,
+    actions,
+    rounds,
+    earlyPass,
+    selected,
+  ]);
+  const [accepted, setAccepted] = useState(settings);
+  usePendingInput(
+    settings !== accepted
+      ? "턴·라운드에서 차례·라운드 규칙을 생성하거나 입력을 취소해 주세요."
+      : null,
+  );
   const [error, setError] = useState("");
   const make = () => {
     if (!selected.length || !model.actors.includes(start)) return;
@@ -107,6 +121,7 @@ export default function TurnRules({
         : "(" + String(draft.terminal) + ") or (" + stop + ")";
     onChange(draft);
     setCreatedTurn(turn);
+    setAccepted(settings);
     setError("");
   };
   return (
@@ -118,7 +133,11 @@ export default function TurnRules({
       </p>
       <label className="field">
         시작 플레이어
-        <select value={start} onChange={(e) => setStart(e.target.value)}>
+        <select
+          disabled={applied}
+          value={start}
+          onChange={(e) => setStart(e.target.value)}
+        >
           {model.actors.map((id, i) => (
             <option key={i}>{id}</option>
           ))}
@@ -132,6 +151,7 @@ export default function TurnRules({
             min={1}
             max={256}
             value={actions}
+            disabled={applied}
             onChange={(e) => setActions(Number(e.target.value))}
           />
         </label>
@@ -142,6 +162,7 @@ export default function TurnRules({
             min={1}
             max={256}
             value={rounds}
+            disabled={applied}
             onChange={(e) => setRounds(Number(e.target.value))}
           />
         </label>
@@ -150,11 +171,12 @@ export default function TurnRules({
         <input
           type="checkbox"
           checked={earlyPass}
+          disabled={applied}
           onChange={(e) => setEarlyPass(e.target.checked)}
         />
         행동을 남겨도 차례 넘기기 허용
       </label>
-      <fieldset>
+      <fieldset disabled={applied}>
         <legend>차례와 횟수를 적용할 행동</legend>
         {model.actions.map((a, i) => (
           <label key={i} className="check">

@@ -21,6 +21,12 @@ import {
   Intro,
   Metric,
 } from "../components/UI";
+import {
+  DraftRegistration,
+  mayLeaveDraft,
+  ruleProblem,
+  RuleProblem,
+} from "./formDrafts";
 import RuleForm from "./RuleForm";
 import GoldenEditor from "./GoldenEditor";
 import SemanticPanel from "./SemanticPanel";
@@ -89,11 +95,42 @@ export default function Studio({
     revision?.ast ?? null,
   );
   const formDirty = pendingForm !== null;
+  // A new embedded check has required fields that start empty. Keep its YAML
+  // preview editable until it can be compiled, including across form tabs.
+  const unfinishedCheck =
+    formDirty &&
+    form.obligations?.find(
+      (p) =>
+        !lastValid?.obligations?.some((old) => old.id === p.id) &&
+        (!p.source.trim() ||
+          (typeof p.expect === "string" && !p.expect.trim())),
+    );
+  const checkHint = unfinishedCheck
+    ? "새 검증 조건의 근거 문장과 필수 식을 입력해 주세요."
+    : undefined;
   const history = useRef<{ past: FormSnapshot[]; future: FormSnapshot[] }>({
     past: [],
     future: [],
   });
   const editEpoch = useRef(0);
+  const [inputDrafts, setInputDrafts] = useState<Record<string, string>>({});
+  const hint = Object.values(inputDrafts)[0];
+  const register = useCallback((id: string, message: string | null) => {
+    editEpoch.current++;
+    setInputDrafts((previous) => {
+      const next = { ...previous };
+      if (message) next[id] = message;
+      else delete next[id];
+      return next;
+    });
+  }, []);
+  const [typing, setTyping] = useState(false);
+  const [composing, setComposing] = useState(false);
+  const [explicit, setExplicit] = useState(false);
+  const fieldError =
+    tab === "폼" && formDirty && error instanceof ApiError && error.status < 500
+      ? error
+      : null;
   const importSequence = useRef(0);
   useEffect(
     () => () => {
@@ -151,14 +188,26 @@ export default function Studio({
     };
   }, [source, formDirty, validate]);
   useEffect(() => {
-    onDirty(formDirty || changedGoldens || source !== (revision?.source || ""));
-  }, [source, formDirty, changedGoldens, revision, onDirty]);
+    onDirty(
+      !!hint ||
+        formDirty ||
+        changedGoldens ||
+        source !== (revision?.source || ""),
+    );
+  }, [source, hint, formDirty, changedGoldens, revision, onDirty]);
   const draftSource = pendingForm ?? {
     text: source || (sourceChanged.current ? "" : blankSource),
   };
   const preview = draftSource.text;
   useEffect(() => {
-    if (!formDirty || tab !== "폼" || draftSource.problem) return;
+    if (
+      checkHint ||
+      composing ||
+      !formDirty ||
+      tab !== "폼" ||
+      draftSource.problem
+    )
+      return;
     const ctl = new AbortController();
     const timer = window.setTimeout(
       () => void validate(preview, ctl.signal, true),
@@ -168,7 +217,15 @@ export default function Studio({
       window.clearTimeout(timer);
       ctl.abort();
     };
-  }, [preview, draftSource.problem, formDirty, tab, validate]);
+  }, [
+    preview,
+    draftSource.problem,
+    formDirty,
+    tab,
+    validate,
+    composing,
+    checkHint,
+  ]);
 
   const editForm = (
     next: RuleModel,
@@ -176,6 +233,7 @@ export default function Studio({
     restored?: FormSource,
   ) => {
     editEpoch.current++;
+    setExplicit(false);
     if (!restored)
       history.current = {
         past: [
@@ -205,7 +263,14 @@ export default function Studio({
     }
   };
   const save = async (parentId: string | null = revision?.id ?? null) => {
-    if (!validated || validated.source !== source || formDirty) return;
+    if (
+      !validated ||
+      validated.source !== source ||
+      hint ||
+      formDirty ||
+      !completeGoldens
+    )
+      return;
     setBusy(true);
     try {
       const r = await api.save(project.id, {
@@ -256,6 +321,11 @@ export default function Studio({
     [source],
   );
   const jump = (line: number, col = 1, path?: (string | number)[]) => {
+    if (!mayLeaveDraft(hint)) return;
+    if (formDirty) {
+      if (draftSource.problem) return;
+      replaceSource(preview);
+    }
     const matching = validated?.spans
       .filter((span) => span.line === line)
       .sort(
@@ -281,16 +351,18 @@ export default function Studio({
   useEffect(() => {
     if (sourceLine) jump(sourceLine);
   }, [sourceLine]);
-  const current = validated?.source === source && !formDirty,
+  const current = validated?.source === source && !formDirty && !hint,
     model = current ? validated.ast : null;
 
   const displayedSource = tab === "폼" ? preview : source;
-  const download = () =>
+  const download = () => {
+    if (!current) return;
     downloadText(
       (form.id || "rules") + ".yaml",
       displayedSource,
       "application/yaml;charset=utf-8",
     );
+  };
   const importFile = async (file?: File) => {
     if (!file) return;
     const version = editEpoch.current;
@@ -327,7 +399,7 @@ export default function Studio({
         return;
       }
       if (
-        (formDirty || source !== (revision?.source ?? "")) &&
+        (hint || formDirty || source !== (revision?.source ?? "")) &&
         !window.confirm("현재 편집 중인 규칙을 이 YAML 파일로 바꿀까요?")
       )
         return;
@@ -357,7 +429,7 @@ export default function Studio({
   const saveReason = busy
     ? "저장 중입니다."
     : !current
-      ? "현재 규칙의 모델 검증이 필요합니다."
+      ? hint || checkHint || "현재 규칙의 모델 검증이 필요합니다."
       : !completeGoldens
         ? "실행 시나리오의 이름과 의도를 확인하세요."
         : source === revision?.source && !changedGoldens
@@ -392,7 +464,10 @@ export default function Studio({
         YAML 가져오기
       </button>
       <button
-        disabled={!displayedSource || (tab === "폼" && !!draftSource.problem)}
+        disabled={!current}
+        title={
+          hint || (!current ? "현재 규칙의 모델 검증이 필요합니다." : undefined)
+        }
         onClick={download}
       >
         YAML 내보내기
@@ -421,6 +496,8 @@ export default function Studio({
                     tab !== "폼")
                 }
                 onClick={() => {
+                  if (t !== tab && !mayLeaveDraft(hint)) return;
+                  setTyping(false);
                   if (
                     t === "YAML" &&
                     (formDirty || (!source && !sourceChanged.current))
@@ -446,13 +523,36 @@ export default function Studio({
             selectedLine={selectedLine}
           />
         ) : (
-          <fieldset className="form-busy" disabled={busy}>
-            <RuleForm
-              key={focusPath?.join(".") ?? "form"}
-              model={form}
-              focusPath={focusPath}
-              onChange={editForm}
-            />
+          <fieldset
+            className="form-busy"
+            disabled={busy}
+            onChange={(e) => {
+              editEpoch.current++;
+              if (
+                e.target instanceof HTMLTextAreaElement ||
+                (e.target instanceof HTMLInputElement &&
+                  ["text", "number"].includes(e.target.type))
+              )
+                setTyping(true);
+            }}
+            onBlurCapture={() => setTyping(false)}
+            onCompositionStart={() => {
+              seq.current++;
+              setComposing(true);
+            }}
+            onCompositionEnd={() => setComposing(false)}
+          >
+            <DraftRegistration.Provider value={register}>
+              <RuleForm
+                key={JSON.stringify([focusPath, editorDocument])}
+                model={form}
+                focusPath={focusPath}
+                onChange={editForm}
+                pendingHint={hint}
+                issue={!typing && !hint ? fieldError : null}
+              />
+            </DraftRegistration.Provider>
+            {(hint || checkHint) && <p role="status">{hint || checkHint}</p>}
           </fieldset>
         )}
         {tab === "폼" && !!form.patch_allowlist?.length && (
@@ -465,7 +565,8 @@ export default function Studio({
                   (s) => s.path.length === 1 && s.path[0] === "patch_allowlist",
                 );
                 if (current && line) jump(line.line, line.column, line.path);
-                else replaceSource(draftSource.problem ? source : preview);
+                else if (mayLeaveDraft(hint))
+                  replaceSource(draftSource.problem ? source : preview);
               }}
             >
               YAML에서 열기
@@ -482,13 +583,13 @@ export default function Studio({
           {tab === "폼" && (
             <>
               <button
-                disabled={!history.current.past.length || busy}
+                disabled={!history.current.past.length || !!hint || busy}
                 onClick={() => moveHistory(true)}
               >
                 실행 취소
               </button>
               <button
-                disabled={!history.current.future.length || busy}
+                disabled={!history.current.future.length || !!hint || busy}
                 onClick={() => moveHistory(false)}
               >
                 다시 실행
@@ -540,6 +641,9 @@ export default function Studio({
                 <button
                   onClick={() => {
                     if (window.confirm("폼 변경을 취소할까요?")) {
+                      seq.current++;
+                      setEditorDocument((n) => n + 1);
+                      setTyping(false);
                       setPendingForm(null);
                       setError(null);
                       if (source) void validate(source);
@@ -552,7 +656,9 @@ export default function Studio({
               )}
               <button
                 onClick={() => {
-                  if (!current && !draftSource.problem)
+                  setExplicit(true);
+                  setTyping(false);
+                  if (!hint && !draftSource.problem && !composing)
                     void validate(preview, undefined, true);
                 }}
                 disabled={busy}
@@ -570,13 +676,28 @@ export default function Studio({
       {tab === "폼" && !!draftSource.problem && (
         <ErrorBox error={draftSource.problem} />
       )}
-      {error !== null && (
+      {explicit && fieldError && !typing && !hint && (
+        <div className="rb-editor-problems">
+          <strong>규칙 검증을 완료할 수 없습니다.</strong>
+          <button
+            onClick={() => {
+              setFocusPath([...fieldError.path]);
+              setEditorDocument((n) => n + 1);
+            }}
+          >
+            {ruleProblem(fieldError)} · 오류 항목으로 이동
+          </button>
+        </div>
+      )}
+      {error !== null && !fieldError && (
         <div className={workspace ? "rb-editor-problems" : "section"}>
-          <ErrorBox error={error} />
-          {error instanceof ApiError && !!error.path.length && (
-            <p>
-              입력 위치 <code>{error.path.join(" → ")}</code>
-            </p>
+          {tab === "YAML" &&
+          error instanceof ApiError &&
+          error.status < 500 &&
+          !current ? (
+            <RuleProblem error={error} />
+          ) : (
+            <ErrorBox error={error} />
           )}
           {tab === "YAML" && !current && lastValid && (
             <details>
@@ -667,7 +788,10 @@ export default function Studio({
         ? model?.actions[selected[1]]
         : undefined;
     const dirty =
-      formDirty || changedGoldens || source !== (revision?.source ?? "");
+      !!hint ||
+      formDirty ||
+      changedGoldens ||
+      source !== (revision?.source ?? "");
     return (
       <>
         <WorkspaceSlot name="files">
@@ -694,13 +818,15 @@ export default function Studio({
         </WorkspaceSlot>
         <WorkspaceSlot name="validation">
           <span aria-live="polite">
-            {checking
-              ? "모델 검증 중"
-              : current
-                ? "✓ 모델 유효"
-                : error
-                  ? "⚠ 입력 확인"
-                  : "검증 대기"}{" "}
+            {hint
+              ? "입력 중"
+              : checking
+                ? "모델 검증 중"
+                : current
+                  ? "✓ 모델 유효"
+                  : error && !(fieldError && typing)
+                    ? "⚠ 입력 확인"
+                    : "검증 대기"}{" "}
             · {dirty ? "편집본" : revision ? "저장된 판본" : "저장 전"}
           </span>
         </WorkspaceSlot>

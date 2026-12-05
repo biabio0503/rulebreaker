@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { one } from "../api/client";
+import { usePendingInput } from "./formDrafts";
 import {
   clauseFromTree,
   termFromTree,
@@ -310,10 +311,12 @@ function ClauseEditor({
 }
 
 function ConditionBuilder({
+  label,
   initial,
   symbols,
   onChange,
 }: {
+  label: string;
   symbols: Symbols;
   onChange: (v: Scalar) => void;
   initial?: Tree;
@@ -321,15 +324,20 @@ function ConditionBuilder({
   const [node, setNode] = useState(() =>
     initial ? clauseFromTree(initial, symbols) : makeLeaf(symbols),
   );
-  const [changed, setChanged] = useState(false);
   const source = clauseSource(node, symbols);
+  const [changed, setChanged] = useState(false);
+  usePendingInput(
+    changed
+      ? `${label} 조합에서 ‘조건 사용’을 누르거나 조합을 닫아 주세요.`
+      : null,
+  );
   return (
     <>
       <ClauseEditor
         node={node}
         symbols={symbols}
-        change={(v) => {
-          setNode(v);
+        change={(next) => {
+          setNode(next);
           setChanged(true);
         }}
       />
@@ -338,7 +346,10 @@ function ConditionBuilder({
         disabled={
           !changed || !completeClause(node, symbols) || source.length > 1024
         }
-        onClick={() => onChange(source)}
+        onClick={() => {
+          onChange(source);
+          setChanged(false);
+        }}
       >
         조건 사용
       </button>
@@ -346,11 +357,13 @@ function ConditionBuilder({
   );
 }
 function ValueBuilder({
+  label,
   initial,
   domain,
   symbols,
   onChange,
 }: {
+  label: string;
   domain: ExpressionDomain;
   symbols: Symbols;
   initial?: Tree;
@@ -387,6 +400,11 @@ function ValueBuilder({
           : "0",
   );
   const [changed, setChanged] = useState(false);
+  usePendingInput(
+    changed
+      ? `${label} 조합에서 ‘값 사용’을 누르거나 조합을 닫아 주세요.`
+      : null,
+  );
   let computed: Scalar = literal;
   if (variable) computed = op ? `${variable} ${op} ${operand}` : variable;
   else if (domain.type === "enum") computed = JSON.stringify(literal);
@@ -464,7 +482,10 @@ function ValueBuilder({
               ? !validInteger(literal)
               : !!op && !validInteger(operand)))
         }
-        onClick={() => onChange(computed)}
+        onClick={() => {
+          onChange(computed);
+          setChanged(false);
+        }}
       >
         값 사용
       </button>
@@ -472,6 +493,7 @@ function ValueBuilder({
         <details>
           <summary>복합 산술식</summary>
           <ArithmeticEditor
+            label={label}
             initial={initial && termFromTree(initial)}
             symbols={symbols}
             apply={onChange}
@@ -482,6 +504,7 @@ function ValueBuilder({
         <details>
           <summary>조건 결과 대입</summary>
           <ConditionBuilder
+            label={label}
             initial={initial}
             symbols={symbols}
             onChange={onChange}
@@ -493,12 +516,14 @@ function ValueBuilder({
 }
 
 function ExistingExpression({
+  label,
   request,
   value,
   domain,
   symbols,
   onChange,
 }: {
+  label: string;
   request: string;
   value: Scalar;
   domain?: ExpressionDomain;
@@ -535,13 +560,19 @@ function ExistingExpression({
   }
   return domain ? (
     <ValueBuilder
+      label={label}
       initial={initial}
       domain={domain}
       symbols={symbols}
       onChange={onChange}
     />
   ) : (
-    <ConditionBuilder initial={initial} symbols={symbols} onChange={onChange} />
+    <ConditionBuilder
+      label={label}
+      initial={initial}
+      symbols={symbols}
+      onChange={onChange}
+    />
   );
 }
 
@@ -590,6 +621,7 @@ export default function RuleExpression({
         {open && (
           <ExistingExpression
             key={request}
+            label={label}
             request={request}
             value={value}
             domain={domain}

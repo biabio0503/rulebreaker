@@ -63,6 +63,9 @@ normal_actions: [discard]
   });
 
   await page.getByRole("button", { name: "Simulator", exact: true }).click();
+  await expect(
+    page.getByText("실행된 행동이 없습니다", { exact: true }),
+  ).toBeVisible();
   const dispatch = page.getByLabel("cause", { exact: true });
   await expect(dispatch.locator('option[value="specified"]')).toHaveText(
     "SilverSeal",
@@ -76,7 +79,14 @@ normal_actions: [discard]
     (r) => r.request().method() === "POST" && /\/simulate$/.test(r.url()),
   );
   await page.getByRole("button", { name: "한 단계 실행", exact: true }).click();
-  const trace = await (await simulated).json();
+  const response = await simulated;
+  expect(response.ok()).toBe(true);
+  const trace = await response.json();
+  expect(trace.steps).toHaveLength(1);
+  expect(trace.steps[0]).toMatchObject({
+    allowed: true,
+    move: { actor: "p1", action: "discard" },
+  });
   expect(trace.final.p1.state.eliminated).toBe(true);
   expect(trace.steps[0].move.params).toEqual({
     cause: "specified",

@@ -538,3 +538,11 @@ E0의 506회는 `ceb8405`의 기존 실측이다. 이번에는 기준선 manifes
 ## Phase 15 · macOS 지원 환경
 
 `v1.0.0`에서 검증한 제품과 잠금 파일을 유지한다. Apple Silicon macOS의 CLI·API·브라우저 실측값은 위 최종 제출 회귀 기록에 있다. 설치 명세와 실제 검증 버전을 README에 구분하고, 기본 CI의 표준 러너를 `macos-15`로 정했다. 기존 테스트, 커버리지 기준, 라이선스 검사와 Chromium 시나리오를 그대로 실행한다. [지원 환경](README.md#지원-환경-platform-support) · [커밋별 CI 실행](https://github.com/biabio0503/rulebreaker/actions/workflows/ci.yml?query=branch%3Amain)
+
+## Phase 16 · 규칙 편집기 입력 검증
+
+기준 커밋 `7f941a5`에서는 구성 요소 추가가 빈 문자열을 즉시 모델에 넣었다. 자동 검증 후 이름 입력 전부터 서버 오류가 표시됐다. 같은 macOS Chromium 1440×900에서 새 프로젝트의 기본 탭을 열고 추가 버튼을 눌러 두 화면을 촬영했다. [수정 전](docs/evidence/phase16/component-add-before.png) · [수정 후](docs/evidence/phase16/component-add-after.png)
+
+1280×800과 1440×900에서 Chromium IME 조합, 확정 전 Enter, 연속 추가, 비어 있는 새 행 제거, 기존 이름 삭제 후 오류·복구, 탭 이동 취소를 확인했다. 내보낸 YAML과 저장된 판본, 실제 분석 요청의 원문을 대조했다. 기존 이름을 비우면 필드에 한국어 안내가 표시되고 오류 상세에서 서버 원문과 모델 경로를 확인할 수 있다. 계약의 빈 가중치는 분석과 내보내기를 막고, 명시적으로 입력한 0은 보존한다. [입력 시나리오](frontend/tests/e2e/form-input-lifecycle.spec.ts) · [설계 계약 시나리오](frontend/tests/e2e/intent-document.spec.ts)
+
+기존 enum 시뮬레이터 테스트는 화면을 열 때의 0단계 응답과 사용자가 실행한 1단계 응답 중 먼저 도착한 것을 읽었다. 이제 초기 이력이 표시된 뒤 실행하고 실제 행동과 enum 식별자까지 대조한다. macOS 전체 CI는 Python, 프런트엔드 단위 검사, 빌드·라이선스·ZIP 검사와 두 데스크톱 폭의 Chromium 워크플로를 실행한다. [enum 회귀](frontend/tests/e2e/enum-labels.spec.ts) · [main 검증 이력](https://github.com/biabio0503/rulebreaker/actions/workflows/ci.yml?query=branch%3Amain)

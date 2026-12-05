@@ -29,6 +29,38 @@ test("독립 설계 의도의 문자열을 보존하고 버전 저장 후 같은
   await expect(button("버전 저장")).toBeEnabled();
   await page.getByText("규칙 검증 V2", { exact: true }).click();
   await page.getByLabel("검증에 사용할 근거").selectOption("intent");
+  await expect(button("설계 의도 내보내기")).toBeDisabled();
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await page.getByLabel("근거 문장", { exact: true }).fill("재고를 확인한다");
+  await page
+    .getByLabel("성립해야 할 식", { exact: true })
+    .fill("unknown_field == 1");
+  const downloads: string[] = [];
+  page.on("download", (file) => downloads.push(file.suggestedFilename()));
+  await button("설계 의도 내보내기").click();
+  const invalid = page.getByRole("alert");
+  await expect(invalid).toContainText("계약 1의 성립해야 할 식");
+  await invalid.getByText("기술 상세").click();
+  await expect(invalid).toContainText("unknown_field");
+  await expect(invalid).toContainText("properties → 0 → expect");
+  expect(downloads).toEqual([]);
+  await page.getByLabel("성립해야 할 식", { exact: true }).fill("stock == 1");
+  await expect(invalid).toHaveCount(0);
+  await page
+    .getByRole("combobox", { name: "검사 속성", exact: true })
+    .selectOption("resource_conservation");
+  await page.getByLabel("합산할 자원").selectOption("stock");
+  const weight = page.getByLabel("stock 가중치");
+  await weight.fill("");
+  await expect(weight).toHaveValue("");
+  await expect(button("현재 규칙 검사")).toBeDisabled();
+  await expect(button("설계 의도 내보내기")).toBeDisabled();
+  await weight.press("Tab");
+  await expect(weight).toHaveAttribute("aria-invalid", "true");
+  await weight.fill("0");
+  await expect(weight).toHaveValue("0");
+  await expect(button("현재 규칙 검사")).toBeEnabled();
+  await expect(button("설계 의도 내보내기")).toBeEnabled();
   await button("설계 의도 YAML 편집").click();
   await page
     .getByLabel("독립 설계 의도 YAML")

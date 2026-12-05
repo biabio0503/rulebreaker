@@ -1,6 +1,12 @@
 import { ContractReviewPanel } from "./ContractReviewPanel";
 import { downloadText } from "../download";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   api,
   one,
@@ -8,8 +14,9 @@ import {
   type RuleModel,
   type Schemas,
 } from "../api/client";
+import { DraftRegistration, mayLeaveDraft } from "./formDrafts";
 import { Icon, ErrorBox } from "../components/UI";
-import { intentYaml, IntentFileEditor } from "./SemanticInputs";
+import { IntentExport, IntentFileEditor } from "./SemanticInputs";
 import "./board.css";
 import {
   WorkspaceSlot,
@@ -96,12 +103,24 @@ export default function SemanticPanel({
     if (dialog && !dialog.open) dialog.showModal();
     dialog?.querySelector("mark")?.scrollIntoView({ block: "center" });
   }, [historyLine]);
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const pending = Object.values(drafts)[0];
+  const registerDraft = useCallback((id: string, message: string | null) => {
+    setDrafts((previous) => {
+      const next = { ...previous };
+      if (message) next[id] = message;
+      else delete next[id];
+      return next;
+    });
+  }, []);
   const intentKey = JSON.stringify([props, ruleChecks]);
   const [exportedIntent, setExportedIntent] = useState(intentKey);
   const setIntentDirty = workspace?.intentDirty;
   useEffect(() => {
-    setIntentDirty?.(editingIntent || exportedIntent !== intentKey);
-  }, [setIntentDirty, editingIntent, exportedIntent, intentKey]);
+    setIntentDirty?.(
+      Boolean(pending) || editingIntent || exportedIntent !== intentKey,
+    );
+  }, [setIntentDirty, editingIntent, exportedIntent, intentKey, pending]);
   const [propertyIndex, setPropertyIndex] = useState(0);
 
   const latest = runs[0];
@@ -140,6 +159,7 @@ export default function SemanticPanel({
   const context = JSON.stringify([source, bounds, symmetry, independent]);
   const canUndo =
     last &&
+    !pending &&
     !editingIntent &&
     last.context === context &&
     mode === "intent" &&
@@ -149,7 +169,7 @@ export default function SemanticPanel({
   const sameRevision =
     !result?.verifiedRevisionId || result.verifiedRevisionId === revision?.id;
   const current = Boolean(
-    model && result?.key === key && !editingIntent && sameRevision,
+    model && result?.key === key && !editingIntent && !pending && sameRevision,
   );
   const dispatchDebug = workspace?.dispatchDebug;
   useLayoutEffect(() => {
@@ -171,28 +191,31 @@ export default function SemanticPanel({
   const packet =
     result && (workspace || (current && !busy)) ? result.packet : null;
   const data = packet?.analysis;
+  const incompleteIntent =
+    mode === "intent" &&
+    (Boolean(pending) ||
+      !props.length ||
+      props.some(
+        (p) =>
+          !p.id.trim() ||
+          !p.source.trim() ||
+          (typeof p.expect === "string" && !p.expect.trim()) ||
+          (p.kind.startsWith("resource_") && !p.fields?.length) ||
+          (["permission", "action_limit", "transition"].includes(p.kind) &&
+            !p.action),
+      ) ||
+      new Set(props.map((p) => p.id)).size !== props.length);
   const reason = !model
     ? "현재 규칙의 모델 검증이 필요합니다."
     : !boundsValid
       ? "탐색 한도를 확인하세요."
       : editingIntent
         ? "작성 중인 의도 YAML을 검증하고 반영하세요."
-        : mode === "intent" &&
-            (!props.length ||
-              props.some(
-                (p) =>
-                  !p.id.trim() ||
-                  !p.source.trim() ||
-                  p.expect === "" ||
-                  (p.kind.startsWith("resource_") && !p.fields?.length) ||
-                  (["permission", "action_limit", "transition"].includes(
-                    p.kind,
-                  ) &&
-                    !p.action),
-              ) ||
-              new Set(props.map((p) => p.id)).size !== props.length)
-          ? "계약 ID, 근거 문장, 검사할 행동과 식을 확인하세요."
-          : "";
+        : pending
+          ? pending
+          : incompleteIntent
+            ? "계약 ID, 근거 문장, 검사할 행동과 식을 확인하세요."
+            : "";
   function stop() {
     active.current?.abort();
     active.current = null;
@@ -205,9 +228,9 @@ export default function SemanticPanel({
   useEffect(() => {
     if (active.current) stop();
     setError(null);
-  }, [key, validated, editingIntent]);
+  }, [key, validated, editingIntent, pending]);
   async function run(contract: Schemas["SemanticRequest"] = body.contract) {
-    if (active.current || !model || editingIntent) return;
+    if (active.current || !model || editingIntent || incompleteIntent) return;
     const ctl = new AbortController();
     const id = ++serial.current;
     const request = structuredClone({ source, contract });
@@ -251,6 +274,7 @@ export default function SemanticPanel({
     }
   }
   function openProperty(i: number) {
+    if (selectedProperty !== i && !mayLeaveDraft(pending)) return;
     setPropertyIndex(i);
     workspace?.selectPath(["intent", "properties", i]);
     workspace?.setTab("contracts");
@@ -262,7 +286,7 @@ export default function SemanticPanel({
           검증에 사용할 근거
           <select
             value={mode}
-            disabled={editingIntent}
+            disabled={editingIntent || Boolean(pending)}
             onChange={(e) => setMode(e.target.value as Mode)}
           >
             <option value="rules">
@@ -357,24 +381,25 @@ export default function SemanticPanel({
       {mode === "intent" && (
         <div className="action-row">
           <button
-            disabled={editingIntent}
+            disabled={editingIntent || Boolean(pending)}
             onClick={() => setEditingIntent(true)}
           >
             설계 의도 YAML 편집
           </button>
-          <button
-            disabled={editingIntent}
-            onClick={() => {
-              downloadText(
-                "design-intent.yaml",
-                intentYaml(props, ruleChecks),
-                "application/yaml",
-              );
-              setExportedIntent(intentKey);
-            }}
-          >
-            설계 의도 내보내기
-          </button>
+          <IntentExport
+            key={JSON.stringify([
+              source,
+              intentKey,
+              editingIntent,
+              Boolean(model),
+              Boolean(pending),
+            ])}
+            source={source}
+            properties={props}
+            ruleChecks={ruleChecks}
+            disabled={editingIntent || !model || incompleteIntent}
+            onExport={() => setExportedIntent(intentKey)}
+          />
         </div>
       )}
       {mode === "intent" && editingIntent && (
@@ -392,7 +417,8 @@ export default function SemanticPanel({
         />
       )}
       {mode === "intent" && !editingIntent && (
-        <>
+        <DraftRegistration.Provider value={registerDraft}>
+          {pending && <p role="status">{pending}</p>}
           {workspace && (
             <div className="rb-contract-list" aria-label="계약 목록">
               {props.map((p, i) => (
@@ -409,7 +435,7 @@ export default function SemanticPanel({
           {props.map(
             (p, i) =>
               (!workspace || selectedProperty === i) && (
-                <div key={i}>
+                <div key={i} onFocusCapture={() => setPropertyIndex(i)}>
                   {workspace && (
                     <label>
                       계약 ID
@@ -434,7 +460,10 @@ export default function SemanticPanel({
                   />
                   {props.length > 1 && (
                     <button
-                      onClick={() => setProps(props.filter((_, j) => j !== i))}
+                      onClick={() => {
+                        if (mayLeaveDraft(pending))
+                          setProps(props.filter((_, j) => j !== i));
+                      }}
                     >
                       속성 제거
                     </button>
@@ -443,6 +472,7 @@ export default function SemanticPanel({
               ),
           )}
           <button
+            disabled={props.length >= 64 || Boolean(pending)}
             onClick={() => {
               let n = 1;
               while (props.some((p) => p.id === "property_" + n)) n++;
@@ -452,9 +482,9 @@ export default function SemanticPanel({
           >
             검사 속성 추가
           </button>
-        </>
+        </DraftRegistration.Provider>
       )}
-      {model && boundsValid && !editingIntent && (
+      {model && boundsValid && !editingIntent && !incompleteIntent && (
         <ContractReviewPanel
           key={key}
           body={body}
@@ -518,7 +548,7 @@ export default function SemanticPanel({
   );
   const extraTools = (
     <>
-      {model && boundsValid && !editingIntent && (
+      {model && boundsValid && !editingIntent && !incompleteIntent && (
         <LivenessAnalysis key={key} body={body} />
       )}
       <ResourceAnalysis
@@ -740,14 +770,14 @@ export default function SemanticPanel({
                           ? "모델 검증 대기"
                           : editingIntent
                             ? "의도 YAML 편집 중"
-                            : "계약 또는 탐색 설정 변경"}
+                            : (pending ?? "계약 또는 탐색 설정 변경")}
                   </p>
                   <SourceDiff before={result.request.source} after={source} />
                 </section>
               )}
               {(previous || !current) && (
                 <button
-                  disabled={!model || busy || editingIntent}
+                  disabled={!model || busy || editingIntent || incompleteIntent}
                   onClick={() => void run(result.request.contract)}
                 >
                   동일 조건 재검증

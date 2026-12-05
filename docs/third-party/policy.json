@@ -957,6 +957,18 @@
       "origin": "RuleBreak original Chromium screenshot of the local product from the Phase 13 UI review.",
       "source": "EVALUATION.md",
       "sha256": "bddb3ea67b37ee6276a3c83cd37506303ddbe86d9f26eb832aa7701a442e1dd9"
+    },
+    "docs/evidence/phase16/component-add-before.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original macOS Chromium 1440 × 900 capture of a newly added component before the input lifecycle fix",
+      "source": "EVALUATION.md",
+      "sha256": "8dca1455dc04e021a67e2c26c1f2a470aa0269d5e638908c0744eaffbea6f6ba"
+    },
+    "docs/evidence/phase16/component-add-after.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original macOS Chromium 1440 × 900 capture of a newly added component after the input lifecycle fix",
+      "source": "EVALUATION.md",
+      "sha256": "c2ea5f6dd964bd36753830b2952583fd6d3bb54159e40c90b8f4a11fe374066a"
     }
   },
   "supplemental_review": {

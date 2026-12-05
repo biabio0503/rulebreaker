@@ -1,5 +1,9 @@
 # RuleBreak 개발 현황
 
+## Phase 16 · 규칙 편집기와 설치 안내
+
+구성 요소를 추가하거나 한글 이름을 작성할 때 원문과 임시 입력을 분리했다. 입력 확정, 서버 검증, 판본 저장, 분석, YAML 내보내기의 연결은 [브라우저 회귀](frontend/tests/e2e/form-input-lifecycle.spec.ts)에서 확인한다. 숫자와 조합기에도 [미확정 입력 처리](frontend/src/screens/formDrafts.tsx)를 적용했다. README에는 Apple Silicon Mac의 설치·재실행 순서를 추가했다. [검증 기록과 전후 화면](EVALUATION.md#phase-16--규칙-편집기-입력-검증)
+
 ## 2026-12-05 Phase 15 제출 후보
 
 제품 동결본과 Phase 14 문서를 기준으로 제출용 화면 출처와 배포 고지 링크, JSON 내보내기 스키마, 소스 ZIP의 예제 검증 기록기를 보완했다. 후보 `b6c4ef5`를 압축 해제해 Python 983개·프런트 단위 61개·Chromium 194개 회귀를 통과했다. 상세 수치, 최초 실패와 해결, 평가·봉인 보존 및 실행 환경은 [최종 검증 기록](EVALUATION.md#phase-15--최종-제출-회귀)에 있다. 제출 커밋·태그와 ZIP은 [GitHub 릴리스](https://github.com/biabio0503/rulebreaker/releases)에서 확인한다.

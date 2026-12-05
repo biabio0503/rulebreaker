@@ -1,3 +1,5 @@
+import { useRef, useState } from "react";
+import { DraftNumber, usePendingInput } from "./formDrafts";
 import type { ItemPath } from "../formYaml";
 import type { RuleModel, Schemas } from "../api/client";
 import { DomainInput } from "../components/DomainInput";
@@ -39,43 +41,10 @@ export function GameSetup({
           onChange={(e) => updateGame({ version: e.target.value || null })}
         />
       </label>
-      {(game.components ?? []).map((v, i) => (
-        <div className="form-row" key={i}>
-          <label>
-            구성 요소 {i + 1}
-            <input
-              value={v}
-              maxLength={120}
-              onChange={(e) =>
-                updateGame({
-                  components: game.components!.map((x, j) =>
-                    i === j ? e.target.value : x,
-                  ),
-                })
-              }
-            />
-          </label>
-          <button
-            onClick={() =>
-              updateGame(
-                {
-                  components: game.components!.filter((_, j) => i !== j),
-                },
-                ["game", "components", i],
-              )
-            }
-          >
-            구성 요소 제거
-          </button>
-        </div>
-      ))}
-      <button
-        onClick={() =>
-          updateGame({ components: [...(game.components ?? []), ""] })
-        }
-      >
-        구성 요소 추가
-      </button>
+      <ComponentNames
+        values={game.components ?? []}
+        onChange={(components, removed) => updateGame({ components }, removed)}
+      />
       {model.actors.map((actor, i) => (
         <div key={i}>
           <label className="field">
@@ -96,6 +65,117 @@ export function GameSetup({
       ))}
     </>
   );
+}
+
+function ComponentNames({
+  values,
+  onChange,
+}: {
+  values: string[];
+  onChange: (values: string[], removed?: ItemPath) => void;
+}) {
+  const [draft, setDraft] = useState<{ index: number; text: string } | null>(
+    null,
+  );
+  const composing = useRef(false);
+  const adding = draft?.index === values.length;
+  usePendingInput(
+    draft
+      ? "구성 요소 이름을 입력한 뒤 Enter 또는 Tab으로 입력을 마쳐 주세요."
+      : null,
+  );
+
+  function finish() {
+    if (!draft) return;
+    const { index, text } = draft;
+    const value = text.trim() ? text : "";
+    setDraft(null);
+    if (adding) {
+      if (value) onChange([...values, value]);
+    } else if (value !== values[index]) {
+      onChange(values.map((name, i) => (i === index ? value : name)));
+    }
+  }
+  return (
+    <>
+      {(adding ? [...values, ""] : values).map((value, i) => (
+        <div
+          className="form-row"
+          key={i}
+          data-model-path={JSON.stringify(["game", "components", i])}
+        >
+          <label>
+            구성 요소 {i + 1}
+            <input
+              autoFocus={adding && i === values.length}
+              value={draft?.index === i ? draft.text : value}
+              maxLength={120}
+              onCompositionStart={() => {
+                composing.current = true;
+              }}
+              onCompositionEnd={() => {
+                composing.current = false;
+              }}
+              onChange={(e) => setDraft({ index: i, text: e.target.value })}
+              onBlur={() => {
+                composing.current = false;
+                finish();
+              }}
+              onKeyDown={(e) => {
+                if (
+                  e.key === "Enter" &&
+                  !composing.current &&
+                  !e.nativeEvent.isComposing &&
+                  e.nativeEvent.keyCode !== 229
+                ) {
+                  e.preventDefault();
+                  e.currentTarget.blur();
+                }
+              }}
+            />
+          </label>
+          <button
+            onMouseDown={(e) => {
+              if (draft?.index === i) e.preventDefault();
+            }}
+            onClick={() => {
+              if (draft?.index === i) setDraft(null);
+              if (i < values.length)
+                onChange(
+                  values.filter((_, j) => j !== i),
+                  ["game", "components", i],
+                );
+            }}
+          >
+            구성 요소 제거
+          </button>
+        </div>
+      ))}
+      <button
+        onMouseDown={(e) => {
+          if (adding && !draft.text.trim()) e.preventDefault();
+        }}
+        disabled={values.length >= 128}
+        onClick={() => setDraft({ index: values.length, text: "" })}
+      >
+        구성 요소 추가
+      </button>
+    </>
+  );
+}
+
+function SetupInput(props: Parameters<typeof DomainInput>[0]) {
+  if (props.domain.type === "int")
+    return (
+      <DraftNumber
+        label={props.name}
+        value={Number(props.value)}
+        min={props.domain.min}
+        max={props.domain.max}
+        onChange={props.onChange}
+      />
+    );
+  return <DomainInput {...props} />;
 }
 
 export function PlayerSetup({
@@ -134,7 +214,7 @@ export function PlayerSetup({
               초기 보상 지정
             </label>
             {setup.reward != null && (
-              <DomainInput
+              <SetupInput
                 name={actor + " 초기 보상"}
                 domain={{ ...model.reward, type: "int" }}
                 value={setup.reward}
@@ -161,7 +241,7 @@ export function PlayerSetup({
                       {actor} {id} 초기값 지정
                     </label>
                     {has && (
-                      <DomainInput
+                      <SetupInput
                         name={actor + " " + id + " 초기값"}
                         domain={f}
                         value={state[id]!}
@@ -191,7 +271,7 @@ export function PlayerSetup({
                     {actor} {id} 기여 지정
                   </label>
                   {has && (
-                    <DomainInput
+                    <SetupInput
                       name={actor + " " + id + " 초기 기여"}
                       domain={{ ...f, type: "int" }}
                       value={contribution[id]!}
