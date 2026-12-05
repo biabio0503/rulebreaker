@@ -152,13 +152,13 @@ def test_conditional_self_evidence_does_not_expand_a_state_contract():
 
 def test_necessary_condition_does_not_require_admission():
     def necessary(name, expect):
-        return dict(
-            id=name,
-            kind="permission",
-            criterion="precondition",
-            expect=expect,
-            action="publish",
-        )
+        return {
+            "id": name,
+            "kind": "permission",
+            "criterion": "precondition",
+            "expect": expect,
+            "action": "publish",
+        }
 
     report = inspect(necessary("no_gate", True), necessary("blocked", False))
     assert report.conflict_candidates == []
