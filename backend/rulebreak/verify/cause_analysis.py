@@ -154,7 +154,9 @@ def analyze_causes(
                 )
                 return result
         tree = base.model.model_dump(by_alias=True, exclude_none=True)
-        groups = alternatives(base, request, first, bound, steps, traced, tree, check)
+        groups, domains_complete = alternatives(
+            base, request, first, bound, steps, traced, tree, check
+        )
         for path in groups:
             site = source_location(base, path)
             sites.setdefault(tuple(site.path), site)
@@ -220,7 +222,9 @@ def analyze_causes(
             tested[modified.digest] = proof
             return proof
 
-        for size in (1, 2):
+        # A successful singleton has only the original, failing model as a subset.
+        # Pairs need a complete search of their singleton alternatives.
+        for size in (1, 2) if domains_complete else (1,):
             for family in combinations(groups, size):
                 check()
                 if any(set(known) <= set(family) for known, _ in minimal):
@@ -235,8 +239,10 @@ def analyze_causes(
                         result.interventions.append(proof)
                         break
         check()
-        result.complete = bool(minimal)
-        if not minimal:
+        result.complete = bool(minimal) and domains_complete
+        if not domains_complete:
+            result.scope += " Intervention search incomplete (value_domain_limit)."
+        elif not minimal:
             result.scope += " No supported intervention in this catalogue."
     except (AnalysisLimit, ValueError) as exc:
         result.scope += f" Intervention search incomplete ({exc})."

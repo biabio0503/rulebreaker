@@ -286,6 +286,12 @@ def test_noop_and_denial_alone_cannot_certify_a_normal_scenario() -> None:
             "signal",
             {"type": "int", "min": 0, "max": 1000, "initial": 0},
             "post_signal == 64",
+            True,
+        ),
+        (
+            "signal",
+            {"type": "int", "min": 0, "max": 1000, "initial": 0},
+            "post_signal > 63",
             False,
         ),
         (
@@ -314,8 +320,8 @@ def test_finite_domains_and_explicit_domain_cutoff(
     if expected:
         assert result.minimal_sets[0][0].path == ["actions", 0, "effects"]
         assert result.interventions[0].edits[0].after
-    else:
-        assert "value_domain_limit" in result.scope
+    if values.get("max") == 1000:
+        assert not result.complete and "value_domain_limit" in result.scope
 
 
 @pytest.mark.parametrize("postcondition", ["post_reward == 1", "post_visits == 1"])

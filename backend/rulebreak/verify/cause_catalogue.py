@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Sequence
 from copy import deepcopy
 from typing import Any
 
@@ -28,14 +28,12 @@ class AnalysisLimit(Exception):
     """An unchecked part of the catalogue prevents reporting proved minimality."""
 
 
-def _values(engine: Engine, name: str) -> Iterator[Scalar]:
+def _values(engine: Engine, name: str) -> Sequence[Scalar] | None:
     field = engine.model.state.get(name)
     if isinstance(field, BoolField):
-        yield from (False, True)
-        return
+        return (False, True)
     if isinstance(field, EnumField):
-        yield from (repr(value) for value in field.values)
-        return
+        return tuple(repr(value) for value in field.values)
     domain = field or (
         engine.model.reward if name == "reward" else engine.model.contribution[name]
     )
@@ -44,8 +42,8 @@ def _values(engine: Engine, name: str) -> Iterator[Scalar]:
         hi = domain.max - domain.min
         lo = -hi if name == "reward" else 0
     if hi - lo + 1 > MAX_DOMAIN:
-        raise AnalysisLimit("value_domain_limit")
-    yield from range(lo, hi + 1)
+        return None
+    return range(lo, hi + 1)
 
 
 def _read(tree: dict[str, Any], path: Path) -> Any:
@@ -123,10 +121,20 @@ def alternatives(
     traced: Slice,
     tree: dict[str, Any],
     check: Callable[[], None],
-) -> dict[Path, list[Edit]]:
+) -> tuple[dict[Path, list[Edit]], bool]:
     """Group single-source variants before testing every singleton and pair of sites."""
     groups: dict[Path, list[Edit]] = {}
     seen: set[tuple[Path, str]] = set()
+
+    domains_complete = True
+
+    def values_for(name: str) -> Sequence[Scalar]:
+        nonlocal domains_complete
+        values = _values(engine, name)
+        if values is None:
+            domains_complete = False
+            return ()
+        return values
 
     def add(site: Path, edit: Edit) -> None:
         check()
@@ -142,7 +150,7 @@ def alternatives(
 
     for path, name in traced.writers.items():
         check()
-        values = (False, True) if path[-1] == "if" else _values(engine, name)
+        values = (False, True) if path[-1] == "if" else values_for(name)
         original = _read(tree, path)
         for value in values:
             add(path, Edit(path, original, value, 1))
@@ -151,7 +159,7 @@ def alternatives(
         if len(action.effects) >= 64:
             continue
         for name in sorted(names):
-            for value in _values(engine, name):
+            for value in values_for(name):
                 effect: dict[str, Any]
                 if name == "reward":
                     effect = {"add_reward": value}
@@ -182,4 +190,4 @@ def alternatives(
             and edit.path == ("terminal",)
         ):
             add(edit.path, edit)
-    return groups
+    return groups, domains_complete
