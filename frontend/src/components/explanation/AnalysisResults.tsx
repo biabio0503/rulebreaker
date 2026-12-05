@@ -140,6 +140,25 @@ export function AnalysisResults({
         {labels[a.reason] ?? a.reason}
       </p>
       <p>검증 범위 · {labels[a.search_extent] ?? a.search_extent}</p>
+      {a.symmetry && (
+        <details>
+          <summary>
+            행동 대칭성 · 추정 속성 {a.symmetry.candidates.length}개
+          </summary>
+          <p>
+            {a.symmetry.complete ? "대칭성 검사 완료" : "대칭성 검사 일부 완료"}{" "}
+            · {labels[a.symmetry.reason] ?? a.symmetry.reason}
+          </p>
+          {a.symmetry.candidates.map((p) => (
+            <p key={p.id}>
+              {p.action} ·{" "}
+              {p.kind === "permission" ? "허용 조건" : "실행 후 조건"}{" "}
+              <code>{String(p.expect)}</code> · 검사{" "}
+              {a.symmetry?.observations[p.id] ?? 0}회
+            </p>
+          ))}
+        </details>
+      )}
       <details>
         <summary>분석 조건과 탐색 한도</summary>
         <p>

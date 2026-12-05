@@ -1766,6 +1766,7 @@ export interface components {
              * @enum {string}
              */
             status: "CONFIRMED" | "POTENTIAL_RISK" | "NEEDS_INTENT" | "INCONCLUSIVE" | "BOUNDED_NO_FINDING" | "PROVEN";
+            symmetry?: components["schemas"]["SymmetrySummary"] | null;
             /** Transitions */
             transitions: number;
             witness: components["schemas"]["SemanticWitness-Output"] | null;
@@ -1782,6 +1783,8 @@ export interface components {
             mode: "rules" | "intent";
             /** Properties */
             properties?: components["schemas"]["SemanticProperty"][];
+            /** Symmetry Inference */
+            symmetry_inference?: boolean;
         };
         /** SemanticWitness */
         "SemanticWitness-Input": {
@@ -2042,6 +2045,19 @@ export interface components {
             visited?: number | null;
             /** Witnesses */
             witnesses?: components["schemas"]["WitnessSummary"][];
+        };
+        /** SymmetrySummary */
+        SymmetrySummary: {
+            /** Candidates */
+            candidates: components["schemas"]["SemanticProperty"][];
+            /** Complete */
+            complete: boolean;
+            /** Observations */
+            observations: {
+                [key: string]: number;
+            };
+            /** Reason */
+            reason: string;
         };
         /** Target */
         Target: {

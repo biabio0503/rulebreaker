@@ -27,6 +27,7 @@ from rulebreak.dsl.schema import (
 from rulebreak.dsl.source import Path
 
 Strategy = Literal["prefix", "ast", "dependency"]
+DEFAULT_STRATEGY: Strategy = "dependency"
 OPS = {
     "eq": "==",
     "ne": "!=",
@@ -253,6 +254,15 @@ def _structural_groups(
                     for k, v in _features(p, family_roles[p.action.id]).items()
                 }
             )
+            # A comparator edit changes the exact AST while preserving its
+            # inputs. Keep this weaker signal alongside exact clause evidence.
+            roles = family_roles[p.action.id]
+            clauses = p.guard.children if p.guard.op == "and" else (p.guard,)
+            for clause in clauses:
+                if clause.refs:
+                    bag[
+                        ("guard_inputs", tuple(sorted(roles[n] for n in clause.refs)))
+                    ] += 1
         features.append(bag)
         domains.append(
             (
@@ -301,7 +311,7 @@ def _families(compiled: Compiled, strategy: Strategy) -> list[list[Profile]]:
 
 
 def symmetry_families(
-    compiled: Compiled, strategy: Strategy = "prefix"
+    compiled: Compiled, strategy: Strategy = DEFAULT_STRATEGY
 ) -> list[tuple[str, ...]]:
     """Return the action IDs in each proposed family, before evidence collection."""
     return [
@@ -397,19 +407,17 @@ def _hypothesis(
             # Preserve positive price/payout variation within an otherwise
             # identical constant-rate update. Missing or redirected writes
             # still supply a testable post-state hypothesis.
+            rate = _rate(rule.value, peer_roles)
             if (
                 strategy == "dependency"
                 and field == other.field
                 and rule.op == other.op
+                and rate is not None
+                and rate == _rate(other.value, target_roles)
+                and shape(rule.condition, peer_roles)
+                == shape(other.condition, target_roles)
             ):
-                if (
-                    _rate(rule.value, peer_roles) is not None
-                    and _rate(rule.value, peer_roles)
-                    == _rate(other.value, target_roles)
-                    and shape(rule.condition, peer_roles)
-                    == shape(other.condition, target_roles)
-                ):
-                    return None
+                return None
             if field != other.field and other.op == rule.op == "set":
                 cause = (*cause, other.index, "set")
             elif field == other.field:

@@ -4201,6 +4201,16 @@
       },
       "SemanticReport": {
         "properties": {
+          "symmetry": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SymmetrySummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "mode": {
             "type": "string",
             "enum": [
@@ -4309,6 +4319,10 @@
       },
       "SemanticRequest": {
         "properties": {
+          "symmetry_inference": {
+            "type": "boolean",
+            "title": "Symmetry Inference"
+          },
           "independent_invariant_causes": {
             "type": "boolean",
             "title": "Independent Invariant Causes"
@@ -5276,6 +5290,41 @@
         "additionalProperties": false,
         "type": "object",
         "title": "Summary"
+      },
+      "SymmetrySummary": {
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/SemanticProperty"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "observations": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Observations"
+          },
+          "complete": {
+            "type": "boolean",
+            "title": "Complete"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "candidates",
+          "observations",
+          "complete",
+          "reason"
+        ],
+        "title": "SymmetrySummary"
       },
       "Target": {
         "properties": {

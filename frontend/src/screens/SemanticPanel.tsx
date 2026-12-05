@@ -27,6 +27,7 @@ export default function SemanticPanel({
   const [mode, setMode] = useState<Mode>("rules"),
     [props, setProps] = useState([initial("property_1")]),
     [editingIntent, setEditingIntent] = useState(false),
+    [symmetry, setSymmetry] = useState(false),
     [independent, setIndependent] = useState(false),
     [depth, setDepth] = useState("24"),
     [states, setStates] = useState("12000"),
@@ -63,6 +64,7 @@ export default function SemanticPanel({
     contract: {
       mode,
       bounds,
+      ...(symmetry ? { symmetry_inference: true } : {}),
       ...(independent ? { independent_invariant_causes: true } : {}),
       properties: mode === "intent" ? props : [],
     },
@@ -167,6 +169,14 @@ export default function SemanticPanel({
             onChange={(e) => setIndependent(e.target.checked)}
           />
           독립 불변식 원인까지 탐색
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            checked={symmetry}
+            onChange={(e) => setSymmetry(e.target.checked)}
+          />
+          유사 행동의 가드·효과 차이 검사
         </label>
         {!boundsValid && (
           <p role="status">

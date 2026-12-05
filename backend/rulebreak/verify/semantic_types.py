@@ -48,7 +48,7 @@ class SemanticBounds(Record):
 
 class SemanticRequest(Record):
     symmetry_inference: bool = Field(
-        default=False, exclude_if=lambda enabled: not enabled
+        default_factory=lambda: False, exclude_if=lambda enabled: not enabled
     )
     independent_invariant_causes: bool = Field(default_factory=lambda: False)
     mode: Mode

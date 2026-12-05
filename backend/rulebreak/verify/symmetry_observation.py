@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 
 from rulebreak.dsl.expressions import Scalar
 from rulebreak.dsl.properties import PropertyBinder, PropertyExpressions
 from rulebreak.engine import Engine, Move, State, Step
 
-from .board_types import location, precise
+from .board_types import World, location, precise
 from .semantic_checks import env, prefix
 from .semantic_types import SemanticWitness
 from .symmetry import Hypothesis, Strategy, hypotheses
@@ -35,6 +35,37 @@ class SymmetryChecks:
             if h.spec == self.actions[name].hypothesis.spec:
                 self.peers[name].append(h)
         self.coverage = {p.hypothesis.spec.id: 0 for p in self.actions.values()}
+
+    def all_found(self, found: Mapping[str, SemanticWitness]) -> bool:
+        return all(key in found for key in self.coverage)
+
+    def scan(
+        self,
+        worlds: Sequence[World],
+        depths: Sequence[int],
+        max_depth: int,
+        found: Mapping[str, SemanticWitness],
+        check_time: Callable[[], None],
+        step: Callable[[State, Move], Step],
+        collect: Callable[[Step, int], None],
+    ) -> None:
+        """Spend residual budget on reached boards after explicit monitors finish.
+
+        These comparisons depend only on the current board and attempted move.
+        The original product-state BFS parent supplies the path to that board.
+        """
+        moves = [m for m in self.engine.moves if m.action in self.actions]
+        seen: set[State] = set()
+        for node, (state, _) in enumerate(worlds):
+            check_time()
+            if self.all_found(found):
+                break
+            if depths[node] >= max_depth or state in seen:
+                continue
+            seen.add(state)
+            for move in moves:
+                if self.actions[move.action].hypothesis.spec.id not in found:
+                    collect(step(state, move), node)
 
     def observe(
         self, step: Step, peer_step: Callable[[State, Move], Step]
