@@ -5,7 +5,6 @@ from rulebreak.graph.contract_coverage import static_coverage
 from rulebreak.verify.semantic_checks import Checks
 from test_semantic_v2 import game, req
 
-
 BIT = {"type": "bool", "initial": False, "scope": "shared"}
 
 
@@ -13,7 +12,11 @@ def inspect(*duties, **kwargs):
     model = game(
         [
             {"id": "unlock", "effects": [{"set": "gate", "value": True}]},
-            {"id": "arm", "guard": "gate", "effects": [{"set": "armed", "value": True}]},
+            {
+                "id": "arm",
+                "guard": "gate",
+                "effects": [{"set": "armed", "value": True}],
+            },
             {
                 "id": "publish",
                 "params": {"pick": {"type": "bool", "initial": True}},
@@ -21,7 +24,7 @@ def inspect(*duties, **kwargs):
             },
             {"id": "rest", "effects": [{"add_reward": 1}]},
         ],
-        state=dict.fromkeys(["gate", "armed", "result", "spare"], BIT),
+        state={k: dict(BIT) for k in ("gate", "armed", "result", "spare")},
         **kwargs,
     )
     engine = Engine(model)
@@ -53,7 +56,11 @@ def test_before_only_guard_and_prestate_comparison_do_not_check_effects():
 
 
 def test_reflexive_alias_and_redundant_boolean_do_not_check_effects():
-    for expr in ("post_result == result", "result or not post_result", "true or result"):
+    for expr in (
+        "post_result == result",
+        "result or not post_result",
+        "true or result",
+    ):
         row = inspect(transition("empty", expr)).duties["empty"]
         assert row.read_variables == ["result"]
         assert row.constraint_variables == [] and row.assertion_actions == []
@@ -111,7 +118,9 @@ def test_history_and_ledger_observations():
 
 def test_duplicates_conflicts_scope_and_non_conflicts():
     def permission(name, expect, **extra):
-        return dict(id=name, kind="permission", action="publish", expect=expect, **extra)
+        return dict(
+            id=name, kind="permission", action="publish", expect=expect, **extra
+        )
 
     report = inspect(
         permission("allow", "result", params={"pick": True}),
@@ -127,6 +136,58 @@ def test_duplicates_conflicts_scope_and_non_conflicts():
 
 
 def test_fixed_range_tautology_has_no_independent_variable_constraint():
-    row = inspect({"id": "range", "kind": "invariant", "expect": "reward >= 0"}).duties["range"]
+    row = inspect({"id": "range", "kind": "invariant", "expect": "reward >= 0"}).duties[
+        "range"
+    ]
     assert row.read_variables == ["reward"]
     assert row.constraint_variables == []
+
+
+def test_conditional_self_evidence_does_not_expand_a_state_contract():
+    report = inspect(
+        {"id": "gate", "kind": "invariant", "when": "gate", "expect": "gate and result"}
+    )
+    assert report.duties["gate"].constraint_variables == ["result"]
+
+
+def test_necessary_condition_does_not_require_admission():
+    def necessary(name, expect):
+        return dict(
+            id=name,
+            kind="permission",
+            criterion="precondition",
+            expect=expect,
+            action="publish",
+        )
+
+    report = inspect(necessary("no_gate", True), necessary("blocked", False))
+    assert report.conflict_candidates == []
+    assert report.duties["no_gate"].assertion_actions == []
+    assert report.duties["blocked"].assertion_actions == ["publish"]
+
+
+def test_disjoint_and_shared_actor_writes():
+    model = game(
+        [
+            {
+                "id": "move",
+                "actors": ["second"],
+                "effects": [
+                    {"set": "personal", "value": True},
+                    {"set": "common", "value": True},
+                ],
+            }
+        ],
+        state={"personal": {**BIT, "scope": "actor"}, "common": BIT},
+    )
+    engine = Engine(model)
+    request = req(
+        {
+            "id": "scope",
+            "kind": "invariant",
+            "actor": "first",
+            "expect": "personal and common",
+        }
+    )
+    row = static_coverage(engine, Checks(engine, request).checks).duties["scope"]
+    assert row.constrained_effects == {"move": ["common"]}
