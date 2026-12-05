@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 const shapes = {
+  expand: "M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6",
   dashboard: "M3 3h7v8H3z M14 3h7v4h-7z M3 15h7v6H3z M14 11h7v10h-7z",
   studio: "m8 6-6 6 6 6 m8-12 6 6-6 6 m-3-15-3 18",
   simulator: "M6 3v18l15-9z",

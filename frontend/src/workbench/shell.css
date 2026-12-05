@@ -35,10 +35,9 @@
   display: grid;
   height: 100dvh;
   overflow: hidden;
-  grid-template: 48px minmax(0, 1fr) 26px / 44px var(--left, 204px) minmax(
-      0,
-      1fr
-    ) var(--right, clamp(290px, 24vw, 420px));
+  grid-template:
+    48px minmax(0, 1fr) 26px / 44px var(--left, 204px) minmax(0, 1fr)
+    var(--right, clamp(290px, 24vw, 420px));
 }
 .rb-shell[data-explore="false"] {
   --left: 0px;
@@ -234,5 +233,116 @@
   }
   .rb-document {
     padding: 8px;
+  }
+}
+.rb-shell {
+  --left: var(--explorer-size);
+  --right: var(--inspector-size);
+}
+.rb-center {
+  --bottom: var(--debug-size);
+}
+.rb-shell[data-focus="debug"] .rb-center {
+  grid-template-rows: 40px 0 minmax(0, 1fr);
+}
+.rb-shell[data-focus="debug"] .rb-document {
+  visibility: hidden;
+  padding: 0;
+}
+.rb-region {
+  position: relative;
+}
+.rb-separator {
+  position: absolute;
+  z-index: 2;
+  touch-action: none;
+}
+.rb-separator.left,
+.rb-separator.right {
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+}
+.rb-separator.left {
+  left: -1px;
+}
+.rb-separator.right {
+  right: -1px;
+}
+.rb-separator.top {
+  top: -1px;
+  height: 6px;
+  left: 0;
+  right: 0;
+  cursor: row-resize;
+}
+.rb-separator:hover,
+.rb-separator:focus-visible {
+  background: var(--rb-accent);
+}
+.rb-tabs .rb-expand,
+.rb-region .rb-expand,
+.rb-region > h2 > button {
+  margin-left: auto;
+}
+.rb-region .rb-expand,
+.rb-region > h2 > button {
+  border: 0;
+  background: transparent;
+  color: var(--rb-muted);
+  padding: 3px;
+}
+.rb-graph h2,
+.rb-saved-tools h3 {
+  margin-bottom: 6px;
+}
+.rb-graph p,
+.rb-saved-tools p {
+  color: var(--rb-muted);
+  margin-bottom: 10px;
+}
+.rb-graph-controls {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.rb-graph-controls label {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--rb-soft);
+}
+.rb-graph-controls select {
+  max-width: 100%;
+}
+.rb-graph .graph-scroll {
+  border: 1px solid var(--rb-border);
+  margin: 12px 0;
+}
+.rb-graph details {
+  margin-top: 10px;
+}
+.rb-saved-tools {
+  margin: 15px 0;
+}
+.rb-saved-tools button {
+  margin: 3px;
+}
+.rb-loading {
+  padding: 48px;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+@media (max-width: 799px) {
+  .rb-shell {
+    --left: 0px;
+    --right: 0px;
+  }
+  .rb-explorer,
+  .rb-inspector {
+    position: fixed;
   }
 }
