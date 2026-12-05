@@ -22,6 +22,7 @@ def first_violation(
     # Use the same temporal monitor, with private counters. Re-evaluating
     # just the final predicate loses deadline, reset and prerequisite state.
     monitor = copy(checks)
+    monitor.observations = None
     monitor.coverage = checks.coverage.copy()
     monitor.targets = set()
     if w.kind != "contradiction":

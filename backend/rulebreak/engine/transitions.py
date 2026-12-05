@@ -8,7 +8,7 @@ from itertools import product
 from typing import TypeVar, cast
 
 from rulebreak.dsl.compiler import Compiled
-from rulebreak.dsl.expressions import Expr, Scalar
+from rulebreak.dsl.expressions import Expr, ObservedValues, Scalar
 from rulebreak.dsl.schema import (
     BoolField,
     Domain,
@@ -41,18 +41,6 @@ class _Rejected(ValueError):
     def __init__(self, reason: str, message: str):
         super().__init__(message)
         self.reason = reason
-
-
-class _ObservedValues(dict[str, Scalar]):
-    """Record names actually evaluated, including expression short-circuiting."""
-
-    def __init__(self, values: dict[str, Scalar]):
-        super().__init__(values)
-        self.reads: set[str] = set()
-
-    def __getitem__(self, name: str) -> Scalar:
-        self.reads.add(name)
-        return super().__getitem__(name)
 
 
 @dataclass(frozen=True, slots=True)
@@ -398,7 +386,7 @@ class Engine:
     def propagates_input(self, step: Step, owner: str, assertion: Expr) -> bool:
         """Check for a common executed read between an assertion and a changed output."""
         actor = step.move.actor
-        source = _ObservedValues(self._env(self.snapshot(step.before, owner), owner))
+        source = ObservedValues(self._env(self.snapshot(step.before, owner), owner))
         assertion.evaluate(source)
         inputs = source.reads if owner == actor else source.reads & self._shared_fields
         inputs = inputs - dict(step.move.params).keys()
@@ -406,7 +394,7 @@ class Engine:
             return False
         before = self._env(self.snapshot(step.before, actor), actor)
         after = self._env(self.snapshot(step.after, actor), actor)
-        env = _ObservedValues(before | dict(step.move.params))
+        env = ObservedValues(before | dict(step.move.params))
         index = self._action_index[step.move.action]
         for i, event in enumerate(step.effects):
             if not event.fired:

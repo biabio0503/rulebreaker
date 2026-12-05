@@ -13,6 +13,18 @@ SemanticKey: TypeAlias = tuple["str | int | bool | SemanticKey", ...]
 LOW, HIGH = -(2**31), 2**31 - 1
 
 
+class ObservedValues(dict[str, Scalar]):
+    """Record names actually evaluated, including expression short-circuiting."""
+
+    def __init__(self, values: dict[str, Scalar]):
+        super().__init__(values)
+        self.reads: set[str] = set()
+
+    def __getitem__(self, name: str) -> Scalar:
+        self.reads.add(name)
+        return super().__getitem__(name)
+
+
 @dataclass(frozen=True, slots=True)
 class TypeSpec:
     """Scalar domain. An enum carries the full set of legal named values."""
