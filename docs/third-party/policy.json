@@ -207,6 +207,756 @@
       "origin": "Original RuleBreak Chromium capture of the local rule graph during the functional audit",
       "source": "docs/audit/FUNCTIONAL_TEST_REPORT.md",
       "sha256": "b6dffff11be86a4a8b498ef5b6a7d25114854da8cede47176e97d2a9088ee8d9"
+    },
+    "docs/design/finding-explainer/confirmed-state-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the refund finding in the local Finding Explainer review.",
+      "source": "docs/design/finding-explainer-review.md",
+      "sha256": "51c36c6aac04aabf8e46df1d977af530363ffe1de63508d8a41097eef985f3a6"
+    },
+    "docs/design/phase11/evidence/current/cause.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "4737ca9199b0806303143d494e39aa0351ecf4839a18dfab74af6d40321ee7d4"
+    },
+    "docs/design/phase11/evidence/current/complete.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "a246ad37ea0c2dc13e814a465d30fef44f42d2c5fd85e228f9afb6cb434be52d"
+    },
+    "docs/design/phase11/evidence/current/connection.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "2b4d70a01bacbdf3417319e2ce36b78cc1eef0ca1360c5cf04558ebec0dcaad7"
+    },
+    "docs/design/phase11/evidence/current/coverage.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "26ee94daffebcf9fd87dddd18195413f73a11c8eb73e660bdf359b696a418ee9"
+    },
+    "docs/design/phase11/evidence/current/dashboard.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "7bd3e8c4a0c8d80504c73996133f5cac7a4bb8d7c293734e37fdaec1ef30f8a3"
+    },
+    "docs/design/phase11/evidence/current/edited.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "1ef4e28408e396ef4d9360962f1a8bcbff7db4b72dec20e713646b231874b604"
+    },
+    "docs/design/phase11/evidence/current/finding-graph.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "9024a8d99c3b91a11bb7bc2bcb6c31344576e7895bd34db3a52662e462f863b2"
+    },
+    "docs/design/phase11/evidence/current/finding.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "5b9d3ce91ad7bf8899debbec87eef5efac197b1f9c064481422e2652c31b1743"
+    },
+    "docs/design/phase11/evidence/current/form.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "f95736d14872484fbbb3420d34d9e16a33713d00178359accaff151598b063c3"
+    },
+    "docs/design/phase11/evidence/current/graph.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "959cdee3e16d63a34fb4e435d45ff9d78a9ac641e99ba301654655019a8ace8e"
+    },
+    "docs/design/phase11/evidence/current/history.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "c73d9cc02b78e43dac699f9b29da459fd11fd2d9fef214344a826ed049cf84d5"
+    },
+    "docs/design/phase11/evidence/current/hunt-replay.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "df5c392836f01ed759b3236c770bab90920f97ba0c3ece4b797310c3398dd622"
+    },
+    "docs/design/phase11/evidence/current/hunter.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "ac7515eb4dcdb1cfaf5524853c8dfacd1719ee79122a8c803f94dad4ddbd332e"
+    },
+    "docs/design/phase11/evidence/current/intent.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "32461505c1c5a762e8460a44ef91d467063580dd4dd6cbedb24ee4e6dfcb8e34"
+    },
+    "docs/design/phase11/evidence/current/invalid.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "4a1681e1dadbd9e84d01185ca74ad8880650e87bc116fef9c02598d08b98bf1b"
+    },
+    "docs/design/phase11/evidence/current/liveness.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "91ee888c62d365654b3c98420f581e54d58642d8ec73cb20988b2bdeb6cdf04e"
+    },
+    "docs/design/phase11/evidence/current/partial.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "01bcc3627d3350854c9f76c9d510a4b0a667848690942a93745975f72208bbcc"
+    },
+    "docs/design/phase11/evidence/current/rechecked.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "31c773280525d900326f16db59dd30335b786d3b4a5b80454e7a6cb9cc3f0802"
+    },
+    "docs/design/phase11/evidence/current/replay.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "46053c28453a9b0bbf861aabf648ae09e7321238a75344a62d51aecea7771adb"
+    },
+    "docs/design/phase11/evidence/current/report-after-analysis.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "53567578796b0ca18dcc48277bf2acb020a57233400c2427c59981f877346dcf"
+    },
+    "docs/design/phase11/evidence/current/report-empty.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "27e59a772876181548ba2f307b9c4bfab5c99e3ec1aef96de94d714ebce28928"
+    },
+    "docs/design/phase11/evidence/current/report.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "37bc9a7154c9f1d1be2d2f92cfff516f898aaca0781966aa423391ddba2efed7"
+    },
+    "docs/design/phase11/evidence/current/risk.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "f2dfddf95da6bdad4a742b9fd9a879c79781a3909d1e96d85eb6403f844b12a8"
+    },
+    "docs/design/phase11/evidence/current/simulator.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "f19bc7da307c094fb6890f006d3a5258a93b1a7570511829d8b513bee466f6f8"
+    },
+    "docs/design/phase11/evidence/current/studio.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "fece67c965cc7761cc91e9ca9ffe72c4417a07986732fab97e717d8440fad04f"
+    },
+    "docs/design/phase11/evidence/current/suggestion.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "5610ad194e33e52cc2b2b72cf03c942119fd366287fcf5b7be4ee7ca69ba504c"
+    },
+    "docs/design/phase11/evidence/current/waiting.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local Phase 10 product for the Phase 11 review.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "b7b7a55f434a173bb16d1919dd1e9041afdc8d1920b6f1c316299171f7af1dd8"
+    },
+    "docs/design/phase11/evidence/workspace/analysis-settings.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "7586fd87df3bcecf82abc5c5ffc812a587626a3e389f84e32f8fae018af4f96f"
+    },
+    "docs/design/phase11/evidence/workspace/author-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "79fa6e95b52c1f3a221c694f3796afc6dd83494a598b0a688982508e78551722"
+    },
+    "docs/design/phase11/evidence/workspace/author-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "253469d7c71a767ab203aa55b7cb3030026904eded5ace087bf973814c09accc"
+    },
+    "docs/design/phase11/evidence/workspace/cause-candidates.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "1035a31d57027874a33eafe789cd7e35afeaee13b55a79826a25bb2c68271a15"
+    },
+    "docs/design/phase11/evidence/workspace/compare-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "5d375683d8cb7c323fc6b2c4941089f22980c751191c7f119ec4c8560a809a50"
+    },
+    "docs/design/phase11/evidence/workspace/compare-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "4513d2fa78436182677dee5c0bc1902cf22c5f6bc1b2a3ef93bb927746b9dab7"
+    },
+    "docs/design/phase11/evidence/workspace/confirmed-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "71047670c5284ac53753b693eafcc51f94a6542e96ff9a9dbdc316ecb854e93b"
+    },
+    "docs/design/phase11/evidence/workspace/confirmed-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "2279498203711b25a7fccadd057c30d6531d73833f1dc7646fa5b55e7d336c1e"
+    },
+    "docs/design/phase11/evidence/workspace/contracts-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "2ba055d074448819ab08f32226135a88b4b7aae70d5c17bab463ec3f4f118b23"
+    },
+    "docs/design/phase11/evidence/workspace/contracts-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "b8c4a79fca8085ecf2166bfd23f0c96a745535a65bc595d596008d15ece0f079"
+    },
+    "docs/design/phase11/evidence/workspace/edit-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "5a4897d1b96c75983341de4cbcef153546e1281703782a38ba514f2549866322"
+    },
+    "docs/design/phase11/evidence/workspace/edit-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "ee135e18d9f80b818b8e767a2a078c158ee244667f49a8ca98e7858830f83fe3"
+    },
+    "docs/design/phase11/evidence/workspace/empty-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "304a8951b143e5050ba15ad52377f9e8f00775494a96bc88930f7721d7fb7b45"
+    },
+    "docs/design/phase11/evidence/workspace/empty-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "8855680f1dc8fd1e79b2d450c49ad583fbdfd243348ba283fe6f6959425702d3"
+    },
+    "docs/design/phase11/evidence/workspace/game-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "98a668f2a5de47773b5516e9105946cd2a2fa4a89e8a008fe0ba7748c5367acf"
+    },
+    "docs/design/phase11/evidence/workspace/game-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "3f239cc86eadfed3960d9c4d5b9c6f480a5ae6484540e3f80a012b8f6e0d69d9"
+    },
+    "docs/design/phase11/evidence/workspace/graph-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "bfdca14b08573369e3cea18ebb8efa4617057f3707526ea4588902cc29a72c4e"
+    },
+    "docs/design/phase11/evidence/workspace/graph-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "05c43e4d512bdb188d9dbb00ea90f58463a3aa6a8974dee951f47915fe49e9a6"
+    },
+    "docs/design/phase11/evidence/workspace/inspector-drawer-390.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "73e2285295ac5fcfae44aa711f566f374a6296493af4dc44708c6eb67909f1be"
+    },
+    "docs/design/phase11/evidence/workspace/invalid-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "b4ab8430147c25fcfdbf7c03b707b9867a65b7d50490c352d9d64d3e43dc4de5"
+    },
+    "docs/design/phase11/evidence/workspace/invalid-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "b3d102ef570e209bb89c8622c6f7adf06d3923ca0526658ca4fa5e16824760d7"
+    },
+    "docs/design/phase11/evidence/workspace/normal-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "dcd9e1efda6d5b0760f0cc215bc10320423a4a30cb0b722bcac808a594a706b4"
+    },
+    "docs/design/phase11/evidence/workspace/normal-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "fae130e6ec88f2296107a092eb6451c1abc73725b92bd2917956b787f426831a"
+    },
+    "docs/design/phase11/evidence/workspace/offline-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "4224c1e64afe8fae616e201e0420b9e6a8d070c5264397c3997d152de492a30c"
+    },
+    "docs/design/phase11/evidence/workspace/offline-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "f6210c5b5b4792bc874b8b19b786a3340c50e560cd308fb5d6bb8cadd5e3bd2e"
+    },
+    "docs/design/phase11/evidence/workspace/partial-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "b8e3abda4c81d5aeecfd237340dd2f016fe52de74541c55b159ccff30c9ab826"
+    },
+    "docs/design/phase11/evidence/workspace/partial-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "a9f7ebad0f81d0c8ae1be15fcfd4df45ebd40b0000745103b1be4a52c958f019"
+    },
+    "docs/design/phase11/evidence/workspace/previous-execution.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "2aaf0dd5e589c270a6520f3a43ec3a9ebab9dc49ab36f86e45b68ada9c1e9a4c"
+    },
+    "docs/design/phase11/evidence/workspace/replay-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "c0304933fb57720c06778b112cfda052d67cd4f057a2018ba7d7b9c9f5eaac52"
+    },
+    "docs/design/phase11/evidence/workspace/replay-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "970319fc5e44a110093df3faa589a7f78a19a280ed868a79342b51f56bd2b8b8"
+    },
+    "docs/design/phase11/evidence/workspace/review-before.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "4aa3f2116d48cb4980e244ee200abe0fce2c97b4c491db1939e74f956a4f2538"
+    },
+    "docs/design/phase11/evidence/workspace/risk-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "2353005878efc49c14ea18488cf5bb2796166b783130cadeedd40dad30db889a"
+    },
+    "docs/design/phase11/evidence/workspace/risk-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "42f6f8a519361b4056b9680759e27e7b845abe062b7063a7d032cf8136126fe9"
+    },
+    "docs/design/phase11/evidence/workspace/running-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "4976eccb3988e9478e11dc768b64ebb17e55e83a2fa3e65a98fdd7a78176c92c"
+    },
+    "docs/design/phase11/evidence/workspace/running-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "74dcd498481805f64bc3f37d91ea793ecf0ab72f05e4b1c36c968c2a00008094"
+    },
+    "docs/design/phase11/evidence/workspace/welcome-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "8eaf86ad179aad796d2c09bf57e541ba955708374b4f7eef9ce9e746b451a9e5"
+    },
+    "docs/design/phase11/evidence/workspace/welcome-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "87ea712fd1f4d7a97f93dc213d2a298a54f0490e151a579d8a8136dd1ae816a7"
+    },
+    "docs/design/phase11/evidence/workspace/yaml-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "f461a998b24c441bb4d83c7d071490d3c209a00fcfe6fe568bda621d427b4b4d"
+    },
+    "docs/design/phase11/evidence/workspace/yaml-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 11 workspace prototype.",
+      "source": "docs/design/phase11/evidence/CAPTURES.md",
+      "sha256": "a64195f39a26d07de29fb54fe1046dbddb87f421812ca3b9425020b88ede78ee"
+    },
+    "docs/design/phase12-1/after/confirmed-state-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Playwright screenshot of the revised local product during the Phase 12.1 review.",
+      "source": "EVALUATION.md",
+      "sha256": "198c99f6ee04d9ac42f162736d54d0a5a87f3b2fc7896176e62c8f0479798005"
+    },
+    "docs/design/phase12-1/after/game-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Playwright screenshot of the revised local product during the Phase 12.1 review.",
+      "source": "EVALUATION.md",
+      "sha256": "0e5b3d508c9feaaa0e611cd630eedb8c72090040a5bee7eaed60645e8cfa0140"
+    },
+    "docs/design/phase12-1/after/graph-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Playwright screenshot of the revised local product during the Phase 12.1 review.",
+      "source": "EVALUATION.md",
+      "sha256": "e15224e762b17def69aaae325607415d8d9842992f1a3fd44999aa5318ef7503"
+    },
+    "docs/design/phase12-1/after/inspector-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Playwright screenshot of the revised local product during the Phase 12.1 review.",
+      "source": "EVALUATION.md",
+      "sha256": "9399468b58db7f3afb31b34285bb859adf97f7d578228a0e0fb1bf7dfc62d5d0"
+    },
+    "docs/design/phase12-1/after/recheck-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Playwright screenshot of the revised local product during the Phase 12.1 review.",
+      "source": "EVALUATION.md",
+      "sha256": "9e250149ed864107ce142ce026c232501f594bc040c6be2f2995206653baf3f3"
+    },
+    "docs/design/phase12-1/before/confirmed-state-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Playwright screenshot of the local product before the Phase 12.1 revision.",
+      "source": "EVALUATION.md",
+      "sha256": "0ca4abca813b95b632d388f614f107e623ec1f51f4d5ac422b7032e1c0c0945b"
+    },
+    "docs/design/phase12-1/before/game-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Playwright screenshot of the local product before the Phase 12.1 revision.",
+      "source": "EVALUATION.md",
+      "sha256": "2613d2a3a6af0e7df540a80beb5887109d85168fdef4f3d50ef3009c4e9606f6"
+    },
+    "docs/design/phase12-1/before/inspector-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Playwright screenshot of the local product before the Phase 12.1 revision.",
+      "source": "EVALUATION.md",
+      "sha256": "605c26dda153abb1eab31a01bbaf9aa7e3199818b499f8713e6fe57cc47ac792"
+    },
+    "docs/design/phase12/screens/api-error-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "04b04c7dc03075e19c8d80c460899807b59ee38f898558cc03c68c9ccecc9728"
+    },
+    "docs/design/phase12/screens/api-error-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "3d7a74c165af3f7ce34288c35712299ff5d13d1a01b5d145ef926c58ef9fe945"
+    },
+    "docs/design/phase12/screens/api-error-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "fe5a43a3cb7511291a51ddd4767abaee378e25b4f3a9befd16586be5193d8d38"
+    },
+    "docs/design/phase12/screens/authoring-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "14d23df1fa024c222f39ff66328c7cc47c406f41033d33c7b746546fc8e41f68"
+    },
+    "docs/design/phase12/screens/authoring-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "3d86a5abc43d4d556cb51e6802fe7b9c8eec09a99d29432d381c7484bdfe31df"
+    },
+    "docs/design/phase12/screens/authoring-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "3117312a0e1fd162832d313dd740ab687cd86ed7f387ae456bbe0c6724382868"
+    },
+    "docs/design/phase12/screens/confirmed-state-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "3f48925d490dd03df773e4d866cccbd560c6824551cacec0863031fbe35ea01f"
+    },
+    "docs/design/phase12/screens/confirmed-state-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "141c9b89aace4d978fecd2024c0bbc5caddbf3498d2b99846136f7aab17596b3"
+    },
+    "docs/design/phase12/screens/confirmed-state-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "0d8d3bcfe5060f76fe3bb6d18df125cde616a6e6075196bbf6738fe7f8b69e28"
+    },
+    "docs/design/phase12/screens/contracts-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "444c9b4f629e9e977f18496fe0d5431d5a922f721872a7ab99829403a0e3b4ee"
+    },
+    "docs/design/phase12/screens/contracts-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "3920ce65c0542b996abd0b1478ff4928dda0084f2785a2b0821c572e81cc26d1"
+    },
+    "docs/design/phase12/screens/contracts-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "3fa3fc634a0a843d7197998acd1e693c25834d9c487a82bf0d8e5c55a31a2958"
+    },
+    "docs/design/phase12/screens/game-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "d1628031f7156372c403f665ac4528e3c3305d1617df27b0ecc9821b3d374df3"
+    },
+    "docs/design/phase12/screens/game-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "cdbee383426b02299d0501f7d26044a11f0391a1c295070c39fc52e8f0cee57c"
+    },
+    "docs/design/phase12/screens/game-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "07fc0342cc0ce1a9e79ffa848b189bc8d0df93c7c7d704b00a3d09f02d5c7c0e"
+    },
+    "docs/design/phase12/screens/graph-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "39ace5045657c2bf238df5be69089d7fb4ed2ff5d7931df11e35fdf603a701e7"
+    },
+    "docs/design/phase12/screens/graph-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "90538a7064e66299c0c030cdaa472e2577e13364536aad20e2e0e37c71eef2df"
+    },
+    "docs/design/phase12/screens/graph-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "5f21351026c8524e1f1bedee61b0afb9724ce3667a9a073c3b88a399c6d90580"
+    },
+    "docs/design/phase12/screens/invalid-yaml-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "323443ac61902aae7bd92c9032ab259c1569dda78ce9db845318dc230137137a"
+    },
+    "docs/design/phase12/screens/invalid-yaml-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "d542efb2ad59ce40c174162dcc45909d46ef1d968ca0dba94086b14eacb5efc0"
+    },
+    "docs/design/phase12/screens/invalid-yaml-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "8f69ecac3fc908bdc461086a5255bff45af0e11b618f6f2fb82b3263cce9aaa5"
+    },
+    "docs/design/phase12/screens/normal-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "b48e972be2663e8e0fc023f595128a11dbdec2c2f8a779776b89de7dd615f9b8"
+    },
+    "docs/design/phase12/screens/normal-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "c562fadbc50f8fce8677cc2ceb0a60fdb713b7b33c6ea6b24ca3b548e241fa52"
+    },
+    "docs/design/phase12/screens/normal-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "76a62551c675f448cdb046e9192c9126b3fd45a4c63506e440a003533ac53ccf"
+    },
+    "docs/design/phase12/screens/partial-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "89f47530aeab5c7f38e24a97367c6caf1074f6e81fdcbc5d6323b6893a321a1b"
+    },
+    "docs/design/phase12/screens/partial-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "22430224808f1f1d4bf41e277472d86f8c0058e3cdbf7f8993f6d4bbc37efa82"
+    },
+    "docs/design/phase12/screens/partial-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "f3439eeed357afc69ba18ccaa3a255a246ce71fd479159f7620b013497ac4588"
+    },
+    "docs/design/phase12/screens/recheck-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "39dbff58e34f59c232b82fc33dfc67e1a36507809dbd1b823cc264f0047e1202"
+    },
+    "docs/design/phase12/screens/recheck-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "08515fd69f7954eaf5b8c01197b31d69f5c4921ee49114610b5f455434a7249e"
+    },
+    "docs/design/phase12/screens/recheck-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "82670d5e7f4662f7feef828b16702261dfb4132aa8fd540ed360d62c0d66c600"
+    },
+    "docs/design/phase12/screens/replay-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "1f3612c8012add994df13f28cf657b207a52280712ee5532b04d8d1ed36da372"
+    },
+    "docs/design/phase12/screens/replay-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "ea33a66a685a0271c0138d3f851874a1a4c7a6625b0c1e0639ecb9a5151cc289"
+    },
+    "docs/design/phase12/screens/replay-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "0593cf207ba05fa70f51f51e5c08bfeca5ff38ec6fb4cd533233e5803792ed85"
+    },
+    "docs/design/phase12/screens/risk-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "ff00c70224693b0a61b97e1207a26235637d0270a5958142a3d677f5f9f1f0da"
+    },
+    "docs/design/phase12/screens/risk-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "cd553ccce0f0e7262ee4d911d802bbf3a67db196112174945299ad1a117d67d8"
+    },
+    "docs/design/phase12/screens/risk-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "6e408bb0e92e3f30cfc68466219f7be3dcb74a57553cf950de570f0b8654ccc0"
+    },
+    "docs/design/phase12/screens/welcome-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "f5f6d7298ce2f57f929f52e2b04969c695f02565f70d75dbb6d2d5a9049c7dbb"
+    },
+    "docs/design/phase12/screens/welcome-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "8d5bdd7df3fd4e6f33f0ab408e1c7f8463e7bd1d88e879c9a728c71eda288751"
+    },
+    "docs/design/phase12/screens/welcome-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "69da1cb5665d87317e1ee1dd365d59357d09e1df0b869d38acd75166fa21cbaf"
+    },
+    "docs/design/phase12/screens/workspace-yaml-1280.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "9b4dc7b9e5a6de8f94fd2d7767cfe8182610eb50223eb5cf51b3df696130225d"
+    },
+    "docs/design/phase12/screens/workspace-yaml-1440.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "7afab4155221803dffe558fe3c85d7fcb2ecb2326a5282b77004e6b5e6445b90"
+    },
+    "docs/design/phase12/screens/workspace-yaml-1920.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the Phase 12 local product during the visual regression review.",
+      "source": "docs/design/phase12/VISUAL_QA_REPORT.md",
+      "sha256": "5bc123081d8079fb71e94ccfe1ade8625b65a5918f0eb8d4ef265cd5d477baee"
+    },
+    "docs/design/phase13/screens/01-welcome.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local product from the Phase 13 UI review.",
+      "source": "EVALUATION.md",
+      "sha256": "90f2f4f70b355b78e17a5f13385ba061d63b139ab9839de9f02b09d5aa95af05"
+    },
+    "docs/design/phase13/screens/02-editor.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local product from the Phase 13 UI review.",
+      "source": "EVALUATION.md",
+      "sha256": "cf82bf13ebb432e37a5071a0543e6868b21b2b7e1f41de420d44ef8bd21a129a"
+    },
+    "docs/design/phase13/screens/03-refund.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local product from the Phase 13 UI review.",
+      "source": "EVALUATION.md",
+      "sha256": "e4b9c6380fc6c58dc1414807e15949a22849c1301053b7bea5a6de7708260849"
+    },
+    "docs/design/phase13/screens/04-comparison.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local product from the Phase 13 UI review.",
+      "source": "EVALUATION.md",
+      "sha256": "7021e4e737aa81fc3764e11e25be14b7ba23f13cabe56103cc1ae2b9ecfe5283"
+    },
+    "docs/design/phase13/screens/05-graph-debugger.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local product from the Phase 13 UI review.",
+      "source": "EVALUATION.md",
+      "sha256": "c0115391c445362bb6d711f8b336ed6cf34d065165862263bb2224fb61cd8304"
+    },
+    "docs/design/phase13/screens/06-coverage.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local product from the Phase 13 UI review.",
+      "source": "EVALUATION.md",
+      "sha256": "7d866f93e2865bb9008b837d18f7843540d81e0596bd6f7e4a61797711470814"
+    },
+    "docs/design/phase13/screens/07-connect-four.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local product from the Phase 13 UI review.",
+      "source": "EVALUATION.md",
+      "sha256": "f8162be2c5402917ec3398d1bbd72cbf4c61c38b0486edbd4292e47b0032e961"
+    },
+    "docs/design/phase13/screens/08-recheck.png": {
+      "license": "MIT",
+      "origin": "RuleBreak original Chromium screenshot of the local product from the Phase 13 UI review.",
+      "source": "EVALUATION.md",
+      "sha256": "bddb3ea67b37ee6276a3c83cd37506303ddbe86d9f26eb832aa7701a442e1dd9"
     }
   },
   "supplemental_review": {
