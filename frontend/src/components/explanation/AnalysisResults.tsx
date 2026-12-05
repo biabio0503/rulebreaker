@@ -20,6 +20,7 @@ import {
 } from "./evidence";
 import { labels, severity, impactReason } from "./labels";
 import { packet } from "./packet";
+import { ContractCoverage } from "./ContractCoverage";
 import { markdown } from "./report";
 import { RuleGraph, sourceLookup } from "./RuleGraph";
 import { SourceLinks, TracePlayer } from "./TracePlayer";
@@ -140,6 +141,7 @@ export function AnalysisResults({
         {labels[a.reason] ?? a.reason}
       </p>
       <p>검증 범위 · {labels[a.search_extent] ?? a.search_extent}</p>
+      {a.contract_coverage && <ContractCoverage report={a.contract_coverage} />}
       <details>
         <summary>분석 조건과 탐색 한도</summary>
         <p>
@@ -163,12 +165,13 @@ export function AnalysisResults({
             2,
           )}
         </pre>
-        <h5>조건별 검사 횟수</h5>
-        {Object.entries(a.coverage).map(([id, count]) => (
-          <p key={id}>
-            {id} · {count}회
-          </p>
-        ))}
+        {!a.contract_coverage && <h5>조건별 검사 횟수</h5>}
+        {!a.contract_coverage &&
+          Object.entries(a.coverage).map(([id, count]) => (
+            <p key={id}>
+              {id} · {count}회
+            </p>
+          ))}
       </details>
       <div className="action-row">
         <button

@@ -774,6 +774,39 @@ export interface components {
             /** Violations */
             violations: string[];
         };
+        /** ContractCoverage */
+        ContractCoverage: {
+            /** Additional Contract Actions */
+            additional_contract_actions: string[];
+            /** Additional Contract Variables */
+            additional_contract_variables: string[];
+            /** Dynamic */
+            dynamic: {
+                [key: string]: components["schemas"]["DynamicDuty"];
+            };
+            /** Limited Actions */
+            limited_actions: string[];
+            /** Limited Contracts */
+            limited_contracts: string[];
+            /** Limited Variables */
+            limited_variables: string[];
+            /**
+             * Scope Note
+             * @default 행동·변수는 해당 계약 조건을 실제로 한 번 이상 검사했을 때 집계합니다. 위반을 발견한 검사도 포함합니다. 높은 커버리지에서도 계약 밖 결함은 남을 수 있습니다.
+             */
+            scope_note: string;
+            static: components["schemas"]["StaticCoverage"];
+            /** Unapplied Contracts */
+            unapplied_contracts: string[];
+            /** Unverified Actions */
+            unverified_actions: string[];
+            /** Unverified Variables */
+            unverified_variables: string[];
+            /** Verified Actions */
+            verified_actions: string[];
+            /** Verified Variables */
+            verified_variables: string[];
+        };
         /** ContributionEffect */
         ContributionEffect: {
             /** Add Contribution */
@@ -811,6 +844,32 @@ export interface components {
             path: (string | number)[];
             /** Rule Id */
             rule_id: string;
+        };
+        /** DynamicDuty */
+        DynamicDuty: {
+            /** Antecedent True */
+            antecedent_true: number;
+            /** Applications */
+            applications: number;
+            /** Checked Actions */
+            checked_actions: string[];
+            /** Checked Variables */
+            checked_variables: string[];
+            /** Checks */
+            checks: number;
+            /** Executed Actions */
+            executed_actions: string[];
+            /** Opportunities */
+            opportunities: number;
+            /** Related State Reached */
+            related_state_reached: boolean;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "exercised" | "vacuous" | "not_reached_within_bounds" | "violated" | "incomplete";
+            /** Violations */
+            violations: number;
         };
         /** EditDTO */
         EditDTO: {
@@ -1737,6 +1796,7 @@ export interface components {
             bounds: components["schemas"]["SemanticBounds"];
             /** Candidate Hash */
             candidate_hash: string;
+            contract_coverage?: components["schemas"]["ContractCoverage"] | null;
             /** Coverage */
             coverage: {
                 [key: string]: number;
@@ -1977,6 +2037,56 @@ export interface components {
         Source: {
             /** Source */
             source: string;
+        };
+        /** StaticCoverage */
+        StaticCoverage: {
+            /** Conflict Candidates */
+            conflict_candidates: [
+                string,
+                string
+            ][];
+            /** Duplicate Candidates */
+            duplicate_candidates: [
+                string,
+                string
+            ][];
+            /** Duties */
+            duties: {
+                [key: string]: components["schemas"]["StaticDuty"];
+            };
+            /** Unobserved Variables */
+            unobserved_variables: string[];
+            /** Unreferenced Actions */
+            unreferenced_actions: string[];
+        };
+        /** StaticDuty */
+        StaticDuty: {
+            /** Assertion Actions */
+            assertion_actions?: string[];
+            /** Constrained Effects */
+            constrained_effects?: {
+                [key: string]: string[];
+            };
+            /** Constraint Variables */
+            constraint_variables?: string[];
+            /** Dependency Reads */
+            dependency_reads?: {
+                [key: string]: string[];
+            };
+            /** Dependency Writes */
+            dependency_writes?: {
+                [key: string]: string[];
+            };
+            /** Direct Actions */
+            direct_actions?: string[];
+            /** Indirect Actions */
+            indirect_actions?: string[];
+            /** Indirect Variables */
+            indirect_variables?: string[];
+            /** Pre Variables */
+            pre_variables?: string[];
+            /** Read Variables */
+            read_variables?: string[];
         };
         /** StepDetail */
         StepDetail: {

@@ -76,6 +76,18 @@ test("독립 설계 의도의 문자열을 보존하고 버전 저장 후 같은
     seconds: 1.5,
   });
   expect(before.analysis.status).toBe("CONFIRMED");
+  expect(before.analysis.contract_coverage.dynamic.yes.status).toBe("violated");
+  const coverage = page.getByRole("region", { name: "설계 계약 커버리지" });
+  await expect(
+    coverage.getByRole("heading", { name: "설계 계약 커버리지" }),
+  ).toBeVisible();
+  await coverage.getByText("yes · 적용 상태에서 위반 발견").click();
+  await expect(
+    coverage.getByRole("table", { name: "탐색에서 관측한 횟수와 범위" }),
+  ).toContainText("stock");
+  const reportText = await download("Markdown 보고서 내보내기", "md");
+  expect(reportText).toContain("적용 상태에서 위반 발견");
+  expect(reportText).toContain(before.analysis.contract_coverage.scope_note);
   expect(before.analysis.findings[0]).toMatchObject({
     property_id: "yes",
     actor: "P",

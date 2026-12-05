@@ -46,6 +46,18 @@ npm run dev --prefix frontend
 
 탐색이 끝난 이유와 범위를 결과에서 확인한다. 제한에 도달하면 더 깊은 상태의 위반은 미확인이다. 후속 탐지 성능 평가에는 이전의 실제 게임·입력 모드별 결과와 원래 분모를 사용한다. [예제의 시작 위치와 공식 자료](examples/README.md) · [규칙 작성 가이드](docs/rule-modeling.md) · [공개 평가와 한계](docs/optimization/2026-12-05/BASELINE.md)
 
+## 설계 계약의 검증 범위
+
+Rule Studio에서 **규칙 검증 V2 → 설계 의도**를 선택해 독립 의도를 입력하고 **현재 규칙 검사**를 실행한다. **설계 계약 커버리지**에서 실제로 검사한 행동·상태 변수, 추가 계약을 검토할 영역, 탐색 한도로 남은 의무를 확인한다. 각 의무를 펼치면 전제 성립·적용·실제 검사·위반 횟수와 정적 참조 관계를 볼 수 있다. 동일한 정보가 Markdown과 JSON 보고서, `POST /api/v1/semantic/analyze` 응답의 `contract_coverage`, `POST /api/v1/semantic/result?explanation_version=2` 응답의 `analysis.contract_coverage`에 담긴다.
+
+서버 없이 모델 YAML과 Studio에서 내보낸 설계 의도 파일로도 실행할 수 있다. 설계 의도 YAML 또는 JSON은 최상위 `properties` 배열을 갖는다. 선택적으로 `bounds`에서 Studio와 같은 탐색 한도를 지정할 수 있다.
+
+```sh
+.venv/bin/python -m rulebreak.verify model.yaml --contract intent.yaml
+```
+
+검증 목록은 해당 행동·변수에 대한 계약 조건을 한 번 이상 검사한 범위다. 높은 커버리지에서도 계약이 명시하지 않은 결함이나 탐색하지 못한 조건이 남을 수 있다.
+
 ## 구성과 테스트
 
 `backend/rulebreak/dsl`은 YAML을 타입이 있는 유한 모델로 변환한다. `engine`은 한 행동의 조건과 효과를 동일한 이전 상태에서 평가한다. `search`, `blame`, `verify`, `graph`가 탐색, 원인 분석, 의미 검증과 의존성 그래프를 구현한다. FastAPI, SQLite, 별도 worker 프로세스는 이 코어를 호출한다. React/TypeScript 화면은 로컬 API를 사용한다.
