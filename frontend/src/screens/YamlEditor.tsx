@@ -59,10 +59,12 @@ export default function YamlEditor({
   editor,
   onChange,
   searchable = false,
+  selectedLine,
 }: {
   source: string;
   readOnly: boolean;
   searchable?: boolean;
+  selectedLine?: number;
   invalid: boolean;
   editor: RefObject<HTMLTextAreaElement | null>;
   onChange: (s: string) => void;
@@ -97,15 +99,39 @@ export default function YamlEditor({
       editor.current = null;
     };
   }, [invalid, editor]);
+  useLayoutEffect(() => {
+    const input = editor.current;
+    if (!input || !selectedLine) return;
+    const rowTop = 12 + (selectedLine - 1) * 22;
+    if (
+      rowTop < input.scrollTop ||
+      rowTop + 22 > input.scrollTop + input.clientHeight
+    ) {
+      input.scrollTop = Math.max(0, rowTop - 44);
+      if (gutter.current) gutter.current.scrollTop = input.scrollTop;
+      const layer = stack.current?.querySelector("pre");
+      if (layer) layer.scrollTop = input.scrollTop;
+    }
+  }, [editor, selectedLine]);
   const text = useMemo(() => highlighted(source), [source]);
-  const numbers = useMemo(
-    () =>
-      source
-        .split(/\r\n|[\r\n\u0085\u2028\u2029]/)
-        .map((_, i) => String(i + 1))
-        .join("\n"),
-    [source],
-  );
+  const numbers = useMemo(() => {
+    const lines = source
+      .split(/\r\n|[\r\n\u0085\u2028\u2029]/)
+      .map((_, i) => String(i + 1));
+    if (!selectedLine || selectedLine > lines.length) return lines.join("\n");
+    return (
+      <>
+        {lines
+          .slice(0, selectedLine - 1)
+          .map((n) => n + "\n")
+          .join("")}
+        <mark title="선택된 규칙 위치">{selectedLine}</mark>
+        {selectedLine < lines.length
+          ? "\n" + lines.slice(selectedLine).join("\n")
+          : ""}
+      </>
+    );
+  }, [source, selectedLine]);
   return (
     <>
       {searchable && (

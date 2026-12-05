@@ -68,7 +68,7 @@ export default function Shell({
   const [selectedPath, selectPath] = useState<(string | number)[] | null>(null);
   const [explore, setExplore] = useState(() => window.innerWidth >= 1050);
   const [inspect, setInspect] = useState(() => window.innerWidth >= 800);
-  const [debug, setDebug] = useState(true);
+  const [debug, setDebug] = useState(false);
   const [focus, setFocus] = useState<"editor" | "debug" | null>(null);
   const [viewport, setViewport] = useState({
     width: window.innerWidth,

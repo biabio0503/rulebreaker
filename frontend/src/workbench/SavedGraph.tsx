@@ -27,7 +27,25 @@ export function SavedGraph({
     (signal) => reviewApi.graph(revision!.id, signal),
   );
   const graph = result.data;
+  const sourceMatches = !!revision && source === revision.source;
+  const path = session?.selectedPath;
+  const matching =
+    sourceMatches && path
+      ? graph?.nodes
+          .filter(
+            (n) =>
+              n.path.length > 0 &&
+              n.path.every((piece, i) => piece === path[i]),
+          )
+          .sort((a, b) => b.path.length - a.path.length)[0]
+      : undefined;
+  function selectNode(id: string) {
+    select(id);
+    const node = graph?.nodes.find((n) => n.id === id);
+    if (sourceMatches && node) session?.selectPath(node.path);
+  }
   const focus =
+    matching ??
     graph?.nodes.find((n) => n.id === selected) ??
     graph?.nodes.find((n) => n.kind === "action") ??
     graph?.nodes[0];
@@ -63,7 +81,7 @@ export function SavedGraph({
                 그래프 노드
                 <select
                   value={focus.id}
-                  onChange={(e) => select(e.target.value)}
+                  onChange={(e) => selectNode(e.target.value)}
                 >
                   {graph.nodes.map((n) => (
                     <option key={n.id} value={n.id}>
@@ -91,7 +109,7 @@ export function SavedGraph({
               focus={focus}
               related={edges}
               active={new Set()}
-              select={select}
+              select={selectNode}
             />
             <button
               disabled={!revision || source !== revision.source}

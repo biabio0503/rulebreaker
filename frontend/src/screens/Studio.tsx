@@ -345,6 +345,15 @@ export default function Studio({
       reject(error);
     }
   };
+  const selectedSourcePath = workspace?.selectedPath;
+  const selectedLine =
+    current && selectedSourcePath
+      ? validated.spans.find(
+          (span) =>
+            span.path.length === selectedSourcePath.length &&
+            span.path.every((part, i) => part === selectedSourcePath[i]),
+        )?.line
+      : undefined;
   const saveButton = (
     <button
       className={workspace ? "" : "primary"}
@@ -429,6 +438,7 @@ export default function Studio({
             editor={editor}
             onChange={replaceSource}
             searchable={!!workspace}
+            selectedLine={selectedLine}
           />
         ) : (
           <fieldset className="form-busy" disabled={busy}>

@@ -216,3 +216,10 @@
   overflow: auto;
   white-space: pre-wrap;
 }
+.rb-shell .gutter mark {
+  background: var(--rb-selected);
+  color: var(--rb-accent);
+  font-weight: 700;
+  outline: 1px solid var(--rb-accent);
+  border-radius: 2px;
+}
