@@ -27,6 +27,8 @@ __all__ = [
 ]
 
 
+Strategy = Literal["prefix", "ast", "dependency"]
+DEFAULT_STRATEGY: Strategy = "dependency"
 Mode = Literal["rules", "intent"]
 Basis = Literal["explicit", "intent", "structural", "inferred"]
 SearchExtent = Literal["exhaustive", "partial", "invalid_input", "evaluation_error"]

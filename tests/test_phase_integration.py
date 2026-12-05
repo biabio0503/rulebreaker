@@ -153,3 +153,41 @@ def test_cli_and_api_agree_on_the_same_inferred_witness(tmp_path, lab):
         },
     )
     assert detail.status_code == 200 and detail.json() == cli["cause_analysis"]
+
+
+def test_two_peer_groups_after_a_producer_do_not_hide_two_contracts():
+    # The first reachable mismatch requires open_gate. The two families differ
+    # in parameter domain; their triggered state effects are deliberately alike.
+    actions = [{"id": "open_gate", "effects": [{"set": "count", "value": 1}]}]
+    for prefix, parameterized in [("basic", False), ("tagged", True)]:
+        for index in range(3):
+            action = {
+                "id": f"{prefix}_{index}",
+                "guard": "count == 2" if index < 2 else "count > 0",
+                "effects": [{"set": "flag", "value": True}],
+            }
+            if parameterized:
+                action["params"] = {"tag": {"type": "bool", "initial": True}}
+            actions.append(action)
+    model = compile_model(source([], actions=actions))
+    properties = [
+        {"id": x, "kind": "invariant", "expect": "not flag"}
+        for x in ("safety", "separate_duty")
+    ]
+    req = intent(*properties)
+    off = verify_semantic(model, req.model_copy(update={"symmetry_inference": False}))
+    on = verify_semantic(model, req)
+    assert off.contract_coverage == on.contract_coverage
+    assert on.contract_coverage.verified_variables == ["flag"]
+    confirmed = [w for w in on.findings if w.certainty == "CONFIRMED"]
+    assert confirmed == off.findings and len(confirmed) == 2
+    assert confirmed[0].moves == confirmed[1].moves
+    detail = analyze_causes(model, req, confirmed[0])
+    assert "open_gate" in [m.action for m in detail.predecessors]
+    risks = [w for w in on.findings if w.basis == "inferred"]
+    assert {w.condition.action for w in risks} == {"basic_2", "tagged_2"}
+    for risk in risks:
+        assert risk.moves[0].action == "open_gate" and replay_semantic_witness(
+            model, req, risk
+        )
+        assert analyze_causes(model, req, risk).first_violation_step == 2

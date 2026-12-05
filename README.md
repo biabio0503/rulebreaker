@@ -100,3 +100,5 @@ OpenAPI 계약을 수정한 경우 `frontend`에서 `npm run api:generate`를 �
 상태 키, 다중 행위자 비교, 재현 축소와 계산 비용은 [알고리즘 설명](docs/algorithms.md)에서 확인할 수 있다.
 
 의존성을 변경한 뒤에는 저장소 루트에서 `.venv/bin/python scripts/oss_inventory.py --check`를 실행한다. 소스 ZIP과 브라우저·Python 배포물의 고지를 검사하는 명령은 [라이선스 검증 절차](THIRD_PARTY_NOTICES.md#재생성-및-배포-검사)에 있다.
+
+파일 CLI에서 규칙 단독 검사는 `python -m rulebreak.verify model.yaml`로 실행한다. `--contract intent.yaml`은 Studio와 같은 명시 의무 문서를 받는다. 두 모드에서 `--symmetry`는 도달 가능한 형제 행동을 비교하고, `--cause-index 0`은 첫 번째 발견의 원인 후보와 개입 근거를 출력한다. 예제 폴더의 `contract.json`에는 보존할 정상 플레이 수순(goldens)이 들어 있다.

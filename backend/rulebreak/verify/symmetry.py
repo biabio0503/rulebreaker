@@ -20,14 +20,26 @@ from rulebreak.dsl.schema import (
     Domain,
     EnumField,
     IntField,
+    Model,
     RewardEffect,
     SemanticProperty,
     StateField,
 )
 from rulebreak.dsl.source import Path
 
-Strategy = Literal["prefix", "ast", "dependency"]
-DEFAULT_STRATEGY: Strategy = "dependency"
+from .semantic_types import DEFAULT_STRATEGY, Strategy
+
+__all__ = [
+    "DEFAULT_STRATEGY",
+    "Hypothesis",
+    "Profile",
+    "Strategy",
+    "Write",
+    "hypotheses",
+    "shape",
+    "symmetry_families",
+]
+
 OPS = {
     "eq": "==",
     "ne": "!=",
@@ -127,10 +139,10 @@ class Profile:
     names: frozenset[str]
 
 
-def _profiles(compiled: Compiled) -> list[Profile]:
+def _profiles(compiled: Compiled, model: Model) -> list[Profile]:
     profiles = []
     exprs = compiled.expressions
-    for i, action in enumerate(compiled.model.actions):
+    for i, action in enumerate(model.actions):
         guard = exprs[("actions", i, "guard")]
         names = set(guard.refs) | set(action.params)
         writes = []
@@ -149,7 +161,7 @@ def _profiles(compiled: Compiled) -> list[Profile]:
     return profiles
 
 
-def _roles(compiled: Compiled, family: Sequence[Profile]) -> dict[str, dict[str, str]]:
+def _roles(model: Model, family: Sequence[Profile]) -> dict[str, dict[str, str]]:
     uses = Counter(n for p in family for n in p.names)
     result = {}
     for p in family:
@@ -166,8 +178,8 @@ def _roles(compiled: Compiled, family: Sequence[Profile]) -> dict[str, dict[str,
                 roles[name] = (
                     "@param:" + _domain(p.action.params[name]) + repr(bindings)
                 )
-            elif name in compiled.model.state and uses[name] == 1:
-                roles[name] = "@object:" + _domain(compiled.model.state[name])
+            elif name in model.state and uses[name] == 1:
+                roles[name] = "@object:" + _domain(model.state[name])
         ambiguous = Counter(roles.values())
         result[p.action.id] = {
             name: roles[name] if name in roles and ambiguous[roles[name]] == 1 else name
@@ -177,18 +189,14 @@ def _roles(compiled: Compiled, family: Sequence[Profile]) -> dict[str, dict[str,
 
 
 def _align_objects(
-    compiled: Compiled, family: list[Profile], roles: dict[str, dict[str, str]]
+    model: Model, family: list[Profile], roles: dict[str, dict[str, str]]
 ) -> None:
     """Recover a repeated object role even when the outlier reads/writes a sibling's field."""
     anchors: dict[SemanticKey, dict[str, set[str]]] = defaultdict(
         lambda: defaultdict(set)
     )
     for p in family:
-        domains = {
-            n: _domain(compiled.model.state[n])
-            for n in p.names
-            if n in compiled.model.state
-        }
+        domains = {n: _domain(model.state[n]) for n in p.names if n in model.state}
         for clause in p.guard.children if p.guard.op == "and" else (p.guard,):
             for n in clause.refs & domains.keys():
                 anchors[("test", shape(clause, domains), domains[n])][p.action.id].add(
@@ -231,20 +239,16 @@ def _features(p: Profile, roles: Mapping[str, str]) -> Counter[SemanticKey]:
 
 
 def _structural_groups(
-    compiled: Compiled, profiles: list[Profile], strategy: Strategy
+    model: Model, profiles: list[Profile], strategy: Strategy
 ) -> list[list[Profile]]:
     # Build similarities over complete AST clauses and typed output roles. A
     # complete-link group requires every pair to match; a generic bridge action
     # cannot transitively join two dissimilar mechanisms.
-    family_roles = _roles(compiled, profiles)
+    family_roles = _roles(model, profiles)
     features = []
     domains = []
     for p in profiles:
-        abstract = {
-            n: _domain(compiled.model.state[n])
-            for n in p.names
-            if n in compiled.model.state
-        }
+        abstract = {n: _domain(model.state[n]) for n in p.names if n in model.state}
         abstract.update({n: _domain(f) for n, f in p.action.params.items()})
         bag = _features(p, abstract)
         if strategy == "dependency":
@@ -266,7 +270,7 @@ def _structural_groups(
         features.append(bag)
         domains.append(
             (
-                frozenset(p.action.actors or compiled.model.actors),
+                frozenset(p.action.actors or model.actors),
                 tuple(sorted(_domain(v) for v in p.action.params.values())),
             )
         )
@@ -298,11 +302,13 @@ def _structural_groups(
     return [[profiles[i] for i in sorted(group)] for group in groups if len(group) >= 3]
 
 
-def _families(compiled: Compiled, strategy: Strategy) -> list[list[Profile]]:
+def _families(
+    compiled: Compiled, model: Model, strategy: Strategy
+) -> list[list[Profile]]:
     groups: dict[str, list[Profile]] = defaultdict(list)
-    profiles = _profiles(compiled)
+    profiles = _profiles(compiled, model)
     if strategy != "prefix":
-        return _structural_groups(compiled, profiles, strategy)
+        return _structural_groups(model, profiles, strategy)
     for profile in profiles:
         parts = _tokens(profile.action.id)
         if parts:
@@ -315,7 +321,8 @@ def symmetry_families(
 ) -> list[tuple[str, ...]]:
     """Return the action IDs in each proposed family, before evidence collection."""
     return [
-        tuple(p.action.id for p in family) for family in _families(compiled, strategy)
+        tuple(p.action.id for p in family)
+        for family in _families(compiled, compiled.model, strategy)
     ]
 
 
@@ -345,6 +352,7 @@ def _rate(expr: Expr, roles: Mapping[str, str]) -> SemanticKey | None:
 
 def _hypothesis(
     compiled: Compiled,
+    model: Model,
     target: Profile,
     peers: list[Profile],
     peer: Profile,
@@ -353,7 +361,7 @@ def _hypothesis(
     ident: str,
 ) -> Hypothesis | None:
     # Actor restrictions and parameter roles define the applicable move domain.
-    actors = set(compiled.model.actors)
+    actors = set(model.actors)
     if any(
         set(p.action.actors or actors) != set(target.action.actors or actors)
         for p in peers
@@ -444,7 +452,7 @@ def _hypothesis(
             expect=expect,
             source=source,
         )
-        PropertyBinder(compiled.model).bind(spec)
+        PropertyBinder(model).bind(spec)
     except (ValidationError, PropertyError):
         return None
     return Hypothesis(spec, peer, target, mapping, field, peer_field, cause)
@@ -455,10 +463,11 @@ def hypotheses(
 ) -> list[Hypothesis]:
     """Instantiate only a strict majority of at least two equivalent sibling programs."""
     result = []
-    for family in _families(compiled, strategy):
-        roles = _roles(compiled, family)
+    model = compiled.model
+    for family in _families(compiled, model, strategy):
+        roles = _roles(model, family)
         if strategy == "dependency":
-            _align_objects(compiled, family, roles)
+            _align_objects(model, family, roles)
         patterns: dict[SemanticKey, list[Profile]] = defaultdict(list)
         for profile in family:
             r = roles[profile.action.id]
@@ -477,7 +486,9 @@ def hypotheses(
                 if len(ident) > 64:
                     break
             for peer in majority:
-                h = _hypothesis(compiled, p, majority, peer, strategy, roles, ident)
+                h = _hypothesis(
+                    compiled, model, p, majority, peer, strategy, roles, ident
+                )
                 if h:
                     result.append(h)
                     used_ids.add(ident)

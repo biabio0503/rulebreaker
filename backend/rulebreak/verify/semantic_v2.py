@@ -7,6 +7,7 @@ from collections import deque
 from collections.abc import Callable, Iterable, Sequence
 from itertools import islice
 from time import monotonic
+from typing import TYPE_CHECKING
 
 from rulebreak.blame.invariant import state_sources
 from rulebreak.dsl.compiler import Compiled
@@ -23,7 +24,6 @@ from .board_types import (
     move_key,
     rule_locations,
 )
-from .contract_coverage import build_contract_coverage
 from .coverage_monitor import fired_outputs
 from .semantic_causes import (
     diagnostic_reads,
@@ -34,6 +34,7 @@ from .semantic_causes import (
 from .semantic_checks import Bound, Checks, env, fact
 from .semantic_graph import Edges, certificate, shortest_lasso, sinks
 from .semantic_types import (
+    DEFAULT_STRATEGY,
     ActorView,
     SearchExtent,
     SemanticBounds,
@@ -42,12 +43,14 @@ from .semantic_types import (
     SemanticResult,
     SemanticWitness,
     Status,
+    Strategy,
     SymmetrySummary,
     TraceFrame,
 )
-from .symmetry import DEFAULT_STRATEGY, Strategy
-from .symmetry_observation import SymmetryChecks
 from .witness_timing import first_violation
+
+if TYPE_CHECKING:
+    from .symmetry_observation import SymmetryChecks
 
 __all__ = [
     "SemanticBounds",
@@ -345,6 +348,9 @@ def verify_semantic(
     """Enumerate full game/monitor states and return replayable counterexamples and coverage."""
     bounds = request.bounds
     deadline = monotonic() + bounds.seconds
+    if request.symmetry_inference:
+        from .symmetry_observation import SymmetryChecks
+
     nstates = attempts = 0
     coverage: dict[str, int] = {}
     found: dict[str, SemanticWitness] = {}
@@ -464,6 +470,8 @@ def verify_semantic(
             status = ordered[0].certainty
         report = None
         if observations is not None:
+            from .contract_coverage import build_contract_coverage
+
             report = build_contract_coverage(
                 machine.c,
                 [b for b in machine.checks.checks if b.basis != "inferred"],
@@ -832,11 +840,11 @@ def semantic_trace_findings(
     if len(path) > request.bounds.depth:
         raise ValueError("Trace exceeds the specified depth.")
     machine = _Machine(candidate, request)
-    symmetry = (
-        SymmetryChecks(machine.c, DEFAULT_STRATEGY, set(machine.coverage))
-        if request.symmetry_inference
-        else None
-    )
+    symmetry = None
+    if request.symmetry_inference:
+        from .symmetry_observation import SymmetryChecks
+
+        symmetry = SymmetryChecks(machine.c, DEFAULT_STRATEGY, set(machine.coverage))
     return _trace_findings(machine, path, property_id, actor, symmetry)
 
 
