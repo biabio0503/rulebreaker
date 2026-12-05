@@ -39,8 +39,8 @@ from rulebreak.api.models import (
     Validated,
 )
 from rulebreak.api.reports import router as report_router
-from rulebreak.api.security import ORIGINS, Boundary, diagnostic
 from rulebreak.api.resource import router as resource_router
+from rulebreak.api.security import ORIGINS, Boundary, diagnostic
 from rulebreak.api.semantic import router as semantic_router
 from rulebreak.dsl.compiler import Compiled, CompileError, compile_model
 from rulebreak.storage.store import Store

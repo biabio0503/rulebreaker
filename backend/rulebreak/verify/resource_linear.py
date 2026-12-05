@@ -35,6 +35,7 @@ class Relation:
     support: tuple[str, ...]
     exceptions: tuple[str, ...]
     scoped: tuple[str, ...]
+    anchor_actions: tuple[str, ...]
 
 
 def _affine(expr: Expr, factor: int, terms: dict[str, int]) -> bool:
@@ -55,11 +56,12 @@ def _affine(expr: Expr, factor: int, terms: dict[str, int]) -> bool:
     return True
 
 
-def action_rows(compiled: Compiled) -> list[ActionRows]:
+def action_rows(compiled: Compiled, check_time: Callable[[], None]) -> list[ActionRows]:
     """Expand each symbolic delta into independent monomial and predicate rows."""
     model = compiled.model
     actions = []
     for i, action in enumerate(model.actions):
+        check_time()
         base = ("actions", i)
         guard = compiled.expressions[(*base, "guard")]
         if guard.op == "literal" and guard.value is False:
@@ -123,29 +125,35 @@ def _normals(rows: list[tuple[int, ...]], width: int) -> Iterator[tuple[int, ...
 
 
 def infer(
-    compiled: Compiled, check_time: Callable[[], None]
+    compiled: Compiled, check_time: Callable[[], None], *, isolated: bool = False
 ) -> tuple[list[Relation], set[str]]:
     """Find identifiable pair/triple exchange laws supported by a strict action majority."""
-    actions = action_rows(compiled)
+    check_time()
+    actions = action_rows(compiled, check_time)
     limits = set()
     if any(a.unknown for a in actions):
         limits.add("unsupported_effect")
     neighbors: dict[str, set[str]] = defaultdict(set)
     for action in actions:
+        check_time()
         for row in action.rows:
             for x, y in combinations(sorted(row), 2):
                 if row[x] * row[y] < 0:
                     neighbors[x].add(y)
                     neighbors[y].add(x)
     pairs = sorted((x, y) for x in neighbors for y in neighbors[x] if x < y)
-    triples = {
-        tuple(sorted((x, y, z)))
-        for x in neighbors
-        for y, z in combinations(neighbors[x], 2)
-    }
-    groups = [*pairs, *sorted(triples)]
-    if len(groups) > MAX_GROUPS:
+    groups: list[tuple[str, ...]] = list(pairs[:MAX_GROUPS])
+    if len(pairs) > MAX_GROUPS:
         limits.add("group_limit")
+    else:
+        for x, y, z in combinations(sorted(neighbors), 3):
+            check_time()
+            if sum((y in neighbors[x], z in neighbors[x], z in neighbors[y])) < 2:
+                continue
+            if len(groups) == MAX_GROUPS:
+                limits.add("group_limit")
+                break
+            groups.append((x, y, z))
     relations = []
     for fields in groups[:MAX_GROUPS]:
         check_time()
@@ -180,6 +188,30 @@ def infer(
                 conserved = sorted(set().union(*(projected[k] for k in support)))
                 if not any(any(v) for v in _normals(conserved, 3)):
                     continue
+            if isolated:
+                # A transfer confined to the selected fields can identify an exchange
+                # rate. Projection of a larger settlement can invent unrelated rates.
+                clean = {
+                    a.action
+                    for a in actions
+                    if a.action in support
+                    and all(
+                        not set(row).intersection(fields) or set(row).issubset(fields)
+                        for row in a.rows
+                    )
+                }
+                if len(clean) < 2:
+                    continue
+                if len(fields) == 3 and not any(
+                    any(v)
+                    for v in _normals(
+                        sorted(set().union(*(projected[k] for k in clean))), 3
+                    )
+                ):
+                    continue
+                support_for_reach = tuple(k for k in support if k in clean)
+            else:
+                support_for_reach = support
             exceptions = tuple(k for k in projected if k not in support)
             scoped = tuple(
                 a.action
@@ -187,8 +219,13 @@ def infer(
                 if a.action in exceptions
                 and len(a.references.intersection(fields)) >= 2
             )
-            relations.append(Relation(fields, weights, support, exceptions, scoped))
+            relations.append(
+                Relation(
+                    fields, weights, support, exceptions, scoped, support_for_reach
+                )
+            )
             if len(relations) > MAX_RELATIONS:
                 limits.add("relation_limit")
                 return relations[:MAX_RELATIONS], limits
+    check_time()
     return relations, limits

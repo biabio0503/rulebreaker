@@ -1673,6 +1673,8 @@ export interface components {
         };
         /** ResourceRelation */
         ResourceRelation: {
+            /** Anchor Actions */
+            anchor_actions: string[];
             /** Checked Actions */
             checked_actions: string[];
             /** Other Actions */
@@ -1683,6 +1685,10 @@ export interface components {
             reached_other: string[];
             /** Reached Preserving */
             reached_preserving: string[];
+            /** Support Paths */
+            support_paths: {
+                [key: string]: components["schemas"]["BoardMove"][];
+            };
             /** Weights */
             weights: {
                 [key: string]: number;

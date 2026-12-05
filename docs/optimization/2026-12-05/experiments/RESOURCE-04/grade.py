@@ -49,6 +49,30 @@ def check(warning, relation, c):
     weights = relation["weights"]
     if not word or c.model.get("outcomes") or c.model.get("setup"):
         return False
+    if (
+        w.get("kind") != "resource_conservation"
+        or w["condition"].get("kind") != "resource_conservation"
+    ):
+        return False
+    anchors = set(relation["anchor_actions"]).intersection(
+        relation["reached_preserving"]
+    )
+    if len(anchors) < 2 or set(relation["support_paths"]) != set(
+        relation["reached_preserving"]
+    ):
+        return False
+    for name, path in relation["support_paths"].items():
+        chain, ok = c.replay(path)
+        if (
+            not path
+            or path[-1]["action"] != name
+            or name not in relation["preserving_actions"]
+            or not all(ok)
+        ):
+            return False
+        old, new = [sums(c.model, state, weights) for state in chain[-2:]]
+        if old == new or sum(weights[k] * (new[k] - old[k]) for k in weights) != 0:
+            return False
     frames_ok = replay(c, word, w["trace"], w["initial"])
     states, accepted = c.replay(word)
     values = [sums(c.model, state, weights) for state in states]
@@ -89,10 +113,8 @@ def grade(capture):
     proof = json.loads((capture / "freeze.json").read_bytes())
     blob = (capture / "raw.json.gz").read_bytes()
     assert hashlib.sha256(blob).hexdigest() == proof["raw_sha256"]
-    assert (
-        proof["tools"]["grade.py"]
-        == hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-    )
+    for name, digest in proof["tools"].items():
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name
     from capture import inputs
 
     sources = inputs(proof["panel"])
@@ -110,6 +132,9 @@ def grade(capture):
         if proof["panel"] in ("dev", "validation")
         else {}
     )
+    assert {(r["id"], r["arm"]) for r in data} == {
+        (i, a) for i in sources for a in proof["arms"]
+    }
     marks = []
     for row in data:
         ident = row["id"]
@@ -146,6 +171,7 @@ def grade(capture):
             paths = {tuple(p["path"]) for p in warning["cause_candidates"]}
             if correct and paths == {targets[action]}:
                 correct_causes.append(action)
+        symmetry_attributed = []
         control_events = []
         confirmed_events = []
         prior_resource = []
@@ -165,6 +191,35 @@ def grade(capture):
             if sum((after[k] - before[k]) * v for k, v in case.weights.items()) == 0:
                 continue
             control_events.append(action)
+            obs = w.get("observed", {})
+            if (
+                w["certainty"] == "POTENTIAL_RISK"
+                and w["kind"] == "transition"
+                and obs.get("field") in case.weights
+                and obs.get("peer_action")
+            ):
+                peer = {
+                    "actor": m["actor"],
+                    "action": obs["peer_action"],
+                    "params": {
+                        k[11:]: v for k, v in obs.items() if k.startswith("peer_param.")
+                    },
+                }
+                peer_after, peer_ok = oracle.step(states[-2], peer)
+                peer_values = sums(model, peer_after, case.weights)
+                if (
+                    peer_ok
+                    and obs.get("peer_field") in case.weights
+                    and w["expected"] == peer_after[m["actor"]][obs["peer_field"]]
+                    and w["actual"] == states[-1][m["actor"]][obs["field"]]
+                    and w["expected"] != w["actual"]
+                    and sum(
+                        (peer_values[k] - before[k]) * v
+                        for k, v in case.weights.items()
+                    )
+                    == 0
+                ):
+                    symmetry_attributed.append(action)
             if w["certainty"] == "CONFIRMED":
                 confirmed_events.append(action)
             if (
@@ -190,6 +245,7 @@ def grade(capture):
                 ),
                 duplicate_relations=len(keys) - len(set(keys)),
                 control_events=control_events,
+                symmetry_attributed=symmetry_attributed,
                 confirmed_events=confirmed_events,
                 prior_resource=prior_resource,
                 confirmed=sum(
@@ -229,7 +285,7 @@ def grade(capture):
         overlap = lambda arms, key: {
             (r["id"], k) for r in marks if r["arm"] in arms for k in r[key]
         }
-        previous = overlap(["first", "integrated", "off"], "confirmed_events")
+        previous = overlap(["first", "integrated", "off"], "control_events")
         sym = overlap(["symmetry"], "control_events")
         summary[arm] = {
             **sums_,
@@ -244,12 +300,26 @@ def grade(capture):
             "normal_warned": sum(r["warnings"] > 0 for r in negative)
             if labels
             else None,
+            "symmetry_same_resource_observation": len(
+                found & overlap(["symmetry"], "symmetry_attributed")
+            )
+            if labels and "symmetry" in proof["arms"]
+            else None,
+            "normal_warned_upper": sum(
+                r["warnings"] > 0 or not r["available"] for r in negative
+            )
+            if labels
+            else None,
             "symmetry_same_target_edge": len(found & sym)
             if "symmetry" in proof["arms"]
             else None,
             "new_vs_prior_even_if_any_warning_on_same_edge": len(found - previous - sym)
-            if {"first", "integrated", "off", "symmetry"} <= set(proof["arms"])
+            if labels
+            and {"first", "integrated", "off", "symmetry"} <= set(proof["arms"])
             else None,
+            "warnings_per_model": stats(
+                [r["warnings"] for r in rows if r["available"]]
+            ),
             "elapsed_ms": stats(
                 [r["elapsed_ms"] for r in rows if r["elapsed_ms"] is not None]
             ),
@@ -259,6 +329,24 @@ def grade(capture):
             ),
             "reasons": dict(Counter(r["reason"] for r in rows)),
         }
+    if proof["panel"].startswith("fixed-"):
+        # Registered synthetic-v1 is two targets, two normal models per split.
+        # The frozen scorer covers its original claims. Empty resource submissions
+        # have an exact zero numerator without any post-hoc target equivalence.
+        for arm, result in summary.items():
+            if (
+                arm in {"context", "exchange"}
+                and result["available"] == 4
+                and result["warnings"] == 0
+            ):
+                result.update(
+                    positive=2,
+                    targets=2,
+                    hits=0,
+                    normal_models=2,
+                    normal_warned=0,
+                    normal_warned_upper=0,
+                )
     (capture / "grades.json.gz").write_bytes(
         gzip.compress(canonical(marks).encode(), mtime=0)
     )

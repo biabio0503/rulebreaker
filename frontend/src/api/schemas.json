@@ -3912,6 +3912,23 @@
             "type": "array",
             "title": "Reached Preserving"
           },
+          "support_paths": {
+            "additionalProperties": {
+              "items": {
+                "$ref": "#/components/schemas/BoardMove"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Support Paths"
+          },
+          "anchor_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Anchor Actions"
+          },
           "other_actions": {
             "items": {
               "type": "string"
@@ -3940,6 +3957,8 @@
           "weights",
           "preserving_actions",
           "reached_preserving",
+          "support_paths",
+          "anchor_actions",
           "other_actions",
           "checked_actions",
           "reached_other"

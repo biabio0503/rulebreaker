@@ -53,9 +53,11 @@ def collect(args):
         "arms": args.arms,
         "source_sha256": {k: sha(v.encode()) for k, v in sources.items()},
         "tools": {
-            p.name: sha(p.read_bytes())
+            str(p.relative_to(ROOT)): sha(p.read_bytes())
             for p in (
+                HERE / "PROTOCOL.md",
                 HERE / "worker.py",
+                ROOT / "benchmarks/v2/worker.py",
                 HERE / "capture.py",
                 HERE / "panel.py",
                 HERE / "grade.py",
@@ -157,6 +159,7 @@ if __name__ == "__main__":
             "majority",
             "family",
             "context",
+            "exchange",
         ],
     )
     collect(parser.parse_args())

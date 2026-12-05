@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Callable
 from time import monotonic
 from typing import Literal, cast
 
@@ -10,8 +11,8 @@ from rulebreak.dsl.compiler import Compiled
 from rulebreak.dsl.schema import Record, SemanticProperty
 from rulebreak.engine import Engine, Step
 
-from .board_types import Location
-from .cause_slice import source_location
+from .board_types import BoardMove, Location
+from .resource_causes import source_candidates
 from .resource_linear import Relation, infer
 from .semantic_types import (
     SearchExtent,
@@ -21,13 +22,15 @@ from .semantic_types import (
 )
 from .semantic_v2 import replay_semantic_witness, verify_semantic
 
-Strategy = Literal["all", "leave_one", "majority", "family", "context"]
+Strategy = Literal["all", "leave_one", "majority", "family", "context", "exchange"]
 
 
 class ResourceRelation(Record):
     weights: dict[str, int]
     preserving_actions: list[str]
     reached_preserving: list[str]
+    support_paths: dict[str, list[BoardMove]]
+    anchor_actions: list[str]
     other_actions: list[str]
     checked_actions: list[str]
     reached_other: list[str]
@@ -58,7 +61,7 @@ class ResourceReport(Record):
 def _scope(
     relation: Relation, strategy: Strategy, families: list[tuple[str, ...]]
 ) -> tuple[str, ...]:
-    if strategy == "context":
+    if strategy in {"context", "exchange"}:
         return relation.scoped
     if strategy == "family":
         return tuple(
@@ -100,7 +103,7 @@ def _totals(
 
 
 def analyze_resources(
-    compiled: Compiled, bounds: SemanticBounds, *, strategy: Strategy = "context"
+    compiled: Compiled, bounds: SemanticBounds, *, strategy: Strategy = "exchange"
 ) -> ResourceReport:
     """Return rules-only hypotheses with two reached supporters and replayed deviations."""
     deadline = monotonic() + bounds.seconds
@@ -118,9 +121,10 @@ def analyze_resources(
         reason="no_candidates",
     )
     try:
-        relations, limits = infer(compiled, check_time)
+        relations, limits = infer(compiled, check_time, isolated=strategy == "exchange")
     except TimeoutError:
         report.reason = "timeout"
+        report.search_extent = "partial"
         report.limits = ["timeout"]
         return report
     families: list[tuple[str, ...]] = []
@@ -128,10 +132,10 @@ def analyze_resources(
         from .symmetry import symmetry_families
 
         families = symmetry_families(compiled)
-    props = []
+    props: list[SemanticProperty] = []
     by_id = {}
     by_action: dict[str, list[int]] = defaultdict(list)
-    kept = []
+    kept: list[Relation] = []
     model = compiled.model
     used = {spec.id for spec in model.obligations}
     for rel in relations:
@@ -151,8 +155,11 @@ def analyze_resources(
                 limits.add("property_limit")
                 break
             name = f"resource_{index}_{len(props)}"
+            suffix = 0
+            stem = name
             while name in used:
-                name += "_"
+                suffix += 1
+                name = f"{stem}_{suffix}"
             used.add(name)
             props.append(
                 SemanticProperty(
@@ -174,6 +181,8 @@ def analyze_resources(
                 weights=weights,
                 preserving_actions=list(rel.support),
                 reached_preserving=[],
+                support_paths={},
+                anchor_actions=list(rel.anchor_actions),
                 other_actions=list(rel.exceptions),
                 checked_actions=checked,
                 reached_other=[],
@@ -184,7 +193,9 @@ def analyze_resources(
         return report
     reached = [set[str]() for _ in kept]
 
-    def observe(engine: Engine, step: Step) -> None:
+    def observe(
+        engine: Engine, step: Step, path: Callable[[], list[BoardMove]]
+    ) -> None:
         action = step.move.action
         if not step.allowed or action not in by_action or step.before == step.after:
             return
@@ -206,10 +217,13 @@ def analyze_resources(
         for i in remaining:
             if changed.intersection(kept[i].fields):
                 reached[i].add(action)
+                if action in kept[i].support:
+                    report.relations[i].support_paths[action] = path()
 
     remaining_time = deadline - monotonic()
     if remaining_time <= 0:
         report.reason = "timeout"
+        report.search_extent = "partial"
         return report
     request = SemanticRequest(
         mode="intent" if props else "rules",
@@ -223,16 +237,22 @@ def analyze_resources(
         result.transitions,
         result.reason,
     )
-    report.replay_request = request if props else None
+    report.replay_request = (
+        request.model_copy(update={"bounds": bounds}) if props else None
+    )
     for i, summary in enumerate(report.relations):
         summary.reached_preserving = sorted(reached[i].intersection(kept[i].support))
         summary.reached_other = sorted(reached[i].intersection(kept[i].exceptions))
+    cause_engine = None
     for witness in result.findings:
         if witness.property_id not in by_id or witness.certainty != "POTENTIAL_RISK":
             continue
         i = by_id[witness.property_id]
-        if len(report.relations[i].reached_preserving) < 2:
+        if len(reached[i].intersection(kept[i].anchor_actions)) < 2:
             continue
+        if monotonic() >= deadline:
+            report.limits = sorted(set(report.limits) | {"replay_timeout"})
+            break
         if not replay_semantic_witness(compiled, request, witness):
             report.limits = sorted(set(report.limits) | {"replay_failed"})
             continue
@@ -243,17 +263,11 @@ def analyze_resources(
             int, witness.expected
         ):
             raise ValueError("Resource totals disagree with replayed transition")
-        causes = witness.causes
-        index = next(
-            j for j, a in enumerate(model.actions) if a.id == witness.moves[-1].action
+        if cause_engine is None:
+            cause_engine = Engine(compiled)
+        causes = source_candidates(
+            cause_engine, witness, set(w), report.relations[i].reached_preserving
         )
-        effects = model.actions[index].effects
-        written = {
-            getattr(effect, "set", getattr(effect, "add_contribution", "reward"))
-            for effect in effects
-        }
-        if len(written.intersection(w)) == 1 and len(kept[i].fields) == 2:
-            causes = [source_location(Engine(compiled), ("actions", index, "effects"))]
         report.warnings.append(
             ResourceWarning(
                 relation=i,
