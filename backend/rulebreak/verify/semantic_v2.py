@@ -23,7 +23,12 @@ from .board_types import (
     move_key,
     rule_locations,
 )
-from .semantic_causes import diagnostic_reads, direct_causes, observation_values
+from .semantic_causes import (
+    diagnostic_reads,
+    direct_causes,
+    observation_values,
+    ranked_causes,
+)
 from .semantic_checks import Bound, Checks, env, fact
 from .semantic_graph import Edges, certificate, shortest_lasso, sinks
 from .semantic_types import (
@@ -235,10 +240,8 @@ class _Machine:
         if w.kind != "contradiction":
             b = next(b for b in self.checks.checks if b.spec.id == w.property_id)
             w.condition = b.spec
-            w.causes = direct_causes(self.c, w, steps, b)
+            w.causes = ranked_causes(self.c, w, steps, b)
             w.locations = _places(self.c, b, w, steps)
-            if b.spec.kind in {"invariant", "resource_conservation", "transition"}:
-                w.causes = [site for site in w.locations if site.path[:1] == ["actions"] and site.path[-1] != "id"]
             if b.basis == "inferred":
                 w.certainty = "POTENTIAL_RISK"
         w.first_violation_step = first_violation(w, self.checks, steps)
@@ -680,6 +683,26 @@ def semantic_trace(
     return outcome[0] if outcome else None
 
 
+def previous_witnesses(
+    candidate: Compiled, request: SemanticRequest, findings: Sequence[SemanticWitness]
+) -> Iterable[SemanticWitness]:
+    """Reconstruct pre-inference v2 source lists on the verified evidence word."""
+    if not findings:
+        return
+    engine = Engine(candidate)
+    checks = Checks(engine, request)
+    for finding in findings:
+        if finding.kind == "contradiction":
+            yield finding
+            continue
+        bound = next(b for b in checks.checks if b.spec.id == finding.property_id)
+        steps = engine.replay(
+            Move(m.actor, m.action, tuple(m.params.items())) for m in finding.moves
+        ).steps
+        sites = direct_causes(engine, finding, steps, bound)
+        yield finding.model_copy(update={"causes": sites})
+
+
 def legacy_witnesses(
     candidate: Compiled,
     request: SemanticRequest,
@@ -723,6 +746,11 @@ def replay_semantic_witness(
         submitted = json.dumps(witness.model_dump(), sort_keys=True)
         if any(
             json.dumps(w.model_dump(), sort_keys=True) == submitted for w in matches
+        ):
+            return True
+        if any(
+            json.dumps(w.model_dump(), sort_keys=True) == submitted
+            for w in previous_witnesses(candidate, request, matches)
         ):
             return True
         if witness.first_violation_step is not None:

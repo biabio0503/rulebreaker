@@ -1,7 +1,7 @@
 #!/bin/sh
 # Run from the repository root, using a fresh output directory for each revision.
 set -eu
-revision=$1
+revision=$(git rev-parse --verify "$1^{commit}")
 destination=$2
 for panel in crosswalk v2
 do
