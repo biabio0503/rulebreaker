@@ -87,7 +87,7 @@ export const moveText = (m: Move) =>
       ")"
     : "");
 
-function entries(
+export function stateEntries(
   view?: Schemas["ActorView"],
 ): Record<string, Scalar | null | undefined> {
   if (!view) return {};
@@ -106,8 +106,8 @@ export function rows(frame: Frame) {
   return [
     ...new Set([...Object.keys(frame.before), ...Object.keys(frame.after)]),
   ].flatMap((actor) => {
-    const before = entries(frame.before[actor]),
-      after = entries(frame.after[actor]);
+    const before = stateEntries(frame.before[actor]),
+      after = stateEntries(frame.after[actor]);
     return [...new Set([...Object.keys(before), ...Object.keys(after)])].map(
       (name) => ({
         actor,
