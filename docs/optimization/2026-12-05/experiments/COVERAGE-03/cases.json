@@ -1,0 +1,521 @@
+[
+  {
+    "label": "all-actions",
+    "contracts": [
+      {
+        "id": "advance",
+        "kind": "transition",
+        "action": "advance",
+        "expect": "post_pos == pre_pos + 1"
+      },
+      {
+        "id": "hold",
+        "kind": "transition",
+        "action": "hold",
+        "expect": "post_mark == 1"
+      }
+    ],
+    "expected": [
+      {
+        "id": "advance",
+        "reads": [
+          "pos"
+        ],
+        "direct": [
+          "advance"
+        ],
+        "constraints": [
+          "pos"
+        ],
+        "verified_actions": [
+          "advance"
+        ],
+        "verified_variables": [
+          "pos"
+        ],
+        "counts": [
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        "status": "exercised"
+      },
+      {
+        "id": "hold",
+        "reads": [
+          "mark"
+        ],
+        "direct": [
+          "hold"
+        ],
+        "constraints": [
+          "mark"
+        ],
+        "verified_actions": [
+          "hold"
+        ],
+        "verified_variables": [
+          "mark"
+        ],
+        "counts": [
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        "status": "exercised"
+      }
+    ],
+    "additional_actions": [],
+    "additional_vars": [
+      "plays",
+      "reward"
+    ]
+  },
+  {
+    "label": "missing-action",
+    "contracts": [
+      {
+        "id": "advance",
+        "kind": "transition",
+        "action": "advance",
+        "expect": "post_pos == pre_pos + 1"
+      }
+    ],
+    "expected": [
+      {
+        "id": "advance",
+        "reads": [
+          "pos"
+        ],
+        "direct": [
+          "advance"
+        ],
+        "constraints": [
+          "pos"
+        ],
+        "verified_actions": [
+          "advance"
+        ],
+        "verified_variables": [
+          "pos"
+        ],
+        "counts": [
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        "status": "exercised"
+      }
+    ],
+    "additional_actions": [
+      "hold"
+    ],
+    "additional_vars": [
+      "mark",
+      "plays",
+      "reward"
+    ]
+  },
+  {
+    "label": "read-only",
+    "contracts": [
+      {
+        "id": "advance",
+        "kind": "transition",
+        "action": "advance",
+        "expect": "post_pos == post_pos",
+        "when": "mark == 1"
+      }
+    ],
+    "expected": [
+      {
+        "id": "advance",
+        "reads": [
+          "mark",
+          "pos"
+        ],
+        "direct": [
+          "advance"
+        ],
+        "constraints": [],
+        "verified_actions": [],
+        "verified_variables": [],
+        "counts": [
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        "status": "exercised"
+      }
+    ],
+    "additional_actions": [
+      "advance",
+      "hold"
+    ],
+    "additional_vars": [
+      "mark",
+      "plays",
+      "pos",
+      "reward"
+    ]
+  },
+  {
+    "label": "unreachable",
+    "contracts": [
+      {
+        "id": "hold",
+        "kind": "transition",
+        "action": "hold",
+        "expect": "post_mark == 1",
+        "when": "pos == 3"
+      }
+    ],
+    "expected": [
+      {
+        "id": "hold",
+        "reads": [
+          "mark",
+          "pos"
+        ],
+        "direct": [
+          "hold"
+        ],
+        "constraints": [
+          "mark"
+        ],
+        "verified_actions": [],
+        "verified_variables": [],
+        "counts": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "status": "vacuous"
+      }
+    ],
+    "additional_actions": [
+      "advance"
+    ],
+    "additional_vars": [
+      "plays",
+      "pos",
+      "reward"
+    ]
+  },
+  {
+    "label": "depth-before-trigger",
+    "contracts": [
+      {
+        "id": "hold",
+        "kind": "transition",
+        "action": "hold",
+        "expect": "post_mark == 1",
+        "when": "pos == 2"
+      }
+    ],
+    "expected": [
+      {
+        "id": "hold",
+        "reads": [
+          "mark",
+          "pos"
+        ],
+        "direct": [
+          "hold"
+        ],
+        "constraints": [
+          "mark"
+        ],
+        "verified_actions": [],
+        "verified_variables": [],
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "status": "not_reached_within_bounds"
+      }
+    ],
+    "additional_actions": [
+      "advance"
+    ],
+    "additional_vars": [
+      "plays",
+      "pos",
+      "reward"
+    ],
+    "depth": 1
+  },
+  {
+    "label": "normal-trigger",
+    "contracts": [
+      {
+        "id": "hold",
+        "kind": "transition",
+        "action": "hold",
+        "expect": "post_mark == 1",
+        "when": "pos == 2"
+      }
+    ],
+    "expected": [
+      {
+        "id": "hold",
+        "reads": [
+          "mark",
+          "pos"
+        ],
+        "direct": [
+          "hold"
+        ],
+        "constraints": [
+          "mark"
+        ],
+        "verified_actions": [
+          "hold"
+        ],
+        "verified_variables": [
+          "mark"
+        ],
+        "counts": [
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "status": "exercised"
+      }
+    ],
+    "additional_actions": [
+      "advance"
+    ],
+    "additional_vars": [
+      "plays",
+      "pos",
+      "reward"
+    ]
+  },
+  {
+    "label": "partial-after-trigger",
+    "contracts": [
+      {
+        "id": "advance",
+        "kind": "transition",
+        "action": "advance",
+        "expect": "post_pos == pre_pos + 1"
+      }
+    ],
+    "expected": [
+      {
+        "id": "advance",
+        "reads": [
+          "pos"
+        ],
+        "direct": [
+          "advance"
+        ],
+        "constraints": [
+          "pos"
+        ],
+        "verified_actions": [
+          "advance"
+        ],
+        "verified_variables": [
+          "pos"
+        ],
+        "counts": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "status": "incomplete"
+      }
+    ],
+    "additional_actions": [
+      "hold"
+    ],
+    "additional_vars": [
+      "mark",
+      "plays",
+      "reward"
+    ],
+    "depth": 1
+  },
+  {
+    "label": "duplicate-and-conflict",
+    "contracts": [
+      {
+        "id": "allow",
+        "kind": "permission",
+        "action": "hold",
+        "when": "pos > 0",
+        "expect": true
+      },
+      {
+        "id": "allow_copy",
+        "kind": "permission",
+        "action": "hold",
+        "when": "pos > 0",
+        "expect": true
+      },
+      {
+        "id": "deny",
+        "kind": "permission",
+        "action": "hold",
+        "when": "pos > 0",
+        "expect": false
+      }
+    ],
+    "expected": [
+      {
+        "id": "allow",
+        "reads": [
+          "pos"
+        ],
+        "direct": [
+          "hold"
+        ],
+        "constraints": [],
+        "verified_actions": [
+          "hold"
+        ],
+        "verified_variables": [],
+        "counts": [
+          3,
+          2,
+          2,
+          2,
+          0
+        ],
+        "status": "exercised"
+      },
+      {
+        "id": "allow_copy",
+        "reads": [
+          "pos"
+        ],
+        "direct": [
+          "hold"
+        ],
+        "constraints": [],
+        "verified_actions": [
+          "hold"
+        ],
+        "verified_variables": [],
+        "counts": [
+          3,
+          2,
+          2,
+          2,
+          0
+        ],
+        "status": "exercised"
+      },
+      {
+        "id": "deny",
+        "reads": [
+          "pos"
+        ],
+        "direct": [
+          "hold"
+        ],
+        "constraints": [],
+        "verified_actions": [
+          "hold"
+        ],
+        "verified_variables": [],
+        "counts": [
+          3,
+          2,
+          2,
+          2,
+          2
+        ],
+        "status": "violated"
+      }
+    ],
+    "additional_actions": [
+      "advance"
+    ],
+    "additional_vars": [
+      "mark",
+      "plays",
+      "pos",
+      "reward"
+    ],
+    "duplicates": [
+      [
+        "allow",
+        "allow_copy"
+      ]
+    ],
+    "conflicts": [
+      [
+        "allow",
+        "deny"
+      ],
+      [
+        "allow_copy",
+        "deny"
+      ]
+    ]
+  },
+  {
+    "label": "exempt-response",
+    "contracts": [
+      {
+        "id": "due",
+        "kind": "response",
+        "when": "pos == 1",
+        "exempt_when": "pos == 1",
+        "expect": "mark == 1",
+        "within": 2
+      }
+    ],
+    "expected": [
+      {
+        "id": "due",
+        "reads": [
+          "mark",
+          "pos"
+        ],
+        "direct": [],
+        "constraints": [
+          "mark"
+        ],
+        "verified_actions": [],
+        "verified_variables": [],
+        "counts": [
+          5,
+          2,
+          0,
+          0,
+          0
+        ],
+        "status": "vacuous"
+      }
+    ],
+    "additional_actions": [
+      "advance"
+    ],
+    "additional_vars": [
+      "plays",
+      "pos",
+      "reward"
+    ]
+  }
+]

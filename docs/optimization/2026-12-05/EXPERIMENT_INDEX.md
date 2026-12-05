@@ -32,3 +32,7 @@ PY
 ```
 
 기대 출력은 A(`rules`) 1/23, B(`intent`) 6/20이다. 후보를 만든 뒤에는 [기준선의 공개 CLI 재현 절차](BASELINE.md)를 새 출력 경로에서 사용한다.
+
+### COVERAGE-03 · 계약 커버리지
+
+[개발용 전수표·채택 조건](experiments/COVERAGE-03/PROTOCOL.md)과 [동결 해시](experiments/COVERAGE-03/protocol.sha256)에 정적·동적·통합 비교 및 기존 공식 506회 보존 기준을 등록했다.

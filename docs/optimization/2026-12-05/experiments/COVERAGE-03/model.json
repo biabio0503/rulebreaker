@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "three-seats",
+  "actors": [
+    "seat"
+  ],
+  "state": {
+    "pos": {
+      "type": "int",
+      "initial": 0,
+      "min": 0,
+      "max": 3
+    },
+    "mark": {
+      "type": "int",
+      "initial": 1,
+      "min": 0,
+      "max": 3
+    }
+  },
+  "contribution": {
+    "plays": {
+      "min": 0,
+      "max": 2,
+      "initial": 0
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 2,
+    "initial": 0
+  },
+  "actions": [
+    {
+      "id": "advance",
+      "guard": "pos < 2",
+      "effects": [
+        {
+          "set": "pos",
+          "value": "pos + 1"
+        }
+      ]
+    },
+    {
+      "id": "hold",
+      "guard": "pos > 0",
+      "effects": [
+        {
+          "set": "mark",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "normal_actions": []
+}
