@@ -324,6 +324,47 @@
         ],
         "title": "ActorView"
       },
+      "AdoptionInput": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 262144,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "contract": {
+            "$ref": "#/components/schemas/SemanticRequest"
+          },
+          "goldens": {
+            "items": {
+              "$ref": "#/components/schemas/Golden"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Goldens"
+          },
+          "token": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Token"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "contract",
+          "token",
+          "reason"
+        ],
+        "title": "AdoptionInput"
+      },
       "AnalysisPacket": {
         "properties": {
           "format": {
@@ -1152,6 +1193,54 @@
         "title": "CauseIntervention",
         "description": "A checked representative of a source-location set."
       },
+      "ContractAdoption": {
+        "properties": {
+          "adopted_at": {
+            "type": "string",
+            "title": "Adopted At"
+          },
+          "token": {
+            "type": "string",
+            "title": "Token"
+          },
+          "model_hash": {
+            "type": "string",
+            "title": "Model Hash"
+          },
+          "original_contract_hash": {
+            "type": "string",
+            "title": "Original Contract Hash"
+          },
+          "adopted_contract_hash": {
+            "type": "string",
+            "title": "Adopted Contract Hash"
+          },
+          "original_property": {
+            "type": "string",
+            "title": "Original Property"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "contract": {
+            "$ref": "#/components/schemas/SemanticRequest"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "adopted_at",
+          "token",
+          "model_hash",
+          "original_contract_hash",
+          "adopted_contract_hash",
+          "original_property",
+          "reason",
+          "contract"
+        ],
+        "title": "ContractAdoption"
+      },
       "ContractCoverage": {
         "properties": {
           "scope_note": {
@@ -1257,6 +1346,97 @@
           "limited_variables"
         ],
         "title": "ContractCoverage"
+      },
+      "ContractReview": {
+        "properties": {
+          "model_hash": {
+            "type": "string",
+            "title": "Model Hash"
+          },
+          "contract_hash": {
+            "type": "string",
+            "title": "Contract Hash"
+          },
+          "suggestions": {
+            "items": {
+              "$ref": "#/components/schemas/ContractSuggestion"
+            },
+            "type": "array",
+            "title": "Suggestions"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewNote"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "risk_check": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RiskCheck"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model_hash",
+          "contract_hash",
+          "suggestions",
+          "notes"
+        ],
+        "title": "ContractReview"
+      },
+      "ContractSuggestion": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "CONTRACT_SUGGESTION",
+            "title": "Kind",
+            "default": "CONTRACT_SUGGESTION"
+          },
+          "token": {
+            "type": "string",
+            "title": "Token"
+          },
+          "original": {
+            "$ref": "#/components/schemas/SemanticProperty"
+          },
+          "proposed": {
+            "$ref": "#/components/schemas/SemanticProperty"
+          },
+          "roles": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Roles"
+          },
+          "rationale": {
+            "type": "string",
+            "title": "Rationale"
+          },
+          "exception": {
+            "type": "string",
+            "title": "Exception"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "token",
+          "original",
+          "proposed",
+          "roles",
+          "rationale",
+          "exception"
+        ],
+        "title": "ContractSuggestion"
       },
       "ContributionEffect": {
         "properties": {
@@ -3870,6 +4050,75 @@
         ],
         "title": "ReplayInput"
       },
+      "ReviewInput": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 262144,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "contract": {
+            "$ref": "#/components/schemas/SemanticRequest"
+          },
+          "goldens": {
+            "items": {
+              "$ref": "#/components/schemas/Golden"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Goldens"
+          },
+          "check_risks": {
+            "type": "boolean",
+            "title": "Check Risks",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "contract"
+        ],
+        "title": "ReviewInput"
+      },
+      "ReviewNote": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "LOGICAL_CONSEQUENCE",
+              "NEEDS_INTENT"
+            ],
+            "title": "Kind"
+          },
+          "relation": {
+            "type": "string",
+            "title": "Relation"
+          },
+          "targets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Targets"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "relation",
+          "targets",
+          "text"
+        ],
+        "title": "ReviewNote"
+      },
       "Revision": {
         "properties": {
           "id": {
@@ -4031,6 +4280,61 @@
           "add_reward"
         ],
         "title": "RewardEffect"
+      },
+      "RiskCheck": {
+        "properties": {
+          "request": {
+            "$ref": "#/components/schemas/SemanticRequest"
+          },
+          "search_extent": {
+            "type": "string",
+            "enum": [
+              "exhaustive",
+              "partial",
+              "invalid_input",
+              "evaluation_error"
+            ],
+            "title": "Search Extent"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "states": {
+            "type": "integer",
+            "title": "States"
+          },
+          "transitions": {
+            "type": "integer",
+            "title": "Transitions"
+          },
+          "antecedent_hits": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Antecedent Hits"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/SemanticWitness-Output"
+            },
+            "type": "array",
+            "title": "Findings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request",
+          "search_extent",
+          "reason",
+          "states",
+          "transitions",
+          "antecedent_hits",
+          "findings"
+        ],
+        "title": "RiskCheck"
       },
       "RunReport": {
         "properties": {

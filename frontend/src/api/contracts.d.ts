@@ -402,6 +402,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/semantic/contracts/adopt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Adopt */
+        post: operations["adopt_api_v1_semantic_contracts_adopt_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/semantic/contracts/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Review */
+        post: operations["review_api_v1_semantic_contracts_review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/semantic/intent-file": {
         parameters: {
             query?: never;
@@ -595,6 +629,18 @@ export interface components {
             };
             /** Terminal */
             terminal: boolean;
+        };
+        /** AdoptionInput */
+        AdoptionInput: {
+            contract: components["schemas"]["SemanticRequest"];
+            /** Goldens */
+            goldens?: components["schemas"]["Golden"][];
+            /** Reason */
+            reason: string;
+            /** Source */
+            source: string;
+            /** Token */
+            token: string;
         };
         /** AnalysisPacket */
         AnalysisPacket: {
@@ -856,6 +902,24 @@ export interface components {
             /** Protected Scenarios */
             protected_scenarios: number;
         };
+        /** ContractAdoption */
+        ContractAdoption: {
+            /** Adopted At */
+            adopted_at: string;
+            /** Adopted Contract Hash */
+            adopted_contract_hash: string;
+            contract: components["schemas"]["SemanticRequest"];
+            /** Model Hash */
+            model_hash: string;
+            /** Original Contract Hash */
+            original_contract_hash: string;
+            /** Original Property */
+            original_property: string;
+            /** Reason */
+            reason: string;
+            /** Token */
+            token: string;
+        };
         /** ContractCoverage */
         ContractCoverage: {
             /** Additional Contract Actions */
@@ -888,6 +952,39 @@ export interface components {
             verified_actions: string[];
             /** Verified Variables */
             verified_variables: string[];
+        };
+        /** ContractReview */
+        ContractReview: {
+            /** Contract Hash */
+            contract_hash: string;
+            /** Model Hash */
+            model_hash: string;
+            /** Notes */
+            notes: components["schemas"]["ReviewNote"][];
+            risk_check?: components["schemas"]["RiskCheck"] | null;
+            /** Suggestions */
+            suggestions: components["schemas"]["ContractSuggestion"][];
+        };
+        /** ContractSuggestion */
+        ContractSuggestion: {
+            /** Exception */
+            exception: string;
+            /**
+             * Kind
+             * @default CONTRACT_SUGGESTION
+             * @constant
+             */
+            kind: "CONTRACT_SUGGESTION";
+            original: components["schemas"]["SemanticProperty"];
+            proposed: components["schemas"]["SemanticProperty"];
+            /** Rationale */
+            rationale: string;
+            /** Roles */
+            roles: {
+                [key: string]: string;
+            };
+            /** Token */
+            token: string;
         };
         /** ContributionEffect */
         ContributionEffect: {
@@ -1645,6 +1742,33 @@ export interface components {
             source: string;
             witness?: components["schemas"]["SemanticWitness-Input"] | null;
         };
+        /** ReviewInput */
+        ReviewInput: {
+            /**
+             * Check Risks
+             * @default false
+             */
+            check_risks: boolean;
+            contract: components["schemas"]["SemanticRequest"];
+            /** Goldens */
+            goldens?: components["schemas"]["Golden"][];
+            /** Source */
+            source: string;
+        };
+        /** ReviewNote */
+        ReviewNote: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "LOGICAL_CONSEQUENCE" | "NEEDS_INTENT";
+            /** Relation */
+            relation: string;
+            /** Targets */
+            targets: string[];
+            /** Text */
+            text: string;
+        };
         /** Revision */
         Revision: {
             ast: components["schemas"]["Model"];
@@ -1693,6 +1817,27 @@ export interface components {
              * @default true
              */
             if: string | number | boolean;
+        };
+        /** RiskCheck */
+        RiskCheck: {
+            /** Antecedent Hits */
+            antecedent_hits: {
+                [key: string]: number;
+            };
+            /** Findings */
+            findings: components["schemas"]["SemanticWitness-Output"][];
+            /** Reason */
+            reason: string;
+            request: components["schemas"]["SemanticRequest"];
+            /**
+             * Search Extent
+             * @enum {string}
+             */
+            search_extent: "exhaustive" | "partial" | "invalid_input" | "evaluation_error";
+            /** States */
+            states: number;
+            /** Transitions */
+            transitions: number;
         };
         /** Location */
         rulebreak__api__models__Location: {
@@ -3146,6 +3291,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CauseAnalysis"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adopt_api_v1_semantic_contracts_adopt_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdoptionInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractAdoption"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_api_v1_semantic_contracts_review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractReview"];
                 };
             };
             /** @description Validation Error */
