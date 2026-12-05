@@ -10,7 +10,6 @@ import subprocess
 import sys
 from collections import Counter
 from contextlib import nullcontext
-from dataclasses import replace
 from pathlib import Path
 
 import yaml
@@ -18,8 +17,6 @@ import yaml
 
 def studio_input(payload):
     body = {"source": payload["candidate"], "contract": payload["request"]}
-    if "reference" in payload:
-        body["reference"] = payload["reference"]
     return body
 
 
@@ -52,8 +49,8 @@ def product(backend, fence_path):
 
 def first_violation(trial, w, candidate, reference, mode):
     from adjudicate import observation, typed
+    from evaluation_common import key
     from oracle import expression
-    from reference_score import key
 
     # Permission findings are keyed by attempted action, actor and direction.
     # Earlier breaches of another action's permission are a separate finding.
@@ -69,10 +66,6 @@ def first_violation(trial, w, candidate, reference, mode):
             if not terminal and not any(candidate.step(state, m)[1] for m in choices):
                 return i
         return -1
-    if mode == "reference" and w["certainty"] == "NEEDS_INTENT":
-        # Check when this observed difference first occurred. Its normative
-        # status remains NEEDS_INTENT and it earns no confirmed defect credit.
-        trial = replace(trial, policy={"required": [w["property_id"]]})
     last = word[-1] if word else None
     for step in range(len(word) + 1):
         if w["kind"] == "permission" and (
@@ -94,7 +87,6 @@ def first_violation(trial, w, candidate, reference, mode):
                 continue
         shortened = w | {
             "moves": word[:step],
-            "reference_moves": w["reference_moves"][:step],
         }
         observed = observation(trial, shortened, candidate, reference, mode)
         if observed is None or typed(observed[0], observed[1]):
@@ -108,7 +100,6 @@ def first_violation(trial, w, candidate, reference, mode):
 def verify(root, out, packets=None):
     bench = root / "benchmarks"
     sys.path[:0] = [str(bench / "v2"), str(bench)]
-    import reference_run
     from oracle import Reference
     from panels import panel_trials
 
@@ -119,13 +110,12 @@ def verify(root, out, packets=None):
         fingerprint.update(
             str(path.relative_to(backend)).encode() + b"\0" + path.read_bytes()
         )
-    for split, count in (("dev", 90), ("validation", 30)):
-        reference_run.SPLITS = {split: count}
+    for split in ("dev", "validation"):
         for name, panel in (("v2", "new"), ("crosswalk", "legacy")):
             folder = out / f"{name}-{split}"
             tally = Counter()
-            trials = [t for t in panel_trials(panel) if t.split == split]
-            context = [(t, m) for t in trials for m in ("rules", "intent", "reference")]
+            trials = panel_trials(panel, split)
+            context = [(t, m) for t in trials for m in ("rules", "intent")]
             packed = (folder / "raw.json.gz").read_bytes()
             proof = json.loads((folder / "freeze.json").read_text())
             if proof["backend_sha256"] != fingerprint.hexdigest():

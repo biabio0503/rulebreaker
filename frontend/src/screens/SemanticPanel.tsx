@@ -1,13 +1,8 @@
 import { downloadText } from "../download";
-import { yamlSelection } from "../readYaml";
 import { useEffect, useRef, useState } from "react";
-import { api, decode, one, type RuleModel, type Schemas } from "../api/client";
+import { api, one, type RuleModel, type Schemas } from "../api/client";
 import { ErrorBox } from "../components/UI";
-import {
-  intentYaml,
-  IntentFileEditor,
-  ReferenceVersion,
-} from "./SemanticInputs";
+import { intentYaml, IntentFileEditor } from "./SemanticInputs";
 import "./board.css";
 
 import { initialProperty as initial, PropertyEditor } from "./PropertyEditor";
@@ -16,39 +11,23 @@ import { simulationSteps } from "../components/explanation/evidence";
 import { useResource } from "./ReviewCommon";
 
 type Mode = Schemas["SemanticRequest"]["mode"];
-const split = (s: string) =>
-  s
-    .split(",")
-    .map((v) => v.trim())
-    .filter(Boolean);
 export default function SemanticPanel({
   source,
   model,
-  projectId,
   revisionId,
   onJump,
 }: {
   source: string;
   model: RuleModel | null;
-  projectId?: string;
   revisionId?: string;
   onJump: (line: number, column?: number, path?: (string | number)[]) => void;
 }) {
-  const referenceEditor = useRef<HTMLTextAreaElement>(null);
   const active = useRef<AbortController | null>(null);
   useEffect(() => () => active.current?.abort(), []);
   const [mode, setMode] = useState<Mode>("rules"),
     [props, setProps] = useState([initial("property_1")]),
     [editingIntent, setEditingIntent] = useState(false),
-    [ref, setRef] = useState(""),
-    [required, setRequired] = useState(""),
-    [allowed, setAllowed] = useState(""),
-    [observationMode, setObservationMode] =
-      useState<
-        NonNullable<Schemas["SemanticRequest"]["state_observation_mode"]>
-      >("focused"),
     [independent, setIndependent] = useState(false),
-    [mapping, setMapping] = useState(""),
     [depth, setDepth] = useState("24"),
     [states, setStates] = useState("12000"),
     [transitions, setTransitions] = useState("100000"),
@@ -79,38 +58,17 @@ export default function SemanticPanel({
     Number.isFinite(bounds.seconds) &&
     bounds.seconds > 0 &&
     bounds.seconds <= 60;
-  let alignment: Schemas["Alignment"] | undefined;
-  let invalidMapping = false;
-  if (mode === "reference" && mapping.trim()) {
-    try {
-      alignment = decode("Alignment", JSON.parse(mapping));
-    } catch {
-      invalidMapping = true;
-    }
-  }
   const body = {
     source,
-    reference: mode === "reference" ? ref : null,
     contract: {
       mode,
       bounds,
-      ...(mode !== "reference" && independent
-        ? { independent_invariant_causes: true }
-        : {}),
-      ...(alignment ? { alignment } : {}),
-      ...(mode === "reference"
-        ? { state_observation_mode: observationMode }
-        : {}),
+      ...(independent ? { independent_invariant_causes: true } : {}),
       properties: mode === "intent" ? props : [],
-      reference_policy:
-        mode === "reference"
-          ? { required: split(required), allowed: split(allowed) }
-          : {},
     },
   };
   const key = JSON.stringify(body),
-    packet =
-      model && !invalidMapping && result?.key === key ? result.packet : null,
+    packet = model && result?.key === key ? result.packet : null,
     data = packet?.analysis;
   const saved = useResource(data && revisionId ? revisionId : null, (signal) =>
     api.revision(revisionId!, signal),
@@ -151,7 +109,6 @@ export default function SemanticPanel({
             >
               <option value="rules">입력 규칙</option>
               <option value="intent">설계 의도</option>
-              <option value="reference">정상 기준과 판본 정책</option>
             </select>
           </label>
           <label>
@@ -203,16 +160,14 @@ export default function SemanticPanel({
             </label>
           </div>
         </details>
-        {mode !== "reference" && (
-          <label>
-            <input
-              type="checkbox"
-              checked={independent}
-              onChange={(e) => setIndependent(e.target.checked)}
-            />
-            독립 불변식 원인까지 탐색
-          </label>
-        )}
+        <label>
+          <input
+            type="checkbox"
+            checked={independent}
+            onChange={(e) => setIndependent(e.target.checked)}
+          />
+          독립 불변식 원인까지 탐색
+        </label>
         {!boundsValid && (
           <p role="status">
             깊이는 0~256, 상태는 1~200,000개, 전이는 1~1,000,000회, 시간은 0초
@@ -284,90 +239,12 @@ export default function SemanticPanel({
             </button>
           </>
         )}
-        {mode === "reference" && (
-          <>
-            <details>
-              <summary>판본 간 식별자 대응</summary>
-              <label>
-                기준 이름과 현재 이름의 대응 (JSON)
-                <textarea
-                  rows={3}
-                  value={mapping}
-                  onChange={(e) => setMapping(e.target.value)}
-                  placeholder={
-                    '{"actors":{"north":"A"},"actions":{"take":"draw"},"fields":{"points":"score"}}'
-                  }
-                />
-              </label>
-              {invalidMapping && (
-                <p role="alert">
-                  actors, actions, fields에 기준 이름과 현재 이름을 문자열
-                  쌍으로 입력하세요.
-                </p>
-              )}
-            </details>
-            <ReferenceVersion
-              projectId={projectId}
-              revisionId={revisionId}
-              onChoose={(source, previous) =>
-                setRef((current) => (current === previous ? source : current))
-              }
-              currentSource={ref}
-            />
-            <label>
-              비교할 판본의 YAML
-              <textarea
-                ref={referenceEditor}
-                rows={5}
-                value={ref}
-                onChange={(e) => setRef(e.target.value)}
-              />
-            </label>
-            <p>
-              일치가 필요한 항목을 지정하세요. 전체는 *로, 여러 항목은 쉼표로
-              구분합니다. 정책이 비어 있으면 차이를 검토 대상으로 표시합니다.
-            </p>
-            <div className="board-controls">
-              <label>
-                일치 필수 항목
-                <input
-                  value={required}
-                  placeholder="permission, terminal, state.turn"
-                  onChange={(e) => setRequired(e.target.value)}
-                />
-              </label>
-              <label>
-                판본에서 허용한 차이
-                <input
-                  value={allowed}
-                  placeholder="state.color"
-                  onChange={(e) => setAllowed(e.target.value)}
-                />
-              </label>
-            </div>
-            <label>
-              추가 상태 관찰
-              <select
-                value={observationMode}
-                onChange={(e) =>
-                  setObservationMode(e.target.value as typeof observationMode)
-                }
-              >
-                <option value="focused">관련 상태 자동 관찰</option>
-                <option value="all">전체 상태 관찰</option>
-                <option value="off">끄기</option>
-              </select>
-            </label>
-          </>
-        )}
         <button
           className="primary"
           disabled={
             !model ||
             (mode === "intent" && editingIntent) ||
             !boundsValid ||
-            invalidMapping ||
-            (mode === "reference" && !ref.trim()) ||
             (mode === "intent" &&
               props.some(
                 (p) =>
@@ -407,15 +284,6 @@ export default function SemanticPanel({
               revision_id: verifiedRevision?.id,
             },
           }}
-          referenceJump={(line, col = 1) => {
-            const box = referenceEditor.current;
-            if (!box) return;
-            const selection = yamlSelection(box.value, line, col);
-            if (selection) {
-              box.focus();
-              box.setSelectionRange(...selection);
-            }
-          }}
           replay={async (index, w) =>
             (
               await one("SemanticReplay", "/semantic/replay", {
@@ -428,7 +296,6 @@ export default function SemanticPanel({
                   moves: w.moves ?? [],
                 },
                 candidate_hash: data.candidate_hash,
-                reference_hash: data.reference_hash,
               })
             ).matched
           }

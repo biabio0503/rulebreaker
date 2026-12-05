@@ -1,4 +1,4 @@
-"""Bound trace-attributable legacy positives under the frozen B/C information contracts.
+"""Bound trace-attributable legacy positives under the frozen B information contract.
 
 Uses only the emulator, labels and preregistered input policies. No product output is read.
 A cutoff or history-sensitive non-closure contributes to the conservative upper bound.
@@ -20,7 +20,7 @@ from panels import legacy_trials
 from eligibility import names, normalized
 from evidence import total
 from oracle import Reference, expression
-from reference_score import key
+from evaluation_common import key
 
 
 class Machine:
@@ -114,18 +114,12 @@ def audit(t, mode):
     rref = Reference(yaml.safe_load(t.reference))
     choices = list({key(m): m for ref in (cref, rref) for m in ref.grounded()}.values())
     c, r = Machine(t.candidate, choices, truth), Machine(t.reference, choices, truth)
-    if mode == "intent":
-        scopes = set().union(
-            *(
-                set(p["fields"]) if "fields" in p else normalized(p["expect"])
-                for p in t.properties
-            )
+    scopes = set().union(
+        *(
+            set(p["fields"]) if "fields" in p else normalized(p["expect"])
+            for p in t.properties
         )
-    else:
-        req = t.policy.get("required", [])
-        scopes = ({"allowed", "action"} if "permission" in req else set()) | (
-            set(req) - {"permission"}
-        )
+    )
 
     def record(status, n=0, **extra):
         return {
@@ -150,20 +144,7 @@ def audit(t, mode):
     edges = 0
 
     def check(a, b, x, y, mi, oa, ob, word, ah, bh):
-        if mode == "intent":
-            scopes = possible_b(t, c, a, x, mi, oa, t.properties)
-        else:
-            scopes = []
-            if mi is not None and oa != ob and "permission" in req:
-                scopes.append(("permission", {"allowed", "action"}))
-            if (mi is None or oa and ob) and c.end(x) != r.end(y) and "terminal" in req:
-                scopes.append(("terminal", {"terminal"}))
-            if (
-                (mi is None or oa and ob)
-                and "reward" in req
-                and c.positions[x][c.row]["reward"] != r.positions[y][r.row]["reward"]
-            ):
-                scopes.append(("reward", {"reward"}))
+        scopes = possible_b(t, c, a, x, mi, oa, t.properties)
         if not scopes:
             return None
         ae = c.env(a, x, mi, oa, len(word), ah)
@@ -190,7 +171,7 @@ def audit(t, mode):
             zip(c.edges(a), r.edges(b), strict=True)
         ):
             if len(word) == 24:
-                if ok and (mode == "intent" or nok) and (x, y, 0) not in seen:
+                if ok and (x, y, 0) not in seen:
                     cut = "depth_limit"
                 continue
             edges += 1
@@ -202,7 +183,7 @@ def audit(t, mode):
             hit = check(a, b, x, y, i, ok, nok, nextword, history_a, history_b)
             if hit:
                 return hit
-            if not ok or (mode == "reference" and not nok):
+            if not ok:
                 continue
             identity = (x, y, len(nextword) if step_sensitive else 0)
             if identity not in seen:
@@ -220,12 +201,12 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
     trials = [t for t in legacy_trials() if t.truth]
-    rows = [audit(t, m) for t in trials for m in ("intent", "reference")]
+    rows = [audit(t, m) for t in trials for m in ("intent",)]
     args.out.mkdir(parents=True, exist_ok=True)
     if (args.out / "opportunities.json").exists():
         raise ValueError("Choose a fresh output directory")
     summary = {}
-    for mode in ("intent", "reference"):
+    for mode in ("intent",):
         tally = Counter(r["status"] for r in rows if r["mode"] == mode)
         summary[mode] = {
             "total": sum(tally.values()),

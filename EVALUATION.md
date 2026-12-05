@@ -1,4 +1,12 @@
 # EVALUATION.md — append-only evidence ledger
+
+## 2026-12-05 규칙 단독·설계 의도 기준선
+
+[범위 변경](docs/optimization/2026-12-05/SCOPE_REDUCTION.md) · [실행 결과](docs/optimization/2026-12-05/BASELINE.md) · [병목 분석](docs/optimization/2026-12-05/FAILURE_ANALYSIS.md)
+
+## 보존된 이전 제출 및 개발 이력
+
+아래 기록은 당시 제품과 평가 계약에 귀속된다.
 Product scores per [RUBRIC](RUBRIC.md); current latest round 0. Do not overwrite previous rounds. Missing evidence NE, release lower bound counts only evidenced points. 
 ## Evaluation Round 0 — baseline (2026-12-04 KST)
 - 대상: `1b87a91499bc25d311129ee84b4f4f388872f46c` main, initial README only.

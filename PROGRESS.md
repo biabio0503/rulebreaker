@@ -1,5 +1,13 @@
 # RuleBreak 개발 현황
 
+## 2026-12-05 규칙 단독·설계 의도 기준선
+
+[범위 변경](docs/optimization/2026-12-05/SCOPE_REDUCTION.md) · [실행 결과](docs/optimization/2026-12-05/BASELINE.md) · [병목 분석](docs/optimization/2026-12-05/FAILURE_ANALYSIS.md)
+
+## 보존된 이전 제출 및 개발 이력
+
+아래 기록은 당시 제품과 평가 계약에 귀속된다.
+
 ## 제출 통합 · 2026-12-05
 
 `submission/c-state-final`은 기존 제출판 `7a8c6d6`의 후손으로, 제품 수정 `3887749`와 측정 기록 `450668d`를 포함한다. README에서 모노폴리 판본 비교와 공개 채점 재현 절차를 안내한다. [제출 안내](README.md) · [측정 결과](docs/optimization/C_STATE_DEADLINE.md)

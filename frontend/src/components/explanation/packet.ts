@@ -52,35 +52,17 @@ export async function packet(e: Evidence) {
   )
     throw new Error("발견 항목과 근거 배열이 대응하지 않습니다.");
   const candidate = await subject(e.input.source, e.candidate);
-  const reference =
-    e.input.reference == null
-      ? null
-      : await subject(e.input.reference, e.reference ?? undefined);
   return {
     format: "rulebreak.analysis-result.v1",
     ...(e.producer_commit ? { producer_commit: e.producer_commit } : {}),
     input: e.input,
     candidate,
-    reference,
     analysis: { ...a, findings: all },
     finding_details: all.map((w, i) => ({
       finding_id: detailFor(e, i)?.finding_id ?? "F-" + (i + 1),
       violation_step: detailFor(e, i)?.violation_step,
       evidence_sha256: a.evidence_hashes[i],
-      candidate_steps: frameDetails(
-        w.moves,
-        w.trace,
-        stepsFor(e, i, "candidate"),
-      ),
-      ...(reference
-        ? {
-            reference_steps: frameDetails(
-              w.reference_moves,
-              w.reference_trace,
-              stepsFor(e, i, "reference"),
-            ),
-          }
-        : {}),
+      candidate_steps: frameDetails(w.moves, w.trace, stepsFor(e, i)),
     })),
   };
 }

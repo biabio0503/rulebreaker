@@ -1,60 +1,76 @@
-"""Capture and independently grade public development and validation panels only."""
+"""Capture the fixed 506 public predictions with isolated workers, then grade them."""
 
 import argparse
-import runpy
+import hashlib
+import json
 import subprocess
 import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+# Committed at 717a163, before the original V2 predictions.
+CERT_HASH = "588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac"
+V1_SPLITS = ("dev", "validation", "final", "first-final", "archive-validation")
+PUBLIC_PANELS = {
+    "v1": V1_SPLITS,
+    "crosswalk": V1_SPLITS[:3],
+    "v2": V1_SPLITS[:2],
+}
+
+
+def run_panel(args, panel, split, stage):
+    destination = args.out.resolve() / f"{panel}-{split}"
+    bench = args.root.resolve() / "benchmarks"
+    shared = ["--split", split, "--out", str(destination)]
+    revision = ["--revision", args.revision] if args.revision else []
+    if panel == "v1":
+        if stage != "collect" or destination.exists():
+            raise ValueError("V1 freezes and grades into a fresh destination.")
+        command = [str(bench / "run.py"), *shared, *revision]
+    else:
+        suite = "new" if panel == "v2" else "legacy"
+        command = [
+            str(bench / "v2" / "run.py"),
+            stage,
+            "--panel",
+            suite,
+            *shared,
+            "--jobs",
+            str(args.jobs),
+            *revision,
+        ]
+    print(json.dumps([sys.executable, *command], ensure_ascii=False), flush=True)
+    subprocess.run([sys.executable, *command], check=True)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("panel", choices=("v1", "crosswalk", "v2"))
-    parser.add_argument("split", choices=("dev", "validation"))
-    parser.add_argument("stage", choices=("collect", "grade"))
+    parser.add_argument("panel", choices=(*PUBLIC_PANELS, "all"))
+    parser.add_argument("split", choices=V1_SPLITS, nargs="?")
+    parser.add_argument("stage", choices=("collect", "grade"), nargs="?")
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument(
-        "--root", type=Path, default=Path(__file__).resolve().parents[1]
-    )
-    parser.add_argument(
-        "--revision", help="Git revision; defaults to working-tree backend"
-    )
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--revision", help="Local Git backend revision")
     parser.add_argument("--jobs", type=int, choices=range(1, 17), default=2)
     args = parser.parse_args()
-    bench = args.root.resolve() / "benchmarks"
-    destination = args.out.resolve() / f"{args.panel}-{args.split}"
-    shared = ["--split", args.split, "--out", str(destination)]
-    revision = ["--revision", args.revision] if args.revision else []
-    if args.panel == "v1":
-        if args.stage != "collect":
-            parser.error(
-                "The frozen V1 collector grades after it freezes all predictions."
-            )
-        if destination.exists():
-            parser.error("V1 requires a fresh destination.")
-        subprocess.run(
-            [sys.executable, str(bench / "run.py"), *shared, *revision], check=True
-        )
+    cert = args.root / "benchmarks/v2/eligibility.json"
+    if hashlib.sha256(cert.read_bytes()).hexdigest() != CERT_HASH:
+        raise ValueError("The preregistered A certificates have changed.")
+    if args.panel != "all":
+        if args.split not in PUBLIC_PANELS[args.panel] or args.stage is None:
+            parser.error("Select an available split and stage for this panel.")
+        run_panel(args, args.panel, args.split, args.stage)
         return
-
-    # The original V2 crosswalk's --split filter runs after loading every legacy
-    # split. Narrow the evaluator's input selection before it opens any corpus.
-    sys.path[:0] = [str(bench / "v2"), str(bench)]
-    import reference_run
-
-    reference_run.SPLITS = {args.split: reference_run.SPLITS[args.split]}
-    runner = bench / "v2" / "run.py"
-    sys.argv = [
-        str(runner),
-        args.stage,
-        "--panel",
-        "new" if args.panel == "v2" else "legacy",
-        *shared,
-        "--jobs",
-        str(args.jobs),
-        *revision,
-    ]
-    runpy.run_path(str(runner), run_name="__main__")
+    if args.split or args.stage:
+        parser.error("The complete run includes all public splits and both stages.")
+    if args.out.exists() and any(args.out.iterdir()):
+        parser.error("Use a fresh capture directory.")
+    for panel, splits in PUBLIC_PANELS.items():
+        for split in splits:
+            run_panel(args, panel, split, "collect")
+    for panel in ("crosswalk", "v2"):
+        for split in PUBLIC_PANELS[panel]:
+            run_panel(args, panel, split, "grade")
 
 
 if __name__ == "__main__":

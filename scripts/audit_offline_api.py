@@ -75,39 +75,71 @@ def main():
                 {"name": "Offline game", "example_id": "connect-four-endgame"},
             )
             revision = request(api, "/revisions/" + project["head_id"])
-            data = {"source": revision["source"], "contract": {"mode": "rules"}}
-            packet = request(api, "/semantic/result?include_violation_step=true", data)
-            finding = packet["analysis"]["findings"][0]
-            assert (
-                finding["actor"] == "gold"
-                and packet["finding_details"][0]["violation_step"] == 1
+            contracts = (
+                {"mode": "rules"},
+                {
+                    "mode": "intent",
+                    "properties": [
+                        {
+                            "id": "wait_for_gold_turn",
+                            "kind": "permission",
+                            "source": "Gold may drop a disc only on its own turn.",
+                            "action": "drop_gold",
+                            "actor": "gold",
+                            "when": "turn != 'gold'",
+                            "expect": False,
+                        }
+                    ],
+                },
             )
+            replays = []
+            for contract in contracts:
+                data = {"source": revision["source"], "contract": contract}
+                packet = request(
+                    api, "/semantic/result?include_violation_step=true", data
+                )
+                expected = (
+                    "turn_gold" if contract["mode"] == "rules" else "wait_for_gold_turn"
+                )
+                index, finding = next(
+                    (i, witness)
+                    for i, witness in enumerate(packet["analysis"]["findings"])
+                    if witness["property_id"] == expected
+                )
+                detail = packet["finding_details"][index]
+                assert finding["actor"] == "gold" and detail["violation_step"] == 1
+                receipt = {
+                    k: finding[k] for k in ("kind", "property_id", "actor", "moves")
+                }
+                receipt["sha256"] = detail["evidence_sha256"]
+                replays.append(
+                    {**data, "candidate_hash": revision["sha256"], "receipt": receipt}
+                )
         with serving(db) as api:
             assert (
                 request(api, "/projects/" + project["id"])["head_id"] == revision["id"]
             )
-            trace = request(
-                api,
-                "/simulate",
-                {"revision_id": revision["id"], "moves": finding["moves"]},
-            )
-            assert (
-                trace["steps"][0]["allowed"]
-                and trace["steps"][0]["before"] != trace["steps"][0]["after"]
-            )
-            receipt = {k: finding[k] for k in ("kind", "property_id", "actor", "moves")}
-            receipt["sha256"] = packet["finding_details"][0]["evidence_sha256"]
-            assert request(
-                api,
-                "/semantic/replay",
-                {**data, "candidate_hash": revision["sha256"], "receipt": receipt},
-            ) == {"matched": True}
+            for replay in replays:
+                trace = request(
+                    api,
+                    "/simulate",
+                    {
+                        "revision_id": revision["id"],
+                        "moves": replay["receipt"]["moves"],
+                    },
+                )
+                assert (
+                    trace["steps"][0]["allowed"]
+                    and trace["steps"][0]["before"] != trace["steps"][0]["after"]
+                )
+                assert request(api, "/semantic/replay", replay) == {"matched": True}
     assert not external and local
     print(
         json.dumps(
             {
                 "reopened_revision": True,
                 "replayed_receipt": True,
+                "replayed_modes": [r["contract"]["mode"] for r in replays],
                 "local_socket_events": len(local),
                 "external_attempts": external,
             }

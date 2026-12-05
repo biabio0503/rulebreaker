@@ -207,8 +207,9 @@ test("복원·과거 판본 복제·프로젝트 전환마다 해당 소스와 �
   await projects.selectOption(first);
   await check("recent-edition");
   await page.getByText("규칙 검증 V2", { exact: true }).click();
-  await page.getByLabel("검증에 사용할 근거").selectOption("reference");
-  await page.getByLabel("비교할 판본의 YAML").fill("unsaved reference");
+  await page.getByLabel("검증에 사용할 근거").selectOption("intent");
+  await button("설계 의도 YAML 편집").click();
+  await page.getByLabel("독립 설계 의도 YAML").fill("unsaved intent");
   await button("Version History").click();
   await page.getByLabel("비교할 버전").selectOption(old);
   page.once("dialog", (d) => d.accept());

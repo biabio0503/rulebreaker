@@ -1,4 +1,4 @@
-"""Verify finite board-game behavior against a user-supplied reference or intent."""
+"""Verify finite board-game behavior against explicit user intent."""
 
 from __future__ import annotations
 
@@ -11,7 +11,6 @@ from rulebreak.dsl.compiler import Compiled
 from rulebreak.engine import Engine, Move
 
 from .board_intent import IntentCheck
-from .board_reference import ReferenceCheck
 from .board_types import (
     BoardMove,
     BoardRequest,
@@ -32,45 +31,19 @@ __all__ = [
 ]
 
 
-def _check(
-    candidate: Compiled, request: BoardRequest, reference: Compiled | None
-) -> tuple[IntentCheck | ReferenceCheck, World]:
-    c = Engine(candidate)
-    if request.mode == "intent":
-        if reference or request.alignment.model_dump(exclude_defaults=True):
-            raise ValueError(
-                "Intent mode accepts independent properties and a single candidate."
-            )
-        return IntentCheck(c, request.properties), (c.initial, None, ())
-    if request.properties or reference is None:
-        raise ValueError(
-            "Reference mode requires a reference model and no intent properties."
-        )
-    r = Engine(reference)
-    return ReferenceCheck(c, r, request.alignment), (c.initial, r.initial, ())
+def _check(candidate: Compiled, request: BoardRequest) -> tuple[IntentCheck, World]:
+    engine = Engine(candidate)
+    return IntentCheck(engine, request.properties), (engine.initial, ())
 
 
-def _initial(
-    check: IntentCheck | ReferenceCheck, state: World
-) -> tuple[World, Witness | None]:
-    if isinstance(check, IntentCheck):
-        return check.arrive(state, None)
-    return state, check.observe(state, None, None)
-
-
-def _attach(
-    check: IntentCheck | ReferenceCheck, witness: Witness, path: list[Choice]
-) -> Witness:
+def _attach(check: IntentCheck, witness: Witness, path: list[Choice]) -> Witness:
     locations = witness.locations
-    if isinstance(check, IntentCheck) and witness.kind in {"invariant", "transition"}:
+    if witness.kind in {"invariant", "transition"}:
         locations = check.value_locations(witness, [ch.candidate for ch in path])
     return witness.model_copy(
         update={
             "locations": locations,
             "moves": [BoardMove.of(ch.candidate) for ch in path],
-            "reference_moves": [
-                BoardMove.of(ch.reference) for ch in path if ch.reference is not None
-            ],
         }
     )
 
@@ -89,7 +62,6 @@ def verify_board(
     candidate: Compiled,
     request: BoardRequest,
     *,
-    reference: Compiled | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> BoardResult:
     """Search the reachable product breadth-first with auditable completeness and coverage."""
@@ -105,7 +77,6 @@ def verify_board(
             status=status,
             reason=reason,
             candidate_hash=candidate.digest,
-            reference_hash=reference.digest if reference else None,
             bounds=request.bounds,
             states=states,
             transitions=transitions,
@@ -123,12 +94,12 @@ def verify_board(
     try:
         if reason := interrupted():
             return result("INCONCLUSIVE", reason)
-        check, initial = _check(candidate, request, reference)
+        check, initial = _check(candidate, request)
         coverage = check.coverage
         states = 1
         if reason := interrupted():
             return result("INCONCLUSIVE", reason)
-        initial, witness = _initial(check, initial)
+        initial, witness = check.arrive(initial, None)
         parents: dict[World, tuple[World, Choice] | None] = {initial: None}
         if witness:
             return result(
@@ -163,11 +134,11 @@ def verify_board(
                     parents[successor] = (world, choice)
                     states += 1
                     queue.append((successor, depth + 1))
-            if not legal and any(age >= 0 for age in world[2]):
+            if not legal and any(age >= 0 for age in world[1]):
                 stalled = True
         if stalled:
             return result("INCONCLUSIVE", "pending_without_legal_successor")
-        if request.mode == "intent" and not all(coverage.values()):
+        if not all(coverage.values()):
             return result("INCONCLUSIVE", "unexercised_property")
         if horizon:
             return result("BOUNDED_NO_FINDING", "depth_limit")
@@ -180,15 +151,13 @@ def replay_board_witness(
     candidate: Compiled,
     request: BoardRequest,
     witness: Witness,
-    *,
-    reference: Compiled | None = None,
 ) -> bool:
     """Re-evaluate a claimed witness along its exact path and compare all evidence."""
     if len(witness.moves) > request.bounds.depth:
         return False
     try:
-        check, world = _check(candidate, request, reference)
-        world, found = _initial(check, world)
+        check, world = _check(candidate, request)
+        world, found = check.arrive(world, None)
         path: list[Choice] = []
         choices = {move_key(ch.candidate): ch for ch in check.choices}
         for move in witness.moves:

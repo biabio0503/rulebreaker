@@ -2,8 +2,8 @@
 
 import ast
 
+from evaluation_common import key
 from oracle import expression, inside
-from reference_score import key
 
 
 def names(expr):
@@ -91,21 +91,6 @@ def evidence(trial, w, c, r, mode):
                 "source": f"invariants[{suffix}]",
             }
             expected_basis = "explicit"
-    if mode == "reference":
-        if (
-            w["condition"] is not None
-            or w["basis"] != "reference"
-            or w["source"] != "required edition observable"
-        ):
-            return False
-        values = {"edition_requirement": True}
-        if word:
-            clean, normal = r.replay(word)
-            values.update(
-                candidate_reason=reason(c, states[-2], word[-1], decisions[-1]),
-                reference_reason=reason(r, clean[-2], word[-1], normal[-1]),
-            )
-        return key(values) == key(w["observed"])
     if (
         not p
         or w["basis"] != expected_basis

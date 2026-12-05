@@ -48,11 +48,7 @@ def test_malformed_independent_requirements_are_rejected_before_exploration(spec
                 {"id": "g", "kind": "closed_cycle"},
             ],
         },
-        {
-            "mode": "reference",
-            "reference_policy": {"allowed": ["state.x"], "required": ["state.x"]},
-        },
-        {"mode": "reference", "reference_policy": {"allowed": ["*"]}},
+        {"mode": "reference"},
     ],
 )
 def test_judgment_modes_keep_separate_inputs(request_data):
@@ -197,7 +193,7 @@ def test_response_terminal_exemption_and_successful_discharge():
     assert r.status == "INCONCLUSIVE" and r.reason == "pending_without_legal_successor"
 
 
-def test_proof_cannot_reuse_a_shadowed_state_or_incompatible_reference_input():
+def test_proof_cannot_reuse_a_shadowed_state_or_duplicate_property():
     m = game(
         [{"id": "wait", "effects": []}],
         state={
@@ -207,10 +203,6 @@ def test_proof_cannot_reuse_a_shadowed_state_or_incompatible_reference_input():
     )
     q = req({"id": "gate", "kind": "permission", "action": "wait", "expect": "x"})
     assert verify_semantic(m, q).status == "INCONCLUSIVE"
-    assert verify_semantic(m, req(), reference=m).status == "INCONCLUSIVE"
-    assert (
-        verify_semantic(m, SemanticRequest(mode="reference")).status == "INCONCLUSIVE"
-    )
     embedded = game(
         [{"id": "wait", "effects": []}],
         obligations=[{"id": "duty", "kind": "deadlock"}],
@@ -260,40 +252,6 @@ def test_two_applicable_permission_requirements_can_conflict_in_a_reachable_posi
     )
 
 
-def test_bitmask_of_mandated_counters_explains_a_derived_terminal_observation():
-    ref = game([{"id": "score", "effects": []}], terminal="reward > 0 and plays > 0")
-    cand = game(
-        [
-            {
-                "id": "score",
-                "effects": [
-                    {"add_reward": 1},
-                    {"add_contribution": "plays", "value": 1},
-                ],
-            }
-        ],
-        terminal="reward > 0 and plays > 0",
-    )
-    q = SemanticRequest.model_validate(
-        {"mode": "reference", "reference_policy": {"required": ["*"]}}
-    )
-    r = verify_semantic(cand, q, reference=ref)
-    assert {w.kind for w in r.findings} == {"reward", "contribution"}
-    assert r.dependent_observations["terminal[first]"] == [
-        "contribution.plays",
-        "reward",
-    ]
-    # A difference can be suppressed only by a substitution allowed in the candidate's domain.
-    outside = game(
-        [{"id": "score", "effects": []}],
-        reward={"min": 0, "max": 10, "initial": 8},
-        terminal="reward > 5",
-    )
-    inside = game([{"id": "score", "effects": []}], terminal="reward > 5")
-    r = verify_semantic(inside, q, reference=outside)
-    assert {w.kind for w in r.findings} >= {"reward", "terminal"}
-
-
 def test_branched_shortcuts_do_not_imply_a_short_replayable_cycle():
     actions = [
         {
@@ -336,17 +294,6 @@ def test_failed_conjunct_traces_only_working_producers_and_marks_a_missing_effec
     w = verify_semantic(missing, q).witness
     assert w.causes[0].path == ["actions", 0, "effects"]
     assert replay_semantic_witness(missing, q, w)
-
-
-def test_arithmetic_failure_in_each_model_cannot_be_counted_as_equivalence():
-    broken = game([{"id": "add", "effects": [{"set": "x", "value": "2147483647 + 1"}]}])
-    normal = game([{"id": "add", "effects": []}])
-    q = SemanticRequest.model_validate(
-        {"mode": "reference", "reference_policy": {"required": ["*"]}}
-    )
-    for a, b, first in ((broken, normal, "Candidate"), (normal, broken, "Reference")):
-        r = verify_semantic(a, q, reference=b)
-        assert r.status == "INCONCLUSIVE" and r.reason.startswith(first)
 
 
 def test_shortest_closed_component_witness_considers_every_reachable_entry():

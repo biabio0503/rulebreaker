@@ -26,7 +26,7 @@ def test_rules_only_and_reviewed_repair_round_trip(legacy_lab):
     )
 
 
-def test_intent_reference_and_unexercised_condition(legacy_lab):
+def test_intent_and_unexercised_condition(legacy_lab):
     client, _ = legacy_lab
     data = {
         "source": yaml.safe_dump(exchange()),
@@ -58,57 +58,6 @@ def test_intent_reference_and_unexercised_condition(legacy_lab):
         client.post("/api/v1/board/analyze", json=data).json()["status"]
         == "INCONCLUSIVE"
     )
-    base = exchange()
-    base["actions"][0]["effects"].append({"set": "right", "value": "right + 1"})
-    compare = {
-        "source": data["source"],
-        "mode": "reference",
-        "reference": yaml.safe_dump(base),
-    }
-    checked = client.post("/api/v1/board/analyze", json=compare).json()
-    assert (
-        checked["status"] == "CONFIRMED" and checked["findings"][0]["reference_trace"]
-    )
-    patches = client.post("/api/v1/board/repair", json=compare).json()
-    patch = patches["candidates"][0]
-    assert patch["rule"] == "reference" and len(patch["edits"]) == 1
-    after = client.post(
-        "/api/v1/board/analyze", json={**compare, "source": patch["source"]}
-    ).json()
-    assert after["status"] == "PROVEN"
-
-
-def test_partial_repair_exposes_bound_and_deeper_remaining_failure(legacy_lab):
-    client, _ = legacy_lab
-    model = exchange()
-    model["invariants"] = []
-    model["terminal"] = False
-    model["actions"] = [
-        {"id": "turn", "effects": [{"set": "right", "value": 1, "if": "right == 0"}]},
-        {"id": "next", "guard": "right == 1", "effects": [{"set": "left", "value": 3}]},
-    ]
-    model["normal_actions"] = []
-    baseline = yaml.safe_dump(model)
-    model["actions"][0]["effects"][0]["value"] = 2
-    model["actions"][1]["effects"][0]["value"] = 2
-    call = {
-        "source": yaml.safe_dump(model),
-        "reference": baseline,
-        "mode": "reference",
-        "bounds": {"depth": 1},
-    }
-    response = client.post("/api/v1/board/repair", json=call).json()
-    patch = response["candidates"][0]
-    assert (
-        patch["verification"] == "BOUNDED_NO_FINDING"
-        and response["bounds"]["depth"] == 1
-    )
-    assert response["golden_total"] == 0 and patch["reason"] == "depth_limit"
-    after = client.post(
-        "/api/v1/board/analyze",
-        json={**call, "source": patch["source"], "bounds": {"depth": 2}},
-    ).json()
-    assert after["status"] == "CONFIRMED"
 
 
 def test_witness_keeps_value_of_a_state_field_named_step_reason(lab):

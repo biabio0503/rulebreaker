@@ -11,26 +11,22 @@ import hashlib
 import json
 import sys
 from collections import Counter, defaultdict
-from copy import deepcopy
-from dataclasses import replace
-from itertools import combinations
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "benchmarks/v2"), str(ROOT / "benchmarks")]
-import reference_run
 from adjudicate import observation, typed
 from compare_public_precision import capture
 from eligibility import normalized
-from evidence import evidence, reason
+from evaluation_common import key, locations
+from evidence import evidence
 from oracle import Reference, expression
 from panels import panel_trials
-from reference_score import key, locations
 from summarize_public_baseline import explicit_spans, graph_claim, scalar_replay
 
-MODES = ("rules", "intent", "reference")
+MODES = ("rules", "intent")
 
 
 def scoped_observation(trial, w, candidate, reference, mode, word):
@@ -56,15 +52,7 @@ def scoped_observation(trial, w, candidate, reference, mode, word):
         # State comparisons take a common accepted transition in these public
         # inputs. An illegal transition cannot be counted as a result contract.
         return None
-    if mode == "reference":
-        _, reference_accepted = reference.replay(word)
-        if not all(reference_accepted[:-1]) or (
-            w["kind"] != "permission" and not all(reference_accepted)
-        ):
-            return None
-    return observation(
-        trial, w | {"moves": word, "reference_moves": word}, candidate, reference, mode
-    )
+    return observation(trial, w | {"moves": word}, candidate, reference, mode)
 
 
 def targets(trial, word, c, r, fields):
@@ -87,71 +75,6 @@ def targets(trial, word, c, r, fields):
 
 def product_paths(model, locations_list):
     return set(locations(model, {"locations": locations_list}))
-
-
-def replace_sites(model, normal, subset):
-    """Transplant submitted YAML nodes in a private oracle copy (public action IDs align)."""
-    fixed = deepcopy(model)
-    for site in subset:
-        path = site["path"]
-        dest, source = fixed, normal
-        assert path and site["side"] == "candidate"
-        for pos, part in enumerate(path[:-1]):
-            if pos == 1 and path[0] == "actions":
-                source = next(a for a in source if a["id"] == dest[part]["id"])
-            else:
-                source = source[part]
-            dest = dest[part]
-        leaf = path[-1]
-        if isinstance(source, dict) and leaf not in source:
-            del dest[leaf]
-        elif path[:1] == ["actions"] and len(path) == 2:
-            dest[leaf] = deepcopy(
-                next(a for a in source if a["id"] == dest[leaf]["id"])
-            )
-        else:
-            dest[leaf] = deepcopy(source[leaf])
-    return Reference(fixed)
-
-
-def counterfactual_checks(trial, w, candidate, reference, mode):
-    rows = []
-    groups = w.get("counterfactual_causes", [])
-    if groups:
-        assert {key(p) for p in w["causes"]} == {
-            key(p) for group in groups for p in group
-        }
-    for sites in groups:
-        assert sites and mode == "reference"
-        assert len({key(site["path"]) for site in sites}) == len(sites)
-
-        def restores(subset):
-            fixed = replace_sites(candidate.model, reference.model, subset)
-            obs = scoped_observation(trial, w, fixed, reference, mode, w["moves"])
-            if not obs or not typed(obs[0], obs[1]) or not typed(obs[0], w["expected"]):
-                return False
-            if w["kind"] == "permission":
-                states, allowed = fixed.replay(w["moves"])
-                verdict = reason(fixed, states[-2], w["moves"][-1], allowed[-1])
-                return verdict == w["observed"]["reference_reason"]
-            return True
-
-        n = len(sites)
-        redundant = [
-            list(idx)
-            for size in range(n)
-            for idx in combinations(range(n), size)
-            if restores([sites[i] for i in idx])
-        ]
-        rows.append(
-            {
-                "paths": [s["path"] for s in sites],
-                "restores": restores(sites),
-                "proper_subsets_tested": 2**n - 1,
-                "restoring_proper_subsets": redundant,
-            }
-        )
-    return rows
 
 
 def deletion_audit(trial, w, c, r, mode, original_targets):
@@ -195,7 +118,7 @@ def deletion_audit(trial, w, c, r, mode, original_targets):
     shortest = indexes[:]
     visited = 0
 
-    def challenge(start, kept, cs, rs):
+    def challenge(start, kept, cs):
         nonlocal shortest, visited
         if len(kept) >= len(shortest):
             return
@@ -210,15 +133,14 @@ def deletion_audit(trial, w, c, r, mode, original_targets):
             used.add(move_keys[i])
             following = [*kept, i]
             ca, ok = c.step(cs, moves[i])
-            ra, normal = r.step(rs, moves[i]) if mode == "reference" else (rs, True)
-            if ok and normal:
-                challenge(i + 1, following, ca, ra)
+            if ok:
+                challenge(i + 1, following, ca)
             elif len(following) < len(shortest):
                 visited += 1
                 if qualifies([moves[j] for j in following]):
                     shortest = following
 
-    challenge(0, [], c.initial, r.initial)
+    challenge(0, [], c.initial)
     assert qualifies([moves[i] for i in shortest])
     return {
         "length": len(moves),
@@ -286,10 +208,6 @@ def assess(trial, w, raw_index, c, r, spans, mode, tally):
     }
     tally["witnesses"] += 1
     sides = [(c, word, w["trace"], w["initial"])]
-    if mode == "reference":
-        sides.append(
-            (r, w["reference_moves"], w["reference_trace"], w["reference_initial"])
-        )
     legal = True
     for side in sides:
         sequence, initial, frames_ok, frames = scalar_replay(*side)
@@ -311,22 +229,8 @@ def assess(trial, w, raw_index, c, r, spans, mode, tally):
     if w["kind"] in {"deadlock", "closed_cycle"}:
         tally["graph_claims"] += 1
         tally["graph_claims_valid"] += graph_claim(c, w)
-    observed_trial = trial
-    if mode == "reference" and w["certainty"] == "NEEDS_INTENT":
-        # Restore a descriptive observation even without a normative requirement.
-        observed_trial = replace(trial, policy={"required": [w["property_id"]]})
-    checks = counterfactual_checks(observed_trial, w, c, r, mode)
-    tally["witnesses_with_counterfactuals"] += bool(checks)
-    tally["counterfactual_sets"] += len(checks)
-    tally["counterfactual_minimal_restorations"] += sum(
-        v["restores"] and not v["restoring_proper_subsets"] for v in checks
-    )
-    tally["counterfactual_proper_subsets_checked"] += sum(
-        v["proper_subsets_tested"] for v in checks
-    )
-    tally[w["certainty"].lower() + "_counterfactual_sets"] += len(checks)
     if w["certainty"] != "CONFIRMED":
-        return row | {"counterfactuals": checks}
+        return row
     tally["confirmed"] += 1
     obs = scoped_observation(trial, w, c, r, mode, word)
     assert obs is not None, (row, "unadjudicated confirmed obligation")
@@ -378,7 +282,6 @@ def assess(trial, w, raw_index, c, r, spans, mode, tally):
         "candidate_only_targets_on_any_prefix": sorted(any_targets),
         "attributed_targets": matched,
         "deletion": shrink,
-        "counterfactuals": checks,
     }
 
 
@@ -386,9 +289,13 @@ def run(captures, destination):
     summary, details = defaultdict(Counter), []
     unique = {"positive": set(), "detected": set(), "exact_cause": set()}
     hashes = {}
-    for split, count in (("dev", 90), ("validation", 30)):
-        reference_run.SPLITS = {split: count}
-        for name, panel in (("crosswalk", "legacy"), ("v2", "new")):
+    for name, panel in (("crosswalk", "legacy"), ("v2", "new")):
+        splits = (
+            ("dev", "validation", "final")
+            if panel == "legacy"
+            else ("dev", "validation")
+        )
+        for split in splits:
             folder = captures / f"{name}-{split}"
             proof, raw = capture(folder)
             hashes[folder.name] = {
@@ -396,17 +303,14 @@ def run(captures, destination):
             }
             with gzip.open(folder / "rows.json.gz") as f:
                 official = {(r["id"], r["mode"]): r for r in json.load(f)}
-            trials = [t for t in panel_trials(panel) if t.split == split]
+            trials = panel_trials(panel, split)
             assert len(trials) * len(MODES) == len(official) == len(raw)
             for trial in trials:
                 c, r = [
                     Reference(yaml.safe_load(src))
                     for src in (trial.candidate, trial.reference)
                 ]
-                spans = {
-                    s: explicit_spans(getattr(trial, s))
-                    for s in ("candidate", "reference")
-                }
+                spans = {"candidate": explicit_spans(trial.candidate)}
                 for mode in MODES:
                     tally = summary[mode]
                     tally["positive"] += bool(trial.truth)
@@ -435,10 +339,6 @@ def run(captures, destination):
                         source_sets["related"].update(
                             product_paths(c.model, w["locations"])
                         )
-                        for alt in w.get("counterfactual_causes", []):
-                            source_sets["interventions"].update(
-                                product_paths(c.model, alt)
-                            )
                     assert next(claims, None) is None
                     detected = bool(trial.truth) and len(matched_registered) == len(
                         trial.truth
@@ -455,7 +355,7 @@ def run(captures, destination):
                         if exact:
                             unique["exact_cause"].add(identity)
                         missed_sources(tally, source_sets["causes"], set(trial.edits))
-                        for label in ("causes", "related", "interventions"):
+                        for label in ("causes", "related"):
                             path_statistics(
                                 tally, label, source_sets[label], set(trial.edits)
                             )
@@ -470,7 +370,7 @@ def run(captures, destination):
     destination.write_text(
         json.dumps(
             {
-                "scope": "public dev/validation V2 reports, registered historical edits scored on complete detections",
+                "scope": "all public V2 reports, registered historical edits scored on complete detections",
                 "captures": hashes,
                 "rows_sha256": hashlib.sha256(packed).hexdigest(),
                 "mode": summary,

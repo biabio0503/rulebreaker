@@ -19,7 +19,6 @@ from rulebreak.engine import Engine, Move
 from rulebreak.search import Bounds, Hunt, run_hunt
 from rulebreak.verify.board import BoardRequest, replay_board_witness, verify_board
 from rulebreak.verify.board_types import (
-    Alignment,
     BoardBounds,
     BoardProperty,
     Location,
@@ -30,28 +29,20 @@ from rulebreak.verify.finish import check_finish
 router = APIRouter(prefix="/api/v1/board")
 legacy_router = APIRouter(prefix="/api/v1/board")
 _slots = BoundedSemaphore(2)
-Mode = Literal["rules", "intent", "reference"]
+Mode = Literal["rules", "intent"]
 
 
 class BoardInput(DTO):
     source: str = Field(min_length=1, max_length=262144)
     mode: Mode
-    reference: str | None = Field(default=None, min_length=1, max_length=262144)
     properties: list[BoardProperty] = Field(default_factory=list, max_length=64)
-    alignment: Alignment = Field(default_factory=Alignment)
     bounds: BoardBounds = Field(default_factory=BoardBounds)
     goldens: list[Golden] = Field(default_factory=list, max_length=128)
 
     @model_validator(mode="after")
     def evidence(self) -> BoardInput:
-        if (self.reference is not None) != (self.mode == "reference"):
-            raise ValueError("Supply a reference only in reference mode.")
         if bool(self.properties) != (self.mode == "intent"):
             raise ValueError("Supply explicit properties in intent mode.")
-        if self.mode != "reference" and self.alignment.model_dump(
-            exclude_defaults=True
-        ):
-            raise ValueError("Identifier alignment belongs to reference mode.")
         return self
 
     def search_bounds(self) -> Bounds:
@@ -67,7 +58,7 @@ class BoardFinding(DTO):
     observed: dict[str, Scalar] = Field(default_factory=dict)
     locations: list[Location]
     simulation: Simulation
-    reference_trace: Simulation | None = None
+    normal_trace: Simulation | None = None
 
 
 class BoardAnalysis(DTO):
@@ -75,7 +66,6 @@ class BoardAnalysis(DTO):
     status: str
     reason: str
     digest: str
-    reference_digest: str | None = None
     bounds: BoardBounds
     visited: int
     coverage: dict[str, int] = Field(default_factory=dict)
@@ -179,7 +169,7 @@ def _observations(engine: Engine, hunt: Hunt) -> Iterator[BoardFinding]:
             actual=pair.alternative_reward,
             locations=[],
             simulation=simulation(engine, engine.replay(pair.alternative)),
-            reference_trace=simulation(engine, engine.replay(pair.normal)),
+            normal_trace=simulation(engine, engine.replay(pair.normal)),
         )
 
 
@@ -211,31 +201,19 @@ def _analyze(data: BoardInput) -> BoardAnalysis:
             findings=findings,
             omitted=count - len(findings),
         )
-    reference = compile_model(data.reference) if data.reference else None
     request = BoardRequest(
         mode=data.mode,
         properties=data.properties,
         bounds=data.bounds,
-        alignment=data.alignment,
     )
-    result = verify_board(model, request, reference=reference)
+    result = verify_board(model, request)
     findings = []
     if w := result.witness:
-        if not replay_board_witness(model, request, w, reference=reference):
+        if not replay_board_witness(model, request, w):
             raise Error(500, "REPLAY_MISMATCH", "Witness could not be replayed.")
         trace = engine.replay(
             Move(m.actor, m.action, tuple(m.params.items())) for m in w.moves
         )
-        compared = None
-        if reference:
-            other = Engine(reference)
-            compared = simulation(
-                other,
-                other.replay(
-                    Move(m.actor, m.action, tuple(m.params.items()))
-                    for m in w.reference_moves
-                ),
-            )
         findings.append(
             BoardFinding(
                 kind=w.kind,
@@ -246,7 +224,6 @@ def _analyze(data: BoardInput) -> BoardAnalysis:
                 observed=w.observed,
                 locations=w.locations,
                 simulation=simulation(engine, trace),
-                reference_trace=compared,
             )
         )
     return BoardAnalysis(
@@ -257,7 +234,6 @@ def _analyze(data: BoardInput) -> BoardAnalysis:
         visited=result.states,
         coverage=result.coverage,
         digest=model.digest,
-        reference_digest=result.reference_hash,
         findings=findings,
     )
 
@@ -291,12 +267,10 @@ def repair(data: BoardInput) -> BoardRepairOutput:
         if data.mode != "rules":
             compared = repair_against(
                 model,
-                compile_model(data.reference) if data.reference else None,
                 BoardRequest(
                     mode=data.mode,
                     properties=data.properties,
                     bounds=data.bounds,
-                    alignment=data.alignment,
                 ),
                 goldens,
             )

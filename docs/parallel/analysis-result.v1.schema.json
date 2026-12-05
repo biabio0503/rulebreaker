@@ -4,14 +4,7 @@
   "title": "RuleBreak analysis result v1",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "format",
-    "input",
-    "candidate",
-    "reference",
-    "analysis",
-    "finding_details"
-  ],
+  "required": ["format", "input", "candidate", "analysis", "finding_details"],
   "properties": {
     "format": {
       "const": "rulebreak.analysis-result.v1"
@@ -21,16 +14,6 @@
     },
     "candidate": {
       "$ref": "#/$defs/subject"
-    },
-    "reference": {
-      "oneOf": [
-        {
-          "$ref": "#/$defs/subject"
-        },
-        {
-          "type": "null"
-        }
-      ]
     },
     "analysis": {
       "$ref": "urn:rulebreak:local:openapi#/components/schemas/SemanticReport",
@@ -62,7 +45,7 @@
       "analysis": {
         "properties": {
           "mode": {
-            "const": "reference"
+            "const": "rules"
           }
         }
       }
@@ -70,26 +53,12 @@
   },
   "then": {
     "properties": {
-      "reference": {
-        "$ref": "#/$defs/subject"
-      },
-      "analysis": {
-        "properties": {
-          "reference_hash": {
-            "$ref": "#/$defs/sha256"
-          }
-        }
-      },
       "input": {
-        "required": ["reference"],
         "properties": {
-          "reference": {
-            "type": "string"
-          },
           "contract": {
             "properties": {
               "mode": {
-                "const": "reference"
+                "const": "rules"
               },
               "properties": {
                 "maxItems": 0
@@ -102,75 +71,18 @@
   },
   "else": {
     "properties": {
-      "reference": {
-        "type": "null"
-      },
-      "analysis": {
-        "properties": {
-          "reference_hash": {
-            "type": "null"
-          }
-        }
-      },
       "input": {
         "properties": {
-          "reference": {
-            "type": "null"
-          }
-        }
-      },
-      "finding_details": {
-        "items": {
-          "not": {
-            "required": ["reference_steps"]
-          }
-        }
-      }
-    },
-    "if": {
-      "properties": {
-        "analysis": {
-          "properties": {
-            "mode": {
-              "const": "rules"
-            }
-          }
-        }
-      }
-    },
-    "then": {
-      "properties": {
-        "input": {
-          "properties": {
-            "contract": {
-              "properties": {
-                "mode": {
-                  "const": "rules"
-                },
-                "properties": {
-                  "maxItems": 0
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "else": {
-      "properties": {
-        "input": {
-          "properties": {
-            "contract": {
-              "properties": {
-                "mode": {
-                  "const": "intent"
-                },
-                "properties": {
-                  "minItems": 1
-                }
+          "contract": {
+            "properties": {
+              "mode": {
+                "const": "intent"
               },
-              "required": ["properties"]
-            }
+              "properties": {
+                "minItems": 1
+              }
+            },
+            "required": ["properties"]
           }
         }
       }
@@ -225,9 +137,6 @@
           "description": "Initial position 0 or a one-based attempt number. Null for a closed component or whole-graph proof."
         },
         "candidate_steps": {
-          "$ref": "#/$defs/stepList"
-        },
-        "reference_steps": {
           "$ref": "#/$defs/stepList"
         }
       }

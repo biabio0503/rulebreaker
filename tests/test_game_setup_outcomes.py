@@ -1,7 +1,5 @@
 """Hand-enumerated outcomes of a two-player race from an asymmetric start."""
 
-from copy import deepcopy
-
 import pytest
 import yaml
 from rulebreak.dsl.compiler import CompileError, compile_model
@@ -99,23 +97,6 @@ def test_compile_locates_invalid_setup(owner, group, name, value):
         ("setup", owner) if owner == "guest" else ("setup", owner, group, name)
     )
     assert exc.value.span[0] > 1
-
-
-def test_reference_mode_observes_inverted_winner_with_identical_terminal_and_steps():
-    normal = race()
-    changed = deepcopy(normal)
-    changed["outcomes"][0]["result"] = "loss"
-    request = SemanticRequest.model_validate(
-        {"mode": "reference", "reference_policy": {"required": ["outcome"]}}
-    )
-    report = verify_semantic(build(changed), request, reference=build(normal))
-    assert report.status == "CONFIRMED"
-    witness = next(w for w in report.findings if w.actor == "south")
-    assert witness.kind == "outcome"
-    assert (witness.expected, witness.actual) == ("win", "loss")
-    assert [(m.actor, m.action) for m in witness.moves] == [("south", "advance")]
-    assert witness.trace[-1].after["south"].outcome == "loss"
-    assert ["outcomes", 0, "result"] in [p.path for p in witness.causes]
 
 
 @pytest.mark.parametrize(

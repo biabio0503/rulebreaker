@@ -7,17 +7,14 @@ import {
   moveText,
   detailFor,
   observation,
-  referenceContext,
   rows,
   stepsFor,
   targetText,
   unknownValue,
   value,
   type Evidence,
-  type Side,
 } from "./evidence";
 import { buildRules, traceDependencies } from "./dependencies";
-import { decisionText, observationBasis, observationLimitText } from "./labels";
 
 function code(v: unknown) {
   const text = String(v ?? unknownValue).replaceAll(/\s*\n\s*/g, " ");
@@ -39,9 +36,6 @@ export function markdown(e: Evidence, model?: RuleModel) {
       " · 실행 해시 " +
       code(a.candidate_hash),
     "- 저장 판본 · " + code(e.candidate?.revision_id),
-    ...(a.reference_hash
-      ? ["- 기준 실행 해시 · " + code(a.reference_hash)]
-      : []),
     "- 분석 모드 · " + code(a.mode),
     "- 판정 · " + code(a.status),
     "- 탐색 종료 · " + code(a.search_extent) + " · " + code(a.reason),
@@ -62,7 +56,7 @@ export function markdown(e: Evidence, model?: RuleModel) {
     ...(model && a.mode === "rules"
       ? ["- 규칙의 불변조건 · " + code(value(model.invariants ?? []))]
       : []),
-    ...(model && a.mode !== "reference"
+    ...(model
       ? ["- 명시된 검증 조건 · " + code(value(model.obligations ?? []))]
       : []),
     "- 조건별 검사 횟수 · " + code(value(a.coverage)),
@@ -98,30 +92,16 @@ export function markdown(e: Evidence, model?: RuleModel) {
         " " +
         code(frameSummary(w)),
       "- 추가 관측 · " + code(value(w.observed)),
-      ...(w.counterfactual_causes?.length
-        ? w.counterfactual_causes.map(
-            (group, i) =>
-              "- 종점 차이를 해소한 규칙 · 묶음 " +
-              (i + 1) +
-              " · " +
-              group.map((l) => code(locText(l))).join(" + ") +
-              " · 이 규칙을 기준 판본 값으로 함께 바꾸고 같은 행동열을 재생해 종점 일치 확인",
-          )
-        : [
-            "- 원인 후보 · " +
-              (w.causes?.map((l) => code(locText(l))).join(", ") ||
-                unknownValue),
-          ]),
+      "- 원인 후보 · " +
+        (w.causes?.map((l) => code(locText(l))).join(", ") || unknownValue),
       "- 관련 위치 · " +
         (w.locations.map((l) => code(locText(l))).join(", ") || unknownValue),
       "- 증거 해시 · " + code(a.evidence_hashes[i]),
     );
     if (w.certificate)
       out.push("- 그래프 인증서 · " + code(value(w.certificate)));
-    const context = referenceContext(e, i);
-    if (context) out.push("- 판본 차이의 발생 단계 · " + context);
     if (graph) {
-      const d = traceDependencies(graph, w, stepsFor(e, i, "candidate"));
+      const d = traceDependencies(graph, w, stepsFor(e, i));
       out.push(
         "- 관련 규칙·변수 · " +
           ([...d.rules].map(code).join(", ") || unknownValue),
@@ -141,144 +121,74 @@ export function markdown(e: Evidence, model?: RuleModel) {
             "의 마지막 관측 변화와 정적 읽기",
         );
     }
-    function trace(side: Side) {
-      const isC = side === "candidate",
-        frames = (isC ? w.trace : w.reference_trace) ?? [],
-        moves = (isC ? w.moves : w.reference_moves) ?? [],
-        steps = stepsFor(e, i, side);
-      const initial = isC
-        ? (w.initial ?? e.candidate?.initial)
-        : (w.reference_initial ?? e.reference?.initial);
+    const frames = w.trace ?? [],
+      moves = w.moves ?? [],
+      steps = stepsFor(e, i),
+      initial = w.initial ?? e.candidate?.initial;
+    out.push(
+      "",
+      "#### 분석 규칙의 반례 기록",
+      "",
+      "- 초기 상태 · " +
+        code(
+          initial && Object.keys(initial).length
+            ? value(initial)
+            : unknownValue,
+        ),
+    );
+    moves.forEach((m, j) => {
+      const f = frames[j],
+        s = steps?.[j];
       out.push(
         "",
-        "#### " + (isC ? "분석 규칙" : "기준 규칙") + "의 반례 기록",
-        "",
-        "- 초기 상태 · " +
-          code(
-            initial && Object.keys(initial).length
-              ? value(initial)
-              : unknownValue,
-          ),
+        j +
+          1 +
+          ". " +
+          code(moveText(m)) +
+          (observed.firstStep === j + 1
+            ? " · " + (w.certainty === "CONFIRMED" ? "최초 위반" : "최초 차이")
+            : "") +
+          (moves.length === j + 1 ? " · 반례 종점" : ""),
+        "   - 대상 · " +
+          code(targetText(s)) +
+          " · 행동 결과 " +
+          code(f?.reason) +
+          " · 허용 " +
+          code(value(f?.allowed)),
+        ...(model
+          ? ["   - 선언된 허용 조건 · " + code(guardSummary(model, m, f, s))]
+          : []),
+        "   - guard · " +
+          code(value(s?.execution?.guard)) +
+          " · 효과별 평가·실행 " +
+          code(value(s?.execution?.effects)),
+        "   - 이전 상태 · " + code(value(f?.before)),
+        "   - 이후 상태 · " + code(value(f?.after)),
+        "   - 변화 · " +
+          (f
+            ? rows(f)
+                .filter((r) => r.changed)
+                .map((r) =>
+                  code(
+                    r.actor +
+                      " / " +
+                      r.name +
+                      " " +
+                      value(r.before) +
+                      " → " +
+                      value(r.after),
+                  ),
+                )
+                .join(", ") || "변화 없음"
+            : unknownValue),
       );
-      moves.forEach((m, j) => {
-        const f = frames[j],
-          s = steps?.[j];
+      if (s?.locations?.length)
         out.push(
-          "",
-          j +
-            1 +
-            ". " +
-            code(moveText(m)) +
-            (observed.firstStep === j + 1
-              ? " · " +
-                (w.certainty === "CONFIRMED" ? "최초 위반" : "최초 차이")
-              : "") +
-            (moves.length === j + 1 ? " · 반례 종점" : ""),
-          "   - 대상 · " +
-            code(targetText(s)) +
-            " · 행동 결과 " +
-            code(f?.reason) +
-            " · 허용 " +
-            code(value(f?.allowed)),
-          ...(isC && model
-            ? ["   - 선언된 허용 조건 · " + code(guardSummary(model, m, f, s))]
-            : []),
-          "   - guard · " +
-            code(value(s?.execution?.guard)) +
-            " · 효과별 평가·실행 " +
-            code(value(s?.execution?.effects)),
-          "   - 이전 상태 · " + code(value(f?.before)),
-          "   - 이후 상태 · " + code(value(f?.after)),
-          "   - 변화 · " +
-            (f
-              ? rows(f)
-                  .filter((r) => r.changed)
-                  .map((r) =>
-                    code(
-                      r.actor +
-                        " / " +
-                        r.name +
-                        " " +
-                        value(r.before) +
-                        " → " +
-                        value(r.after),
-                    ),
-                  )
-                  .join(", ") || "변화 없음"
-              : unknownValue),
+          "   - 수별 위치 · " +
+            s.locations.map((l) => code(locText(l))).join(", "),
         );
-        if (s?.locations?.length)
-          out.push(
-            "   - 수별 위치 · " +
-              s.locations.map((l) => code(locText(l))).join(", "),
-          );
-      });
-    }
-    trace("candidate");
-    if (a.mode === "reference") trace("reference");
+    });
   });
-  const limits = a.state_observation_limits ?? [];
-  if (a.state_observations?.length || limits.length) {
-    out.push("", "## 추가로 관찰된 상태 차이", "");
-    if (limits.length) out.push(observationLimitText(limits), "");
-    for (const item of a.state_observations ?? []) {
-      const moves = item.moves ?? [];
-      out.push(
-        "### " +
-          code(item.reference_actor + " / " + item.field) +
-          " · " +
-          moves.length +
-          "수",
-        "",
-        "- 관찰 근거 · " + observationBasis[item.basis],
-        "- 분석 규칙 · " +
-          code(item.actor + " / " + item.candidate_field) +
-          " · " +
-          decisionText(item.candidate_allowed) +
-          " · " +
-          code(value(item.candidate_before)) +
-          " → " +
-          code(value(item.candidate_after)),
-        "- 정상 기준 · " +
-          code(item.reference_actor + " / " + item.field) +
-          " · " +
-          decisionText(item.reference_allowed) +
-          " · " +
-          code(value(item.reference_before)) +
-          " → " +
-          code(value(item.reference_after)),
-      );
-      if (Object.keys(item.context ?? {}).length)
-        out.push(
-          "- 두 판본에서 같았던 행동 전 조건 · " + code(value(item.context)),
-        );
-      if (item.read_by?.length)
-        out.push(
-          "- 이 상태를 읽은 규칙 · " + item.read_by.map(code).join(", "),
-        );
-      const readMoves = item.read_moves ?? [];
-      const hasRead = readMoves.length > moves.length;
-      const path = hasRead ? readMoves : moves;
-      const other =
-        (hasRead ? item.reference_read_moves : item.reference_moves) ?? [];
-      path.forEach((move, i) => {
-        const ref = other[i];
-        out.push(
-          i +
-            1 +
-            ". 분석 규칙 " +
-            code(moveText(move)) +
-            " · 정상 기준 " +
-            code(ref && moveText(ref)) +
-            (i + 1 === moves.length
-              ? " · 상태 관찰"
-              : hasRead && i + 1 === path.length
-                ? " · 후속 판독"
-                : ""),
-        );
-      });
-    }
-  }
   out.push(
     "",
     "## 분석 한계",

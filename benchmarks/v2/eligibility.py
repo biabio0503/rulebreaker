@@ -11,9 +11,9 @@ import json
 from collections import deque
 
 import yaml
+from evaluation_common import key
 from oracle import Reference, expression
 from panels import all_trials
-from reference_score import key
 
 
 def names(predicate):

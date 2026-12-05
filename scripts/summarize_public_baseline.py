@@ -12,8 +12,8 @@ from pathlib import Path
 
 import yaml
 
-MODES = ("rules", "intent", "reference")
-SPLITS = ("dev", "validation")
+ROOT = Path(__file__).resolve().parents[1]
+MODES = {"rules": "A", "intent": "B"}
 
 
 def read(path):
@@ -23,30 +23,6 @@ def read(path):
 
 def rate(n, d):
     return {"n": n, "d": d, "rate": n / d if d else None}
-
-
-def runtime(rows):
-    times = sorted(r["elapsed_ms"] for r in rows if r["elapsed_ms"] is not None)
-    return {
-        "measured": len(times),
-        "median_ms": statistics.median(times) if times else None,
-        "p95_ms": times[math.ceil(len(times) * 0.95) - 1] if times else None,
-        "max_ms": max(times, default=None),
-        "states_sum": sum(r["states"] or 0 for r in rows),
-        "states_max": max((r["states"] or 0 for r in rows), default=None),
-        "max_rss_bytes": max((r["rss_bytes"] or 0 for r in rows), default=None),
-    }
-
-
-def breakdown(rows, field):
-    positives = [r for r in rows if r["positive"]]
-    return {
-        str(label): rate(
-            sum(r["detected"] for r in positives if r[field] == label),
-            sum(r[field] == label for r in positives),
-        )
-        for label in sorted({r[field] for r in positives})
-    }
 
 
 def scalar_replay(engine, moves, frames, initial):
@@ -88,8 +64,8 @@ def explicit_spans(source):
 
 def graph_claim(oracle, w, budget=12000):
     """Enumerate every outgoing choice from the reported dead end or cycle entry."""
+    from evaluation_common import key
     from oracle import expression
-    from reference_score import key
 
     states, allowed = oracle.replay(w["moves"])
     if not all(allowed):
@@ -157,7 +133,6 @@ def audit_witnesses(trial, mode, raw):
     reference = Reference(yaml.safe_load(trial.reference))
     spans = {
         "candidate": explicit_spans(trial.candidate),
-        "reference": explicit_spans(trial.reference),
     }
     total = Counter()
     for w in raw.get("findings") or ([raw["witness"]] if raw.get("witness") else []):
@@ -165,26 +140,14 @@ def audit_witnesses(trial, mode, raw):
         if w["kind"] in ("deadlock", "closed_cycle"):
             total["graph_claims"] += 1
             total["independent_graph_matches"] += graph_claim(candidate, w)
-        sides = [(candidate, w["moves"], w["trace"], w["initial"])]
-        if mode == "reference":
-            sides.append(
-                (
-                    reference,
-                    w["reference_moves"],
-                    w["reference_trace"],
-                    w["reference_initial"],
-                )
-            )
-        sequence_ok = True
-        frames_ok = True
-        for side in sides:
-            sequence, initial, good_frames, frames = scalar_replay(*side)
-            sequence_ok &= sequence
-            frames_ok &= initial and good_frames == frames
-            total["frame_matches"] += good_frames
-            total["frames"] += frames
-            total["initial_matches"] += initial
-            total["initials"] += 1
+        sequence_ok, initial, good_frames, frames = scalar_replay(
+            candidate, w["moves"], w["trace"], w["initial"]
+        )
+        frames_ok = initial and good_frames == frames
+        total["frame_matches"] += good_frames
+        total["frames"] += frames
+        total["initial_matches"] += initial
+        total["initials"] += 1
         total["executed"] += sequence_ok
         total["all_frames_match"] += frames_ok
         locations_ok = True
@@ -220,216 +183,330 @@ def audit_witnesses(trial, mode, raw):
     return total
 
 
-def classify(row):
-    if row["mode"] == "v1":
-        if not row["claims"]:
-            return "no_historical_warning"
-        return "historical_warning_does_not_reproduce_target"
-    if row["mode"] == "rules" and row["eligibility"] == "external_intent":
-        return "external_intent_required_by_certificate"
-    if row["mode"] == "rules" and row["eligibility"] == "unadjudicated":
-        return "a_eligibility_unadjudicated"
-    if any(c["matched"] for c in row["claims"]):
-        return "partial_compound_target"
-    if any(not c["replayed"] for c in row["claims"]):
-        return "unsupported_or_invalid_submitted_evidence"
-    if row["claims"]:
-        return "confirmed_observation_does_not_establish_target"
-    if row["reason"] in {
-        "timeout",
-        "process_timeout",
-        "depth_limit",
-        "state_limit",
-        "transition_limit",
-        "evidence_size_limit",
-        "evidence_limit",
-    }:
-        return "bounded_search_" + row["reason"]
-    if row["reason"] == "unexercised_property":
-        return "unexercised_property"
-    if row["status"] == "NEEDS_INTENT":
-        return "edition_difference_without_requirement"
-    if row["mode"] == "intent" and row["status"] == "PROVEN":
-        return "no_counterexample_to_supplied_obligations"
-    if row["mode"] == "reference" and row["status"] == "PROVEN":
-        return "no_forbidden_difference_for_supplied_policy"
-    return "no_target_witness_" + str(row["reason"])
-
-
-def failures(rows):
-    result = []
-    for r in rows:
-        labels = []
-        if r["positive"] and not r["detected"]:
-            primary = classify(r)
-            labels.append(primary)
-            if (
-                r["mode"] != "v1"
-                and primary != "partial_compound_target"
-                and any(c["matched"] for c in r["claims"])
-            ):
-                labels.append("partial_compound_target")
-        if any(not c["matched"] for c in r["claims"]):
-            labels.append(
-                "unmatched_confirmation_on_positive"
-                if r["positive"]
-                else "confirmation_on_normal_control"
-            )
-        if r["positive"] and r["detected"] and not r["cause"]:
-            labels.append("detected_without_full_cause_credit")
-        if labels:
-            result.append(
-                {
-                    k: r[k]
-                    for k in (
-                        "id",
-                        "game",
-                        "mode",
-                        "positive",
-                        "detected",
-                        "status",
-                        "reason",
-                    )
-                }
-                | {
-                    "reason_classes": labels,
-                    "unmatched_claims": sum(not c["matched"] for c in r["claims"]),
-                }
-            )
-    return result
-
-
-def public_metrics(root, out):
-    bench = root / "benchmarks"
-    sys.path[:0] = [str(bench / "v2"), str(bench)]
-    import reference_run
+def audit_v1(case_id, output):
+    """Check submitted V1 warning semantics and typed frames with the scalar oracle."""
     from adjudicate import typed
-    from oracle import Reference
-    from panels import panel_trials
+    from oracle import Reference, expression
     from score import flat
 
-    metrics, failure_index = {}, {}
-    for split in SPLITS:
-        reference_run.SPLITS = {split: {"dev": 90, "validation": 30}[split]}
-        folder = out / ("v1-" + split)
-        official = read(folder / "summary.json")
-        v1 = read(folder / "cases.json")
-        v1_index = {r["id"]: r for r in v1}
-        raw_v1 = read(folder / "evidence.json.gz")
-        count = Counter()
-        for r in v1:
-            oracle = Reference(
-                yaml.safe_load((bench / "mutations" / (r["id"] + ".yaml")).read_text())
+    tally = Counter()
+    engine = Reference(
+        yaml.safe_load(
+            (ROOT / "benchmarks/mutations" / (case_id + ".yaml")).read_bytes()
+        )
+    )
+    for w in output.get("reports", []):
+        states, allowed = engine.replay(w["moves"])
+        executed = all(allowed) and typed(allowed, w["allowed"])
+        frames = typed(states, flat(w["states"]))
+        kind = w["kind"]
+        if kind == "invariant":
+            actor, _, idx = w["rule"].rsplit(".", 2)
+            valid = not expression(
+                engine.model["invariants"][int(idx)], states[-1][actor]
             )
-            output = raw_v1[r["id"]]
-            for w in output.get("reports", []):
-                states, allowed = oracle.replay(w["moves"])
-                reported = flat(w["states"])
-                count["witnesses"] += 1
-                if w["kind"] in ("deadlock", "closed_cycle"):
-                    count["graph_claims"] += 1
-                    count["independent_graph_matches"] += graph_claim(oracle, w)
-                count["executed"] += typed(allowed, w["allowed"]) and all(allowed)
-                count["initials"] += 1
-                count["initial_matches"] += typed(states[0], reported[0])
-                count["frames"] += max(len(states), len(reported)) - 1
-                count["frame_matches"] += sum(
-                    typed(a, b) for a, b in zip(states[1:], reported[1:])
-                )
-            r.update(
-                positive=r["role"] == "mutant",
-                cause=r["identified"],
-                mode="v1",
-                reason=output.get("cutoff"),
-                rss_bytes=r["peak_rss_bytes"],
-                states=r["visited"],
+        elif kind in {"deadlock", "closed_cycle"}:
+            valid = graph_claim(engine, w)
+            tally["graph_claims"] += 1
+            tally["independent_graph_matches"] += valid
+        elif kind == "reward_gap":
+            normal_states, ok = engine.replay(w["normal"])
+            actor = w["actor"]
+            valid = (
+                all(ok)
+                and states[-1][actor]["reward"] - normal_states[-1][actor]["reward"]
+                == w["gap"]
             )
-        metrics[folder.name] = {
-            "A": {**official["overall"], "runtime": runtime(v1), "audit": dict(count)}
-        }
-        failure_index[folder.name] = failures(v1)
-        for name, panel in (("v2", "new"), ("crosswalk", "legacy")):
-            folder = out / f"{name}-{split}"
-            frozen = read(folder / "freeze.json")
-            packed = (folder / "raw.json.gz").read_bytes()
-            if frozen["raw_sha256"] != hashlib.sha256(packed).hexdigest():
-                raise ValueError(f"Changed frozen predictions: {folder}")
-            raw = json.loads(gzip.decompress(packed))
-            cases = read(folder / "rows.json.gz")
-            official = read(folder / "summary.json")[split]
-            trials = {t.key: t for t in panel_trials(panel) if t.split == split}
-            metrics[folder.name] = {}
-            for r in cases:
-                legacy = v1_index.get(r["id"], {})
-                r.update(
-                    category=legacy.get("category") or "unrated",
-                    level=legacy.get("level") or "unrated",
-                )
-            for mode in MODES:
-                rows = [r for r in cases if r["mode"] == mode]
-                tally = Counter()
-                for r in rows:
-                    trial = trials[r["id"]]
-                    result = raw[r["id"] + "/" + mode]
-                    tally.update(audit_witnesses(trial, mode, result))
-                reasons = [str(r["reason"] or "").lower() for r in rows]
-                metrics[folder.name][mode] = {
-                    **official[mode],
-                    "runtime": runtime(rows),
-                    "audit": dict(tally),
-                    "timeout": rate(
-                        sum(v in {"timeout", "process_timeout"} for v in reasons),
-                        len(rows),
-                    ),
-                    "unsupported": rate(
-                        sum(
-                            r["status"] == "UNSUPPORTED"
-                            or str(r["reason"]).startswith("unsupported")
-                            for r in rows
-                        ),
-                        len(rows),
-                    ),
-                    "inconclusive_only": rate(
-                        sum(r["status"] == "INCONCLUSIVE" for r in rows), len(rows)
-                    ),
-                    **{
-                        "by_" + f: breakdown(rows, f)
-                        for f in ("game", "category", "level")
-                    },
+        else:
+            valid = False
+        tally["witnesses"] += 1
+        tally["executed"] += executed
+        tally["all_frames_match"] += frames
+        tally["valid_warning"] += executed and frames and valid
+    return dict(tally)
+
+
+def records(capture):
+    from panels import panel_trials
+    from run_public_baseline import PUBLIC_PANELS
+
+    rows = []
+    strata = {}
+    for split in PUBLIC_PANELS["v1"]:
+        folder = capture / f"v1-{split}"
+        raw = read(folder / "evidence.json.gz")
+        graded = read(folder / "cases.json")
+        if {r["id"] for r in graded} != set(raw) or len(raw) != len(graded):
+            raise ValueError(f"V1 case IDs do not match frozen predictions at {folder}")
+        for r in graded:
+            output = raw[r["id"]]
+            strata[r["id"]] = (r["category"], r["level"])
+            rows.append(
+                r
+                | {
+                    "mode": "V1",
+                    "panel": folder.name,
+                    "positive": r["role"] == "mutant",
+                    "cause": r["identified"],
+                    "reason": output.get("cutoff"),
+                    "rss_bytes": r["peak_rss_bytes"],
+                    "states": output.get("visited"),
+                    "transitions": None,
+                    "explained": None,
+                    "explanation_claims": 0,
+                    "witness_audit": audit_v1(r["id"], output),
                 }
-            failure_index[folder.name] = failures(cases)
-    for panel, rows in failure_index.items():
-        historical = panel.startswith("v1-")
-        for row in rows:
-            row["raw_file"] = panel + (
-                "/evidence.json.gz" if historical else "/raw.json.gz"
             )
-            row["raw_key"] = row["id"] if historical else row["id"] + "/" + row["mode"]
-            row["graded_file"] = panel + (
-                "/cases.json" if historical else "/rows.json.gz"
-            )
-    return metrics, failure_index
+    for name, panel in (("crosswalk", "legacy"), ("v2", "new")):
+        for split in PUBLIC_PANELS[name]:
+            folder = capture / f"{name}-{split}"
+            packed = (folder / "raw.json.gz").read_bytes()
+            if (
+                read(folder / "freeze.json")["raw_sha256"]
+                != hashlib.sha256(packed).hexdigest()
+            ):
+                raise ValueError(f"Changed frozen predictions at {folder}")
+            raw = json.loads(gzip.decompress(packed))
+            graded = read(folder / "rows.json.gz")
+            trials = {t.key: t for t in panel_trials(panel, split)}
+            expected = {f"{k}/{m}" for k in trials for m in MODES}
+            if (
+                set(raw) != expected
+                or len(graded) != len(expected)
+                or {f"{r['id']}/{r['mode']}" for r in graded} != expected
+            ):
+                raise ValueError(
+                    f"Missing or extra predictions or grade rows at {folder}"
+                )
+            for r in graded:
+                mode = r["mode"]
+                case = trials[r["id"]]
+                audit = audit_witnesses(case, mode, raw[case.key + "/" + mode])
+                category, level = strata.get(case.key, (None, None))
+                rows.append(
+                    r
+                    | {
+                        "mode": MODES[mode],
+                        "panel": folder.name,
+                        "category": category,
+                        "level": level,
+                        "explained": audit["explained"],
+                        "explanation_claims": audit["confirmed_explanations"],
+                        "witness_audit": dict(audit),
+                    }
+                )
+    if Counter(r["mode"] for r in rows) != {"V1": 182, "A": 162, "B": 162}:
+        raise ValueError("Public denominator mismatch")
+    return rows
+
+
+def summary(rows):
+    positives = [r for r in rows if r["positive"]]
+    controls = [r for r in rows if not r["positive"]]
+    tp = sum(r["detected"] for r in positives)
+    # Preserve the two official case precision contracts before pooling counts.
+    wrong = sum(
+        bool(r["claims"]) and not r["detected"]
+        if r["mode"] == "V1"
+        else any(not c["matched"] for c in r["claims"])
+        for r in rows
+    )
+    claims = [c for r in rows for c in r["claims"]]
+    matched = sum(
+        bool(c["matched"])
+        for r in rows
+        if r["mode"] != "V1" or r["status"] == "COMPLETE"
+        for c in r["claims"]
+    )
+    eligible = [
+        r for r in positives if r["mode"] == "A" and r["eligibility"] == "eligible"
+    ]
+    times = sorted(r["elapsed_ms"] for r in rows if r["elapsed_ms"] is not None)
+    rss = [r["rss_bytes"] for r in rows if r["rss_bytes"] is not None]
+    cause = sum(r["cause"] for r in positives)
+    precision = rate(tp, tp + wrong)
+    recall = rate(tp, len(positives))
+    out = {
+        "predictions": len(rows),
+        "positives": len(positives),
+        "controls": len(controls),
+        "precision": precision,
+        "case_precision": precision,
+        "recall": recall,
+        "detection_rate": recall,
+        "f1": rate(2 * tp, (tp + wrong) + len(positives))
+        if tp + wrong and positives
+        else rate(0, 0),
+        "normal_fpr": rate(sum(bool(r["claims"]) for r in controls), len(controls)),
+        "warning_precision": rate(matched, len(claims)),
+        "source_accuracy": rate(cause, len(positives)),
+        "source_accuracy_among_detections": rate(cause, tp),
+        "confirmed_replay": rate(sum(c["replayed"] for c in claims), len(claims)),
+        "structured_explanation_accuracy": rate(
+            sum(r["explained"] for r in rows if r["explained"] is not None),
+            sum(r["explanation_claims"] for r in rows),
+        ),
+        "structured_explanation_measured_predictions": sum(
+            r["explained"] is not None for r in rows
+        ),
+        "A_certified_recall": rate(sum(r["detected"] for r in eligible), len(eligible)),
+        "A_unadjudicated_positives": sum(
+            r["mode"] == "A" and r["eligibility"] == "unadjudicated" for r in positives
+        ),
+        "timeout_fraction": rate(
+            sum(
+                r["status"] == "TIMEOUT"
+                or str(r["reason"]).lower()
+                in {"timeout", "process_timeout", "time_limit"}
+                for r in rows
+            ),
+            len(rows),
+        ),
+        "statuses": dict(sorted(Counter(r["status"] for r in rows).items())),
+        "runtime_ms": {
+            "measured": len(times),
+            "mean": statistics.mean(times) if times else None,
+            "median": statistics.median(times) if times else None,
+            "p95": times[math.ceil(0.95 * len(times)) - 1] if times else None,
+            "p99": times[math.ceil(0.99 * len(times)) - 1] if times else None,
+        },
+        "max_rss_bytes": max(rss, default=None),
+        "rss_measured": len(rss),
+        "time_to_first_valid_counterexample_ms": None,
+        "state_deduplication_rate": None,
+    }
+    witness_checks = Counter()
+    for row in rows:
+        witness_checks.update(row.get("witness_audit", {}))
+    out["independent_frame_matches"] = rate(
+        witness_checks["all_frames_match"], witness_checks["witnesses"]
+    )
+    out["independent_graph_proofs"] = rate(
+        witness_checks["independent_graph_matches"], witness_checks["graph_claims"]
+    )
+    for field in ("states", "transitions"):
+        values = [r[field] for r in rows if r[field] is not None]
+        out[field] = {
+            "measured": len(values),
+            "sum": sum(values) if values else None,
+            "max": max(values, default=None),
+        }
+    return out
+
+
+def grouping(rows, *fields):
+    if not fields:
+        return summary(rows)
+    groups = defaultdict(list)
+    for r in rows:
+        v = r[fields[0]]
+        groups[str(v) if v is not None else "unregistered"].append(r)
+    return {k: grouping(group, *fields[1:]) for k, group in sorted(groups.items())}
+
+
+def adjudicate_gate(metrics, thresholds):
+    evaluated = {}
+    for name, (direction, pct) in thresholds.items():
+        r = metrics[name]
+        lhs, rhs = 100 * r["n"], pct * r["d"]
+        passed = lhs >= rhs if direction == "min" else lhs <= rhs
+        status = "PASS" if passed else "FAIL"
+        if not r["d"] or (
+            name == "A_certified_recall" and metrics["A_unadjudicated_positives"]
+        ):
+            status = "UNVERIFIED"
+        evaluated[name] = r | {"criterion": direction, "percent": pct, "status": status}
+    return evaluated
+
+
+def gates(by_panel, v1_primary):
+    common = {
+        "case_precision": ("min", 95),
+        "normal_fpr": ("max", 2),
+        "confirmed_replay": ("min", 100),
+    }
+    detection = {
+        "recall": ("min", 90),
+        "f1": ("min", 92),
+        "source_accuracy": ("min", 80),
+    }
+    v1_gates = adjudicate_gate(
+        v1_primary, common | detection | {"warning_precision": ("min", 95)}
+    )
+    checks = {}
+    for panel, modes in by_panel.items():
+        if not panel.endswith(("-dev", "-validation")) or panel.startswith("v1-"):
+            continue
+        checks[panel] = {
+            "A": adjudicate_gate(
+                modes["A"], common | {"A_certified_recall": ("min", 90)}
+            ),
+            "B": adjudicate_gate(modes["B"], common | detection),
+        }
+    return v1_gates, checks
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--out",
-        type=Path,
-        required=True,
-        help="Directory containing six completed split captures",
+        "--out", type=Path, required=True, help="Frozen capture directory"
     )
-    parser.add_argument(
-        "--root", type=Path, default=Path(__file__).resolve().parents[1]
-    )
+    parser.add_argument("--metrics", type=Path, required=True)
     args = parser.parse_args()
-    metrics, index = public_metrics(args.root.resolve(), args.out)
-    (args.out / "metrics.json").write_text(
-        json.dumps(metrics, indent=2, sort_keys=True) + "\n"
-    )
-    (args.out / "failures.json.gz").write_bytes(
-        gzip.compress(json.dumps(index, sort_keys=True).encode(), mtime=0)
-    )
+    sys.path[:0] = [str(ROOT / "benchmarks/v2"), str(ROOT / "benchmarks")]
+    rows = records(args.out)
+    by_panel = grouping(rows, "panel", "mode")
+    v1 = [r for r in rows if r["mode"] == "V1"]
+    primary = [r for r in v1 if r["split"] in ("dev", "validation", "final")]
+    retired = [r for r in v1 if r["split"] in ("first-final", "archive-validation")]
+    if (len(primary), len(retired)) != (150, 32):
+        raise ValueError("V1 original or retired panel count changed")
+    v1_primary = summary(primary)
+    v1_gates, detection_gates = gates(by_panel, v1_primary)
+    metrics = {
+        "units": "Each trial is one mode on one public position. Pooled rates sum mode-specific counts.",
+        "coverage": {
+            "V1": "Original V1 scoring, including both retired public splits.",
+            "A_certified_recall": "V2 A only, using unchanged preregistered eligibility.json. Unadjudicated positives remain in all-defect recall.",
+            "structured_explanation_accuracy": "V2 confirmed findings. Independently checks obligation, observations, moves, scalar frames, and explicit YAML coordinates. V1 has no equivalent structured explanation.",
+            "runtime_ms": "V1 compilation plus hunt; V2 timed worker imports, compilation and verification. Excludes subprocess startup. Percentiles use nearest rank.",
+            "states": "V1 visited nodes and V2 verifier states, as counted by their native search. Totals disclose measured trial counts.",
+            "transitions": "V2 verifier attempts. V1 hunt does not expose the attempt count.",
+            "time_to_first_valid_counterexample_ms": "Unmeasured. Oracle validation happens after capture. Search has no per-finding timestamps.",
+            "state_deduplication_rate": "Unmeasured. Attempts include denied actions and do not identify repeated state insertions.",
+            "null": "Unavailable or zero denominator, see measured counts.",
+        },
+        "overall": summary(rows),
+        "by_mode": grouping(rows, "mode"),
+        "by_panel_and_mode": by_panel,
+        "V1_original_panel": v1_primary,
+        "V1_retired_cases": summary(retired),
+        "V1_original_panel_gates": v1_gates,
+        "development_validation_gates": detection_gates,
+        "unmeasured_gates": {
+            name: {
+                "criterion": "min",
+                "percent": percent,
+                "rate": None,
+                "status": "UNVERIFIED",
+                "scope": scope,
+            }
+            for name, percent, scope in (
+                ("new_real_game_recall", 80, "New independent games remain sealed"),
+                ("B_repair_success", 80, "Detection-only run"),
+                ("accepted_repair_preservation", 100, "Detection-only run"),
+                (
+                    "language_semantic_success",
+                    90,
+                    "Historical official/free language panels excluded from detection run",
+                ),
+            )
+        },
+    }
+    for field in ("game", "category", "level", "split"):
+        metrics["by_" + field] = grouping(rows, field)
+        metrics["by_mode_and_" + field] = grouping(rows, "mode", field)
+    args.metrics.write_text(json.dumps(metrics, ensure_ascii=False, indent=2) + "\n")
 
 
 if __name__ == "__main__":

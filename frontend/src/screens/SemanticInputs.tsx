@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { readYamlFile } from "../readYaml";
 import { stringify } from "yaml";
-import { api, one, type Schemas } from "../api/client";
+import { one, type Schemas } from "../api/client";
 import { ApiError } from "../api/transport";
 import { ErrorBox } from "../components/UI";
 
@@ -139,82 +139,6 @@ export function IntentFileEditor({
           의도 편집 취소
         </button>
       </div>
-    </div>
-  );
-}
-
-export function ReferenceVersion({
-  projectId,
-  revisionId,
-  onChoose,
-  currentSource,
-}: {
-  projectId?: string;
-  revisionId?: string;
-  onChoose: (source: string, previous: string) => void;
-  currentSource: string;
-}) {
-  const [versions, setVersions] = useState<Schemas["RevisionSummary"][]>([]);
-  const [error, setError] = useState<unknown>();
-  const [loading, setLoading] = useState(false);
-  const [choice, setChoice] = useState("");
-  const active = useRef<AbortController | null>(null);
-  useEffect(() => {
-    const ctl = new AbortController();
-    setLoading(false);
-    setError(undefined);
-    if (projectId)
-      void api
-        .history(projectId, ctl.signal)
-        .then((rows) => {
-          if (!ctl.signal.aborted) setVersions(rows);
-        })
-        .catch((err) => {
-          if (!ctl.signal.aborted) setError(err);
-        });
-    return () => {
-      ctl.abort();
-      active.current?.abort();
-    };
-  }, [projectId, revisionId]);
-  if (!versions.length) return error ? <ErrorBox error={error} /> : null;
-  async function load() {
-    const previous = currentSource;
-    const ctl = new AbortController();
-    active.current = ctl;
-    setLoading(true);
-    setError(undefined);
-    try {
-      const version = await api.revision(choice, ctl.signal);
-      if (!ctl.signal.aborted) onChoose(version.source, previous);
-    } catch (err) {
-      if (!ctl.signal.aborted) setError(err);
-    } finally {
-      if (!ctl.signal.aborted) setLoading(false);
-    }
-  }
-  return (
-    <div className="board-controls">
-      <label>
-        저장된 기준 버전
-        <select
-          value={choice}
-          disabled={loading}
-          onChange={(e) => setChoice(e.target.value)}
-        >
-          <option value="">버전 선택</option>
-          {versions.map((v) => (
-            <option key={v.id} value={v.id}>
-              {v.created_at} · {v.sha256.slice(0, 8)}
-              {v.id === revisionId ? " · 현재 버전" : ""}
-            </option>
-          ))}
-        </select>
-      </label>
-      <button disabled={loading || !choice} onClick={() => void load()}>
-        기준 버전 불러오기
-      </button>
-      {error != null && <ErrorBox error={error} />}
     </div>
   );
 }

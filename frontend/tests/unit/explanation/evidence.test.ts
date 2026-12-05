@@ -5,7 +5,6 @@ import {
   findings,
   type Evidence,
   observation,
-  referenceContext,
   rows,
   stepsFor,
 } from "../../../src/components/explanation/evidence";
@@ -21,20 +20,10 @@ import deadlock from "../../../../docs/parallel/fixtures/deadlock.json";
 import normal from "../../../../docs/parallel/fixtures/normal.json";
 
 const packet = (raw: unknown) => raw as Evidence;
-test("exports joint edition substitutions only for the corresponding finding", () => {
-  const e = structuredClone(packet(defect));
-  expect(referenceContext(e, 0)).toBeUndefined();
-  e.analysis.reference_context = [{ "state.x": 0, "reward[south]": 1 }];
-  expect(referenceContext(e, 1)).toBeUndefined();
-  expect(markdown(e)).toContain("state.x (초기 상태), reward[south] (1수 후)");
-});
-test("binds optional evidence on both editions to the corresponding witness hash", () => {
+test("binds optional evidence to the corresponding witness hash", () => {
   const e = packet(defect),
     w = findings(e)[0]!;
-  expect(stepsFor(e, 0, "candidate")?.[0]?.targets?.[0]?.value).toBe("south");
-  expect(
-    stepsFor(e, 0, "reference")?.[0]?.execution?.effects[0]?.assignment,
-  ).toEqual(["n", 1]);
+  expect(stepsFor(e, 0)?.[0]?.targets?.[0]?.value).toBe("south");
   expect(
     stepsFor(
       {
@@ -44,7 +33,6 @@ test("binds optional evidence on both editions to the corresponding witness hash
         ],
       },
       0,
-      "candidate",
     ),
   ).toBeUndefined();
   expect(
@@ -105,18 +93,16 @@ test("slices latest observed changes through guard and effect reads, across shar
   expect(slice.rules.has("open.effects.0")).toBe(true);
 });
 
-test("export retains original witnesses, producer, both editions and optional step evidence", async () => {
+test("export retains original witnesses, producer, optional step evidence", async () => {
   const { packet: exportPacket } =
     await import("../../../src/components/explanation/packet");
-  const e = packet(defect),
+  const e = { ...packet(defect), producer_commit: "a".repeat(40) },
     copy = await exportPacket(e);
-  expect(copy.producer_commit).toBe(defect.producer_commit);
+  expect(copy.producer_commit).toBe(e.producer_commit);
   expect(copy.analysis).toEqual(defect.analysis);
   expect(copy.candidate.source_sha256).toBe(defect.candidate.source_sha256);
-  expect(copy.reference?.source_sha256).toBe(defect.reference.source_sha256);
   expect(copy.finding_details).toEqual(defect.finding_details);
   expect(await exportPacket(packet(normal))).toMatchObject({
-    reference: null,
     finding_details: [],
   });
 });

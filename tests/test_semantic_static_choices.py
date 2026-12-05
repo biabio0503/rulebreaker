@@ -115,15 +115,3 @@ def test_each_players_fixed_field_uses_their_setup():
         r = verify_semantic(model, q)
         assert r.witness.actor == actor and r.witness.moves[-1].params == {"site": site}
         assert replay_semantic_witness(model, q, r.witness)
-
-
-def test_edition_keeps_bindings_live_on_the_other_side():
-    closed, allowed = selector("pick != pick"), selector("pick == 0")
-    from rulebreak.verify.semantic_v2 import SemanticRequest
-
-    request = SemanticRequest(
-        mode="reference", reference_policy={"required": ["permission"]}
-    )
-    result = verify_semantic(closed, request, reference=allowed)
-    assert result.witness.kind == "permission" and not result.witness.actual
-    assert replay_semantic_witness(closed, request, result.witness, reference=allowed)

@@ -402,26 +402,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/semantic/observation-replay": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Replay Observation
-         * @description Replay both editions' recorded moves against the original unsaved models.
-         */
-        post: operations["replay_observation_api_v1_semantic_observation_replay_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/semantic/replay": {
         parameters: {
             query?: never;
@@ -450,7 +430,7 @@ export interface paths {
         put?: never;
         /**
          * Analysis Packet
-         * @description Analyze the exact supplied source and return both sides of each raw witness.
+         * @description Analyze the exact supplied source and return each raw witness.
          */
         post: operations["analysis_packet_api_v1_semantic_result_post"];
         delete?: never;
@@ -596,24 +576,6 @@ export interface components {
             /** Terminal */
             terminal: boolean;
         };
-        /**
-         * Alignment
-         * @description Explicit reference-to-candidate identifier correspondence.
-         */
-        Alignment: {
-            /** Actions */
-            actions?: {
-                [key: string]: string;
-            };
-            /** Actors */
-            actors?: {
-                [key: string]: string;
-            };
-            /** Fields */
-            fields?: {
-                [key: string]: string;
-            };
-        };
         /** AnalysisPacket */
         AnalysisPacket: {
             analysis: components["schemas"]["SemanticReport"];
@@ -627,7 +589,6 @@ export interface components {
              */
             format: "rulebreak.analysis-result.v1";
             input: components["schemas"]["SemanticInput"];
-            reference: components["schemas"]["AnalysisSubject"] | null;
         };
         /** AnalysisSubject */
         AnalysisSubject: {
@@ -655,7 +616,7 @@ export interface components {
              * Mode
              * @enum {string}
              */
-            mode: "rules" | "intent" | "reference";
+            mode: "rules" | "intent";
             /**
              * Omitted
              * @default 0
@@ -663,8 +624,6 @@ export interface components {
             omitted: number;
             /** Reason */
             reason: string;
-            /** Reference Digest */
-            reference_digest?: string | null;
             /** Status */
             status: string;
             /** Visited */
@@ -698,11 +657,11 @@ export interface components {
             kind: string;
             /** Locations */
             locations: components["schemas"]["rulebreak__verify__board_types__Location"][];
+            normal_trace?: components["schemas"]["Simulation"] | null;
             /** Observed */
             observed?: {
                 [key: string]: boolean | number | string;
             };
-            reference_trace?: components["schemas"]["Simulation"] | null;
             /** Rule */
             rule: string;
             simulation: components["schemas"]["Simulation"];
@@ -714,7 +673,6 @@ export interface components {
         };
         /** BoardInput */
         BoardInput: {
-            alignment?: components["schemas"]["Alignment"];
             bounds?: components["schemas"]["BoardBounds"];
             /** Goldens */
             goldens?: components["schemas"]["Golden"][];
@@ -722,11 +680,9 @@ export interface components {
              * Mode
              * @enum {string}
              */
-            mode: "rules" | "intent" | "reference";
+            mode: "rules" | "intent";
             /** Properties */
             properties?: components["schemas"]["BoardProperty"][];
-            /** Reference */
-            reference?: string | null;
             /** Source */
             source: string;
         };
@@ -986,8 +942,6 @@ export interface components {
             evidence_sha256: string;
             /** Finding Id */
             finding_id: string;
-            /** Reference Steps */
-            reference_steps?: components["schemas"]["StepDetail"][] | null;
             /** Violation Step */
             violation_step?: number | null;
         };
@@ -1268,7 +1222,7 @@ export interface components {
              * Side
              * @enum {string}
              */
-            side: "candidate" | "reference" | "intent";
+            side: "candidate" | "intent";
         };
         /** Model */
         Model: {
@@ -1337,39 +1291,6 @@ export interface components {
             once_per_actor: boolean;
             /** Rewards */
             rewards?: number[];
-        };
-        /** ObservationReplay */
-        ObservationReplay: {
-            /** Candidate */
-            candidate: components["schemas"]["ObservationStep"][];
-            /** Matched */
-            matched: boolean;
-            /** Reference */
-            reference: components["schemas"]["ObservationStep"][];
-        };
-        /** ObservationReplayInput */
-        ObservationReplayInput: {
-            /** Candidate Hash */
-            candidate_hash: string;
-            contract: components["schemas"]["SemanticRequest"];
-            /** Goldens */
-            goldens?: components["schemas"]["Golden"][];
-            observation: components["schemas"]["StateObservation"];
-            /** Reference */
-            reference?: string | null;
-            /** Reference Hash */
-            reference_hash: string;
-            /** Source */
-            source: string;
-        };
-        /** ObservationStep */
-        ObservationStep: {
-            /** After */
-            after: boolean | number | string;
-            /** Allowed */
-            allowed: boolean | null;
-            /** Before */
-            before: boolean | number | string;
         };
         /** OldPairDTO */
         OldPairDTO: {
@@ -1527,13 +1448,6 @@ export interface components {
                 [key: string]: number | boolean | string;
             };
         };
-        /** ReferencePolicy */
-        ReferencePolicy: {
-            /** Allowed */
-            allowed?: string[];
-            /** Required */
-            required?: string[];
-        };
         /** RejectedDTO */
         RejectedDTO: {
             /** Edits */
@@ -1585,10 +1499,6 @@ export interface components {
             /** Goldens */
             goldens?: components["schemas"]["Golden"][];
             receipt?: components["schemas"]["EvidenceReceipt"] | null;
-            /** Reference */
-            reference?: string | null;
-            /** Reference Hash */
-            reference_hash?: string | null;
             /** Source */
             source: string;
             witness?: components["schemas"]["SemanticWitness-Input"] | null;
@@ -1663,7 +1573,7 @@ export interface components {
              * Side
              * @enum {string}
              */
-            side: "candidate" | "reference" | "intent";
+            side: "candidate" | "intent";
         };
         /** RunReport */
         RunReport: {
@@ -1746,8 +1656,6 @@ export interface components {
             contract: components["schemas"]["SemanticRequest"];
             /** Goldens */
             goldens?: components["schemas"]["Golden"][];
-            /** Reference */
-            reference?: string | null;
             /** Source */
             source: string;
         };
@@ -1833,10 +1741,6 @@ export interface components {
             coverage: {
                 [key: string]: number;
             };
-            /** Dependent Observations */
-            dependent_observations?: {
-                [key: string]: string[];
-            };
             /** Evidence Hashes */
             evidence_hashes: string[];
             /** Findings */
@@ -1847,24 +1751,14 @@ export interface components {
              * Mode
              * @enum {string}
              */
-            mode: "rules" | "intent" | "reference";
+            mode: "rules" | "intent";
             /** Reason */
             reason: string;
-            /** Reference Context */
-            reference_context?: {
-                [key: string]: number;
-            }[];
-            /** Reference Hash */
-            reference_hash: string | null;
             /**
              * Search Extent
              * @enum {string}
              */
             search_extent: "exhaustive" | "partial" | "invalid_input" | "evaluation_error";
-            /** State Observation Limits */
-            state_observation_limits?: string[];
-            /** State Observations */
-            state_observations?: components["schemas"]["StateObservation"][];
             /** States */
             states: number;
             /**
@@ -1878,7 +1772,6 @@ export interface components {
         };
         /** SemanticRequest */
         SemanticRequest: {
-            alignment?: components["schemas"]["Alignment"];
             bounds?: components["schemas"]["SemanticBounds"];
             /** Independent Invariant Causes */
             independent_invariant_causes?: boolean;
@@ -1886,15 +1779,9 @@ export interface components {
              * Mode
              * @enum {string}
              */
-            mode: "rules" | "intent" | "reference";
+            mode: "rules" | "intent";
             /** Properties */
             properties?: components["schemas"]["SemanticProperty"][];
-            reference_policy?: components["schemas"]["ReferencePolicy"];
-            /**
-             * State Observation Mode
-             * @enum {string}
-             */
-            state_observation_mode?: "off" | "all" | "focused";
         };
         /** SemanticWitness */
         "SemanticWitness-Input": {
@@ -1906,7 +1793,7 @@ export interface components {
              * Basis
              * @enum {string}
              */
-            basis: "explicit" | "intent" | "structural" | "inferred" | "reference";
+            basis: "explicit" | "intent" | "structural" | "inferred";
             /** Causes */
             causes?: components["schemas"]["Location-Input"][];
             /**
@@ -1917,8 +1804,6 @@ export interface components {
             certainty: "CONFIRMED" | "POTENTIAL_RISK" | "NEEDS_INTENT";
             certificate?: components["schemas"]["GraphCertificate"] | null;
             condition?: components["schemas"]["SemanticProperty"] | null;
-            /** Counterfactual Causes */
-            counterfactual_causes?: components["schemas"]["Location-Input"][][];
             /** Expected */
             expected: boolean | number | string;
             /** First Violation Step */
@@ -1941,14 +1826,6 @@ export interface components {
             };
             /** Property Id */
             property_id: string;
-            /** Reference Initial */
-            reference_initial?: {
-                [key: string]: components["schemas"]["ActorView"];
-            };
-            /** Reference Moves */
-            reference_moves?: components["schemas"]["BoardMove"][];
-            /** Reference Trace */
-            reference_trace?: components["schemas"]["TraceFrame"][];
             /** Source */
             source: string;
             /** Trace */
@@ -1964,7 +1841,7 @@ export interface components {
              * Basis
              * @enum {string}
              */
-            basis: "explicit" | "intent" | "structural" | "inferred" | "reference";
+            basis: "explicit" | "intent" | "structural" | "inferred";
             /** Causes */
             causes?: components["schemas"]["rulebreak__verify__board_types__Location"][];
             /**
@@ -1975,8 +1852,6 @@ export interface components {
             certainty: "CONFIRMED" | "POTENTIAL_RISK" | "NEEDS_INTENT";
             certificate?: components["schemas"]["GraphCertificate"] | null;
             condition?: components["schemas"]["SemanticProperty"] | null;
-            /** Counterfactual Causes */
-            counterfactual_causes?: components["schemas"]["rulebreak__verify__board_types__Location"][][];
             /** Expected */
             expected: boolean | number | string;
             /** First Violation Step */
@@ -1999,14 +1874,6 @@ export interface components {
             };
             /** Property Id */
             property_id: string;
-            /** Reference Initial */
-            reference_initial?: {
-                [key: string]: components["schemas"]["ActorView"];
-            };
-            /** Reference Moves */
-            reference_moves?: components["schemas"]["BoardMove"][];
-            /** Reference Trace */
-            reference_trace?: components["schemas"]["TraceFrame"][];
             /** Source */
             source: string;
             /** Trace */
@@ -2110,48 +1977,6 @@ export interface components {
         Source: {
             /** Source */
             source: string;
-        };
-        /** StateObservation */
-        StateObservation: {
-            /** Actor */
-            actor: string;
-            /**
-             * Basis
-             * @enum {string}
-             */
-            basis: "effect" | "permission" | "initial";
-            /** Candidate After */
-            candidate_after: boolean | number | string;
-            /** Candidate Allowed */
-            candidate_allowed: boolean | null;
-            /** Candidate Before */
-            candidate_before: boolean | number | string;
-            /** Candidate Field */
-            candidate_field: string;
-            /** Context */
-            context?: {
-                [key: string]: boolean | number | string;
-            };
-            /** Field */
-            field: string;
-            /** Moves */
-            moves: components["schemas"]["BoardMove"][];
-            /** Read By */
-            read_by?: string[];
-            /** Read Moves */
-            read_moves?: components["schemas"]["BoardMove"][];
-            /** Reference Actor */
-            reference_actor: string;
-            /** Reference After */
-            reference_after: boolean | number | string;
-            /** Reference Allowed */
-            reference_allowed: boolean | null;
-            /** Reference Before */
-            reference_before: boolean | number | string;
-            /** Reference Moves */
-            reference_moves: components["schemas"]["BoardMove"][];
-            /** Reference Read Moves */
-            reference_read_moves?: components["schemas"]["BoardMove"][];
         };
         /** StepDetail */
         StepDetail: {
@@ -3110,39 +2935,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["IntentFile"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    replay_observation_api_v1_semantic_observation_replay_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ObservationReplayInput"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ObservationReplay"];
                 };
             };
             /** @description Validation Error */

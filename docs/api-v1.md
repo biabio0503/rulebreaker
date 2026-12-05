@@ -21,15 +21,15 @@ The JSON API lives under `/api/v1`. Identifiers are opaque strings. Source locat
 | GET /projects/{id}/runs | — | 200 recent run summaries, newest first |
 | POST /runs/{id}/cancel | empty JSON object | 200 terminal job record |
 
-A project summary carries `id`, `name`, `head_id` and `created_at`. A bare project has a null head. An example instance creates a first revision and binds its bundled golden scenarios. A clone copies any source revision and its scenarios into a new project. Revision summaries carry `id`, `project_id`, `parent_id`, `sha256`, `created_at`, and `provenance`. A full revision adds original `source`, structured `ast`, and `goldens`. On save, omitting goldens inherits the parent scenarios. Passing an empty list deliberately clears them. Verification requires protected scenarios.
+A project summary carries `id`, `name`, `head_id` and `created_at`. A bare project has a null head. An example instance creates a first revision and binds its bundled golden scenarios. A clone copies any source revision and its scenarios into a new project. Revision summaries carry `id`, `project_id`, `parent_id`, `sha256`, `created_at`, and `provenance`. A full revision adds original `source`, structured `ast`, and `goldens`. On save, omitting goldens inherits the parent scenarios. Passing an empty list deliberately clears them.
 
-All writes compare the submitted parent revision ID with the current head inside a SQLite transaction. A stale save, restore or patch apply returns 409. Restoring creates a new child with the restored source and scenarios. The restore provenance records the original revision ID. A repeated save with the same AST can have a new revision ID and the same canonical sha256. Schema errors preserve the original project head.
+All writes compare the submitted parent revision ID with the current head inside a SQLite transaction. A stale save, restore returns 409. Restoring creates a new child with the restored source and scenarios. The restore provenance records the original revision ID. A repeated save with the same AST can have a new revision ID and the same canonical sha256. Schema errors preserve the original project head.
 
 ## Analysis workers
 
 Analyses receive an immutable revision ID and bounded settings. A successful enqueue returns 202 with a job record containing `id`, `revision_id`, `kind`, `status`, `bounds`, `engine_version`, and `seed`. Poll `GET /runs/{id}`. The local server enforces a concurrency limit and returns 429 when capacity is full. Jobs run in separate processes. Cancellation terminates the job before returning and records CANCELLED. The process supervisor enforces a wall-clock deadline. An interrupted service records unfinished jobs as FAILED on restart. Terminal results persist with their result digest. Job states are QUEUED, RUNNING, COMPLETE, PARTIAL, FAILED, CANCELLED. Verification reports have a separate PASS/FAIL/INCONCLUSIVE verdict.
 
-Hunt, patch and verification request and result schemas will be bound to the tested core implementations at their respective integration gates. Explicit patch application will require a matching persisted verification for the exact candidate and current revision.
+See the [analysis routes](analysis-api.md) for the two single-model analyses, explanation packets and replay.
 
 ## Local access and diagnostics
 

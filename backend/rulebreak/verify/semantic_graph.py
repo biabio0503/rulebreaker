@@ -114,7 +114,7 @@ def certificate(
     count = n_edges = 0
     for node in sorted(members):
         check_time()
-        state, _, memory = worlds[node]
+        state, memory = worlds[node]
         row = [(dst, astuple(choice.candidate)) for dst, choice in edges[node]]
         digest.update(
             json.dumps(

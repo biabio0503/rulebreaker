@@ -131,25 +131,6 @@ def test_deeper_finite_path_and_unreachable_proof_require_closure():
     )
 
 
-def test_normative_projection_continues_through_allowed_differences():
-    ref = game([{"id": "move", "effects": [{"set": "x", "value": 1}]}])
-    cand = game(
-        [{"id": "move", "effects": [{"set": "x", "value": 2}, {"add_reward": 1}]}]
-    )
-    unknown = SemanticRequest(mode="reference")
-    assert verify_semantic(cand, unknown, reference=ref).status == "NEEDS_INTENT"
-    check = SemanticRequest.model_validate(
-        {
-            "mode": "reference",
-            "reference_policy": {"required": ["*"], "allowed": ["state.x"]},
-        }
-    )
-    r = verify_semantic(cand, check, reference=ref)
-    assert r.witness.kind == "reward" and replay_semantic_witness(
-        cand, check, r.witness, reference=ref
-    )
-
-
 def test_permission_reports_denied_attempt_and_actor_ownership():
     model = game(
         [{"id": "take", "actors": ["first"], "effects": []}],
@@ -235,24 +216,9 @@ def test_field_weight_and_source_sink_allowance_are_enforced():
     assert (w.expected, w.actual) == (1, 2)
 
 
-def test_timeout_partial_scope_and_unknown_policy_never_earn_proof():
+def test_timeout_partial_scope_never_earn_proof():
     model = game([{"id": "wait", "effects": []}])
     assert verify_semantic(model, req(), cancelled=lambda: True).reason == "cancelled"
-    unknown = SemanticRequest.model_validate(
-        {"mode": "reference", "reference_policy": {"required": ["state.missing"]}}
-    )
-    assert verify_semantic(model, unknown, reference=model).status == "INCONCLUSIVE"
-    ref = game([{"id": "wait", "guard": False, "effects": []}])
-    allow = SemanticRequest.model_validate(
-        {
-            "mode": "reference",
-            "reference_policy": {"required": ["*"], "allowed": ["permission"]},
-        }
-    )
-    assert (
-        verify_semantic(model, allow, reference=ref).reason
-        == "unmatched_edition_branch"
-    )
     extra = req(
         {
             "id": "not_exercised",
@@ -339,25 +305,6 @@ def test_executable_ownership_uses_actor_identity_but_preserves_existing_field_a
     assert not step.allowed
 
 
-def test_distinct_edition_permission_faults_both_survive_the_same_prefix():
-    ref = game([{"id": "draw", "effects": []}, {"id": "pass_turn", "effects": []}])
-    cand = game(
-        [
-            {"id": "draw", "guard": False, "effects": []},
-            {"id": "pass_turn", "guard": False, "effects": []},
-        ]
-    )
-    check = SemanticRequest.model_validate(
-        {"mode": "reference", "reference_policy": {"required": ["permission"]}}
-    )
-    out = verify_semantic(cand, check, reference=ref)
-    assert {w.moves[-1].action for w in out.findings} == {"draw", "pass_turn"}
-    for w in out.findings:
-        i = 0 if w.moves[-1].action == "draw" else 1
-        assert [x.path for x in w.causes] == [["actions", i, "guard"]]
-        assert replay_semantic_witness(cand, check, w, reference=ref)
-
-
 def test_failed_transition_cause_excludes_context_and_unrelated_writes():
     model = game(
         [
@@ -409,28 +356,3 @@ def test_retained_proof_budget_and_filtered_step_replay(monkeypatch):
     result = verify_semantic(model, check)
     assert result.status == "INCONCLUSIVE" and result.reason == "evidence_size_limit"
     assert not result.findings
-
-
-def test_reference_keeps_the_direct_fault_and_does_not_count_its_later_symptoms_as_independent_faults():
-    actions = [
-        {"id": "advance", "guard": "x == 0", "effects": [{"set": "x", "value": 1}]},
-        {"id": "cash", "guard": "x == 1", "effects": [{"add_reward": 1}]},
-    ]
-    ref = game(actions, terminal="x == 2")
-    bad = [
-        {"id": "advance", "guard": "x == 0", "effects": [{"set": "x", "value": 2}]},
-        actions[1],
-    ]
-    cand = game(bad, terminal="x == 2")
-    check = SemanticRequest.model_validate(
-        {"mode": "reference", "reference_policy": {"required": ["*"]}}
-    )
-    r = verify_semantic(cand, check, reference=ref)
-    assert [w.kind for w in r.findings] == ["state"]
-    assert r.witness.trace[-1].after["first"].terminal
-    # When the divergence in x was permitted, its terminal consequence is the primary forbidden difference.
-    check.reference_policy.allowed = ["state.x"]
-    w = verify_semantic(cand, check, reference=ref).witness
-    assert w.kind == "terminal" and replay_semantic_witness(
-        cand, check, w, reference=ref
-    )

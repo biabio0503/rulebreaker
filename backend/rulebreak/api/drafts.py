@@ -13,10 +13,48 @@ from rulebreak.api.wire import Simulation, simulation, to_move
 from rulebreak.drafts import local
 from rulebreak.drafts.templates import draft_text
 from rulebreak.dsl.compiler import CompileError, compile_model
+from rulebreak.dsl.schema import Domain, EnumField, Model, StateField
 from rulebreak.engine import Engine
-from rulebreak.verify.board_reference import check_choice_labels
 
 router = APIRouter(prefix="/api/v1")
+
+
+def check_choice_labels(
+    draft: Model,
+    candidate: Model,
+) -> None:
+    """Require a shared meaning for named inputs before comparing the same raw choice."""
+
+    def check(path: str, left: Domain | StateField, right: Domain | StateField) -> None:
+        if not isinstance(left, EnumField) or not isinstance(right, EnumField):
+            return
+        for value in left.values:
+            if value in right.values and left.labels.get(value) != right.labels.get(
+                value
+            ):
+                raise ValueError(
+                    f"{path}.{value}의 원문 대응이 다릅니다. "
+                    "같은 대상을 가리키는지 확인하여 두 규칙의 표시 이름을 맞추세요."
+                )
+
+    candidate_actions = {action.id: action for action in candidate.actions}
+    for action in draft.actions:
+        other = candidate_actions.get(action.id)
+        if other is not None:
+            if (
+                action.target_bindings is not None
+                and other.target_bindings is not None
+                and action.target_bindings != other.target_bindings
+            ):
+                raise ValueError(
+                    f"{action.id}: target roles have different parameter bindings."
+                )
+            for name, domain in action.params.items():
+                if name in other.params:
+                    check(f"{action.id}.{name}", domain, other.params[name])
+    for field, domain in draft.state.items():
+        if field in candidate.state:
+            check(f"state.{field}", domain, candidate.state[field])
 
 
 class DraftRequest(DTO):

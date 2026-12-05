@@ -17,10 +17,8 @@ def payloads(panel, repair, split=None):
             if "answer" in entry:
                 data[k + "/clarified"] = {"text": entry["base"] + " " + entry["answer"]}
     else:
-        for case in panel_trials(panel):
-            if split is not None and case.split != split:
-                continue
-            for m in ("rules", "intent", "reference"):
+        for case in panel_trials(panel, split):
+            for m in ("rules", "intent"):
                 data[case.key + "/" + m] = case.input(m)
                 if repair:
                     data[case.key + "/" + m + "/repair"] = case.input(m, repair=True)

@@ -10,9 +10,8 @@ from time import monotonic
 
 from rulebreak.dsl.compiler import Compiled, CompileError, compile_model
 from rulebreak.dsl.expressions import Scalar
-from rulebreak.engine import Engine
+from rulebreak.engine import Engine, Move
 from rulebreak.verify.semantic_types import (
-    ReferencePolicy,
     SemanticRequest,
     SemanticResult,
 )
@@ -21,7 +20,6 @@ from rulebreak.verify.semantic_v2 import verify_semantic
 from .compared import ComparedPatch
 from .mutations import Edit, materialize
 from .scenarios import GoldenCase, GoldenResult, evaluate_goldens
-from .semantic_alignment import preservation_request, reference_targets, required_setup
 from .semantic_edits import quota_plan, semantic_edits
 from .semantic_preservation import check_preservation
 
@@ -58,29 +56,20 @@ def repair_semantic(
     base: Compiled,
     request: SemanticRequest,
     *,
-    reference: Compiled | None = None,
     goldens: tuple[GoldenCase, ...] = (),
 ) -> SemanticRepairResult:
     """Rank small executable edits; return only exhaustively rechecked candidates."""
-    if (request.mode == "reference") != (reference is not None):
-        return SemanticRepairResult("INPUT_MISMATCH")
     deadline = monotonic() + min(55.0, request.bounds.seconds * 5)
 
     def expired() -> bool:
         return monotonic() >= deadline
 
-    baseline = verify_semantic(base, request, reference=reference, cancelled=expired)
+    baseline = verify_semantic(base, request, cancelled=expired)
     if baseline.status != "CONFIRMED" or not baseline.witness:
         return SemanticRepairResult(
             "NO_WITNESS" if baseline.status == "PROVEN" else baseline.status
         )
     tree = base.model.model_dump(by_alias=True, exclude_none=True)
-    reference_tree = (
-        reference_targets(base, reference, request.alignment) if reference else None
-    )
-    protected = preservation_request(request) if reference else request
-    if reference_tree:
-        required_setup(tree, reference_tree, protected.reference_policy)
     queue: deque[tuple[Compiled, tuple[Edit, ...], str]] = deque([(base, (), "")])
     seen = {base.digest}
     inspected = 0
@@ -120,7 +109,7 @@ def repair_semantic(
             return None
         try:
             preservation = check_preservation(
-                original, fixed, protected, expired, rejected
+                original, fixed, request, expired, rejected
             )
         except ValueError:
             rejected("invalid_protection_observation")
@@ -132,7 +121,6 @@ def repair_semantic(
             and not preservation.counterfactual_steps
             and not preservation.contract_steps
             and not goldens
-            and not reference
         ):
             rejected("no_protected_transition")
             return None
@@ -151,16 +139,13 @@ def repair_semantic(
             if edit.path[0] == "actions"
         }
         supported = bool(
-            reference
-            or (
-                (
-                    preservation.original_steps
-                    or preservation.contract_steps
-                    or preservation.counterfactual_steps
-                    or any(g.moves and any(g.allowed) for g in goldens)
-                )
-                and changed_actions <= covered_actions
+            (
+                preservation.original_steps
+                or preservation.contract_steps
+                or preservation.counterfactual_steps
+                or any(g.moves and any(g.allowed) for g in goldens)
             )
+            and changed_actions <= covered_actions
         )
         return SemanticProposal(
             model.digest,
@@ -182,26 +167,18 @@ def repair_semantic(
     def alternatives(
         model: Compiled, outcome: SemanticResult
     ) -> Iterator[tuple[Edit, ...]]:
-        witnesses = (
-            [outcome.witness] if reference and outcome.witness else outcome.findings
-        )
-        for witness in witnesses:
+        for witness in outcome.findings:
             if witness.certainty != "CONFIRMED":
                 continue
             if witness.condition and witness.kind == "action_limit":
                 quota = quota_plan(Engine(model), witness.condition)
                 if quota:
                     yield quota
-            for edit in semantic_edits(model, request, witness, reference_tree):
+            for edit in semantic_edits(model, request, witness):
                 yield (edit,)
 
     selected: tuple[Compiled, SemanticProposal] | None = None
     provisional: SemanticProposal | None = None
-    compare_alternatives = SemanticRequest(
-        mode="reference",
-        bounds=request.bounds,
-        reference_policy=ReferencePolicy(required=["*"]),
-    )
 
     def consider(
         model: Compiled, patch: SemanticProposal
@@ -215,23 +192,42 @@ def repair_semantic(
         first_model, first = selected
         if first.digest == patch.digest or len(first.edits) != len(patch.edits):
             return None
-        comparison = verify_semantic(
-            model, compare_alternatives, reference=first_model, cancelled=expired
-        )
-        if comparison.status == "CONFIRMED" and comparison.witness:
-            witness = comparison.witness
-            difference = RepairDifference(
-                first.digest,
-                patch.digest,
-                witness.actor,
-                witness.property_id,
-                witness.expected,
-                witness.actual,
-                [
-                    {"actor": m.actor, "action": m.action, "params": m.params}
-                    for m in witness.moves
-                ],
-            )
+        # Replay the original defect evidence on the two generated repairs. This
+        # legacy repair report exposes ambiguity only on an actually witnessed play.
+        left, right = Engine(first_model), Engine(model)
+        difference = None
+        for finding in baseline.findings:
+            word = [
+                Move(m.actor, m.action, tuple(m.params.items())) for m in finding.moves
+            ]
+            a, b = left.replay(word), right.replay(word)
+            for i in range(len(word) + 1):
+                for actor in left.actors:
+                    av = left.snapshot(
+                        a.steps[i - 1].after if i else left.initial, actor
+                    )["state"]
+                    bv = right.snapshot(
+                        b.steps[i - 1].after if i else right.initial, actor
+                    )["state"]
+                    field_name = next(
+                        (k for k in av if k in bv and av[k] != bv[k]), None
+                    )
+                    if field_name is not None:
+                        difference = RepairDifference(
+                            first.digest,
+                            patch.digest,
+                            actor,
+                            "state." + field_name,
+                            av[field_name],
+                            bv[field_name],
+                            [m.model_dump() for m in finding.moves[:i]],
+                        )
+                        break
+                if difference:
+                    break
+            if difference:
+                break
+        if difference:
             # Neither satisfying behavior is privileged by the supplied rules.
             alternatives = result(
                 "NEEDS_DESIGN_DECISION",
@@ -245,20 +241,37 @@ def repair_semantic(
                 ),
             )
             return replace(alternatives, ambiguity=difference)
-        if comparison.status != "PROVEN":
-            rejected("alternative_comparison_inconclusive")
-            return result(
-                "INCONCLUSIVE",
-                *(
-                    replace(
-                        p,
-                        verification="INCONCLUSIVE",
-                        reason="alternative_comparison_inconclusive",
-                    )
-                    for p in (first, patch)
-                ),
+        # These proposals have both passed the original contract. The existing
+        # preservation audit checks each reachable conforming transition. Compare
+        # only proposals with the same vocabulary and starting observations.
+        if (
+            left.local_names == right.local_names
+            and left.shared_names == right.shared_names
+            and left.contribution_names == right.contribution_names
+            and replace(left.initial, revision_hash=right.compiled.digest)
+            == right.initial
+            and all(
+                left.terminal(left.initial, actor)
+                == right.terminal(right.initial, actor)
+                and left.outcome(left.initial, actor)
+                == right.outcome(right.initial, actor)
+                for actor in left.actors
             )
-        return None
+            and check_preservation(left, right, request, expired)
+        ):
+            return None
+        rejected("alternative_comparison_inconclusive")
+        return result(
+            "INCONCLUSIVE",
+            *(
+                replace(
+                    p,
+                    verification="INCONCLUSIVE",
+                    reason="alternative_comparison_inconclusive",
+                )
+                for p in (first, patch)
+            ),
+        )
 
     while queue and inspected < 64 and not expired():
         model, plan, source = queue.popleft()
@@ -266,9 +279,7 @@ def repair_semantic(
             continue
         inspected += int(bool(plan))
         outcome = (
-            baseline
-            if not plan
-            else verify_semantic(model, request, reference=reference, cancelled=expired)
+            baseline if not plan else verify_semantic(model, request, cancelled=expired)
         )
         if outcome.status == "PROVEN" and plan:
             try:
@@ -287,7 +298,6 @@ def repair_semantic(
                             proof = verify_semantic(
                                 submodel,
                                 request,
-                                reference=reference,
                                 cancelled=expired,
                             )
                             if proof.status == "PROVEN":

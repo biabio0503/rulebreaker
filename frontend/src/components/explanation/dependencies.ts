@@ -287,9 +287,7 @@ export function traceDependencies(
   type ExecutedRule = { id: string; field?: string; inputs: Input[] };
   const byStep = new Map<number, ExecutedRule[]>();
   const sources = new Set<string>();
-  for (const loc of [...(w.causes ?? []), ...w.locations].filter(
-    (l) => l.side !== "reference",
-  )) {
+  for (const loc of [...(w.causes ?? []), ...w.locations]) {
     const matches = graph.nodes
       .filter(
         (n) =>

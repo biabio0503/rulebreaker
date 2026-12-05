@@ -1,4 +1,4 @@
-"""Produce the shared analysis document for an unsaved pair of editor models."""
+"""Produce the shared analysis document for the current editor model."""
 
 from __future__ import annotations
 
@@ -14,8 +14,8 @@ from rulebreak.api.semantic import (
     FindingImpact,
     SemanticInput,
     SemanticReport,
+    compiled_input,
     fingerprint,
-    models,
     semantic_report,
 )
 from rulebreak.api.wire import EffectDTO
@@ -59,16 +59,12 @@ class FindingDetail(DTO):
     evidence_sha256: str
     violation_step: int | None = None
     candidate_steps: list[StepDetail]
-    reference_steps: list[StepDetail] | None = Field(
-        default=None, exclude_if=lambda v: v is None
-    )
 
 
 class AnalysisPacket(DTO):
     format: Literal["rulebreak.analysis-result.v1"] = "rulebreak.analysis-result.v1"
     input: SemanticInput
     candidate: AnalysisSubject
-    reference: AnalysisSubject | None
     analysis: SemanticReport
     finding_details: list[FindingDetail]
 
@@ -89,7 +85,7 @@ def subject(engine: Engine, source: str) -> AnalysisSubject:
 
 def step_details(
     engine: Engine,
-    side: Literal["candidate", "reference"],
+    side: Literal["candidate"],
     moves: list[BoardMove],
     frames: list[TraceFrame],
 ) -> list[StepDetail]:
@@ -161,22 +157,21 @@ def analysis_packet(
     include_violation_step: bool = False,
     explanation_version: Annotated[int, Query(ge=1, le=2)] = 1,
 ) -> JSONResponse:
-    """Analyze the exact supplied source and return both sides of each raw witness."""
+    """Analyze the exact supplied source and return each raw witness."""
     data, submitted = submission
-    with models(data) as (base, reference):
-        report = semantic_report(base, data.contract, reference, count_execution=True)
+    with compiled_input(data) as base:
+        report = semantic_report(base, data.contract, count_execution=True)
         markers = [w.first_violation_step for w in report.findings]
         if explanation_version == 1:
             # Published v1 packets bind the entire witness byte-for-byte, even
             # its source suggestions. Generate those only for the v1 contract.
             report.findings = list(
-                legacy_witnesses(base, data.contract, report.findings, reference)
+                legacy_witnesses(base, data.contract, report.findings)
             )
             report.witness = next(iter(report.findings), None)
             report.evidence_hashes = [fingerprint(w) for w in report.findings]
             report.impacts = [FindingImpact.for_witness(w) for w in report.findings]
         candidate = Engine(base)
-        ref = Engine(reference) if reference else None
         details = []
         for w, digest, marker in zip(
             report.findings, report.evidence_hashes, markers, strict=True
@@ -189,17 +184,11 @@ def analysis_packet(
                     candidate_steps=step_details(
                         candidate, "candidate", w.moves, w.trace
                     ),
-                    reference_steps=step_details(
-                        ref, "reference", w.reference_moves, w.reference_trace
-                    )
-                    if ref
-                    else None,
                 )
             )
         packet = AnalysisPacket(
             input=data,
             candidate=subject(candidate, data.source),
-            reference=subject(ref, data.reference) if ref and data.reference else None,
             analysis=report,
             finding_details=details,
         )

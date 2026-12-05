@@ -34,12 +34,12 @@ def _action(c: Engine, name: str) -> int | None:
     return next((i for i, a in enumerate(c.model.actions) if a.id == name), None)
 
 
-def _control(c: Engine, s: Step, other: Step | None) -> Path:
+def _control(c: Engine, s: Step) -> Path:
     index = _action(c, s.move.action)
     if index is None:
         return ("actions",)
     base: Path = ("actions", index)
-    reason = other.reason if s.allowed and other else s.reason
+    reason = s.reason
     if reason == "UNKNOWN_ACTION":
         return (*base, "id")
     if reason == "TERMINAL":
@@ -255,9 +255,7 @@ def direct_causes(
     c: Engine,
     w: SemanticWitness,
     steps: tuple[Step, ...],
-    bound: Bound | None,
-    ref_steps: tuple[Step, ...],
-    field: str | None = None,
+    bound: Bound,
     *,
     legacy: bool = False,
 ) -> list[Location]:
@@ -265,27 +263,27 @@ def direct_causes(
     step = steps[-1] if steps else None
     fields = set(c.model.state) | set(c.contribution_names) | {"reward"}
     paths: list[Path] = []
-    kind = bound.spec.kind if bound else w.kind
+    kind: str = bound.spec.kind
     if w.kind == "required_action" and w.observed.get("matched_response_move") is False:
         # Missing an event supplies no direct writer of the desired value.
         return []
-    if bound and bound.spec.rotation and w.actual == w.observed.get("next_turn"):
+    if bound.spec.rotation and w.actual == w.observed.get("next_turn"):
         return [
             _source(c, path, legacy)
             for path in _writers(
                 c, w.actor, {bound.spec.rotation.field}, steps, current=True
             )
         ]
-    if bound and bound.spec.criterion == "victory":
+    if bound.spec.criterion == "victory":
         kind = "outcome"
     if (
         w.kind == "action_order"
         and w.observed.get("prerequisites_met") is False
         and step
     ):
-        return [_source(c, _control(c, step, None), legacy)]
+        return [_source(c, _control(c, step), legacy)]
     if kind == "permission" and step:
-        paths.append(_control(c, step, ref_steps[-1] if ref_steps else None))
+        paths.append(_control(c, step))
     elif kind in {"terminal", "outcome"}:
         match = c.winning_rule(step.after if step else c.initial)
         if match:
@@ -294,10 +292,6 @@ def direct_causes(
                 paths.append(("outcomes", match[0], "result"))
         else:
             paths.append(("outcomes",) if kind == "outcome" else ("terminal",))
-    elif bound is None:
-        name = field or ("reward" if kind == "reward" else None)
-        if name:
-            paths.extend(_writers(c, w.actor, {name}, steps, current=bool(steps)))
     elif kind in {"transition", "invariant", "response"}:
         state = step.after if step else c.initial
         values = observation_values(c, w.actor, steps, kind)
@@ -395,5 +389,5 @@ def direct_causes(
             restored or _writers(c, step.move.actor, changed, steps, current=True)
         )
     elif kind == "action_limit" and step:
-        paths.append(_control(c, step, None))
+        paths.append(_control(c, step))
     return [_source(c, path, legacy) for path in dict.fromkeys(paths)]

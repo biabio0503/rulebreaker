@@ -8,39 +8,16 @@ Chess (development) tests the four legal outcomes of a non-capturing promotion, 
 
 English draughts (validation) tests a man on d6 capturing over c7 or e7 and being crowned at b8 or f8. The other g7 enemy would offer a king capture from f8 on a later turn. The slice ends at the turn handoff. Both capturing routes must remain legal, with no continuation on the crowning turn. This panel addresses the end-of-turn and crowning rules in a single jump. [WCDF English rules (2012), sections 1.16 and 1.19](https://wcdf.net/rules/rules_of_checkers_english.pdf)
 
-A hand-coded game function and the independent scalar interpreter agree on all 34 reachable move attempts in three reference editions. There are four faulty and three normal development positions, three faulty and two normal validation positions. The public suite includes multiple simultaneous defects and a non-gameplay notation variation. C requires identical behavior except for the explicitly exempt notation field. B receives the same full game-wide move permissions and resulting promotion/crowning obligations across mutants and controls of an edition. No whole-game or strategic claims follow from these small positions.
+The independent game oracle checks 34 reachable move attempts across three editions. Development includes four positive and three normal chess positions. Validation includes three positive and two normal draughts positions. B receives the same promotion or crowning obligations across every case of the same edition. A receives the executable rules.
 
-The legacy crosswalk reads the unchanged V1 100 positive/50 negative public cases. B gets separately written edition-level obligations from the public source mappings. These cover a subset of each game. In C the evaluator supplies an edition replay policy requiring permissions, terminal outcomes and reward to agree for identical opening states. Other field differences remain reviewable. Alternative starting states lack this equivalence requirement. Original historical control labels supersede any product claim for case scoring. The legacy V1 reference-difference and reference-repair measurements keep their original contracts.
+The legacy crosswalk has 100 positive cases and 50 controls. B receives separately authored obligations for each game. The independent scorer privately uses the original public models and registered phenotype predicates to determine whether a submitted witness actually establishes the registered defect. A complete detection requires every registered defect in that case.
 
-A eligibility is based on independently replayed witnesses for declared assertions and the original target phenotype, including a concrete difference on a shared semantic state field. Mere shared words in predicates do not supply a certificate. Certificates and unsuccessful classifications are in `eligibility.json`. Three legacy cases remain unadjudicated. Eligible-subset ratios on the other cases are provisional. No revision of the subset can retroactively qualify this run for release. The two small new panels each include one certified A positive.
+## Frozen rules-only eligibility
 
-The independent V2 natural-language sample contains two English and two Korean fully specified free prose seeds, one paraphrase per seed and one missing-information case per language. Source mapping and complete reachable behavior of the offered model must agree with the expected track/action/terminal observations. Clarification requires an appropriate question, no fabricated initial model and correct behavior after supplying the independently frozen answer. The original 20 public clauses and historical 24 free prose items retain their separate panels. These new samples do not establish broad natural-language coverage.
+The pre-prediction certificates in `eligibility.json` retain SHA-256 `588ffba7908e959ebc0043ee55f1bff1c0d7108e7adbeaffe2aa37bf4e1cb2ac`. The original evaluator requires a trace (or justified structural proof) for the registered condition and an independently verifiable breach of a rule in the supplied document. All components of compound cases must qualify. A convention or unstated progress requirement needs external intent. Incomplete adjudications stay in all-positive recall and keep the affected eligible-recall gate unverified. Membership is identical to the preregistered table.
 
-## Reproduction
+## Reproduction and accumulated evidence
 
-Run from the repository root, choosing fresh output directories for each capture.
+Run the complete capture and summary with the commands in [the benchmark guide](../README.md). Prediction workers receive only the mode-allowed input. A separate interpreter independently grades observations, witnesses, registered targets and source paths after capture. The source normal models, registration and certificates are evaluator inputs. The historical final public split contains 6 nimmt! and Lost Cities. Three new sealed games remain under independent custody.
 
-```sh
-.venv/bin/python benchmarks/v2/new_oracle.py
-.venv/bin/python benchmarks/v2/eligibility.py /tmp/rb-v2-eligibility.json
-.venv/bin/python benchmarks/v2/run.py collect --revision e8d7f19 --panel new --repair --jobs 2 --out /tmp/rb-v2-new
-.venv/bin/python benchmarks/v2/run.py grade --out /tmp/rb-v2-new
-.venv/bin/python benchmarks/v2/run.py collect --revision e8d7f19 --panel legacy --repair --jobs 4 --out /tmp/rb-v2-legacy
-.venv/bin/python benchmarks/v2/run.py grade --out /tmp/rb-v2-legacy
-.venv/bin/python benchmarks/v2/run.py collect --revision 895d8c5 --panel prose --out /tmp/rb-v2-prose
-.venv/bin/python benchmarks/v2/run.py grade --out /tmp/rb-v2-prose
-```
-
-Each output directory has a product and input fingerprint, immutable compressed predictions, scored rows and split-specific metrics. A capture without `--revision` fingerprints a private copy of the working tree's backend. P95 time and RSS depend on the host and process concurrency. The comparison checks the top repair, including every proper edit subset, all legal and denied reachable moves, terminal state and protected scenarios. For V1 the five historical control configurations are reapplied to each proposed repair. A cutoff or missing evidence earns zero repair credit.
-
-## Adjudication review
-
-Round 1 files retain the first adjudication. A subsequent cross-review identified missing checks for complete reported scalar evidence and source provenance, exact edit scripts, original witness resolution, and relevant protected behavior. The correction is stricter. It leaves prior predictions and metrics in place. `review1-*` and `review2-*` contain separately generated adjudications of the same immutable captures. `round3-*` was captured against a later committed product and explicitly records proposed versus product-accepted repairs. A proposed candidate requiring more protection is not accepted.
-
-```sh
-.venv/bin/python -m pytest -q benchmarks/v2/test_scoring.py
-.venv/bin/python benchmarks/v2/run.py grade --out benchmarks/v2/results/round1-new --grades /tmp/rb-v2-reviewed-new
-.venv/bin/python benchmarks/v2/opportunities.py --out /tmp/rb-v2-opportunities
-```
-
-The scored semantic panels exercise invariants, scalar transitions, permissions, resource balances and required edition observations. The public adjudicator rejects unsupported witness semantics. Tests of other engine property families are reported in the product regression suite. They do not count as independent panel-level claims about every listed family. The private final preparation record has its own fingerprint. [Final cohort](sealed-final.md)
+The `results/` directory contains frozen historical evaluations under their original scopes. The original workers, scorers, captures and development history can also be recovered from the immutable submission commit `f8d8d4e`. [Public cohort contract](../../BENCHMARK_V2.md) · [Sealed cohort record](sealed-final.md)

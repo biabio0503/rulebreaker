@@ -3,7 +3,6 @@
 import pytest
 from rulebreak.engine import Engine
 from rulebreak.patch.semantic_preservation import check_preservation
-from rulebreak.verify.semantic_v2 import SemanticRequest
 from test_semantic_v2 import game, req
 
 
@@ -31,34 +30,6 @@ def moving(
             },
             terminal=terminal,
         )
-    )
-
-
-def edition(required, allowed=()):
-    return SemanticRequest.model_validate(
-        {
-            "mode": "reference",
-            "reference_policy": {"required": required, "allowed": list(allowed)},
-        }
-    )
-
-
-def test_permitted_edition_fields_are_preserved_before_and_after_repair():
-    base = moving()
-    policy = edition(["*"], ["state.marker"])
-    assert check_preservation(base, base, policy, lambda: False).original_actions == {
-        "enter",
-        "finish",
-    }
-    assert check_preservation(base, moving(marker=True), policy, lambda: False) is None
-    assert (
-        check_preservation(base, moving(add_marker=True), policy, lambda: False) is None
-    )
-    assert (
-        check_preservation(
-            base, moving(guard=False), edition(["*"], ["permission"]), lambda: False
-        )
-        is None
     )
 
 
@@ -100,21 +71,13 @@ def test_distinct_original_targets_cannot_be_repaired_into_the_same_choice():
         )
 
     assert (
-        check_preservation(model("slot"), model(1), edition(["*"]), lambda: False)
+        check_preservation(
+            model("slot"),
+            model(1),
+            req({"id": "safe", "kind": "invariant", "expect": True}),
+            lambda: False,
+        )
         is None
-    )
-
-
-def test_synthetic_state_correction_has_separate_original_play_evidence():
-    base = moving()
-    fixed = moving(marker=True)
-    out = check_preservation(base, fixed, edition(["*"]), lambda: False)
-    assert (
-        out
-        and out.steps > 0
-        and out.progress > 0
-        and out.original_steps == 0
-        and not out.original_actions
     )
 
 

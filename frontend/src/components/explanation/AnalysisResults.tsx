@@ -10,7 +10,6 @@ import {
   frameSummary,
   detailFor,
   observation,
-  referenceContext,
   stepsFor,
   unknownValue,
   value,
@@ -24,14 +23,12 @@ import { packet } from "./packet";
 import { markdown } from "./report";
 import { RuleGraph, sourceLookup } from "./RuleGraph";
 import { SourceLinks, TracePlayer } from "./TracePlayer";
-import { StateObservations } from "./StateObservations";
 import "./explanation.css";
 
 interface Props {
   evidence: Evidence;
   model: RuleModel;
   jump: Jump;
-  referenceJump?: Jump;
   editorBase?: string;
   replay: (index: number, w: Witness) => Promise<boolean>;
   loadSteps?: (w: Witness) => Promise<StepEvidence[] | undefined>;
@@ -40,7 +37,6 @@ export function AnalysisResults({
   evidence,
   model,
   jump,
-  referenceJump,
   editorBase,
   replay,
   loadSteps,
@@ -73,7 +69,7 @@ export function AnalysisResults({
         }),
       }
     : evidence;
-  const steps = stepsFor(e, index, "candidate");
+  const steps = stepsFor(e, index);
   const slice = useMemo(
     () => (w ? traceDependencies(graph, w, steps) : undefined),
     [graph, w, steps],
@@ -123,7 +119,6 @@ export function AnalysisResults({
     }
   }
   const observed = w && observation(w, detailFor(e, index));
-  const context = referenceContext(e, index);
   return (
     <section className="ex-results" aria-label="분석 결과">
       <div className="ex-summary">
@@ -155,26 +150,19 @@ export function AnalysisResults({
         <p>
           분석 규칙 실행 해시 <code>{a.candidate_hash}</code>
         </p>
-        {a.reference_hash && (
-          <p>
-            기준 규칙 실행 해시 <code>{a.reference_hash}</code>
-          </p>
-        )}
         <pre>{JSON.stringify(e.input.contract, null, 2)}</pre>
-        {a.mode !== "reference" && (
-          <pre>
-            {JSON.stringify(
-              {
-                ...(a.mode === "rules"
-                  ? { invariants: model.invariants ?? [] }
-                  : {}),
-                obligations: model.obligations ?? [],
-              },
-              null,
-              2,
-            )}
-          </pre>
-        )}
+        <pre>
+          {JSON.stringify(
+            {
+              ...(a.mode === "rules"
+                ? { invariants: model.invariants ?? [] }
+                : {}),
+              obligations: model.obligations ?? [],
+            },
+            null,
+            2,
+          )}
+        </pre>
         <h5>조건별 검사 횟수</h5>
         {Object.entries(a.coverage).map(([id, count]) => (
           <p key={id}>
@@ -192,7 +180,6 @@ export function AnalysisResults({
                   format: "rulebreak.semantic-report.v1",
                   editor_base_revision_id: editorBase ?? null,
                   source: e.input.source,
-                  reference: e.input.reference,
                   contract: e.input.contract,
                   analysis: a,
                 },
@@ -233,20 +220,6 @@ export function AnalysisResults({
         </button>
       </div>
       {error != null && <ErrorBox error={error} />}
-      <StateObservations evidence={e} />
-      {!!Object.keys(a.dependent_observations ?? {}).length && (
-        <details>
-          <summary>같은 상태 차이에서 파생된 관측</summary>
-          {Object.entries(a.dependent_observations ?? {}).map(
-            ([id, inputs]) => (
-              <p key={id}>
-                {id} · {inputs.join(", ")}을 기준값으로 함께 복원하면 이 차이가
-                해소됩니다.
-              </p>
-            ),
-          )}
-        </details>
-      )}
       {!all.length && e.candidate?.initial && (
         <details>
           <summary>분석 규칙의 초기 상태</summary>
@@ -283,13 +256,6 @@ export function AnalysisResults({
                       selectFinding(i);
                       jump(...args);
                     }}
-                    referenceJump={
-                      referenceJump &&
-                      ((...args) => {
-                        selectFinding(i);
-                        referenceJump(...args);
-                      })
-                    }
                   />
                 </td>
               </tr>
@@ -315,7 +281,6 @@ export function AnalysisResults({
           </p>
           <h5>이 반례에서 관측한 발생 조건</h5>
           <p>{observed.text}</p>
-          {context && <p>{context}</p>}
           {frameSummary(w) && <p>{frameSummary(w)}</p>}
           <p>
             검증 조건 <code>{w.property_id}</code> ·{" "}
@@ -330,15 +295,6 @@ export function AnalysisResults({
           <details>
             <summary>검증 조건과 관측값</summary>
             {w.condition && <pre>{JSON.stringify(w.condition, null, 2)}</pre>}
-            {a.mode === "reference" && (
-              <pre>
-                {JSON.stringify(
-                  e.input.contract.reference_policy ?? {},
-                  null,
-                  2,
-                )}
-              </pre>
-            )}
             <pre>{value(w.observed)}</pre>
           </details>
           {w.certificate && (
@@ -348,42 +304,11 @@ export function AnalysisResults({
               <code>{w.certificate.digest}</code>
             </p>
           )}
-          {w.counterfactual_causes?.length ? (
-            <>
-              <h5>종점 차이를 해소한 규칙</h5>
-              <p>
-                각 묶음의 규칙을 기준 판본 값으로 함께 바꾸고 같은 행동열을
-                재생했을 때 종점의 관측값이 일치했습니다.
-              </p>
-              <ol>
-                {w.counterfactual_causes.map((group, i) => (
-                  <li key={i}>
-                    <SourceLinks
-                      items={group}
-                      jump={jump}
-                      referenceJump={referenceJump}
-                    />
-                  </li>
-                ))}
-              </ol>
-            </>
-          ) : (
-            <>
-              <h5>원인 후보</h5>
-              <SourceLinks
-                items={w.causes ?? []}
-                jump={jump}
-                referenceJump={referenceJump}
-              />
-            </>
-          )}
+          <h5>원인 후보</h5>
+          <SourceLinks items={w.causes ?? []} jump={jump} />
           <details>
             <summary>조건과 관련된 위치</summary>
-            <SourceLinks
-              items={w.locations}
-              jump={jump}
-              referenceJump={referenceJump}
-            />
+            <SourceLinks items={w.locations} jump={jump} />
           </details>
           <TracePlayer
             model={model}
@@ -392,7 +317,6 @@ export function AnalysisResults({
             index={index}
             w={w}
             jump={jump}
-            referenceJump={referenceJump}
             selectRule={goRule}
           />
           <div className="action-row">

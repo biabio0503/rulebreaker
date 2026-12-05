@@ -103,7 +103,7 @@ def test_victory_on_a_model_missing_its_finish_clause():
     assert replay_semantic_witness(model, q, w)
 
 
-def test_invalid_metadata_points_to_binding_and_edition_roles_must_align():
+def test_invalid_metadata_points_to_binding():
     from rulebreak.dsl.compiler import CompileError
 
     action = {
@@ -114,16 +114,6 @@ def test_invalid_metadata_points_to_binding_and_edition_roles_must_align():
     with pytest.raises(CompileError) as error:
         game([{**action, "target_bindings": {"recipient": "missing"}}])
     assert error.value.path == ("actions", 0, "target_bindings", "recipient")
-    a = game([{**action, "target_bindings": {"recipient": "number"}}])
-    b = game([{**action, "target_bindings": {"sender": "number"}}])
-    from rulebreak.verify.semantic_types import SemanticRequest
-
-    r = verify_semantic(a, SemanticRequest(mode="reference"), reference=b)
-    assert (r.status, r.search_extent, r.findings) == (
-        "INCONCLUSIVE",
-        "invalid_input",
-        [],
-    )
 
 
 def test_rotation_detects_a_changed_but_skipped_seat_and_respects_exemption():

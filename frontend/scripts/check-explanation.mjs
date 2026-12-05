@@ -72,7 +72,6 @@ try {
           witness: w,
           evidence_hashes: [report.evidence_hashes[i]],
           impacts: [report.impacts[i]],
-          reference_context: [report.reference_context?.[i] ?? {}],
         },
         finding_details: [packet.finding_details[i]],
       };
@@ -132,20 +131,13 @@ try {
           ? text.includes("선택 " + w.observed.tested_choices + "개") &&
             text.includes("합법 후속 상태가 없었습니다")
           : text.includes(w.actor + " 관점에서 " + w.property_id) &&
-            (text.includes(
+            text.includes(
               "기대값은 " +
                 JSON.stringify(w.expected) +
                 ", 관측값은 " +
                 JSON.stringify(w.actual) +
                 "입니다.",
-            ) ||
-              text.includes(
-                "기준 판본 값은 " +
-                  JSON.stringify(w.expected) +
-                  ", 분석 판본 값은 " +
-                  JSON.stringify(w.actual) +
-                  "입니다.",
-              ));
+            );
       check("endpoint_values_or_deadlock", observation);
       check("endpoint_attached_to_correct_prefix", endpoint && observation);
       if (w.certainty === "CONFIRMED")
@@ -194,25 +186,7 @@ try {
             operands,
         );
       }
-      if (w.counterfactual_causes?.length) {
-        const section =
-          article.match(
-            /<h5>종점 차이를 해소한 규칙<\/h5><p>.*?<\/p><ol>(.*?)<\/ol>/s,
-          )?.[1] ?? "";
-        const groups = [...section.matchAll(/<li>(.*?)<\/li>/gs)].map((m) =>
-          plain(m[1]),
-        );
-        check(
-          "counterfactual_group_boundaries",
-          groups.length === w.counterfactual_causes.length &&
-            groups.every((g, j) =>
-              w.counterfactual_causes[j].every((loc) =>
-                g.includes(loc.path.join(".")),
-              ),
-            ) &&
-            md.includes("종점 차이를 해소한 규칙"),
-        );
-      } else if (w.causes.length) {
+      if (w.causes.length) {
         check(
           "unverified_paths_labeled_candidates",
           article.includes("<h5>원인 후보</h5>") &&

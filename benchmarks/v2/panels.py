@@ -5,12 +5,10 @@ from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
 
-import yaml
-
 BENCH = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BENCH))
 from build import dump, edited
-from reference_run import records
+from evaluation_common import records
 
 BOUNDS = {"depth": 24, "states": 12000, "seconds": 3.0, "transitions": 1000000}
 FIDE = "FIDE Laws of Chess 2023, articles 3.7.3.3–3.7.3.5"
@@ -26,20 +24,18 @@ class Trial:
     candidate: str
     reference: str
     properties: list
-    policy: dict
     truth: list
     edits: list
     protected: list
     baseline: dict | None = None
 
     def input(self, mode, *, repair=False):
+        if mode not in ("rules", "intent"):
+            raise ValueError("Unknown analysis mode")
         request = {"mode": mode, "bounds": BOUNDS}
         payload = {"candidate": self.candidate, "request": request}
         if mode == "intent":
             request["properties"] = self.properties
-        elif mode == "reference":
-            payload["reference"] = self.reference
-            request["reference_policy"] = self.policy
         if repair:
             payload["repair"] = True
         return payload
@@ -293,17 +289,16 @@ def new_positions():
             dump(candidate),
             dump(ref),
             props,
-            {"required": ["*"], "allowed": ["state.notation"]},
             truth,
             [path for path, _ in edits] if truth else [],
             protected,
         )
 
 
-def legacy_trials():
+def legacy_trials(split=None):
     from legacy_intents import properties_for
 
-    cases = records()
+    cases = records(split)
     controls = {}
     for case in cases:
         if case["role"] == "control":
@@ -313,22 +308,6 @@ def legacy_trials():
         ref = (BENCH / "games" / slug / "model.yaml").read_text()
         source = (BENCH / "mutations" / (key + ".yaml")).read_text()
 
-        # The crosswalk supplies one public design policy per modeled edition:
-        # an identical opening position must preserve permissions and outcomes;
-        # alternative openings have no normative reference. A wrong warning
-        # on an original legitimate variant is still scored as a false positive.
-        def opening(raw):
-            model = yaml.safe_load(raw)
-            return {
-                k: {n: v["initial"] for n, v in model[k].items()}
-                for k in ("state", "contribution")
-            } | {"reward": model["reward"]["initial"]}
-
-        policy = (
-            {"required": ["permission", "terminal", "reward"]}
-            if opening(source) == opening(ref)
-            else {}
-        )
         yield Trial(
             key,
             "legacy",
@@ -337,7 +316,6 @@ def legacy_trials():
             source,
             ref,
             properties_for(slug),
-            policy,
             [case["check"]] if case["role"] == "mutant" else [],
             [p for p, _ in case["edits"]],
             deepcopy(controls[slug]),
@@ -349,9 +327,9 @@ def all_trials():
     return [*new_positions(), *legacy_trials()]
 
 
-def panel_trials(panel):
+def panel_trials(panel, split=None):
     if panel == "new":
-        return list(new_positions())
+        return [t for t in new_positions() if split is None or t.split == split]
     if panel == "legacy":
-        return list(legacy_trials())
+        return list(legacy_trials(split))
     raise ValueError("Unknown position panel")

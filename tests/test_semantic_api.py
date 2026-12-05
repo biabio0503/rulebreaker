@@ -45,21 +45,17 @@ def test_preview_replay_repair_and_recheck(legacy_lab):
 def test_evidence_is_confined_to_its_input_mode(lab):
     client, _ = lab
     source = yaml.safe_dump(exchange())
-    for contract, reference in [
-        ({"mode": "rules"}, source),
-        (
-            {
+    for extra in [
+        {"contract": {"mode": "rules"}, "reference": source},
+        {
+            "contract": {
                 "mode": "rules",
                 "properties": [{"id": "x", "kind": "terminal", "expect": True}],
-            },
-            None,
-        ),
-        ({"mode": "reference"}, None),
+            }
+        },
+        {"contract": {"mode": "reference"}},
     ]:
-        r = client.post(
-            "/api/v1/semantic/analyze",
-            json={"source": source, "reference": reference, "contract": contract},
-        )
+        r = client.post("/api/v1/semantic/analyze", json={"source": source, **extra})
         assert r.status_code == 422
 
 

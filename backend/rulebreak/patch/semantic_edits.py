@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from collections import Counter
 from collections.abc import Iterator
-from typing import Any
 
 from rulebreak.dsl.compiler import Compiled
 from rulebreak.dsl.expressions import BOOL, Expr, Scalar
@@ -18,7 +17,6 @@ from rulebreak.verify.semantic_types import (
 )
 
 from .board import _edits, _formula
-from .compared import _reference_edits
 from .mutations import Edit
 from .semantic_invariants import invariant_edits
 from .semantic_outcomes import outcome_edits
@@ -360,14 +358,7 @@ def semantic_edits(
     base: Compiled,
     request: SemanticRequest,
     witness: SemanticWitness,
-    reference: dict[str, Any] | None,
 ) -> Iterator[Edit]:
-    if reference:
-        yield from _reference_edits(
-            base.model.model_dump(by_alias=True, exclude_none=True),
-            reference,
-        )
-        return
     engine = Engine(base)
     word = tuple(
         Move(m.actor, m.action, tuple(m.params.items())) for m in witness.moves

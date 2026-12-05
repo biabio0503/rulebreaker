@@ -3,7 +3,7 @@
 from copy import deepcopy
 from itertools import combinations
 
-from reference_score import key
+from evaluation_common import key
 
 
 def defaults(model):

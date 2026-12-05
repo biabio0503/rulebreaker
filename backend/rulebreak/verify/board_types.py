@@ -27,14 +27,6 @@ class BoardBounds(Record):
     seconds: float = Field(default=10.0, gt=0, le=60, allow_inf_nan=False)
 
 
-class Alignment(Record):
-    """Explicit reference-to-candidate identifier correspondence."""
-
-    actions: dict[Name, Name] = Field(default_factory=dict, max_length=32)
-    actors: dict[Name, Name] = Field(default_factory=dict, max_length=4)
-    fields: dict[Name, Name] = Field(default_factory=dict, max_length=96)
-
-
 class BoardProperty(Record):
     id: Name
     kind: Literal["invariant", "permission", "transition", "terminal", "response"]
@@ -69,9 +61,8 @@ class BoardProperty(Record):
 
 
 class BoardRequest(Record):
-    mode: Literal["reference", "intent"]
+    mode: Literal["intent"]
     bounds: BoardBounds = Field(default_factory=BoardBounds)
-    alignment: Alignment = Field(default_factory=Alignment)
     properties: list[BoardProperty] = Field(default_factory=list, max_length=64)
 
 
@@ -86,7 +77,7 @@ class BoardMove(Record):
 
 
 class Location(Record):
-    side: Literal["candidate", "reference", "intent"]
+    side: Literal["candidate", "intent"]
     path: list[str | int]
     line: int | None = None
     column: int | None = None
@@ -112,7 +103,6 @@ class Witness(Record):
     field: str | None = None
     actor: Name
     moves: list[BoardMove] = Field(default_factory=list, max_length=16)
-    reference_moves: list[BoardMove] = Field(default_factory=list, max_length=16)
     expected: Scalar
     actual: Scalar
     locations: list[Location]
@@ -120,11 +110,10 @@ class Witness(Record):
 
 
 class BoardResult(Record):
-    mode: Literal["reference", "intent"]
+    mode: Literal["intent"]
     status: Status
     reason: str
     candidate_hash: str
-    reference_hash: str | None
     bounds: BoardBounds
     states: int
     transitions: int
@@ -135,10 +124,9 @@ class BoardResult(Record):
 @dataclass(frozen=True, slots=True)
 class Choice:
     candidate: Move
-    reference: Move | None = None
 
 
-World = tuple[State, State | None, tuple[int, ...]]
+World = tuple[State, tuple[int, ...]]
 
 
 def precise(value: Scalar) -> tuple[str, Scalar]:
@@ -150,9 +138,7 @@ def move_key(move: Move) -> tuple[str, str, tuple[tuple[str, tuple[str, Scalar]]
     return move.actor, move.action, tuple((k, precise(v)) for k, v in move.params)
 
 
-def location(
-    compiled: Compiled, side: Literal["candidate", "reference"], path: Path
-) -> Location:
+def location(compiled: Compiled, side: Literal["candidate"], path: Path) -> Location:
     span = compiled.spans.get(path)
     return Location(
         side=side,
@@ -164,7 +150,7 @@ def location(
 
 def rule_locations(
     engine: Engine,
-    side: Literal["candidate", "reference"],
+    side: Literal["candidate"],
     step: Step | None,
     kind: Kind,
     field: str | None,

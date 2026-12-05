@@ -4,13 +4,13 @@
 
 RuleBreak는 보드게임 설계자가 직접 작성한 규칙을 실행하고, 예상과 다른 수가 왜 가능했는지 조사하는 **오프라인 규칙 디버깅 IDE**다. 설치 후에는 로컬 브라우저와 백엔드에서 규칙 작성, 시뮬레이션, 분석과 반례 재생을 진행한다. 같은 판본의 규칙서·원인 위치·보고서를 함께 확인할 수 있다.
 
-공개 C 모드에서 명시한 의무 위반으로 등록 결함을 탐지한 사례는 **38/107**, 정상 사례 오탐은 **0/55**였다. 별도로 자동 상태 관측까지 재생해 등록 결함의 결과를 확인한 사례는 **99/107**이고, 그중 개발 분할 밖에서는 **37/43**이었다. 정상 사례 55개 중 27개에서도 추가 차이가 관찰됐다. 기존 V2 성능 게이트는 미달했고, 봉인된 신규 게임 3종의 일반화 성능은 미측정이다. 공개 집중 모드의 실행 시간 P95는 수정 전 253.0ms에서 수정 후 298.5ms로 늘었다. [공식 채점과 실행 비용](docs/optimization/C_STATE_DEADLINE.md) · [관측의 판정 기준](docs/optimization/C_STATE_OBSERVATIONS.md) · [기존 게이트 평가](docs/optimization/FINAL_EVALUATION.md)
+A 모드는 현재 규칙의 선언과 실행 의미에서 확인할 수 있는 허점을 찾는다. B 모드는 별도로 명시한 설계 의도를 검사한다. 두 모드에서 반례의 발생 조건과 원인 규칙을 확인하고 행동열을 재생할 수 있다. [공개 기준선](docs/optimization/2026-12-05/BASELINE.md)
 
 Rule Studio의 빈 폼에서 소유자·대상·차례·행동 제한을 정하고, 저장한 판본을 Simulator에서 실행할 수 있다. YAML 가져오기와 폼 편집, 규칙서 미리보기, 지원하는 상태 자료형과 한계는 작성 가이드에 예시와 함께 설명한다. [규칙 작성 가이드](docs/rule-modeling.md)
 
 ## 설치 및 실행
 
-소스 ZIP을 풀거나 [제출 브랜치](https://github.com/biabio0503/rulebreaker/tree/submission/c-state-final)를 복제한 뒤, `pyproject.toml`이 있는 폴더에서 시작한다. Python 3.11과 Node.js 24, npm이 필요하다. 아래는 macOS 또는 Linux용 명령이다. 이미 uv가 있다면 처음 두 줄을 건너뛰고 `.bootstrap/bin/uv` 대신 `uv`를 사용할 수 있다.
+A/B 기준선 브랜치의 소스를 받은 뒤, `pyproject.toml`이 있는 폴더에서 시작한다. Python 3.11과 Node.js 24, npm이 필요하다. 아래는 macOS 또는 Linux용 명령이다. 이미 uv가 있다면 처음 두 줄을 건너뛰고 `.bootstrap/bin/uv` 대신 `uv`를 사용할 수 있다.
 
 ```sh
 python3.11 -m venv .bootstrap
@@ -43,16 +43,8 @@ npm run dev --prefix frontend
 |---|---|
 | 규칙 자체의 조건을 위반하는 행동이 있는가? | 규칙 단독 A. 현재 모델의 명시적 의무와 불변식을 검사한다. |
 | 별도로 정한 게임 설계 의도가 지켜지는가? | 설계 의도 B. 근거와 검증 조건을 입력한다. |
-| 특정 판본과 지정한 동작이 같은가? | 정상 기준 C. 기준 YAML과 비교할 관측, 허용 차이를 입력한다. |
 
-탐색이 끝난 이유와 범위를 결과에서 확인한다. 제한에 도달하면 더 깊은 상태의 위반은 미확인이다. 후속 탐지 성능 평가에는 이전의 실제 게임·입력 모드별 결과와 원래 분모를 사용한다. [예제의 시작 위치와 공식 자료](examples/README.md) · [규칙 작성 가이드](docs/rule-modeling.md) · [공개 평가와 한계](benchmarks/v2/results/structured-integrated-7e1d7d3/README.md)
-
-## C 모드 예제 · 모노폴리의 주택 매도
-
-1. Dashboard에서 **새 프로젝트**를 만들고 Studio의 **YAML** 편집기에 후보 판본의 내용을 붙여 넣는다. [후보 YAML](benchmarks/mutations/8197f37c2d85ede0.yaml)
-2. **규칙 검증 V2**를 펼쳐 **정상 기준과 판본 정책**을 선택하고 **비교할 판본의 YAML**에 정상 판본을 붙여 넣는다. **일치 필수 항목**에 `permission, terminal, reward`를 입력하고 **추가 상태 관찰**은 **관련 상태 자동 관찰**로 둔다. [정상 YAML](benchmarks/games/monopoly/model.yaml)
-3. **탐색 자원 한도**에서 **최대 전이 수**를 `1000000`으로 설정하고 **현재 규칙 검사**를 누른다. **확정 결함**에 표시된 `permission`은 명시한 행동 허용 조건이 두 판본에서 달랐다는 뜻이다. **행동열 다시 재생**을 누르면 **규칙에서 반례 재생 확인**이 표시된다.
-4. **추가로 관찰된 상태 차이**에서 `indiana · 2수 · sell_indiana · kentucky = 4`를 선택하고 **두 판본에서 관찰 수순 재생**을 누른다. 켄터키에 지은 다음 인디애나 주택을 팔면 후보판은 매도를 허용해 3채에서 2채가 되고, 정상판은 거부해 3채를 유지한다. 이 항목은 공식 경고와 별도로 재생한 상태 변화다. [화면](docs/evidence/c-observations/example/monopoly.png) · [두 판본의 재생값](docs/evidence/c-observations/example/monopoly-ui.json) · [Studio 보고서](docs/evidence/c-observations/example/monopoly.md)
+탐색이 끝난 이유와 범위를 결과에서 확인한다. 제한에 도달하면 더 깊은 상태의 위반은 미확인이다. 후속 탐지 성능 평가에는 이전의 실제 게임·입력 모드별 결과와 원래 분모를 사용한다. [예제의 시작 위치와 공식 자료](examples/README.md) · [규칙 작성 가이드](docs/rule-modeling.md) · [공개 평가와 한계](docs/optimization/2026-12-05/BASELINE.md)
 
 ## 구성과 테스트
 
@@ -78,22 +70,10 @@ npx playwright test
 
 OpenAPI 계약을 수정한 경우 `frontend`에서 `npm run api:generate`를 실행해 생성물을 갱신한다. 벤치마크와 커밋 파일 검사는 Git 이력을 사용한다. Git으로 복제한 사본의 루트에서 `.venv/bin/python scripts/benchmark.py` 및 `.venv/bin/python scripts/audit_tree.py`를 실행한다. 이 벤치마크는 보존된 보상 예제 3개의 고정 계약을 다섯 번씩 재실행한다. 실제 보드게임 국면의 독립 검사는 [보드게임 검사 기록](docs/audit/BOARDGAME_TEST_REPORT.md)에 있다.
 
-공개 예측·채점 668건을 다시 검사하려면 Git 복제본의 루트에서 아래 명령을 실행한다. 소스 ZIP에서는 Studio와 예제를 그대로 실행할 수 있다. Git 이력이 필요한 개발자 검사는 커밋 파일 감사, Git 판본을 지정하는 벤치마크 및 아래 대조 절차다.
+공개 벤치마크는 Git 사본에서 새 결과 디렉터리를 지정해 실행한다. 기존 150개와 교체 전 32개를 포함한 V1, 기존 교차 입력과 공개 신규 입력을 포함한 V2 A·B를 합쳐 506회다. [평가 계약](BENCHMARK_V2.md) · [실행 환경 및 결과](docs/optimization/2026-12-05/BASELINE.md)
 
 ```sh
-out=$(mktemp -d)
-PYTHON="$PWD/.venv/bin/python" sh docs/evidence/public-recall/run.sh HEAD "$out/official"
-.venv/bin/python docs/evidence/public-recall/compare.py docs/evidence/c-deadline/fix-official "$out/official" > "$out/comparison.json"
-.venv/bin/python - "$out/comparison.json" <<'PYTHON'
-import json, sys
-with open(sys.argv[1]) as source:
-    result = json.load(source)
-panels = result["panels"].values()
-assert sum(p["rows"] for p in panels) == 668
-assert all(p["identical_non_time_predictions"] == p["identical_non_time_grades"] == p["rows"] for p in panels)
-assert not any(result["changes"].values())
-print("668/668 predictions and 668/668 grades matched")
-PYTHON
+.venv/bin/python scripts/run_public_baseline.py all --out /tmp/rulebreak-public-fresh --revision HEAD --jobs 1
 ```
 
 브라우저 테스트는 별도의 임시 데이터베이스와 8011/4173 포트를 사용한다. CI용 Linux에서는 Chromium 설치 명령에 `--with-deps`를 추가한다.
@@ -104,7 +84,6 @@ PYTHON
 
 직접 구현한 부분에는 규칙 언어의 실행 의미, 유한 상태 탐색, 기여도 비교, 원인 추적과 반례 재생이 있다. 외부 라이브러리의 버전, 출처, 라이선스와 사용 범위는 [의존성 고지](THIRD_PARTY_NOTICES.md)에 있다. RuleBreak가 직접 작성한 코드와 문서, 합성 예제에는 MIT License가 적용된다. 저작권자는 Junsuk Lee(2026)다. 복사·수정·배포할 때 저작권 문구와 허가 고지를 보존한다. 외부 구성 요소는 각각의 원래 조건을 따른다. [MIT 원문](LICENSE) · [구현 및 참고 출처](REFERENCES.md) · [원저작자 고지](LICENSES/)
 
-이 제출판은 제품 수정 `3887749`와 측정 기록 `450668d`를 포함한다. [RuleBreak 제출본](https://github.com/biabio0503/rulebreaker/tree/submission/c-state-final)
 
 상태 키, 다중 행위자 비교, 재현 축소와 계산 비용은 [알고리즘 설명](docs/algorithms.md)에서 확인할 수 있다.
 

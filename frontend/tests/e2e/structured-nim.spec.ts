@@ -194,15 +194,35 @@ test("님 한 더미를 빈 폼에서 작성해 모든 선택을 검사하고 �
   const faulty = await save(page);
   expect(faulty.parent_id).toBe(roundtrip.id);
   await page.getByText("규칙 검증 V2", { exact: true }).click();
-  await page.getByLabel("검증에 사용할 근거").selectOption("reference");
-  await page.getByLabel("비교할 판본의 YAML").fill(original);
-  await page.getByLabel("일치 필수 항목").fill("*");
+  const applyTakeTwoContract = async () => {
+    await page.getByLabel("검증에 사용할 근거").selectOption("intent");
+    await button(page, "설계 의도 YAML 편집").click();
+    await page.getByLabel("독립 설계 의도 YAML").fill(
+      JSON.stringify({
+        properties: [
+          {
+            id: "take_two",
+            kind: "transition",
+            action: "A_take_2",
+            actor: "A",
+            when: "pre_stones >= 2 and not pre_turn",
+            expect: "post_stones == pre_stones - 2",
+            source: "A는 자신의 차례에 돌 두 개를 가져간다.",
+          },
+        ],
+      }),
+    );
+    await button(page, "의도 검증 및 반영").click();
+  };
+  await applyTakeTwoContract();
   await button(page, "현재 규칙 검사").click();
   await expect(
     page.getByText("확정 결함", { exact: true }).first(),
   ).toBeVisible();
   const cause = page
-    .getByRole("button", { name: /actions\.\d+\.effects\.\d+\.value · \d+행/ })
+    .getByRole("button", {
+      name: /candidate · actions\.\d+\.effects\.\d+.* · \d+행/,
+    })
     .first();
   await cause.click();
   await expect(editor).toBeFocused();
@@ -216,9 +236,7 @@ test("님 한 더미를 빈 폼에서 작성해 모든 선택을 검사하고 �
   await verifyNim(page, repaired.id);
   if (!(await button(page, "현재 규칙 검사").isVisible()))
     await page.getByText("규칙 검증 V2", { exact: true }).click();
-  await page.getByLabel("검증에 사용할 근거").selectOption("reference");
-  await page.getByLabel("비교할 판본의 YAML").fill(original);
-  await page.getByLabel("일치 필수 항목").fill("*");
+  await applyTakeTwoContract();
   await button(page, "현재 규칙 검사").click();
   await expect(
     page.getByText("도달 가능한 전체 범위에서 조건 충족"),

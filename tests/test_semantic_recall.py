@@ -1,7 +1,6 @@
 """A concrete follow-on breach can distinguish two traces of the same obligation."""
 
 from rulebreak.verify.semantic_v2 import (
-    SemanticRequest,
     replay_semantic_witness,
     verify_semantic,
 )
@@ -43,40 +42,6 @@ def test_reissued_stock_has_a_distinct_scalar_counterexample():
     ]
     assert all(replay_semantic_witness(model, req(), w) for w in result.findings)
     assert len(verify_semantic(model, req(bounds={"depth": 2})).findings) == 1
-
-
-def test_forbidden_round_trip_and_shortest_difference_survive_in_both_directions():
-    # The shortest mismatch leaves x at 1. The next one restores the initial x.
-    def model(limited):
-        return game(
-            [
-                {
-                    "id": "advance",
-                    "guard": "x < 2",
-                    "effects": [{"set": "x", "value": "x+1"}],
-                },
-                {
-                    "id": "flip",
-                    "guard": False if limited else "x > 0",
-                    "effects": [{"set": "x", "value": "2-x"}],
-                },
-            ],
-            actors=["p"],
-        )
-
-    open_model, closed = model(False), model(True)
-    for a, b in [(open_model, closed), (closed, open_model)]:
-        q = SemanticRequest(
-            mode="reference", reference_policy={"required": ["permission"]}
-        )
-        result = verify_semantic(a, q, reference=b)
-        confirmations = [w for w in result.findings if w.certainty == "CONFIRMED"]
-        assert [[m.action for m in w.moves] for w in confirmations] == [
-            ["advance", "flip"],
-            ["advance", "advance", "flip"],
-        ]
-        assert all(replay_semantic_witness(a, q, w, reference=b) for w in confirmations)
-    assert not verify_semantic(open_model, q, reference=open_model).findings
 
 
 def test_hunt_keeps_first_trace_and_selects_the_independent_field_breach():

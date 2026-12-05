@@ -21,12 +21,11 @@ test.each(Object.entries({ normal, defect, deadlock, cycle, unreachable }))(
   },
 );
 
-test("rejects incompatible versions, side bindings, and invented wire values", () => {
+test("rejects incompatible versions, unknown inputs, and invented wire values", () => {
   expect(validate({ ...normal, format: "rulebreak.analysis-result.v2" })).toBe(
     false,
   );
-  expect(validate({ ...defect, reference: null })).toBe(false);
-  expect(validate({ ...normal, reference: normal.candidate })).toBe(false);
+  expect(validate({ ...normal, unknownField: true })).toBe(false);
   const withoutIntent = structuredClone(deadlock);
   withoutIntent.input.contract.properties = [];
   expect(validate(withoutIntent)).toBe(false);

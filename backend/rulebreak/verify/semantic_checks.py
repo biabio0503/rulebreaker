@@ -94,10 +94,9 @@ class Checks:
         self.c = c
         specs = list(request.properties)
         paths: list[Path] = [("properties", i) for i in range(len(specs))]
-        if request.mode != "reference":
-            for i, prop in enumerate(c.model.obligations):
-                specs.append(prop)
-                paths.append(("obligations", i))
+        for i, prop in enumerate(c.model.obligations):
+            specs.append(prop)
+            paths.append(("obligations", i))
         ids = {prop.id for prop in specs}
 
         def available_id(key: str) -> str:

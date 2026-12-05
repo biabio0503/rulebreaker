@@ -24,22 +24,15 @@ import {
 export function SourceLinks({
   items,
   jump,
-  referenceJump,
 }: {
   items: Location[];
   jump: Jump;
-  referenceJump?: Jump;
 }) {
   if (!items.length) return <span>{unknownValue}</span>;
   return (
     <div className="ex-locations">
       {items.map((l, i) => {
-        const open =
-          l.side === "candidate"
-            ? jump
-            : l.side === "reference"
-              ? referenceJump
-              : undefined;
+        const open = l.side === "candidate" ? jump : undefined;
         return open && l.line != null ? (
           <button key={i} onClick={() => open(l.line!, l.column ?? 1, l.path)}>
             {locText(l)}
@@ -64,7 +57,6 @@ function FrameView({
   move,
   step,
   jump,
-  referenceJump,
   selectRule,
 }: {
   model?: RuleModel;
@@ -72,7 +64,6 @@ function FrameView({
   move?: Move;
   step?: StepEvidence;
   jump: Jump;
-  referenceJump?: Jump;
   selectRule?: (rule: string) => void;
 }) {
   return (
@@ -148,11 +139,7 @@ function FrameView({
         </table>
       )}
       {!!step?.locations?.length && (
-        <SourceLinks
-          items={step.locations}
-          jump={jump}
-          referenceJump={referenceJump}
-        />
+        <SourceLinks items={step.locations} jump={jump} />
       )}
     </div>
   );
@@ -163,7 +150,6 @@ export function TracePlayer({
   index,
   w,
   jump,
-  referenceJump,
   selectRule,
 }: {
   model: RuleModel;
@@ -171,7 +157,6 @@ export function TracePlayer({
   index: number;
   w: Witness;
   jump: Jump;
-  referenceJump?: Jump;
   selectRule: (rule: string) => void;
 }) {
   const moves = w.moves ?? [],
@@ -179,8 +164,7 @@ export function TracePlayer({
   const [n, setN] = useState(0),
     [playing, setPlaying] = useState(false);
   const observed = observation(w, detailFor(e, index)),
-    candidate = stepsFor(e, index, "candidate"),
-    reference = stepsFor(e, index, "reference");
+    candidate = stepsFor(e, index);
   const stopAt = (n: number) => {
     setPlaying(false);
     setN(n);
@@ -270,25 +254,8 @@ export function TracePlayer({
           move={moves[n - 1]}
           step={candidate?.[n - 1]}
           jump={jump}
-          referenceJump={referenceJump}
           selectRule={selectRule}
         />
-      )}
-      {e.analysis.mode === "reference" && (
-        <details>
-          <summary>기준 모델의 같은 단계</summary>
-          {n === 0 ? (
-            <Initial views={w.reference_initial ?? e.reference?.initial} />
-          ) : (
-            <FrameView
-              frame={w.reference_trace?.[n - 1]}
-              move={w.reference_moves?.[n - 1]}
-              step={reference?.[n - 1]}
-              jump={jump}
-              referenceJump={referenceJump}
-            />
-          )}
-        </details>
       )}
     </section>
   );

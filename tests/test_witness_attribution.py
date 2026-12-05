@@ -1,20 +1,17 @@
 """Attribution must explain the observed word, with no access to its edit history."""
 
 from rulebreak.verify.board_types import BoardMove
-from rulebreak.verify.semantic_types import SemanticRequest
 from rulebreak.verify.semantic_v2 import (
-    replay_semantic_witness,
     semantic_trace_findings,
 )
 from test_semantic_v2 import game, req
 
 
-def inspect(candidate, request, actions, reference=None):
+def inspect(candidate, request, actions):
     return semantic_trace_findings(
         candidate,
         request,
         [BoardMove(actor="first", action=name) for name in actions],
-        reference=reference,
     )[0]
 
 
@@ -22,93 +19,8 @@ def switches(*names):
     return {k: {"type": "bool", "scope": "shared", "initial": False} for k in names}
 
 
-def compare(*keys):
-    return SemanticRequest(mode="reference", reference_policy={"required": list(keys)})
-
-
 def paths(groups):
     return [[loc.path for loc in group] for group in groups]
-
-
-def test_permission_difference_restored_by_prior_writer_only():
-    def board(flip):
-        return game(
-            [
-                {
-                    "id": "issue",
-                    "effects": [
-                        {"set": "ticket", "value": flip},
-                        {"set": "paint", "value": flip},
-                    ],
-                },
-                {"id": "copy", "effects": [{"set": "ready", "value": "ticket"}]},
-                {"id": "pass_gate", "guard": "ready", "effects": []},
-            ],
-            switches("ticket", "paint", "ready"),
-        )
-
-    candidate, reference = board(True), board(False)
-    request = compare("permission")
-    w = inspect(candidate, request, ["issue", "copy", "pass_gate"], reference)
-    path = ["actions", 0, "effects", 0, "value"]
-    assert w.kind == "permission" and w.first_violation_step == 3
-    assert paths([w.causes]) == paths(w.counterfactual_causes) == [[path]]
-    assert list(candidate.spans[tuple(path)]) == [w.causes[0].line, w.causes[0].column]
-    assert replay_semantic_witness(candidate, request, w, reference=reference)
-
-
-def test_compound_and_alternative_minimal_restorations():
-    def board(flip, guard):
-        return game(
-            [
-                {
-                    "id": "issue",
-                    "effects": [
-                        {"set": "a", "value": flip},
-                        {"set": "b", "value": flip},
-                    ],
-                },
-                {"id": "check", "guard": guard, "effects": []},
-            ],
-            switches("a", "b"),
-        )
-
-    a, b = (["actions", 0, "effects", i, "value"] for i in (0, 1))
-    for guard, groups in (("a or b", [[a, b]]), ("a and b", [[a], [b]])):
-        w = inspect(
-            board(True, guard),
-            compare("permission"),
-            ["issue", "check"],
-            board(False, guard),
-        )
-        assert paths(w.counterfactual_causes) == groups
-
-
-def test_rejected_prefix_cannot_prove_an_endpoint_restoration():
-    def board(flip):
-        return game(
-            [
-                {"id": "first_move", "effects": [{"set": "flag", "value": flip}]},
-                {
-                    "id": "second_move",
-                    "guard": "flag" if flip else True,
-                    "effects": [{"set": "x", "value": flip}],
-                },
-            ],
-            switches("flag", "x"),
-        )
-
-    w = next(
-        w
-        for w in semantic_trace_findings(
-            board(True),
-            compare("state.x"),
-            [BoardMove(actor="first", action=k) for k in ("first_move", "second_move")],
-            reference=board(False),
-        )
-        if w.property_id == "state.x"
-    )
-    assert paths(w.counterfactual_causes) == [[["actions", 1, "effects", 0, "value"]]]
 
 
 def test_unconditional_domain_exclusion_points_to_unchanged_writer():
@@ -134,7 +46,6 @@ def test_unconditional_domain_exclusion_points_to_unchanged_writer():
     )
     w = inspect(model, q, ["issue"])
     assert paths([w.causes]) == [[["actions", 0, "effects", 1, "value"]]]
-    assert not w.counterfactual_causes
 
 
 def test_first_violation_can_precede_final_move_of_transition_word():
@@ -222,19 +133,6 @@ def test_later_attempt_inherits_value_through_an_unrelated_move():
     assert ["actions", 1, "effects"] in [s.path for s in w.causes]
 
 
-def test_absent_guard_is_not_located_at_document_root():
-    candidate = game([{"id": "push", "effects": []}])
-    reference = game([{"id": "push", "guard": False, "effects": []}])
-    w = inspect(candidate, compare("permission"), ["push"], reference)
-    assert w.causes[0].path == ["actions", 0]
-    assert all(
-        loc.line is None
-        or (candidate if loc.side == "candidate" else reference).spans[tuple(loc.path)]
-        == (loc.line, loc.column)
-        for loc in w.locations + w.causes
-    )
-
-
 def test_only_one_companion_write_can_reverse_the_observed_sum():
     model = game(
         [
@@ -257,7 +155,6 @@ def test_only_one_companion_write_can_reverse_the_observed_sum():
             ["take"],
         )
         assert [s.path for s in w.causes] == expected
-        assert not w.counterfactual_causes
 
 
 def test_unfired_effect_would_have_satisfied_applicable_duty():
@@ -282,7 +179,6 @@ def test_unfired_effect_would_have_satisfied_applicable_duty():
         ["issue"],
     )
     assert [s.path for s in w.causes] == [["actions", 0, "effects", 1, "if"]]
-    assert not w.counterfactual_causes
 
 
 def test_denied_guard_links_state_supplier_without_claiming_edited_writer():
@@ -307,7 +203,6 @@ def test_denied_guard_links_state_supplier_without_claiming_edited_writer():
     assert ["actions", 0, "effects", 0, "value"] in [p.path for p in w.locations]
     assert ["actions", 0, "effects", 1, "value"] not in [p.path for p in w.locations]
     assert [s.path for s in w.causes] == [["actions", 1, "guard"]]
-    assert not w.counterfactual_causes
 
 
 def test_balance_excludes_simultaneous_writes_with_zero_weight():
@@ -335,4 +230,3 @@ def test_balance_excludes_simultaneous_writes_with_zero_weight():
     )
     w = inspect(model, q, ["raise"])
     assert [s.path for s in w.causes] == [["actions", 0, "effects", 0, "value"]]
-    assert not w.counterfactual_causes

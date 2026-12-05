@@ -168,36 +168,6 @@ test("폼에서 순서·이행·차례·대상을 작성하고 편집본의 무�
   expect(JSON.parse(await readFile(path, "utf8"))).toEqual(packet);
 });
 
-test("판본별 이름 대응을 적용해 양쪽에서 서로 다른 행동과 주체를 재생한다", async ({
-  page,
-}) => {
-  const candidate: RuleModel = parse(inputs.transition!.source);
-  const ref: RuleModel = structuredClone(candidate);
-  ref.actors = ["player"];
-  ref.actions[0]!.id = "start";
-  ref.actions[1]!.effects[1] = { set: "pieces", value: 1, if: true };
-  await openGame(page, stringify(candidate));
-  await page.getByText("규칙 검증 V2", { exact: true }).click();
-  await page.getByLabel("검증에 사용할 근거").selectOption("reference");
-  await page.getByLabel("비교할 판본의 YAML").fill(stringify(ref));
-  await page.getByLabel("일치 필수 항목").fill("state.pieces");
-  await page.getByText("판본 간 식별자 대응", { exact: true }).click();
-  await page
-    .getByLabel("기준 이름과 현재 이름의 대응 (JSON)")
-    .fill('{"actors":{"player":"east"},"actions":{"start":"prepare"}}');
-  const packet = await analyze(page);
-  expect(packet.analysis.findings![0]!.certainty).toBe("CONFIRMED");
-  await page.getByLabel("재생할 단계").selectOption("1");
-  await page.getByText("기준 모델의 같은 단계", { exact: true }).click();
-  const replay = page.getByRole("region", { name: "반례 단계별 재생" });
-  await expect(replay).toContainText("east / prepare");
-  await expect(replay).toContainText("player / start");
-  await button(page, "행동열 다시 재생").click();
-  await expect(
-    page.getByRole("status").filter({ hasText: "반례 재생 확인" }),
-  ).toBeVisible();
-});
-
 test("초기 위반과 롤백된 효과를 실제 독립 의도 분석에서 구분한다", async ({
   page,
 }) => {

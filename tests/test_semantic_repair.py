@@ -38,28 +38,6 @@ def test_conservation_patches_the_missing_credit_without_disabling_trade():
     assert best.verification == "NEEDS_PROTECTION_EVIDENCE"
 
 
-def test_reference_exception_survives_a_separate_required_fix():
-    clean = exchange()
-    clean["actions"][0]["effects"].append({"set": "right", "value": "right + 1"})
-    clean["state"]["marker"] = {"type": "bool", "initial": False}
-    ref = compile_model(yaml.safe_dump(clean))
-    clean["actions"][0]["effects"][1]["value"] = "right + 2"
-    clean["state"]["marker"]["initial"] = True
-    base = compile_model(yaml.safe_dump(clean))
-    req = SemanticRequest.model_validate(
-        {
-            "mode": "reference",
-            "reference_policy": {"required": ["*"], "allowed": ["state.marker"]},
-        }
-    )
-    answer = repair_semantic(base, req, reference=ref)
-    assert answer.candidates
-    for proposal in answer.candidates:
-        fixed = compile_model(proposal.source)
-        assert fixed.model.state["marker"].initial is True
-        assert len(proposal.edits) == 1
-
-
 def test_uncertain_or_depth_limited_checks_cannot_certify_a_repair():
     base = compile_model(yaml.safe_dump(exchange()))
     inferred = SemanticRequest.model_validate(
@@ -306,57 +284,6 @@ def test_normative_permission_and_exact_outcomes_can_protect_a_restored_choice()
         assert e.terminal(step.after, "p")
     partial = repair_semantic(model, req(effect))
     assert not any(p.verification == "PROVEN" for p in partial.candidates)
-
-
-def test_reference_can_restore_the_winner_while_preserving_an_edition_marker():
-    from copy import deepcopy
-
-    from test_game_setup_outcomes import build, race
-
-    reference = race()
-    reference["state"]["marker"] = {"type": "bool", "initial": False}
-    candidate = deepcopy(reference)
-    candidate["state"]["marker"]["initial"] = True
-    candidate["outcomes"][0]["result"] = "loss"
-    req = SemanticRequest.model_validate(
-        {
-            "mode": "reference",
-            "reference_policy": {"required": ["*"], "allowed": ["state.marker"]},
-        }
-    )
-    result = repair_semantic(build(candidate), req, reference=build(reference))
-    assert result.status == "CANDIDATES"
-    patch = result.candidates[0]
-    assert [edit.path for edit in patch.edits] == [("outcomes", 0, "result")]
-    e = Engine(compile_model(patch.source))
-    after = e.step(e.initial, Move("south", "advance")).after
-    assert e.outcome(after, "south") == "win" and e.outcome(after, "north") == "loss"
-    assert e.snapshot(after, "south")["state"]["marker"] is True
-
-
-def test_reference_can_restore_asymmetric_start_and_preserve_sibling_override():
-    from copy import deepcopy
-
-    from test_game_setup_outcomes import build, race
-
-    reference = race()
-    candidate = deepcopy(reference)
-    candidate["setup"]["south"]["reward"] = 4
-    candidate["setup"]["south"]["contribution"]["work"] = 2
-    req = SemanticRequest.model_validate(
-        {
-            "mode": "reference",
-            "reference_policy": {"required": ["*"], "allowed": ["contribution.work"]},
-        }
-    )
-    result = repair_semantic(build(candidate), req, reference=build(reference))
-    assert result.status == "CANDIDATES"
-    patch = result.candidates[0]
-    assert [e.path for e in patch.edits] == [("setup", "south", "reward")]
-    e = Engine(compile_model(patch.source))
-    assert e.snapshot(e.initial, "south")["reward"] == 2
-    assert e.snapshot(e.initial, "south")["contribution"]["work"] == 2
-    assert e.snapshot(e.initial, "north")["reward"] == 0
 
 
 def test_affirmed_permission_rechecks_original_choice_effects_with_only_admission_changed():

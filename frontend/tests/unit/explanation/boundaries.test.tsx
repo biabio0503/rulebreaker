@@ -26,40 +26,9 @@ import unreachable from "../../../../docs/parallel/fixtures/unreachable.json";
 function read(raw: unknown): Evidence {
   return structuredClone(raw) as Evidence;
 }
-test("shows partial state observations independently when no item was retained", () => {
-  const evidence = read(normal);
-  evidence.analysis.state_observation_limits = [
-    "timeout",
-    "retention_limit",
-    "report_limit",
-    "site_limit",
-  ];
-  evidence.analysis.state_observations = [];
-  const model: RuleModel = parse(evidence.input.source);
-  const html = renderToStaticMarkup(
-    <AnalysisResults
-      model={model}
-      evidence={evidence}
-      jump={() => {}}
-      replay={async () => false}
-    />,
-  );
-  for (const text of [
-    "추가로 관찰된 상태 차이",
-    "관찰 시간 한도",
-    "경로 보관 한도",
-    "보고서 항목 수 한도",
-    "관찰 위치 수 한도",
-  ]) {
-    expect(html).toContain(text);
-    expect(markdown(evidence, model)).toContain(text);
-  }
-  expect(html).toContain("도달 가능한 전체 범위에서 조건 충족");
-  expect(html).not.toContain("두 판본에서 관찰 수순 재생");
-});
 test.each([
   [normal, "도달 가능한 전체 범위에서 조건 충족"],
-  [defect, "state.n"],
+  [defect, "give_once"],
   [cycle, "순환 한 바퀴 2수"],
   [unreachable, "도달 상태 2개"],
   [deadlock, "선택 2개"],
@@ -87,11 +56,13 @@ test("leaves absent targets, null conditions, unconfirmed and future evidence ex
   expect(targetText({ targets: [] })).toBe("대상 없음");
   expect(targetText({})).toBe("확인 불가");
   step.targets![0]!.value = false;
-  expect(stepsFor(e, 0, "candidate")).toBeUndefined();
+  expect(stepsFor(e, 0)).toBeUndefined();
   delete step.targets;
   step.execution!.guard = null;
   step.execution!.effects[0]!.fired = false;
   w.kind = "future_observation";
+  w.condition = null;
+  delete w.first_violation_step;
   w.certainty = "NEEDS_INTENT";
   w.causes = [];
   w.locations = [];
@@ -126,6 +97,7 @@ function sequence() {
   w.trace = [first, last];
   w.causes = [];
   w.locations = [];
+  w.condition = null;
   return { w, model };
 }
 function condition(expect: string): Schemas["SemanticProperty"] {
@@ -216,7 +188,7 @@ test("matches simulator identity, typed parameters, frames and verdicts before b
         allowed: f.allowed,
         reason: f.reason,
         detail: "",
-        ...stepsFor(e, 0, "candidate")![0]!.execution!,
+        ...stepsFor(e, 0)![0]!.execution!,
       },
     ],
   };
@@ -232,6 +204,7 @@ test("matches simulator identity, typed parameters, frames and verdicts before b
 });
 test("uses step zero for a recorded initial violation and preserves missing trace evidence", () => {
   const w: Witness = read(defect).analysis.findings![0]!;
+  delete w.first_violation_step;
   w.trace = [];
   w.moves = [];
   expect(observation(w).step).toBe(0);
@@ -279,6 +252,7 @@ test("graph source positions use the editor's Unicode columns and line endings",
 test("reports endpoint values separately when the first violation was earlier", () => {
   const e = read(defect),
     { w } = sequence();
+  delete w.first_violation_step;
   w.actual = 2;
   w.expected = 0;
   e.analysis.findings = [w];
@@ -293,6 +267,8 @@ test("reports endpoint values separately when the first violation was earlier", 
 
 test("archived traces without a first-violation marker identify only the endpoint", () => {
   const e = read(defect);
+  delete e.analysis.findings![0]!.first_violation_step;
+  delete e.finding_details![0]!.violation_step;
   const html = renderToStaticMarkup(
     <AnalysisResults
       model={parse(e.input.source)}
@@ -303,33 +279,6 @@ test("archived traces without a first-violation marker identify only the endpoin
   );
   expect(html).toContain("종점 관측");
   expect(html).not.toContain("최초 위반 관측");
-});
-
-test("renders minimal counterfactual groups separately from untested candidates", () => {
-  const e = read(defect);
-  const w = e.analysis.findings![0]!;
-  const model = parse(e.input.source);
-  const view = () =>
-    renderToStaticMarkup(
-      <AnalysisResults
-        model={model}
-        evidence={e}
-        jump={() => {}}
-        replay={async () => false}
-      />,
-    );
-  expect(view()).toContain("원인 후보");
-  expect(view()).not.toContain("종점 차이를 해소한 규칙");
-  const other = { ...w.causes![0]!, path: ["terminal"] };
-  w.counterfactual_causes = [
-    [w.causes![0]!, other],
-    [{ ...other, path: ["outcomes"] }],
-  ];
-  expect(view()).toContain("종점 차이를 해소한 규칙");
-  expect(markdown(e)).toMatch(
-    /묶음 1.*actions\.0\.effects\.0\.value.* \+ .*terminal/,
-  );
-  expect(markdown(e)).toMatch(/묶음 2.*outcomes/);
 });
 
 test("excludes a co-written field and its prior writer from a property-specific slice", () => {

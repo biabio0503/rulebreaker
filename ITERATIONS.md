@@ -1,5 +1,13 @@
 # 보드게임 검증 반복 기록
 
+## 2026-12-05 규칙 단독·설계 의도 기준선
+
+[범위 변경](docs/optimization/2026-12-05/SCOPE_REDUCTION.md) · [실행 결과](docs/optimization/2026-12-05/BASELINE.md) · [병목 분석](docs/optimization/2026-12-05/FAILURE_ANALYSIS.md)
+
+## 보존된 이전 제출 및 개발 이력
+
+아래 기록은 당시 제품과 평가 계약에 귀속된다.
+
 ## 0 · 기준 재현
 
 고정 커밋 `1a605c5`에서 독립 실행자는 주평가 150건 및 이전·교체 전 평가 32건을 다시 실행했다. 주평가의 비시간 결과가 이전 기록과 일치했다. Python 260개, Vitest 4개, Chromium 26개가 통과했다. 초기 Chromium 실행은 샌드박스의 로컬 소켓 바인딩 제한으로 실패했고 승인된 실행에서 46.8초에 완료했다. 원본 기획안과 와이어프레임 파일은 현재 저장소에 없으므로 SPEC의 10개 화면 계약과 실제 브라우저를 사용한다. [기준 측정](benchmarks/reports/iteration-baseline.md)

@@ -4,28 +4,26 @@
 
 [최종 보고서](reports/boardgames.md) · [전체 측정표](reports/metrics.md) · [실제 브라우저 검증](reports/ui.md)
 
-## 재현
+## 공개 기준선 재현
 
-저장소 루트에서 프로젝트용 Python 3.11 환경을 먼저 설치한다. 기본 실행은 배포된 입력을 사용한다. `--out`을 생략하면 임시 결과 디렉터리를 만들고 위치를 출력한다.
+저장소 루트의 고정된 Python 환경에서 빈 출력 디렉터리를 지정한다. 실행기는 로컬 커밋의 제품 코드를 복사하고, 익명 입력으로 예측한 뒤 독립 해석기로 채점한다.
 
 ```sh
-benchmarks/run_benchmark --split primary --revision 54dd645 --out /tmp/rulebreak-baseline
-benchmarks/run_benchmark --split primary --revision 0f8309f --out /tmp/rulebreak-current
-benchmarks/run_benchmark --split all --build --out /tmp/rulebreak-all
-.venv/bin/pytest -q tests/regression
+.venv/bin/python scripts/run_public_baseline.py all --revision HEAD --jobs 2 --out /tmp/rulebreak-ab-capture
+.venv/bin/python scripts/summarize_public_baseline.py --out /tmp/rulebreak-ab-capture --metrics /tmp/rulebreak-ab-metrics.json
+.venv/bin/python -m pytest -q benchmarks/v2/test_scoring.py tests/regression
 ```
 
-`--revision`은 로컬 Git 사본에서 지정 커밋의 backend만 임시 디렉터리에 추출한다. Git 이력이 없는 소스 ZIP에서는 해당 옵션을 빼고 현재 구현을 실행한다. 별도 네트워크 접속이나 모델 가중치는 필요하지 않다. 입력 작성자가 정답을 수정한 경우 `--build-only --split all`로 모든 독립 재현 검사를 다시 실행한다.
+| 공개 분할 | V1 | V2 A | V2 B |
+|---|---:|---:|---:|
+| 개발 | 90 | 97 | 97 |
+| 검증 | 30 | 35 | 35 |
+| 과거 최종 | 30 | 30 | 30 |
+| 교체 전 공개 최종 | 30 | 0 | 0 |
+| 교체 전 공개 검증 | 2 | 0 | 0 |
+| 합계 | 182 | 162 | 162 |
 
-| 선택 | 게임 / 사례 | 용도 |
-|---|---|---|
-| `dev` | 6종 / 90건 | 최초 결함 분석, 개선 2회, 표현 변경 검사 |
-| `validation` | 2종 / 30건 | 쿠·러브레터, 편집 형태가 겹친 2건은 새 사례로 교체 |
-| `final` | 새 게임 2종 / 30건 | 엔진 커밋을 고정한 뒤 독립 작성·평가 |
-| `primary` | 10종 / 150건 | 주평가. 개발 60%, 검증 20%, 최종 20% |
-| `first-final` | 2종 / 30건 | 첫 최종 평가의 만칼라·야찌. 유사 변이 발견으로 별도 보존 |
-| `archive-validation` | 2건 | 교체 전 쿠 사례의 원본과 결과 |
-| `all` | 12종 / 182개 사례 ID | 보존한 모든 사례. 이 수치에는 유사 변이도 포함 |
+V2의 162건은 교차 패널 150건과 공개 체스·체커 12건이다. 새 봉인 3종은 별도 관리한다. `results/`, `reports/`, `v2/results/` 및 `v2/authoring/`은 당시 범위에 따른 과거 자료다. 기준선과 단계별 게이트는 [현행 계약](../BENCHMARK_V2.md)과 [결과](../docs/optimization/2026-12-05/BASELINE.md)에 기록한다.
 
 각 주평가 게임에는 고장 10건과 정상 대조군 5건이 있다. 첫 최종 평가를 교체한 이유와 두 평가의 결과는 [보고서](reports/boardgames.md)에 있다. 정상 사례 두 개는 같은 모노폴리 규칙으로 서로 다른 합법 행동의 증인을 검사한다. 파일 수와 서로 다른 규칙 문서 수는 [분할 감사](results/family-audit.json)에서 확인할 수 있다.
 
@@ -62,6 +60,6 @@ benchmarks/run_benchmark --split all --build --out /tmp/rulebreak-all
 
 `report.py`는 `results/{baseline,current}-<split>/`의 저장 결과를 합산한다. 분할별 원시 결과를 교체하려면 먼저 두 커밋에서 같은 분할을 각각 실행해 해당 디렉터리에 저장한다. `results/deadlock-dev`는 첫 번째 개선만 적용한 중간 측정이다. 고정 커밋의 별도 전체 회귀는 저장소 [README](../README.md)의 명령을 따른다.
 
-## 입력 증거에 따른 후속 검증
+## 과거 평가
 
-역사 점수는 기존 채점기와 네 경고 형식을 유지한다. 고정 규칙 단독의 원인 재현은 33/100이며, 깊이 8에서 해당 경고로 채점 가능한 최대치는 37/100이다. 불변식·허용 경계 수정과 정상 기준을 공급한 수정은 제공 정보가 달라 각각 독립 채점한다. [전체 목표](../GOAL.md) · [반복별 실행 및 지표](../ITERATIONS.md) · [고정 상한](reports/historical-ceiling.md) · [새 최종 평가 봉인](reports/heldout-protocol.md)
+분할과 집계 기준이 바뀐 과거 보고서는 당시 분모 및 채점기와 함께 해석한다. 판본 비교 전용 실행기와 이전 개발 상태는 보존된 제출 커밋 `f8d8d4e`에서 복구할 수 있다. [V1 평가 이력](reports/boardgames.md) · [당시 상한 분석](reports/historical-ceiling.md)

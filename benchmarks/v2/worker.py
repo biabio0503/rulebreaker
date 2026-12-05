@@ -27,21 +27,18 @@ def main():
     from rulebreak.verify.semantic_v2 import SemanticRequest, verify_semantic
 
     request = SemanticRequest.model_validate(payload["request"])
-    keys = {"candidate", "request"} | (
-        {"reference"} if request.mode == "reference" else set()
-    )
+    keys = {"candidate", "request"}
     if "repair" in payload:
         keys.add("repair")
     if set(payload) != keys:
         raise ValueError("Unexpected worker input")
     model = compile_model(payload["candidate"])
-    ref = compile_model(payload["reference"]) if request.mode == "reference" else None
     if payload.get("repair"):
         from rulebreak.patch.semantic_v2 import repair_semantic
 
-        result = asdict(repair_semantic(model, request, reference=ref))
+        result = asdict(repair_semantic(model, request))
     else:
-        result = verify_semantic(model, request, reference=ref).model_dump(mode="json")
+        result = verify_semantic(model, request).model_dump(mode="json")
     result["elapsed_ms"] = round(1000 * (time.monotonic() - started), 3)
     rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     result["rss_bytes"] = rss if sys.platform == "darwin" else rss * 1024

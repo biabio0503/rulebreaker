@@ -9,13 +9,12 @@ from pathlib import Path
 
 import yaml
 from eligibility import normalized
+from evaluation_common import check_protected, key, locations
 from evidence import evidence, reason, total
 from inputs import payloads
 from oracle import Reference, expression
 from panels import panel_trials
 from prose_score import grade_prose
-from reference_repair_run import check_protected
-from reference_score import key, locations
 from repair_audit import exact_script, proper_subsets
 
 HERE = Path(__file__).resolve().parent
@@ -69,28 +68,6 @@ def observation(trial, w, c, r, mode):
     )
     new = old | post | {"post_" + f: v for f, v in post.items()}
     kind = w["kind"]
-    if mode == "reference":
-        required = trial.policy.get("required", [])
-        observable = w["property_id"]
-        if (
-            observable not in required and "*" not in required
-        ) or observable in trial.policy.get("allowed", []):
-            return None
-        other, ok = r.replay(word)
-        if not typed(w["reference_moves"], word) or not all(ok[:-1]):
-            return None
-        if kind == "permission" and word:
-            return ok[-1], allowed[-1], {"allowed", "action"}
-        if kind == "terminal":
-            return (
-                views(r, other[-1])[actor]["terminal"],
-                views(c, states[-1])[actor]["terminal"],
-                {"terminal"},
-            )
-        if kind in ("state", "contribution", "reward"):
-            f = observable.split(".")[-1]
-            return other[-1][actor][f], post[f], {f}
-        return None
     if mode == "intent":
         p = next(
             (
@@ -259,13 +236,6 @@ def grade_trial(trial, mode, output, repair, eligibility, controls):
         word = w["moves"]
         matches = []
         reproduced = replay(c, word, w["trace"], w["initial"])
-        if mode == "reference":
-            reproduced = reproduced and replay(
-                r,
-                w["reference_moves"],
-                w["reference_trace"],
-                w.get("reference_initial", {}),
-            )
         obs = observation(trial, w, c, r, mode)
         valid = (
             evidence(trial, w, c, r, mode)
@@ -441,11 +411,7 @@ def grade(out, destination=None):
             for lang in ("ko", "en")
         }
     else:
-        trials = [
-            t
-            for t in panel_trials(proof["panel"])
-            if proof.get("split") in (None, t.split)
-        ]
+        trials = [t for t in panel_trials(proof["panel"], proof.get("split"))]
         eligibility = json.loads((HERE / "eligibility.json").read_text())
         controls = {}
         for t in trials:
@@ -453,7 +419,7 @@ def grade(out, destination=None):
                 controls.setdefault(t.game, []).append(t.baseline)
         rows = []
         for t in trials:
-            for mode in ("rules", "intent", "reference"):
+            for mode in ("rules", "intent"):
                 k = t.key + "/" + mode
                 rows.append(
                     grade_trial(
@@ -476,7 +442,7 @@ def grade(out, destination=None):
                     ],
                     proof["repair_requested"],
                 )
-                for mode in ("rules", "intent", "reference")
+                for mode in ("rules", "intent")
             }
             for s in ["all", *splits]
         }

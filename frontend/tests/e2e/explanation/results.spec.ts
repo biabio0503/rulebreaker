@@ -24,41 +24,41 @@ async function open(page: Page, source: string) {
   await page.getByText("규칙 검증 V2", { exact: true }).click();
   return p;
 }
-test("두 판본의 실제 상태·실행 근거·재검증을 대조하고 보고서와 YAML 위치를 연다", async ({
+test("설계 의도 위반의 상태·실행 근거를 재검증하고 보고서와 YAML 위치를 연다", async ({
   page,
 }, info) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const p = await open(page, defect.input.source);
-  await page.getByLabel("검증에 사용할 근거").selectOption("reference");
-  await page.getByLabel("비교할 판본의 YAML").fill(defect.input.reference);
-  await page.getByLabel("일치 필수 항목").fill("state.n");
+  await page.getByLabel("검증에 사용할 근거").selectOption("intent");
+  await button(page, "설계 의도 YAML 편집").click();
+  await page.getByLabel("독립 설계 의도 YAML").fill(
+    JSON.stringify({
+      properties: defect.input.contract.properties,
+    }),
+  );
+  await button(page, "의도 검증 및 반영").click();
   await button(page, "현재 규칙 검사").click();
   const result = page.getByRole("region", { name: "분석 결과" });
-  await expect(result).toContainText("state.n");
+  await expect(result).toContainText("give_once");
   const attribution = result.getByRole("article");
   await expect(
-    attribution.getByRole("heading", { name: "종점 차이를 해소한 규칙" }),
+    attribution.getByRole("heading", { name: "원인 후보" }),
   ).toBeVisible();
   await expect(
-    attribution.locator("ol").first().getByRole("button"),
-  ).toHaveText(/candidate · actions.0.effects.0.value · 36행 12열/);
+    attribution
+      .getByRole("button", { name: /candidate · actions.0.effects.0/ })
+      .first(),
+  ).toBeVisible();
   await button(page, "다음 단계").click();
   await expect(
     page.getByRole("heading", { name: "1수 · 최초 위반 관측" }),
   ).toBeVisible();
-  await expect(result).toContainText("대상 확인 불가");
+  await expect(result).toContainText('recipient = "south"');
   await expect(result.locator("tr.ex-changed").first()).toContainText(
     "state.n",
   );
-  await page.getByText("기준 모델의 같은 단계", { exact: true }).click();
-  await expect(result.locator("table:visible")).toHaveCount(2);
   await expect(button(page, "수별 실행 근거 불러오기")).toHaveCount(0);
-  await expect(
-    result
-      .locator("details[open] code")
-      .filter({ hasText: /^give\.effects\.0$/ }),
-  ).toBeVisible();
   await expect(button(page, "give.effects.0")).toBeVisible();
   await button(page, "give.effects.0").click();
   await expect(page.getByLabel("살펴볼 규칙·변수")).toHaveValue(
@@ -88,27 +88,24 @@ test("두 판본의 실제 상태·실행 근거·재검증을 대조하고 보�
   );
   expect(validate(e), ajv.errorsText(validate.errors)).toBe(true);
   expect(e.finding_details[0].violation_step).toBe(1);
-  expect(
-    e.finding_details[0].reference_steps[0].execution.effects[0],
-  ).toMatchObject({ fired: true, assignment: ["n", 1] });
   expect(e.candidate.revision_id).toBe(p.head_id);
   expect(e.candidate.source_sha256).toBe(defect.candidate.source_sha256);
-  expect(e.reference.source_sha256).toBe(defect.reference.source_sha256);
   expect(
     e.finding_details[0].candidate_steps[0].execution.effects[0],
   ).toMatchObject({ fired: true, assignment: ["n", 2] });
-  expect(e.finding_details[0].candidate_steps[0]).not.toHaveProperty("targets");
+  expect(e.finding_details[0].candidate_steps[0].targets).toEqual([
+    { role: "recipient", parameter: "to", value: "south" },
+  ]);
   const md = await exported("Markdown 보고서 내보내기", "analysis.md");
   for (const text of [
     e.analysis.candidate_hash,
     "give.effects.0",
-    "종점 차이를 해소한 규칙",
+    "원인 후보",
     "state.n",
     "0 → 2",
-    "0 → 1",
   ])
     expect(md).toContain(text);
-  expect(md).not.toContain("recipient =");
+  expect(md).toContain("recipient =");
   await page.getByLabel("그래프 범위").selectOption("related");
   await page
     .getByLabel("선택한 노드의 인접 규칙 그래프")

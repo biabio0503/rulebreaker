@@ -1,16 +1,17 @@
-# Analysis adapter contract
+# 로컬 분석 API
 
-All routes below are under /api/v1. This integration contract drives backend and UI acceptance tests. During development the current OpenAPI document identifies the implemented routes.
+기본 경로는 `/api/v1`이다. `GET /openapi.json`에서 실행 중인 서버의 타입과 제한을 읽을 수 있다.
 
-- Move is {actor,action,params?}, with params a named scalar dictionary. Bounds is {depth,max_states,timeout_s}; defaults 8,50000,10. A run response has id and status. Poll GET /runs/{id} until terminal.
-- POST /simulate {revision_id,moves:[Move]} → {revision_hash,initial,steps,final}. Initial/final are keyed by actor; each snapshot has state, reward, contribution. Step has move, allowed, reason, detail, guard, effects, before, after. Step snapshots show the moving actor. Effect has rule_id, condition, fired, reward_delta, contribution_delta, assignment.
-- POST /runs/hunt {revision_id,bounds?} → 202 job. Job result has status,cutoff,revision_hash,bounds,visited,depth_reached,comparable,missing_baseline,pairs,violations,engine_version. Pair array in rank order: {actor,normal:[Move],alternative:[Move],normal_reward,alternative_reward,gap,ratio,signature}. Violations: {rule_id,moves:[Move]}.
-- GET /runs/{id}/pairs/{index} → {original:{normal:Simulation,alternative:Simulation},minimal:{normal:Simulation,alternative:Simulation},blame:[{rule_id,normal,alternative,delta}],one_minimal,revision_hash}. This is an observed rule attribution. All saved source IDs resolve on the same revision.
-- GET /revisions/{id}/graph → {nodes:[{id,label,kind,line}],edges:[{source,target,kind}],cycles:[[id]],truncated}. Action nodes are action IDs, effect rule nodes use the simulator rule IDs; state/ledger nodes use prefixes. Use the selected trace's fired IDs to highlight nodes.
-- POST /runs/patch {revision_id,hunt_id,max_candidates?} → 202 job. Result has status,cutoff,candidates,frontier; frontier is a list of candidate hashes. Candidate: {sha256,source,edits:[{path,before,after}],edit_cost,residual_gap,failed_goldens,reward_loss,search_status,eligible}. Residual gap may be null. Candidate source can be compared with the saved revision.
-- POST /runs/verify {revision_id,patch_run_id,candidate_hash} → 202 job. Result includes verdict, reasons:[string], bounds, goldens:[{id,passed,reward_loss,actual,expected}], old_pairs:[{index,blocked,gap}], fresh (hunt result), candidate_hash. Bounds and original goldens are inherited from the referenced runs/revision.
-- POST /patches/{candidate_hash}/apply {parent_id,verification_id} → 201 revision. Only a matching stored bounded PASS and current parent are eligible.
-- POST /draft {text} → {candidates:[{id,label,source}],questions:[string],mappings:[{start,end,field}],provider,requires_confirmation}. Offline template drafting never saves. POST /interpretations/compare {left:string,right:string,moves:[Move]} → {comparable,reason,first_divergence (one-based step or null),left:Simulation|null,right:Simulation|null}. Sources are YAML.
-- GET /runs/{id}/report?format=json|md → downloadable JSON object or Markdown text with explicit provenance, scope, status, result and limitations. GET /projects/{id}/runs gives real run history.
+| 엔드포인트 | 입력 및 결과 |
+|---|---|
+| `POST /semantic/analyze` | 단일 YAML과 탐색 계약을 받아 중단 사유, 사용 예산, 발견 및 근거를 반환한다. `rules`는 내장 의무를, `intent`는 별도 설계 조건을 검사한다. |
+| `POST /semantic/intent-file` | 후보 규칙에 대해 별도 의도 YAML의 필드와 검증 조건을 검증한다. |
+| `POST /semantic/result` | 원문·규칙 지문과 수별 설명을 분석 결과와 묶는다. |
+| `POST /semantic/replay` | 같은 입력과 규칙 지문으로 제출된 증인 또는 영수증을 재검증한다. |
+| `POST /simulate` | 저장한 판본에서 지정한 참여자·행동을 실행해 허용·거부, 조건, 효과 및 전후 값을 확인한다. |
+| `POST /runs/hunt` | 동일 모델의 보상·불변식 탐색을 예약한다. `GET /runs/{id}`에서 상태·한도·결과를 읽는다. |
+| `GET /runs/{id}/pairs/{index}` | 해당 모델에서 정상·대안 행동열, 축소 경로와 보상 원인을 재생한다. |
+| `GET /revisions/{id}/graph` | 읽기·쓰기·실행 관계를 저장 판본의 규칙 위치에 연결한다. |
+| `GET /runs/{id}/report` | 저장한 실행의 JSON 또는 Markdown 보고서를 반환한다. |
 
-The JSON export uses RunReport v1 including run_id, project_id, revision_id/hash, result_hash, engine_version/seed, bounds, status/cutoff, execution timestamps/runtime_ms, summary and related runs. An unsupported or unfinished metric is null. Run selection uses stored revision IDs, including runs from earlier project versions. Markdown presents the same evidence with a bounded-scope statement. The model schema is in backend/rulebreak/report/contract.py.
+[결과 패킷](parallel/CONTRACT.md) · [로컬 API와 오류 처리](api-v1.md)

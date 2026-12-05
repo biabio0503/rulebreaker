@@ -178,9 +178,8 @@ def test_interrupted_official_position_is_not_a_proof(lab, bounds, reason):
     assert report["findings"] == []
 
 
-def test_edition_comparison_and_rules_only_have_distinct_evidence(lab):
+def test_rules_only_cannot_infer_the_unstated_challenge_penalty(lab):
     client, _ = lab
-    correct, _ = models("uno", False)
     changed, _ = models("uno", True)
     source = yaml.safe_dump(changed)
     result = post(
@@ -188,58 +187,6 @@ def test_edition_comparison_and_rules_only_have_distinct_evidence(lab):
     )
     # The bundled assertions constrain winner/round/scoring, not failed challenges.
     assert result["search_extent"] == "exhaustive" and not result["findings"]
-
-    packet = post(
-        client,
-        "semantic/result?include_violation_step=true",
-        {
-            "source": source,
-            "reference": yaml.safe_dump(correct),
-            "contract": {"mode": "reference", "reference_policy": {"required": ["*"]}},
-        },
-    )
-    report = packet["analysis"]
-    (witness,) = report["findings"]
-    assert (
-        report["status"],
-        witness["property_id"],
-        witness["expected"],
-        witness["actual"],
-    ) == ("CONFIRMED", "state.b_cards", 7, 5)
-    assert [m["action"] for m in witness["moves"]] == ["wild_blue", "challenge"]
-    assert packet["finding_details"][0]["violation_step"] == 2
-    for prefix, model in (("", changed), ("reference_", correct)):
-        oracle = Reference(model)
-        states, decisions = oracle.replay(witness[prefix + "moves"])
-        assert decisions == [True, True]
-        for i, frame in enumerate(witness[prefix + "trace"]):
-            assert frame["allowed"] == decisions[i]
-            for j, side in enumerate(("before", "after")):
-                assert_snapshot(
-                    frame[side]["table"],
-                    {**actor_view(model, states[i + j]), "terminal": False},
-                )
-
-
-def test_permitted_edition_notation_does_not_change_the_game(lab):
-    model, _ = models("uno", False)
-    model["state"]["notation"] = {"type": "int", "min": 0, "max": 1, "initial": 0}
-    reference = yaml.safe_dump(model)
-    model["state"]["notation"]["initial"] = 1
-    data = {
-        "source": yaml.safe_dump(model),
-        "reference": reference,
-        "contract": {
-            "mode": "reference",
-            "reference_policy": {"required": ["*"], "allowed": ["state.notation"]},
-        },
-    }
-    report = post(lab[0], "semantic/analyze", data)
-    assert (report["status"], report["search_extent"], report["findings"]) == (
-        "PROVEN",
-        "exhaustive",
-        [],
-    )
 
 
 @pytest.mark.parametrize("issue", ["yaml", "reference", "type"])

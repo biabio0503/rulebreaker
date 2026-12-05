@@ -4,7 +4,6 @@ export type Witness = Schemas["SemanticWitness-Output"];
 export type Move = Schemas["BoardMove"];
 export type Frame = Schemas["TraceFrame"];
 export type Views = Frame["before"];
-export type Side = "candidate" | "reference";
 export type Location = Witness["locations"][number];
 export type Jump = (
   line: number,
@@ -22,7 +21,6 @@ export interface FindingDetail {
   finding_id: string;
   evidence_sha256: string;
   candidate_steps?: StepEvidence[];
-  reference_steps?: StepEvidence[] | null;
   violation_step?: number | null;
 }
 interface Subject {
@@ -37,7 +35,6 @@ export interface Evidence {
   input: Schemas["SemanticInput"];
   analysis: Schemas["SemanticReport"];
   candidate?: Subject;
-  reference?: Subject | null;
   finding_details?: FindingDetail[];
 }
 export const unknownValue = "확인 불가";
@@ -46,26 +43,18 @@ export const value = (v: unknown): string =>
 export const findings = (e: Evidence) =>
   e.analysis.findings ?? (e.analysis.witness ? [e.analysis.witness] : []);
 
-export function referenceContext(e: Evidence, index: number) {
-  const inputs = Object.entries(e.analysis.reference_context?.[index] ?? {});
-  if (!inputs.length) return;
-  const steps = inputs.map(
-    ([name, step]) => `${name} (${step ? step + "수 후" : "초기 상태"})`,
-  );
-  return `입력값 차이가 시작된 지점은 ${steps.join(", ")}입니다. 이 반례의 종점 판정에서 이 값을 두 판본 사이에서 함께 교환하자 결과도 서로 바뀌었습니다.`;
-}
 export function detailFor(e: Evidence, index: number) {
   const detail = e.finding_details?.[index];
   return detail && detail.evidence_sha256 === e.analysis.evidence_hashes[index]
     ? detail
     : undefined;
 }
-export function stepsFor(e: Evidence, index: number, side: Side) {
+export function stepsFor(e: Evidence, index: number) {
   const d = detailFor(e, index),
     w = findings(e)[index];
   if (!w || !d) return;
-  const steps = side === "candidate" ? d.candidate_steps : d.reference_steps;
-  const moves = side === "candidate" ? w.moves : w.reference_moves;
+  const steps = d.candidate_steps;
+  const moves = w.moves;
   if (!steps || !moves || steps.length !== moves.length) return;
   if (
     steps.some((step, i) =>
@@ -327,9 +316,9 @@ export function observation(
       w.actor +
       " 관점에서 " +
       w.property_id +
-      (w.basis === "reference" ? "의 기준 판본 값은 " : "의 기대값은 ") +
+      "의 기대값은 " +
       value(w.expected) +
-      (w.basis === "reference" ? ", 분석 판본 값은 " : ", 관측값은 ") +
+      ", 관측값은 " +
       value(w.actual) +
       "입니다." +
       conditionSummary(w),

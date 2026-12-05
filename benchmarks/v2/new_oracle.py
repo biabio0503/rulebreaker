@@ -8,9 +8,9 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))
 from collections import deque
 
 import yaml
+from evaluation_common import key
 from oracle import Reference, expression
 from panels import new_positions
-from reference_score import key
 
 
 def verify():

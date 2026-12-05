@@ -37,7 +37,7 @@ const reasons: Record<string, string> = {
   all_reachable_positions_can_finish: "모든 국면에서 종료 가능",
   replayed_initial_state: "초기 상태에서 확인",
 };
-type Mode = Schemas["BoardInput"]["mode"] | "finish";
+type Mode = Schemas["BoardInput"]["mode"];
 type Prop = Schemas["BoardProperty"];
 type Analysis = Schemas["BoardAnalysis"];
 
@@ -54,17 +54,12 @@ function ReplayFinding({
   const labels: Record<string, string> =
     finding.kind === "response"
       ? { age: "경과한 수", within: "응답 기한", reason: "판정 사유" }
-      : finding.reference_trace
+      : finding.simulation.steps.length
         ? {
-            candidate_reason: "입력 행동 판정",
-            reference_reason: "기준 행동 판정",
+            ["$step_reason" in observed ? "$step_reason" : "step_reason"]:
+              "행동 판정",
           }
-        : finding.simulation.steps.length
-          ? {
-              ["$step_reason" in observed ? "$step_reason" : "step_reason"]:
-                "행동 판정",
-            }
-          : {};
+        : {};
   return (
     <article className="board-finding">
       <h4>
@@ -120,10 +115,10 @@ function ReplayFinding({
             trace={finding.simulation}
             onSelect={setStep}
           />
-          {finding.reference_trace && (
+          {finding.normal_trace && (
             <Timeline
-              title="비교 행동"
-              trace={finding.reference_trace}
+              title="같은 규칙의 정상 행동"
+              trace={finding.normal_trace}
               onSelect={setStep}
             />
           )}
@@ -155,7 +150,7 @@ export default function BoardPanel({
   onJump: (n: number) => void;
 }) {
   const [mode, setMode] = useState<Mode>("rules"),
-    [reference, setReference] = useState(""),
+    [checkFinish, setCheckFinish] = useState(false),
     [props, setProps] = useState<Prop[]>([initialProp()]),
     [depth, setDepth] = useState(8);
   const [busy, setBusy] = useState(false),
@@ -164,14 +159,14 @@ export default function BoardPanel({
     key: string;
     value: Analysis;
   } | null>(null);
+  const finish = mode === "intent" && checkFinish;
   const body = {
     source,
     mode,
-    reference: mode === "reference" ? reference : null,
-    properties: mode === "intent" ? props : [],
+    properties: mode === "intent" && !finish ? props : [],
     bounds: { depth, states: 12000, seconds: 3 },
   };
-  const key = JSON.stringify(body);
+  const key = JSON.stringify([body, finish]);
   const result = ready && analysis?.key === key ? analysis.value : null;
   function change(i: number, next: Partial<Prop>) {
     setProps((old) => old.map((p, n) => (n === i ? { ...p, ...next } : p)));
@@ -182,13 +177,12 @@ export default function BoardPanel({
     try {
       setAnalysis({
         key,
-        value:
-          mode === "finish"
-            ? await one("BoardAnalysis", "/board/finish", {
-                source,
-                bounds: body.bounds,
-              })
-            : await one("BoardAnalysis", "/board/analyze", body),
+        value: finish
+          ? await one("BoardAnalysis", "/board/finish", {
+              source,
+              bounds: body.bounds,
+            })
+          : await one("BoardAnalysis", "/board/analyze", body),
       });
     } catch (e) {
       setError(e);
@@ -209,10 +203,6 @@ export default function BoardPanel({
             >
               <option value="rules">입력 규칙 단독 분석</option>
               <option value="intent">설계 의도 검증</option>
-              <option value="finish">
-                설계 의도 · 모든 국면에서 종료 가능
-              </option>
-              <option value="reference">정상 기준 비교</option>
             </select>
           </label>
           <label>
@@ -226,18 +216,19 @@ export default function BoardPanel({
             />
           </label>
         </div>
-        {mode === "reference" && (
+        {mode === "intent" && (
           <label>
-            정상 기준 YAML
-            <textarea
-              rows={6}
-              value={reference}
-              onChange={(e) => setReference(e.target.value)}
-              spellCheck={false}
-            />
+            검증할 설계 의도
+            <select
+              value={checkFinish ? "finish" : "properties"}
+              onChange={(e) => setCheckFinish(e.target.value === "finish")}
+            >
+              <option value="properties">직접 작성한 조건</option>
+              <option value="finish">모든 국면에서 종료 가능</option>
+            </select>
           </label>
         )}
-        {mode === "intent" && (
+        {mode === "intent" && !finish && (
           <>
             <p>
               행동 결과는 이전 값과 이후 값을 <code>pre_필드명</code>,{" "}
@@ -368,8 +359,7 @@ export default function BoardPanel({
             !Number.isInteger(depth) ||
             depth < 0 ||
             depth > 16 ||
-            (mode === "reference" && !reference.trim()) ||
-            (mode === "intent" && props.some((p) => p.expect === ""))
+            (mode === "intent" && !finish && props.some((p) => p.expect === ""))
           }
           onClick={() => void run()}
         >
@@ -389,7 +379,7 @@ export default function BoardPanel({
                   : "warn"
             }
           >
-            {mode === "finish" && result.status === "PROVEN"
+            {finish && result.status === "PROVEN"
               ? "모든 도달 국면에서 종료 경로 확인"
               : statuses[result.status] || result.status}
           </Badge>

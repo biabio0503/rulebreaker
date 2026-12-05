@@ -1,18 +1,5 @@
 {
   "format": "rulebreak.analysis-result.v1",
-  "producer_commit": "4552b146fd944e83d0410af99a95cc484f9b0795",
-  "input": {
-    "source": "schema_version: 1\nid: token-table\nactors:\n- north\n- south\nstate:\n  n:\n    type: int\n    min: 0\n    max: 2\n    initial: 0\n    scope: shared\nreward:\n  min: 0\n  max: 0\n  initial: 0\ncontribution:\n  plays:\n    min: 0\n    max: 0\n    initial: 0\nnormal_actions: []\nactions:\n- id: mark\n  guard: n == 0\n  effects:\n  - set: n\n    value: 1\ninvariants:\n- n <= 1\n",
-    "contract": {
-      "mode": "rules",
-      "bounds": {
-        "depth": 8,
-        "states": 32,
-        "transitions": 256,
-        "seconds": 5
-      }
-    }
-  },
   "candidate": {
     "model_id": "token-table",
     "source_sha256": "71bd1e7356769e1fe339c035b3612f5f6960fc6bce1ef1d3f28ec6e54d3b8870",
@@ -39,7 +26,6 @@
       }
     }
   },
-  "reference": null,
   "analysis": {
     "mode": "rules",
     "status": "PROVEN",
@@ -52,17 +38,27 @@
       "transitions": 256
     },
     "candidate_hash": "4c6d8d6737a3644f19f4a1f86ebd55b738e2459d1cc829a17769d1105fc1291f",
-    "reference_hash": null,
     "states": 2,
     "transitions": 4,
     "coverage": {
       "invariant_0": 6
     },
     "witness": null,
-    "dependent_observations": {},
     "findings": [],
     "impacts": [],
     "evidence_hashes": []
   },
-  "finding_details": []
+  "finding_details": [],
+  "input": {
+    "source": "schema_version: 1\nid: token-table\nactors:\n- north\n- south\nstate:\n  n:\n    type: int\n    min: 0\n    max: 2\n    initial: 0\n    scope: shared\nreward:\n  min: 0\n  max: 0\n  initial: 0\ncontribution:\n  plays:\n    min: 0\n    max: 0\n    initial: 0\nnormal_actions: []\nactions:\n- id: mark\n  guard: n == 0\n  effects:\n  - set: n\n    value: 1\ninvariants:\n- n <= 1\n",
+    "contract": {
+      "mode": "rules",
+      "bounds": {
+        "depth": 8,
+        "states": 32,
+        "transitions": 256,
+        "seconds": 5
+      }
+    }
+  }
 }

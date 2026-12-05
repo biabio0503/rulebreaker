@@ -11,10 +11,9 @@ from pathlib import Path
 
 import yaml
 from adjudicate import strict_closure
+from evaluation_common import check_protected, frame, key, trace
 from oracle import Reference
 from panels import edited, panel_trials
-from reference_repair_run import check_protected, trace
-from reference_score import frame, key
 
 
 def observe(model, control):

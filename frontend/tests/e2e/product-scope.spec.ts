@@ -13,6 +13,9 @@ test("보드게임을 분석하고 사용자가 직접 고친 규칙을 다시 �
   await button("커넥트 포 · 마지막 네 칸 열기").click();
   await expect(button("자연어 초안")).toHaveCount(0);
   await page.getByText("규칙 검증 V2", { exact: true }).click();
+  await expect(
+    page.getByLabel("검증에 사용할 근거").locator("option"),
+  ).toHaveText(["입력 규칙", "설계 의도"]);
   const check = button("현재 규칙 검사");
   await check.click();
   await expect(

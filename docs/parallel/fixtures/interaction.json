@@ -19,7 +19,6 @@
       }
     }
   },
-  "reference": null,
   "analysis": {
     "mode": "intent",
     "status": "CONFIRMED",
@@ -32,7 +31,6 @@
       "transitions": 100000
     },
     "candidate_hash": "5dfc5cae229f2296dd8f8b377b93a216a24f20dc03cb40021e9341a9cc09cacb",
-    "reference_hash": null,
     "states": 3,
     "transitions": 6,
     "coverage": {
@@ -81,14 +79,13 @@
           }
         }
       ],
-      "reference_moves": [],
       "expected": true,
       "actual": false,
       "observed": {
         "step_reason": "ALLOWED",
         "prerequisites_met": true,
-        "pre_pieces": 0,
-        "post_pieces": 2
+        "post_pieces": 2,
+        "pre_pieces": 0
       },
       "locations": [
         {
@@ -259,7 +256,6 @@
           }
         }
       ],
-      "reference_trace": [],
       "initial": {
         "east": {
           "state": {
@@ -275,11 +271,9 @@
           "terminal": false
         }
       },
-      "reference_initial": {},
       "loop_start": null,
       "certificate": null
     },
-    "dependent_observations": {},
     "findings": [
       {
         "condition": {
@@ -324,14 +318,13 @@
             }
           }
         ],
-        "reference_moves": [],
         "expected": true,
         "actual": false,
         "observed": {
           "step_reason": "ALLOWED",
           "prerequisites_met": true,
-          "pre_pieces": 0,
-          "post_pieces": 2
+          "post_pieces": 2,
+          "pre_pieces": 0
         },
         "locations": [
           {
@@ -502,7 +495,6 @@
             }
           }
         ],
-        "reference_trace": [],
         "initial": {
           "east": {
             "state": {
@@ -518,7 +510,6 @@
             "terminal": false
           }
         },
-        "reference_initial": {},
         "loop_start": null,
         "certificate": null
       }
@@ -530,13 +521,13 @@
       }
     ],
     "evidence_hashes": [
-      "75315ff58586ab847771081aca04a24e1392f307a16e8f516cb43cf3c43fcf98"
+      "596640913e145239c80aa713273b1685ded335b1a9fa27295b157b1ccde81514"
     ]
   },
   "finding_details": [
     {
-      "finding_id": "finding-75315ff58586ab847771081aca04a24e1392f307a16e8f516cb43cf3c43fcf98",
-      "evidence_sha256": "75315ff58586ab847771081aca04a24e1392f307a16e8f516cb43cf3c43fcf98",
+      "finding_id": "finding-596640913e145239c80aa713273b1685ded335b1a9fa27295b157b1ccde81514",
+      "evidence_sha256": "596640913e145239c80aa713273b1685ded335b1a9fa27295b157b1ccde81514",
       "violation_step": 2,
       "candidate_steps": [
         {

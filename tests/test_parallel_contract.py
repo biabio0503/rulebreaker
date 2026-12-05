@@ -27,7 +27,7 @@ def post(client, path, data):
     ("name", "kinds"),
     [
         ("normal", []),
-        ("defect", ["state"]),
+        ("defect", ["transition"]),
         ("deadlock", ["deadlock"]),
         ("cycle", ["closed_cycle"]),
         ("unreachable", ["reachability"]),
@@ -38,7 +38,7 @@ def test_published_evidence_matches_analysis_and_replays(lab, name, kinds):
     packet = fixture(name)
     data, report = packet["input"], packet["analysis"]
     live = post(client, "semantic/analyze", data)
-    for key in ("mode", "bounds", "candidate_hash", "reference_hash", "status"):
+    for key in ("mode", "bounds", "candidate_hash", "status"):
         assert live[key] == report[key]
     # A different traversal may change work counters or add valid witnesses.
     # The old evidence and receipt must still replay on their original input.
@@ -53,7 +53,7 @@ def test_published_evidence_matches_analysis_and_replays(lab, name, kinds):
             for fresh in live["findings"]
         )
     assert report["mode"] == data["contract"]["mode"]
-    assert report["search_extent"] == "exhaustive"
+    assert report["search_extent"] == ("partial" if name == "defect" else "exhaustive")
     assert report["status"] == ("CONFIRMED" if kinds else "PROVEN")
     assert [w["kind"] for w in report["findings"]] == kinds
     assert report["witness"] == next(iter(report["findings"]), None)
@@ -61,24 +61,20 @@ def test_published_evidence_matches_analysis_and_replays(lab, name, kinds):
     assert len({d["finding_id"] for d in details}) == len(details)
     assert len(report["impacts"]) == len(details)
 
-    for side, source_key in (("candidate", "source"), ("reference", "reference")):
-        subject = packet[side]
-        if subject is None:
-            assert data.get(source_key) is None and report[f"{side}_hash"] is None
-            continue
-        source = data[source_key]
-        assert hashlib.sha256(source.encode()).hexdigest() == subject["source_sha256"]
-        engine = Engine(compile_model(source))
-        assert engine.model.id == subject["model_id"]
-        assert engine.compiled.digest == report[f"{side}_hash"]
-        assert subject["initial"] == {
-            a: ActorView(
-                **engine.snapshot(engine.initial, a),
-                terminal=engine.terminal(engine.initial, a),
-                outcome=engine.outcome(engine.initial, a),
-            ).model_dump(mode="json")
-            for a in engine.actors
-        }
+    subject = packet["candidate"]
+    source = data["source"]
+    assert hashlib.sha256(source.encode()).hexdigest() == subject["source_sha256"]
+    engine = Engine(compile_model(source))
+    assert engine.model.id == subject["model_id"]
+    assert engine.compiled.digest == report["candidate_hash"]
+    assert subject["initial"] == {
+        a: ActorView(
+            **engine.snapshot(engine.initial, a),
+            terminal=engine.terminal(engine.initial, a),
+            outcome=engine.outcome(engine.initial, a),
+        ).model_dump(mode="json")
+        for a in engine.actors
+    }
 
     for w, digest, detail in zip(
         report["findings"], report["evidence_hashes"], details, strict=True
@@ -87,7 +83,6 @@ def test_published_evidence_matches_analysis_and_replays(lab, name, kinds):
         replay = {
             **data,
             "candidate_hash": report["candidate_hash"],
-            "reference_hash": report["reference_hash"],
         }
         receipt = {k: w[k] for k in ("kind", "actor", "property_id", "moves")}
         assert post(client, "semantic/replay", {**replay, "witness": w}) == {
@@ -98,14 +93,11 @@ def test_published_evidence_matches_analysis_and_replays(lab, name, kinds):
             "semantic/replay",
             {**replay, "receipt": {**receipt, "sha256": digest}},
         ) == {"matched": True}
-        for side, prefix in (("candidate", ""), ("reference", "reference_")):
-            if packet[side] is None:
-                continue
-            before = packet[side]["initial"]
-            assert w[prefix + "initial"] == before
-            for _, frame in zip(w[prefix + "moves"], w[prefix + "trace"], strict=True):
-                assert frame["before"] == before
-                before = frame["after"]
+        before = packet["candidate"]["initial"]
+        assert w["initial"] == before
+        for _, frame in zip(w["moves"], w["trace"], strict=True):
+            assert frame["before"] == before
+            before = frame["after"]
 
         if name == "deadlock":
             assert w["observed"]["tested_choices"] > 0 and w["certificate"] is None
@@ -123,54 +115,66 @@ def test_published_evidence_matches_analysis_and_replays(lab, name, kinds):
             }
 
 
-def test_extended_sample_uses_actual_simulator_events_for_both_editions(lab):
+def test_archived_rules_only_cycle_receipt_still_replays(lab):
+    packet = fixture("cycle")
+    report = packet["analysis"]
+    witness = report["findings"][0]
+    receipt = {k: witness[k] for k in ("kind", "actor", "property_id", "moves")}
+    # Public cycle.json from submission f8d8d4e before the A/B schema reduction.
+    receipt["sha256"] = (
+        "d37d832042128c9f14524b3aff026efddc2d65c5dc559055d6ed97a1f7e219b9"
+    )
+    replay = {
+        **packet["input"],
+        "candidate_hash": report["candidate_hash"],
+        "receipt": receipt,
+    }
+    assert post(lab[0], "semantic/replay", replay)["matched"]
+
+
+def test_extended_sample_uses_actual_simulator_events(lab):
     client, _ = lab
     packet = fixture("defect")
     w = packet["analysis"]["findings"][0]
     detail = packet["finding_details"][0]
-    for side, source_key, prefix in (
-        ("candidate", "source", ""),
-        ("reference", "reference", "reference_"),
+    project = post(
+        client, "projects", {"name": "sample", "source": packet["input"]["source"]}
+    )
+    moves = w["moves"]
+    sim = post(client, "simulate", {"revision_id": project["head_id"], "moves": moves})
+    assert sim["revision_hash"] == packet["analysis"]["candidate_hash"]
+    for move, step, frame, extra in zip(
+        moves,
+        sim["steps"],
+        w["trace"],
+        detail["candidate_steps"],
+        strict=True,
     ):
-        project = post(
-            client, "projects", {"name": side, "source": packet["input"][source_key]}
+        assert step["move"] == move
+        assert (step["allowed"], step["reason"]) == (
+            frame["allowed"],
+            frame["reason"],
         )
-        moves = w[prefix + "moves"]
-        sim = post(
-            client, "simulate", {"revision_id": project["head_id"], "moves": moves}
-        )
-        assert sim["revision_hash"] == packet["analysis"][side + "_hash"]
-        for move, step, frame, extra in zip(
-            moves,
-            sim["steps"],
-            w[prefix + "trace"],
-            detail[side + "_steps"],
-            strict=True,
-        ):
-            assert step["move"] == move
-            assert (step["allowed"], step["reason"]) == (
-                frame["allowed"],
-                frame["reason"],
-            )
-            assert extra["execution"] == {k: step[k] for k in ("guard", "effects")}
-            # This fixture's author explicitly designates the "to" parameter as recipient.
-            assert extra["targets"] == [
-                {"role": "recipient", "parameter": "to", "value": move["params"]["to"]}
+        assert extra["execution"] == {k: step[k] for k in ("guard", "effects")}
+        # This fixture's author explicitly designates the "to" parameter as recipient.
+        assert extra["targets"] == [
+            {"role": "recipient", "parameter": "to", "value": move["params"]["to"]}
+        ]
+        changes = {}
+        for actor, before in frame["before"].items():
+            after = frame["after"][actor]["state"]
+            fields = [
+                k
+                for k, v in before["state"].items()
+                if (type(v), v) != (type(after[k]), after[k])
             ]
-            changes = {}
-            for actor, before in frame["before"].items():
-                after = frame["after"][actor]["state"]
-                fields = [
-                    k
-                    for k, v in before["state"].items()
-                    if (type(v), v) != (type(after[k]), after[k])
-                ]
-                if fields:
-                    changes[actor] = fields
-            assert extra["changed_state_variables"] == changes
-            assert extra["locations"] == [
-                p for p in w["locations"] if p["side"] == side
-            ]
+            if fields:
+                changes[actor] = fields
+        assert extra["changed_state_variables"] == changes
+        spans = compile_model(packet["input"]["source"]).spans
+        for site in extra["locations"]:
+            assert site["side"] == "candidate"
+            assert (site["line"], site["column"]) == spans[tuple(site["path"])]
 
 
 def test_cutoffs_and_confirmed_findings_are_independent(lab):
@@ -194,7 +198,7 @@ def test_cutoffs_and_confirmed_findings_are_independent(lab):
     assert finding["findings"][0]["certainty"] == "CONFIRMED"
 
 
-def test_live_envelope_uses_both_engines_and_preserves_legacy_receipt(lab):
+def test_live_envelope_reproduces_witness_receipt(lab):
     client, _ = lab
     archived = fixture("defect")
     data = archived["input"]
@@ -205,12 +209,8 @@ def test_live_envelope_uses_both_engines_and_preserves_legacy_receipt(lab):
     )
     d = live["finding_details"][0]
     assert d["violation_step"] == 1
-    for side in ("candidate", "reference"):
-        assert live[side] == archived[side]
-        step = d[side + "_steps"][0]
-        assert "targets" not in step
-        for key in ("execution", "changed_state_variables"):
-            assert step[key] == archived["finding_details"][0][side + "_steps"][0][key]
+    assert live["candidate"] == archived["candidate"]
+    assert d["candidate_steps"] == archived["finding_details"][0]["candidate_steps"]
 
 
 def test_target_bindings_and_exact_emitted_interaction_packet(lab):

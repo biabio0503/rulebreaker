@@ -1,25 +1,5 @@
 {
   "format": "rulebreak.analysis-result.v1",
-  "producer_commit": "4552b146fd944e83d0410af99a95cc484f9b0795",
-  "input": {
-    "source": "schema_version: 1\nid: token-table\nactors:\n- north\n- south\nstate:\n  n:\n    type: int\n    min: 0\n    max: 2\n    initial: 0\n    scope: shared\nreward:\n  min: 0\n  max: 0\n  initial: 0\ncontribution:\n  plays:\n    min: 0\n    max: 0\n    initial: 0\nnormal_actions: []\nactions:\n- id: mark\n  guard: n == 0\n  effects:\n  - set: n\n    value: 1\n",
-    "contract": {
-      "mode": "intent",
-      "properties": [
-        {
-          "id": "goal",
-          "kind": "deadlock",
-          "source": "Table designer's progress requirement"
-        }
-      ],
-      "bounds": {
-        "depth": 8,
-        "states": 32,
-        "transitions": 256,
-        "seconds": 5
-      }
-    }
-  },
   "candidate": {
     "model_id": "token-table",
     "source_sha256": "8ebd49a1e5c95c5f7daf53a51c9a82094f8a390f797ab7ad9a89503f7d121bd8",
@@ -46,7 +26,6 @@
       }
     }
   },
-  "reference": null,
   "analysis": {
     "mode": "intent",
     "status": "CONFIRMED",
@@ -59,7 +38,6 @@
       "transitions": 256
     },
     "candidate_hash": "73dd9d6deb3e95e3adc074e3700568359854c49d185712e82d7e3a1003492237",
-    "reference_hash": null,
     "states": 2,
     "transitions": 4,
     "coverage": {
@@ -97,7 +75,6 @@
           "params": {}
         }
       ],
-      "reference_moves": [],
       "expected": "legal successor or terminal",
       "actual": "no legal successor",
       "observed": {
@@ -181,7 +158,6 @@
           }
         }
       ],
-      "reference_trace": [],
       "initial": {
         "north": {
           "state": {
@@ -204,11 +180,9 @@
           "terminal": false
         }
       },
-      "reference_initial": {},
       "loop_start": null,
       "certificate": null
     },
-    "dependent_observations": {},
     "findings": [
       {
         "condition": {
@@ -242,7 +216,6 @@
             "params": {}
           }
         ],
-        "reference_moves": [],
         "expected": "legal successor or terminal",
         "actual": "no legal successor",
         "observed": {
@@ -326,7 +299,6 @@
             }
           }
         ],
-        "reference_trace": [],
         "initial": {
           "north": {
             "state": {
@@ -349,7 +321,6 @@
             "terminal": false
           }
         },
-        "reference_initial": {},
         "loop_start": null,
         "certificate": null
       }
@@ -361,13 +332,94 @@
       }
     ],
     "evidence_hashes": [
-      "7f76948f38090295966a665fa1447fbdaf1ae8a0f4f0fab4deb97d8521a5a49f"
+      "914f50abef7427da6c5e22fc40e1dff4a687066870523d9da3607a8f2cc4ded7"
     ]
   },
   "finding_details": [
     {
-      "finding_id": "F-1",
-      "evidence_sha256": "7f76948f38090295966a665fa1447fbdaf1ae8a0f4f0fab4deb97d8521a5a49f"
+      "finding_id": "finding-914f50abef7427da6c5e22fc40e1dff4a687066870523d9da3607a8f2cc4ded7",
+      "evidence_sha256": "914f50abef7427da6c5e22fc40e1dff4a687066870523d9da3607a8f2cc4ded7",
+      "violation_step": 1,
+      "candidate_steps": [
+        {
+          "execution": {
+            "guard": true,
+            "effects": [
+              {
+                "rule_id": "mark.effects.0",
+                "condition": true,
+                "fired": true,
+                "reward_delta": 0,
+                "contribution_delta": {},
+                "assignment": [
+                  "n",
+                  1
+                ]
+              }
+            ]
+          },
+          "changed_state_variables": {
+            "north": [
+              "n"
+            ],
+            "south": [
+              "n"
+            ]
+          },
+          "locations": [
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                0,
+                "id"
+              ],
+              "line": 24,
+              "column": 7
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                0,
+                "guard"
+              ],
+              "line": 25,
+              "column": 10
+            },
+            {
+              "side": "candidate",
+              "path": [
+                "actions",
+                0,
+                "effects",
+                0
+              ],
+              "line": 27,
+              "column": 5
+            }
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "input": {
+    "source": "schema_version: 1\nid: token-table\nactors:\n- north\n- south\nstate:\n  n:\n    type: int\n    min: 0\n    max: 2\n    initial: 0\n    scope: shared\nreward:\n  min: 0\n  max: 0\n  initial: 0\ncontribution:\n  plays:\n    min: 0\n    max: 0\n    initial: 0\nnormal_actions: []\nactions:\n- id: mark\n  guard: n == 0\n  effects:\n  - set: n\n    value: 1\n",
+    "contract": {
+      "mode": "intent",
+      "properties": [
+        {
+          "id": "goal",
+          "kind": "deadlock",
+          "source": "Table designer's progress requirement"
+        }
+      ],
+      "bounds": {
+        "depth": 8,
+        "states": 32,
+        "transitions": 256,
+        "seconds": 5
+      }
+    }
+  }
 }

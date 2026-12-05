@@ -8,10 +8,18 @@ from collections import Counter, deque
 from pathlib import Path
 
 import yaml
+from evaluation_common import (
+    HERE,
+    SPLITS,
+    archive,
+    check_protected,
+    frame,
+    independent_distance,
+    key,
+    records,
+    sha,
+)
 from oracle import Reference
-from reference_repair_run import check_protected
-from reference_run import HERE, SPLITS, archive, records, sha
-from reference_score import frame, independent_distance, key
 from score import assess_candidate
 
 

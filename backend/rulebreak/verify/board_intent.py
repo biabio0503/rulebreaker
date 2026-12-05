@@ -252,7 +252,7 @@ class IntentCheck:
         witness = self.observe(world, step, None)
         if witness or not self.responses:
             return world, witness
-        old = world[2] if world[2] else (-1,) * len(self.responses)
+        old = world[1] if world[1] else (-1,) * len(self.responses)
         ages = list(old)
         for i, duty in enumerate(self.responses):
             env = self.env(world[0], duty.actor)
@@ -321,7 +321,7 @@ class IntentCheck:
                     locations=locations,
                 )
             ages[i] = age
-        return (world[0], None, tuple(ages)), None
+        return (world[0], tuple(ages)), None
 
     def edge(self, world: World, choice: Choice) -> tuple[World | None, Witness | None]:
         move = choice.candidate
@@ -350,5 +350,5 @@ class IntentCheck:
                 return None, w
         if not step.allowed:
             return None, None
-        next_world: World = (step.after, None, world[2])
+        next_world: World = (step.after, world[1])
         return self.arrive(next_world, step)
