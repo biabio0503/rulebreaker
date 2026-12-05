@@ -456,6 +456,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/semantic/liveness": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Graph */
+        post: operations["graph_api_v1_semantic_liveness_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/semantic/replay": {
         parameters: {
             query?: never;
@@ -1308,6 +1325,27 @@ export interface components {
             /** Target */
             target: string;
         };
+        /** GraphFact */
+        GraphFact: {
+            /** Cause Candidates */
+            cause_candidates?: (string | number)[][] | null;
+            /** Proof */
+            proof?: string | null;
+            /** Status */
+            status: string;
+        } & {
+            [key: string]: unknown;
+        };
+        /** GraphInput */
+        GraphInput: {
+            contract: components["schemas"]["SemanticRequest"];
+            /** Goldens */
+            goldens?: components["schemas"]["Golden"][];
+            /** Source */
+            source: string;
+            /** Targets */
+            targets?: string[];
+        };
         /** GraphNode */
         GraphNode: {
             /** Column */
@@ -1468,6 +1506,51 @@ export interface components {
             /** Status */
             status: string;
             summary: components["schemas"]["Summary"];
+        };
+        /**
+         * LivenessReport
+         * @description Typed display fields plus the full graph, paths and monitor evidence.
+         */
+        LivenessReport: {
+            /** Actions */
+            actions?: {
+                [key: string]: components["schemas"]["GraphFact"];
+            } | null;
+            /** Analysis Status */
+            analysis_status: string;
+            /** Attempts */
+            attempts: number;
+            /** Cannot Finish */
+            cannot_finish?: number[] | null;
+            effective_bounds: components["schemas"]["SemanticBounds"];
+            ending?: components["schemas"]["GraphFact"] | null;
+            /** Expanded */
+            expanded: number;
+            /**
+             * Format
+             * @constant
+             */
+            format: "rulebreak.liveness.v1";
+            /** Graph Complete */
+            graph_complete: boolean | null;
+            /** Model Hash */
+            model_hash: string;
+            /** Reason */
+            reason: string;
+            request: components["schemas"]["SemanticRequest"];
+            /** Risks */
+            risks?: {
+                [key: string]: unknown;
+            }[] | null;
+            /**
+             * Search Extent
+             * @enum {string}
+             */
+            search_extent: "exhaustive" | "partial" | "invalid_input" | "evaluation_error";
+            /** States */
+            states: number;
+        } & {
+            [key: string]: unknown;
         };
         /** Location */
         "Location-Input": {
@@ -3484,6 +3567,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["IntentFile"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    graph_api_v1_semantic_liveness_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GraphInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LivenessReport"];
                 };
             };
             /** @description Validation Error */

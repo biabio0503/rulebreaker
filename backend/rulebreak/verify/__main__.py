@@ -57,7 +57,7 @@ def main() -> int:
             )
         document: object = {"mode": "rules"}
         if args.contract:
-            document, _ = load_source(_read(args.contract))
+            document, _ = load_source(_read(args.contract), contract=True)
         if isinstance(document, dict):
             document = {"mode": "intent", **document}
             if args.symmetry:

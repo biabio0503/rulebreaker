@@ -77,12 +77,16 @@ def _valid_unicode(value: str, path: Path, span: Span) -> None:
         ) from None
 
 
-def _inspect(node: Node, path: Path, spans: dict[Path, Span]) -> None:
+def _inspect(node: Node, path: Path, spans: dict[Path, Span], contract: bool) -> None:
     span = (node.start_mark.line + 1, node.start_mark.column + 1)
     spans[path] = span
     if isinstance(node, ScalarNode):
         _valid_unicode(node.value, path, span)
-    if node.tag not in ALLOWED_TAGS:
+    if node.tag not in ALLOWED_TAGS and not (
+        contract
+        and path == ("bounds", "seconds")
+        and node.tag == "tag:yaml.org,2002:float"
+    ):
         raise CompileError(
             "YAML_TAG", "Use plain mappings, sequences and DSL scalars.", path, span
         )
@@ -103,10 +107,10 @@ def _inspect(node: Node, path: Path, spans: dict[Path, Span]) -> None:
                     key_span,
                 )
             keys.add(key.value)
-            _inspect(child, path + (key.value,), spans)
+            _inspect(child, path + (key.value,), spans, contract)
     elif isinstance(node, SequenceNode):
         for index, item in enumerate(node.value):
-            _inspect(item, path + (index,), spans)
+            _inspect(item, path + (index,), spans, contract)
     elif (
         isinstance(node, ScalarNode)
         and node.tag.endswith(":int")
@@ -115,7 +119,7 @@ def _inspect(node: Node, path: Path, spans: dict[Path, Span]) -> None:
         raise CompileError("INTEGER_RANGE", "Use a bounded 32-bit integer.", path, span)
 
 
-def load_source(source: str) -> tuple[Any, dict[Path, Span]]:
+def load_source(source: str, *, contract: bool = False) -> tuple[Any, dict[Path, Span]]:
     """Check resource and type limits, then safely construct the YAML value."""
     try:
         size = len(source.encode("utf-8"))
@@ -134,7 +138,7 @@ def load_source(source: str) -> tuple[Any, dict[Path, Span]]:
         node = loader.get_single_node()
         if node is None:
             raise CompileError("EMPTY", "Enter one model document.")
-        _inspect(node, (), spans)
+        _inspect(node, (), spans, contract)
         return loader.construct_document(node), spans
     except yaml.MarkedYAMLError as exc:
         mark = exc.problem_mark

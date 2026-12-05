@@ -105,8 +105,6 @@ def analyze_liveness(
     cancelled: Callable[[], bool] | None = None,
 ) -> dict[str, object]:
     """Export an opt-in graph audit; all graph facts refer to the same BFS world IDs."""
-    if request.symmetry_inference:
-        raise ValueError("Run sibling inference separately from the liveness graph.")
     if len(targets) > 16:
         raise ValueError("Specify at most 16 state predicates.")
     deadline = monotonic() + request.bounds.seconds
@@ -130,7 +128,7 @@ def analyze_liveness(
     capture = GraphCapture()
     run = verify_semantic(
         compiled,
-        request.model_copy(update={"bounds": bounds}),
+        request.model_copy(update={"bounds": bounds, "symmetry_inference": False}),
         graph_capture=capture,
         cancelled=cancelled,
     )
@@ -158,7 +156,12 @@ def analyze_liveness(
         check_time()
         return {**header, **report}
     except TimeoutError as exc:
-        return {**header, "analysis_status": str(exc), "graph_complete": None}
+        return {
+            **header,
+            "analysis_status": str(exc),
+            "graph_complete": None,
+            "retained_findings": [w.model_dump(mode="json") for w in run.findings],
+        }
 
 
 def _describe(
@@ -230,6 +233,14 @@ def _describe(
                     "unavailable_actions": sorted(declared_actions.difference(enabled)),
                 }
             )
+    from rulebreak.graph.dependencies import effect_target
+
+    writers: dict[str, list[list[str | int]]] = defaultdict(list)
+    if complete and any(reason == "GUARD_FALSE" for _, reason in capture.rejections):
+        for index, action in enumerate(engine.model.actions):
+            for slot, clause in enumerate(action.effects):
+                target, _, _ = effect_target(clause)
+                writers[target].append(["actions", index, "effects", slot])
     actions = {}
     branches = {}
     for i, act in enumerate(engine.model.actions):
@@ -242,6 +253,18 @@ def _describe(
                 if name == act.id
             },
         }
+        if (
+            complete
+            and act.id not in capture.actions
+            and capture.rejections[act.id, "GUARD_FALSE"]
+        ):
+            guard = engine.compiled.expressions[("actions", i, "guard")]
+            # These clauses can influence the guard. Closure proves absence,
+            # while identifying a minimal repair would require a different proof.
+            candidates: list[list[str | int]] = [["actions", i, "guard"]]
+            for name in sorted(guard.refs - act.params.keys()):
+                candidates.extend(writers.get(name, []))
+            actions[act.id]["cause_candidates"] = candidates
         for j, effect in enumerate(act.effects):
             if effect.when is True:
                 continue
@@ -320,7 +343,7 @@ def main() -> int:
         model = compile_model(_read(args.model))
         data = {"mode": "rules"}
         if args.contract:
-            doc, _ = load_source(_read(args.contract))
+            doc, _ = load_source(_read(args.contract), contract=True)
             if not isinstance(doc, dict) or doc.get("mode", "intent") != "intent":
                 raise ValueError("Supply an intent-mode contract document.")
             data = {"mode": "intent", **doc}

@@ -7,6 +7,7 @@ import { intentYaml, IntentFileEditor } from "./SemanticInputs";
 import "./board.css";
 
 import { initialProperty as initial, PropertyEditor } from "./PropertyEditor";
+import { LivenessAnalysis } from "./LivenessAnalysis";
 import { ResourceAnalysis } from "./ResourceAnalysis";
 import { AnalysisResults } from "../components/explanation/AnalysisResults";
 import { simulationSteps } from "../components/explanation/evidence";
@@ -304,6 +305,9 @@ export default function SemanticPanel({
           현재 규칙 검사
         </button>
       </fieldset>
+      {model && boundsValid && !editingIntent && (
+        <LivenessAnalysis key={key} body={body} />
+      )}
       <ResourceAnalysis
         key={JSON.stringify([source, bounds])}
         source={source}

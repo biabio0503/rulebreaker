@@ -22,6 +22,7 @@ from rulebreak.api.contract_review import router as contract_review_router
 from rulebreak.api.detection_result import router as detection_router
 from rulebreak.api.examples import CATALOG, load_example
 from rulebreak.api.expressions import router as expression_router
+from rulebreak.api.liveness import router as liveness_router
 from rulebreak.api.models import (
     Create,
     Error,
@@ -242,6 +243,7 @@ def create_app(path: Path | None = None, *, capacity: int = 2) -> FastAPI:
     app.include_router(report_router)
     app.include_router(board_router)
     app.include_router(semantic_router)
+    app.include_router(liveness_router)
     app.include_router(resource_router)
     app.include_router(contract_review_router)
     app.include_router(detection_router)

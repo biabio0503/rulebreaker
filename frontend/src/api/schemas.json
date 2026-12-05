@@ -2477,6 +2477,93 @@
         ],
         "title": "GraphEdge"
       },
+      "GraphFact": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "proof": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proof"
+          },
+          "cause_candidates": {
+            "anyOf": [
+              {
+                "items": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cause Candidates"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "GraphFact"
+      },
+      "GraphInput": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 262144,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "contract": {
+            "$ref": "#/components/schemas/SemanticRequest"
+          },
+          "goldens": {
+            "items": {
+              "$ref": "#/components/schemas/Golden"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Goldens"
+          },
+          "targets": {
+            "items": {
+              "type": "string",
+              "maxLength": 2048,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Targets"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "contract"
+        ],
+        "title": "GraphInput"
+      },
       "GraphNode": {
         "properties": {
           "id": {
@@ -2991,6 +3078,136 @@
           "summary"
         ],
         "title": "LinkedRun"
+      },
+      "LivenessReport": {
+        "properties": {
+          "format": {
+            "type": "string",
+            "const": "rulebreak.liveness.v1",
+            "title": "Format"
+          },
+          "model_hash": {
+            "type": "string",
+            "title": "Model Hash"
+          },
+          "request": {
+            "$ref": "#/components/schemas/SemanticRequest"
+          },
+          "effective_bounds": {
+            "$ref": "#/components/schemas/SemanticBounds"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "search_extent": {
+            "type": "string",
+            "enum": [
+              "exhaustive",
+              "partial",
+              "invalid_input",
+              "evaluation_error"
+            ],
+            "title": "Search Extent"
+          },
+          "states": {
+            "type": "integer",
+            "title": "States"
+          },
+          "attempts": {
+            "type": "integer",
+            "title": "Attempts"
+          },
+          "expanded": {
+            "type": "integer",
+            "title": "Expanded"
+          },
+          "analysis_status": {
+            "type": "string",
+            "title": "Analysis Status"
+          },
+          "graph_complete": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Graph Complete"
+          },
+          "ending": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GraphFact"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actions": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/GraphFact"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actions"
+          },
+          "cannot_finish": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cannot Finish"
+          },
+          "risks": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Risks"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "format",
+          "model_hash",
+          "request",
+          "effective_bounds",
+          "reason",
+          "search_extent",
+          "states",
+          "attempts",
+          "expanded",
+          "analysis_status",
+          "graph_complete"
+        ],
+        "title": "LivenessReport",
+        "description": "Typed display fields plus the full graph, paths and monitor evidence."
       },
       "Location-Input": {
         "properties": {

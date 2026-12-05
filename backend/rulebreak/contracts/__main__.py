@@ -27,7 +27,7 @@ def main() -> int:
         compiled = compile_model(_read(args.model))
         raw: object = {"mode": "rules"}
         if args.contract:
-            document, _ = load_source(_read(args.contract))
+            document, _ = load_source(_read(args.contract), contract=True)
             if not isinstance(document, dict):
                 raise ValueError("계약 문서에는 properties 목록이 필요합니다.")
             raw = {"mode": "intent", **document}
