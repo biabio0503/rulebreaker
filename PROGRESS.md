@@ -1,5 +1,9 @@
 # RuleBreak 개발 현황
 
+## 2026-12-05 Phase 15 제출 후보
+
+제품 동결본과 Phase 14 문서를 기준으로 제출용 화면 출처와 배포 고지 링크, JSON 내보내기 스키마, 소스 ZIP의 예제 검증 기록기를 보완했다. 후보 `b6c4ef5`를 압축 해제해 Python 983개·프런트 단위 61개·Chromium 194개 회귀를 통과했다. 상세 수치, 최초 실패와 해결, 평가·봉인 보존 및 실행 환경은 [최종 검증 기록](EVALUATION.md#phase-15--최종-제출-회귀)에 있다. 제출 커밋·태그와 ZIP은 [GitHub 릴리스](https://github.com/biabio0503/rulebreaker/releases)에서 확인한다.
+
 ## 2026-12-05 Phase 1–3 통합 채택
 
 `b307b88`에서 공개 E0 506행을 다시 실행했다. 기준선의 적중 98건, 엄격 재생 164건, 독립 단계의 원인 일치 31건과 계약 의무 16건을 보존했다. 보충 대칭성 시험의 표적은 4/4, 정상 경고는 1/3이다. 같은 호스트의 P95는 149.36→186.24ms였다. Python 899개, 브라우저 144개, 프론트 단위 46개가 통과했다. [회귀 기록](docs/optimization/2026-12-05/integration/phase1-3/REGRESSION_REPORT.md) · [다음 단계 기준](docs/optimization/2026-12-05/integration/phase1-3/PHASE4_6_HANDOFF.md)
