@@ -203,38 +203,44 @@ class Engine:
         for j, effect in enumerate(action.effects):
             path = ("actions", index, "effects", j)
             rule_id = f"{action.id}.effects.{j}"
-            events.append(EffectResult(rule_id, None, False))
-            condition = bool(self.compiled.expressions[(*path, "if")].evaluate(env))
-            events[-1] = EffectResult(rule_id, condition, False)
-            if not condition:
-                continue
-            field = "add_reward" if isinstance(effect, RewardEffect) else "value"
-            value = self.compiled.expressions[(*path, field)].evaluate(env)
-            if isinstance(effect, SetEffect):
-                if not in_domain(value, self.model.state[effect.set]):
-                    raise _Rejected(
-                        "OUT_OF_RANGE", f"Value exceeds the domain of {effect.set}."
+            condition: bool | None = None
+            try:
+                condition = bool(self.compiled.expressions[(*path, "if")].evaluate(env))
+                if not condition:
+                    events.append(EffectResult(rule_id, False, False))
+                    continue
+                field = "add_reward" if isinstance(effect, RewardEffect) else "value"
+                value = self.compiled.expressions[(*path, field)].evaluate(env)
+                if isinstance(effect, SetEffect):
+                    if not in_domain(value, self.model.state[effect.set]):
+                        raise _Rejected(
+                            "OUT_OF_RANGE", f"Value exceeds the domain of {effect.set}."
+                        )
+                    event = EffectResult(
+                        rule_id, True, True, assignment=(effect.set, value)
                     )
-                events[-1] = EffectResult(
-                    rule_id, True, True, assignment=(effect.set, value)
-                )
-            elif isinstance(effect, RewardEffect):
-                events[-1] = EffectResult(
-                    rule_id, True, True, reward_delta=cast(int, value)
-                )
-            else:
-                delta = cast(int, value)
-                if delta < 0:
-                    raise _Rejected(
-                        "NEGATIVE_CONTRIBUTION",
-                        "Contribution increments must be nonnegative.",
+                elif isinstance(effect, RewardEffect):
+                    event = EffectResult(
+                        rule_id, True, True, reward_delta=cast(int, value)
                     )
-                events[-1] = EffectResult(
-                    rule_id,
-                    True,
-                    True,
-                    contribution_delta=((effect.add_contribution, delta),),
-                )
+                else:
+                    delta = cast(int, value)
+                    if delta < 0:
+                        raise _Rejected(
+                            "NEGATIVE_CONTRIBUTION",
+                            "Contribution increments must be nonnegative.",
+                        )
+                    event = EffectResult(
+                        rule_id,
+                        True,
+                        True,
+                        contribution_delta=((effect.add_contribution, delta),),
+                    )
+            except ValueError:
+                # Keep the partially evaluated effect in a rejected step's audit trail.
+                events.append(EffectResult(rule_id, condition, False))
+                raise
+            events.append(event)
 
     def _commit(
         self, before: State, actor: str, snapshot: Snapshot, events: list[EffectResult]
