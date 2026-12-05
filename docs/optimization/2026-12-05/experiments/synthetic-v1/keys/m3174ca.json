@@ -1,0 +1,312 @@
+{
+  "case_id": "m3174ca",
+  "family_id": "g34ad",
+  "split": "dev",
+  "label": "negative",
+  "primary_contract_id": "c51",
+  "semantic_target": "외부 후원이 없는 두 칸 사이 이동은 출발지와 도착지 수량 합을 보존한다.",
+  "accepted_cause_sets": [],
+  "witness": null,
+  "protected": [
+    {
+      "moves": [
+        {
+          "actor": "keeper",
+          "action": "register",
+          "params": {
+            "grant": false
+          }
+        },
+        {
+          "actor": "keeper",
+          "action": "move_tiles",
+          "params": {
+            "quantity": 1
+          }
+        }
+      ],
+      "before": {
+        "phase": "ready",
+        "sponsored": false,
+        "store": 3,
+        "rack": 0
+      },
+      "actual": {
+        "phase": "filed",
+        "store": 2,
+        "rack": 1
+      },
+      "expected": {
+        "phase": "filed",
+        "store": 2,
+        "rack": 1
+      }
+    },
+    {
+      "moves": [
+        {
+          "actor": "keeper",
+          "action": "register",
+          "params": {
+            "grant": true
+          }
+        },
+        {
+          "actor": "keeper",
+          "action": "move_tiles",
+          "params": {
+            "quantity": 2
+          }
+        }
+      ],
+      "before": {
+        "phase": "ready",
+        "sponsored": true,
+        "store": 3,
+        "rack": 0
+      },
+      "actual": {
+        "phase": "filed",
+        "store": 3,
+        "rack": 2
+      },
+      "expected": {
+        "phase": "filed",
+        "store": 3,
+        "rack": 2
+      }
+    }
+  ],
+  "exception": {
+    "rationale": "등록할 때 외부 공급을 선택하면 창고에서 타일을 차감하지 않는다. 보관량 합이 증가하는 합법 경로다.",
+    "treatment": "excluded_by_when",
+    "scenario": {
+      "moves": [
+        {
+          "actor": "keeper",
+          "action": "register",
+          "params": {
+            "grant": true
+          }
+        },
+        {
+          "actor": "keeper",
+          "action": "move_tiles",
+          "params": {
+            "quantity": 2
+          }
+        }
+      ],
+      "before": {
+        "phase": "ready",
+        "sponsored": true,
+        "store": 3,
+        "rack": 0
+      },
+      "actual": {
+        "phase": "filed",
+        "store": 3,
+        "rack": 2
+      },
+      "expected": {
+        "phase": "filed",
+        "store": 3,
+        "rack": 2
+      }
+    }
+  },
+  "coverage": {
+    "c51": {
+      "unit": "accepted_action_edge",
+      "scope_count": 4,
+      "applicable_count": 2,
+      "holds_count": 2,
+      "violation_count": 0,
+      "excluded_count": 2,
+      "legal_exception_count": 2,
+      "vacuous": false,
+      "derivation": "등록 방식 2개 × 운반 수량 2개. 후원 운반 2개는 제외하고, 창고 운반 각각의 두 칸 합을 확인한다.",
+      "opportunities": [
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "register",
+              "params": {
+                "grant": false
+              }
+            },
+            {
+              "actor": "keeper",
+              "action": "move_tiles",
+              "params": {
+                "quantity": 1
+              }
+            }
+          ],
+          "outcome": "holds",
+          "legal_exception": false
+        },
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "register",
+              "params": {
+                "grant": false
+              }
+            },
+            {
+              "actor": "keeper",
+              "action": "move_tiles",
+              "params": {
+                "quantity": 2
+              }
+            }
+          ],
+          "outcome": "holds",
+          "legal_exception": false
+        },
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "register",
+              "params": {
+                "grant": true
+              }
+            },
+            {
+              "actor": "keeper",
+              "action": "move_tiles",
+              "params": {
+                "quantity": 1
+              }
+            }
+          ],
+          "outcome": "excluded",
+          "legal_exception": true
+        },
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "register",
+              "params": {
+                "grant": true
+              }
+            },
+            {
+              "actor": "keeper",
+              "action": "move_tiles",
+              "params": {
+                "quantity": 2
+              }
+            }
+          ],
+          "outcome": "excluded",
+          "legal_exception": true
+        }
+      ],
+      "first_applicable_depth": 2
+    },
+    "c52": {
+      "unit": "accepted_action_edge",
+      "scope_count": 4,
+      "applicable_count": 0,
+      "holds_count": 0,
+      "violation_count": 0,
+      "excluded_count": 4,
+      "legal_exception_count": 0,
+      "vacuous": true,
+      "derivation": "등록 후 rack=0이고 최초 운반 즉시 종결하므로 이전 rack>0인 운반은 없다.",
+      "opportunities": [
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "register",
+              "params": {
+                "grant": false
+              }
+            },
+            {
+              "actor": "keeper",
+              "action": "move_tiles",
+              "params": {
+                "quantity": 1
+              }
+            }
+          ],
+          "outcome": "excluded",
+          "legal_exception": false
+        },
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "register",
+              "params": {
+                "grant": false
+              }
+            },
+            {
+              "actor": "keeper",
+              "action": "move_tiles",
+              "params": {
+                "quantity": 2
+              }
+            }
+          ],
+          "outcome": "excluded",
+          "legal_exception": false
+        },
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "register",
+              "params": {
+                "grant": true
+              }
+            },
+            {
+              "actor": "keeper",
+              "action": "move_tiles",
+              "params": {
+                "quantity": 1
+              }
+            }
+          ],
+          "outcome": "excluded",
+          "legal_exception": false
+        },
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "register",
+              "params": {
+                "grant": true
+              }
+            },
+            {
+              "actor": "keeper",
+              "action": "move_tiles",
+              "params": {
+                "quantity": 2
+              }
+            }
+          ],
+          "outcome": "excluded",
+          "legal_exception": false
+        }
+      ],
+      "first_applicable_depth": null
+    }
+  },
+  "earliest_violation": {
+    "accepted_move_depth": null,
+    "argument": "주 계약의 전이 또는 도달 위치 전수표에서 위반이 0개다."
+  }
+}

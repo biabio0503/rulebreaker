@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "unit": "family_id",
+  "cases": [
+    {
+      "case_id": "m210c7e",
+      "family_id": "gbe62",
+      "split": "validation",
+      "input": "inputs/m210c7e.json",
+      "contract": "contracts/gbe62.json",
+      "key": "keys/m210c7e.json",
+      "sha256": {
+        "input": "d5579f00159b79a77958fe710de91c6404761d7078eb886616550180d266d139",
+        "contract": "d07e5fa6edeffecd0a639b318d87d50f3848d537a4c78c4c90543c49d6cfb32f",
+        "key": "2ce07671245dc992c033295ce35e831d2e378e28b77282fec38019ccdc8a6b8b"
+      }
+    },
+    {
+      "case_id": "m3174ca",
+      "family_id": "g34ad",
+      "split": "dev",
+      "input": "inputs/m3174ca.json",
+      "contract": "contracts/g34ad.json",
+      "key": "keys/m3174ca.json",
+      "sha256": {
+        "input": "9f0fe6a5ed06a5d43b5678ca3b9fec839dd9f9d15d77287b1188c254c3f33ccb",
+        "contract": "537e26f87ba12b78e0f8cdda266e639b64ede6bbdc7cde1fbab6c48bc1bb2387",
+        "key": "d907e69ebbb1805d7f437723e1125a348c53344734431e000c6ac2cd1c9f0e62"
+      }
+    },
+    {
+      "case_id": "m401eb6",
+      "family_id": "g2c17",
+      "split": "dev",
+      "input": "inputs/m401eb6.json",
+      "contract": "contracts/g2c17.json",
+      "key": "keys/m401eb6.json",
+      "sha256": {
+        "input": "5e1fca8121e7cf368109d0e64399a446b4ea8a78adcb67e3beed1498047e56ef",
+        "contract": "00b87e126da6a54e945aff5aa951d7a71355f14d790eb3fcd5c7e00e64976121",
+        "key": "5f09e187255e66cda434a5ca5fca9478d506f668478d15ad91ff62f74b92d751"
+      }
+    },
+    {
+      "case_id": "m502ef3",
+      "family_id": "g5e70",
+      "split": "validation",
+      "input": "inputs/m502ef3.json",
+      "contract": "contracts/g5e70.json",
+      "key": "keys/m502ef3.json",
+      "sha256": {
+        "input": "5b9c80897e882af30ea0b92aa3891a35921a84cbf15a85439985f7b0269252f3",
+        "contract": "7f798ea0d947286d15357d0c8461026a69a0b64cafb4d6250e2a5a8d7eca2569",
+        "key": "1f70e207b181ee53b9002846ad75f9189910e90a8c808a8090b6427f0317beda"
+      }
+    },
+    {
+      "case_id": "m742c80",
+      "family_id": "g2c17",
+      "split": "dev",
+      "input": "inputs/m742c80.json",
+      "contract": "contracts/g2c17.json",
+      "key": "keys/m742c80.json",
+      "sha256": {
+        "input": "d35d6ecbac17d7662894707d8a569b6657438042fcfdd48f52142dab6fda68f2",
+        "contract": "00b87e126da6a54e945aff5aa951d7a71355f14d790eb3fcd5c7e00e64976121",
+        "key": "a8c1585e241a105d3edc001b81628c0ee4e040dd08d6027a38baa50e64ada781"
+      }
+    },
+    {
+      "case_id": "m881ac4",
+      "family_id": "gbe62",
+      "split": "validation",
+      "input": "inputs/m881ac4.json",
+      "contract": "contracts/gbe62.json",
+      "key": "keys/m881ac4.json",
+      "sha256": {
+        "input": "26014e4b7c6ec626751ebec85459691d79e847754ab0a80c6ab0b337a70aeea5",
+        "contract": "d07e5fa6edeffecd0a639b318d87d50f3848d537a4c78c4c90543c49d6cfb32f",
+        "key": "12da87b005211820ebf491932ad171d449046c21f0af37f73b9608c22b531e0c"
+      }
+    },
+    {
+      "case_id": "m9e27bd",
+      "family_id": "g34ad",
+      "split": "dev",
+      "input": "inputs/m9e27bd.json",
+      "contract": "contracts/g34ad.json",
+      "key": "keys/m9e27bd.json",
+      "sha256": {
+        "input": "c35f02897d37840d4f5dd5d4b32d4a44b9c37baa652dff970695dd0f0082f441",
+        "contract": "537e26f87ba12b78e0f8cdda266e639b64ede6bbdc7cde1fbab6c48bc1bb2387",
+        "key": "fbe1d65770b5fa01c243a884d20bd096becd991ad07d8401a751e92833938ddc"
+      }
+    },
+    {
+      "case_id": "mbc8630",
+      "family_id": "g5e70",
+      "split": "validation",
+      "input": "inputs/mbc8630.json",
+      "contract": "contracts/g5e70.json",
+      "key": "keys/mbc8630.json",
+      "sha256": {
+        "input": "c7f264fb58122cdeccdd2d958c4c9c2f8cc0cbdafc816b2191cf0422b6a59bba",
+        "contract": "7f798ea0d947286d15357d0c8461026a69a0b64cafb4d6250e2a5a8d7eca2569",
+        "key": "b2f5f22fed54a9ba183f84356bfcd9eca1954359cc68430fe697fecf976dc56b"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "properties": [
+    {
+      "id": "c38",
+      "kind": "deadlock",
+      "basis": "intent",
+      "source": "Every position still in play offers at least one accepted move."
+    },
+    {
+      "id": "c39",
+      "kind": "transition",
+      "basis": "intent",
+      "source": "A launched vessel moors without changing the recorded weather.",
+      "action": "launch",
+      "expect": "post_stage == 'moored' and post_weather == pre_weather"
+    }
+  ]
+}

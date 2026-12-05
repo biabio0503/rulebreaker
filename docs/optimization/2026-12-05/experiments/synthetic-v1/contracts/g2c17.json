@@ -1,0 +1,23 @@
+{
+  "properties": [
+    {
+      "id": "c19",
+      "kind": "transition",
+      "basis": "intent",
+      "source": "On an ordinary handover the reserved next seat receives the marker.",
+      "criterion": "turn_transition",
+      "action": "pass_marker",
+      "when": "not encore",
+      "expect": "post_seat == pre_nominee"
+    },
+    {
+      "id": "c20",
+      "kind": "transition",
+      "basis": "intent",
+      "source": "After a seat is reserved for an encore, the mover retains the marker.",
+      "action": "pass_marker",
+      "when": "encore",
+      "expect": "post_seat == pre_seat"
+    }
+  ]
+}

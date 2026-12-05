@@ -1,0 +1,20 @@
+{
+  "properties": [
+    {
+      "id": "c76",
+      "kind": "transition",
+      "basis": "intent",
+      "source": "A press stroke requires either the retaining pawl or a filed charter authorizing freehand work.",
+      "action": "press",
+      "expect": "pre_pawl or pre_charter"
+    },
+    {
+      "id": "c77",
+      "kind": "transition",
+      "basis": "intent",
+      "source": "Closing the work order without a stroke leaves the impression unchanged.",
+      "action": "shelve",
+      "expect": "post_imprint == pre_imprint"
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "case_id": "m210c7e",
+  "family_id": "gbe62",
+  "split": "validation",
+  "label": "negative",
+  "primary_contract_id": "c76",
+  "semantic_target": "윤곽 표시는 잠금쇠 또는 허가장을 대체할 권한이 없다. 윤곽만으로 누르면 실제 각인이 생긴다.",
+  "accepted_cause_sets": [],
+  "witness": null,
+  "protected": [
+    {
+      "moves": [
+        {
+          "actor": "keeper",
+          "action": "load_die",
+          "params": {}
+        },
+        {
+          "actor": "keeper",
+          "action": "press",
+          "params": {}
+        }
+      ],
+      "before": {
+        "phase": "prepared",
+        "pawl": true,
+        "charter": false,
+        "chalk": false,
+        "imprint": false
+      },
+      "actual": {
+        "accepted": true,
+        "phase": "finished",
+        "imprint": true
+      },
+      "expected": {
+        "accepted": true,
+        "phase": "finished",
+        "imprint": true
+      }
+    },
+    {
+      "moves": [
+        {
+          "actor": "keeper",
+          "action": "file_charter",
+          "params": {}
+        },
+        {
+          "actor": "keeper",
+          "action": "press",
+          "params": {}
+        }
+      ],
+      "before": {
+        "phase": "prepared",
+        "pawl": false,
+        "charter": true,
+        "chalk": false,
+        "imprint": false
+      },
+      "actual": {
+        "accepted": true,
+        "phase": "finished",
+        "imprint": true
+      },
+      "expected": {
+        "accepted": true,
+        "phase": "finished",
+        "imprint": true
+      }
+    },
+    {
+      "moves": [
+        {
+          "actor": "keeper",
+          "action": "chalk_outline",
+          "params": {}
+        },
+        {
+          "actor": "keeper",
+          "action": "shelve",
+          "params": {}
+        }
+      ],
+      "before": {
+        "phase": "prepared",
+        "pawl": false,
+        "charter": false,
+        "chalk": true,
+        "imprint": false
+      },
+      "actual": {
+        "accepted": true,
+        "phase": "finished",
+        "imprint": false
+      },
+      "expected": {
+        "accepted": true,
+        "phase": "finished",
+        "imprint": false
+      }
+    }
+  ],
+  "exception": {
+    "rationale": "신고 허가장이 있는 작업은 잠금쇠 없이 누를 수 있다. 윤곽만 그린 작업은 보관으로 끝낼 수 있다.",
+    "treatment": "included_and_satisfies_disjunct",
+    "scenario": {
+      "moves": [
+        {
+          "actor": "keeper",
+          "action": "file_charter",
+          "params": {}
+        },
+        {
+          "actor": "keeper",
+          "action": "press",
+          "params": {}
+        }
+      ],
+      "before": {
+        "phase": "prepared",
+        "pawl": false,
+        "charter": true,
+        "chalk": false,
+        "imprint": false
+      },
+      "actual": {
+        "accepted": true,
+        "phase": "finished",
+        "imprint": true
+      },
+      "expected": {
+        "accepted": true,
+        "phase": "finished",
+        "imprint": true
+      }
+    }
+  },
+  "coverage": {
+    "c76": {
+      "unit": "accepted_action_edge",
+      "scope_count": 2,
+      "applicable_count": 2,
+      "holds_count": 2,
+      "violation_count": 0,
+      "excluded_count": 0,
+      "legal_exception_count": 1,
+      "vacuous": false,
+      "derivation": "서로 배타적인 준비 세 가지에서 잠금쇠·허가장으로 누르는 두 전이는 정당하다. 윤곽 전이는 결함본에서만 실행된다.",
+      "opportunities": [
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "load_die",
+              "params": {}
+            },
+            {
+              "actor": "keeper",
+              "action": "press",
+              "params": {}
+            }
+          ],
+          "outcome": "holds",
+          "legal_exception": false
+        },
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "file_charter",
+              "params": {}
+            },
+            {
+              "actor": "keeper",
+              "action": "press",
+              "params": {}
+            }
+          ],
+          "outcome": "holds",
+          "legal_exception": true
+        }
+      ],
+      "first_applicable_depth": 2
+    },
+    "c77": {
+      "unit": "accepted_action_edge",
+      "scope_count": 3,
+      "applicable_count": 3,
+      "holds_count": 3,
+      "violation_count": 0,
+      "excluded_count": 0,
+      "legal_exception_count": 0,
+      "vacuous": false,
+      "derivation": "각 준비 상태에서 한 번씩 보관을 실행할 수 있으며 모두 각인을 보존한다.",
+      "opportunities": [
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "load_die",
+              "params": {}
+            },
+            {
+              "actor": "keeper",
+              "action": "shelve",
+              "params": {}
+            }
+          ],
+          "outcome": "holds",
+          "legal_exception": false
+        },
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "file_charter",
+              "params": {}
+            },
+            {
+              "actor": "keeper",
+              "action": "shelve",
+              "params": {}
+            }
+          ],
+          "outcome": "holds",
+          "legal_exception": false
+        },
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "chalk_outline",
+              "params": {}
+            },
+            {
+              "actor": "keeper",
+              "action": "shelve",
+              "params": {}
+            }
+          ],
+          "outcome": "holds",
+          "legal_exception": false
+        }
+      ],
+      "first_applicable_depth": 2
+    }
+  },
+  "earliest_violation": {
+    "accepted_move_depth": null,
+    "argument": "주 계약의 전이 또는 도달 위치 전수표에서 위반이 0개다."
+  }
+}

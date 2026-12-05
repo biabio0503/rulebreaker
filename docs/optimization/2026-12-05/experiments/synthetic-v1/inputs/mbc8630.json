@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "arena",
+  "actors": [
+    "keeper"
+  ],
+  "state": {
+    "stage": {
+      "type": "enum",
+      "values": [
+        "pier",
+        "loaded",
+        "moored"
+      ],
+      "initial": "pier",
+      "scope": "shared"
+    },
+    "weather": {
+      "type": "enum",
+      "values": [
+        "clear",
+        "mist",
+        "hail"
+      ],
+      "initial": "clear",
+      "scope": "shared"
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 0,
+    "initial": 0
+  },
+  "contribution": {
+    "counted": {
+      "min": 0,
+      "max": 0,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "take_reading",
+      "guard": "stage == 'pier'",
+      "effects": [
+        {
+          "set": "stage",
+          "value": "'loaded'"
+        },
+        {
+          "set": "weather",
+          "value": "reading"
+        }
+      ],
+      "params": {
+        "reading": {
+          "type": "enum",
+          "values": [
+            "clear",
+            "mist",
+            "hail"
+          ],
+          "initial": "clear"
+        }
+      }
+    },
+    {
+      "id": "launch",
+      "guard": "stage == 'loaded' and weather == 'clear'",
+      "effects": [
+        {
+          "set": "stage",
+          "value": "'moored'"
+        }
+      ]
+    }
+  ],
+  "normal_actions": [
+    "take_reading",
+    "launch"
+  ],
+  "terminal": "stage == 'moored' or (stage == 'loaded' and weather == 'hail')"
+}

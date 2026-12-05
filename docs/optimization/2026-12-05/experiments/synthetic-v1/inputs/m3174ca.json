@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "arena",
+  "actors": [
+    "keeper"
+  ],
+  "state": {
+    "phase": {
+      "type": "enum",
+      "values": [
+        "desk",
+        "ready",
+        "filed"
+      ],
+      "initial": "desk",
+      "scope": "shared"
+    },
+    "sponsored": {
+      "type": "bool",
+      "initial": false,
+      "scope": "shared"
+    },
+    "store": {
+      "type": "int",
+      "min": 0,
+      "max": 3,
+      "initial": 3,
+      "scope": "shared"
+    },
+    "rack": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "initial": 0,
+      "scope": "shared"
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 0,
+    "initial": 0
+  },
+  "contribution": {
+    "counted": {
+      "min": 0,
+      "max": 0,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "register",
+      "guard": "phase == 'desk'",
+      "effects": [
+        {
+          "set": "phase",
+          "value": "'ready'"
+        },
+        {
+          "set": "sponsored",
+          "value": "grant"
+        }
+      ],
+      "params": {
+        "grant": {
+          "type": "bool",
+          "initial": false
+        }
+      }
+    },
+    {
+      "id": "move_tiles",
+      "guard": "phase == 'ready' and (sponsored or store >= quantity)",
+      "effects": [
+        {
+          "set": "rack",
+          "value": "rack + quantity"
+        },
+        {
+          "set": "store",
+          "value": "store - quantity",
+          "if": "not sponsored"
+        },
+        {
+          "set": "phase",
+          "value": "'filed'"
+        }
+      ],
+      "params": {
+        "quantity": {
+          "type": "int",
+          "min": 1,
+          "max": 2,
+          "initial": 1
+        }
+      }
+    }
+  ],
+  "normal_actions": [
+    "register",
+    "move_tiles"
+  ],
+  "terminal": "phase == 'filed'"
+}

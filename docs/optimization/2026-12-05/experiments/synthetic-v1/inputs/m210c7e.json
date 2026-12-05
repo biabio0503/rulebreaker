@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "arena",
+  "actors": [
+    "keeper"
+  ],
+  "state": {
+    "phase": {
+      "type": "enum",
+      "values": [
+        "bench",
+        "prepared",
+        "finished"
+      ],
+      "initial": "bench",
+      "scope": "shared"
+    },
+    "pawl": {
+      "type": "bool",
+      "initial": false,
+      "scope": "shared"
+    },
+    "charter": {
+      "type": "bool",
+      "initial": false,
+      "scope": "shared"
+    },
+    "chalk": {
+      "type": "bool",
+      "initial": false,
+      "scope": "shared"
+    },
+    "imprint": {
+      "type": "bool",
+      "initial": false,
+      "scope": "shared"
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 0,
+    "initial": 0
+  },
+  "contribution": {
+    "counted": {
+      "min": 0,
+      "max": 0,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "load_die",
+      "guard": "phase == 'bench'",
+      "effects": [
+        {
+          "set": "phase",
+          "value": "'prepared'"
+        },
+        {
+          "set": "pawl",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "file_charter",
+      "guard": "phase == 'bench'",
+      "effects": [
+        {
+          "set": "phase",
+          "value": "'prepared'"
+        },
+        {
+          "set": "charter",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "chalk_outline",
+      "guard": "phase == 'bench'",
+      "effects": [
+        {
+          "set": "phase",
+          "value": "'prepared'"
+        },
+        {
+          "set": "chalk",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "press",
+      "guard": "phase == 'prepared' and (pawl or charter)",
+      "effects": [
+        {
+          "set": "phase",
+          "value": "'finished'"
+        },
+        {
+          "set": "imprint",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "shelve",
+      "guard": "phase == 'prepared'",
+      "effects": [
+        {
+          "set": "phase",
+          "value": "'finished'"
+        }
+      ]
+    }
+  ],
+  "normal_actions": [
+    "load_die",
+    "file_charter",
+    "chalk_outline",
+    "press",
+    "shelve"
+  ],
+  "terminal": "phase == 'finished'"
+}

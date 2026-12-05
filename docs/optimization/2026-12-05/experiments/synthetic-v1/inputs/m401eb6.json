@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "id": "arena",
+  "actors": [
+    "amber",
+    "indigo"
+  ],
+  "state": {
+    "phase": {
+      "type": "enum",
+      "values": [
+        "open",
+        "booked"
+      ],
+      "initial": "open",
+      "scope": "shared"
+    },
+    "seat": {
+      "type": "enum",
+      "values": [
+        "amber",
+        "indigo"
+      ],
+      "initial": "amber",
+      "scope": "shared"
+    },
+    "nominee": {
+      "type": "enum",
+      "values": [
+        "amber",
+        "indigo"
+      ],
+      "initial": "amber",
+      "scope": "shared"
+    },
+    "encore": {
+      "type": "bool",
+      "initial": false,
+      "scope": "shared"
+    },
+    "lap": {
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "initial": 0,
+      "scope": "shared"
+    }
+  },
+  "reward": {
+    "min": 0,
+    "max": 0,
+    "initial": 0
+  },
+  "contribution": {
+    "counted": {
+      "min": 0,
+      "max": 0,
+      "initial": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "book",
+      "guard": "phase == 'open' and lap < 2 and active_player == seat and other != seat",
+      "effects": [
+        {
+          "set": "phase",
+          "value": "'booked'"
+        },
+        {
+          "set": "nominee",
+          "value": "other"
+        },
+        {
+          "set": "encore",
+          "value": "repeat_seat"
+        }
+      ],
+      "params": {
+        "other": {
+          "type": "enum",
+          "values": [
+            "amber",
+            "indigo"
+          ],
+          "initial": "amber"
+        },
+        "repeat_seat": {
+          "type": "bool",
+          "initial": false
+        }
+      }
+    },
+    {
+      "id": "pass_marker",
+      "guard": "phase == 'booked' and active_player == seat",
+      "effects": [
+        {
+          "set": "lap",
+          "value": "lap + 1"
+        },
+        {
+          "set": "phase",
+          "value": "'open'"
+        },
+        {
+          "set": "seat",
+          "value": "nominee",
+          "if": "not encore"
+        }
+      ]
+    }
+  ],
+  "normal_actions": [
+    "book",
+    "pass_marker"
+  ],
+  "terminal": "lap == 2"
+}

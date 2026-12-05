@@ -1,0 +1,21 @@
+{
+  "algorithm": "SHA-256 of concatenated UTF-8 shasum lines sorted by relative path",
+  "groups": {
+    "inputs": {
+      "file_count": 8,
+      "sha256": "180eccdf587b1337a32e7b16508e8ad3a46d7dfefd6bfd2f9e630b48822f8393"
+    },
+    "contracts": {
+      "file_count": 4,
+      "sha256": "02f7149c1100cda2c9d26d96983202adbb3484f22604a37697747541ecbe4c0a"
+    },
+    "keys": {
+      "file_count": 8,
+      "sha256": "a0223beb1566372a28b9720b2a2a29e52e2d0cbf29d279f28716cd22091a37f2"
+    },
+    "split": {
+      "file_count": 1,
+      "sha256": "2af0f5171985756c2a9a96848242e4149bb62b498da49cfcb96ca2b247fe9491"
+    }
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "case_id": "mbc8630",
+  "family_id": "g5e70",
+  "split": "validation",
+  "label": "positive",
+  "primary_contract_id": "c38",
+  "semantic_target": "안개를 읽고 적재한 비종결 위치에서 유일한 출항 수가 사라져 진행할 수 없다.",
+  "accepted_cause_sets": [
+    [
+      "/actions/1/guard"
+    ]
+  ],
+  "witness": {
+    "moves": [
+      {
+        "actor": "keeper",
+        "action": "take_reading",
+        "params": {
+          "reading": "mist"
+        }
+      }
+    ],
+    "before": {
+      "stage": "pier",
+      "weather": "clear"
+    },
+    "actual": {
+      "stage": "loaded",
+      "weather": "mist",
+      "terminal": false,
+      "enabled_actions": []
+    },
+    "expected": {
+      "stage": "loaded",
+      "weather": "mist",
+      "terminal": false,
+      "enabled_actions": [
+        "launch"
+      ]
+    },
+    "attempt": {
+      "actor": "keeper",
+      "action": "launch",
+      "params": {}
+    },
+    "attempt_accepted": false
+  },
+  "protected": [
+    {
+      "moves": [
+        {
+          "actor": "keeper",
+          "action": "take_reading",
+          "params": {
+            "reading": "clear"
+          }
+        },
+        {
+          "actor": "keeper",
+          "action": "launch",
+          "params": {}
+        }
+      ],
+      "before": {
+        "stage": "loaded",
+        "weather": "clear"
+      },
+      "actual": {
+        "stage": "moored",
+        "weather": "clear",
+        "terminal": true
+      },
+      "expected": {
+        "stage": "moored",
+        "weather": "clear",
+        "terminal": true
+      }
+    },
+    {
+      "moves": [
+        {
+          "actor": "keeper",
+          "action": "take_reading",
+          "params": {
+            "reading": "hail"
+          }
+        }
+      ],
+      "before": {
+        "stage": "pier",
+        "weather": "clear"
+      },
+      "actual": {
+        "stage": "loaded",
+        "weather": "hail",
+        "terminal": true,
+        "enabled_actions": []
+      },
+      "expected": {
+        "stage": "loaded",
+        "weather": "hail",
+        "terminal": true,
+        "enabled_actions": []
+      }
+    }
+  ],
+  "exception": {
+    "rationale": "우박을 읽으면 그 자리에서 항해가 종료된다. 같은 적재 단계에 있어도 종결 위치의 수 없음은 합법이다.",
+    "treatment": "excluded_terminal",
+    "scenario": {
+      "moves": [
+        {
+          "actor": "keeper",
+          "action": "take_reading",
+          "params": {
+            "reading": "hail"
+          }
+        }
+      ],
+      "before": {
+        "stage": "pier",
+        "weather": "clear"
+      },
+      "actual": {
+        "stage": "loaded",
+        "weather": "hail",
+        "terminal": true,
+        "enabled_actions": []
+      },
+      "expected": {
+        "stage": "loaded",
+        "weather": "hail",
+        "terminal": true,
+        "enabled_actions": []
+      }
+    }
+  },
+  "coverage": {
+    "c38": {
+      "unit": "reachable_state",
+      "scope_count": 5,
+      "applicable_count": 3,
+      "holds_count": 2,
+      "violation_count": 1,
+      "excluded_count": 2,
+      "legal_exception_count": 1,
+      "vacuous": false,
+      "derivation": "도달 가능한 위치는 부두 1, 적재 3, 계류 1 또는 2. 심사할 비종결은 부두·맑음 적재·안개 적재 세 위치다. 우박 적재는 합법 종료 예외이며 계류 종결도 검사 분모에서 제외한다.",
+      "opportunities": [
+        {
+          "moves": [],
+          "outcome": "holds",
+          "legal_exception": false
+        },
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "take_reading",
+              "params": {
+                "reading": "clear"
+              }
+            }
+          ],
+          "outcome": "holds",
+          "legal_exception": false
+        },
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "take_reading",
+              "params": {
+                "reading": "mist"
+              }
+            }
+          ],
+          "outcome": "violated",
+          "legal_exception": false
+        },
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "take_reading",
+              "params": {
+                "reading": "hail"
+              }
+            }
+          ],
+          "outcome": "excluded",
+          "legal_exception": true
+        },
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "take_reading",
+              "params": {
+                "reading": "clear"
+              }
+            },
+            {
+              "actor": "keeper",
+              "action": "launch",
+              "params": {}
+            }
+          ],
+          "outcome": "excluded",
+          "legal_exception": false
+        }
+      ],
+      "first_applicable_depth": 0
+    },
+    "c39": {
+      "unit": "accepted_action_edge",
+      "scope_count": 1,
+      "applicable_count": 1,
+      "holds_count": 1,
+      "violation_count": 0,
+      "excluded_count": 0,
+      "legal_exception_count": 0,
+      "vacuous": false,
+      "derivation": "맑음 출항과 허용된 경우 안개 출항은 모두 기상을 유지하며 계류한다.",
+      "opportunities": [
+        {
+          "moves": [
+            {
+              "actor": "keeper",
+              "action": "take_reading",
+              "params": {
+                "reading": "clear"
+              }
+            },
+            {
+              "actor": "keeper",
+              "action": "launch",
+              "params": {}
+            }
+          ],
+          "outcome": "holds",
+          "legal_exception": false
+        }
+      ],
+      "first_applicable_depth": 2
+    }
+  },
+  "earliest_violation": {
+    "accepted_move_depth": 1,
+    "argument": "초기 부두에는 기상 읽기가 있다. 안개를 읽는 1수 직후는 종결되지 않았고 이어지는 출항 수가 없다."
+  }
+}

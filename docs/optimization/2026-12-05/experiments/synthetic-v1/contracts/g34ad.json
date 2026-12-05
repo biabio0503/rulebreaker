@@ -1,0 +1,22 @@
+{
+  "properties": [
+    {
+      "id": "c51",
+      "kind": "transition",
+      "basis": "intent",
+      "source": "A consignment drawn from local inventory preserves the total number of tiles on its two shelves.",
+      "action": "move_tiles",
+      "when": "not sponsored",
+      "expect": "post_store + post_rack == pre_store + pre_rack"
+    },
+    {
+      "id": "c52",
+      "kind": "transition",
+      "basis": "intent",
+      "source": "If the destination already held tiles, the new quantity is added to them.",
+      "action": "move_tiles",
+      "when": "rack > 0",
+      "expect": "post_rack == pre_rack + quantity"
+    }
+  ]
+}
