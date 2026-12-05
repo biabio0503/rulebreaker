@@ -1,5 +1,11 @@
 # RuleBreak 개발 현황
 
+## 2026-12-05 추론 개발 준비
+
+보고서 `958d1fe`에서 `feature/inference-optimization-2026-12-05`를 분기했다. [단계 계획](docs/optimization/2026-12-05/OPTIMIZATION_MASTER_PLAN.md), [추론 명세](docs/optimization/2026-12-05/INFERENCE_SPEC.md), [평가 계약](docs/optimization/2026-12-05/INFERENCE_BENCHMARK.md)과 합성 평가 자료를 준비했다. [실험 대장](docs/optimization/2026-12-05/EXPERIMENT_INDEX.md)은 experiments/·metrics/·logs/의 용도를, [결정 대장](docs/optimization/2026-12-05/DECISION_LOG.md)은 채택/보류 근거를, [성능 이력](docs/optimization/2026-12-05/PERFORMANCE_HISTORY.md)은 기존 실측을 담는다.
+
+다음은 개발 전용 CAUSE-01의 독립 최소 원인 테스트와 비교 조건을 동결하는 일이다. 제품 변경·추론 성능 측정은 미착수이며, 신규 봉인 3게임은 미개봉이다. [이번 준비 단계의 검증](docs/optimization/2026-12-05/logs/initialization.md)
+
 ## 2026-12-05 규칙 단독·설계 의도 기준선
 
 [범위 변경](docs/optimization/2026-12-05/SCOPE_REDUCTION.md) · [실행 결과](docs/optimization/2026-12-05/BASELINE.md) · [병목 분석](docs/optimization/2026-12-05/FAILURE_ANALYSIS.md)

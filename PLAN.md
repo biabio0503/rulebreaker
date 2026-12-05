@@ -9,3 +9,7 @@
 | 후속 연구 | 개발 분할의 원인별 빈도·재현 근거와 위험에 따라 우선순위를 정한다. 성능 변경은 다음 작업에서만 실험한다. |
 
 기준선 측정 절차는 [평가 계약](BENCHMARK_V2.md), 실행 명령은 [README](README.md), 후속 과제는 [최적화 계획](docs/optimization/2026-12-05/OPTIMIZATION_PLAN.md)에 있다. 이전 버전은 보존된 제출 커밋 `f8d8d4ed4697beb0943f9d72ed0e8463327dcaca`에서 같은 경로로 열 수 있다.
+
+## 2026-12-05 후속 추론 개발
+
+[8단계 개발 계획](docs/optimization/2026-12-05/OPTIMIZATION_MASTER_PLAN.md)에 의존성·구현 후보·회귀·채택 조건을 기록했다. 1단계는 개발에서 이미 탐지한 A/B 43행의 최소 원인 집합을 비교하는 실험으로 시작한다. [평가 동결과 독립 채점](docs/optimization/2026-12-05/INFERENCE_BENCHMARK.md)을 적용하고 [실험 대장](docs/optimization/2026-12-05/EXPERIMENT_INDEX.md)에서 실패와 재평가를 추적한다.
