@@ -13,8 +13,16 @@ from rulebreak.dsl.source import Path
 from rulebreak.engine import Engine, Move, State, Step
 
 from .board_types import Choice, Location, location, move_key, precise
-from .coverage_monitor import DutyObservations
+from .coverage_monitor import DutyObservations, observe_duties
 from .semantic_types import Basis, SemanticProperty, SemanticRequest, SemanticWitness
+
+_EDGE_KINDS = {
+    "transition",
+    "permission",
+    "resource_growth",
+    "resource_conservation",
+    "action_limit",
+}
 
 
 @dataclass(frozen=True)
@@ -140,6 +148,7 @@ class Checks:
         self.graph: list[Bound] = []
         self.coverage: dict[str, int] = {}
         self.observations: dict[str, DutyObservations] | None = None
+        self.unseen_edge_conditions: list[Bound] = []
         self.targets: set[tuple[str, str]] = set()
         slots: list[int] = []
         choices = {move_key(m): Choice(m) for m in c.moves}
@@ -242,6 +251,49 @@ class Checks:
                     pass
             choices.append(choice)
         return tuple(choices)
+
+    def observe_search(self) -> dict[str, DutyObservations]:
+        """Attach coverage only to the monitors owned by the live B traversal."""
+        self.observations = observe_duties(self.c, self.checks)
+        self.unseen_edge_conditions = [
+            b for b in self.checks if b.spec.kind in _EDGE_KINDS
+        ]
+        return self.observations
+
+    def observe_edge_conditions(
+        self, state: State, views: dict[str, dict[str, Scalar]]
+    ) -> None:
+        """Record reached pre-states independently of permission to take the move."""
+        if self.observations is None:
+            return
+        pending = []
+        for duty in self.unseen_edge_conditions:
+            row = self.observations[duty.spec.id]
+            if duty.when.op == "literal":
+                row.related_state_reached = bool(duty.when.value)
+                continue
+            if row.related_state_reached:
+                continue
+            for actor in duty.players:
+                try:
+                    if actor not in views:
+                        views[actor] = env(self.c, state, actor)
+                    old = views[actor]
+                    before = (
+                        old | prefix(old, "pre_") | duty.spec.params
+                        if duty.spec.action
+                        else old
+                    )
+                    if duty.when.evaluate(before):
+                        row.related_state_reached = True
+                        break
+                except ValueError:
+                    # A grounded argument can still be unknown at a bare state.
+                    # Only real monitor checks can change the verifier's verdict.
+                    continue
+            if not row.related_state_reached:
+                pending.append(duty)
+        self.unseen_edge_conditions = pending
 
     def state(
         self,
@@ -369,6 +421,8 @@ class Checks:
                                     {k: view[k] for k in b.expect.refs | b.when.refs},
                                 )
                             )
+        if self.observations is not None and self.unseen_edge_conditions:
+            self.observe_edge_conditions(state, views)
         return out
 
     @staticmethod
@@ -393,17 +447,7 @@ class Checks:
         decisions: dict[bool, Bound] = {}
         for b in self.checks:
             p = b.spec
-            if (
-                p.kind
-                not in {
-                    "permission",
-                    "transition",
-                    "resource_growth",
-                    "resource_conservation",
-                    "action_limit",
-                }
-                or m.actor not in b.players
-            ):
+            if p.kind not in _EDGE_KINDS or m.actor not in b.players:
                 continue
             row = self.observations[p.id] if self.observations is not None else None
             if row is not None and step.allowed and m.action in row.auxiliary_actions:
@@ -468,7 +512,7 @@ class Checks:
                 expected = True
                 actual = ready and bool(b.expect.evaluate(after))
                 if row is not None:
-                    if ready and not actual:
+                    if ready and (row.constrains_occurrence or not actual):
                         row.checked_actions.add(m.action)
                     if ready:
                         row.assertion(after, m, outputs, direct=True)

@@ -116,8 +116,30 @@ def simplified_expectation(engine: Engine, duty: Bound) -> Expr:
     """
     fields = _fields(engine)
 
+    antecedent = None
+    if duty.spec.kind == "invariant":
+        antecedent = duty.when
+    elif duty.spec.kind == "transition":
+        # Bare state names in 'when' denote the old state; in 'expect' they
+        # denote the new state. A parameter retains its binding on both sides.
+        action = next(a for a in engine.model.actions if a.id == duty.spec.action)
+        before_names = (
+            fields | {"active_player", "game_result"}
+        ) - action.params.keys()
+
+        def before(expr: Expr) -> Expr:
+            if expr.op == "name" and expr.value in before_names:
+                return Expr("name", expr.kind, "pre_" + str(expr.value))
+            if not expr.children:
+                return expr
+            return Expr(
+                expr.op, expr.kind, children=tuple(before(c) for c in expr.children)
+            )
+
+        antecedent = before(duty.when)
+
     def simplify(expr: Expr) -> Expr:
-        if duty.spec.kind == "invariant" and expr == duty.when:
+        if expr == antecedent:
             # The state monitor enters the expectation only under this predicate.
             return Expr("literal", BOOL, True)
         if expr.op == "literal":
@@ -294,8 +316,8 @@ def _duty(engine: Engine, index: _Index, b: Bound, expectation: Expr) -> StaticD
             and (
                 targets
                 or p.prerequisite_actions
-                or expectation.op == "literal"
-                and expectation.value is False
+                or expectation.op != "literal"
+                or expectation.value is False
             )
         )
     ):

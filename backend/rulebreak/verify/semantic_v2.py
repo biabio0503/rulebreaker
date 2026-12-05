@@ -24,7 +24,7 @@ from .board_types import (
     rule_locations,
 )
 from .contract_coverage import build_contract_coverage
-from .coverage_monitor import fired_outputs, observe_duties
+from .coverage_monitor import fired_outputs
 from .semantic_causes import diagnostic_reads, direct_causes, observation_values
 from .semantic_checks import Bound, Checks, env, fact
 from .semantic_graph import Edges, certificate, shortest_lasso, sinks
@@ -412,8 +412,7 @@ def verify_semantic(
         inputs_bound = True
         coverage = machine.coverage
         if request.mode == "intent":
-            observations = observe_duties(machine.c, machine.checks.checks)
-            machine.checks.observations = observations
+            observations = machine.checks.observe_search()
             check_time()
         start, initial = machine.initial()
         if observations is not None:

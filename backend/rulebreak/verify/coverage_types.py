@@ -1,6 +1,6 @@
 """Evidence of which parts of supplied design contracts the search exercised."""
 
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field
 
@@ -20,12 +20,15 @@ class StaticDuty(Record):
     constrained_effects: dict[str, list[str]] = Field(default_factory=dict)
 
 
+CandidatePair = Annotated[tuple[str, str], Field(strict=False)]
+
+
 class StaticCoverage(Record):
     duties: dict[str, StaticDuty]
     unreferenced_actions: list[str]
     unobserved_variables: list[str]
-    duplicate_candidates: list[tuple[str, str]]
-    conflict_candidates: list[tuple[str, str]]
+    duplicate_candidates: list[CandidatePair]
+    conflict_candidates: list[CandidatePair]
 
 
 DutyStatus = Literal[

@@ -53,7 +53,7 @@ def grade(cases, predictions):
         row["total"] += 1
         if not matches:
             differences.append(
-                dict(metric=metric, case=case_key, actual=got, expected=want)
+                {"metric": metric, "case": case_key, "actual": got, "expected": want}
             )
 
     for case in cases:

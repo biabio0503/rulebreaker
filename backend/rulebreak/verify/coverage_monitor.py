@@ -67,6 +67,7 @@ class DutyObservations:
     field_bindings: dict[str, str] = field(default_factory=dict)
     outputs: frozenset[str] = frozenset()
     auxiliary_actions: frozenset[str] = frozenset()
+    constrains_occurrence: bool = False
 
     def scope(self, antecedent: bool) -> None:
         self.opportunities += 1
@@ -142,5 +143,8 @@ def observe_duties(engine: Engine, duties: list[Bound]) -> dict[str, DutyObserva
             field_bindings=fields,
             outputs=outputs,
             auxiliary_actions=frozenset(auxiliary),
+            constrains_occurrence=prop.kind == "transition"
+            and not fields
+            and (expr.op != "literal" or expr.value is False),
         )
     return rows
