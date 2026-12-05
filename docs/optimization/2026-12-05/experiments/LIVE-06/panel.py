@@ -36,7 +36,7 @@ def row(name, model, edges, ends=(), *, depth=12, split="dev", query="p == 3", k
 
 def cases():
     return [
-        row("dormant", fixture([action("blocked", "p == 2"), action("start", "p == 0", set_place(1)), action("finish", "p == 1", set_place(3), set_place(3, "p == 4"))]),
+        row("dormant", fixture([action("blocked", "p == 2"), action("start", "p == 0", set_place(1)), action("finish", "p == 1", set_place(3), {"if": "p == 4", "add_reward": 1})]),
             {0: {"start": 1}, 1: {"finish": 3}, 3: {}}, [3], fired={"finish.effects.1": False}),
         row("initial_only", fixture([action("start", "p == 0", set_place(1)), action("finish", "p == 1", set_place(3))]),
             {0: {"start": 1}, 1: {"finish": 3}, 3: {}}, [3], normal=True),
