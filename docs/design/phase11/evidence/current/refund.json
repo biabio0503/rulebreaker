@@ -1,0 +1,246 @@
+{
+  "scenario": "refund",
+  "checked": [
+    {
+      "shot": "intent",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "analysis": "CONFIRMED",
+      "bounds": {
+        "depth": 24,
+        "states": 12000,
+        "seconds": 3,
+        "transitions": 100000
+      },
+      "properties": [
+        "refund_amount"
+      ]
+    },
+    {
+      "shot": "finding",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "shot": "replay",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "refundMoves": [
+        "apply",
+        "pay",
+        "cancel"
+      ],
+      "trace": "반례 재생\n재생할 단계\n0 · 초기 상태\n1 · visitor / apply\n2 · visitor / pay\n3 · visitor / cancel · 최초 위반 관측\n전체 행동열 · 3수\n이전 단계\n다음 단계\n처음부터 재생\n3수 · 최초 위반 관측\n\nvisitor / cancel · 대상 확인 불가\n\n허용 · ALLOWED · 행동 조건(guard) true\n\n행동 cancel의 허용 조건은 \"paid and not started\"입니다. 이 단계의 평가 결과는 true입니다. 행동 규칙 보기 · cancel\n\ncancel.effects.0 · 조건 true · 실행됨\ncancel.effects.1 · 조건 true · 실행됨\n이전 상태와 이후 상태\n주체\t항목\t이전\t이후\t변화\nvisitor\tstate.application\ttrue\ttrue\t—\nvisitor\tstate.bib\tfalse\tfalse\t—\nvisitor\tstate.cash\t1\t4\t변경\nvisitor\tstate.paid\ttrue\ttrue\t—\nvisitor\tstate.returned\tfalse\ttrue\t변경\nvisitor\tstate.started\tfalse\tfalse\t—\nvisitor\tcontribution.visits\t0\t0\t—\nvisitor\treward\t0\t0\t—\nvisitor\tterminal\tfalse\ttrue\t변경\ncandidate · actions.4.id · 93행 13열\ncandidate · actions.4.guard · 94행 16열\ncandidate · actions.4.effects.0 · 96행 9열\ncandidate · actions.4.effects.1 · 100행 9열"
+    },
+    {
+      "shot": "finding-graph",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "shot": "coverage",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "shot": "cause",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "export": "event_edition-verification.json"
+    },
+    {
+      "export": "event_edition-verification.md"
+    },
+    {
+      "shot": "edited",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "analysis": "INCONCLUSIVE",
+      "bounds": {
+        "depth": 24,
+        "states": 12000,
+        "seconds": 3,
+        "transitions": 100000
+      },
+      "properties": []
+    },
+    {
+      "recheck": {
+        "refund_amount": {
+          "status": "exercised",
+          "opportunities": 2,
+          "antecedent_true": 2,
+          "applications": 2,
+          "checks": 2,
+          "violations": 0,
+          "executed_actions": [
+            "cancel"
+          ],
+          "checked_actions": [
+            "cancel"
+          ],
+          "checked_variables": [
+            "cash"
+          ],
+          "related_state_reached": true
+        },
+        "paid_bib": {
+          "status": "exercised",
+          "opportunities": 7,
+          "antecedent_true": 7,
+          "applications": 2,
+          "checks": 2,
+          "violations": 0,
+          "executed_actions": [
+            "assign_bib"
+          ],
+          "checked_actions": [
+            "assign_bib"
+          ],
+          "checked_variables": [],
+          "related_state_reached": true
+        },
+        "large_bib_deposit": {
+          "status": "vacuous",
+          "opportunities": 1,
+          "antecedent_true": 0,
+          "applications": 0,
+          "checks": 0,
+          "violations": 0,
+          "executed_actions": [
+            "assign_bib"
+          ],
+          "checked_actions": [],
+          "checked_variables": [],
+          "related_state_reached": false
+        }
+      }
+    },
+    {
+      "shot": "rechecked",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "analysis": "BOUNDED_NO_FINDING",
+      "bounds": {
+        "depth": 0,
+        "states": 12000,
+        "seconds": 3,
+        "transitions": 100000
+      },
+      "properties": []
+    },
+    {
+      "shot": "partial",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "shot": "liveness",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    }
+  ],
+  "api": [
+    [
+      "GET",
+      "/api/v1/examples",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/projects",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/projects",
+      201
+    ],
+    [
+      "GET",
+      "/api/v1/projects/e2250ba381f24279bc7d49bf0a25ae86/runs",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/validate",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/semantic/intent-file",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/semantic/result",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/semantic/replay",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/semantic/causes",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/semantic/liveness",
+      200
+    ]
+  ],
+  "pageErrors": []
+}

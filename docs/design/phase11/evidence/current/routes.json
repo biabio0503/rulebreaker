@@ -1,0 +1,205 @@
+{
+  "scenario": "routes",
+  "checked": [
+    {
+      "catalog": [
+        "보드게임 · 차례커넥트 포 · 마지막 네 칸상대 차례에 둘 수 있는 수를 찾아 재생하고, 정상 수를 보존한 수정을 검증합니다.예제 열기 ",
+        "출석 · 보너스동아리 출석출석 보너스의 가입 기간과 평생 범위를 비교합니다.예제 열기 ",
+        "게임 · 보상퀘스트 보상영수증 재발급이 퀘스트 보상에 미치는 영향을 추적합니다.예제 열기 ",
+        "봉사 · 기여봉사 포인트봉사 기여도와 보상이 일치하는 정상 규칙을 확인합니다.예제 열기 "
+      ],
+      "nav": "워크스페이스\nDashboard\n규칙 설계\nRule Studio\n실행 분석\nSimulator\nExploit Hunter\nExploit Replay\nRule Graph\n분석 기록\nReport\nVersion History"
+    },
+    {
+      "shot": "studio",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "semanticSummaryInitial": {
+        "x": 228,
+        "y": 803.109375,
+        "width": 952,
+        "height": 19
+      },
+      "semanticInitiallyOpen": false,
+      "innerHeight": 900
+    },
+    {
+      "shot": "form",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "shot": "invalid",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "emptyRoute": "Exploit Replay",
+      "content": "ANALYSIS / PAIRED REPLAY\nExploit Replay\n\n정상 경로와 대안 경로를 재생하고 단계별 보상 차이를 확인합니다.\n\n탐색 목록\n재현할 경로를 선택하세요\n\nExploit Hunter에서 경로의 재현 버튼을 누르세요."
+    },
+    {
+      "shot": "report-empty",
+      "route": "#/{project}/report",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "emptyRoute": "Report",
+      "content": "실행 기록\nReport\n\n저장된 분석의 결과와 검증 범위를 확인하고 내보냅니다.\n\n분석 보고서\n저장된 실행이 없습니다\n\n탐색 열기"
+    },
+    {
+      "shot": "simulator",
+      "route": "#/{project}/simulator",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "shot": "hunter",
+      "route": "#/{project}/hunter",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "shot": "hunt-replay",
+      "route": "#/{project}/replay",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "shot": "graph",
+      "route": "#/{project}/graph",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "shot": "report",
+      "route": "#/{project}/report",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "shot": "history",
+      "route": "#/{project}/history",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    }
+  ],
+  "api": [
+    [
+      "GET",
+      "/api/v1/examples",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/projects",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/projects",
+      201
+    ],
+    [
+      "GET",
+      "/api/v1/projects/d184f77f7ab04736b0f7326312f7258f/runs",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/revisions/ef9814006e8c48e28c5dd2843fed305e",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/validate",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/validate",
+      400
+    ],
+    [
+      "POST",
+      "/api/v1/projects/d184f77f7ab04736b0f7326312f7258f/revisions",
+      201
+    ],
+    [
+      "POST",
+      "/api/v1/simulate",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/runs/hunt",
+      202
+    ],
+    [
+      "GET",
+      "/api/v1/runs/a15b4303ab684e36b4f448109ba6b154",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/runs/a15b4303ab684e36b4f448109ba6b154/pairs/0",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/revisions/15cf5d3d54ef44199540a89f13893d4e/graph",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/runs/a15b4303ab684e36b4f448109ba6b154/report",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/projects/d184f77f7ab04736b0f7326312f7258f/revisions",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/revisions/15cf5d3d54ef44199540a89f13893d4e",
+      200
+    ]
+  ],
+  "pageErrors": []
+}

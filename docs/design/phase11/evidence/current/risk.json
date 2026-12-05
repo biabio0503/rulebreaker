@@ -1,0 +1,64 @@
+{
+  "scenario": "risk",
+  "checked": [
+    {
+      "analysis": "POTENTIAL_RISK",
+      "bounds": {
+        "depth": 24,
+        "states": 12000,
+        "seconds": 3,
+        "transitions": 100000
+      },
+      "properties": [
+        "symmetry_2"
+      ]
+    },
+    {
+      "shot": "risk",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    }
+  ],
+  "api": [
+    [
+      "GET",
+      "/api/v1/examples",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/projects",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/projects",
+      201
+    ],
+    [
+      "GET",
+      "/api/v1/projects/6ca08bfbdd0942f2a29c5ad8103f8c09/runs",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/validate",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/semantic/result",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/semantic/replay",
+      200
+    ]
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,30 @@
+{
+  "scenario": "connection",
+  "checked": [
+    {
+      "shot": "connection",
+      "route": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "failure": "RuleBreak 로컬 백엔드 연결을 확인하세요. 서버를 실행한 뒤 같은 작업을 다시 시도할 수 있습니다."
+    }
+  ],
+  "api": [
+    [
+      "GET",
+      "/api/v1/examples",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/projects",
+      200
+    ]
+  ],
+  "pageErrors": []
+}

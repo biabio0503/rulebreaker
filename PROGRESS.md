@@ -329,3 +329,7 @@ Phase 0에서 분기한 전용 브랜치의 제품 `b2bd696`에서 B 분석·API
 ## 2026-12-05 · 제출 준비
 
 제품 `4dd5ba2`와 행사 보고 `74fdb46`에서 제출 브랜치를 분기했다. [저장소 감사](docs/submission-preparation/REPOSITORY_AUDIT.md)에 Git·파일·원격 보존 범위를, [UI 인수인계](docs/submission-preparation/UIUX_HANDOFF.md)에 현재 8개 화면과 재검증 경로를 기록했다. 다음 작업은 행사 환불과 커넥트 포의 첫 진입 개선이다. 현재 범위와 과거 연구 게이트는 [문서 안내](docs/submission-preparation/DOCUMENTATION_POLICY.md)에서 구분한다.
+
+## 2026-12-05 · Phase 11 규칙 디버거 UX 설계
+
+제출 준비 `60e7386`에서 `feature/phase11-ux-design`을 분기했다. [Phase 12 인수인계](docs/design/phase11/PHASE12_HANDOFF.md)에 설계 문서 16개, [오프라인 프로토타입](docs/design/phase11/prototype/index.html), [실제 UI 감사](docs/design/phase11/UX_AUDIT.md), [두 해상도의 화면 검토](docs/design/phase11/WORKSPACE_LAYOUT.md)와 재현 명령을 연결했다. 8개 기존 화면을 조작하고, 실제 API 캡처 6개로 17개 설계 상태와 여섯 과제를 확인했다. 원문/결과 불일치와 선택·포커스 문제를 고쳐 독립 회귀 8건을 통과했다. 다음 작업은 공통 상태·컴포넌트 계약을 통합한 뒤 A/B/C 담당 영역을 구현하는 것이다. 기존 제품은 제출 준비 판본에 있다.

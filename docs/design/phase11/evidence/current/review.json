@@ -1,0 +1,69 @@
+{
+  "scenario": "review",
+  "checked": [
+    {
+      "shot": "suggestion",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "analysis": "CONFIRMED",
+      "bounds": {
+        "depth": 24,
+        "states": 12000,
+        "seconds": 3,
+        "transitions": 100000
+      },
+      "properties": [
+        "proposal_d0419705b067c0f3c1b9"
+      ]
+    }
+  ],
+  "api": [
+    [
+      "GET",
+      "/api/v1/examples",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/projects",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/projects",
+      201
+    ],
+    [
+      "GET",
+      "/api/v1/projects/4f6fd5ca588844969655ebbcfcc06117/runs",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/validate",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/semantic/contracts/review",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/semantic/contracts/adopt",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/semantic/result",
+      200
+    ]
+  ],
+  "pageErrors": []
+}

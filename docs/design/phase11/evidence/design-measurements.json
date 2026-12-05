@@ -1,0 +1,99 @@
+{
+  "errors": [],
+  "checks": {
+    "layout-1440": {
+      "outerW": 1440,
+      "innerW": 1440,
+      "screenReaderHeadings": [
+        "cancel",
+        "확정 결함 발견"
+      ],
+      "sidebar": true,
+      "inspector": true,
+      "editor": 838.40625
+    },
+    "layout-1920": {
+      "outerW": 1920,
+      "innerW": 1920,
+      "screenReaderHeadings": [
+        "cancel",
+        "확정 결함 발견"
+      ],
+      "sidebar": true,
+      "inspector": true,
+      "editor": 1218
+    },
+    "layout-768": {
+      "outerW": 768,
+      "innerW": 768,
+      "screenReaderHeadings": [
+        "cancel"
+      ],
+      "sidebar": false,
+      "inspector": false,
+      "editor": 724
+    },
+    "layout-390": {
+      "outerW": 390,
+      "innerW": 390,
+      "screenReaderHeadings": [
+        "cancel"
+      ],
+      "sidebar": false,
+      "inspector": false,
+      "editor": 346
+    },
+    "overlay": {
+      "focus": "inspector",
+      "tab": {
+        "target": "deck",
+        "inside": false
+      },
+      "closed": true
+    },
+    "initial-replay": {
+      "heading": "행동 규칙\ncancel\n취소\n\n납부한 참가자가 출발 전에 취소할 때 적용하는 조건과 효과입니다.",
+      "table": "상태 변화 visitor / apply",
+      "selected": "1\napply"
+    },
+    "yaml-dirty": {
+      "footer": "설계 프로토타입\n오프라인 캡처\nB · 설계 의도\n탐색 완료",
+      "inspector": "도달 공간 탐색 완료\n확정 결함 발견\n상태 7\n행동 검사 35\n발견 1",
+      "exportEnabled": true,
+      "liveSource": true
+    },
+    "run-revision-race": {
+      "footer": "설계 프로토타입\n오프라인 캡처\nB · 설계 의도\n탐색 완료",
+      "ins": "도달 공간 탐색 완료\n확정 결함 발견\n상태 7\n행동 검사 35\n발견 1\n발견\n원인 후보\n커버리지\n범위\n취소 후 환불액 초과\nrefund_amount\n위반 조건과 관측\npost_cash == pre_cash + 1\n기대 판정\ntrue\n관측 판정\nfalse\npost_cash\n4\npre_cash\n1\nstep_reason\nALLOWED\n반례 재생 · 3수\n관련 규칙으로 이동",
+      "ui": {
+        "dirty": false,
+        "match": false,
+        "hasResult": true
+      }
+    },
+    "contract-bleed": {
+      "inspector": "도달 공간 탐색 완료\n검증 범위 내 결함 미발견\n상태 8\n행동 검사 32\n발견 0\n발견\n원인 후보\n커버리지\n범위\n정상 예외 확인\npresent_invite → enter\n\n티켓 없이 초대를 제시한 뒤 입장했습니다. 두 행동 모두 시뮬레이터가 허용했습니다.\n\n계약별 적용 범위\nentry_pass\n검사됨\n\n기회 8 · 전제 성립 8 · 검사 2 · 위반 0\n\ndraw_receipt\n검사됨\n\n기회 2 · 전제 성립 2 · 검사 2 · 위반 0",
+      "mode": "설계 프로토타입\n오프라인 캡처\nB · 설계 의도\n탐색 완료",
+      "ui": {
+        "contractEdits": {},
+        "expected": "ticket or invited"
+      }
+    },
+    "native-back": {
+      "url": "confirmed",
+      "preserved": false
+    },
+    "partial-interpretation": "부분 탐색\n탐색 미완료\n상태 2\n행동 검사 9\n발견 0\n발견\n원인 후보\n커버리지\n범위\n상태 한도 2 도달\n\n탐색하지 않은 경로가 남았습니다. 이번 범위에서 반례를 확보하지 못했습니다.\n\n탐색 한도 조정",
+    "keyboard": {
+      "checkbox": {
+        "tag": "BODY",
+        "id": ""
+      },
+      "timeline": {
+        "tag": "BUTTON",
+        "cmd": "step:2",
+        "classes": "node on "
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "scenario": "waiting",
+  "checked": [
+    {
+      "shot": "waiting",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    }
+  ],
+  "api": [
+    [
+      "GET",
+      "/api/v1/examples",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/projects",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/projects",
+      201
+    ],
+    [
+      "GET",
+      "/api/v1/projects/bbebe25baae54fa2838a4481c056718d/runs",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/revisions/6c99773832f24b01aeb3ec9ce26afc0d",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/validate",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/semantic/result",
+      200
+    ]
+  ],
+  "pageErrors": []
+}

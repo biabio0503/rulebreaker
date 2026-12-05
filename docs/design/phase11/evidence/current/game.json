@@ -1,0 +1,91 @@
+{
+  "scenario": "game",
+  "checked": [
+    {
+      "analysis": "CONFIRMED",
+      "bounds": {
+        "depth": 24,
+        "states": 12000,
+        "seconds": 3,
+        "transitions": 100000
+      },
+      "properties": [
+        "turn_gold"
+      ]
+    },
+    {
+      "shot": "report-after-analysis",
+      "route": "#/{project}/report",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    },
+    {
+      "navigation": "Saved example; A result no longer displayed after Report → Studio"
+    },
+    {
+      "analysis": "PROVEN",
+      "bounds": {
+        "depth": 24,
+        "states": 12000,
+        "seconds": 3,
+        "transitions": 100000
+      },
+      "properties": []
+    },
+    {
+      "shot": "complete",
+      "route": "#/{project}/studio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440
+    }
+  ],
+  "api": [
+    [
+      "GET",
+      "/api/v1/examples",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/projects",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/projects",
+      201
+    ],
+    [
+      "GET",
+      "/api/v1/revisions/815e8ef74010412fafa4f66b966d5121",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/projects/8ba99da02b9f4f40869668298e1e7088/runs",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/validate",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/semantic/result",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/semantic/replay",
+      200
+    ]
+  ],
+  "pageErrors": []
+}

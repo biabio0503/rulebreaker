@@ -1,0 +1,61 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "name": "입력 즉시 stale 결과 및 내보내기 차단",
+      "passed": true,
+      "observed": "이전 모델 결과\n편집 후 재검증 필요\n\n서로 다른 입력의 증거가 섞이지 않도록 이전 실행을 별도로 보관합니다.\n\n이전 모델\nb444c96dcc6e\n이전 총평\n확정 결함 발견\n이전 실행 열람\n동일 조건 재검증"
+    },
+    {
+      "name": "대기 중 입력 변경 후 이전 완료 응답 무효화",
+      "passed": true,
+      "observed": {
+        "dirty": true,
+        "result": false,
+        "same": false
+      }
+    },
+    {
+      "name": "재생 직접 진입 첫 단계 일치",
+      "passed": true,
+      "observed": [
+        "apply",
+        "상태 변화 visitor / apply",
+        "1\napply"
+      ]
+    },
+    {
+      "name": "후보 소스 대상 일치",
+      "passed": true,
+      "observed": [
+        "선택한 원문 위치\nstate.cash.initial\nL16\n\n같은 판본에서 선택한 노드 또는 후보의 원문을 확인합니다.",
+        "model.yaml\nL16–23",
+        " 선택 위치 · L16\n원문 편집"
+      ]
+    },
+    {
+      "name": "게임의 변경 비교에서 환불 경로 격리",
+      "passed": true,
+      "observed": "이전 실행 · 읽기 전용\n확정 결함 발견\n원문 지문\n032c48fc24d16692\n입력 조건\n5bcfe8013b310a0a\n탐색 범위\nexhaustive\n발견\n금색의 차례 조건 위반\n반례\ndrop_gold\n      - c7\n      initial: c1\n  guard: (column == 'c1' and top_1 == 'empty') or (column == 'c4' and top_4 == 'empty')\n    or (column == 'c6' and top_6 == 'empty') or (column == 'c7' and top_7 == 'empty')\n이 실행의 표시용 캡처 저장"
+    },
+    {
+      "name": "뒤로가기 취소 시 초안 보존",
+      "passed": true,
+      "observed": {
+        "prompt": true,
+        "route": "#yaml",
+        "source": "id: my-unsaved-text"
+      }
+    },
+    {
+      "name": "좁은 화면 키보드 패널 접근과 Escape 복귀",
+      "passed": true,
+      "observed": "Tab 13회 판넬 내, Escape 후 rail"
+    },
+    {
+      "name": "전체 변수 토글 키보드 포커스 유지",
+      "passed": true,
+      "observed": "all-values"
+    }
+  ]
+}

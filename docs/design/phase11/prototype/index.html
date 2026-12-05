@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>RuleBreak · 규칙 디버거</title>
+    <link rel="icon" href="../../../../frontend/src/brand.svg" />
+    <link rel="stylesheet" href="workspace.css" />
+    <script defer src="captures.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="views.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#editor-area">작업 영역으로 이동</a>
+    <div id="app"></div>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div id="dialog-body"></div>
+    </dialog>
+    <div
+      class="sr"
+      id="announcement"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+  </body>
+</html>
