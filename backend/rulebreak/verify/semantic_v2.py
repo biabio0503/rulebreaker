@@ -364,6 +364,8 @@ def verify_semantic(
     # Keep only a lightweight BFS endpoint for each supplemental proof. Attach it
     # after primary findings, so optional frames never displace another obligation.
     alternatives: dict[str, tuple[SemanticWitness, int, Choice]] = {}
+    inferred_endpoints: dict[str, tuple[SemanticWitness, int, Choice | None]] = {}
+    defer_inferred = False
     symmetry: SymmetryChecks | None = None
     online = False
     worlds: list[World] = []
@@ -418,6 +420,18 @@ def verify_semantic(
                 if len(found) >= MAX_FINDINGS:
                     raise _Cutoff("evidence_limit")
                 found[key + ":alternative"] = machine.attach(w, history)
+            except _Cutoff as stop:
+                reason, extent = str(stop), "partial"
+                break
+        for key, (w, node, extra) in inferred_endpoints.items():
+            try:
+                check_time()
+                if len(found) >= MAX_FINDINGS:
+                    raise _Cutoff("evidence_limit")
+                history = _path(parents, node)
+                if extra is not None:
+                    history.append(extra)
+                found[key] = machine.attach(w, history)
             except _Cutoff as stop:
                 reason, extent = str(stop), "partial"
                 break
@@ -533,6 +547,7 @@ def verify_semantic(
         ids = {start: 0}
         parents: list[tuple[int, Choice] | None] = [None]
         edges: Edges = [[]]
+        defer_inferred = any(b.basis != "inferred" for b in machine.checks.checks)
         broad = independent_invariant_causes or request.independent_invariant_causes
         invariants = [
             b
@@ -571,6 +586,10 @@ def verify_semantic(
         ) -> None:
             for w in obs:
                 key = w.property_id
+                if defer_inferred and w.basis == "inferred":
+                    # One lightweight BFS endpoint per risk while explicit evidence has priority.
+                    inferred_endpoints.setdefault(key, (w, node, extra))
+                    continue
                 first = found.get(key)
                 if first is not None:
                     if extra is None or key in alternatives or w.actor != first.actor:
@@ -609,7 +628,7 @@ def verify_semantic(
                 and graph_capture is None
                 and not invariants
                 and not domains
-                and all(key in found for key in coverage)
+                and all(key in found or key in inferred_endpoints for key in coverage)
             ):
                 return finish("CONFIRMED", "all_properties_have_counterexamples")
             node = cursor
