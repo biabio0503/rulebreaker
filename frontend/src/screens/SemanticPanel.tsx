@@ -1,3 +1,4 @@
+import { ContractReviewPanel } from "./ContractReviewPanel";
 import { downloadText } from "../download";
 import { useEffect, useRef, useState } from "react";
 import { api, one, type RuleModel, type Schemas } from "../api/client";
@@ -37,6 +38,7 @@ export default function SemanticPanel({
     [transitions, setTransitions] = useState("100000"),
     [seconds, setSeconds] = useState("3"),
     [busy, setBusy] = useState(false);
+  const [receipt, setReceipt] = useState<Schemas["ContractAdoption"]>();
   const [error, setError] = useState<unknown>();
   const [result, setResult] = useState<{
     key: string;
@@ -251,6 +253,33 @@ export default function SemanticPanel({
               검사 속성 추가
             </button>
           </>
+        )}
+        {model && boundsValid && !editingIntent && (
+          <ContractReviewPanel
+            key={key}
+            body={body}
+            apply={(accepted) => {
+              setReceipt(accepted);
+              setProps(accepted.contract.properties ?? []);
+              setMode("intent");
+            }}
+          />
+        )}
+        {receipt && (
+          <div className="action-row">
+            <span>최근 채택 · {receipt.original_property}</span>
+            <button
+              onClick={() =>
+                downloadText(
+                  "contract-adoption.json",
+                  JSON.stringify(receipt, null, 2),
+                  "application/json",
+                )
+              }
+            >
+              채택 이력 내보내기
+            </button>
+          </div>
         )}
         <button
           className="primary"

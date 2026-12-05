@@ -1,0 +1,37 @@
+.............FF.                                                         [100%]
+=================================== FAILURES ===================================
+________________ test_no_tautological_or_impossible_new_duties _________________
+
+    def test_no_tautological_or_impossible_new_duties():
+>       assert not run(arena(), duty(expect="post_stock == post_stock"))[2].suggestions
+E       AssertionError: assert not [ContractSuggestion(kind='CONTRACT_SUGGESTION', token='79bfa1fe5c74ddc0499a78b8d23f26a5e0b24f1e2c95d44729507a7d2067352...onale='ship와 post의 대응 역할, 실행 가드, 조건부 쓰기 대상을 확인하고 전건·기대식의 시점을 보존했습니다.', exception='수량 변화가 서로 다릅니다. 의도된 비용·보상이면 거절하세요.')]
+E        +  where [ContractSuggestion(kind='CONTRACT_SUGGESTION', token='79bfa1fe5c74ddc0499a78b8d23f26a5e0b24f1e2c95d44729507a7d2067352...onale='ship와 post의 대응 역할, 실행 가드, 조건부 쓰기 대상을 확인하고 전건·기대식의 시점을 보존했습니다.', exception='수량 변화가 서로 다릅니다. 의도된 비용·보상이면 거절하세요.')] = ContractReview(model_hash='63eb10b66ea3a1091c6b312cec6447f6006f8dc8fc5c33f25aa94795c121741e', contract_hash='5558d2b36...ate', 'reward', 'spare', 'stock', 'work'], text='정적 계약이 결과를 제약하지 않는 변수입니다. 허용 범위·변화량·면제 조건은 무엇인가요?')], risk_check=None).suggestions
+
+tests/test_contract_review.py:105: AssertionError
+_________________ test_competing_inputs_and_distinct_channels __________________
+
+    def test_competing_inputs_and_distinct_channels():
+        model,req,report=run(arena(),duty(),duty(id="different",expect="post_stock == pre_stock + 2"))
+        assert not report.suggestions
+        assert run(arena(),duty(),duty(id="same"))[2].suggestions.__len__()==1
+        inv={"id":"excludes", "kind":"invariant","when":"gate","expect":"not (spare > 2)"}
+        logic=run(arena(),inv,channels=frozenset({"logic"}))[2]
+        assert not logic.suggestions
+        assert {n.kind for n in logic.notes if n.relation=="converse"}=={"NEEDS_INTENT"}
+        assert {n.relation for n in logic.notes if n.kind=="LOGICAL_CONSEQUENCE"}=={"mutual_exclusion","contrapositive"}
+        cov=run(arena(),inv,channels=frozenset({"coverage"}))[2]
+>       assert any(n.kind=="NEEDS_INTENT" and "post" in n.targets for n in cov.notes)
+E       assert False
+E        +  where False = any(<generator object test_competing_inputs_and_distinct_channels.<locals>.<genexpr> at 0x10c731d80>)
+
+tests/test_contract_review.py:119: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /Users/junsuk/Documents/ChatGPT/오소소 텀프/rulebreaker-phase5-contract-expansion/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_contract_review.py::test_no_tautological_or_impossible_new_duties
+FAILED tests/test_contract_review.py::test_competing_inputs_and_distinct_channels
+2 failed, 14 passed, 1 warning in 0.99s

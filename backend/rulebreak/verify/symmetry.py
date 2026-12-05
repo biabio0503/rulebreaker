@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import re
 from collections import Counter, defaultdict
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
+from itertools import combinations
 from typing import Literal
 
 from pydantic import ValidationError
@@ -35,7 +36,9 @@ __all__ = [
     "Profile",
     "Strategy",
     "Write",
+    "action_role_pairs",
     "hypotheses",
+    "render_expression",
     "shape",
     "symmetry_families",
 ]
@@ -99,15 +102,16 @@ def shape(expr: Expr, roles: Mapping[str, str]) -> SemanticKey:
     return (op, *children)
 
 
-def _render(
+def render_expression(
     expr: Expr, names: Mapping[str, str], before: frozenset[str] = frozenset()
 ) -> str:
+    """Serialize the bound DSL tree using exact variable names and evaluation order."""
     if expr.op == "literal":
         return repr(expr.value)
     if expr.op == "name":
         name = names[str(expr.value)]
         return "pre_" + name if name in before else name
-    children = [_render(c, names, before) for c in expr.children]
+    children = [render_expression(c, names, before) for c in expr.children]
     if expr.op in {"not", "neg"}:
         return "(" + ("not " if expr.op == "not" else "-") + children[0] + ")"
     return "(" + (" " + OPS[expr.op] + " ").join(children) + ")"
@@ -225,6 +229,52 @@ def _align_objects(
         for field, matches in fields.items():
             if len(matches) == 1:
                 roles[action][field] = "@aligned:" + repr(next(iter(matches)))
+
+
+def action_role_pairs(
+    compiled: Compiled, model: Model, sources: set[str]
+) -> Iterator[tuple[Profile, Profile, dict[str, str]]]:
+    """Align pairs for an existing contract, without assuming a majority intention."""
+    for left, right in combinations(_profiles(compiled, model), 2):
+        if not sources.intersection((left.action.id, right.action.id)):
+            continue
+        if set(left.action.actors or model.actors) != set(
+            right.action.actors or model.actors
+        ):
+            continue
+        family = [left, right]
+        roles = _roles(model, family)
+        _align_objects(model, family, roles)
+        for a, b in ((left, right), (right, left)):
+            if a.action.id not in sources:
+                continue
+            src, dest = roles[a.action.id], roles[b.action.id]
+            if (
+                len(set(src.values())) != len(src)
+                or set(src.values()) != set(dest.values())
+                or len(src) != len(dest)
+            ):
+                continue
+            reverse = {role: name for name, role in dest.items()}
+            mapping = {name: reverse[role] for name, role in src.items()}
+            if {mapping[n] for n in a.action.params} != set(b.action.params):
+                continue
+            if any(
+                _domain(domain) != _domain(b.action.params[mapping[n]])
+                for n, domain in a.action.params.items()
+            ):
+                continue
+            if {k: mapping[n] for k, n in (a.action.target_bindings or {}).items()} != (
+                b.action.target_bindings or {}
+            ):
+                continue
+            if any(
+                mapping[n] not in model.state
+                or _domain(model.state[n]) != _domain(model.state[mapping[n]])
+                for n in a.names & model.state.keys()
+            ):
+                continue
+            yield a, b, mapping
 
 
 def _features(p: Profile, roles: Mapping[str, str]) -> Counter[SemanticKey]:
@@ -387,7 +437,7 @@ def _hypothesis(
     leading = ("actions", target.index)
     if not compatible_guard and pw == tw:
         kind: Literal["permission", "transition"] = "permission"
-        expect = _render(peer.guard, mapping)
+        expect = render_expression(peer.guard, mapping)
         cause = (
             (*leading, "guard") if (*leading, "guard") in compiled.spans else leading
         )
@@ -401,11 +451,11 @@ def _hypothesis(
             return None
         field, peer_field = mapping[rule.field], rule.field
         kind = "transition"
-        when = _render(rule.condition, mapping)
+        when = render_expression(rule.condition, mapping)
         fields = frozenset(
             mapping[n] for n in peer.names if n not in peer.action.params
         )
-        rhs = _render(rule.value, mapping, fields)
+        rhs = render_expression(rule.value, mapping, fields)
         if rule.op != "set":
             rhs = f"(pre_{field} + {rhs})"
         expect = f"post_{field} == {rhs}"
