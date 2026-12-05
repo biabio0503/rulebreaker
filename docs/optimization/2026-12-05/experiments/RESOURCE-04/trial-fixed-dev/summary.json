@@ -1,0 +1,45 @@
+{
+  "context": {
+    "available": 4,
+    "warnings": 0,
+    "replayed": 0,
+    "hit_warnings": 0,
+    "relations": 0,
+    "correct_relations": 0,
+    "duplicate_relations": 0,
+    "confirmed": 0,
+    "other_risk": 0,
+    "models": 4,
+    "positive": null,
+    "targets": null,
+    "hits": null,
+    "all_targets": 0,
+    "exact_cause_models": 0,
+    "exact_cause_targets": 0,
+    "normal_models": null,
+    "normal_warned": null,
+    "symmetry_same_target_edge": null,
+    "new_vs_prior_even_if_any_warning_on_same_edge": null,
+    "elapsed_ms": {
+      "n": 4,
+      "median": 125.49281249812339,
+      "p95": 137.13366599404253,
+      "max": 137.13366599404253
+    },
+    "process_wall_ms": {
+      "n": 4,
+      "median": 164.3754795077257,
+      "p95": 175.7924580015242,
+      "max": 175.7924580015242
+    },
+    "rss_mib": {
+      "n": 4,
+      "median": 40.1484375,
+      "p95": 40.25,
+      "max": 40.25
+    },
+    "reasons": {
+      "no_candidates": 4
+    }
+  }
+}

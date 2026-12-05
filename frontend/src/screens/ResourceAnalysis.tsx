@@ -59,6 +59,7 @@ export function ResourceAnalysis({
   useEffect(() => () => active.current?.abort(), []);
   async function run() {
     const ctl = new AbortController();
+    active.current?.abort();
     active.current = ctl;
     setBusy(true);
     setError(undefined);
@@ -80,6 +81,7 @@ export function ResourceAnalysis({
   }
   async function replay(index: number) {
     if (!report?.replay_request || !report.warnings[index]) return;
+    const ctl = active.current;
     setError(undefined);
     try {
       const value = await one(
@@ -91,11 +93,12 @@ export function ResourceAnalysis({
           candidate_hash: report.candidate_hash,
           witness: report.warnings[index].witness,
         },
-        active.current?.signal,
+        ctl?.signal,
       );
-      setMatched((old) => ({ ...old, [index]: value.matched }));
+      if (!ctl?.signal.aborted)
+        setMatched((old) => ({ ...old, [index]: value.matched }));
     } catch (e) {
-      if (!active.current?.signal.aborted) setError(e);
+      if (!ctl?.signal.aborted) setError(e);
     }
   }
   return (

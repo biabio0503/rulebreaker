@@ -1,0 +1,54 @@
+{
+  "exchange": {
+    "available": 97,
+    "warnings": 1,
+    "replayed": 1,
+    "hit_warnings": 0,
+    "relations": 14,
+    "correct_relations": 0,
+    "duplicate_relations": 0,
+    "confirmed": 0,
+    "other_risk": 0,
+    "models": 97,
+    "positive": null,
+    "targets": null,
+    "hits": null,
+    "all_targets": 0,
+    "exact_cause_models": 0,
+    "exact_cause_targets": 0,
+    "normal_models": null,
+    "normal_warned": null,
+    "symmetry_same_resource_observation": null,
+    "normal_warned_upper": null,
+    "symmetry_same_target_edge": null,
+    "new_vs_prior_even_if_any_warning_on_same_edge": null,
+    "warnings_per_model": {
+      "n": 97,
+      "median": 0,
+      "p95": 0,
+      "max": 1
+    },
+    "elapsed_ms": {
+      "n": 97,
+      "median": 110.35974998958409,
+      "p95": 131.60870800493285,
+      "max": 147.0761670207139
+    },
+    "process_wall_ms": {
+      "n": 97,
+      "median": 142.50754099339247,
+      "p95": 164.5759170060046,
+      "max": 210.96062500146218
+    },
+    "rss_mib": {
+      "n": 97,
+      "median": 39.890625,
+      "p95": 40.375,
+      "max": 40.5
+    },
+    "reasons": {
+      "no_candidates": 83,
+      "reachable_state_space_exhausted": 14
+    }
+  }
+}
