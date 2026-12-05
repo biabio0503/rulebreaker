@@ -32,13 +32,11 @@ test("시작 화면에서 서버의 예제와 프로젝트를 열고 잘못된 �
     ((await (await request.get("/api/v1/projects")).json()) as unknown[])
       .length;
   const before = await count();
-  await page
-    .getByLabel("시작 화면 YAML 파일")
-    .setInputFiles({
-      name: "broken.yaml",
-      mimeType: "application/yaml",
-      buffer: Buffer.from("id: ["),
-    });
+  await page.getByLabel("시작 화면 YAML 파일").setInputFiles({
+    name: "broken.yaml",
+    mimeType: "application/yaml",
+    buffer: Buffer.from("id: ["),
+  });
   await expect(page.getByRole("alert")).toBeVisible();
   expect(await count()).toBe(before);
   await page.getByRole("button", { name: "환불 예제 열기" }).click();
