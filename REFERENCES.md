@@ -59,3 +59,7 @@ CSS 및 HTML을 빌드하고 애플리케이션 JavaScript를 묶을 때 외부 
 Rule Studio는 yaml 2.9.0의 Lexer·CST로 구문을 강조하고 Document API로 폼 편집을 원문에 반영한다. react-simple-code-editor 0.14.1은 키 입력·들여쓰기·텍스트 실행 취소를 처리한다. 두 패키지를 수정 없이 로컬 브라우저 번들에 포함한다. RuleBreak가 작성한 동기화 코드와 PyYAML 컴파일러가 자료형·참조·실행 의미를 검증한다. [yaml API](https://eemeli.org/yaml/) · [yaml 배포 원본](https://registry.npmjs.org/yaml/-/yaml-2.9.0.tgz) · [편집기 소스](https://github.com/react-simple-code-editor/react-simple-code-editor) · [편집기 배포 원본](https://registry.npmjs.org/react-simple-code-editor/-/react-simple-code-editor-0.14.1.tgz)
 
 커넥트 포 교육 예제는 Hasbro Classic Connect 4의 교대 착수와 네 방향 연결 승리 조건을 반영한다. 38수 준비 경로, 남은 국면의 실행 모델, 결함과 보호 시나리오, 독립 격자 검사는 프로젝트에서 작성했다. 제조사의 자료는 참고 링크로 제공한다. [원판 Game 1 규칙](https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/DE3C8F8050569047F5AA9FBB9F16909B.pdf)
+
+## Phase 1 원인 규칙 추론
+
+관측된 수순과 값에 따라 선행 쓰기·조건으로 거슬러 가는 설계에는 Agrawal과 Horgan의 동적 슬라이싱을 참고했다. 개입에 따른 결과 변화와 원인 집합의 최소성을 구분할 때에는 Halpern과 Pearl의 인과 모델을 참고했다. RuleBreak는 유한한 DSL 소스 변경과 보호 수순에 한정해 자체 검사한다. 논문은 개념 출처이고, 구현·테스트는 이 프로젝트에서 작성한 MIT 코드다. 논문 원문·그림·외부 구현을 배포하지 않으며 추가 런타임 의존성은 없다. [Agrawal & Horgan, PLDI 1990](https://doi.org/10.1145/93542.93576) · [Halpern & Pearl, BJPS 2005](https://doi.org/10.1093/bjps/axi147)
