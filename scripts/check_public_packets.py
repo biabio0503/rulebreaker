@@ -110,8 +110,10 @@ def verify(root, out, packets=None):
         fingerprint.update(
             str(path.relative_to(backend)).encode() + b"\0" + path.read_bytes()
         )
-    for split in ("dev", "validation"):
-        for name, panel in (("v2", "new"), ("crosswalk", "legacy")):
+    from run_public_baseline import PUBLIC_PANELS
+
+    for name, panel in (("v2", "new"), ("crosswalk", "legacy")):
+        for split in PUBLIC_PANELS[name]:
             folder = out / f"{name}-{split}"
             tally = Counter()
             trials = panel_trials(panel, split)

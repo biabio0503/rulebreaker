@@ -64,6 +64,10 @@ def snapshot(folder, legacy):
     return raw, indexed
 
 
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
 def compare(before, after):
     result = {"panels": {}, "different": []}
     for panel in PANELS:
@@ -81,7 +85,7 @@ def compare(before, after):
                     normalize({k: v for k, v in row.items() if k not in COST})
                     for row in (left[key], right[key])
                 ]
-                if a == b:
+                if canonical(a) == canonical(b):
                     counts["matching_" + label] += 1
                 else:
                     result["different"].append(
@@ -92,7 +96,9 @@ def compare(before, after):
                             "fields": sorted(
                                 k
                                 for k in a.keys() | b.keys()
-                                if k not in a or k not in b or a[k] != b[k]
+                                if k not in a
+                                or k not in b
+                                or canonical(a[k]) != canonical(b[k])
                             ),
                         }
                     )

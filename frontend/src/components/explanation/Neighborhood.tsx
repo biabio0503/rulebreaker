@@ -89,9 +89,7 @@ export function Neighborhood({
               d={`M${a.x + dir * 72} ${fromY} C${(a.x + b.x) / 2} ${fromY}, ${(a.x + b.x) / 2} ${toY}, ${b.x - dir * 73} ${toY}`}
               markerEnd={`url(#${marker}-arrow-${e.kind})`}
             >
-              <title>
-                {relation[e.kind]} · {e.source} → {e.target}
-              </title>
+              <title>{`${relation[e.kind]} · ${e.source} → ${e.target}`}</title>
             </path>
           );
         })}
@@ -114,9 +112,7 @@ export function Neighborhood({
                 }
               }}
             >
-              <title>
-                {id} · {nodeKinds[n.kind] ?? n.kind}
-              </title>
+              <title>{`${id} · ${nodeKinds[n.kind] ?? n.kind}`}</title>
               <rect width="144" height="42" rx="6" />
               <text x="9" y="15" className="node-kind">
                 {active.has(id) ? "● " : ""}
