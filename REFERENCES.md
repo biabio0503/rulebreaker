@@ -67,3 +67,7 @@ Rule Studio는 yaml 2.9.0의 Lexer·CST로 구문을 강조하고 Document API�
 ## 행사 모델의 출처
 
 25개 계열 중 2개는 MLH 학생 체크인·팀 구성 및 parkrun 완주 토큰·바코드 절차 일부를 참고했다. 7개 모델에 반영한 부분과 생략한 운영 조건, 68개 합성 모델, 직접 주입한 결함을 출처별로 구분했다. [규정 판본·원문 링크·사용 범위](docs/optimization/2026-12-05/phase9-event-benchmark/EVENT_DATASET.md)
+
+## Phase 12 규칙 디버깅 워크스페이스
+
+패널·탐색기·반례 타임라인·상태표와 판본 비교 UI는 이 저장소의 Phase 11 설계를 바탕으로 작성했다. 시작 화면은 자체 공개 평가의 환불·VIP 모델과 별도 계약을 읽는다. 브라우저가 분석과 검산을 실행할 때는 기존 제품 API를 호출한다. 자체 브랜드, 기존 React·YAML 편집기와 그래프 표현을 재사용했다. [입력 출처와 배포 고지](docs/design/phase12/DEPENDENCY_AUDIT.md)

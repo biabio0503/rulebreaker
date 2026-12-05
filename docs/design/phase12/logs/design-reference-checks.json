@@ -1,0 +1,292 @@
+{
+  "browser": "156.0.8078.4",
+  "screens": [
+    {
+      "id": "welcome",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "author",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "yaml",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "contracts",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "running",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "confirmed",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "risk",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "replay",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "graph",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "edit",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "compare",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "normal",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "partial",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "invalid",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "empty",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "offline",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "game",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "id": "welcome",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "id": "author",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "id": "yaml",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "id": "contracts",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "id": "running",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "id": "confirmed",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "id": "risk",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "id": "replay",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "id": "graph",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "id": "edit",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "id": "compare",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "id": "normal",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "id": "partial",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "id": "invalid",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "id": "empty",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "id": "offline",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "id": "game",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    }
+  ],
+  "flows": [
+    {
+      "flow": "신규 사용자",
+      "actions": [
+        "환불 예제",
+        "분석 실행"
+      ],
+      "observation": "검사기·위반 단계·전후 상태 동시 표시"
+    },
+    {
+      "flow": "행사 기획자",
+      "actions": [
+        "규칙 확인",
+        "설계 계약",
+        "조건 반영",
+        "분석 실행"
+      ],
+      "observation": "B, 별도 계약 3개"
+    },
+    {
+      "flow": "규칙 디버깅",
+      "actions": [
+        "발견",
+        "1수",
+        "3수",
+        "원문 위치",
+        "규칙 편집",
+        "값 입력",
+        "효과 반영",
+        "이전 실행",
+        "닫기",
+        "재검증"
+      ],
+      "observation": "동일 조건, 2회 검사·0회 위반, 미적용 계약 1개"
+    },
+    {
+      "flow": "고급 사용자",
+      "actions": [
+        "YAML 반영",
+        "설정 열기",
+        "설정 적용",
+        "실행",
+        "원인 후보",
+        "그래프",
+        "캡처 내보내기"
+      ],
+      "observation": "실제 캡처 JSON 다운로드"
+    },
+    {
+      "flow": "정상 예외",
+      "actions": [
+        "VIP 예제",
+        "계약 확인",
+        "실행"
+      ],
+      "observation": "두 정상 행동 허용, 8상태·32행동 검사"
+    },
+    {
+      "flow": "불완전한 분석",
+      "actions": [
+        "범위",
+        "설정",
+        "상태 한도 변경",
+        "적용",
+        "실행"
+      ],
+      "observation": "2/9 부분 탐색에서 7/35 도달 공간 완료"
+    }
+  ],
+  "checks": [
+    "원문 입력 즉시 직전 분석 분리, 내보내기 제한",
+    "대기 중 입력 변경 후 늦은 결과 폐기",
+    "단계·행동 동기화, 자동 재생 종료, 전체 변수 포커스",
+    "키보드로 패널 크기 조정",
+    "정적 그래프 간선 7개와 중립 원문 위치 이동",
+    "잠재 위험 색상·아이콘 및 검사기 확대 후 복귀",
+    "변수와 독립 계약 선택 후 각 원문 문맥 보존",
+    "대기 중 예산 변경 후 새 조건의 결과만 채택",
+    "768px 보조 패널 키보드 열기·복귀",
+    "390px 보조 패널 키보드 열기·복귀"
+  ],
+  "errors": [],
+  "remoteRequests": []
+}

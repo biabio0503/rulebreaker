@@ -333,3 +333,7 @@ Phase 0에서 분기한 전용 브랜치의 제품 `b2bd696`에서 B 분석·API
 ## 2026-12-05 · Phase 11 규칙 디버거 UX 설계
 
 제출 준비 `60e7386`에서 `feature/phase11-ux-design`을 분기했다. [Phase 12 인수인계](docs/design/phase11/PHASE12_HANDOFF.md)에 설계 문서 16개, [오프라인 프로토타입](docs/design/phase11/prototype/index.html), [실제 UI 감사](docs/design/phase11/UX_AUDIT.md), [두 해상도의 화면 검토](docs/design/phase11/WORKSPACE_LAYOUT.md)와 재현 명령을 연결했다. 8개 기존 화면을 조작하고, 실제 API 캡처 6개로 17개 설계 상태와 여섯 과제를 확인했다. 원문/결과 불일치와 선택·포커스 문제를 고쳐 독립 회귀 8건을 통과했다. 다음 작업은 공통 상태·컴포넌트 계약을 통합한 뒤 A/B/C 담당 영역을 구현하는 것이다. 기존 제품은 제출 준비 판본에 있다.
+
+## 2026-12-05 · Phase 12 규칙 분석 워크스페이스
+
+설계 기준 `005787b`에서 `feature/phase12-workspace`를 분기해 편집·분석·반례 구현을 통합했다. 마지막 제품 코드 `3774007`에서 환불 예제의 반례 재생, 실제 규칙으로 이동, 수동 수정, 동일 조건 재검증을 브라우저로 확인했다. 기존 판본과 보조 도구의 진입점을 보존했다. [실제 화면 전후 비교](docs/design/phase12/comparison.html) · [구현 결과](docs/design/phase12/IMPLEMENTATION_REPORT.md) · [실행과 인수인계](docs/design/phase12/PHASE13_HANDOFF.md)

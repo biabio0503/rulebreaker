@@ -1,0 +1,34 @@
+[
+  {
+    "model": "examples/club-attendance/model.yaml",
+    "mode": "rules",
+    "status": "BOUNDED_NO_FINDING",
+    "extent": "partial",
+    "states": 222,
+    "transitions": 663
+  },
+  {
+    "model": "examples/connect-four-endgame/model.yaml",
+    "mode": "rules",
+    "status": "CONFIRMED",
+    "extent": "exhaustive",
+    "states": 85,
+    "transitions": 680
+  },
+  {
+    "model": "examples/quest-receipt/model.yaml",
+    "mode": "rules",
+    "status": "BOUNDED_NO_FINDING",
+    "extent": "partial",
+    "states": 33,
+    "transitions": 96
+  },
+  {
+    "model": "examples/volunteer-points/model.yaml",
+    "mode": "rules",
+    "status": "PROVEN",
+    "extent": "exhaustive",
+    "states": 243,
+    "transitions": 972
+  }
+]

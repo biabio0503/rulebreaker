@@ -1,0 +1,48 @@
+{
+  "matches_phase11_capture": true,
+  "sha256": "1046177fcc0a4d26443ec1eb7aa033f88831476ae1c2276fe4f9c232476a5d3e",
+  "cases": {
+    "refund": {
+      "status": "CONFIRMED",
+      "extent": "exhaustive",
+      "reason": "unexercised_property",
+      "states": 7,
+      "transitions": 35
+    },
+    "fixed": {
+      "status": "INCONCLUSIVE",
+      "extent": "exhaustive",
+      "reason": "unexercised_property",
+      "states": 7,
+      "transitions": 35
+    },
+    "partial": {
+      "status": "INCONCLUSIVE",
+      "extent": "partial",
+      "reason": "state_limit",
+      "states": 2,
+      "transitions": 9
+    },
+    "risk": {
+      "status": "POTENTIAL_RISK",
+      "extent": "exhaustive",
+      "reason": "no_explicit_safety_or_progress_obligation",
+      "states": 2,
+      "transitions": 7
+    },
+    "vip": {
+      "status": "PROVEN",
+      "extent": "exhaustive",
+      "reason": "reachable_state_space_exhausted",
+      "states": 8,
+      "transitions": 32
+    },
+    "game": {
+      "status": "CONFIRMED",
+      "extent": "exhaustive",
+      "reason": "reachable_state_space_exhausted",
+      "states": 85,
+      "transitions": 680
+    }
+  }
+}

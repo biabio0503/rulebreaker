@@ -449,3 +449,7 @@ E0의 506회는 `ceb8405`의 기존 실측이다. 이번에는 기준선 manifes
 ## 2026-12-05 · Phase 11 브라우저 설계 검토
 
 제품 기준 `4dd5ba2`, 제출 준비 `60e7386`. 실제 제품 8화면·7개 시나리오·1440×900 캡처 27장으로 UX를 감사했다. 분리된 프로토타입은 17개 상태 × 두 해상도, 6개 흐름·10개 추가 검사에서 페이지 예외 0건이었다. 독립 검토의 수정 후 회귀 8/8, 실제 엔진의 환불·수정본·부분·위험·VIP·게임 캡처, 제품 경계/의미 패킷/예제 회귀 31/31, 생성 API 검사, OSS 원장 272건을 확인했다. 환불 수정본은 해당 조건 검사 2회·위반 0회이고 별도 미적용 계약 때문에 전체 INCONCLUSIVE다. 점수는 프로토타입 자체 평가이며 실제 사용자 수행시간·학교 점수·성능 측정과 구별한다. [평가와 한계](docs/design/phase11/UX_EVALUATION.md) · [브라우저 원장](docs/design/phase11/evidence/workspace/checks.json) · [독립 회귀](docs/design/phase11/evidence/design-retest.json)
+
+## 2026-12-05 · Phase 12 제품 회귀와 독립 UX 검토
+
+엔진 `4dd5ba2`와 설계 `005787b`에서 개발한 제품 UI `3774007`로 Python 967/967, 핵심 분기 87.68%, 프론트엔드 단위 53/53, Chromium 전체 188/188을 확인했다. 독립 검토는 신규 흐름 18개를 세 해상도에서 반복해 54/54를 기록했다. 공개 의미 패킷 324/324와 실제 API 대표 사례 6개의 기준 캡처가 일치했다. 한도 도달·잠재 위험·정상 VIP·수정 후 미적용 계약을 각각 확인했다. 전체 E0 및 행사 재채점은 이번 실행 범위에 포함하지 않았다. [원시 로그와 재현 명령](docs/design/phase12/REGRESSION_REPORT.md) · [독립 UX 평가](docs/design/phase12/UX_EVALUATION.md) · [화면 근거](docs/design/phase12/VISUAL_QA_REPORT.md)

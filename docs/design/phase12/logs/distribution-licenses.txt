@@ -1,0 +1,2 @@
+Reviewed tooling entries: 21; immutable GitHub Actions: 3.
+Browser: project MIT, 9 bundled package notices, and 2 build-helper notice sets verified.
