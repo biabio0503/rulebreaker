@@ -131,6 +131,9 @@
         "evidence_sha256": {
           "$ref": "#/$defs/sha256"
         },
+        "expectation": {
+          "$ref": "urn:rulebreak:local:openapi#/components/schemas/FindingDetail/properties/expectation"
+        },
         "violation_step": {
           "type": ["integer", "null"],
           "minimum": 0,
