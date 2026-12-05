@@ -1,0 +1,398 @@
+"""Find action families and instantiate role-preserving majority hypotheses."""
+
+from __future__ import annotations
+
+import re
+from collections import Counter, defaultdict
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from typing import Literal
+
+from pydantic import ValidationError
+
+from rulebreak.dsl.compiler import Compiled
+from rulebreak.dsl.expressions import Expr, SemanticKey
+from rulebreak.dsl.properties import PropertyBinder, PropertyError
+from rulebreak.dsl.schema import (
+    Action,
+    BoolField,
+    ContributionEffect,
+    Domain,
+    EnumField,
+    IntField,
+    RewardEffect,
+    SemanticProperty,
+    StateField,
+)
+from rulebreak.dsl.source import Path
+
+Strategy = Literal["prefix", "ast", "dependency"]
+OPS = {
+    "eq": "==",
+    "ne": "!=",
+    "lt": "<",
+    "gt": ">",
+    "le": "<=",
+    "ge": ">=",
+    "sub": "-",
+    "add": "+",
+    "and": "and",
+    "or": "or",
+}
+
+
+def _tokens(name: str) -> tuple[str, ...]:
+    return tuple(
+        t.lower()
+        for t in re.findall(r"[A-Z]+(?=[A-Z][a-z]|$)|[A-Z]?[a-z]+|[A-Z]+|[0-9]+", name)
+    )
+
+
+def _domain(field: Domain | StateField) -> str:
+    scope = getattr(field, "scope", "param")
+    if isinstance(field, IntField):
+        return f"{scope}:int:{field.min}:{field.max}"
+    if isinstance(field, EnumField):
+        return f"{scope}:enum:{tuple(sorted(field.values))}"
+    assert isinstance(field, BoolField)
+    return f"{scope}:bool"
+
+
+def _total(expr: Expr) -> bool:
+    # All referenced operands exist and are typed in a compiled action environment.
+    # Arithmetic may overflow; a comparison containing it cannot be reordered.
+    return expr.op not in {"add", "sub", "neg"} and all(
+        _total(c) for c in expr.children
+    )
+
+
+def shape(expr: Expr, roles: Mapping[str, str]) -> SemanticKey:
+    """Canonicalize typed, total comparisons; retain ordered arithmetic/short circuits."""
+    if expr.op == "name":
+        name = str(expr.value)
+        return ("name", roles.get(name, name), expr.kind.kind, expr.kind.values)
+    if expr.op == "literal":
+        return expr.key
+    op = expr.op
+    children = [shape(c, roles) for c in expr.children]
+    if _total(expr):
+        if op == "not" and expr.children[0].op == "not":
+            return shape(expr.children[0].children[0], roles)
+        if op in {"gt", "ge"}:
+            op = {"gt": "lt", "ge": "le"}[op]
+            children.reverse()
+        elif op in {"eq", "ne", "and", "or"}:
+            children.sort(key=repr)
+    return (op, *children)
+
+
+def _render(
+    expr: Expr, names: Mapping[str, str], before: frozenset[str] = frozenset()
+) -> str:
+    if expr.op == "literal":
+        return repr(expr.value)
+    if expr.op == "name":
+        name = names[str(expr.value)]
+        return "pre_" + name if name in before else name
+    children = [_render(c, names, before) for c in expr.children]
+    if expr.op in {"not", "neg"}:
+        return "(" + ("not " if expr.op == "not" else "-") + children[0] + ")"
+    return "(" + (" " + OPS[expr.op] + " ").join(children) + ")"
+
+
+@dataclass(frozen=True)
+class Write:
+    field: str
+    op: str
+    condition: Expr
+    value: Expr
+    index: int
+
+    def key(self, roles: Mapping[str, str]) -> SemanticKey:
+        return (
+            self.op,
+            roles.get(self.field, self.field),
+            shape(self.condition, roles),
+            shape(self.value, roles),
+        )
+
+
+@dataclass
+class Profile:
+    index: int
+    action: Action
+    guard: Expr
+    writes: tuple[Write, ...]
+    names: frozenset[str]
+
+
+def _profiles(compiled: Compiled) -> list[Profile]:
+    profiles = []
+    exprs = compiled.expressions
+    for i, action in enumerate(compiled.model.actions):
+        guard = exprs[("actions", i, "guard")]
+        names = set(guard.refs) | set(action.params)
+        writes = []
+        for j, effect in enumerate(action.effects):
+            base = ("actions", i, "effects", j)
+            if isinstance(effect, RewardEffect):
+                name, op, key = "reward", "reward", "add_reward"
+            elif isinstance(effect, ContributionEffect):
+                name, op, key = effect.add_contribution, "contribution", "value"
+            else:
+                name, op, key = effect.set, "set", "value"
+            value, condition = exprs[(*base, key)], exprs[(*base, "if")]
+            names |= {name} | value.refs | condition.refs
+            writes.append(Write(name, op, condition, value, j))
+        profiles.append(Profile(i, action, guard, tuple(writes), frozenset(names)))
+    return profiles
+
+
+def _roles(compiled: Compiled, family: Sequence[Profile]) -> dict[str, dict[str, str]]:
+    uses = Counter(n for p in family for n in p.names)
+    result = {}
+    for p in family:
+        roles = {}
+        for name in p.names:
+            if name in p.action.params:
+                bindings = tuple(
+                    sorted(
+                        k
+                        for k, v in (p.action.target_bindings or {}).items()
+                        if v == name
+                    )
+                )
+                roles[name] = (
+                    "@param:" + _domain(p.action.params[name]) + repr(bindings)
+                )
+            elif name in compiled.model.state and uses[name] == 1:
+                roles[name] = "@object:" + _domain(compiled.model.state[name])
+        ambiguous = Counter(roles.values())
+        result[p.action.id] = {
+            name: roles[name] if name in roles and ambiguous[roles[name]] == 1 else name
+            for name in p.names
+        }
+    return result
+
+
+def _features(p: Profile, roles: Mapping[str, str]) -> Counter[SemanticKey]:
+    features: Counter[SemanticKey] = Counter()
+    conjuncts = p.guard.children if p.guard.op == "and" else (p.guard,)
+    for clause in conjuncts:
+        if clause.op != "literal" or clause.value is not True:
+            features[("guard", shape(clause, roles))] += 1
+    for w in p.writes:
+        features[("write", w.key(roles))] += 1
+    return features
+
+
+def _structural_groups(
+    compiled: Compiled, profiles: list[Profile], strategy: Strategy
+) -> list[list[Profile]]:
+    # Build similarities over complete AST clauses and typed output roles. A
+    # complete-link group requires every pair to match; a generic bridge action
+    # cannot transitively join two dissimilar mechanisms.
+    family_roles = _roles(compiled, profiles)
+    features = []
+    domains = []
+    for p in profiles:
+        abstract = {
+            n: _domain(compiled.model.state[n])
+            for n in p.names
+            if n in compiled.model.state
+        }
+        abstract.update({n: _domain(f) for n, f in p.action.params.items()})
+        bag = _features(p, abstract)
+        if strategy == "dependency":
+            bag.update(
+                {
+                    ("bound", *k): v
+                    for k, v in _features(p, family_roles[p.action.id]).items()
+                }
+            )
+        features.append(bag)
+        domains.append(
+            (
+                frozenset(p.action.actors or compiled.model.actors),
+                tuple(sorted(_domain(v) for v in p.action.params.values())),
+            )
+        )
+    scores = {}
+    for i, a in enumerate(features):
+        for j in range(i):
+            b = features[j]
+            total = a.total() + b.total()
+            scores[j, i] = (
+                2 * (a & b).total() / total
+                if total and domains[i] == domains[j]
+                else 0.0
+            )
+    groups = [[i] for i in range(len(profiles))]
+    while len(groups) > 1:
+        best = 0.0
+        pair = None
+        for i, left in enumerate(groups):
+            for j in range(i):
+                score = min(
+                    scores[min(x, y), max(x, y)] for x in left for y in groups[j]
+                )
+                if score >= 0.55 and score > best:
+                    best, pair = score, (j, i)
+        if pair is None:
+            break
+        j, i = pair
+        groups[j].extend(groups.pop(i))
+    return [[profiles[i] for i in sorted(group)] for group in groups if len(group) >= 3]
+
+
+def _families(compiled: Compiled, strategy: Strategy) -> list[list[Profile]]:
+    groups: dict[str, list[Profile]] = defaultdict(list)
+    profiles = _profiles(compiled)
+    if strategy != "prefix":
+        return _structural_groups(compiled, profiles, strategy)
+    for profile in profiles:
+        parts = _tokens(profile.action.id)
+        if parts:
+            groups[parts[0]].append(profile)
+    return [group for group in groups.values() if len(group) >= 3]
+
+
+def symmetry_families(
+    compiled: Compiled, strategy: Strategy = "prefix"
+) -> list[tuple[str, ...]]:
+    """Return the action IDs in each proposed family, before evidence collection."""
+    return [
+        tuple(p.action.id for p in family) for family in _families(compiled, strategy)
+    ]
+
+
+@dataclass(frozen=True)
+class Hypothesis:
+    spec: SemanticProperty
+    peer: Profile
+    target: Profile
+    mapping: dict[str, str]
+    field: str | None
+    peer_field: str | None
+    cause: Path
+
+
+def _hypothesis(
+    compiled: Compiled,
+    target: Profile,
+    peers: list[Profile],
+    roles: dict[str, dict[str, str]],
+    ident: str,
+) -> Hypothesis | None:
+    peer = peers[0]
+    # Actor restrictions and parameter roles define the applicable move domain.
+    actors = set(compiled.model.actors)
+    if any(
+        set(p.action.actors or actors) != set(target.action.actors or actors)
+        for p in peers
+    ):
+        return None
+    target_roles, peer_roles = roles[target.action.id], roles[peer.action.id]
+    reverse = {role: name for name, role in target_roles.items()}
+    mapping = {}
+    for name, role in peer_roles.items():
+        if role.startswith("@") and role not in reverse:
+            return None
+        mapping[name] = reverse.get(role, name)
+    if {mapping[n] for n in peer.action.params} != set(target.action.params):
+        return None
+    compatible_guard = shape(peer.guard, peer_roles) == shape(
+        target.guard, target_roles
+    )
+    pw = [w.key(peer_roles) for w in peer.writes]
+    tw = [w.key(target_roles) for w in target.writes]
+    field = peer_field = None
+    when = "True"
+    cause: Path
+    leading = ("actions", target.index)
+    if not compatible_guard and pw == tw:
+        kind: Literal["permission", "transition"] = "permission"
+        expect = _render(peer.guard, mapping)
+        cause = (
+            (*leading, "guard") if (*leading, "guard") in compiled.spans else leading
+        )
+    elif compatible_guard and pw != tw:
+        missing = [w for w in peer.writes if w.key(peer_roles) not in tw]
+        extra = [w for w in target.writes if w.key(target_roles) not in pw]
+        if len(missing) != 1 or len(extra) > 1:
+            return None
+        rule = missing[0]
+        if sum(w.field == rule.field for w in peer.writes) != 1:
+            return None
+        field, peer_field = mapping[rule.field], rule.field
+        kind = "transition"
+        when = _render(rule.condition, mapping)
+        fields = frozenset(
+            mapping[n] for n in peer.names if n not in peer.action.params
+        )
+        rhs = _render(rule.value, mapping, fields)
+        if rule.op != "set":
+            rhs = f"(pre_{field} + {rhs})"
+        expect = f"post_{field} == {rhs}"
+        cause = (*leading, "effects")
+        if extra:
+            other = extra[0]
+            if field != other.field and other.op == rule.op == "set":
+                cause = (*cause, other.index, "set")
+            elif field == other.field:
+                key = (
+                    "if"
+                    if shape(rule.condition, peer_roles)
+                    != shape(other.condition, target_roles)
+                    else ("add_reward" if other.op == "reward" else "value")
+                )
+                cause = (*cause, other.index, key)
+    else:
+        return None
+    peer_ids = ", ".join(p.action.id for p in peers)
+    source = f"Assuming {target.action.id} follows the same {kind} rule as {peer_ids}. A distinct ability, role or cost may be intentional."
+    try:
+        spec = SemanticProperty(
+            id=ident,
+            action=target.action.id,
+            basis="inferred",
+            kind=kind,
+            when=when,
+            expect=expect,
+            source=source,
+        )
+        PropertyBinder(compiled.model).bind(spec)
+    except (ValidationError, PropertyError):
+        return None
+    return Hypothesis(spec, peer, target, mapping, field, peer_field, cause)
+
+
+def hypotheses(
+    compiled: Compiled, strategy: Strategy, used_ids: set[str]
+) -> list[Hypothesis]:
+    """Instantiate only a strict majority of at least two equivalent sibling programs."""
+    result = []
+    for family in _families(compiled, strategy):
+        roles = _roles(compiled, family)
+        patterns: dict[SemanticKey, list[Profile]] = defaultdict(list)
+        for profile in family:
+            r = roles[profile.action.id]
+            patterns[
+                (shape(profile.guard, r), *(w.key(r) for w in profile.writes))
+            ].append(profile)
+        majority = max(patterns.values(), key=len)
+        if len(majority) * 2 <= len(family):
+            continue
+        for p in family:
+            if p in majority:
+                continue
+            ident = f"symmetry_{p.index}"
+            while ident in used_ids:
+                ident += "_"
+                if len(ident) > 64:
+                    break
+            h = _hypothesis(compiled, p, majority, roles, ident)
+            if h:
+                result.append(h)
+                used_ids.add(ident)
+    return result
