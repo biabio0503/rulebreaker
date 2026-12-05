@@ -1716,6 +1716,15 @@ export interface components {
             /** Status */
             status: string;
         };
+        /**
+         * PendingResourceReplay
+         * @description A reached deviation whose independent check did not fit in the remaining budget.
+         */
+        PendingResourceReplay: {
+            /** Relation */
+            relation: number;
+            witness: components["schemas"]["SemanticWitness-Output"];
+        };
         /** PlayerSetup */
         PlayerSetup: {
             /** Contribution */
@@ -1883,6 +1892,8 @@ export interface components {
             candidate_hash: string;
             /** Limits */
             limits: string[];
+            /** Pending Replays */
+            pending_replays?: components["schemas"]["PendingResourceReplay"][];
             /** Reason */
             reason: string;
             /** Relations */

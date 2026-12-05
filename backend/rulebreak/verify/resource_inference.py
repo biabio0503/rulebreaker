@@ -7,6 +7,8 @@ from collections.abc import Callable
 from time import monotonic
 from typing import Literal, cast
 
+from pydantic import Field
+
 from rulebreak.dsl.compiler import Compiled
 from rulebreak.dsl.schema import Record, SemanticProperty
 from rulebreak.engine import Engine, Step
@@ -45,11 +47,21 @@ class ResourceWarning(Record):
     cause_candidates: list[Location]
 
 
+class PendingResourceReplay(Record):
+    """A reached deviation whose independent check did not fit in the remaining budget."""
+
+    relation: int
+    witness: SemanticWitness
+
+
 class ResourceReport(Record):
     candidate_hash: str
     bounds: SemanticBounds
     relations: list[ResourceRelation]
     warnings: list[ResourceWarning]
+    pending_replays: list[PendingResourceReplay] = Field(
+        default_factory=list, exclude_if=lambda items: not items
+    )
     limits: list[str]
     reason: str
     search_extent: SearchExtent | None = None
@@ -252,7 +264,10 @@ def analyze_resources(
             continue
         if monotonic() >= deadline:
             report.limits = sorted(set(report.limits) | {"replay_timeout"})
-            break
+            report.pending_replays.append(
+                PendingResourceReplay(relation=i, witness=witness)
+            )
+            continue
         if not replay_semantic_witness(compiled, request, witness):
             report.limits = sorted(set(report.limits) | {"replay_failed"})
             continue

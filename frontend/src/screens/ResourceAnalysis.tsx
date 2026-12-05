@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { one, type Schemas } from "../api/client";
 import { ErrorBox } from "../components/UI";
 import { downloadText } from "../download";
+import { resourceEvidenceLinks } from "./resourceEvidence";
 
 type Report = Schemas["ResourceReport"];
 
@@ -39,6 +40,12 @@ function markdown(report: Report) {
         warning.cause_candidates.map((c) => c.path.join(".")).join(", "),
     );
   }
+  for (const pending of report.pending_replays ?? []) {
+    lines.push(
+      "### 재생 대기 · " + pending.witness.property_id,
+      "수순 · " + JSON.stringify(pending.witness.moves),
+    );
+  }
   return lines.join("\n\n") + "\n";
 }
 
@@ -46,17 +53,26 @@ export function ResourceAnalysis({
   source,
   bounds,
   ready,
+  analysis,
 }: {
   source: string;
   bounds: Schemas["SemanticBounds"];
   ready: boolean;
+  analysis?: Schemas["SemanticReport"];
 }) {
   const [report, setReport] = useState<Report>();
   const [error, setError] = useState<unknown>();
   const [busy, setBusy] = useState(false);
-  const [matched, setMatched] = useState<Record<number, boolean>>({});
+  const [matched, setMatched] = useState<Record<string, boolean>>({});
   const active = useRef<AbortController | null>(null);
   useEffect(() => () => active.current?.abort(), []);
+  const links = useMemo(
+    () =>
+      report
+        ? resourceEvidenceLinks(report, analysis)
+        : new Map<number, string>(),
+    [report, analysis],
+  );
   async function run() {
     const ctl = new AbortController();
     active.current?.abort();
@@ -79,8 +95,8 @@ export function ResourceAnalysis({
       if (!ctl.signal.aborted) setBusy(false);
     }
   }
-  async function replay(index: number) {
-    if (!report?.replay_request || !report.warnings[index]) return;
+  async function replay(witness: Schemas["SemanticWitness-Output"]) {
+    if (!report?.replay_request) return;
     const ctl = active.current;
     setError(undefined);
     try {
@@ -91,12 +107,12 @@ export function ResourceAnalysis({
           source,
           contract: report.replay_request,
           candidate_hash: report.candidate_hash,
-          witness: report.warnings[index].witness,
+          witness,
         },
         ctl?.signal,
       );
       if (!ctl?.signal.aborted)
-        setMatched((old) => ({ ...old, [index]: value.matched }));
+        setMatched((old) => ({ ...old, [witness.property_id]: value.matched }));
     } catch (e) {
       if (!ctl?.signal.aborted) setError(e);
     }
@@ -112,9 +128,16 @@ export function ResourceAnalysis({
       {report && (
         <section aria-label="자원 분석 결과">
           <p role="status">
-            후보식 {report.relations.length}개 · 잠재 위험{" "}
-            {report.warnings.length}건 · 방문 상태 {report.states}개 ·{" "}
-            {report.reason}
+            후보식 {report.relations.length}개 ·{" "}
+            {links.size > 0 ? (
+              <>
+                추가 잠재 위험 {report.warnings.length - links.size}건 · 행동
+                대칭성 위험에 연결한 자원 근거 {links.size}건
+              </>
+            ) : (
+              <>잠재 위험 {report.warnings.length}건</>
+            )}{" "}
+            · 방문 상태 {report.states}개 · {report.reason}
           </p>
           {report.limits.length > 0 && (
             <p>검사 제한 · {report.limits.join(", ")}</p>
@@ -127,7 +150,16 @@ export function ResourceAnalysis({
           ))}
           {report.warnings.map((warn, i) => (
             <article key={warn.witness.property_id}>
-              <h4>잠재 위험 · {warn.witness.moves?.at(-1)?.action}</h4>
+              <h4>
+                {links.has(i) ? "연결된 자원 근거" : "잠재 위험"} ·{" "}
+                {warn.witness.moves?.at(-1)?.action}
+              </h4>
+              {links.has(i) && (
+                <p>
+                  행동 대칭성 위험 {links.get(i)} · 같은 수순에서 같은 갱신의
+                  차이가 보존량 위반 전체를 설명합니다.
+                </p>
+              )}
               <p>
                 {formula(report.relations[warn.relation]?.weights ?? {})} ·
                 변화량 {warn.difference}
@@ -153,10 +185,32 @@ export function ResourceAnalysis({
                 원인 후보 ·{" "}
                 {warn.cause_candidates.map((c) => c.path.join(".")).join(", ")}
               </p>
-              <button onClick={() => void replay(i)}>자원 반례 재생</button>
-              {matched[i] !== undefined && (
+              <button onClick={() => void replay(warn.witness)}>
+                자원 반례 재생
+              </button>
+              {matched[warn.witness.property_id] !== undefined && (
                 <span role="status">
-                  {matched[i] ? "재생 일치" : "재생 불일치"}
+                  {matched[warn.witness.property_id]
+                    ? "재생 일치"
+                    : "재생 불일치"}
+                </span>
+              )}
+            </article>
+          ))}
+          {report.pending_replays?.map((pending) => (
+            <article key={pending.witness.property_id}>
+              <h4>재생 대기 · {pending.witness.moves?.at(-1)?.action}</h4>
+              <p>
+                탐색 중 수순을 확보했고 시간 제한으로 독립 재생을 보류했습니다.
+              </p>
+              <button onClick={() => void replay(pending.witness)}>
+                보류 수순 재생
+              </button>
+              {matched[pending.witness.property_id] !== undefined && (
+                <span role="status">
+                  {matched[pending.witness.property_id]
+                    ? "재생 일치"
+                    : "재생 불일치"}
                 </span>
               )}
             </article>

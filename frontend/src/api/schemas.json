@@ -3826,6 +3826,25 @@
         ],
         "title": "PatchEvidence"
       },
+      "PendingResourceReplay": {
+        "properties": {
+          "relation": {
+            "type": "integer",
+            "title": "Relation"
+          },
+          "witness": {
+            "$ref": "#/components/schemas/SemanticWitness-Output"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "relation",
+          "witness"
+        ],
+        "title": "PendingResourceReplay",
+        "description": "A reached deviation whose independent check did not fit in the remaining budget."
+      },
       "PlayerSetup": {
         "properties": {
           "state": {
@@ -4388,6 +4407,13 @@
             },
             "type": "array",
             "title": "Warnings"
+          },
+          "pending_replays": {
+            "items": {
+              "$ref": "#/components/schemas/PendingResourceReplay"
+            },
+            "type": "array",
+            "title": "Pending Replays"
           },
           "limits": {
             "items": {
