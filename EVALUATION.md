@@ -534,3 +534,7 @@ E0의 506회는 `ceb8405`의 기존 실측이다. 이번에는 기준선 manifes
 수정 전 최초 전체 Chromium 실행은 192개 통과·2개 실패였다. 두 해상도에서 같은 JSON 내보내기 검사가 실패했다. 기존 스키마의 엄격한 속성 제한을 유지하면서 `expectation`을 현재 API의 해당 타입과 연결했다. 저장된 실패 패킷과 이전 fixture가 통과하고 잘못된 기대값과 미등록 필드는 계속 거부함을 확인했다. 중간 후보 ZIP에서는 Python 982개 통과·1개 실패였다. 예제 회귀 기록기가 압축본에서 Git SHA를 요구해 종료했으므로 Git 메타데이터가 없으면 커밋을 null로 기록하고 소스 SHA-256 검사를 유지하도록 수정했다. 테스트·판정 기준·평가 입력에는 변경이 없다.
 
 검사 준비 중 가상환경 생성 전 API 계약 검사와 프런트 빌드 완료 전 배포물 검사를 먼저 호출한 두 시도는 입력 파일 부재로 종료됐다. 의존 작업 완료 후 동일 소스에서 두 검사 모두 통과했다. 최종 커밋별 Linux CI 로그와 소스 ZIP의 지문은 [Actions](https://github.com/biabio0503/rulebreaker/actions/workflows/ci.yml)와 [릴리스](https://github.com/biabio0503/rulebreaker/releases)에 기록한다.
+
+## Phase 15 · macOS 지원 환경
+
+`v1.0.0`에서 검증한 제품과 잠금 파일을 유지한다. Apple Silicon macOS의 CLI·API·브라우저 실측값은 위 최종 제출 회귀 기록에 있다. 설치 명세와 실제 검증 버전을 README에 구분하고, 기본 CI의 표준 러너를 `macos-15`로 정했다. 기존 테스트, 커버리지 기준, 라이선스 검사와 Chromium 시나리오를 그대로 실행한다. [지원 환경](README.md#지원-환경-platform-support) · [커밋별 CI 실행](https://github.com/biabio0503/rulebreaker/actions/workflows/ci.yml?query=branch%3Amain)
