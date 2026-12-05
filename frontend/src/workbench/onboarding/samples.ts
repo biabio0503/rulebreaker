@@ -7,7 +7,21 @@ import { one } from "../../api/client";
 export const samples = {
   refund: {
     name: "행사 참가비 환불",
-    model: refundModel,
+    model: {
+      ...refundModel,
+      game: {
+        name: "행사 참가비 환불",
+        roles: { visitor: "참가자" },
+        action_names: {
+          apply: "참가 신청",
+          pay: "참가비 결제",
+          assign_bib: "참가 번호 지급",
+          race: "경기 시작",
+          cancel: "참가 취소",
+        },
+        state_names: { cash: "참가비 잔액", paid: "결제 여부" },
+      },
+    },
     intent: refundIntent,
   },
   vip: { name: "축제 VIP 초대 입장", model: vipModel, intent: vipIntent },

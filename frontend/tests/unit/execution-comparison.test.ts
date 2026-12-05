@@ -1,3 +1,4 @@
+import { findings } from "../../src/components/explanation/evidence";
 import { expect, test } from "vitest";
 import { decode } from "../../src/api/client";
 import {
@@ -14,9 +15,17 @@ test("matches an explicit obligation across executions without treating a witnes
   second.analysis.evidence_hashes = ["different"];
   expect(compareExecutions(first, second).rows[0]).toMatchObject({
     id: "give_once",
+    samePath: true,
     before: 1,
     after: 1,
   });
+  const other = findings(second)[0]!;
+  other.moves = other.moves?.map((m) => ({ ...m, params: { alternate: 1 } }));
+  expect(compareExecutions(first, second).rows[0]).toMatchObject({
+    samePath: false,
+  });
+  delete other.moves;
+  expect(compareExecutions(first, second).rows[0]?.pathsRecorded).toBe(false);
   second.analysis.findings = [];
   second.analysis.witness = null;
   second.analysis.search_extent = "partial";

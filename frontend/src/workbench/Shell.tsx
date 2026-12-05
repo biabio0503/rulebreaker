@@ -1,8 +1,14 @@
+import {
+  debugReducer,
+  debugView,
+  initialDebugSelection,
+} from "./debugger/selection";
 import { PanelSeparator } from "./PanelSeparator";
 import {
   useEffect,
   useMemo,
   useRef,
+  useReducer,
   useState,
   type CSSProperties,
   type ReactNode,
@@ -65,8 +71,11 @@ export default function Shell({
     [],
   );
   const [tab, setTab] = useState<DocumentTab>("editor");
-  const [selectedPath, selectPath] = useState<(string | number)[] | null>(null);
-  const [findingPaths, setFindingPaths] = useState<(string | number)[][]>([]);
+  const [selection, dispatchDebug] = useReducer(
+    debugReducer,
+    initialDebugSelection,
+  );
+  const view = useMemo(() => debugView(selection), [selection]);
   const [explore, setExplore] = useState(() => window.innerWidth >= 1050);
   const [inspect, setInspect] = useState(() => window.innerWidth >= 800);
   const [debug, setDebug] = useState(false);
@@ -167,10 +176,11 @@ export default function Shell({
           }
         },
         seed,
-        selectedPath,
-        selectPath,
-        findingPaths,
-        setFindingPaths,
+        selectedPath: view.selectedPath,
+        selectPath: (path) => dispatchDebug({ type: "explore", path }),
+        debug: selection,
+        view,
+        dispatchDebug,
         intentDirty,
         showDebug: () => {
           setDebug(true);

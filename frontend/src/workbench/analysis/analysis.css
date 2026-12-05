@@ -124,8 +124,11 @@
   margin: 0;
   color: var(--rb-text);
 }
-.rb-observations > button {
-  margin-right: 5px;
+.rb-debug-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 4px;
 }
 .rb-analysis-notice,
 .rb-comparison {
@@ -238,4 +241,58 @@
 .rb-historical-source .selected {
   background: var(--rb-selected);
   color: var(--rb-accent);
+}
+
+.rb-run-header details {
+  font-size: 12px;
+  color: var(--rb-muted);
+}
+.rb-result .rb-inspect-tabs {
+  margin: 7px 0;
+}
+.rb-finding-row strong {
+  font-family: inherit;
+  color: var(--rb-text);
+  font-size: 15px;
+}
+.rb-values {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.rb-values caption {
+  caption-side: bottom;
+  text-align: left;
+  color: var(--rb-muted);
+  font-size: 12px;
+  padding-top: 4px;
+}
+.rb-values td,
+.rb-values th {
+  text-align: right;
+  padding: 5px 4px;
+  border-bottom: 1px solid var(--rb-border);
+}
+.rb-values th:first-child {
+  text-align: left;
+}
+.rb-values thead {
+  color: var(--rb-soft);
+  font-size: 12px;
+}
+.rb-values td {
+  color: var(--rb-text);
+  font-family: var(--rb-mono);
+}
+.rb-values td:nth-child(2) {
+  color: var(--rb-accent);
+}
+.rb-finding-steps {
+  padding-left: 1.5rem;
+}
+
+.rb-extent h3 {
+  font-size: inherit;
+  margin: 0;
+  color: var(--rb-text);
 }

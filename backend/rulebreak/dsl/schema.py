@@ -128,6 +128,12 @@ class Game(Record):
     name: ShortText | None = None
     description: LongText | None = None
     version: ShortText | None = None
+    action_names: dict[Name, ShortText] = Field(
+        default_factory=dict, max_length=128, exclude_if=lambda names: not names
+    )
+    state_names: dict[Name, ShortText] = Field(
+        default_factory=dict, max_length=64, exclude_if=lambda names: not names
+    )
     roles: dict[Name, ShortText] = Field(default_factory=dict, max_length=4)
     components: list[ShortText] = Field(default_factory=list, max_length=128)
 

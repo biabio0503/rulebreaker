@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, Query, Request
 from fastapi.responses import JSONResponse
 from pydantic import Field
 
+from rulebreak.api.expectations import ExpectedOutcome, extract_expectation
 from rulebreak.api.models import DTO
 from rulebreak.api.semantic import (
     FindingImpact,
@@ -20,6 +21,7 @@ from rulebreak.api.semantic import (
 )
 from rulebreak.api.wire import EffectDTO
 from rulebreak.dsl.expressions import Scalar
+from rulebreak.dsl.properties import PropertyBinder
 from rulebreak.engine import Engine, Move
 from rulebreak.verify.board_types import BoardMove, Location, location, precise
 from rulebreak.verify.semantic_types import ActorView, TraceFrame
@@ -59,6 +61,9 @@ class FindingDetail(DTO):
     evidence_sha256: str
     violation_step: int | None = None
     candidate_steps: list[StepDetail]
+    expectation: ExpectedOutcome | None = Field(
+        default=None, exclude_if=lambda v: v is None
+    )
 
 
 class AnalysisPacket(DTO):
@@ -172,6 +177,7 @@ def analysis_packet(
             report.evidence_hashes = [fingerprint(w) for w in report.findings]
             report.impacts = [FindingImpact.for_witness(w) for w in report.findings]
         candidate = Engine(base)
+        binder = PropertyBinder(base.model) if explanation_version == 2 else None
         details = []
         for w, digest, marker in zip(
             report.findings, report.evidence_hashes, markers, strict=True
@@ -179,6 +185,7 @@ def analysis_packet(
             details.append(
                 FindingDetail(
                     finding_id="finding-" + digest,
+                    expectation=extract_expectation(binder, w) if binder else None,
                     evidence_sha256=digest,
                     violation_step=marker if include_violation_step else None,
                     candidate_steps=step_details(

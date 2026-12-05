@@ -53,7 +53,7 @@ export function SavedGraph({
     sourceMatches
       ? graph?.nodes
           .filter((node) =>
-            session?.findingPaths.some(
+            session?.view.scope.some(
               (path) =>
                 node.path.length > 0 &&
                 (node.path.every((part, i) => path[i] === part) ||
@@ -118,7 +118,55 @@ export function SavedGraph({
                 </select>
               </label>
             </div>
-            {active.size > 0 && <p>● 선택한 결함의 행동 또는 관측 변수</p>}
+            {sourceMatches && session?.debug.linked && session.view.witness && (
+              <section aria-label="선택한 반례의 실행 근거">
+                <h3>
+                  {session.debug.mode === "follow"
+                    ? "결함 자동 추적"
+                    : "자유 탐색"}{" "}
+                  · {session.view.witness.property_id}
+                </h3>
+                <p>
+                  현재 {session.debug.step}수 ·{" "}
+                  {session.view.move
+                    ? session.view.move.actor + " / " + session.view.move.action
+                    : "초기 상태"}
+                </p>
+                {session.view.changed.map((row) => (
+                  <p key={JSON.stringify([row.actor, row.name])}>
+                    {row.actor} · {row.name.slice(6)} · {String(row.before)} →{" "}
+                    {String(row.after)}
+                  </p>
+                ))}
+                {session.view.evidence?.execution && (
+                  <p>
+                    실행 조건 {String(session.view.evidence.execution.guard)} ·
+                    실행된 효과{" "}
+                    {session.view.evidence.execution.effects
+                      .filter((effect) => effect.fired)
+                      .map((effect) => effect.rule_id)
+                      .join(", ") || "없음"}
+                  </p>
+                )}
+                <p>
+                  아래 선은 저장 규칙의 정적 의존 관계입니다. ● 표시는 현재 반례
+                  단계에 연결된 노드입니다.
+                </p>
+                {session.debug.mode === "free" && session.debug.run && (
+                  <button
+                    onClick={() =>
+                      session.dispatchDebug({
+                        type: "finding",
+                        runId: session.debug.run!.id,
+                        index: session.debug.index,
+                      })
+                    }
+                  >
+                    결함 자동 추적으로 복귀
+                  </button>
+                )}
+              </section>
+            )}
             <Neighborhood
               graph={graph}
               focus={focus}

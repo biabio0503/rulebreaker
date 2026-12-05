@@ -1,4 +1,14 @@
-import { createContext, useContext, type ReactNode } from "react";
+import type {
+  DebugAction,
+  DebugSelection,
+  debugView,
+} from "./debugger/selection";
+import {
+  createContext,
+  useContext,
+  type Dispatch,
+  type ReactNode,
+} from "react";
 import { createPortal } from "react-dom";
 import type { RuleModel, Schemas } from "../api/client";
 
@@ -33,8 +43,9 @@ export interface WorkbenchSession {
   showDebug: () => void;
   showInspector: () => void;
   selectedPath: (string | number)[] | null;
-  findingPaths: (string | number)[][];
-  setFindingPaths: (paths: (string | number)[][]) => void;
+  debug: DebugSelection;
+  view: ReturnType<typeof debugView>;
+  dispatchDebug: Dispatch<DebugAction>;
   selectPath: (path: (string | number)[] | null) => void;
   intentDirty: (changed: boolean) => void;
 }

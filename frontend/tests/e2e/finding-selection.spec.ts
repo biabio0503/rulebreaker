@@ -74,3 +74,30 @@ test("여러 발견 전환과 선택한 결함 복귀가 각 최초 단계를 �
     inspector.getByRole("button", { name: "의존성 그래프에서 확인" }),
   ).toBeDisabled();
 });
+
+test("자유 탐색은 반례 이동 중 유지되고 복귀하면 위반 행동과 계약이 다시 선택된다", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /환불 예제 열기/ }).click();
+  await page.getByRole("button", { name: "분석 실행", exact: true }).click();
+  const explorer = page.getByRole("complementary", { name: "규칙 탐색기" });
+  const action = (name: string) =>
+    explorer.getByRole("button", { name, exact: true });
+  const result = page.getByRole("region", { name: "분석 결과" });
+  await expect(action("cancel")).toHaveAttribute("aria-current", "location");
+  await expect(action("refund_amount")).toHaveAttribute("aria-pressed", "true");
+  await action("apply").click();
+  await page.getByRole("button", { name: "이전 단계", exact: true }).click();
+  await expect(page.locator(".rb-current-step")).toContainText("pay");
+  await expect(page.locator(".rb-current-step")).toContainText("자유 탐색");
+  await expect(action("apply")).toHaveAttribute("aria-current", "location");
+  await result
+    .getByRole("button", { name: "선택한 결함으로 돌아가기" })
+    .click();
+  await expect(action("cancel")).toHaveAttribute("aria-current", "location");
+  await expect(action("refund_amount")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".rb-current-step")).toContainText(
+    "결함 자동 추적",
+  );
+});

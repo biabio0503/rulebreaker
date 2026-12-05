@@ -72,6 +72,20 @@ test("A·D·E 환불 위반의 실측 상태를 재생하고 같은 의무로 �
     transitions: 35,
     search_extent: "exhaustive",
   });
+  const refundIndex = (first.analysis.findings ?? []).findIndex(
+    (item) => item.property_id === "refund_amount",
+  );
+  expect(refundIndex).toBeGreaterThanOrEqual(0);
+  expect(first.finding_details[refundIndex]?.expectation).toMatchObject({
+    kind: "exact",
+    field: "cash",
+    before: 1,
+    expected: 2,
+    actual: 4,
+    expected_delta: 1,
+    actual_delta: 3,
+    difference: 2,
+  });
   const finding = result(page).getByRole("button", {
     name: /확정 결함.*refund_amount/,
   });
@@ -80,7 +94,17 @@ test("A·D·E 환불 위반의 실측 상태를 재생하고 같은 의무로 �
   await expect(result(page)).toContainText(
     "A cancellation returns one unit after administration.",
   );
-  await expect(result(page)).toContainText("기대 결과와 실제 결과");
+  const comparison = result(page).getByRole("table", {
+    name: "참가비 잔액 기대값과 실제값",
+  });
+  await expect(
+    comparison.getByRole("row", { name: "변화량 +1 +3 +2" }),
+  ).toBeInViewport();
+  await expect(
+    comparison.getByRole("row", { name: "상태값 2 4 +2" }),
+  ).toBeInViewport();
+  await expect(comparison.locator("caption")).toHaveText("행동 직전 1");
+  await expect(finding).toContainText(/참가 취소.*참가비 잔액.*2/);
   await expect(result(page)).toContainText("visitor · apply");
   await expect(result(page)).toContainText("visitor · pay");
   await expect(result(page)).toContainText("visitor · cancel");
@@ -102,6 +126,40 @@ test("A·D·E 환불 위반의 실측 상태를 재생하고 같은 의무로 �
   await expect(mark).toHaveText(String(sourceLine("cancel")));
   await expect(mark).toBeInViewport();
   await screen(page, "confirmed-state");
+  const captureDir = process.env.RULEBREAK_PHASE121_INSPECTOR;
+  if (captureDir) {
+    await mkdir(captureDir, { recursive: true });
+    await inspect(page).screenshot({
+      path: resolve(
+        captureDir,
+        "inspector-" + page.viewportSize()?.width + ".png",
+      ),
+    });
+  }
+  await result(page)
+    .getByRole("button", { name: "관련 설계 계약 열기" })
+    .click();
+  await expect(page.getByLabel("성립해야 할 식", { exact: true })).toHaveValue(
+    "post_cash == pre_cash + 1",
+  );
+  await result(page)
+    .getByRole("button", { name: "의존성 그래프에서 확인" })
+    .click();
+  const observation = page.getByRole("region", {
+    name: "선택한 반례의 실행 근거",
+  });
+  await expect(observation).toContainText("결함 자동 추적");
+  await expect(observation).toContainText("visitor · cash · 1 → 4");
+  const node = page.getByRole("combobox", { name: "그래프 노드" });
+  await expect(node.locator("option:checked")).toContainText("cancel");
+  await screen(page, "finding-graph");
+  await node.selectOption({ label: "pay · 행동" });
+  await expect(observation).toContainText("자유 탐색");
+  await observation
+    .getByRole("button", { name: "결함 자동 추적으로 복귀" })
+    .click();
+  await expect(node.locator("option:checked")).toContainText("cancel");
+  await page.getByRole("button", { name: "규칙 편집", exact: true }).click();
   await page.getByRole("button", { name: "초기 상태로" }).click();
   await expect(page.getByRole("table", { name: "초기 변수 값" })).toBeVisible();
   await page.getByRole("button", { name: "다음 단계" }).click();
@@ -251,10 +309,22 @@ test("C·H·I 보드게임 YAML을 가져오고 폼 왕복 및 구문 오류 복
     states: 85,
     transitions: 680,
   });
-  expect(
-    packet.analysis.findings?.some((x) => x.property_id === "turn_gold"),
-  ).toBe(true);
+  const turnIndex = (packet.analysis.findings ?? []).findIndex(
+    (item) => item.property_id === "turn_gold",
+  );
+  expect(turnIndex).toBeGreaterThanOrEqual(0);
+  expect(packet.finding_details[turnIndex]?.expectation).toMatchObject({
+    kind: "permission",
+    expected: false,
+    actual: true,
+  });
   await expect(result(page)).toContainText("turn_gold");
+  const permission = result(page).getByRole("table", {
+    name: "기대값과 실제값",
+  });
+  await expect(
+    permission.getByRole("row", { name: "행동 판정 거부 허용" }),
+  ).toBeInViewport();
   await screen(page, "game");
 });
 test("F·G 정상 예외와 상태 한도 도달을 서로 다른 탐색 결과로 표시한다", async ({
@@ -322,7 +392,7 @@ test("추론한 허용 차이를 잠재 위험으로만 집계한다", async ({ 
   await page.getByRole("button", { name: "규칙 편집", exact: true }).click();
   const packet = await analyze(page);
   expect(packet.analysis.status).toEqual("POTENTIAL_RISK");
-  await expect(result(page)).toContainText("확정 0");
+  await expect(result(page)).toContainText("확정 결함 0");
   await expect(result(page)).toContainText("잠재 위험 1");
   await expect(result(page)).toContainText("의도된 예외");
   await screen(page, "risk");

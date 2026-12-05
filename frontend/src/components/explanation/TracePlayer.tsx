@@ -153,7 +153,6 @@ export interface TracePlayerProps {
   w: Witness;
   jump: Jump;
   selectRule: (rule: string) => void;
-  onStepPath?: (path: (string | number)[] | null) => void;
 }
 export function TracePlayer(props: TracePlayerProps) {
   const workbench = useWorkbench();

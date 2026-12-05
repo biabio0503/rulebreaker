@@ -1,3 +1,4 @@
+import { useWorkbench } from "../context";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "../../components/UI";
 import type { TracePlayerProps } from "../../components/explanation/TracePlayer";
@@ -17,13 +18,25 @@ export function CounterexampleDebugger({
   w,
   model,
   jump,
-  onStepPath,
 }: TracePlayerProps) {
   const moves = w.moves ?? [];
   const end = moves.length;
   const observed = observation(w, detailFor(e, index));
   const marker = observed.firstStep;
-  const [at, setAt] = useState(marker ?? 0);
+  const [fallback, setFallback] = useState(marker ?? 0);
+  const workspace = useWorkbench();
+  const selection = workspace?.debug;
+  const runId =
+    selection?.run?.packet.analysis === e.analysis
+      ? selection.run.id
+      : undefined;
+  const tracked = runId !== undefined && index === selection?.index;
+  const at = tracked ? selection.step : fallback;
+  const dispatch = workspace?.dispatchDebug;
+  function setAt(step: number) {
+    if (tracked && dispatch) dispatch({ type: "step", runId, index, step });
+    else setFallback(step);
+  }
   const [playing, setPlaying] = useState(false);
   const timeline = useRef<HTMLDivElement>(null);
   const step = stepsFor(e, index)?.[at - 1];
@@ -41,17 +54,6 @@ export function CounterexampleDebugger({
       l.path[2] === "id" &&
       l.line != null,
   );
-  const synced = Boolean(onStepPath);
-  const pathListener = useRef(onStepPath);
-  useEffect(() => {
-    pathListener.current = onStepPath;
-  }, [onStepPath]);
-  useEffect(() => {
-    if (synced)
-      pathListener.current?.(
-        actionIndex < 0 ? null : ["actions", actionIndex, "id"],
-      );
-  }, [actionIndex, synced]);
   useEffect(() => {
     if (!playing || at >= end) return;
     const timer = window.setTimeout(() => {
@@ -59,7 +61,7 @@ export function CounterexampleDebugger({
       if (at + 1 === end) setPlaying(false);
     }, 900);
     return () => window.clearTimeout(timer);
-  }, [at, end, playing]);
+  }, [at, end, playing, runId, index]);
   useEffect(() => {
     const strip = timeline.current;
     const active = strip?.children.item(at);
@@ -214,6 +216,15 @@ export function CounterexampleDebugger({
         })}
       </div>
       <div className="rb-current-step">
+        {tracked && (
+          <span>
+            {selection.linked
+              ? selection.mode === "free"
+                ? "자유 탐색"
+                : "결함 자동 추적"
+              : "분석 당시 기록"}
+          </span>
+        )}
         <strong aria-live={playing ? "off" : "polite"}>
           {at === 0
             ? "초기 상태"

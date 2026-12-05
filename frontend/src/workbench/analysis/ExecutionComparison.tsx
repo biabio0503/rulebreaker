@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { labels } from "../../components/explanation/labels";
 import { coverageStatuses } from "../../components/explanation/coverage";
 import type { Execution } from "../context";
-import { changedLines, compareExecutions } from "./compare";
+import { changedLines, compareExecutions, stableKey } from "./compare";
 
 export function SourceDiff({
   before,
@@ -59,8 +59,46 @@ export function ExecutionComparison({
         before={before.packet.input.source}
         after={after.packet.input.source}
       />
+      <details>
+        <summary>비교한 분석 입력</summary>
+        {[before, after].map((run) => (
+          <p key={run.id}>
+            실행 #{run.id} · 판본{" "}
+            {run.packet.analysis.candidate_hash.slice(0, 12)} ·
+            {run.packet.input.contract.mode === "rules"
+              ? " 기본 규칙"
+              : " 설계 의도"}{" "}
+            · 최대 깊이 {run.packet.analysis.bounds.depth}, 상태{" "}
+            {run.packet.analysis.bounds.states}, 전이{" "}
+            {run.packet.analysis.bounds.transitions},{" "}
+            {run.packet.analysis.bounds.seconds}초
+          </p>
+        ))}
+      </details>
       {comparison.rows.map((row, index) => {
         const duty = report.contract_coverage?.dynamic[row.id];
+        const beforeDuty = before.model.obligations?.find(
+          (p) => p.id === row.id,
+        );
+        const afterDuty = after.model.obligations?.find((p) => p.id === row.id);
+        const changedDuty =
+          stableKey(beforeDuty ?? null) !== stableKey(afterDuty ?? null);
+        let note = "새롭게 관측";
+        if (changedDuty) note = "모델 계약 변경 · 직접 비교 불가";
+        else if (row.before && row.after)
+          note = row.samePath
+            ? "동일한 행동열에서 다시 관측"
+            : row.pathsRecorded
+              ? "같은 계약의 다른 행동열에서 관측"
+              : "같은 계약에서 다시 관측 · 행동열 확인 불가";
+        else if (row.before)
+          note =
+            report.search_extent === "exhaustive" &&
+            duty?.status === "exercised" &&
+            duty.checks > 0 &&
+            duty.violations === 0
+              ? "이번 실행에서 미관측 · 비교한 범위에서 해당 계약의 위반 없음"
+              : "이번 실행에서 미관측 · 해결 여부 확인 불가";
         return (
           <div className="rb-duty-row" key={index}>
             <code>{row.id}</code>{" "}
@@ -68,12 +106,7 @@ export function ExecutionComparison({
               {row.actor} · {row.kind}
             </small>
             <strong>
-              {row.before && row.after
-                ? "다시 관측"
-                : row.before
-                  ? "이번 실행에서 미관측"
-                  : "새롭게 관측"}{" "}
-              · {row.before} → {row.after}건
+              {note} · {row.before} → {row.after}건
             </strong>
             {duty && (
               <small>

@@ -18,6 +18,7 @@ export interface StepEvidence {
   locations?: Location[];
 }
 export interface FindingDetail {
+  expectation?: Schemas["ExpectedOutcome"] | null;
   finding_id: string;
   evidence_sha256: string;
   candidate_steps?: StepEvidence[];
@@ -39,13 +40,20 @@ export interface Evidence {
 }
 export const unknownValue = "확인 불가";
 export const value = (v: unknown): string =>
-  v === undefined || v === null ? unknownValue : JSON.stringify(v);
+  v === undefined || v === null
+    ? unknownValue
+    : JSON.stringify(v, (_key, item: unknown) =>
+        typeof item === "number" && !Number.isSafeInteger(item)
+          ? "정확한 정수 표시 범위 밖"
+          : item,
+      );
 export const findings = (e: Evidence) =>
   e.analysis.findings ?? (e.analysis.witness ? [e.analysis.witness] : []);
 
 export function detailFor(e: Evidence, index: number) {
   const detail = e.finding_details?.[index];
-  return detail && detail.evidence_sha256 === e.analysis.evidence_hashes[index]
+  return detail?.evidence_sha256 &&
+    detail.evidence_sha256 === e.analysis.evidence_hashes[index]
     ? detail
     : undefined;
 }

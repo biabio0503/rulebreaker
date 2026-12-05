@@ -1,6 +1,6 @@
 import { ContractReviewPanel } from "./ContractReviewPanel";
 import { downloadText } from "../download";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   api,
   one,
@@ -103,7 +103,7 @@ export default function SemanticPanel({
     setIntentDirty?.(editingIntent || exportedIntent !== intentKey);
   }, [setIntentDirty, editingIntent, exportedIntent, intentKey]);
   const [propertyIndex, setPropertyIndex] = useState(0);
-  const selectedProperty = Math.min(propertyIndex, props.length - 1);
+
   const latest = runs[0];
   const result = previous && runs[1] ? runs[1] : latest;
   const bounds = {
@@ -146,7 +146,28 @@ export default function SemanticPanel({
     ruleChecks === Boolean(last.receipt.contract.include_rule_checks) &&
     JSON.stringify(props) === JSON.stringify(last.receipt.contract.properties);
   const key = stableKey(body);
-  const current = Boolean(model && result?.key === key && !editingIntent);
+  const sameRevision =
+    !result?.verifiedRevisionId || result.verifiedRevisionId === revision?.id;
+  const current = Boolean(
+    model && result?.key === key && !editingIntent && sameRevision,
+  );
+  const dispatchDebug = workspace?.dispatchDebug;
+  useLayoutEffect(() => {
+    dispatchDebug?.({ type: "run", run: result ?? null, linked: current });
+  }, [result, current, dispatchDebug]);
+  const linkedFinding =
+    current &&
+    workspace?.debug.mode === "follow" &&
+    workspace.debug.run === result
+      ? workspace.view.witness
+      : undefined;
+  const matchedProperty = linkedFinding
+    ? props.findIndex((p) => p.id === linkedFinding.property_id)
+    : -1;
+  const selectedProperty =
+    matchedProperty >= 0
+      ? matchedProperty
+      : Math.min(propertyIndex, props.length - 1);
   const packet =
     result && (workspace || (current && !busy)) ? result.packet : null;
   const data = packet?.analysis;
@@ -529,7 +550,7 @@ export default function SemanticPanel({
           key={JSON.stringify([result.id, workspace ? null : goldens])}
           model={result.model}
           goldens={workspace ? result.goldens : goldens}
-          onStepPath={workspace && current ? workspace.selectPath : undefined}
+          sourceLinked={Boolean(workspace && current)}
           openContract={
             workspace && current
               ? (id) => {
@@ -642,7 +663,8 @@ export default function SemanticPanel({
                 key={i}
                 onClick={() => openProperty(i)}
                 aria-pressed={
-                  workspace.tab === "contracts" && selectedProperty === i
+                  (workspace.tab === "contracts" || matchedProperty >= 0) &&
+                  selectedProperty === i
                 }
               >
                 <Icon name="verify" size={13} />
@@ -706,11 +728,13 @@ export default function SemanticPanel({
                   <p>
                     {result.request.source !== source
                       ? "모델 원문 변경"
-                      : !model
-                        ? "모델 검증 대기"
-                        : editingIntent
-                          ? "의도 YAML 편집 중"
-                          : "계약 또는 탐색 설정 변경"}
+                      : !sameRevision
+                        ? "저장 판본 변경"
+                        : !model
+                          ? "모델 검증 대기"
+                          : editingIntent
+                            ? "의도 YAML 편집 중"
+                            : "계약 또는 탐색 설정 변경"}
                   </p>
                   <SourceDiff before={result.request.source} after={source} />
                 </section>

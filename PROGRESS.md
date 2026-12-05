@@ -341,3 +341,8 @@ Phase 0에서 분기한 전용 브랜치의 제품 `b2bd696`에서 B 분석·API
 ## 2026-12-05 · 결함 설명과 디버깅 연결
 
 `feature/phase12-workspace`의 `488c070`에서 분석 결과 소비 계층을 개선했다. `frontend/src/components/explanation/findingExplainer.ts`는 원본 witness·해시가 일치하는 상세·상태 프레임을 결정적으로 설명하며 엔진은 수정하지 않았다. 발견 목록과 문제·발생 조건·행동열·기대/관측·상태 변화·원인 후보, 계약 커버리지의 분자/분모를 표시한다. 선택된 결함의 행동·관측 변수를 저장 판본 그래프에 표시하고 디버거·탐색기의 경로를 연결한다. 새 단위 테스트는 `frontend/tests/unit/explanation/finding-explainer.test.ts`, 실제 환불 브라우저 확인은 `frontend/tests/e2e/workspace-scenarios.spec.ts`에 있다. 결과와 남은 범위는 [검토 기록](docs/design/finding-explainer-review.md)을 참고한다.
+
+
+## Phase 12.1 · 결함 중심 디버깅
+
+분석기의 판정 뒤에 기대 결과를 추출하는 `backend/rulebreak/api/expectations.py`, 검사기의 `frontend/src/components/explanation/FindingComparison.tsx`, 실행·결함·반례 단계 선택을 공유하는 `frontend/src/workbench/debugger/selection.ts`를 추가했다. 환불과 커넥트 포에서 기대·실제 비교, 관련 규칙 탐색과 반례 복귀를 확인했다. [검증 범위와 한계](EVALUATION.md#phase-121--결함-설명과-패널-연동) · [대표 화면](docs/design/phase12-1/after/). 전체 회귀, 최종 UI 검수와 제출 패키징은 다음 제출 단계에 남겨 두었다.

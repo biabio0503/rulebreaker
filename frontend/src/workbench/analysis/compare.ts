@@ -19,7 +19,16 @@ export function compareExecutions(previous: Packet, current: Packet) {
     stableKey(previous.input.contract) === stableKey(current.input.contract);
   const rows = new Map<
     string,
-    { id: string; actor: string; kind: string; before: number; after: number }
+    {
+      id: string;
+      actor: string;
+      kind: string;
+      before: number;
+      after: number;
+      samePath: boolean;
+      pathsRecorded: boolean;
+      previousPaths: Set<string>;
+    }
   >();
   const ungrouped = { before: 0, after: 0 };
   for (const [side, packet] of [
@@ -47,7 +56,15 @@ export function compareExecutions(previous: Packet, current: Packet) {
         kind: w.kind,
         before: 0,
         after: 0,
+        samePath: false,
+        pathsRecorded: true,
+        previousPaths: new Set<string>(),
       };
+      if (w.moves) {
+        const path = stableKey(w.moves);
+        if (side === "before") row.previousPaths.add(path);
+        else if (row.previousPaths.has(path)) row.samePath = true;
+      } else row.pathsRecorded = false;
       row[side]++;
       rows.set(key, row);
     }

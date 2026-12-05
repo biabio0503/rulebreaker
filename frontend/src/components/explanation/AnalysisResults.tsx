@@ -22,6 +22,7 @@ import { labels, severity, impactReason } from "./labels";
 import { packet } from "./packet";
 import { CauseDetails } from "./CauseDetails";
 import { explainFinding } from "./findingExplainer";
+import { FindingComparison } from "./FindingComparison";
 import { ContractCoverage } from "./ContractCoverage";
 import { markdown } from "./report";
 import { RuleGraph, sourceLookup } from "./RuleGraph";
@@ -33,7 +34,7 @@ interface Props {
   evidence: Evidence;
   model: RuleModel;
   jump: Jump;
-  onStepPath?: (path: (string | number)[] | null) => void;
+  sourceLinked?: boolean;
   openContract?: (id: string) => void;
   graphAvailable?: boolean;
   editorBase?: string;
@@ -50,7 +51,7 @@ export function AnalysisResults({
   model,
   jump,
   editorBase,
-  onStepPath,
+  sourceLinked = false,
   openContract,
   graphAvailable = false,
   replay,
@@ -63,8 +64,13 @@ export function AnalysisResults({
     "findings",
   );
   const a = evidence.analysis,
-    all = findings(evidence);
-  const [index, setIndex] = useState(0);
+    all = useMemo(() => findings(evidence), [evidence]);
+  const [classicIndex, setIndex] = useState(0);
+  const debugRun = workspace?.debug.run;
+  const index =
+    debugRun?.packet.analysis === a && workspace
+      ? workspace.debug.index
+      : classicIndex;
   const [replayEpoch, setReplayEpoch] = useState(0);
   const [extra, setExtra] = useState<Record<number, StepEvidence[]>>({});
   const w = all[index],
@@ -77,20 +83,24 @@ export function AnalysisResults({
     () => sourceLookup(evidence.input.source),
     [evidence.input.source],
   );
-  const e: Evidence = Object.keys(extra).length
-    ? {
-        ...evidence,
-        finding_details: all.map((_, i) => {
-          const original = detailFor(evidence, i);
-          return {
-            ...original,
-            finding_id: original?.finding_id ?? "F-" + (i + 1),
-            evidence_sha256: a.evidence_hashes[i]!,
-            ...(extra[i] ? { candidate_steps: extra[i] } : {}),
-          };
-        }),
-      }
-    : evidence;
+  const e = useMemo<Evidence>(
+    () =>
+      Object.keys(extra).length
+        ? {
+            ...evidence,
+            finding_details: all.map((_, i) => {
+              const original = detailFor(evidence, i);
+              return {
+                ...original,
+                finding_id: original?.finding_id ?? "F-" + (i + 1),
+                evidence_sha256: a.evidence_hashes[i]!,
+                ...(extra[i] ? { candidate_steps: extra[i] } : {}),
+              };
+            }),
+          }
+        : evidence,
+    [extra, evidence, all, a.evidence_hashes],
+  );
   const steps = stepsFor(e, index);
   const slice = useMemo(
     () => (w ? traceDependencies(graph, w, steps) : undefined),
@@ -102,7 +112,13 @@ export function AnalysisResults({
   function selectFinding(i: number) {
     causeRequest.current?.abort();
     setCausePending(false);
-    setIndex(i);
+    if (workspace && debugRun?.packet.analysis === a)
+      workspace.dispatchDebug({
+        type: "finding",
+        runId: debugRun.id,
+        index: i,
+      });
+    else setIndex(i);
     setReplayEpoch((n) => n + 1);
     setSelected("");
     setAllRules(false);
@@ -174,27 +190,11 @@ export function AnalysisResults({
     }
   }
   const observed = w && observation(w, detailFor(e, index));
-  const explanation = explainFinding(e, model, index);
-  const findingPaths =
-    onStepPath && explanation
-      ? [
-          ...(explanation.actionPath ? [explanation.actionPath] : []),
-          ...explanation.changes
-            .filter(
-              (change) => change.related && change.name.startsWith("state."),
-            )
-            .map(
-              (change) =>
-                ["state", change.name.slice(6)] as (string | number)[],
-            ),
-        ]
-      : [];
-  const findingPathsKey = JSON.stringify(findingPaths);
-  const setFindingPaths = workspace?.setFindingPaths;
-  useEffect(() => {
-    setFindingPaths?.(JSON.parse(findingPathsKey) as (string | number)[][]);
-    return () => setFindingPaths?.([]);
-  }, [findingPathsKey, setFindingPaths]);
+  const explanations = useMemo(
+    () => all.map((_, i) => explainFinding(e, model, i)!),
+    [all, e, model],
+  );
+  const explanation = explanations[index];
   const exports = (
     <div className="action-row">
       <button
@@ -362,11 +362,10 @@ export function AnalysisResults({
         ":" +
         index +
         ":" +
-        Boolean(onStepPath) +
+        sourceLinked +
         ":" +
         replayEpoch
       }
-      {...(onStepPath ? { onStepPath } : {})}
       e={e}
       index={index}
       w={w}
@@ -426,54 +425,129 @@ export function AnalysisResults({
     const property = e.input.contract.properties?.find(
       (p) => p.id === w?.property_id,
     );
+    const actionPath = explanation?.actionPath;
+    const actionLocation = actionPath && lookup(actionPath);
+    const obligationIndex =
+      model.obligations?.findIndex((item) => item.id === w?.property_id) ?? -1;
+    const obligationPath = ["obligations", obligationIndex];
+    const obligationLocation = obligationIndex >= 0 && lookup(obligationPath);
+    const stepList = explanation && w && (
+      <ol className="rb-finding-steps">
+        {explanation.steps.map((step) => (
+          <li key={step.number}>
+            {step.actorLabel} · {step.actionLabel} ·{" "}
+            {step.frame
+              ? step.frame.allowed
+                ? "허용"
+                : "거부"
+              : "실행 결과 확인 불가"}
+            {step.firstViolation &&
+              (w.certainty === "CONFIRMED" ? " · 최초 위반" : " · 최초 차이")}
+          </li>
+        ))}
+      </ol>
+    );
+    const debugActions = w && (
+      <div className="rb-debug-actions">
+        {actionPath && actionLocation && (
+          <button
+            onClick={() =>
+              jump(actionLocation.line, actionLocation.col, actionPath)
+            }
+          >
+            관련 규칙 열기
+          </button>
+        )}
+        {obligationLocation && (
+          <button
+            onClick={() =>
+              jump(
+                obligationLocation.line,
+                obligationLocation.col,
+                obligationPath,
+              )
+            }
+          >
+            관련 모델 계약 열기
+          </button>
+        )}
+        {sourceLinked && (actionPath || workspace.view.scope.length > 0) && (
+          <button
+            disabled={!graphAvailable}
+            title={
+              graphAvailable
+                ? undefined
+                : "현재 분석한 원문을 버전으로 저장해야 합니다."
+            }
+            onClick={() => {
+              selectFinding(index);
+              workspace.setTab("graph");
+            }}
+          >
+            의존성 그래프에서 확인
+          </button>
+        )}
+        <button
+          onClick={() => {
+            selectFinding(index);
+            workspace.showDebug();
+          }}
+        >
+          선택한 결함으로 돌아가기
+        </button>
+        {property && openContract && (
+          <button onClick={() => openContract(property.id)}>
+            관련 설계 계약 열기
+          </button>
+        )}
+        {w.moves?.length || w.first_violation_step === 0 ? (
+          <button
+            onClick={() => {
+              workspace.showDebug();
+              requestAnimationFrame(() => {
+                const region = workspace.slots.debug?.parentElement;
+                region?.setAttribute("tabindex", "-1");
+                region?.focus();
+              });
+            }}
+          >
+            반례 타임라인 열기 · {w.moves?.length ?? 0}수
+          </button>
+        ) : null}
+      </div>
+    );
     return (
       <section className="rb-result ex-results" aria-label="분석 결과">
-        <div className="rb-extent">
-          <Icon
-            name={a.search_extent === "exhaustive" ? "check" : "layers"}
-            size={14}
-          />
-          {labels[a.search_extent] ?? a.search_extent}
-        </div>
-        <p>
-          탐색 완료 여부는 입력한 조건의 검사 범위이며, 모든 설계 의도의 검증을
-          뜻하지 않습니다.
-        </p>
-        <h3
-          className={
-            a.status === "CONFIRMED"
-              ? "rb-bad"
-              : a.status === "PROVEN"
-                ? "rb-good"
-                : "rb-warn"
-          }
-        >
-          {labels[a.status] ?? a.status}
-        </h3>
-        <p>
-          엔진 판정 사유 · <span>{labels[a.reason] ?? a.reason}</span>
-        </p>
-        <div className="rb-run-facts">
-          <span>
-            방문 상태 <b>{a.states}</b>
-          </span>
-          <span>
-            행동 검사 <b>{a.transitions}</b>
-          </span>
-        </div>
-        <div className="rb-run-facts">
-          <span>
-            확정 <b>{counts.CONFIRMED}</b>
-          </span>
-          <span>
-            잠재 위험 <b>{counts.POTENTIAL_RISK}</b>
-          </span>
-          {counts.NEEDS_INTENT > 0 && (
+        <header className="rb-run-header">
+          <div className="rb-extent">
+            <Icon
+              name={a.search_extent === "exhaustive" ? "check" : "layers"}
+              size={14}
+            />
+            <h3>{labels[a.status] ?? a.status}</h3> ·{" "}
+            {labels[a.search_extent] ?? a.search_extent}
+          </div>
+          <div className="rb-run-facts">
+            <strong className={counts.CONFIRMED ? "rb-bad" : ""}>
+              확정 결함 {counts.CONFIRMED}
+            </strong>
             <span>
-              의도 확인 <b>{counts.NEEDS_INTENT}</b>
+              잠재 위험 <b>{counts.POTENTIAL_RISK}</b>
             </span>
-          )}
-        </div>
+            {counts.NEEDS_INTENT > 0 && (
+              <span>의도 확인 {counts.NEEDS_INTENT}</span>
+            )}
+          </div>
+          <details>
+            <summary>
+              탐색 통계 · <span>{labels[a.reason] ?? a.reason}</span>
+            </summary>
+            <p>
+              {labels[a.status] ?? a.status} · 방문 상태 {a.states}개 · 행동
+              검사 {a.transitions}회
+            </p>
+          </details>
+        </header>
         <nav className="rb-inspect-tabs" aria-label="분석 근거">
           {(
             [
@@ -495,7 +569,7 @@ export function AnalysisResults({
         {tab === "findings" && (
           <>
             {all.map((item, i) => {
-              const itemExplanation = explainFinding(e, model, i)!;
+              const itemExplanation = explanations[i]!;
               return (
                 <button
                   className="rb-finding-row"
@@ -506,177 +580,116 @@ export function AnalysisResults({
                   onClick={() => selectFinding(i)}
                 >
                   <span>
-                    {labels[item.certainty]} ·{" "}
-                    <span title={itemExplanation.findingId}>
-                      {itemExplanation.findingId.length > 22
-                        ? itemExplanation.findingId.slice(0, 18) + "…"
-                        : itemExplanation.findingId}
-                    </span>{" "}
-                    · {item.property_id}
+                    {labels[item.certainty]} · {item.property_id}
                   </span>
                   <strong>{itemExplanation.title}</strong>
-                  <span>{itemExplanation.summary}</span>
                   <span>
-                    {itemExplanation.action
-                      ? "관련 행동 " + itemExplanation.action + " · "
-                      : ""}
-                    검증 조건 {itemExplanation.contractId} ·{" "}
-                    {itemExplanation.firstViolation === null
+                    {itemExplanation.action &&
+                      "관련 행동 " + itemExplanation.action + " · "}
+                    {itemExplanation.firstViolation == null
                       ? "최초 시점 확인 불가"
-                      : "최초 시점 " +
-                        itemExplanation.firstViolation +
-                        "수"}{" "}
-                    ·{" "}
-                    {itemExplanation.steps.length
-                      ? "행동열 " + itemExplanation.steps.length + "수"
-                      : "행동열 없음"}
+                      : itemExplanation.firstViolation === 0
+                        ? "초기 상태"
+                        : itemExplanation.firstViolation + "번째 행동에서 관측"}
                   </span>
                 </button>
               );
             })}
-            {w && observed ? (
-              <section className="rb-observations">
-                <h4>문제 요약</h4>
-                <p>{explanation?.summary}</p>
-                <p>{observed.text}</p>
-                <h4>발생 조건</h4>
-                <p>
-                  관측 주체 <code>{w.actor}</code> · 적용 조건{" "}
-                  <code>{value(explanation?.triggerConditions)}</code>
-                </p>
+            {w && observed && explanation ? (
+              <section
+                className="rb-observations"
+                aria-label="선택한 발견 상세"
+              >
+                {all.length > 1 && <h4>{explanation.title}</h4>}
+                <p>{explanation.summary}</p>
+                {explanation.firstViolation != null &&
+                  explanation.firstViolation !== explanation.steps.length && (
+                    <p>다음 비교는 반례의 마지막 상태에서 기록한 값입니다.</p>
+                  )}
+                <FindingComparison
+                  model={model}
+                  witness={w}
+                  outcome={explanation.outcome}
+                />
                 <h4>재현 절차</h4>
-                {explanation?.steps.length ? (
-                  <ol className="rb-finding-steps">
-                    {explanation.steps.map((step) => (
-                      <li key={step.number}>
-                        {step.move.actor} · {step.move.action} ·{" "}
-                        {step.frame
-                          ? step.frame.allowed
-                            ? "허용"
-                            : "거부"
-                          : "실행 결과 확인 불가"}
-                        {step.firstViolation ? " · 최초 위반 또는 차이" : ""}
-                      </li>
-                    ))}
-                  </ol>
+                {explanation.steps.length ? (
+                  explanation.steps.length > 6 ? (
+                    <details>
+                      <summary>
+                        전체 행동 순서 · {explanation.steps.length}수
+                      </summary>
+                      {stepList}
+                    </details>
+                  ) : (
+                    stepList
+                  )
                 ) : (
                   <p>기록된 행동열이 없습니다.</p>
                 )}
-                <h4>기대 결과와 실제 결과</h4>
+                {debugActions}
+                {replayCommands}
+                <h4>
+                  {w.certainty === "CONFIRMED" ? "위반 조건" : "검토할 조건"}
+                </h4>
+                <p>
+                  <code>{w.property_id}</code>
+                </p>
                 {w.condition && (
-                  <code className="rb-expression">
-                    {String(w.condition.expect)}
-                  </code>
-                )}
-                <dl>
-                  <dt>기대 판정</dt>
-                  <dd>{value(w.expected)}</dd>
-                  <dt>관측 판정</dt>
-                  <dd>{value(w.actual)}</dd>
-                  {Object.entries(w.observed ?? {}).map(([name, v]) => (
-                    <div className="rb-fact-pair" key={name}>
-                      <dt>{name}</dt>
-                      <dd>{value(v)}</dd>
-                    </div>
-                  ))}
-                </dl>
-                {explanation?.changes.length ? (
-                  <details>
-                    <summary>
-                      종점의 상태 변화 · {explanation.changes.length}개
-                    </summary>
-                    <p>
-                      관측 근거와 일치하는 변수를 먼저 표시합니다. 다른 변경은
-                      위반 원인으로 확정되지 않았습니다.
-                    </p>
-                    {explanation.changes.map((change) => (
-                      <p key={JSON.stringify([change.actor, change.name])}>
-                        {change.related ? "관측 근거 · " : "기타 변경 · "}
-                        {change.actor} / {change.name}: {value(change.before)} →{" "}
-                        {value(change.after)}
+                  <>
+                    {w.condition.when != null && w.condition.when !== true && (
+                      <p>
+                        적용 조건 <code>{String(w.condition.when)}</code>
                       </p>
-                    ))}
-                  </details>
-                ) : (
-                  <p>
-                    {explanation?.hasEndpoint
-                      ? "종점에서 변경된 상태가 없습니다."
-                      : "종점의 전후 상태를 확인할 수 없습니다."}
-                  </p>
+                    )}
+                    <code className="rb-expression">
+                      {String(w.condition.expect)}
+                    </code>
+                  </>
                 )}
-                <h4>위반 조건과 원인 후보</h4>
-                <p>
-                  검증 조건 <code>{w.property_id}</code> · {w.source}
-                </p>
-                <SourceLinks items={w.causes ?? []} jump={jump} />
-                <p>
-                  위 위치는 검토할 원인 후보입니다. 관련 규칙과 위 조건을 비교해
-                  수정한 뒤 동일 조건으로 다시 검사하세요.
-                </p>
-                {explanation?.limitations.map((item) => (
+                <h4>수정 방향</h4>
+                <p>{explanation.instruction}</p>
+                <details>
+                  <summary>원인 후보와 검산</summary>
+                  {causes}
+                </details>
+                <details>
+                  <summary>분석 근거와 원문</summary>
+                  {w.source && <p>규칙·계약 원문 · {w.source}</p>}
+                  {explanation.actionDescription && (
+                    <p>행동 설명 · {explanation.actionDescription}</p>
+                  )}
+                  <p>{observed.text}</p>
+                  <p>
+                    기대 판정 {value(w.expected)} · 관측 판정 {value(w.actual)}
+                  </p>
+                  {frameSummary(w) && <p>{frameSummary(w)}</p>}
+                  <ol>
+                    {explanation.steps.map((s) => (
+                      <li key={s.number}>
+                        {s.move.actor} · {s.move.action}
+                      </li>
+                    ))}
+                  </ol>
+                  {explanation.changes.map((c) => (
+                    <p key={JSON.stringify([c.actor, c.name])}>
+                      {c.related ? "관측 근거" : "함께 변경"} · {c.actor} /{" "}
+                      {c.name} · {value(c.before)} → {value(c.after)}
+                    </p>
+                  ))}
+                  <SourceLinks items={w.locations} jump={jump} />
+                  <pre>
+                    {JSON.stringify(
+                      { condition: w.condition, observed: w.observed },
+                      null,
+                      2,
+                    )}
+                  </pre>
+                </details>
+                {explanation.limitations.map((item) => (
                   <p key={item} className="rb-analysis-notice">
                     {item}
                   </p>
                 ))}
-                {w.certainty === "POTENTIAL_RISK" && (
-                  <p className="rb-analysis-notice">
-                    추론한 조건에 대한 위험입니다. 의도된 예외인지 규칙 작성자가
-                    확인해야 합니다.
-                  </p>
-                )}
-                <details>
-                  <summary>발생 조건과 근거 위치</summary>
-                  <p>{observed.text}</p>
-                  {frameSummary(w) && <p>{frameSummary(w)}</p>}
-                  <SourceLinks items={w.locations} jump={jump} />
-                </details>
-                {onStepPath && explanation?.actionPath && (
-                  <button
-                    disabled={!graphAvailable}
-                    title={
-                      graphAvailable
-                        ? undefined
-                        : "현재 분석한 원문을 버전으로 저장해야 합니다."
-                    }
-                    onClick={() => {
-                      onStepPath(explanation.actionPath);
-                      workspace.setTab("graph");
-                    }}
-                  >
-                    의존성 그래프에서 확인
-                  </button>
-                )}
-                {onStepPath && explanation?.actionPath && (
-                  <button
-                    onClick={() => {
-                      selectFinding(index);
-                      onStepPath(explanation.actionPath);
-                      workspace.showDebug();
-                    }}
-                  >
-                    선택한 결함으로 돌아가기
-                  </button>
-                )}
-                {property && openContract && (
-                  <button onClick={() => openContract(property.id)}>
-                    관련 설계 계약 열기
-                  </button>
-                )}
-                {w.moves?.length || w.first_violation_step === 0 ? (
-                  <button
-                    onClick={() => {
-                      workspace.showDebug();
-                      requestAnimationFrame(() => {
-                        const region = workspace.slots.debug?.parentElement;
-                        region?.setAttribute("tabindex", "-1");
-                        region?.focus();
-                      });
-                    }}
-                  >
-                    반례 재생 · {w.moves?.length ?? 0}수
-                  </button>
-                ) : null}
-                {replayCommands}
               </section>
             ) : (
               <p>

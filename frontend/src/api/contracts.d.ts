@@ -1182,6 +1182,37 @@ export interface components {
             /** Terminal */
             terminal?: boolean | null;
         };
+        /**
+         * ExpectedOutcome
+         * @description A value, a constraint, or nested obligations at the witness endpoint.
+         */
+        ExpectedOutcome: {
+            /** Actual */
+            actual?: boolean | number | string | null;
+            /** Actual Delta */
+            actual_delta?: number | null;
+            /** Before */
+            before?: boolean | number | string | null;
+            /** Children */
+            children?: components["schemas"]["ExpectedOutcome"][];
+            /** Difference */
+            difference?: number | null;
+            /** Expected */
+            expected?: boolean | number | string | null;
+            /** Expected Delta */
+            expected_delta?: number | null;
+            /** Field */
+            field?: string | null;
+            /** Inclusive */
+            inclusive?: boolean | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "exact" | "upper" | "lower" | "range" | "different" | "permission" | "all" | "any" | "condition" | "unavailable";
+            /** Reason */
+            reason?: string | null;
+        };
         /** ExpressionDomain */
         ExpressionDomain: {
             /**
@@ -1215,6 +1246,7 @@ export interface components {
             candidate_steps: components["schemas"]["StepDetail"][];
             /** Evidence Sha256 */
             evidence_sha256: string;
+            expectation?: components["schemas"]["ExpectedOutcome"] | null;
             /** Finding Id */
             finding_id: string;
             /** Violation Step */
@@ -1241,6 +1273,10 @@ export interface components {
         };
         /** Game */
         Game: {
+            /** Action Names */
+            action_names?: {
+                [key: string]: string;
+            };
             /** Components */
             components?: string[];
             /** Description */
@@ -1249,6 +1285,10 @@ export interface components {
             name?: string | null;
             /** Roles */
             roles?: {
+                [key: string]: string;
+            };
+            /** State Names */
+            state_names?: {
                 [key: string]: string;
             };
             /** Version */

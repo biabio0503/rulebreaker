@@ -60,6 +60,7 @@ export async function packet(e: Evidence) {
     analysis: { ...a, findings: all },
     finding_details: all.map((w, i) => ({
       finding_id: detailFor(e, i)?.finding_id ?? "F-" + (i + 1),
+      expectation: detailFor(e, i)?.expectation,
       violation_step: detailFor(e, i)?.violation_step,
       evidence_sha256: a.evidence_hashes[i],
       candidate_steps: frameDetails(w.moves, w.trace, stepsFor(e, i)),
