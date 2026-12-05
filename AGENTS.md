@@ -1,6 +1,10 @@
 # AGENTS.md — RuleBreak 개발 헌장
 
-## 0. 현행 제품 범위
+## 제출 준비 작업 기준
+
+제품 `4dd5ba2`와 행사 평가 `74fdb46`을 보존한다. 후속 UI 작업은 `feature/submission-polish`에서 [지원 범위](docs/submission-preparation/PRODUCT_SCOPE.md)와 [화면 인수인계](docs/submission-preparation/UIUX_HANDOFF.md)를 사용한다. 과거 실험을 재개할 때는 해당 판본의 아래 지침과 동결 계약을 적용한다.
+
+## 0. 2026-12-04 설계 당시의 제품 범위
 
 2026-12-04 소유자 결정. RuleBreak는 사용자가 모델링한 보드게임과 가상 규칙을 로컬에서 실행하고 조사하는 **오프라인 규칙 디버깅 IDE**다. 프로젝트·보드게임 예제 → 폼/YAML 작성·규칙서 → DSL 검증·시뮬레이션 → 규칙 단독(A)·명시적 설계 의도(B) 분석 → 원인·의존성 그래프·반례 재생 → 판본·보고서를 한 제품 흐름으로 연결한다. 실제 서비스나 계정에 대한 분석은 다루지 않는다.
 

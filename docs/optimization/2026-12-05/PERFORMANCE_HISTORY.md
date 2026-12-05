@@ -45,3 +45,7 @@ E1 동결 개발/검증의 대칭 신규 표적은 각각 0개, 별도 자원 �
 같은 호스트에서 최초 제품을 재측정한 506행의 P95/P99는 151.05/199.39ms, 최대 RSS 43.47MiB였다. 직전 제품과 최종 후보의 공개 개발 81쌍은 비용 외 결과 동일, 입력별 지연 차이 중앙값 −0.058ms다. [재측정](phase8/original-rerun/metrics.json) · [짝별 비용](phase8/paired-public.json)
 
 동일한 제거 행렬을 다른 검사가 끝난 뒤 최종 후보에서 재실행했다. 19/19조건의 의미 출력은 첫 라운드와 같았다. 7모델 합산 중앙값은 최초 50.06ms, 공통 끔 52.87ms, 통합 106.58ms였으며 자원 추론의 통합 짝별 추가 비용 중앙값은 +58.14ms였다. [단독 재실행](phase8/ablation/isolated/summary.json)
+
+## 제출 준비 기준
+
+Phase 8 제품 `4dd5ba2` 위에서 Phase 9 행사 평가 `74fdb46`를 완료했다. 방향과 근거는 [분야 비교](phase9-event-benchmark/DOMAIN_COMPARISON.md) 및 [제출 결정](../../submission-preparation/PRODUCT_DIRECTION.md)에 있다. 위 기록과 당시 실험의 판정을 보존한다.

@@ -1,15 +1,15 @@
 # RuleBreak 출처와 재사용 내역
 
-RuleBreak의 가상 규칙 언어, 상태 전이, 같은 기여의 보상 비교, 수정 후보 평가, 예시와 사용자 인터페이스는 이 프로젝트에서 구현했다. 프로젝트에 적용되는 MIT 허락과 저작권 표시는 [LICENSE](LICENSE)에 있다. 외부 소프트웨어에는 각각의 원 권리자와 사용 조건이 있다. [전체 의존성 고지](THIRD_PARTY_NOTICES.md) · [실행·개발 도구 및 자산 목록](docs/third-party/tools.json) · [도구 원문 고지](LICENSES/tools/)
+RuleBreak의 가상 규칙 언어, 상태 전이, 같은 기여의 보상 비교, 증인 재생, 예시와 사용자 인터페이스는 이 프로젝트에서 구현했다. 프로젝트에 적용되는 MIT 허락과 저작권 표시는 [LICENSE](LICENSE)에 있다. 외부 소프트웨어에는 각각의 원 권리자와 사용 조건이 있다. [전체 의존성 고지](THIRD_PARTY_NOTICES.md) · [실행·개발 도구 및 자산 목록](docs/third-party/tools.json) · [도구 원문 고지](LICENSES/tools/)
 
 ## 소스, 데이터, 자산
 
 | 대상 | 출처와 프로젝트에서의 사용 |
 | --- | --- |
 | 브라우저 탭 아이콘 | 기존 RuleBreak의 R/ 표식을 SVG 경로로 직접 그렸다. 외부 글꼴 파일을 사용하지 않는다. [원본](frontend/src/brand.svg) · [검증 지문](docs/third-party/policy.json) |
-| 규칙 언어와 분석 | `backend/rulebreak/{dsl,engine,search,blame,graph,patch,verify,report}`에서 표현식 허용 목록, 유한 타입, 이전 상태 기준의 원자적 전이, 기여별 탐색, 삭제 기반 재현 축소, 보상 귀속, 후보 평가와 회귀 판정을 구현했다. |
-| 저장과 연동 | `backend/rulebreak/{api,storage,worker,drafts}`의 라우트·SQLite 쿼리·예산 제어·한국어와 영어 문형 및 로컬 모델 어댑터를 작성했다. YAML 읽기와 구조 검증, HTTP, 직렬화, 웹 서버는 각각의 외부 라이브러리가 제공한다. |
-| 화면과 그림 | `frontend/src`의 React 화면과 CSS, `components/UI.tsx`의 인라인 아이콘 경로, `ReviewGraph.tsx`의 SVG, `ReviewPlot.tsx`의 분포 시각화를 프로젝트에서 작성했다. CSS의 글꼴 목록은 설치된 시스템 글꼴을 참조한다. MIT 배지는 저장소의 텍스트와 도형을 사용한다. [직접 작성한 배지](docs/third-party/mit-badge.svg) |
+| 규칙 언어와 분석 | `backend/rulebreak/{dsl,engine,search,blame,graph,patch,verify,report}`에서 표현식 허용 목록, 유한 타입, 이전 상태 기준의 원자적 전이, 기여별 탐색, 삭제 기반 재현 축소, 보상 귀속을 구현했다. patch 계열은 이전 제품의 수정 후보와 회귀를 재현할 때 쓴다. |
+| 저장과 연동 | `backend/rulebreak/{api,storage,worker,drafts}`의 라우트·SQLite 쿼리·예산 제어·한국어와 영어 문형 및 과거 실험용 로컬 모델 어댑터를 작성했다. YAML 읽기와 구조 검증, HTTP, 직렬화, 웹 서버는 각각의 외부 라이브러리가 제공한다. |
+| 화면과 그림 | `frontend/src`의 React 화면과 CSS, `components/UI.tsx`의 인라인 아이콘 경로, `ReviewGraph.tsx`의 SVG, 이전 판본의 `ReviewPlot.tsx` 분포 시각화를 프로젝트에서 작성했다. CSS의 글꼴 목록은 설치된 시스템 글꼴을 참조한다. MIT 배지는 저장소의 텍스트와 도형을 사용한다. [직접 작성한 배지](docs/third-party/mit-badge.svg) |
 | API 타입·스키마 | `frontend/scripts/contracts/generate.mjs`가 FastAPI의 실제 OpenAPI에서 `contracts.d.ts`와 `schemas.json`을 생성한다. openapi-typescript 7.13.0과 TypeScript 5.9.3이 선언을 출력한다. 도메인 모델은 프로젝트 정의이고, 표준 오류와 응답 구조의 일부는 FastAPI/Pydantic에서 유래한다. 이 선언과 직렬화 결과는 저장소에 포함한다. [생성 코드](frontend/scripts/contracts/generate.mjs) · [openapi-typescript](https://github.com/openapi-ts/openapi-typescript) · [FastAPI](https://github.com/fastapi/fastapi) |
 | 합성 예제·테스트 | `examples/`의 동아리·퀘스트·봉사 규칙과 보호 시나리오, Python 및 Playwright 테스트, 독립 전수 열거기, Z3 비교식은 프로젝트용으로 작성했다. 운영기관의 실제 데이터, 계정이나 별도 학습 데이터는 사용하지 않는다. [예제 계약](examples/README.md) · [독립 계산](docs/evidence/round-1/comparison/README.md) |
 | 설계·문서·증거 | 최초 관리 문서의 출처는 제품 기획 논의와 사용자 제공 요구사항이다. 설계 요약, 구현·검증 문서, 실행 기록을 저장했다. `docs/evidence/`의 PNG 28개는 실제 로컬 브라우저 실행 화면이다. JSON, Markdown 보고서와 로그는 프로젝트 테스트 또는 도구의 실행 결과를 포함한다. 외부 논문을 참조한 종이·표·이미지를 복제하지 않았다. |
@@ -41,7 +41,7 @@ CSS 및 HTML을 빌드하고 애플리케이션 JavaScript를 묶을 때 외부 
 
 - Python 백엔드는 CPython 3.11.18, SQLite 3.54.1을 사용해 검증했다. CPython의 역사적 고지, SQLite 저작자의 public domain 헌정, Python 빌드 프로젝트 자체의 MPL-2.0을 각각 추적한다. 별도 초기 설치 환경은 Python 3.12.12와 pip 25.3, 독립 Z3 실행 환경은 Python 3.14.7이었다. [Python 라이선스 설명](https://docs.python.org/3.11/license.html) · [SQLite 저작권](https://www.sqlite.org/copyright.html) · [검증에 사용한 Python 빌드](https://github.com/astral-sh/python-build-standalone/releases/tag/20261201)
 - 브라우저 테스트는 Playwright revision 1248의 Chrome Headless Shell 156.0.8078.4를 사용했다. 캐시에 함께 설치된 **전체 Chrome for Testing**에는 Google의 조건과 Widevine 별도 고지가 있다. FFmpeg는 `n7.0.1-playwright-build-1013`으로 식별됐고, 이 빌드는 libvpx와 zlib를 사용한다. Git·FFmpeg·브라우저 실행 파일은 소스 ZIP에서 제외한다. 전체 브라우저의 ABOUT과 Widevine 약관은 원문 재배포 허락을 확인하지 못해 공식 배포본 내부 경로와 파일 SHA-256만 목록에 보존했다. [헤드리스 셸 고지](LICENSES/tools/chrome-headless-shell-156.0.8078.4.txt) · [전체 브라우저의 원본 ABOUT·Widevine 약관을 담은 배포본](https://storage.googleapis.com/chrome-for-testing-public/156.0.8078.4/mac-arm64/chrome-mac-arm64.zip) · [Google Chrome 약관](https://www.google.com/chrome/terms/) · [FFmpeg 라이선스](https://ffmpeg.org/legal.html)
-- Ollama는 별도로 설치한 로컬 서버에 HTTP로 연결하는 선택 기능이다. 본 검증·배포에서 선택한 서버 바이너리 버전과 모델 이름·버전·다이제스트는 없다. Ollama 소스의 MIT와 모델 저작자의 개별 조건은 독립적으로 적용된다. 별도 모델을 선정할 경우 해당 모델 카드와 사용·재배포 조건을 확인할 수 있다. [Ollama 소스 고지](https://github.com/ollama/ollama/blob/e0e730131950d51c7a75b4381237212d9d1652e1/LICENSE) · [모델 라이선스 필드](https://docs.ollama.com/modelfile#license) · [프로젝트의 연동 범위](docs/drafting.md)
+- 과거 자연어 초안 실험에서는 별도로 설치한 Ollama에 HTTP로 연결했다. 현행 제품의 실행 경로는 A/B 분석기다. 본 검증·배포에서 선택한 서버 바이너리 버전과 모델 이름·버전·다이제스트는 없다. Ollama 소스의 MIT와 모델 저작자의 개별 조건은 독립적으로 적용된다. 별도 모델을 선정할 경우 해당 모델 카드와 사용·재배포 조건을 확인할 수 있다. [Ollama 소스 고지](https://github.com/ollama/ollama/blob/e0e730131950d51c7a75b4381237212d9d1652e1/LICENSE) · [모델 라이선스 필드](https://docs.ollama.com/modelfile#license) · [프로젝트의 연동 범위](docs/drafting.md)
 - 2026-12-04 검토 기준 커밋 `6dcb727eac922dea55f557c16e3d1d83c584f7b3`의 추적 파일 265개를 성격별로 분류했다. 생성 선언을 제외하고 100바이트 이상인 코드·CSS 112개를 검토 환경에 설치된 해당 확장자의 의존성 파일 7,119개와 바이트 단위로 비교했다. 길이가 같은 후보 66개를 Git blob 해시로 검사해 일치 파일 0개를 확인했다. Git 이력, 외부 import, 고지 표기, 패키지 잠금, 자산 확장자와 실제 빌드 결과도 대조했다. 이 검토가 입증하는 범위는 해당 스냅샷과 조사한 배포본이며, 외부 전체 소스와의 부분 일치 여부까지 판정한 것은 아니다. [분류 및 도구 근거](docs/third-party/tools.json)
 
 ## 실제 보드게임 규칙과 검증 화면
@@ -63,3 +63,7 @@ Rule Studio는 yaml 2.9.0의 Lexer·CST로 구문을 강조하고 Document API�
 ## Phase 1 원인 규칙 추론
 
 관측된 수순과 값에 따라 선행 쓰기·조건으로 거슬러 가는 설계에는 Agrawal과 Horgan의 동적 슬라이싱을 참고했다. 개입에 따른 결과 변화와 원인 집합의 최소성을 구분할 때에는 Halpern과 Pearl의 인과 모델을 참고했다. RuleBreak는 유한한 DSL 소스 변경과 보호 수순에 한정해 자체 검사한다. 논문은 개념 출처이고, 구현·테스트는 이 프로젝트에서 작성한 MIT 코드다. 논문 원문·그림·외부 구현을 배포하지 않으며 추가 런타임 의존성은 없다. [Agrawal & Horgan, PLDI 1990](https://doi.org/10.1145/93542.93576) · [Halpern & Pearl, BJPS 2005](https://doi.org/10.1093/bjps/axi147)
+
+## 행사 모델의 출처
+
+25개 계열 중 2개는 MLH 학생 체크인·팀 구성 및 parkrun 완주 토큰·바코드 절차 일부를 참고했다. 7개 모델에 반영한 부분과 생략한 운영 조건, 68개 합성 모델, 직접 주입한 결함을 출처별로 구분했다. [규정 판본·원문 링크·사용 범위](docs/optimization/2026-12-05/phase9-event-benchmark/EVENT_DATASET.md)

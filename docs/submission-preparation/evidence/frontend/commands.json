@@ -1,0 +1,116 @@
+[
+  {
+    "check": "browser-full",
+    "command": "sh scripts/check_offline_browser.sh",
+    "exit": 0,
+    "passed": 152,
+    "total": 152,
+    "reported_duration": "7.2m",
+    "viewports": [
+      "1280x800",
+      "1440x900"
+    ],
+    "chromium_revision": 1248,
+    "playwright_version": "1.64.1",
+    "external_probe_errno": 1,
+    "network_audit_per_viewport": {
+      "local_http": true,
+      "local_ws": true,
+      "blocked": [],
+      "browserErrors": []
+    },
+    "source_sha256": "adb21efe988634db06f0cf206f1a132b38181f616f2ab44ae6731f86aeeb326e",
+    "public_log_sha256": "e8b296ac255b8c2f180e7856fc41e26ec65e00f6f688325ae79a3cfc04fccb3d",
+    "log": "browser-full.log.gz"
+  },
+  {
+    "check": "browser",
+    "command": "sh scripts/check_offline_browser.sh",
+    "exit": 71,
+    "seconds": 0.02,
+    "source_sha256": "d34a4e4359a4dc36526cf5b363da32f7b7594a3a09eea17cbdfd6425b052d93e",
+    "public_log_sha256": "d34a4e4359a4dc36526cf5b363da32f7b7594a3a09eea17cbdfd6425b052d93e",
+    "log": "browser.log.gz"
+  },
+  {
+    "check": "build",
+    "command": "npm --prefix frontend run build",
+    "exit": 0,
+    "seconds": 9.63,
+    "source_sha256": "244da84ab310b1d294175e1da7f3c5f3f702010e2fc13ffaa913fa1ac6a6b21d",
+    "public_log_sha256": "a71be6cecc970868109329fab7c0fb86b14fa2e22dc5efc7696eb59e91c65eae",
+    "log": "build.log.gz"
+  },
+  {
+    "check": "compare-build",
+    "command": "python3 /private/tmp/rb10-ui/compare.py",
+    "exit": 0,
+    "seconds": 0.12,
+    "source_sha256": "f163c0b4db9e63f12ac464bcb6898bef44e77fc07475f8969ed32dec547b07ec",
+    "public_log_sha256": "f163c0b4db9e63f12ac464bcb6898bef44e77fc07475f8969ed32dec547b07ec",
+    "log": "compare-build.log.gz"
+  },
+  {
+    "check": "contracts-install",
+    "command": "npm ci --prefix frontend/scripts/contracts --offline --no-audit --no-fund",
+    "exit": 0,
+    "seconds": 0.63,
+    "source_sha256": "80cebcb534dd3b996beede6e14b8ba9fc323c83036556de3cd5f0846f066ee4d",
+    "public_log_sha256": "31bff5f3b5af356d4702735b93c07f372bd01797462bc151785f08c07361c9e5",
+    "log": "contracts-install.log.gz"
+  },
+  {
+    "check": "format",
+    "command": "npm --prefix frontend run format:check",
+    "exit": 0,
+    "seconds": 5.11,
+    "source_sha256": "ad0c517def8739d2f65643df286c1eee9f7c37c3d14e0c7bf286f6ba69a641b0",
+    "public_log_sha256": "9c2645131671553a45679c5a0a1b2f3326983337a674c7bd4865c55738d6fae4",
+    "log": "format.log.gz"
+  },
+  {
+    "check": "install",
+    "command": "npm ci --prefix frontend --offline --no-audit --no-fund",
+    "exit": 0,
+    "seconds": 0.98,
+    "source_sha256": "785756b3588a39616127b0bff9f31fe9a94d0225a77380e2df8623606d795b89",
+    "public_log_sha256": "f80c0719eb753221266f821daca91f0de1c9826d93f95193272b6e87603e276e",
+    "log": "install.log.gz"
+  },
+  {
+    "check": "lint",
+    "command": "npm --prefix frontend run lint",
+    "exit": 0,
+    "seconds": 6.57,
+    "source_sha256": "04d8bc42bd4235054ce4a46a884234df9eac844886f76cf8fdd7c0d1573c77ac",
+    "public_log_sha256": "508d54e1022e436d97e1af81b4152e56a01988b664efa2e85012e2cd2dcf723b",
+    "log": "lint.log.gz"
+  },
+  {
+    "check": "schema",
+    "command": "npm --prefix frontend run api:check",
+    "exit": 0,
+    "seconds": 5.96,
+    "source_sha256": "3e14040f6898d46e1686fb4543e44226c3baedc9cfd4bb66f5742aed041e8b71",
+    "public_log_sha256": "5c7c8b920aed9bf1563f7a30eb9c781824e7b236846edc09ef4f7e565c042e9a",
+    "log": "schema.log.gz"
+  },
+  {
+    "check": "types",
+    "command": "npm --prefix frontend run typecheck",
+    "exit": 0,
+    "seconds": 8.64,
+    "source_sha256": "f1b6ada06a8af19a1d152b74c966f01de2c43018a7adbec38b20d23457ecf7ac",
+    "public_log_sha256": "cfc6bcb24c1b1ce16eb0b1ecbd76ee466ad0146c34faf23b7eda0a3e52242f7a",
+    "log": "types.log.gz"
+  },
+  {
+    "check": "unit",
+    "command": "npm --prefix frontend test -- --run",
+    "exit": 0,
+    "seconds": 6.27,
+    "source_sha256": "e2ab3bf549aeb14f36dd081d317121b64a087752a1c133b15776a72b69375b90",
+    "public_log_sha256": "84a4f22704630a2636077c8c486df9a2dd5887ff6cc8a476630d836898c6a00c",
+    "log": "unit.log.gz"
+  }
+]

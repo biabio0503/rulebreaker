@@ -441,3 +441,7 @@ E0의 506회는 `ceb8405`의 기존 실측이다. 이번에는 기준선 manifes
 ## 2026-12-05 · Phase 9 독립 행사 평가
 
 25개 계열에 정상 경로 50개와 결함 판본 보호 수순 72개를 등록하고 75/75개 모델을 독립 확인했다. V2 공식 예산으로 고정 제품 `4dd5ba2`의 A/B 각 75회와 동일 조건 반복 각 75회를 수집했다. 비용 외 예측과 독립 채점은 모두 150/150행 일치했다. A 탐지 15/50, 공식 사례 정밀도 15/15. B 탐지 41/50, 공식 사례 정밀도 41/44, F1 82/94. 독립 B 21/25, B 전체 정확 원인 20/50, 확정 증거 재생 A 15/15·B 46/46이다. E1 표적 A 2/50·B 0/50이며 E2는 미검증이다. 공개 규정 일부를 참고한 7개와 순수 합성 68개를 구별했다. 제품·기존 평가 자료와 봉인 3게임을 보존했다. [계약·데이터](docs/optimization/2026-12-05/phase9-event-benchmark/EVENT_BENCHMARK_SPEC.md) · [보드게임 비교](docs/optimization/2026-12-05/phase9-event-benchmark/DOMAIN_COMPARISON.md) · [독립 재검증](docs/optimization/2026-12-05/phase9-event-benchmark/VERIFICATION.json)
+
+## 2026-12-05 · 제출 준비 회귀
+
+[Phase 10 검사 원장](docs/submission-preparation/REGRESSION_REPORT.md)에 새 실행을 기록했다. E0 506/506행의 원시 예측·채점과 행사 두 실행 각 150/150행이 동결 결과에 일치했다. Python 967, 프런트 단위 46, Chromium 152개가 통과했다. E1/E2의 사전등록 해시 오류를 원본 계획 복원으로 해소하고 이전 실패와 재실행을 모두 남겼다. 결과·정답·채점식은 이전 원본을 보존한다.

@@ -1,6 +1,6 @@
 # RuleBreak 추론 개발 계획
 
-이 계획의 출발점은 제품 `ceb8405`의 공개 A/B 기준선이다. 보고서 커밋 `958d1fe`에서 `feature/inference-optimization-2026-12-05`를 분기했다. 계획 작성 당시에는 8단계 모두 미착수였다. 2026-12-05 Phase 8을 마친 시점의 채택 판본과 미달 게이트는 [최종 평가](phase8/FINAL_EVALUATION.md)에 있다. 단계 번호는 개발 순서이며, 마지막 열의 조건은 채택 후보를 판별하는 기준이다. 게이트 판정과 봉인 개봉에는 별도의 원래 계약을 적용한다. [기준선](BASELINE.md) · [기존 개발 진단](FAILURE_ANALYSIS.md) · [이전 실험 제안](OPTIMIZATION_PLAN.md)
+이 계획의 출발점은 제품 `ceb8405`의 공개 A/B 기준선이다. 보고서 커밋 `958d1fe`에서 `feature/inference-optimization-2026-12-05`를 분기했다. 아래 8단계는 모두 미착수다. 단계 번호는 개발 순서이며, 마지막 열의 조건은 채택 후보를 판별하는 기준이다. 게이트 판정과 봉인 개봉에는 별도의 원래 계약을 적용한다. [기준선](BASELINE.md) · [기존 개발 진단](FAILURE_ANALYSIS.md) · [이전 실험 제안](OPTIMIZATION_PLAN.md)
 
 ## 코드에서 확인한 출발점
 

@@ -1,0 +1,178 @@
+{
+  "before": {
+    "mode": "before",
+    "documents": 184,
+    "relative_paths": 1901,
+    "missing": [
+      {
+        "file": "benchmarks/reports/independent-repair-review.md",
+        "line": 3,
+        "target": "../repair_contract_audit.py"
+      },
+      {
+        "file": "benchmarks/reports/rules-repair.md",
+        "line": 28,
+        "target": "../reference_score.py"
+      },
+      {
+        "file": "benchmarks/reports/rules-repair.md",
+        "line": 29,
+        "target": "../reference_repair_run.py"
+      },
+      {
+        "file": "benchmarks/v2/results/structured-replication-360a671/README.md",
+        "line": 17,
+        "target": "../../reference_protection_ceiling.py"
+      },
+      {
+        "file": "docs/optimization/C_STATE_DEADLINE.md",
+        "line": 29,
+        "target": "../../backend/rulebreak/verify/state_observations.py"
+      },
+      {
+        "file": "docs/optimization/C_STATE_DEADLINE.md",
+        "line": 31,
+        "target": "../../tests/test_state_observations.py"
+      },
+      {
+        "file": "docs/optimization/C_STATE_OBSERVATIONS.md",
+        "line": 23,
+        "target": "../../backend/rulebreak/verify/state_observations.py"
+      },
+      {
+        "file": "docs/optimization/C_STATE_OBSERVATIONS.md",
+        "line": 33,
+        "target": "../../tests/test_state_observations.py"
+      },
+      {
+        "file": "docs/optimization/EXPLANATION_BACKLOG.md",
+        "line": 12,
+        "target": "../../benchmarks/reference_score.py"
+      },
+      {
+        "file": "docs/optimization/EXPLANATION_RESULT.md",
+        "line": 45,
+        "target": "../../backend/rulebreak/verify/edition_attribution.py"
+      },
+      {
+        "file": "docs/optimization/PRECISION_BACKLOG.md",
+        "line": 13,
+        "target": "../../backend/rulebreak/verify/semantic_reference.py"
+      },
+      {
+        "file": "docs/optimization/PRECISION_RESULT.md",
+        "line": 28,
+        "target": "../../backend/rulebreak/verify/semantic_reference.py"
+      },
+      {
+        "file": "docs/optimization/RECALL_BACKLOG.md",
+        "line": 25,
+        "target": "../../backend/rulebreak/verify/semantic_reference.py"
+      }
+    ]
+  },
+  "after": {
+    "mode": "after",
+    "documents": 198,
+    "relative_paths": 1996,
+    "missing": []
+  },
+  "verified_commit_targets": [
+    {
+      "file": "benchmarks/reports/independent-repair-review.md",
+      "line": 3,
+      "target": "../repair_contract_audit.py",
+      "resolved_path": "benchmarks/repair_contract_audit.py",
+      "revision": "f8d8d4ed4697beb0943f9d72ed0e8463327dcaca"
+    },
+    {
+      "file": "benchmarks/reports/rules-repair.md",
+      "line": 28,
+      "target": "../reference_score.py",
+      "resolved_path": "benchmarks/reference_score.py",
+      "revision": "f8d8d4ed4697beb0943f9d72ed0e8463327dcaca"
+    },
+    {
+      "file": "benchmarks/reports/rules-repair.md",
+      "line": 29,
+      "target": "../reference_repair_run.py",
+      "resolved_path": "benchmarks/reference_repair_run.py",
+      "revision": "f8d8d4ed4697beb0943f9d72ed0e8463327dcaca"
+    },
+    {
+      "file": "benchmarks/v2/results/structured-replication-360a671/README.md",
+      "line": 17,
+      "target": "../../reference_protection_ceiling.py",
+      "resolved_path": "benchmarks/v2/reference_protection_ceiling.py",
+      "revision": "f8d8d4ed4697beb0943f9d72ed0e8463327dcaca"
+    },
+    {
+      "file": "docs/optimization/C_STATE_DEADLINE.md",
+      "line": 29,
+      "target": "../../backend/rulebreak/verify/state_observations.py",
+      "resolved_path": "backend/rulebreak/verify/state_observations.py",
+      "revision": "f8d8d4ed4697beb0943f9d72ed0e8463327dcaca"
+    },
+    {
+      "file": "docs/optimization/C_STATE_DEADLINE.md",
+      "line": 31,
+      "target": "../../tests/test_state_observations.py",
+      "resolved_path": "tests/test_state_observations.py",
+      "revision": "f8d8d4ed4697beb0943f9d72ed0e8463327dcaca"
+    },
+    {
+      "file": "docs/optimization/C_STATE_OBSERVATIONS.md",
+      "line": 23,
+      "target": "../../backend/rulebreak/verify/state_observations.py",
+      "resolved_path": "backend/rulebreak/verify/state_observations.py",
+      "revision": "f8d8d4ed4697beb0943f9d72ed0e8463327dcaca"
+    },
+    {
+      "file": "docs/optimization/C_STATE_OBSERVATIONS.md",
+      "line": 33,
+      "target": "../../tests/test_state_observations.py",
+      "resolved_path": "tests/test_state_observations.py",
+      "revision": "f8d8d4ed4697beb0943f9d72ed0e8463327dcaca"
+    },
+    {
+      "file": "docs/optimization/EXPLANATION_BACKLOG.md",
+      "line": 12,
+      "target": "../../benchmarks/reference_score.py",
+      "resolved_path": "benchmarks/reference_score.py",
+      "revision": "f8d8d4ed4697beb0943f9d72ed0e8463327dcaca"
+    },
+    {
+      "file": "docs/optimization/EXPLANATION_RESULT.md",
+      "line": 45,
+      "target": "../../backend/rulebreak/verify/edition_attribution.py",
+      "resolved_path": "backend/rulebreak/verify/edition_attribution.py",
+      "revision": "f8d8d4ed4697beb0943f9d72ed0e8463327dcaca"
+    },
+    {
+      "file": "docs/optimization/PRECISION_BACKLOG.md",
+      "line": 13,
+      "target": "../../backend/rulebreak/verify/semantic_reference.py",
+      "resolved_path": "backend/rulebreak/verify/semantic_reference.py",
+      "revision": "f8d8d4ed4697beb0943f9d72ed0e8463327dcaca"
+    },
+    {
+      "file": "docs/optimization/PRECISION_RESULT.md",
+      "line": 28,
+      "target": "../../backend/rulebreak/verify/semantic_reference.py",
+      "resolved_path": "backend/rulebreak/verify/semantic_reference.py",
+      "revision": "f8d8d4ed4697beb0943f9d72ed0e8463327dcaca"
+    },
+    {
+      "file": "docs/optimization/RECALL_BACKLOG.md",
+      "line": 25,
+      "target": "../../backend/rulebreak/verify/semantic_reference.py",
+      "resolved_path": "backend/rulebreak/verify/semantic_reference.py",
+      "revision": "f8d8d4ed4697beb0943f9d72ed0e8463327dcaca"
+    }
+  ],
+  "active_document_fragments": {
+    "checked": 1,
+    "missing": 0
+  },
+  "scope": "Local Markdown inline file and directory targets outside code fences and third-party license originals; active document fragments separately checked. Historical source links checked against Git objects. HTTP availability of all external links not measured."
+}

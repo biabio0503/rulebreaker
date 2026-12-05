@@ -1,0 +1,137 @@
+{
+  "baseline": "ceb8405",
+  "baseline_report": "958d1fe",
+  "product": "4dd5ba2",
+  "product_report": "fb922c7",
+  "base": "74fdb46",
+  "branch": "feature/submission-polish",
+  "tracked_before": {
+    "files": 4669,
+    "bytes": 62293976,
+    "duplicate_groups": 176,
+    "duplicate_paths": 699,
+    "repeat_bytes": 2320521
+  },
+  "tracked_after": {
+    "files": 4712,
+    "bytes": 63765579
+  },
+  "git_before": {
+    "local_branches": 33,
+    "remote_branches": 6,
+    "worktrees": 29,
+    "dirty_worktrees": 4,
+    "modified_files": 9,
+    "untracked_files": 24
+  },
+  "direction": "C",
+  "python": [
+    967,
+    967
+  ],
+  "core_branches": [
+    3251,
+    3708
+  ],
+  "frontend_unit": [
+    46,
+    46
+  ],
+  "chromium": [
+    152,
+    152
+  ],
+  "board_V2": {
+    "A_detected": [
+      28,
+      107
+    ],
+    "A_certified": [
+      28,
+      30
+    ],
+    "B_detected": [
+      28,
+      107
+    ]
+  },
+  "events": {
+    "model_count": 75,
+    "public_procedure_models": 7,
+    "synthetic_models": 68,
+    "A_detected": [
+      15,
+      50
+    ],
+    "B_detected": [
+      41,
+      50
+    ],
+    "B_precision": [
+      41,
+      44
+    ],
+    "B_F1": [
+      82,
+      94
+    ],
+    "B_holdout": [
+      21,
+      25
+    ]
+  },
+  "official_506": {
+    "rows_identical": [
+      506,
+      506
+    ],
+    "confirmed_false_positives": [
+      0,
+      170
+    ],
+    "strict_replay": [
+      164,
+      164
+    ],
+    "exact_causes_detected": [
+      31,
+      98
+    ]
+  },
+  "e2_reviewed": {
+    "before": [
+      0,
+      8
+    ],
+    "after": [
+      7,
+      8
+    ],
+    "protected": [
+      19,
+      19
+    ]
+  },
+  "cost_e0": {
+    "p95_ms": [
+      154.457,
+      1082.591,
+      156.925
+    ],
+    "peak_rss_bytes": [
+      45580288,
+      45940736,
+      45596672
+    ],
+    "order": [
+      "phase8",
+      "concurrent",
+      "reproduction"
+    ]
+  },
+  "evidence": {
+    "benchmarks": "evidence/benchmarks/benchmark-results.json",
+    "security": "evidence/security.json",
+    "frontend": "evidence/frontend/commands.json"
+  }
+}

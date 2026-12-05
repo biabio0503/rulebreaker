@@ -1,0 +1,332 @@
+{
+  "command": "bash docs/submission-preparation/reproduction/reproduce.sh <fresh-output> <dependency-only-python3.11> <scorer-python3.14.7>",
+  "exit": 0,
+  "e0": {
+    "rows": 506,
+    "prediction_equal": 506,
+    "grade_equal": 506,
+    "detected_after": 98,
+    "detected_gained": 0,
+    "detected_lost": 0,
+    "cause_after": 31,
+    "cause_gained": 0,
+    "cause_lost": 0
+  },
+  "event_grades": [
+    {
+      "rows": 150,
+      "matching": 150,
+      "different": {},
+      "baseline_semantic_sha256": "cc3706f5bdc14e535c0c8d328f928d28ecbef2b78220cb9fad0f49fab6cad2d3",
+      "fresh_semantic_sha256": "cc3706f5bdc14e535c0c8d328f928d28ecbef2b78220cb9fad0f49fab6cad2d3"
+    },
+    {
+      "rows": 150,
+      "matching": 150,
+      "different": {},
+      "baseline_semantic_sha256": "cc3706f5bdc14e535c0c8d328f928d28ecbef2b78220cb9fad0f49fab6cad2d3",
+      "fresh_semantic_sha256": "cc3706f5bdc14e535c0c8d328f928d28ecbef2b78220cb9fad0f49fab6cad2d3"
+    }
+  ],
+  "inference_comparison": {
+    "coverage-frozen.json.gz": {
+      "rows": 8,
+      "matching": 8,
+      "different": {},
+      "baseline_semantic_sha256": "3afdea5d1bc61ce6df71d79967b9508369d62ef6abfe1b58baa19e8d9544e4b6",
+      "fresh_semantic_sha256": "3afdea5d1bc61ce6df71d79967b9508369d62ef6abfe1b58baa19e8d9544e4b6"
+    },
+    "coverage.json.gz": {
+      "rows": 9,
+      "matching": 9,
+      "different": {},
+      "baseline_semantic_sha256": "d9071738c64cb44963178394c4db2fb2fcca6f852ec9e404eaf00571617f26a2",
+      "fresh_semantic_sha256": "d9071738c64cb44963178394c4db2fb2fcca6f852ec9e404eaf00571617f26a2"
+    },
+    "e1-dev/grades.json.gz": {
+      "rows": 12,
+      "matching": 12,
+      "different": {},
+      "baseline_semantic_sha256": "f6055d3254982b079fe1ae74478bc6a72ab22193f4e7f28108acbd4640ebc215",
+      "fresh_semantic_sha256": "f6055d3254982b079fe1ae74478bc6a72ab22193f4e7f28108acbd4640ebc215"
+    },
+    "e1-dev/raw.json.gz": {
+      "rows": 12,
+      "matching": 12,
+      "different": {},
+      "baseline_semantic_sha256": "888d25bd6d6964955e3c873b63e8e885b88b490f25878cd155d36d8fb959d11d",
+      "fresh_semantic_sha256": "888d25bd6d6964955e3c873b63e8e885b88b490f25878cd155d36d8fb959d11d"
+    },
+    "e1-validation/grades.json.gz": {
+      "rows": 12,
+      "matching": 12,
+      "different": {},
+      "baseline_semantic_sha256": "3991977b434664f6483f5b9da6495ece6967b4e06bb07686871fb6d7b4cda6db",
+      "fresh_semantic_sha256": "3991977b434664f6483f5b9da6495ece6967b4e06bb07686871fb6d7b4cda6db"
+    },
+    "e1-validation/raw.json.gz": {
+      "rows": 12,
+      "matching": 12,
+      "different": {},
+      "baseline_semantic_sha256": "4e6bd601d542257c3fd8e4aa4bab5576cec78bd556e79627495f6887a637e4b5",
+      "fresh_semantic_sha256": "4e6bd601d542257c3fd8e4aa4bab5576cec78bd556e79627495f6887a637e4b5"
+    },
+    "graph-dev/packets.json.gz": {
+      "rows": 7,
+      "matching": 7,
+      "different": {},
+      "baseline_semantic_sha256": "45144082d80cd01d679519de9f7ae00f9337384cd6601ace7f2578412a161f4f",
+      "fresh_semantic_sha256": "45144082d80cd01d679519de9f7ae00f9337384cd6601ace7f2578412a161f4f"
+    },
+    "graph-validation/packets.json.gz": {
+      "rows": 7,
+      "matching": 7,
+      "different": {},
+      "baseline_semantic_sha256": "417af8b7c4b82f4e1b2face95390f06a109a9121c81f2118da4db73976b6afcf",
+      "fresh_semantic_sha256": "417af8b7c4b82f4e1b2face95390f06a109a9121c81f2118da4db73976b6afcf"
+    },
+    "resource-dev/grades.json.gz": {
+      "rows": 95,
+      "matching": 95,
+      "different": {},
+      "baseline_semantic_sha256": "7bf94492e9df301d416f45347be252d1ed4946b7d636c09b6436d97c43680b3d",
+      "fresh_semantic_sha256": "7bf94492e9df301d416f45347be252d1ed4946b7d636c09b6436d97c43680b3d"
+    },
+    "resource-dev/raw.json.gz": {
+      "rows": 95,
+      "matching": 95,
+      "different": {},
+      "baseline_semantic_sha256": "0eb586a6095e6d9a1b9fd86ec7c1b5a1001a4d22518fe97fee6c8d53e604501f",
+      "fresh_semantic_sha256": "0eb586a6095e6d9a1b9fd86ec7c1b5a1001a4d22518fe97fee6c8d53e604501f"
+    },
+    "resource-fixed-dev/grades.json.gz": {
+      "rows": 4,
+      "matching": 4,
+      "different": {},
+      "baseline_semantic_sha256": "f62b96e496ecbac1ba7ca22aaaeee874710afd6f1a32471e77bbfcf2371c3db8",
+      "fresh_semantic_sha256": "f62b96e496ecbac1ba7ca22aaaeee874710afd6f1a32471e77bbfcf2371c3db8"
+    },
+    "resource-fixed-dev/raw.json.gz": {
+      "rows": 4,
+      "matching": 4,
+      "different": {},
+      "baseline_semantic_sha256": "533e1cb7c98632ccf2c018170f9ece189fac74b519f7a4567e58f822b036ac33",
+      "fresh_semantic_sha256": "533e1cb7c98632ccf2c018170f9ece189fac74b519f7a4567e58f822b036ac33"
+    },
+    "resource-fixed-validation/grades.json.gz": {
+      "rows": 4,
+      "matching": 4,
+      "different": {},
+      "baseline_semantic_sha256": "e2496ff762eeec5906250c27ab47fe2a1a44b2327d8ac549d6a56680c6bc97b2",
+      "fresh_semantic_sha256": "e2496ff762eeec5906250c27ab47fe2a1a44b2327d8ac549d6a56680c6bc97b2"
+    },
+    "resource-fixed-validation/raw.json.gz": {
+      "rows": 4,
+      "matching": 4,
+      "different": {},
+      "baseline_semantic_sha256": "49da154a126ff3ac6ae9157540fb1ba0a4623a2af0496dd19ed7c1c7ec6ed7cf",
+      "fresh_semantic_sha256": "49da154a126ff3ac6ae9157540fb1ba0a4623a2af0496dd19ed7c1c7ec6ed7cf"
+    },
+    "resource-public-dev/grades.json.gz": {
+      "rows": 194,
+      "matching": 194,
+      "different": {},
+      "baseline_semantic_sha256": "0673b6403e57c59d2a29cc5835d6ad2282509300718c1e1415d7d5d8649568d0",
+      "fresh_semantic_sha256": "0673b6403e57c59d2a29cc5835d6ad2282509300718c1e1415d7d5d8649568d0"
+    },
+    "resource-public-dev/raw.json.gz": {
+      "rows": 194,
+      "matching": 194,
+      "different": {},
+      "baseline_semantic_sha256": "895a7946556aa9bde633925acd1290a17538b661af4ee993a82c92c9eda7b6f6",
+      "fresh_semantic_sha256": "895a7946556aa9bde633925acd1290a17538b661af4ee993a82c92c9eda7b6f6"
+    },
+    "resource-validation/grades.json.gz": {
+      "rows": 95,
+      "matching": 95,
+      "different": {},
+      "baseline_semantic_sha256": "7a1dae7a944e86c899b8703bc8b0e28d884ee1e3084690affcf2c5c0880915e7",
+      "fresh_semantic_sha256": "7a1dae7a944e86c899b8703bc8b0e28d884ee1e3084690affcf2c5c0880915e7"
+    },
+    "resource-validation/raw.json.gz": {
+      "rows": 95,
+      "matching": 95,
+      "different": {},
+      "baseline_semantic_sha256": "91faac6724c4c9d84694e54d0b41f80253408deb105aaac9714fa2cba71b189e",
+      "fresh_semantic_sha256": "91faac6724c4c9d84694e54d0b41f80253408deb105aaac9714fa2cba71b189e"
+    },
+    "symmetry-dev-dependency.json.gz": {
+      "rows": 18,
+      "matching": 18,
+      "different": {},
+      "baseline_semantic_sha256": "146e1c0ec136a45ff45090bebf8df50db9ecd9077fc221e69ab25cbdb5437325",
+      "fresh_semantic_sha256": "146e1c0ec136a45ff45090bebf8df50db9ecd9077fc221e69ab25cbdb5437325"
+    },
+    "symmetry-dev-off.json.gz": {
+      "rows": 18,
+      "matching": 18,
+      "different": {},
+      "baseline_semantic_sha256": "6bf9a662ea126d4ab3064cee26623729e34552fd3cb7eec3f532e6618372872a",
+      "fresh_semantic_sha256": "6bf9a662ea126d4ab3064cee26623729e34552fd3cb7eec3f532e6618372872a"
+    },
+    "symmetry-test-dependency.json.gz": {
+      "rows": 7,
+      "matching": 7,
+      "different": {},
+      "baseline_semantic_sha256": "eebb504f319d0b07db44271cc4baf0a0c061602d0d7e07de3133e535fd2c150a",
+      "fresh_semantic_sha256": "eebb504f319d0b07db44271cc4baf0a0c061602d0d7e07de3133e535fd2c150a"
+    },
+    "symmetry-test-off.json.gz": {
+      "rows": 7,
+      "matching": 7,
+      "different": {},
+      "baseline_semantic_sha256": "48f58ab42207652a648fa526d07d0f66d1bf7b3a4817026cabf767cd219b46a6",
+      "fresh_semantic_sha256": "48f58ab42207652a648fa526d07d0f66d1bf7b3a4817026cabf767cd219b46a6"
+    }
+  },
+  "e2_comparison": {
+    "synthetic/e2/grades.json.gz": {
+      "rows": 16,
+      "matching": 16,
+      "different": {},
+      "baseline_semantic_sha256": "b12ed615f2b5b756a56360b953abaaa6f9e00654d9b8835a862323c7262a49eb",
+      "fresh_semantic_sha256": "b12ed615f2b5b756a56360b953abaaa6f9e00654d9b8835a862323c7262a49eb"
+    },
+    "synthetic/e2/raw.json.gz": {
+      "rows": 16,
+      "matching": 16,
+      "different": {},
+      "baseline_semantic_sha256": "e2923bb0276342b7e9962c559b6b232bb034b7ae88497e1156cee92342ede6ac",
+      "fresh_semantic_sha256": "e2923bb0276342b7e9962c559b6b232bb034b7ae88497e1156cee92342ede6ac"
+    },
+    "synthetic/review/raw.json.gz": {
+      "rows": 8,
+      "matching": 8,
+      "different": {},
+      "baseline_semantic_sha256": "d60831c7e4fcadd2b9f4c36e096dbc5af91212c3a16e3d555b4b8a2b3c0e599a",
+      "fresh_semantic_sha256": "d60831c7e4fcadd2b9f4c36e096dbc5af91212c3a16e3d555b4b8a2b3c0e599a"
+    },
+    "supplement/raw/before-e2.json.gz": {
+      "rows": 144,
+      "matching": 144,
+      "different": {},
+      "baseline_semantic_sha256": "a4218d1defbe4cabeb16bee3712017f0cfb58b046809051f8ac98425f4884d4b",
+      "fresh_semantic_sha256": "a4218d1defbe4cabeb16bee3712017f0cfb58b046809051f8ac98425f4884d4b"
+    },
+    "supplement/raw/e2.json.gz": {
+      "rows": 36,
+      "matching": 36,
+      "different": {},
+      "baseline_semantic_sha256": "f31c2ff7b171abf3c79de9cc996c2b39a504bbf76a28c0441641b0a3fdb643b7",
+      "fresh_semantic_sha256": "f31c2ff7b171abf3c79de9cc996c2b39a504bbf76a28c0441641b0a3fdb643b7"
+    },
+    "supplement/scored.json": {
+      "rows": 180,
+      "matching": 180,
+      "different": {},
+      "baseline_semantic_sha256": "f0bd1638857f4172f42db5bc53868ccd7f5ef1385f5e2bf98c405e0aa3f79e3b",
+      "fresh_semantic_sha256": "f0bd1638857f4172f42db5bc53868ccd7f5ef1385f5e2bf98c405e0aa3f79e3b"
+    },
+    "supplement/reviewed-only/raw/capture.json.gz": {
+      "rows": 72,
+      "matching": 72,
+      "different": {},
+      "baseline_semantic_sha256": "42487b823dff8f19259c8271fee565ce683c5298e17c1c17e6c30355c0defa74",
+      "fresh_semantic_sha256": "42487b823dff8f19259c8271fee565ce683c5298e17c1c17e6c30355c0defa74"
+    },
+    "supplement/reviewed-only/assessment/scored.json": {
+      "rows": 180,
+      "matching": 180,
+      "different": {},
+      "baseline_semantic_sha256": "a63651b30e1890639fc20b9b07665c41e96891d6e68c78f4088ebbee640723c2",
+      "fresh_semantic_sha256": "a63651b30e1890639fc20b9b07665c41e96891d6e68c78f4088ebbee640723c2"
+    },
+    "supplement/reviewed-only/assessment/raw/before-e2.json.gz": {
+      "rows": 144,
+      "matching": 144,
+      "different": {},
+      "baseline_semantic_sha256": "4ae539ab1dfdaa494dee1f13b8531cd8bcaf15e064c6a45a92ace50dcf2a98d3",
+      "fresh_semantic_sha256": "4ae539ab1dfdaa494dee1f13b8531cd8bcaf15e064c6a45a92ace50dcf2a98d3"
+    },
+    "supplement/reviewed-only/assessment/raw/e2.json.gz": {
+      "rows": 36,
+      "matching": 36,
+      "different": {},
+      "baseline_semantic_sha256": "c422ac8d998afd12b64397bb763efdf3d8834be22f5e69184ecd9f437a250abc",
+      "fresh_semantic_sha256": "c422ac8d998afd12b64397bb763efdf3d8834be22f5e69184ecd9f437a250abc"
+    }
+  },
+  "phase5_pairs": {
+    "opportunities": {
+      "checked": 72,
+      "differences": [],
+      "ignored_fields": [],
+      "matched": 72
+    },
+    "reviewed": {
+      "checked": 180,
+      "differences": [],
+      "ignored_fields": [
+        "cost"
+      ],
+      "matched": 180
+    },
+    "supplement": {
+      "checked": 180,
+      "differences": [],
+      "ignored_fields": [
+        "cost"
+      ],
+      "matched": 180
+    },
+    "synthetic": {
+      "checked": 16,
+      "differences": [],
+      "ignored_fields": [
+        "rss_bytes",
+        "wall_ms"
+      ],
+      "matched": 16
+    }
+  },
+  "package_command": "uv build --offline --python .venv/bin/python --out-dir <fresh-dist>",
+  "final_package_audit": [
+    "Reviewed tooling entries: 21; immutable GitHub Actions: 3.",
+    "Browser: project MIT, 9 bundled package notices, and 2 build-helper notice sets verified.",
+    "Wheel and sdist: MIT metadata and all declared license files match the originals."
+  ],
+  "fresh_install": {
+    "reopened_revision": true,
+    "replayed_receipt": true,
+    "replayed_modes": [
+      "rules",
+      "intent"
+    ],
+    "local_socket_events": 20,
+    "external_attempts": []
+  },
+  "distribution_sha256": {
+    "rulebreak-0.1.0-py3-none-any.whl": "ce633ff3b20da948896047ef990caef6ebebbb0a7e78e9b6438b4c6dc290dfcc",
+    "rulebreak-0.1.0.tar.gz": "bdb935797df6c5678b1b438b1205c4d3da3c4446bb4e6d3ae30e8a969002ce9f"
+  },
+  "refund_demo": {
+    "property": "refund_amount",
+    "actions": [
+      "apply",
+      "pay",
+      "cancel"
+    ],
+    "observed": {
+      "step_reason": "ALLOWED",
+      "pre_cash": 1,
+      "post_cash": 4
+    },
+    "status": "CONFIRMED"
+  },
+  "final_python_suite": {
+    "command": ".venv/bin/python -m pytest -q --cov=rulebreak --cov-branch --cov-report=json:<scratch>/coverage-final.json",
+    "result": "967 passed, 1 warning in 38.92s",
+    "original_log_sha256": "29674cf7671fc1fd4469a936a326e3bcb9caafb9642b627be59fcb1aa81b1a05",
+    "core_branches": "Core branches: 3251/3708 (87.68%)"
+  }
+}

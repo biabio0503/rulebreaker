@@ -20,3 +20,11 @@ node_modules/
 dist/
 playwright-report/
 test-results/
+
+# Local editor settings, secrets and browser diagnostics
+.env.*
+!.env.example
+.idea/
+.vscode/
+*.tsbuildinfo
+npm-debug.log*

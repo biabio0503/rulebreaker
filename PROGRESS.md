@@ -325,3 +325,7 @@ Phase 0에서 분기한 전용 브랜치의 제품 `b2bd696`에서 B 분석·API
 ## 2026-12-05 · Phase 9 행사 규칙 일반화
 
 제품 `4dd5ba2`를 고정하고 전용 브랜치 `feature/event-generalization-benchmark`에서 행사 5개 분야·25계열·75개 모델을 추가했다. 입력·정답·채점 규칙 동결은 `a126ac2`, 채점 전 원시 예측 동결은 `5e93dc1`이다. 전체와 독립 분할을 분리해 150행씩 두 번 실행했다. A는 15/50(적격 15/15), B는 41/50을 찾았다. 독립 B는 21/25, 정상 확정 오탐은 0/15였다. 두 분야를 지원하는 유한 규칙 디버거와 행사 우선 시연을 제안했다. 다음 측정은 별도 운영자가 작성한 신규 규정과 계약에서 수행한다. [보고서](docs/optimization/2026-12-05/phase9-event-benchmark/EVENT_BENCHMARK_REPORT.md) · [방향 제안](docs/optimization/2026-12-05/phase9-event-benchmark/PRODUCT_DIRECTION.md)
+
+## 2026-12-05 · 제출 준비
+
+제품 `4dd5ba2`와 행사 보고 `74fdb46`에서 제출 브랜치를 분기했다. [저장소 감사](docs/submission-preparation/REPOSITORY_AUDIT.md)에 Git·파일·원격 보존 범위를, [UI 인수인계](docs/submission-preparation/UIUX_HANDOFF.md)에 현재 8개 화면과 재검증 경로를 기록했다. 다음 작업은 행사 환불과 커넥트 포의 첫 진입 개선이다. 현재 범위와 과거 연구 게이트는 [문서 안내](docs/submission-preparation/DOCUMENTATION_POLICY.md)에서 구분한다.

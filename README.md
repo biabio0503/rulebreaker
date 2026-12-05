@@ -2,15 +2,15 @@
 
 [![MIT License](docs/third-party/mit-badge.svg)](LICENSE)
 
-RuleBreak는 보드게임 설계자가 직접 작성한 규칙을 실행하고, 예상과 다른 수가 왜 가능했는지 조사하는 **오프라인 규칙 디버깅 IDE**다. 설치 후에는 로컬 브라우저와 백엔드에서 규칙 작성, 시뮬레이션, 분석과 반례 재생을 진행한다. 같은 판본의 규칙서·원인 위치·보고서를 함께 확인할 수 있다.
+RuleBreak는 행사 운영자와 게임 설계자가 작성한 유한 규칙에서 조건이 깨지는 행동 순서를 찾아 재생하는 **오프라인 규칙 디버거**다. 설치 후에는 로컬 브라우저와 백엔드에서 규칙 작성, 시뮬레이션, 분석과 반례 재생을 진행한다. 같은 판본의 규칙서·원인 위치·보고서를 함께 확인할 수 있다.
 
-A 모드는 현재 규칙의 선언과 실행 의미에서 확인할 수 있는 허점을 찾는다. B 모드는 별도로 명시한 설계 의도를 검사한다. 두 모드에서 반례의 발생 조건과 원인 규칙을 확인하고 행동열을 재생할 수 있다. [공개 기준선](docs/optimization/2026-12-05/BASELINE.md)
+A 모드는 현재 규칙의 선언과 실행 의미에서 확인할 수 있는 허점을 찾는다. B 모드는 별도로 명시한 설계 의도를 검사한다. 두 모드에서 반례의 발생 조건과 원인 규칙을 확인하고 행동열을 재생할 수 있다. [행사 환불 예제](docs/submission-preparation/PRODUCT_DIRECTION.md) · [지원 기능과 한계](docs/submission-preparation/PRODUCT_SCOPE.md)
 
 Rule Studio의 빈 폼에서 소유자·대상·차례·행동 제한을 정하고, 저장한 판본을 Simulator에서 실행할 수 있다. YAML 가져오기와 폼 편집, 규칙서 미리보기, 지원하는 상태 자료형과 한계는 작성 가이드에 예시와 함께 설명한다. [규칙 작성 가이드](docs/rule-modeling.md)
 
 ## 설치 및 실행
 
-A/B 기준선 브랜치의 소스를 받은 뒤, `pyproject.toml`이 있는 폴더에서 시작한다. Python 3.11과 Node.js 24, npm이 필요하다. 아래는 macOS 또는 Linux용 명령이다. 이미 uv가 있다면 처음 두 줄을 건너뛰고 `.bootstrap/bin/uv` 대신 `uv`를 사용할 수 있다.
+제출 준비 브랜치 `feature/submission-polish`를 체크아웃하고, `pyproject.toml`이 있는 폴더에서 시작한다. Python 3.11과 Node.js 24, npm이 필요하다. 아래는 macOS 또는 Linux용 명령이다. 이미 uv가 있다면 처음 두 줄을 건너뛰고 `.bootstrap/bin/uv` 대신 `uv`를 사용할 수 있다.
 
 ```sh
 python3.11 -m venv .bootstrap
@@ -44,7 +44,7 @@ npm run dev --prefix frontend
 | 규칙 자체의 조건을 위반하는 행동이 있는가? | 규칙 단독 A. 현재 모델의 명시적 의무와 불변식을 검사한다. |
 | 별도로 정한 게임 설계 의도가 지켜지는가? | 설계 의도 B. 근거와 검증 조건을 입력한다. |
 
-탐색이 끝난 이유와 범위를 결과에서 확인한다. 제한에 도달하면 더 깊은 상태의 위반은 미확인이다. 후속 탐지 성능 평가에는 이전의 실제 게임·입력 모드별 결과와 원래 분모를 사용한다. [예제의 시작 위치와 공식 자료](examples/README.md) · [규칙 작성 가이드](docs/rule-modeling.md) · [공개 평가와 한계](docs/optimization/2026-12-05/BASELINE.md)
+탐색이 끝난 이유와 범위를 결과에서 확인한다. 제한에 도달하면 더 깊은 상태의 위반은 미확인이다. 행사 평가에서 규칙 단독은 결함 15/50개, 설계 계약 제공 시 41/50개를 찾았다. 공개 보드게임 V2는 각 모드에서 28/107개였다. [예제의 시작 위치와 공식 자료](examples/README.md) · [규칙 작성 가이드](docs/rule-modeling.md) · [분야별 평가와 한계](docs/optimization/2026-12-05/phase9-event-benchmark/DOMAIN_COMPARISON.md)
 
 ## 설계 계약의 검증 범위
 
@@ -90,7 +90,7 @@ OpenAPI 계약을 수정한 경우 `frontend`에서 `npm run api:generate`를 �
 
 브라우저 테스트는 별도의 임시 데이터베이스와 8011/4173 포트를 사용한다. CI용 Linux에서는 Chromium 설치 명령에 `--with-deps`를 추가한다.
 
-[요구사항](SPEC.md) · [작업 계획](PLAN.md) · [품질 기준](RUBRIC.md) · [개발 현황](PROGRESS.md) · [검증 기록](EVALUATION.md) · [기여 지침](AGENTS.md)
+[기술·검증 자료 안내](docs/submission-preparation/DOCUMENTATION_POLICY.md) · [기여 방법](CONTRIBUTING.md) · [변경 이력](CHANGELOG.md)
 
 ## 출처 및 배포 상태
 

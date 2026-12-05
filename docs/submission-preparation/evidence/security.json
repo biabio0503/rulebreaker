@@ -1,0 +1,25 @@
+{
+  "reviewed_commit": "74fdb466b1ad75571c44aa0057cf5d0c79597365",
+  "scope": "All local and fetched remote branch histories at the Phase 9 snapshot, including nested compressed evaluation logs. Working-directory caches, quarantined external materials and unreachable Git objects were outside the scan.",
+  "release_tree": {"tracked_entries": 4669, "standard_release_audit_findings": 0, "compressed_archives_with_local_home_in_payload": 1, "tar_paths_with_local_owner_metadata": 8},
+  "git_history": {"distinct_commits": 296, "distinct_blobs": 5828, "gzip_streams_including_nested": 1332, "gzip_expanded_bytes": 444588170, "tar_streams": 17, "tar_members_regular": 524, "local_home_path_blobs": 64, "already_remote_home_path_blobs": 22, "tar_blobs_with_local_owner_metadata": 9, "already_remote_owner_metadata_blobs": 8, "png_blobs": 62, "png_text_or_exif_chunks": 0},
+  "remote_delta": {
+    "74fdb46": {"new_commits": 3, "new_blobs": 158, "new_personal_location_blobs": 0},
+    "53521b0": {"new_commits": 1, "new_blobs": 88, "new_personal_location_blobs": 0},
+    "5bbe8b7": {"new_commits": 1, "new_blobs": 80, "new_personal_location_blobs": 0},
+    "7274d76": {"new_commits": 2, "new_blobs": 256, "new_personal_location_blobs": 0},
+    "684dfdf": {"new_commits": 1, "new_blobs": 32, "new_personal_location_blobs": 1, "hold_original_push": true}
+  },
+  "paths_without_sensitive_values": {
+    "inherited_existing_remote_blob": "benchmarks/v2/authoring/repair/results/captures.tar.gz (ed42483/raw.json.gz)",
+    "local_only_phase5_blob": "docs/optimization/2026-12-05/experiments/EXPAND-05/synthetic-v1/run.tar.gz (review-7abfbef-worker-boundary-error/raw.json.gz)"
+  },
+  "dependency_checks_rerun": {
+    "dependency_records": 272, "python_releases": 59, "python_release_archives": 118, "python_notice_files": 131,
+    "npm_lock_locations": 213, "npm_release_archives": 207, "npm_notice_files": 210, "npm_source_references": 330,
+    "external_original_text_urls": 7, "reviewed_tools": 21, "immutable_actions": 3
+  },
+  "assets": {"tracked_png": 48, "tracked_svg": 2, "bundled_font_files": 0},
+  "benchmark_provenance": {"board_game_source_records": 12, "event_models_referring_to_two_public_procedures": 7, "event_models_fully_synthetic": 68, "real_observed_incidents": 0, "injected_faults": 50},
+  "limitations": "Signature and metadata review, not an exhaustive identity detector or proof of independent authorship. No OCR of screenshot pixels. Counts for paths refer to Git blobs or archive paths as explicitly labeled. Existing Git author metadata and public copyright contacts have been omitted from this report."
+}

@@ -57,3 +57,7 @@ PY
 |P8-CAUSE · P8-EDGE · P8-RANK|보호 단일 개입 `e5060c8`, 관측 재사용 `2bc8481` 채택. 자원 귀속 `30a8cbe` 기각|[사전등록](phase8/PROTOCOL.md) · [동일 입력 반대 설계 대조](phase8/rank_trial.py) · [개발 집계](phase8/rank-dev-comparison.json)|
 |P8-ABLATION|7모델 · 19조건 · 3회 및 넓은 도메인 12회|[단독·상호작용·제거 결과](phase8/ABLATION_REPORT.md)|
 |P8-FINAL|기능 동결 `8a8e5d3`, 배포 후보 `4dd5ba2`|[최종 평가와 재현](phase8/FINAL_EVALUATION.md) · [전수 품질 검사](phase8/quality/REPORT.md)|
+
+## 제출 준비 기준
+
+Phase 8 제품 `4dd5ba2` 위에서 Phase 9 행사 평가 `74fdb46`를 완료했다. 방향과 근거는 [분야 비교](phase9-event-benchmark/DOMAIN_COMPARISON.md) 및 [제출 결정](../../submission-preparation/PRODUCT_DIRECTION.md)에 있다. 위 기록과 당시 실험의 판정을 보존한다.

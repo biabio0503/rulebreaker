@@ -9,7 +9,7 @@ V2에서 조건·주체·기대값·실젯값과 독립 실행 프레임이 맞�
 | C | 31 | 21 | 0 | 10 |
 | 합계 | 84 | 32 | 13 | 39 |
 
-마지막 열 39건 중 3건은 원인 후보가 등록 YAML 노드의 하위 노드다. `1b8dd41025048a2d`의 A·B, `504969ed287b4e81`의 B가 해당한다. 문자열 경로 불일치와 무관한 규칙 지목은 다른 결론이다. 공식 채점은 원래 경로 집합을 유지한다. [원인별 대조](evidence/causes.jsonl) · [채점에서 경로를 정규화하는 함수](../../benchmarks/reference_score.py)
+마지막 열 39건 중 3건은 원인 후보가 등록 YAML 노드의 하위 노드다. `1b8dd41025048a2d`의 A·B, `504969ed287b4e81`의 B가 해당한다. 문자열 경로 불일치와 무관한 규칙 지목은 다른 결론이다. 공식 채점은 원래 경로 집합을 유지한다. [원인별 대조](evidence/causes.jsonl) · [채점에서 경로를 정규화하는 함수](https://github.com/biabio0503/rulebreaker/blob/f8d8d4ed4697beb0943f9d72ed0e8463327dcaca/benchmarks/reference_score.py)
 
 ### P0 · 증상 발생 지점에서 선행 원인 후보까지 추적
 

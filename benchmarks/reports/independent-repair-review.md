@@ -1,6 +1,6 @@
 # 수정 범위와 정상 행동 독립 검토
 
-2026-12-04 기존 게임과 분리한 합성 게임 두 개를 독립 검토자가 설계하고, 실제 `/api/v1/board/analyze`와 `/api/v1/board/repair`에 전달했다. 후보 소스를 별도 보드게임 인터프리터로 읽어 각 첫 수의 결과를 대조했다. [재현 코드](../repair_contract_audit.py)
+2026-12-04 기존 게임과 분리한 합성 게임 두 개를 독립 검토자가 설계하고, 실제 `/api/v1/board/analyze`와 `/api/v1/board/repair`에 전달했다. 후보 소스를 별도 보드게임 인터프리터로 읽어 각 첫 수의 결과를 대조했다. [재현 코드](https://github.com/biabio0503/rulebreaker/blob/f8d8d4ed4697beb0943f9d72ed0e8463327dcaca/benchmarks/repair_contract_audit.py)
 
 ## 보존식에서 얻을 수 있는 결론
 
