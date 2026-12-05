@@ -1,8 +1,13 @@
 # Reproducing the supplementary controls
 
-Use the repository's Python 3.11 environment. Run the evaluator from this directory. Product imports occur in a fresh isolated interpreter in an empty working directory behind the existing benchmark read and network audit fence. Only anonymous game text enters stdin. The branch or checkout under --backend selects the product to evaluate. This evaluator runs each model once in catalog order, with the cost of the evaluator's additional family serialization included in worker timings. Its reported latency is observational; no speedup claim follows.
+Use the repository's Python 3.11 environment. The exact preregistered evaluator, keys generator and scoring controls are distributed as a source archive. The individually readable source files are also retained at commit 630fed5. Run the evaluator from a freshly extracted copy. Product imports occur in a fresh isolated interpreter in an empty working directory behind the existing benchmark read and network audit fence. Only anonymous game text enters stdin. The branch or checkout under --backend selects the product to evaluate. This evaluator runs each model once in catalog order, with the cost of the evaluator's additional family serialization included in worker timings. Its reported latency is observational; no speedup claim follows.
 
 ```sh
+shasum -a 256 -c archive.sha256
+SYM_RUN=$(mktemp -d)
+tar xzf evaluator.tar.gz -C "$SYM_RUN"
+cd "$SYM_RUN"
+mkdir raw
 shasum -a 256 -c manifest.sha256
 shasum -a 256 -c scorer.sha256
 python3 check_controls.py --reference-dir "$REPO/benchmarks"

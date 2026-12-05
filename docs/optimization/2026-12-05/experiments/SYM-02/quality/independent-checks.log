@@ -1,0 +1,28 @@
+shasum -a 256 -c manifest.sha256
+cohort.py: OK
+PROTOCOL.md: OK
+freeze.json: OK
+
+shasum -a 256 -c scorer.sha256
+check_controls.py: OK
+grade_controls.py: OK
+control_worker.py: OK
+collect_controls.py: OK
+
+<repo>/.venv/bin/python /var/folders/9b/947wqfnd63b00t99khzlcq6m0000gn/T/tmp15bog4_5/check_controls.py --reference-dir <repo>/benchmarks
+Independent replay, attribution, all registered labels and family pair controls passed.
+
+<repo>/.venv/bin/python /var/folders/9b/947wqfnd63b00t99khzlcq6m0000gn/T/tmp15bog4_5/check_observations.py
+Checked ordered-overflow semantics at both limits and a reachable comparator difference after player/action reordering.
+
+<repo>/.venv/bin/python <repo>/docs/optimization/2026-12-05/experiments/SYM-02/e1/test_e1_score.py <repo>
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.021s
+
+OK
+
+<repo>/.venv/bin/python <repo>/docs/optimization/2026-12-05/experiments/SYM-02/e0/preservation.py <repo> <repo>/docs/optimization/2026-12-05/capture <repo>/docs/optimization/2026-12-05/experiments/SYM-02/e0/capture /var/folders/9b/947wqfnd63b00t99khzlcq6m0000gn/T/tmp15bog4_5/preservation.json
+{"rows": 506, "prior_detections": 98, "prior_exact_causes": 15, "prior_witnesses": 164, "retained_witnesses": 164, "lost_witnesses": 0, "added_witnesses": 0, "lost_detections": 0, "new_detections": 0, "lost_exact_causes": 0, "new_exact_causes": 0}
+
+Frozen and formatted row comparison output: identical bytes.
