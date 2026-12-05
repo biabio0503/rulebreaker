@@ -26,7 +26,14 @@ def _observations(
     return found, tuple(slots)
 
 
-def _active(old: Engine, new: Engine, checks: Checks, left: Step, right: Step) -> bool:
+def _active(
+    old: Engine,
+    new: Engine,
+    checks: Checks,
+    left: Step,
+    right: Step,
+    history: tuple[int, ...],
+) -> bool:
     """Keep originally exercised preconditions and non-exempt triggers in scope."""
     for bound in checks.checks:
         if bound.basis == "inferred":
@@ -51,15 +58,18 @@ def _active(old: Engine, new: Engine, checks: Checks, left: Step, right: Step) -
             if not state_duty and p.action is not None:
                 a.update(prefix(a, "pre_") | dict(left.move.params))
                 b.update(prefix(b, "pre_") | dict(right.move.params))
-            if not bound.when.evaluate(a):
+            applied = bool(bound.when.evaluate(a))
+            if p.kind == "response":
+                pending = history[bound.offset + bound.players.index(actor)] >= 0
+                if (
+                    (applied or pending)
+                    and not bound.exempt.evaluate(a)
+                    and bound.exempt.evaluate(b)
+                ):
+                    return False
+            if not applied:
                 continue
             if not bound.when.evaluate(b):
-                return False
-            if (
-                p.kind == "response"
-                and not bound.exempt.evaluate(a)
-                and bound.exempt.evaluate(b)
-            ):
                 return False
             if p.kind == "permission" and bound.expect.evaluate(
                 a
@@ -120,8 +130,9 @@ def _permits_change(
     violations: list[SemanticWitness],
     observation: Step,
     new: Step,
+    permission: bool,
 ) -> bool:
-    return any(
+    return permission and any(
         w.property_id == target
         and w.actor == new.move.actor
         and w.expected is new.allowed
@@ -189,6 +200,10 @@ def protected(
         if not evaluate_goldens(fixed, (case,))[0].passed:
             return None
     left, right = Checks(base, request), Checks(fixed, request)
+    permission = any(
+        b.spec.id == witness.property_id and b.spec.kind == "permission"
+        for b in left.checks
+    )
     a_slots, b_slots = list(left.initial_slots), list(right.initial_slots)
     initial_issues = left.state(base.initial, a_slots, None)
     right.state(fixed.initial, b_slots, None)
@@ -238,20 +253,20 @@ def protected(
                 original_actions.add(move.action)
             if new.allowed:
                 retained_actions.add(move.action)
-            if not _active(base, fixed, left, old, new):
+            if not _active(base, fixed, left, old, new, a_history):
                 return None
 
             # The only legal decision change is the one explicitly prescribed by
             # the original permission duty for this exact grounded choice.
             if old.allowed != new.allowed and not _permits_change(
-                witness.property_id, old_issues, old, new
+                witness.property_id, old_issues, old, new, permission
             ):
                 return None
             original_at_fixed = (
                 old_issues if a == common else _observations(left, local, b_history)[0]
             )
             if local.allowed != new.allowed and not _permits_change(
-                witness.property_id, original_at_fixed, local, new
+                witness.property_id, original_at_fixed, local, new, permission
             ):
                 return None
             projected = replace(new.after, revision_hash=base.compiled.digest)
