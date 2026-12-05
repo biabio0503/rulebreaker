@@ -223,3 +223,9 @@
   outline: 1px solid var(--rb-accent);
   border-radius: 2px;
 }
+.rb-document {
+  container-type: size;
+}
+.rb-shell .code-edit {
+  height: clamp(160px, calc(100cqh - 184px), 1200px);
+}
