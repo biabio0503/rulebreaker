@@ -66,7 +66,7 @@ export default function Studio({
   const [conflict, setConflict] = useState<Revision | null>(null);
   const [rejectedImport, setRejectedImport] = useState<{
     name: string;
-    source: string;
+    source?: string;
     error: unknown;
   } | null>(null);
   const [goldens, setGoldens] = useState(revision?.goldens || []);
@@ -295,29 +295,34 @@ export default function Studio({
     if (!file) return;
     const version = editEpoch.current;
     const request = ++importSequence.current;
+    function reject(reason: unknown, raw?: string) {
+      if (request !== importSequence.current || !file) return;
+      if (workspace) {
+        setRejectedImport({ name: file.name, source: raw, error: reason });
+        workspace.setTab("editor");
+      } else {
+        setError(reason);
+      }
+    }
     try {
       const raw = await readYamlFile(file);
       if (request !== importSequence.current) return;
+      let compiled: Validation | undefined;
       if (workspace) {
         try {
-          await api.validate(raw);
+          compiled = await api.validate(raw);
         } catch (reason) {
-          if (
-            request === importSequence.current &&
-            version === editEpoch.current
-          ) {
-            setRejectedImport({ name: file.name, source: raw, error: reason });
-            workspace.setTab("editor");
-          }
+          reject(reason, raw);
           return;
         }
       }
       if (request !== importSequence.current) return;
       if (version !== editEpoch.current) {
-        setError(
+        reject(
           new Error(
             "파일을 읽는 동안 규칙이 변경되었습니다. 현재 편집을 확인한 뒤 다시 가져오세요.",
           ),
+          raw,
         );
         return;
       }
@@ -330,11 +335,14 @@ export default function Studio({
       workspace?.setTab("editor");
       setEditorDocument((v) => v + 1);
       replaceSource(raw);
-    } catch (error) {
-      if (request === importSequence.current) {
-        workspace?.setTab("editor");
-        setError(error);
+      if (compiled) {
+        acceptedSource.current = raw;
+        setValidated(compiled);
+        setForm(compiled.ast);
+        setLastValid(compiled.ast);
       }
+    } catch (error) {
+      reject(error);
     }
   };
   const saveButton = (
@@ -577,10 +585,12 @@ export default function Studio({
           <h3>{rejectedImport.name} 가져오기 실패</h3>
           <p>현재 편집 내용이 보존되었습니다.</p>
           <ErrorBox error={rejectedImport.error} />
-          <details>
-            <summary>가져온 파일 원문</summary>
-            <pre>{rejectedImport.source}</pre>
-          </details>
+          {rejectedImport.source !== undefined && (
+            <details>
+              <summary>가져온 파일 원문</summary>
+              <pre>{rejectedImport.source}</pre>
+            </details>
+          )}
           <button onClick={() => setRejectedImport(null)}>닫기</button>
         </section>
       )}

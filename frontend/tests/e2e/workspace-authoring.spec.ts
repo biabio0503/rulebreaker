@@ -124,3 +124,66 @@ test("YAML 오류를 고친 뒤 현재 원문으로 다시 검증하고 탐색�
     ),
   ).toBe("schema_version");
 });
+
+test("가져온 파일 검증이 늦어져도 중간에 편집한 원문을 유지한다", async ({
+  page,
+  request,
+}) => {
+  const created = await request.post("/api/v1/projects", {
+    data: { name: "가져오기 경쟁", example_id: "club-attendance" },
+  });
+  const { id } = await created.json();
+  await page.goto("/#/" + id + "/workspace");
+  const yaml = page.getByLabel("YAML 소스", { exact: true });
+  const original = await yaml.inputValue();
+  const upload = original + "\n# delayed-import";
+  const edited = original + "\n# 입력 계속";
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let seen = 0;
+  await page.route("**/validate", async (route) => {
+    if (route.request().postDataJSON()?.source === upload) {
+      seen++;
+      await gate;
+    }
+    await route.continue();
+  });
+  const importer = page.getByLabel("YAML 가져오기", { exact: true });
+  await importer.setInputFiles({
+    name: "queued.yaml",
+    mimeType: "application/yaml",
+    buffer: Buffer.from(upload),
+  });
+  try {
+    await expect.poll(() => seen).toBe(1);
+    await yaml.fill(edited);
+  } finally {
+    release();
+  }
+  await expect(page.getByRole("alert")).toHaveText(
+    /파일을 읽는 동안 규칙이 변경/,
+  );
+  await expect(yaml).toHaveValue(edited);
+  const next = original + "\n# accepted-import";
+  let accepted = 0;
+  page.on("request", (request) => {
+    if (
+      request.url().endsWith("/validate") &&
+      request.postDataJSON()?.source === next
+    )
+      accepted++;
+  });
+  page.once("dialog", (dialog) => dialog.accept());
+  await importer.setInputFiles({
+    name: "accepted.yaml",
+    mimeType: "application/yaml",
+    buffer: Buffer.from(next),
+  });
+  await expect(yaml).toHaveValue(next);
+  await expect(
+    page.getByRole("button", { name: "버전 저장", exact: true }),
+  ).toBeEnabled();
+  expect(accepted).toBe(1);
+});
