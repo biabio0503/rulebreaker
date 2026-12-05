@@ -354,15 +354,20 @@ export default function Studio({
             span.path.every((part, i) => part === selectedSourcePath[i]),
         )?.line
       : undefined;
+  const saveReason = busy
+    ? "저장 중입니다."
+    : !current
+      ? "현재 규칙의 모델 검증이 필요합니다."
+      : !completeGoldens
+        ? "실행 시나리오의 이름과 의도를 확인하세요."
+        : source === revision?.source && !changedGoldens
+          ? "저장할 변경 사항이 없습니다."
+          : "";
   const saveButton = (
     <button
       className={workspace ? "" : "primary"}
-      disabled={
-        !current ||
-        busy ||
-        !completeGoldens ||
-        (source === revision?.source && !changedGoldens)
-      }
+      title={saveReason || "현재 규칙과 실행 시나리오를 새 판본으로 저장"}
+      disabled={Boolean(saveReason)}
       onClick={() => void save()}
     >
       <Icon name="branch" size={16} />
@@ -699,12 +704,7 @@ export default function Studio({
             · {dirty ? "편집본" : revision ? "저장된 판본" : "저장 전"}
           </span>
         </WorkspaceSlot>
-        <WorkspaceSlot name="tools">
-          {revision && (
-            <button onClick={onSimulate}>저장한 버전 시뮬레이션</button>
-          )}
-          {authorTools}
-        </WorkspaceSlot>
+        <WorkspaceSlot name="tools">{authorTools}</WorkspaceSlot>
         <SavedGraph
           revision={revision}
           source={model ? source : null}

@@ -1,3 +1,5 @@
+import type { Schemas } from "../../api/client";
+
 export const labels: Record<string, string> = {
   CONFIRMED: "확정 결함",
   PROVEN: "도달 가능한 전체 범위에서 조건 충족",
@@ -28,6 +30,15 @@ export const labels: Record<string, string> = {
   all_properties_have_counterexamples: "지정한 각 조건의 반례 발견",
   no_explicit_safety_or_progress_obligation: "검사할 설계 의도를 입력하세요.",
 };
+
+export function analysisStatus(report: Schemas["SemanticReport"]) {
+  if (
+    report.status === "INCONCLUSIVE" &&
+    report.reason === "unexercised_property"
+  )
+    return "미적용 계약으로 판정 보류";
+  return labels[report.status] ?? report.status;
+}
 
 export const severity: Record<string, string> = {
   high: "높음",

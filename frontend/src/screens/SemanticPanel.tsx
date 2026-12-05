@@ -530,6 +530,13 @@ export default function SemanticPanel({
       />
     </>
   );
+  const requestStatus = busy
+    ? "분석 중"
+    : error != null
+      ? "분석 실패"
+      : cancelled
+        ? "응답 대기 취소"
+        : null;
   const messages = (
     <>
       {busy && (
@@ -676,21 +683,20 @@ export default function SemanticPanel({
       )}
       <WorkspaceSlot name="status">
         <span>
-          {mode === "rules" ? "A · 기본 규칙" : "B · 설계 의도"} ·
-          {busy
-            ? "분석 중"
-            : result
+          {mode === "rules" ? "A · 기본 규칙" : "B · 설계 의도"} ·{" "}
+          {requestStatus ??
+            (result
               ? current
                 ? labels[result.packet.analysis.search_extent]
                 : "이전 입력의 결과"
-              : "분석 전"}
+              : "분석 전")}
         </span>
       </WorkspaceSlot>
       <WorkspaceSlot name="inspector">
         <div className="rb-analysis-inspector">
           {messages}
           {reason && <p className="rb-analysis-notice">{reason}</p>}
-          {!result && (
+          {!result && !requestStatus && (
             <section className="rb-pending">
               <Icon name="verify" size={24} />
               <h3>분석 전</h3>

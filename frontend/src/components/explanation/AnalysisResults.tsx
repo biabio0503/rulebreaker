@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { RuleModel, Schemas } from "../../api/client";
-import { Badge, ErrorBox, Icon } from "../UI";
+import { Badge, ErrorBox } from "../UI";
 import { downloadText } from "../../download";
 import { kinds, type Property } from "../../screens/PropertyEditor";
 import { criteria, type Criterion } from "../../screens/VerificationCriteria";
@@ -18,7 +18,7 @@ import {
   type StepEvidence,
   type Witness,
 } from "./evidence";
-import { labels, severity, impactReason } from "./labels";
+import { analysisStatus, labels, severity, impactReason } from "./labels";
 import { packet } from "./packet";
 import { CauseDetails } from "./CauseDetails";
 import { explainFinding } from "./findingExplainer";
@@ -520,11 +520,7 @@ export function AnalysisResults({
       <section className="rb-result ex-results" aria-label="분석 결과">
         <header className="rb-run-header">
           <div className="rb-extent">
-            <Icon
-              name={a.search_extent === "exhaustive" ? "check" : "layers"}
-              size={14}
-            />
-            <h3>{labels[a.status] ?? a.status}</h3> ·{" "}
+            <h3>{analysisStatus(a)}</h3> ·{" "}
             {labels[a.search_extent] ?? a.search_extent}
           </div>
           <div className="rb-run-facts">
@@ -532,7 +528,10 @@ export function AnalysisResults({
               확정 결함 {counts.CONFIRMED}
             </strong>
             <span>
-              잠재 위험 <b>{counts.POTENTIAL_RISK}</b>
+              잠재 위험{" "}
+              <b className={counts.POTENTIAL_RISK ? "rb-warn" : undefined}>
+                {counts.POTENTIAL_RISK}
+              </b>
             </span>
             {counts.NEEDS_INTENT > 0 && (
               <span>의도 확인 {counts.NEEDS_INTENT}</span>
@@ -543,8 +542,8 @@ export function AnalysisResults({
               탐색 통계 · <span>{labels[a.reason] ?? a.reason}</span>
             </summary>
             <p>
-              {labels[a.status] ?? a.status} · 방문 상태 {a.states}개 · 행동
-              검사 {a.transitions}회
+              {analysisStatus(a)} · 방문 상태 {a.states}개 · 행동 검사{" "}
+              {a.transitions}회
             </p>
           </details>
         </header>
@@ -742,7 +741,7 @@ export function AnalysisResults({
                 : "warn"
           }
         >
-          {labels[a.status] ?? a.status}
+          {analysisStatus(a)}
         </Badge>
         <strong>발견 항목 {all.length}개</strong>
       </div>

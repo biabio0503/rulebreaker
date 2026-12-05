@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { labels } from "../../components/explanation/labels";
+import { analysisStatus, labels } from "../../components/explanation/labels";
 import { coverageStatuses } from "../../components/explanation/coverage";
 import type { Execution } from "../context";
 import { changedLines, compareExecutions, stableKey } from "./compare";
@@ -48,8 +48,8 @@ export function ExecutionComparison({
           : "계약 또는 탐색 조건 변경"}
       </p>
       <p>
-        이전 {labels[before.packet.analysis.status]} / 현재{" "}
-        {labels[report.status]}
+        이전 {analysisStatus(before.packet.analysis)} / 현재{" "}
+        {analysisStatus(report)}
       </p>
       <p>
         {labels[before.packet.analysis.search_extent]} →{" "}

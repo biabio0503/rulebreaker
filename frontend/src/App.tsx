@@ -339,6 +339,7 @@ export default function App() {
         <Shell
           key={studioKey}
           project={project.name}
+          revisionId={revision?.id}
           seed={seeds.current.get(project.id)}
           home={() => navigate("welcome", "")}
           intentDirty={setIntentDirty}

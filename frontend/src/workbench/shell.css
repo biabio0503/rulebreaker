@@ -91,6 +91,11 @@
   text-overflow: ellipsis;
   color: var(--rb-soft);
 }
+.rb-revision {
+  flex: none;
+  color: var(--rb-muted);
+  font: 12px var(--rb-mono);
+}
 .rb-files,
 .rb-run,
 .rb-tabs {
@@ -301,6 +306,13 @@
 .rb-saved-tools p {
   color: var(--rb-muted);
   margin-bottom: 10px;
+}
+.rb-graph section[aria-label] {
+  margin-top: 8px;
+}
+.rb-graph section[aria-label] p {
+  margin: 2px 0;
+  overflow-wrap: anywhere;
 }
 .rb-graph-controls {
   display: flex;

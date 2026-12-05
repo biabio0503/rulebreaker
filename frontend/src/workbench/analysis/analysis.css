@@ -47,7 +47,6 @@
 }
 .rb-run-facts b {
   font-family: var(--rb-mono);
-  color: var(--rb-text);
 }
 .rb-bad {
   color: var(--rb-bad);
@@ -283,9 +282,6 @@
 .rb-values td {
   color: var(--rb-text);
   font-family: var(--rb-mono);
-}
-.rb-values td:nth-child(2) {
-  color: var(--rb-accent);
 }
 .rb-finding-steps {
   padding-left: 1.5rem;

@@ -12,6 +12,8 @@ test("작업 공간에서 폼과 원문을 왕복하고 파일 오류와 판본 
   expect(created.ok()).toBe(true);
   const { id } = await created.json();
   await page.goto("/#/" + id + "/workspace");
+  const badge = page.locator(".rb-toolbar .rb-revision");
+  await expect(badge).toHaveText("첫 저장 전");
   const source =
     "# 편집기 왕복 검사\n" +
     readFileSync(
@@ -57,6 +59,8 @@ test("작업 공간에서 폼과 원문을 왕복하고 파일 오류와 판본 
   );
   await save.click();
   const revision = await (await firstSave).json();
+  await expect(badge).toHaveText("판본 " + revision.id.slice(0, 8));
+  await expect(badge).toHaveAttribute("title", revision.id);
   await expect(save).toBeDisabled();
   const other = await request.post("/api/v1/projects/" + id + "/revisions", {
     data: {
@@ -86,7 +90,9 @@ test("작업 공간에서 폼과 원문을 왕복하고 파일 오류와 판본 
   await conflict
     .getByRole("button", { name: "현재 편집본을 최신 버전 다음에 저장" })
     .click();
-  expect(await (await saved).json()).toMatchObject({
+  const next = await (await saved).json();
+  await expect(badge).toHaveAttribute("title", next.id);
+  expect(next).toMatchObject({
     source: local,
     parent_id: parent.id,
   });

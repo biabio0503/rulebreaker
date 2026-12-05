@@ -31,12 +31,14 @@ const tabs: [DocumentTab, string, IconName][] = [
 export default function Shell({
   children,
   project,
+  revisionId,
   seed,
   home,
   intentDirty,
 }: {
   children: ReactNode;
   project: string;
+  revisionId?: string;
   seed?: WorkspaceSeed;
   home: () => void;
   intentDirty: (value: boolean) => void;
@@ -213,7 +215,12 @@ export default function Shell({
             <img src={new URL("../brand.svg", import.meta.url).href} alt="" />
             RuleBreak
           </button>
-          <span className="rb-project">{project}</span>
+          <span className="rb-project" title={project}>
+            {project}
+          </span>
+          <span className="rb-revision" title={revisionId}>
+            {revisionId ? "판본 " + revisionId.slice(0, 8) : "첫 저장 전"}
+          </span>
           <div className="rb-files" ref={refs.files} />
           <div className="rb-run" ref={refs.run} />
         </header>

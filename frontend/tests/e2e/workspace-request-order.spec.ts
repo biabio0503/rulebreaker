@@ -152,3 +152,40 @@ test("취소와 연결 오류가 직전 반례를 보존하며 편집 시 이전
       .locator("button[aria-current=step]"),
   ).toContainText("cancel");
 });
+
+test("첫 분석의 대기와 연결 실패가 초기 안내와 구분되며 재시도할 수 있다", async ({
+  page,
+}) => {
+  await openRefund(page);
+  const run = button(page, "분석 실행");
+  const panel = inspector(page);
+  const initial = panel.getByRole("heading", { name: "분석 전" });
+  await expect(initial).toBeVisible();
+  let fail!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    fail = resolve;
+  });
+  await page.route(
+    "**/api/v1/semantic/result?**",
+    async (route) => {
+      await pending;
+      await route.abort("connectionfailed");
+    },
+    { times: 1 },
+  );
+  await run.click();
+  try {
+    await expect(run).toBeDisabled();
+    await expect(panel.getByRole("status")).toContainText("응답 대기 중");
+    await expect(initial).toHaveCount(0);
+  } finally {
+    fail();
+  }
+  await expect(panel.getByRole("alert")).toContainText("백엔드 연결");
+  await expect(page.locator(".rb-status")).toContainText("분석 실패");
+  await expect(initial).toHaveCount(0);
+  await run.click();
+  await expect(
+    panel.getByRole("heading", { name: "확정 결함", exact: true }),
+  ).toBeVisible();
+});

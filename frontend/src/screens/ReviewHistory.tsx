@@ -71,7 +71,7 @@ export default function HistoryScreen({
           <h3>현재 버전</h3>
           <div className="rail-value">{revision.ast.id}</div>
           <Metric name="규칙 해시" value={short(revision.sha256)} />
-          <Metric name="버전 수" value={rows.length} />
+          <Metric name="버전 수" value={history.data?.length ?? "—"} />
           {view && (
             <>
               <h3>선택한 버전</h3>
@@ -99,8 +99,13 @@ export default function HistoryScreen({
       />
       <Panel
         title="버전 이력"
-        trail={<Badge tone="cyan">{rows.length}개 버전</Badge>}
+        trail={history.data && <Badge tone="cyan">{rows.length}개 버전</Badge>}
       >
+        {history.loading && (
+          <p className="inset" role="status">
+            버전 이력을 불러오는 중…
+          </p>
+        )}
         <div className="history-list">
           {rows.map((r, i) => (
             <button
@@ -124,6 +129,7 @@ export default function HistoryScreen({
           <label className="field">
             비교할 버전
             <select
+              disabled={!rows.length}
               value={selected?.id ?? ""}
               onChange={(e) => select(e.target.value)}
             >

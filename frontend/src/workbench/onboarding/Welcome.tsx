@@ -67,9 +67,10 @@ export function Welcome({
           <p className="rb-crumb">
             <Icon name="folder" size={14} /> RuleBreak / 시작
           </p>
-          <h1>규칙에도 디버거가 필요하다.</h1>
+          <h1>행사·보드게임 규칙 디버거</h1>
           <p>
-            지켜야 할 조건을 정하고, 그 조건이 깨지는 행동을 한 수씩 재생하세요.
+            규칙을 분석해 설계 계약이 깨지는 행동 순서를 찾고, 반례를 한 단계씩
+            재생하세요.
           </p>
         </div>
         {(error != null || failure != null) && (

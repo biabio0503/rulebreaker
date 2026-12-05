@@ -232,6 +232,7 @@ test("A·D·E 환불 위반의 실측 상태를 재생하고 같은 의무로 �
     await inspect(page)
       .getByRole("button", { name: "실행 비교", exact: true })
       .click();
+  await expect(compare).toContainText("현재 미적용 계약으로 판정 보류");
   await expect(compare).toContainText("이번 실행에서 미관측");
   await expect(compare).toContainText("refund_amount");
   await screen(page, "recheck");
