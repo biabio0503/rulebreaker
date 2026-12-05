@@ -3,7 +3,6 @@
 import json
 
 import pytest
-
 from rulebreak.dsl.compiler import compile_model
 from rulebreak.dsl.expressions import BOOL, INT, parse_expression
 from rulebreak.verify.board_types import BoardMove
