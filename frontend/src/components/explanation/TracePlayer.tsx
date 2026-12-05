@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { WorkspaceSlot, useWorkbench } from "../../workbench/context";
+import { CounterexampleDebugger } from "../../workbench/debugger/CounterexampleDebugger";
 import type { RuleModel } from "../../api/client";
 import {
   guardSummary,
@@ -144,21 +146,37 @@ function FrameView({
     </div>
   );
 }
-export function TracePlayer({
-  model,
-  e,
-  index,
-  w,
-  jump,
-  selectRule,
-}: {
+export interface TracePlayerProps {
   model: RuleModel;
   e: Evidence;
   index: number;
   w: Witness;
   jump: Jump;
   selectRule: (rule: string) => void;
-}) {
+  onStepPath?: (path: (string | number)[] | null) => void;
+}
+export function TracePlayer(props: TracePlayerProps) {
+  const workbench = useWorkbench();
+  if (workbench) {
+    return (
+      <WorkspaceSlot name="debug">
+        <CounterexampleDebugger
+          key={props.e.analysis.evidence_hashes[props.index] ?? props.index}
+          {...props}
+        />
+      </WorkspaceSlot>
+    );
+  }
+  return <ClassicTracePlayer {...props} />;
+}
+function ClassicTracePlayer({
+  model,
+  e,
+  index,
+  w,
+  jump,
+  selectRule,
+}: TracePlayerProps) {
   const moves = w.moves ?? [],
     end = moves.length;
   const [n, setN] = useState(0),

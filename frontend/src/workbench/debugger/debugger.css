@@ -1,0 +1,192 @@
+.rb-counterexample {
+  padding: 10px 16px 14px;
+  color: var(--rb-soft);
+  min-width: 0;
+  font-size: 12px;
+}
+.rb-counterexample h3 {
+  font-size: 12px;
+  color: var(--rb-text);
+  margin: 0;
+}
+.rb-counterexample code,
+.rb-state table {
+  font-family: var(--rb-mono);
+  font-variant-numeric: tabular-nums;
+}
+.rb-counterexample code {
+  overflow-wrap: anywhere;
+}
+.rb-trace-header,
+.rb-state-head,
+.rb-current-step,
+.rb-transports,
+.rb-state-head label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.rb-trace-header,
+.rb-state-head {
+  justify-content: space-between;
+}
+.rb-trace-header h3 span {
+  color: var(--rb-muted);
+  font-family: var(--rb-mono);
+  margin-left: 6px;
+}
+.rb-transports {
+  gap: 2px;
+}
+.rb-counterexample button {
+  border: 1px solid var(--rb-border);
+  color: var(--rb-soft);
+  background: var(--rb-surface);
+}
+.rb-transports button {
+  border: 0;
+  background: transparent;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  font: 18px/1 var(--rb-mono);
+}
+.rb-timeline {
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  margin: 7px 0;
+  padding: 4px 2px;
+  scrollbar-width: thin;
+}
+.rb-timeline button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 5px;
+  white-space: nowrap;
+  font: 12px/1.25 var(--rb-mono);
+  padding: 5px 8px;
+}
+.rb-timeline button + button {
+  margin-left: 17px;
+}
+.rb-timeline button + button::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 18px;
+  height: 1px;
+  background: var(--rb-border);
+}
+.rb-step-number {
+  display: grid;
+  place-items: center;
+  min-width: 17px;
+  padding: 0 2px;
+  height: 17px;
+  border: 1px solid var(--rb-border);
+  border-radius: 10px;
+  font-size: 10px;
+}
+.rb-step-marker {
+  font:
+    600 10px/1.2 system-ui,
+    sans-serif;
+}
+.rb-timeline button[aria-current="step"] {
+  color: var(--rb-accent);
+  border-color: var(--rb-accent);
+  background: var(--rb-selected);
+}
+.rb-timeline button[data-marker="violation"] .rb-step-marker {
+  color: var(--rb-bad);
+}
+.rb-timeline button[data-marker="risk"] .rb-step-marker {
+  color: var(--rb-warn);
+}
+.rb-timeline button[data-marker="violation"][aria-current="step"] {
+  color: var(--rb-bad);
+  border-color: var(--rb-bad);
+  background: color-mix(in srgb, var(--rb-bad) 11%, var(--rb-chrome));
+}
+.rb-current-step {
+  flex-wrap: wrap;
+  font: 11px/1.4 var(--rb-mono);
+  color: var(--rb-muted);
+  padding: 2px 0;
+  overflow-wrap: anywhere;
+}
+.rb-current-step strong {
+  color: var(--rb-text);
+}
+.rb-current-step button,
+.rb-step-details button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  font-size: 11px;
+}
+.rb-state-head {
+  flex-wrap: wrap;
+  padding: 6px 0;
+}
+.rb-state-head h3 {
+  margin-right: auto;
+}
+.rb-state-head label {
+  font-size: 11px;
+  gap: 4px;
+}
+.rb-state-head input {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--rb-accent);
+  margin: 0;
+}
+.rb-state-head select {
+  max-width: 140px;
+  padding: 2px 4px;
+}
+.rb-state table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.rb-state :is(th, td) {
+  padding: 4px 6px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--rb-quiet);
+}
+.rb-state thead th {
+  font:
+    500 11px/1.5 system-ui,
+    sans-serif;
+  color: var(--rb-muted);
+}
+.rb-state tbody th {
+  color: var(--rb-text);
+}
+.rb-state tr[data-change="true"] td:last-child {
+  color: var(--rb-accent);
+}
+.rb-state tr[data-observed="true"] {
+  background: color-mix(in srgb, var(--rb-blue) 7%, var(--rb-chrome));
+}
+.rb-state tr[data-observed="true"] td:last-child {
+  color: var(--rb-blue);
+}
+.rb-counterexample details {
+  margin-top: 8px;
+}
+.rb-counterexample details summary {
+  cursor: pointer;
+  color: var(--rb-muted);
+}
+.rb-step-details button {
+  margin: 3px;
+}
