@@ -1,0 +1,49 @@
+(.) .venv/bin/python -m ruff check .
+All checks passed!
+
+(.) .venv/bin/python -m ruff format --check .
+442 files already formatted
+
+(.) .venv/bin/python -m mypy backend/rulebreak
+Success: no issues found in 81 source files
+
+(.) .venv/bin/python scripts/oss_inventory.py --check
+Verified 272 dependency records and reviewed upstream notice hashes.
+
+(frontend) npm run api:check
+> rulebreak-ide@0.1.0 api:check
+> node scripts/contracts/generate.mjs --check
+
+(frontend) npm run format:check
+> rulebreak-ide@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+(frontend) npm run lint
+> rulebreak-ide@0.1.0 lint
+> eslint .
+
+(frontend) npm run typecheck
+> rulebreak-ide@0.1.0 typecheck
+> tsc --noEmit
+
+(.) git diff --exit-code 89bdb65 -- backend frontend/src
+
+
+(.) git diff --exit-code 66bf2c8 -- benchmarks scripts BENCHMARK_V2.md RUBRIC.md
+
+
+(.) git merge-base HEAD feature/inference-optimization-2026-12-05
+66bf2c8c2a54f101378dbff5e91e674c2dc3b609
+
+(.) .venv/bin/python scripts/audit_tree.py
+{
+  "archive_sha256": null,
+  "commit": "873391b686b7e27eec3261561c4ad7539e4d18c8",
+  "findings": [],
+  "passed": true,
+  "release_files_checked": false,
+  "tracked_entries": 3071
+}

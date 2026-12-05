@@ -1,0 +1,156 @@
+{
+  "revision": "89bdb6583eabb1c7b650488c9ab28e8d16632b48",
+  "scorer_and_product_tests": {
+    "passed": 833,
+    "failed": 0,
+    "warnings": 1
+  },
+  "core_branches": {
+    "n": 2383,
+    "d": 2762
+  },
+  "unit_ui": 42,
+  "chromium": {
+    "passed": 140,
+    "total": 140
+  },
+  "prior_receipts": {
+    "receipts": 98,
+    "matched": 98,
+    "tampered_rejected": 1
+  },
+  "live_api": {
+    "reopened_revision": true,
+    "replayed_receipt": true,
+    "replayed_modes": [
+      "rules",
+      "intent"
+    ],
+    "local_socket_events": 20,
+    "external_attempts": []
+  },
+  "studio_packets": {
+    "requests": 324,
+    "semantic_result_matches": 324
+  },
+  "studio_render": {
+    "packets": 324,
+    "findings": 98,
+    "counts": {
+      "same_observation_in_screen_and_markdown": {
+        "passed": 98,
+        "checked": 98
+      },
+      "first_prefix_in_player": {
+        "passed": 95,
+        "checked": 95
+      },
+      "endpoint_values_or_deadlock": {
+        "passed": 95,
+        "checked": 95
+      },
+      "endpoint_attached_to_correct_prefix": {
+        "passed": 95,
+        "checked": 95
+      },
+      "confirmed_endpoint_attached_to_correct_prefix": {
+        "passed": 88,
+        "checked": 88
+      },
+      "declared_when_action_parameters": {
+        "passed": 95,
+        "checked": 95
+      },
+      "invariant_operand_values_in_observation_sentence": {
+        "passed": 61,
+        "checked": 61
+      },
+      "confirmed_occurrence_complete": {
+        "passed": 88,
+        "checked": 88
+      },
+      "unverified_paths_labeled_candidates": {
+        "passed": 88,
+        "checked": 88
+      },
+      "graph_certificate": {
+        "passed": 3,
+        "checked": 3
+      }
+    }
+  },
+  "examples": {
+    "club-attendance": 5,
+    "quest-receipt": 5,
+    "volunteer-points": 5
+  },
+  "form_roundtrip": 8,
+  "quality_checks": {
+    "pytest": 0,
+    "core-coverage": 0,
+    "whole-tree-lint": 1,
+    "whole-tree-format": 1,
+    "lint": 1,
+    "format": 0,
+    "mypy": 0,
+    "oss": 0,
+    "tree": 0,
+    "ui-schema": 0,
+    "ui-format": 0,
+    "ui-lint": 0,
+    "ui-types": 0,
+    "vitest": 0,
+    "vite": 0,
+    "legacy-cli": 0,
+    "form-roundtrip": 0,
+    "studio-parity": 0,
+    "studio-render": 0,
+    "copy-offline-build-cache": 0,
+    "offline-package-build": 0,
+    "package-notices": 0,
+    "archived-receipts": 0
+  },
+  "host_retries": "Plain sandbox denied loopback listeners. Approved loopback runs passed for the real API and Chromium using frozen binaries and the original test scopes.",
+  "logs_sha256": {
+    "archived-receipts.log": "c84b7ab23f631273869619881c7c9d91b384eb8ffac97f779b367f724c0b7ca7",
+    "checkout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "clone.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "copy-offline-build-cache.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core-coverage.log": "96f255e7a0924c98bbdb2ab036be1f46334435043e7b569224f9c8bc23d6207f",
+    "explanations.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "form-roundtrip.log": "0e75f20655a1381d2ab20b9cba36b06714508bcb903c984c5f3cfb723aff57b4",
+    "format.log": "1e2a3e2494e870c6c9673511106baaea0670f3f2754bba81ff924dc4a504d597",
+    "frontend-node_modules.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-scripts-contracts-node_modules.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frozen-e0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "installed-path.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-cli.log": "9625ba992eca155fec9e99cc7261ba60f28c81248b88d6cf06cfb49dad74592e",
+    "lint.log": "b73ffbd971525f6b94ad4395fc4fdfbe4e340184860a34c4d656404b73d112e8",
+    "live-api-loopback.log": "d98f8457b220390859dc4ab8e0de724b24316075b4abc5961f93ce7e03127594",
+    "live-api.log": "da738546a39cd3571e254607b72f54a1057a71f286c5b5871781cd27b9c859e3",
+    "locks.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "metrics.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mypy.log": "3bce484934e38822ff7a68a9eb1d47d2dd53c92386f38d0dd24152acfb6fab7c",
+    "official.log": "b46774f4e091602acd536d906d2258cb10cee43a6d15fc2f8c830fedbbc80ed1",
+    "offline-package-build.log": "ac1640d18f7eeef6574a924297398154609d0b777e9b8f93d15cfb49fa499b82",
+    "oss.log": "14d1692ef02a5924df4095044dcbcf8b129367e2c6fba8e3b9842aae8e5d15fc",
+    "package-notices.log": "5d663d8d31dd41d7472a87ed52c6be5f22ed68427f6e90e40414582e62497dfe",
+    "playwright-loopback.log": "468b31b955a9277159f1c54b0c00e3caef6b75a07f9e1ca76d0583da2039384e",
+    "playwright.log": "2170b63b9f24e66d76bc143dff1c91a4d0d53b8a92c1e48a015201f9bf0f237d",
+    "pytest.log": "f448cb6e55755605307eafac1a1c58ca922dcb4dec6e7874aceb329fdef01592",
+    "row-preservation.log": "e40de39353ec73ddc14554714dd778fb2fba8dbef19a0b46cf5ee96e63c2923d",
+    "strict-byte-comparison.log": "573b2a633d04e5684e2d228a596f247382c7b5ea24b191b0bb3992191effa7a3",
+    "studio-parity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "studio-render.log": "88bee2f10877393fb0106e7024e6bb5e8a920ee463f060e712cc9e2d9c369761",
+    "tree.log": "910a9766c19efc675239d79fa64f6939fde482bc17e09a9b06c5b424861d6f85",
+    "ui-format.log": "ad0c517def8739d2f65643df286c1eee9f7c37c3d14e0c7bf286f6ba69a641b0",
+    "ui-lint.log": "04d8bc42bd4235054ce4a46a884234df9eac844886f76cf8fdd7c0d1573c77ac",
+    "ui-schema.log": "3e14040f6898d46e1686fb4543e44226c3baedc9cfd4bb66f5742aed041e8b71",
+    "ui-types.log": "f1b6ada06a8af19a1d152b74c966f01de2c43018a7adbec38b20d23457ecf7ac",
+    "venv.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vite.log": "c8cec1f5f422e1740ea5e2f3acead833a24b65ee1b7537581c0227bd955113c1",
+    "vitest.log": "20e5be4d87a3fd7da79c0ddbffb56a6bf255f9b5581d1668e55f67f6381601c4",
+    "whole-tree-format.log": "bd87b48dca9cb2ae22b71b7f2091701e5f0a94786b533d70adfe8a612c57a253",
+    "whole-tree-lint.log": "a01d268154a6c23b5c0bcf8cbf66eaa9311552c1a6ca061beebda9643e9d61ad"
+  }
+}

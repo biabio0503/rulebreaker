@@ -1,0 +1,26 @@
+[
+  {
+    "check": "legacy-cli",
+    "code": 0,
+    "seconds": 0.797,
+    "sha256": "9625ba992eca155fec9e99cc7261ba60f28c81248b88d6cf06cfb49dad74592e"
+  },
+  {
+    "check": "form-roundtrip",
+    "code": 0,
+    "seconds": 0.223,
+    "sha256": "0e75f20655a1381d2ab20b9cba36b06714508bcb903c984c5f3cfb723aff57b4"
+  },
+  {
+    "check": "studio-parity",
+    "code": 0,
+    "seconds": 11.593,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "studio-render",
+    "code": 0,
+    "seconds": 1.132,
+    "sha256": "88bee2f10877393fb0106e7024e6bb5e8a920ee463f060e712cc9e2d9c369761"
+  }
+]
