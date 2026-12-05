@@ -1,0 +1,241 @@
+.rb-analysis-inspector {
+  padding: 12px 15px 20px;
+  color: var(--rb-soft);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.rb-records,
+.rb-run-facts,
+.rb-inspect-tabs,
+.rb-contract-list,
+.rb-analysis-message,
+.rb-debug-empty,
+.rb-extent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rb-records {
+  font: 11px var(--rb-mono);
+  color: var(--rb-muted);
+  margin-bottom: 12px;
+}
+.rb-records strong {
+  margin-right: auto;
+}
+.rb-records button,
+.rb-inspect-tabs button {
+  font-size: 12px;
+  padding: 4px 7px;
+}
+.rb-result {
+  padding-top: 0;
+  border-top: 0;
+}
+.rb-result > h3 {
+  font-size: 19px;
+  margin: 6px 0 3px;
+}
+.rb-extent {
+  font-size: 12px;
+  color: var(--rb-soft);
+}
+.rb-run-facts {
+  margin-top: 8px;
+  font-size: 12px;
+}
+.rb-run-facts b {
+  font-family: var(--rb-mono);
+  color: var(--rb-text);
+}
+.rb-bad {
+  color: var(--rb-bad);
+}
+.rb-warn {
+  color: var(--rb-warn);
+}
+.rb-good {
+  color: var(--rb-accent);
+}
+.rb-inspect-tabs {
+  gap: 2px;
+  margin: 15px 0 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rb-border);
+}
+.rb-inspect-tabs button,
+.rb-contract-list button,
+.rb-intent-tree button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--rb-soft);
+}
+.rb-inspect-tabs [aria-pressed="true"],
+.rb-contract-list [aria-pressed="true"],
+.rb-intent-tree [aria-pressed="true"] {
+  background: var(--rb-selected);
+  color: var(--rb-accent);
+}
+.rb-finding-row {
+  display: grid;
+  width: 100%;
+  text-align: left;
+  margin: 4px 0;
+  background: var(--rb-surface);
+  font-size: 13px;
+}
+.rb-finding-row span {
+  color: var(--rb-muted);
+  font-size: 11px;
+}
+.rb-finding-row strong {
+  font-family: var(--rb-mono);
+  overflow-wrap: anywhere;
+}
+.rb-finding-row[aria-pressed="true"] {
+  border-left: 3px solid var(--rb-warn);
+}
+.rb-finding-row[data-certainty="CONFIRMED"][aria-pressed="true"] {
+  border-left-color: var(--rb-bad);
+}
+.rb-expression,
+.rb-analysis-inspector pre {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--rb-bg);
+  border: 1px solid var(--rb-border);
+  padding: 8px;
+  margin: 8px 0;
+  font: 12px/1.5 var(--rb-mono);
+}
+.rb-observations dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 4px;
+}
+.rb-fact-pair {
+  display: contents;
+}
+.rb-observations dd {
+  font-family: var(--rb-mono);
+  margin: 0;
+  color: var(--rb-text);
+}
+.rb-observations > button {
+  margin-right: 5px;
+}
+.rb-analysis-notice,
+.rb-comparison {
+  border-left: 2px solid var(--rb-warn);
+  padding: 8px 10px;
+  margin: 8px 0;
+  background: var(--rb-surface);
+}
+.rb-comparison {
+  border-left-color: var(--rb-blue);
+}
+.rb-duty-row {
+  border-top: 1px solid var(--rb-border);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+.rb-duty-row strong,
+.rb-duty-row small {
+  display: block;
+}
+.rb-diff pre {
+  max-height: 225px;
+  overflow: auto;
+}
+.rb-diff del,
+.rb-diff ins {
+  text-decoration: none;
+}
+.rb-diff del {
+  color: var(--rb-bad);
+}
+.rb-diff ins {
+  color: var(--rb-accent);
+}
+.rb-pending {
+  padding: 20px 0;
+}
+.rb-pending > svg {
+  color: var(--rb-accent);
+}
+.rb-pending h3 {
+  font-size: 18px;
+  margin: 8px 0;
+}
+.rb-pending p {
+  margin-bottom: 12px;
+}
+.rb-debug-empty {
+  color: var(--rb-muted);
+  padding: 16px;
+}
+.rb-contracts {
+  max-width: 1000px;
+}
+.rb-contracts h2 {
+  font-size: 20px;
+}
+.rb-contracts .board-controls,
+.rb-contracts .board-property {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+}
+.rb-contracts .rb-analysis-settings > label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rb-contracts input[type="checkbox"] {
+  width: auto;
+}
+.rb-contract-list {
+  margin-top: 8px;
+}
+.rb-intent-tree {
+  border-top: 1px solid var(--rb-border);
+  padding: 8px;
+}
+.rb-intent-tree summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--rb-muted);
+}
+.rb-intent-tree button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  text-align: left;
+  font: 12px var(--rb-mono);
+  overflow-wrap: anywhere;
+}
+.rb-historical-source {
+  color: var(--rb-text);
+  background: var(--rb-chrome);
+  border: 1px solid var(--rb-border);
+  max-width: min(90vw, 800px);
+}
+.rb-historical-source::backdrop {
+  background: #0009;
+}
+.rb-historical-source header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.rb-historical-source pre {
+  overflow: auto;
+  max-height: 60dvh;
+}
+.rb-historical-source .selected {
+  background: var(--rb-selected);
+  color: var(--rb-accent);
+}

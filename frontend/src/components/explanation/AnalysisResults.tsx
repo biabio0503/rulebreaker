@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { RuleModel, Schemas } from "../../api/client";
-import { Badge, ErrorBox } from "../UI";
+import { Badge, ErrorBox, Icon } from "../UI";
 import { downloadText } from "../../download";
 import { kinds, type Property } from "../../screens/PropertyEditor";
 import { criteria, type Criterion } from "../../screens/VerificationCriteria";
@@ -25,12 +25,15 @@ import { ContractCoverage } from "./ContractCoverage";
 import { markdown } from "./report";
 import { RuleGraph, sourceLookup } from "./RuleGraph";
 import { SourceLinks, TracePlayer } from "./TracePlayer";
+import { useWorkbench } from "../../workbench/context";
 import "./explanation.css";
 
 interface Props {
   evidence: Evidence;
   model: RuleModel;
   jump: Jump;
+  onStepPath?: (path: (string | number)[] | null) => void;
+  openContract?: (id: string) => void;
   editorBase?: string;
   replay: (index: number, w: Witness) => Promise<boolean>;
   loadSteps?: (w: Witness) => Promise<StepEvidence[] | undefined>;
@@ -45,11 +48,17 @@ export function AnalysisResults({
   model,
   jump,
   editorBase,
+  onStepPath,
+  openContract,
   replay,
   loadSteps,
   goldens = [],
   analyzeCause,
 }: Props) {
+  const workspace = useWorkbench();
+  const [tab, setTab] = useState<"findings" | "causes" | "coverage" | "scope">(
+    "findings",
+  );
   const a = evidence.analysis,
     all = findings(evidence);
   const [index, setIndex] = useState(0);
@@ -160,27 +169,92 @@ export function AnalysisResults({
     }
   }
   const observed = w && observation(w, detailFor(e, index));
-  return (
-    <section className="ex-results" aria-label="분석 결과">
-      <div className="ex-summary">
-        <Badge
-          tone={
-            a.status === "CONFIRMED"
-              ? "bad"
-              : a.status === "PROVEN"
-                ? "good"
-                : "warn"
-          }
-        >
-          {labels[a.status] ?? a.status}
-        </Badge>
-        <strong>발견 항목 {all.length}개</strong>
-      </div>
+  const exports = (
+    <div className="action-row">
+      <button
+        onClick={() =>
+          downloadText(
+            model.id + "-verification.json",
+            JSON.stringify(
+              {
+                format: "rulebreak.semantic-report.v1",
+                editor_base_revision_id: editorBase ?? null,
+                source: e.input.source,
+                contract: e.input.contract,
+                analysis: a,
+              },
+              null,
+              2,
+            ),
+            "application/json",
+          )
+        }
+      >
+        검증 보고서 내보내기
+      </button>
+      <button
+        onClick={() =>
+          downloadText(
+            model.id + "-verification.md",
+            markdown(e, model, causeResults),
+            "text/markdown;charset=utf-8",
+          )
+        }
+      >
+        Markdown 보고서 내보내기
+      </button>
+      <button
+        disabled={pending}
+        onClick={() =>
+          void inspect(async () => {
+            const data = await packet(e);
+            downloadText(
+              model.id + "-analysis.json",
+              JSON.stringify(data, null, 2),
+              "application/json",
+            );
+          })
+        }
+      >
+        공통 결과 JSON 내보내기
+      </button>
+    </div>
+  );
+  const scope = (
+    <details>
+      <summary>분석 조건과 탐색 한도</summary>
       <p>
-        상태 {a.states}개 · 행동 검사 {a.transitions}회 ·{" "}
-        {labels[a.reason] ?? a.reason}
+        {labels[a.mode] ?? a.mode} · 깊이 {a.bounds.depth}수 · 상태{" "}
+        {a.bounds.states}개 · 전이 {a.bounds.transitions}회 · {a.bounds.seconds}
+        초
       </p>
-      <p>검증 범위 · {labels[a.search_extent] ?? a.search_extent}</p>
+      <p>
+        분석 규칙 실행 해시 <code>{a.candidate_hash}</code>
+      </p>
+      <pre>{JSON.stringify(e.input.contract, null, 2)}</pre>
+      <pre>
+        {JSON.stringify(
+          {
+            ...(a.mode === "rules"
+              ? { invariants: model.invariants ?? [] }
+              : {}),
+            obligations: model.obligations ?? [],
+          },
+          null,
+          2,
+        )}
+      </pre>
+      {!a.contract_coverage && <h5>조건별 검사 횟수</h5>}
+      {!a.contract_coverage &&
+        Object.entries(a.coverage).map(([id, count]) => (
+          <p key={id}>
+            {id} · {count}회
+          </p>
+        ))}
+    </details>
+  );
+  const symmetryDetails = (
+    <>
       {a.symmetry && (
         <details>
           <summary>
@@ -206,87 +280,313 @@ export function AnalysisResults({
           ))}
         </details>
       )}
-      {a.contract_coverage && <ContractCoverage report={a.contract_coverage} />}
-      <details>
-        <summary>분석 조건과 탐색 한도</summary>
-        <p>
-          {labels[a.mode] ?? a.mode} · 깊이 {a.bounds.depth}수 · 상태{" "}
-          {a.bounds.states}개 · 전이 {a.bounds.transitions}회 ·{" "}
-          {a.bounds.seconds}초
-        </p>
-        <p>
-          분석 규칙 실행 해시 <code>{a.candidate_hash}</code>
-        </p>
-        <pre>{JSON.stringify(e.input.contract, null, 2)}</pre>
-        <pre>
-          {JSON.stringify(
-            {
-              ...(a.mode === "rules"
-                ? { invariants: model.invariants ?? [] }
-                : {}),
-              obligations: model.obligations ?? [],
-            },
-            null,
-            2,
+    </>
+  );
+  const causes = w && (
+    <>
+      <h5>원인 후보</h5>
+      <SourceLinks items={w.causes ?? []} jump={jump} />
+      {analyzeCause && evidenceHash && (
+        <div>
+          {!cause && (
+            <button disabled={causePending} onClick={() => void inspectCause()}>
+              {causePending ? "원인 검산 중…" : "원인 규칙 검산"}
+            </button>
           )}
-        </pre>
-        {!a.contract_coverage && <h5>조건별 검사 횟수</h5>}
-        {!a.contract_coverage &&
-          Object.entries(a.coverage).map(([id, count]) => (
-            <p key={id}>
-              {id} · {count}회
-            </p>
-          ))}
-      </details>
+          {cause && (
+            <>
+              <CauseDetails
+                result={cause}
+                jump={jump}
+                goldensCount={goldens.length}
+              />
+              <button
+                onClick={() =>
+                  downloadText(
+                    model.id + "-causes.json",
+                    JSON.stringify(
+                      {
+                        format: "rulebreak.cause-analysis.v1",
+                        input: { ...e.input, goldens },
+                        candidate_hash: a.candidate_hash,
+                        evidence_sha256: evidenceHash,
+                        witness: w,
+                        analysis: cause,
+                      },
+                      null,
+                      2,
+                    ),
+                    "application/json",
+                  )
+                }
+              >
+                원인 검산 JSON 내보내기
+              </button>
+            </>
+          )}
+        </div>
+      )}
+    </>
+  );
+  const trace = w && (
+    <TracePlayer
+      model={model}
+      key={String(evidenceHash) + ":" + index + ":" + Boolean(onStepPath)}
+      {...(onStepPath ? { onStepPath } : {})}
+      e={e}
+      index={index}
+      w={w}
+      jump={jump}
+      selectRule={goRule}
+    />
+  );
+  const replayCommands = w && (
+    <>
       <div className="action-row">
         <button
-          onClick={() =>
-            downloadText(
-              model.id + "-verification.json",
-              JSON.stringify(
-                {
-                  format: "rulebreak.semantic-report.v1",
-                  editor_base_revision_id: editorBase ?? null,
-                  source: e.input.source,
-                  contract: e.input.contract,
-                  analysis: a,
-                },
-                null,
-                2,
-              ),
-              "application/json",
-            )
-          }
-        >
-          검증 보고서 내보내기
-        </button>
-        <button
-          onClick={() =>
-            downloadText(
-              model.id + "-verification.md",
-              markdown(e, model, causeResults),
-              "text/markdown;charset=utf-8",
-            )
-          }
-        >
-          Markdown 보고서 내보내기
-        </button>
-        <button
-          disabled={pending}
+          disabled={pending || !a.evidence_hashes[index]}
           onClick={() =>
             void inspect(async () => {
-              const data = await packet(e);
-              downloadText(
-                model.id + "-analysis.json",
-                JSON.stringify(data, null, 2),
-                "application/json",
-              );
+              setProof((old) => {
+                const next = { ...old };
+                delete next[index];
+                return next;
+              });
+              const match = await replay(index, w);
+              setProof((old) => ({ ...old, [index]: match }));
             })
           }
         >
-          공통 결과 JSON 내보내기
+          행동열 다시 재생
         </button>
+        {loadSteps && !steps && !!w.moves?.length && w.moves.length <= 128 && (
+          <button
+            disabled={pending}
+            onClick={() =>
+              void inspect(async () => {
+                const detail = await loadSteps(w);
+                if (!detail)
+                  throw new Error(
+                    "시뮬레이터 결과와 이 반례의 기록이 일치하지 않습니다.",
+                  );
+                setExtra((old) => ({ ...old, [index]: detail }));
+              })
+            }
+          >
+            수별 실행 근거 불러오기
+          </button>
+        )}
       </div>
+      {proof[index] === true ? (
+        <p role="status">규칙에서 반례 재생 확인</p>
+      ) : proof[index] === false ? (
+        <p role="alert">현재 규칙에서 반례 기록과 다른 결과가 나왔습니다.</p>
+      ) : (
+        <p>이 행동열의 실행 기록 · 재검증 전</p>
+      )}
+    </>
+  );
+  if (workspace) {
+    const counts = { CONFIRMED: 0, POTENTIAL_RISK: 0, NEEDS_INTENT: 0 };
+    for (const item of all) counts[item.certainty]++;
+    const property = e.input.contract.properties?.find(
+      (p) => p.id === w?.property_id,
+    );
+    return (
+      <section className="rb-result ex-results" aria-label="분석 결과">
+        <div className="rb-extent">
+          <Icon
+            name={a.search_extent === "exhaustive" ? "check" : "layers"}
+            size={14}
+          />
+          {labels[a.search_extent] ?? a.search_extent}
+        </div>
+        <h3
+          className={
+            a.status === "CONFIRMED"
+              ? "rb-bad"
+              : a.status === "PROVEN"
+                ? "rb-good"
+                : "rb-warn"
+          }
+        >
+          {labels[a.status] ?? a.status}
+        </h3>
+        <p>{labels[a.reason] ?? a.reason}</p>
+        <div className="rb-run-facts">
+          <span>
+            방문 상태 <b>{a.states}</b>
+          </span>
+          <span>
+            행동 검사 <b>{a.transitions}</b>
+          </span>
+        </div>
+        <div className="rb-run-facts">
+          <span>
+            확정 <b>{counts.CONFIRMED}</b>
+          </span>
+          <span>
+            잠재 위험 <b>{counts.POTENTIAL_RISK}</b>
+          </span>
+          {counts.NEEDS_INTENT > 0 && (
+            <span>
+              의도 확인 <b>{counts.NEEDS_INTENT}</b>
+            </span>
+          )}
+        </div>
+        <nav className="rb-inspect-tabs" aria-label="분석 근거">
+          {(
+            [
+              ["findings", "발견"],
+              ["causes", "원인 후보"],
+              ["coverage", "커버리지"],
+              ["scope", "범위"],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              aria-pressed={tab === id}
+              onClick={() => setTab(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+        {tab === "findings" && (
+          <>
+            {all.map((item, i) => (
+              <button
+                className="rb-finding-row"
+                key={a.evidence_hashes[i] ?? i}
+                data-certainty={item.certainty}
+                aria-pressed={i === index}
+                disabled={pending}
+                onClick={() => selectFinding(i)}
+              >
+                <span>
+                  {labels[item.certainty]} · {item.actor}
+                </span>
+                <strong>{item.property_id}</strong>
+              </button>
+            ))}
+            {w && observed ? (
+              <section className="rb-observations">
+                <h4>위반 조건과 관측</h4>
+                <p>{w.source}</p>
+                {w.condition && (
+                  <code className="rb-expression">
+                    {String(w.condition.expect)}
+                  </code>
+                )}
+                <dl>
+                  <dt>기대 판정</dt>
+                  <dd>{value(w.expected)}</dd>
+                  <dt>관측 판정</dt>
+                  <dd>{value(w.actual)}</dd>
+                  {Object.entries(w.observed ?? {}).map(([name, v]) => (
+                    <div className="rb-fact-pair" key={name}>
+                      <dt>{name}</dt>
+                      <dd>{value(v)}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {w.certainty === "POTENTIAL_RISK" && (
+                  <p className="rb-analysis-notice">
+                    추론한 조건에 대한 위험입니다. 의도된 예외인지 규칙 작성자가
+                    확인해야 합니다.
+                  </p>
+                )}
+                <details>
+                  <summary>발생 조건과 근거 위치</summary>
+                  <p>{observed.text}</p>
+                  {frameSummary(w) && <p>{frameSummary(w)}</p>}
+                  <SourceLinks items={w.locations} jump={jump} />
+                </details>
+                {property && openContract && (
+                  <button onClick={() => openContract(property.id)}>
+                    관련 설계 계약 열기
+                  </button>
+                )}
+                {w.moves?.length || w.first_violation_step === 0 ? (
+                  <button
+                    onClick={() => {
+                      workspace.showDebug();
+                      requestAnimationFrame(() => {
+                        const region = workspace.slots.debug?.parentElement;
+                        region?.setAttribute("tabindex", "-1");
+                        region?.focus();
+                      });
+                    }}
+                  >
+                    반례 재생 · {w.moves?.length ?? 0}수
+                  </button>
+                ) : null}
+                {replayCommands}
+              </section>
+            ) : (
+              <p>
+                기록된 발견이 없습니다. 탐색 범위와 계약 적용 여부를 확인하세요.
+              </p>
+            )}
+          </>
+        )}
+        {tab === "causes" && (
+          <>
+            {causes ?? <p>원인 후보를 조사할 반례가 없습니다.</p>}
+            {w && (
+              <p>
+                원인 후보는 이 증인에서 조사할 규칙 위치입니다. 검산에는 이
+                실행의 보호 수순 {goldens.length}개를 사용합니다.
+              </p>
+            )}
+          </>
+        )}
+        {tab === "coverage" &&
+          (a.contract_coverage ? (
+            <ContractCoverage report={a.contract_coverage} />
+          ) : (
+            <p>이 응답에는 계약 커버리지 자료가 없습니다.</p>
+          ))}
+        {tab === "scope" && (
+          <>
+            {scope}
+            {symmetryDetails}
+            <details>
+              <summary>실행 결과 내보내기</summary>
+              {exports}
+            </details>
+          </>
+        )}
+        {error != null && <ErrorBox error={error} />}
+        {trace}
+      </section>
+    );
+  }
+  return (
+    <section className="ex-results" aria-label="분석 결과">
+      <div className="ex-summary">
+        <Badge
+          tone={
+            a.status === "CONFIRMED"
+              ? "bad"
+              : a.status === "PROVEN"
+                ? "good"
+                : "warn"
+          }
+        >
+          {labels[a.status] ?? a.status}
+        </Badge>
+        <strong>발견 항목 {all.length}개</strong>
+      </div>
+      <p>
+        상태 {a.states}개 · 행동 검사 {a.transitions}회 ·{" "}
+        {labels[a.reason] ?? a.reason}
+      </p>
+      <p>검증 범위 · {labels[a.search_extent] ?? a.search_extent}</p>
+      {symmetryDetails}
+      {a.contract_coverage && <ContractCoverage report={a.contract_coverage} />}
+      {scope}
+      {exports}
       {error != null && <ErrorBox error={error} />}
       {!all.length && e.candidate?.initial && (
         <details>
@@ -372,111 +672,13 @@ export function AnalysisResults({
               <code>{w.certificate.digest}</code>
             </p>
           )}
-          <h5>원인 후보</h5>
-          <SourceLinks items={w.causes ?? []} jump={jump} />
-          {analyzeCause && evidenceHash && (
-            <div>
-              {!cause && (
-                <button
-                  disabled={causePending}
-                  onClick={() => void inspectCause()}
-                >
-                  {causePending ? "원인 검산 중…" : "원인 규칙 검산"}
-                </button>
-              )}
-              {cause && (
-                <>
-                  <CauseDetails
-                    result={cause}
-                    jump={jump}
-                    goldensCount={goldens.length}
-                  />
-                  <button
-                    onClick={() =>
-                      downloadText(
-                        model.id + "-causes.json",
-                        JSON.stringify(
-                          {
-                            format: "rulebreak.cause-analysis.v1",
-                            input: { ...e.input, goldens },
-                            candidate_hash: a.candidate_hash,
-                            evidence_sha256: evidenceHash,
-                            witness: w,
-                            analysis: cause,
-                          },
-                          null,
-                          2,
-                        ),
-                        "application/json",
-                      )
-                    }
-                  >
-                    원인 검산 JSON 내보내기
-                  </button>
-                </>
-              )}
-            </div>
-          )}
+          {causes}
           <details>
             <summary>조건과 관련된 위치</summary>
             <SourceLinks items={w.locations} jump={jump} />
           </details>
-          <TracePlayer
-            model={model}
-            key={index}
-            e={e}
-            index={index}
-            w={w}
-            jump={jump}
-            selectRule={goRule}
-          />
-          <div className="action-row">
-            <button
-              disabled={pending || !a.evidence_hashes[index]}
-              onClick={() =>
-                void inspect(async () => {
-                  setProof((old) => {
-                    const next = { ...old };
-                    delete next[index];
-                    return next;
-                  });
-                  const match = await replay(index, w);
-                  setProof((old) => ({ ...old, [index]: match }));
-                })
-              }
-            >
-              행동열 다시 재생
-            </button>
-            {loadSteps &&
-              !steps &&
-              !!w.moves?.length &&
-              w.moves.length <= 128 && (
-                <button
-                  disabled={pending}
-                  onClick={() =>
-                    void inspect(async () => {
-                      const detail = await loadSteps(w);
-                      if (!detail)
-                        throw new Error(
-                          "시뮬레이터 결과와 이 반례의 기록이 일치하지 않습니다.",
-                        );
-                      setExtra((old) => ({ ...old, [index]: detail }));
-                    })
-                  }
-                >
-                  수별 실행 근거 불러오기
-                </button>
-              )}
-          </div>
-          {proof[index] === true ? (
-            <p role="status">규칙에서 반례 재생 확인</p>
-          ) : proof[index] === false ? (
-            <p role="alert">
-              현재 규칙에서 반례 기록과 다른 결과가 나왔습니다.
-            </p>
-          ) : (
-            <p>이 행동열의 실행 기록 · 재검증 전</p>
-          )}
+          {trace}
+          {replayCommands}
         </article>
       )}
       <details ref={graphBox}>
