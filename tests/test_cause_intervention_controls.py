@@ -177,7 +177,7 @@ def test_pending_response_preserves_exemption_after_trigger_ends() -> None:
     assert _active(old, new, checks, a[1], b[1], checks.initial_slots)
 
 
-def test_cancelled_or_incomplete_search_returns_only_candidates(
+def test_cutoff_keeps_only_interventions_already_verified(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     from rulebreak.verify import cause_analysis
@@ -206,8 +206,9 @@ def test_cancelled_or_incomplete_search_returns_only_candidates(
     assert (
         partial.candidates
         and not partial.complete
-        and not partial.minimal_sets
-        and not partial.interventions
+        and len(partial.minimal_sets) == len(partial.interventions) == 1
+        and partial.minimal_sets[0][0].path == partial.interventions[0].edits[0].path
+        and partial.interventions[0].protected_scenarios == 2
     )
     assert "intervention_limit" in partial.scope
 

@@ -21,10 +21,14 @@ from .semantic_causes import direct_causes
 from .semantic_checks import Checks
 from .semantic_types import SemanticRequest, SemanticWitness
 from .semantic_v2 import replay_semantic_witness, verify_semantic
-from .witness_timing import first_violation
+from .witness_timing import first_observation
 
 MAX_INTERVENTIONS = 512
 SCOPE = "Finite source interventions on the first violation's dynamic slice, up to two sites; original setup and obligations fixed."
+
+
+class InvalidWitness(Exception):
+    """The supplied evidence does not replay against this revision and contract."""
 
 
 def analyze_causes(
@@ -33,6 +37,7 @@ def analyze_causes(
     witness: SemanticWitness,
     goldens: tuple[GoldenCase, ...] = (),
     *,
+    reject_invalid: bool = False,
     cancelled: Callable[[], bool] | None = None,
 ) -> CauseAnalysis:
     """Test source interventions against a replay, its contracts, and protected play."""
@@ -61,11 +66,9 @@ def analyze_causes(
     )
     try:
         check()
-        if witness.kind not in {
-            "closed_cycle",
-            "reachability",
-            "deadlock",
-        } and not replay_semantic_witness(compiled, request, witness):
+        if not replay_semantic_witness(compiled, request, witness):
+            if reject_invalid:
+                raise InvalidWitness
             result.scope += (
                 " Witness does not replay against this revision and contract."
             )
@@ -87,12 +90,13 @@ def analyze_causes(
                 " Source candidates under the inferred sibling assumption only."
             )
             return result
-        index = first_violation(witness, checks, history)
+        observed = first_observation(witness, checks, history)
+        index = observed[0] if observed else None
         result.first_violation_step = index
         bound = next(
             (b for b in checks.checks if b.spec.id == witness.property_id), None
         )
-        if bound is None or index is None:
+        if bound is None or index is None or observed is None:
             result.observation_sites = witness.locations
             result.candidates = witness.causes
             result.scope += (
@@ -107,27 +111,8 @@ def analyze_causes(
             ]
         steps = history[:index]
         result.direct_move = BoardMove.of(steps[-1].move) if steps else None
-        memory = list(checks.initial_slots)
-        matches = checks.state(base.initial, memory, None)
-        for step in steps:
-            check()
-            matches = checks.edge(step, memory)
-            if step.allowed:
-                matches.extend(checks.state(step.after, memory, step.move))
-        first = next(
-            (
-                m
-                for m in matches
-                if m.property_id == witness.property_id
-                and m.actor == witness.actor
-                and m.kind == witness.kind
-            ),
-            None,
-        )
-        if first is None:
-            result.scope += " No matching first violation was observed."
-            return result
-        first = first.model_copy(
+        check()
+        first = observed[1].model_copy(
             update={
                 "condition": bound.spec,
                 "moves": [BoardMove.of(s.move) for s in steps],
@@ -244,14 +229,15 @@ def analyze_causes(
                     proof = test(plan)
                     if proof is not None:
                         minimal.append((family, proof))
+                        result.minimal_sets.append(
+                            [source_location(base, path) for path in family]
+                        )
+                        result.interventions.append(proof)
                         break
         check()
-        for family, proof in minimal:
-            result.minimal_sets.append([source_location(base, path) for path in family])
-            result.interventions.append(proof)
         result.complete = bool(minimal)
         if not minimal:
             result.scope += " No supported intervention in this catalogue."
     except (AnalysisLimit, ValueError) as exc:
-        result.scope += f" Candidate evidence only ({exc})."
+        result.scope += f" Intervention search incomplete ({exc})."
     return result

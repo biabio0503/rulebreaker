@@ -234,21 +234,23 @@ def semantic_report(
 def causes(data: CauseInput) -> CauseAnalysis:
     """Analyze interventions on a replayed witness under the supplied protections."""
     from rulebreak.patch.scenarios import GoldenCase
-    from rulebreak.verify.cause_analysis import analyze_causes
-    from rulebreak.verify.semantic_v2 import replay_semantic_witness
+    from rulebreak.verify.cause_analysis import InvalidWitness, analyze_causes
 
     with compiled_input(data) as base:
         if base.digest != data.candidate_hash:
             raise Error(409, "STALE_WITNESS", "규칙이 바뀌었습니다. 다시 분석하세요.")
-        if not replay_semantic_witness(base, data.contract, data.witness):
-            raise Error(
-                422, "INVALID_WITNESS", "이 규칙과 계약에서 반례를 재생할 수 없습니다."
-            )
         goldens = tuple(
             GoldenCase.from_data(g.model_dump(), base.model.actors[0])
             for g in data.goldens
         )
-        return analyze_causes(base, data.contract, data.witness, goldens)
+        try:
+            return analyze_causes(
+                base, data.contract, data.witness, goldens, reject_invalid=True
+            )
+        except InvalidWitness:
+            raise Error(
+                422, "INVALID_WITNESS", "이 규칙과 계약에서 반례를 재생할 수 없습니다."
+            ) from None
 
 
 @router.post("/replay")
