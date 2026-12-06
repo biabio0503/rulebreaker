@@ -1,6 +1,6 @@
 # RuleBreak 외부 소프트웨어 목록
 
-이 목록은 2026-12-04 KST 개발 사본의 의존성과 사용 범위를 기록한다. 각 패키지의 저작권과 라이선스는 원저작자에게 있다. RuleBreak가 직접 작성한 부분에는 [MIT License](LICENSE)가 적용된다. 각 릴리스의 원문 및 저작권 표시는 [LICENSES](LICENSES/)와 [출처 지침](REFERENCES.md)에서 추적한다.
+이 목록은 2026-12-04 KST에 시작한 의존성·출처 감사와 이후 갱신한 잠금 인벤토리를 기록한다. 아래 집계는 2026-12-06 KST의 저장소에 포함된 `dependencies.csv` 기준이다. 각 패키지의 저작권과 라이선스는 원저작자에게 있다. RuleBreak가 직접 작성한 부분에는 [MIT License](LICENSE)가 적용된다. 각 릴리스의 원문 및 저작권 표시는 [LICENSES](LICENSES/)와 [출처 지침](REFERENCES.md)에서 추적한다.
 
 [전체 의존성 목록](docs/third-party/dependencies.csv)에는 정확한 버전, 라이선스, 공식 배포 페이지, 원본 아카이브 URL, 잠금 파일의 항목, 판정 근거와 RuleBreak의 수정 여부가 들어 있다. Node 패키지는 운영체제별 선택 패키지를 포함한다. 같은 버전이 두 잠금 파일에 들어가면 사용 범위마다 한 행을 남겼다.
 
@@ -9,9 +9,12 @@
 | Python 실행 | 15 | FastAPI, Pydantic, PyYAML, Uvicorn과 전이 의존성. 모델 구조 검증, YAML 읽기, API와 서버 실행에 사용 |
 | Python 빌드 | 1 | setuptools 83.0.0. 별도 빌드 환경에서 wheel과 sdist 생성 |
 | Python 개발·검증 | 43 | pytest, Hypothesis, coverage, Ruff, mypy, pip-audit와 전이 의존성 |
-| 프런트엔드 실행 | 8 | React, React DOM과 AJV 등. UI 렌더링과 API 응답 스키마 검증에 사용 |
+| 프런트엔드 실행 | 10 | React, React DOM, AJV, yaml, react-simple-code-editor와 전이 의존성. UI 렌더링·YAML 편집·API 응답 스키마 검증에 사용 |
 | 프런트엔드 개발·테스트 | 170 | Vite, TypeScript, ESLint, Prettier, Vitest, Playwright와 빌드 대상별 패키지 |
 | OpenAPI 도구 | 33 | 별도 잠금 파일의 openapi-typescript와 전이 의존성. 로컬 API 명세에서 타입 파일 생성 |
+| **합계** | **272** | 잠금 위치·사용 범위별 항목 수이며, 고유 패키지 수 또는 실제 브라우저 번들의 패키지 수와는 다르다. |
+
+프런트엔드 실행 의존성 10개는 잠금 인벤토리의 분류 기준이다. 실제 정적 빌드에 포함된 외부 패키지는 9개이며, Vite·Rolldown 생성 코드의 고지는 별도로 관리한다. `require-from-string`은 실행 의존성 원장에 포함되지만, 실제 브라우저 빌드 고지의 9개 패키지에는 포함되지 않는다. [브라우저 빌드의 구성](REFERENCES.md#브라우저-빌드의-구성)
 
 RuleBreak가 작성한 부분은 규칙 표현식과 전이 의미, 기여도 비교, 행동열 분석, 연동 코드, 합성 예시 및 검증 시나리오다. 패키지 소스에 적용하는 외부 패치는 현재 트리에 없다. Python의 공식 wheel·sdist와 npm의 SRI 고정 tarball에서 원본 고지, 잠금 항목 및 파일별 해시를 대조했다. 각 배포본 안의 LICENSE, NOTICE, COPYING에는 하위 구성요소의 추가 고지가 들어갈 수 있다. 예를 들어 pip wheel은 여러 공급업체 고지를 포함한다. packageurl-python 0.17.6의 wheel은 MIT를 선언한다. wheel에서 빠진 원문을 같은 버전의 공식 소스 배포본에 있는 mit.LICENSE에서 확인해 보존했다. [공식 배포 메타데이터](https://pypi.org/pypi/packageurl-python/0.17.6/json)
 
@@ -40,7 +43,7 @@ git archive --format=zip -o /tmp/rulebreak-source.zip HEAD
 .venv/bin/python scripts/audit_tree.py --ref HEAD --zip /tmp/rulebreak-source.zip --release
 ```
 
-Python 배포 확인에는 비어 있는 출력 폴더를 사용한다. 위의 두 inventory 명령은 확인된 원본 자료를 읽는다. 새 의존성을 넣을 때는 공식 자료를 먼저 검토하고 출처와 원문·무결성 해시를 추가해야 갱신이 성공한다. CI는 저장된 표의 일치 여부와 실제 빌드 산출물의 고지를 검사한다.
+Python 배포 확인에는 비어 있는 출력 폴더를 사용한다. 위의 두 inventory 명령은 확인된 원본 자료를 읽는다. 새 의존성을 넣을 때는 공식 자료를 먼저 검토하고 출처와 원문·무결성 해시를 추가해야 갱신이 성공한다. CI는 생성된 `dependencies.csv`와 잠금 파일·출처 기록의 일치 여부 및 실제 빌드 산출물의 고지를 검사한다.
 
 캐시가 없는 환경에서 원본까지 다시 대조하는 명령은 다음과 같다. 두 도구는 공식 아카이브 및 확인된 상류 고지를 다운로드하며, 버전·해시·원문이 달라지면 실패한다. Python은 패키지별 sdist와 선정한 기준 wheel의 원문을 검사하고, uv.lock에 있는 모든 플랫폼 wheel의 URL·해시 집합도 기록과 대조한다. npm은 설치되지 않는 플랫폼 패키지까지 모든 고유 아카이브를 확인한다. 캐시가 채워지면 첫 명령에 `--offline`을 추가하고 두 번째 명령에서 `--fetch`를 생략할 수 있다.
 

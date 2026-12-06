@@ -12,7 +12,7 @@ RuleBreak의 가상 규칙 언어, 상태 전이, 같은 기여의 보상 비교
 | 화면과 그림 | `frontend/src`의 React 화면과 CSS, `components/UI.tsx`의 인라인 아이콘 경로, `ReviewGraph.tsx`의 SVG, 이전 판본의 `ReviewPlot.tsx` 분포 시각화를 프로젝트에서 작성했다. CSS의 글꼴 목록은 설치된 시스템 글꼴을 참조한다. MIT 배지는 저장소의 텍스트와 도형을 사용한다. [직접 작성한 배지](docs/third-party/mit-badge.svg) |
 | API 타입·스키마 | `frontend/scripts/contracts/generate.mjs`가 FastAPI의 실제 OpenAPI에서 `contracts.d.ts`와 `schemas.json`을 생성한다. openapi-typescript 7.13.0과 TypeScript 5.9.3이 선언을 출력한다. 도메인 모델은 프로젝트 정의이고, 표준 오류와 응답 구조의 일부는 FastAPI/Pydantic에서 유래한다. 이 선언과 직렬화 결과는 저장소에 포함한다. [생성 코드](frontend/scripts/contracts/generate.mjs) · [openapi-typescript](https://github.com/openapi-ts/openapi-typescript) · [FastAPI](https://github.com/fastapi/fastapi) |
 | 합성 예제·테스트 | `examples/`의 동아리·퀘스트·봉사 규칙과 보호 시나리오, Python 및 Playwright 테스트, 독립 전수 열거기, Z3 비교식은 프로젝트용으로 작성했다. 운영기관의 실제 데이터, 계정이나 별도 학습 데이터는 사용하지 않는다. [예제 계약](examples/README.md) · [독립 계산](docs/evidence/round-1/comparison/README.md) |
-| 설계·문서·증거 | 최초 관리 문서의 출처는 제품 기획 논의와 사용자 제공 요구사항이다. 설계 요약, 구현·검증 문서, 실행 기록을 저장했다. `docs/evidence/`의 PNG 28개는 실제 로컬 브라우저 실행 화면이다. JSON, Markdown 보고서와 로그는 프로젝트 테스트 또는 도구의 실행 결과를 포함한다. 외부 논문을 참조한 종이·표·이미지를 복제하지 않았다. |
+| 설계·문서·증거 | 최초 관리 문서의 출처는 제품 기획 논의와 사용자 제공 요구사항이다. 설계 요약, 구현·검증 문서, 실행 기록을 저장했다. `docs/evidence/`에 있는 PNG 44개(2026-12-06 KST 저장소 기준)는 실제 로컬 브라우저 실행 화면이다. 기존 자산 분류 32개와 추가 자산 기록 12개에 각각 등록되어 있다. [기존 자산 분류](docs/third-party/tools.json) · [추가 자산 기록](docs/third-party/policy.json) JSON, Markdown 보고서와 로그는 프로젝트 테스트 또는 도구의 실행 결과를 포함한다. 외부 논문을 참조한 종이·표·이미지를 복제하지 않았다. |
 | 패키지·CI | 두 npm 잠금 파일과 uv.lock은 패키지 관리자의 생성물이다. 프로젝트의 워크플로가 GitHub에서 실행 시 액션을 받는다. 각 액션의 태그·커밋·원문 고지와 wheel·tarball별 저작권은 별도 목록에서 확인할 수 있다. [워크플로](.github/workflows/ci.yml) · [도구 목록](docs/third-party/tools.json) · [패키지 목록](docs/third-party/dependencies.csv) |
 | 저작권 자료 | `LICENSES/`에 보존한 외부 라이선스와 저작권 문구에는 각 문서의 원저작자와 원문 조건이 적용된다. 생성된 목록은 패키지 배포자 메타데이터, 원본 고지 및 잠금 파일을 바탕으로 한다. |
 
@@ -71,6 +71,10 @@ Rule Studio는 yaml 2.9.0의 Lexer·CST로 구문을 강조하고 Document API�
 ## Phase 12 규칙 디버깅 워크스페이스
 
 패널·탐색기·반례 타임라인·상태표와 판본 비교 UI는 이 저장소의 Phase 11 설계를 바탕으로 작성했다. 시작 화면은 자체 공개 평가의 환불·VIP 모델과 별도 계약을 읽는다. 브라우저가 분석과 검산을 실행할 때는 기존 제품 API를 호출한다. 자체 브랜드, 기존 React·YAML 편집기와 그래프 표현을 재사용했다. [입력 출처와 배포 고지](docs/design/phase12/DEPENDENCY_AUDIT.md)
+
+## 문서 작성 참고자료
+
+2026-12-05에 SIOT의 README 전체를 검토했다. 독자가 시연에서 본 결과를 기술 절에서 입력·중간 처리·출력 순으로 다시 따라가고, 각 단계에서 실제 모듈을 찾을 수 있는 구성을 참고했다. RuleBreak에서는 환불 반례를 중심으로 실행 규칙·독립 계약·증거 패킷·검사기·수정 판본을 연결했다. 화면은 RuleBreak의 Phase 13 실행을 사용했고, 다이어그램은 RuleBreak 소스에 맞춰 작성했다. SIOT의 코드·문장·이미지를 가져온 내역은 없다. [SIOT README 원문](https://github.com/jinbaaaaaang/siot/blob/main/README.md)
 
 ## Phase 16 GUI 작성 실습 이미지
 
