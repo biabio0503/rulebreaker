@@ -14,6 +14,8 @@
 | OpenAPI 도구 | 33 | 별도 잠금 파일의 openapi-typescript와 전이 의존성. 로컬 API 명세에서 타입 파일 생성 |
 | **합계** | **272** | 잠금 위치·사용 범위별 항목 수이며, 고유 패키지 수 또는 실제 브라우저 번들의 패키지 수와는 다르다. |
 
+명세에 직접 선언한 실행 의존성은 Python 4개(FastAPI, Pydantic, PyYAML, Uvicorn)와 프런트엔드 5개(React, React DOM, AJV, yaml, react-simple-code-editor)다. 위 표의 Python 실행 15개와 프런트엔드 실행 10개는 간접 의존성을 포함한다. Python에 내장된 SQLite와 언어·설치 도구는 아래 도구 목록에서 별도로 다룬다. [Python 명세](pyproject.toml) · [프런트엔드 명세](frontend/package.json)
+
 프런트엔드 실행 의존성 10개는 잠금 인벤토리의 분류 기준이다. 실제 정적 빌드에 포함된 외부 패키지는 9개이며, Vite·Rolldown 생성 코드의 고지는 별도로 관리한다. `require-from-string`은 실행 의존성 원장에 포함되지만, 실제 브라우저 빌드 고지의 9개 패키지에는 포함되지 않는다. [브라우저 빌드의 구성](REFERENCES.md#브라우저-빌드의-구성)
 
 RuleBreak가 작성한 부분은 규칙 표현식과 전이 의미, 기여도 비교, 행동열 분석, 연동 코드, 합성 예시 및 검증 시나리오다. 패키지 소스에 적용하는 외부 패치는 현재 트리에 없다. Python의 공식 wheel·sdist와 npm의 SRI 고정 tarball에서 원본 고지, 잠금 항목 및 파일별 해시를 대조했다. 각 배포본 안의 LICENSE, NOTICE, COPYING에는 하위 구성요소의 추가 고지가 들어갈 수 있다. 예를 들어 pip wheel은 여러 공급업체 고지를 포함한다. packageurl-python 0.17.6의 wheel은 MIT를 선언한다. wheel에서 빠진 원문을 같은 버전의 공식 소스 배포본에 있는 mit.LICENSE에서 확인해 보존했다. [공식 배포 메타데이터](https://pypi.org/pypi/packageurl-python/0.17.6/json)
@@ -84,7 +86,7 @@ CI는 GitHub Actions checkout v7.0.1, setup-python v7.1.0, setup-node v7.2.0을 
 
 예를 들어 React DOM의 원본 파일에 남아 있는 MurmurHash 저작권 고지와 TypeScript 도구의 WHATWG/Unicode 등 별도 조건은 각 배포판의 주 라이선스와 함께 확인했다. setuptools에 포함된 LGPL 구성 요소, pip의 CA 번들, charset-normalizer의 상류 테스트 데이터처럼 별도 조건이 있는 파일은 해당 검토 기록을 참조한다. 배포 범위를 넓히거나 새로운 모델을 동봉할 때에는 이 범위의 검토를 그대로 적용할 수 없다.
 
-Python 설치본이나 정적 배포물만 가지고 있다면 제출 후보에서 검토한 전체 목록과 라이선스 원문을 아래 고정 커밋에서 확인할 수 있다. [공개 출처 목록](https://github.com/biabio0503/rulebreaker/tree/41671a5c859f56410febb068964cb399a2b6f8cb/docs/third-party) · [공개 원문 고지](https://github.com/biabio0503/rulebreaker/tree/41671a5c859f56410febb068964cb399a2b6f8cb/LICENSES)
+Python 설치본이나 정적 배포물만 가지고 있다면, 2026-12-06에 확인한 의존성 목록과 라이선스 원문을 아래 고정 스냅샷에서 확인할 수 있다. 이 스냅샷에는 현재 잠금 패키지와 CI 액션의 버전별 고지가 포함되어 있다. [공개 출처 목록](https://github.com/biabio0503/rulebreaker/tree/9564b95010c1c0fa1944a0612e5ce7d69234fb86/docs/third-party) · [공개 원문 고지](https://github.com/biabio0503/rulebreaker/tree/9564b95010c1c0fa1944a0612e5ce7d69234fb86/LICENSES)
 
 Rule Studio는 yaml 2.9.0으로 문법 강조와 원문 트리 편집을 수행한다. Eemeli Aro의 ISC 고지를 브라우저 배포물에 포함한다. [공식 소스](https://github.com/eemeli/yaml)
 

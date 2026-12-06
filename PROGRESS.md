@@ -1,5 +1,11 @@
 # RuleBreak 개발 현황
 
+## 출처·의존성 및 과거 평가 재현 안내 정리 · 2026-12-06
+
+기준 `9564b95`에 반영된 의존성 원장 272개, 프런트엔드 실행 의존성 10개·실제 번들 9개, 증거 PNG 44개와 SIOT 문서 참고 기록을 다시 대조했다. [README](README.md#기술-스택)에 API 타입 생성 도구와 별도 TypeScript 버전을 추가하고, [외부 고지](THIRD_PARTY_NOTICES.md)에 직접 선언한 실행 의존성 Python 4개·프런트엔드 5개를 구분했다. [출처 문서](REFERENCES.md)는 PyYAML·Pydantic과 자체 DSL 구현의 역할, 현재 SVG 구현 위치를 정정했다. 공개 라이선스 자료 링크는 현재 액션 버전이 들어 있는 검토 스냅샷으로 갱신했다.
+
+브랜치 정리 후 [과거 평가 재현 안내](docs/submission-preparation/reproduction/README.md)를 고정 판본 `60e7386`과 필요한 E2 Git 객체를 검사하는 절차로 수정했다. 해당 E2 객체는 현재 공개 브랜치·태그에서 도달할 수 없어 전체 재현에는 이력이 남아 있는 사본이 필요하다. 현재 제품의 설치·CI와 과거 평가 기록의 범위를 구분하고, 기존 평가 수치와 동결 실행기는 보존했다. [검증 범위와 근거](EVALUATION.md#출처의존성-및-과거-평가-재현-안내-정리--2026-12-06) · [커밋별 main CI](https://github.com/biabio0503/rulebreaker/actions/workflows/ci.yml?query=branch%3Amain)
+
 ## README 실행·검증 안내 보완 · 2026-12-05
 
 [README](README.md)의 개발 검증 명령이 프로젝트 루트를 유지하도록 프론트엔드 명령을 별도 셸로 묶고, CLI 시작 위치와 새 터미널의 Homebrew 경로 설정을 명시했다. 기본 제공 환불 예제와 축소 작성 실습의 행동·계약 수 및 수정 후 판정 차이를 설명했다. 벤치마크 성능 목표와 CI 품질 검사를 구분하고, 완료된 전체 회귀 기록과 현재 main CI 진입점을 추가했다.

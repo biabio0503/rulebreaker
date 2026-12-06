@@ -2,7 +2,7 @@
 
 ## 제출 준비 작업 기준
 
-제품 `4dd5ba2`와 행사 평가 `74fdb46`을 보존한다. 후속 UI 작업은 `feature/submission-polish`에서 [지원 범위](docs/submission-preparation/PRODUCT_SCOPE.md)와 [화면 인수인계](docs/submission-preparation/UIUX_HANDOFF.md)를 사용한다. 과거 실험을 재개할 때는 해당 판본의 아래 지침과 동결 계약을 적용한다.
+제품 `4dd5ba2`와 행사 평가 `74fdb46`을 보존한다. UI 개편 전 제출 준비 기준점은 `60e73866155254475ad7780793df249379377948`이다. 당시 UI 작업에서는 [지원 범위](docs/submission-preparation/PRODUCT_SCOPE.md)와 [화면 인수인계](docs/submission-preparation/UIUX_HANDOFF.md)를 사용했다. 과거 실험을 재개할 때는 해당 판본의 아래 지침과 동결 계약을 적용하고, [재현에 필요한 Git 객체](docs/submission-preparation/reproduction/README.md)를 확인한다.
 
 ## 0. 2026-12-04 설계 당시의 제품 범위
 

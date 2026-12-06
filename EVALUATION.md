@@ -573,3 +573,18 @@ README 후속 검토에서 같은 터미널로 개발 검증 후 CLI를 실행�
 수정 후 README의 셸 코드 블록 8개가 `bash -n` 구문 검사를 통과했고, 문서 차이의 공백 오류가 없음을 확인했다. 두 읽기 전용 독립 검토에서 실행 위치·Homebrew 안내, 예제별 판정, 검증 수치의 커밋 귀속과 새 문서 앵커를 대조했다.
 
 이번 변경은 `README.md`, `PROGRESS.md`, `EVALUATION.md`의 사용 안내와 기록 보완이다. 제품 코드·테스트·잠금 파일·CI 설정 및 동결 평가 수치와 봉인 자료는 변경하지 않았다. 위 테스트 수치는 기준 커밋의 실제 완료 로그이며, 후속 문서 커밋의 검증 결과는 [main CI 이력](https://github.com/biabio0503/rulebreaker/actions/workflows/ci.yml?query=branch%3Amain)에서 해당 커밋으로 확인한다.
+
+## 출처·의존성 및 과거 평가 재현 안내 정리 · 2026-12-06
+
+기준 커밋 `9564b95010c1c0fa1944a0612e5ce7d69234fb86`에서 현재 문서와 잠금 명세·출처 원장·Git 참조를 대조했다. 앞선 커밋의 프런트엔드 실행 의존성 8→10, 전체 원장 272개, 증거 PNG 28→44와 SIOT 참고자료 정정은 유지했다. README의 API 타입 생성기 및 별도 TypeScript 환경, 외부 고지의 직접·간접 의존성 구분, PyYAML·Pydantic과 자체 DSL 구현의 역할, SVG 구현 경로와 버전별 고지 링크를 보완했다.
+
+| 확인 항목 | 실제 확인 범위와 결과 |
+|---|---|
+| 의존성 집계 | CSV 272행: Python 실행 15·빌드 1·개발 43, 프런트엔드 실행 10·개발 170, OpenAPI 생성 도구 33. 명세의 직접 실행 의존성은 Python 4·프런트엔드 5, 브라우저 구성 기록은 9개였다. TypeScript는 프런트 6.0.3·별도 생성 환경 5.9.3이다. |
+| 문서와 명령 | 사용·출처·재현 안내 6개 문서의 상대 링크 대상 221곳이 기준 Git 트리에 존재했다. 셸 코드 블록 12개가 `bash -n`을 통과했고 문서 차이에 공백 오류가 없었다. 독립 검토에서 외부 라이브러리의 실제 역할·버전, 과거 판본 조건과 선행 검사 실패 시 중단을 대조했다. |
+| 자산 | 누락 없이 반환된 전체 Git 트리에서 `docs/evidence/` PNG 44개를 확인했다. 이번에는 이미 저장된 실제 화면을 재촬영하거나 PNG 바이트를 변경하지 않았다. |
+| 과거 평가의 Git 조건 | `60e73866155254475ad7780793df249379377948`은 기준 main의 조상이다. E2에 필요한 `2b1a623754e194b9521e0280194a0344d8746d3b`는 API 조회가 가능했으나 원격 브랜치 7개·태그 2개의 어느 이력에도 포함되지 않았다. 일반 clone 또는 SHA fetch의 성공을 검증하지 않았으며, 이력을 가진 사본에서 커밋·원시 묶음과 판본을 검사한 후 실행하도록 안내했다. |
+
+변경 파일은 `AGENTS.md`, `README.md`, `REFERENCES.md`, `THIRD_PARTY_NOTICES.md`, `PROGRESS.md`, `EVALUATION.md`, `docs/submission-preparation/REGRESSION_REPORT.md`, `docs/submission-preparation/reproduction/README.md`다. AGENTS 상단의 삭제된 작업 브랜치 안내만 과거 기준 커밋으로 바꾸었고 기존 개발·권한·평가 규칙은 유지했다. 제품 소스·테스트·의존성·CI 설정·동결 평가 입력과 실행기는 변경하지 않았다. 과거 전체 평가를 새로 실행하거나 삭제된 Git 이력을 복구한 작업은 아니다.
+
+검토 중 기준 커밋의 [CI 40회 실행](https://github.com/biabio0503/rulebreaker/actions/runs/47600954121)은 Python·README CLI·프런트엔드 검사와 빌드·배포 고지 단계 성공 후 브라우저 단계가 취소되어 전체 성공으로 판정하지 않았다. 이번 문서 커밋의 전체 CI 결과는 [main CI 이력](https://github.com/biabio0503/rulebreaker/actions/workflows/ci.yml?query=branch%3Amain)에서 해당 SHA로 확인한다.

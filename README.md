@@ -415,6 +415,7 @@ frontend/package-lock.json        프론트엔드 의존성 잠금
 | 데이터 저장 | SQLite / Python sqlite3 | Python 런타임에 연동, 별도 잠금 없음 | 판본·정상 수순·작업 결과 저장 | 외부 DB, 스키마와 판본 충돌 처리 직접 구현 |
 | 프론트엔드 | React / React DOM / TypeScript | 19.3.1 / 19.3.1 / 6.0.3 | 패널 렌더링과 타입 있는 상태 공유 | 외부 도구, 검사기·디버거 직접 구현 |
 | 규칙 편집·응답 검증 | react-simple-code-editor / yaml / Ajv | 0.14.1 / 2.9.0 / 8.20.0 | 원문 편집·경로 찾기·응답 스키마 검사 | 외부 라이브러리, 원문·증거 연결 직접 구현 |
+| API 타입 생성 | openapi-typescript / TypeScript | 7.13.0 / 5.9.3 | FastAPI OpenAPI에서 프론트엔드 타입 생성 | 외부 생성기, 도메인 모델·생성 스크립트 직접 작성 |
 | 시각화 | React / SVG | React 19.3.1, 브라우저 내장 SVG | 선택 노드 주변 읽기·쓰기·실행 관계 | 그래프 배치와 상호작용 직접 구현 |
 | 빌드 | Node.js / Vite | 24.x / 8.3.3 | 개발 서버와 정적 번들 | 외부 도구 |
 | 테스트 | pytest / Hypothesis / Vitest / Playwright Test | 9.2.0 / 6.170.28 / 5.0.3 / 1.64.1 | 단위·생성 기반 검사, UI·브라우저 회귀 | 외부 러너, 테스트·오라클 직접 작성 |
@@ -422,6 +423,8 @@ frontend/package-lock.json        프론트엔드 의존성 잠금
 | CI | GitHub Actions checkout / setup-python / setup-node | v7.0.1 / v7.1.0 / v7.2.0 | 잠금 설치, 검사, 빌드, 라이선스 확인 | 외부 액션 SHA 고정, 워크플로 직접 작성 |
 
 패키지 버전은 저장소의 잠금 파일 기준이다. [Python 명세](pyproject.toml) · [uv 잠금](uv.lock) · [프론트엔드 명세](frontend/package.json) · [npm 잠금](frontend/package-lock.json) · [CI 워크플로](.github/workflows/ci.yml) · [SVG 구현](frontend/src/components/explanation/Neighborhood.tsx)
+
+프론트엔드 개발용 TypeScript 6.0.3과 API 타입 생성용 TypeScript 5.9.3은 별도 잠금 환경이다. [타입 생성 도구 명세](frontend/scripts/contracts/package.json) · [생성 도구 잠금](frontend/scripts/contracts/package-lock.json) · [직접·간접 의존성과 배포 고지](THIRD_PARTY_NOTICES.md)
 
 ## CLI 및 API
 
